@@ -22,7 +22,7 @@ import {
 } from './src/utils/telegramNews';
 import {
   BOT_PROFILE_SEO_PACK,
-  TOP_20_BOT_CATALOGS,
+  TOP_30_BOT_CATALOGS,
 } from './src/data/botCatalogPack';
 import {
   centralDb,
@@ -18246,6 +18246,7 @@ async function runAutomatedCatalogAndSearchDiscovery(originInput?: string) {
   const urlList = [
     `${origin}/`,
     `${origin}/bot`,
+    `${origin}/feed.xml`,
     `${origin}/?tab=missions`,
     `${origin}/?tab=eco_bilim`,
     `${origin}/?tab=map`,
@@ -18261,7 +18262,7 @@ async function runAutomatedCatalogAndSearchDiscovery(originInput?: string) {
   };
 
   const endpoints = [
-    { id: 'bing_webmaster', endpoint: 'https://api.indexnow.org/indexnow', label: 'IndexNow (Bing / Copilot / DuckDuckGo)' },
+    { id: 'indexnow_global', extraId: 'bing_webmaster', endpoint: 'https://api.indexnow.org/indexnow', label: 'IndexNow Global (Bing / Copilot / Naver / Seznam)' },
     { id: 'yandex_webmaster', endpoint: 'https://yandex.com/indexnow', label: 'Yandex IndexNow' },
   ];
 
@@ -18279,6 +18280,9 @@ async function runAutomatedCatalogAndSearchDiscovery(originInput?: string) {
         status: r.status,
         label: ep.label,
       };
+      if (ep.extraId) {
+        results[ep.extraId] = results[ep.id];
+      }
       if (accepted) {
         if (!centralDb.meta) centralDb.meta = { version: 2, updatedAt: new Date().toISOString() };
         if (!centralDb.meta.botCatalogSubmissions) centralDb.meta.botCatalogSubmissions = {};
@@ -18288,6 +18292,14 @@ async function runAutomatedCatalogAndSearchDiscovery(originInput?: string) {
           updatedBy: 'Auto Discovery System',
           note: `${ep.label} HTTP ${r.status}`,
         };
+        if (ep.extraId) {
+          centralDb.meta.botCatalogSubmissions[ep.extraId] = {
+            submitted: true,
+            submittedAt: new Date().toISOString(),
+            updatedBy: 'Auto Discovery System',
+            note: `${ep.label} HTTP ${r.status}`,
+          };
+        }
       }
     } catch (err: any) {
       results[ep.id] = {
@@ -18296,7 +18308,34 @@ async function runAutomatedCatalogAndSearchDiscovery(originInput?: string) {
         label: ep.label,
         error: err?.message || 'Network error',
       };
+      if (ep.extraId) results[ep.extraId] = results[ep.id];
     }
+  }
+
+  // Google WebSub / PubSubHubbub feed ping (open HTTP protocol, no login)
+  try {
+    const bodyParams = new URLSearchParams({
+      'hub.mode': 'publish',
+      'hub.url': `${origin}/feed.xml`,
+    });
+    const wsRes = await fetch('https://pubsubhubbub.appspot.com/', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/x-www-form-urlencoded' },
+      body: bodyParams.toString(),
+      signal: AbortSignal.timeout(8000),
+    });
+    results.google_websub = {
+      ok: wsRes.ok || wsRes.status === 204 || wsRes.status === 202 || wsRes.status === 200,
+      status: wsRes.status,
+      label: 'Google WebSub (/feed.xml)',
+    };
+  } catch (err: any) {
+    results.google_websub = {
+      ok: false,
+      status: 0,
+      label: 'Google WebSub (/feed.xml)',
+      error: err?.message || 'Network error',
+    };
   }
 
   if (!centralDb.meta) centralDb.meta = { version: 2, updatedAt: new Date().toISOString() };
@@ -18305,7 +18344,7 @@ async function runAutomatedCatalogAndSearchDiscovery(originInput?: string) {
   saveCentralDb();
 
   return {
-    ok: Boolean(results.bing_webmaster?.ok || results.yandex_webmaster?.ok),
+    ok: Boolean(results.indexnow_global?.ok || results.yandex_webmaster?.ok || results.google_websub?.ok),
     origin,
     results,
   };
@@ -18859,7 +18898,7 @@ app.get('/api/telegram/catalog-pack', requireRoles('super_admin'), (req, res) =>
     indexNowLastPingAt: centralDb.meta?.indexNowLastPingAt || null,
     indexNowResults: centralDb.meta?.indexNowResults || null,
     catalogSubmissions: centralDb.meta?.botCatalogSubmissions || {},
-    catalogsCount: TOP_20_BOT_CATALOGS.length,
+    catalogsCount: TOP_30_BOT_CATALOGS.length,
     pack: BOT_PROFILE_SEO_PACK,
   });
 });
@@ -18900,7 +18939,7 @@ app.post('/api/telegram/catalog-status', requireRoles('super_admin'), (req: Auth
   try {
     const catalogId = String(req.body?.catalogId || '').trim();
     const submitted = Boolean(req.body?.submitted);
-    const catalog = TOP_20_BOT_CATALOGS.find(c => c.id === catalogId);
+    const catalog = TOP_30_BOT_CATALOGS.find(c => c.id === catalogId);
     if (!catalog) {
       return res.status(404).json({ error: 'Katalog topilmadi' });
     }
@@ -20118,12 +20157,45 @@ async function startServer() {
     res.type('text/html; charset=utf-8').send(html);
   });
 
+  app.get('/feed.xml', (req, res) => {
+    const origin = resolveSeoOrigin(req);
+    const cleanBot = String(activeBotUsername || BOT_PROFILE_SEO_PACK.defaultBotUsername).replace(/^@/, '');
+    const updatedIso = new Date().toISOString();
+    res
+      .type('application/atom+xml; charset=utf-8')
+      .send(
+        `<?xml version="1.0" encoding="UTF-8"?>\n` +
+          `<feed xmlns="http://www.w3.org/2005/Atom">\n` +
+          `  <title>ECO HERO (@${escapeHtmlAttr(cleanBot)}) — O'zbekiston Ekologiya Platformasi</title>\n` +
+          `  <link href="https://pubsubhubbub.appspot.com/" rel="hub" />\n` +
+          `  <link href="${origin}/feed.xml" rel="self" />\n` +
+          `  <link href="${origin}/" />\n` +
+          `  <id>${origin}/</id>\n` +
+          `  <updated>${updatedIso}</updated>\n` +
+          `  <entry>\n` +
+          `    <title>ECO HERO (@${escapeHtmlAttr(cleanBot)}) Rasmiy Telegram Bot va Mini App</title>\n` +
+          `    <link href="${origin}/bot" />\n` +
+          `    <id>${origin}/bot</id>\n` +
+          `    <updated>${updatedIso}</updated>\n` +
+          `    <summary>${escapeHtmlAttr(BOT_PROFILE_SEO_PACK.shortDescription.uz)}</summary>\n` +
+          `  </entry>\n` +
+          `  <entry>\n` +
+          `    <title>Ekologik Missiyalar, EcoCoin va Maktablar Chempionati</title>\n` +
+          `    <link href="${origin}/?tab=missions" />\n` +
+          `    <id>${origin}/?tab=missions</id>\n` +
+          `    <updated>${updatedIso}</updated>\n` +
+          `    <summary>Ekologik topshiriqlarni bajaring, EcoCoin ishlab toping va Eco Bozor'dan sovg'alar oling.</summary>\n` +
+          `  </entry>\n` +
+          `</feed>\n`
+      );
+  });
+
   app.get('/robots.txt', (req, res) => {
     const origin = resolveSeoOrigin(req);
     res
       .type('text/plain; charset=utf-8')
       .send(
-        `User-agent: *\nAllow: /\nAllow: /bot\nAllow: /opensearch.xml\nAllow: /${INDEXNOW_KEY}.txt\nAllow: /api/bot/catalog-metadata\nAllow: /.well-known/telegram-bot.json\nDisallow: /api/\n\nSitemap: ${origin}/sitemap.xml\n`
+        `User-agent: *\nAllow: /\nAllow: /bot\nAllow: /feed.xml\nAllow: /opensearch.xml\nAllow: /${INDEXNOW_KEY}.txt\nAllow: /api/bot/catalog-metadata\nAllow: /.well-known/telegram-bot.json\nDisallow: /api/\n\nSitemap: ${origin}/sitemap.xml\n`
       );
   });
 
@@ -20133,6 +20205,7 @@ async function startServer() {
     const routes = [
       { path: '/', priority: '1.0', freq: 'daily' },
       { path: '/bot', priority: '0.95', freq: 'daily' },
+      { path: '/feed.xml', priority: '0.85', freq: 'daily' },
       { path: '/?tab=missions', priority: '0.9', freq: 'daily' },
       { path: '/?tab=eco_bilim', priority: '0.9', freq: 'daily' },
       { path: '/?tab=map', priority: '0.9', freq: 'daily' },
