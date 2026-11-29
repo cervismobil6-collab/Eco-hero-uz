@@ -68,6 +68,7 @@ import { VoucherVerifierPanel } from '../components/shop/VoucherVerifierPanel';
 import { GiftGateConfigEditor } from '../components/shop/GiftGateConfigEditor';
 import { HomePostsManagerPanel } from '../components/dashboard/HomePostsManagerPanel';
 import { DailyMissionsManagerPanel } from '../components/dashboard/DailyMissionsManagerPanel';
+import { TelegramBotCatalogHub } from '../components/dashboard/TelegramBotCatalogHub';
 import heroEcoForestImg from '../assets/images/hero_eco_forest_1795179384249.jpg';
 import realisticAvatarImg from '../assets/images/profile_avatar_realistic_1795605008121.jpg';
 import homeGiftLeavesImg from '../assets/images/home_gift_leaves_1795602395449.jpg';
@@ -1609,6 +1610,14 @@ export const AdminDashboardPage: React.FC = () => {
                     )}
                   </div>
                 </div>
+
+                {/* @BotFather Profile Sync, SEO Discovery & Top 20 Catalogs Hub */}
+                <TelegramBotCatalogHub
+                  apiFetch={apiFetch}
+                  showNotification={showNotification}
+                  botUsername={telegramStatusInfo?.botUsername}
+                  publicUrl={activeMiniAppUrl}
+                />
 
                 {/* Detected Bot Users & Ultra Persistence Backup/Restore */}
                 <div className="p-4 sm:p-5 bg-white dark:bg-[#061812] rounded-2xl border border-slate-200 dark:border-emerald-500/20 space-y-4">

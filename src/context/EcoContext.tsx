@@ -1383,7 +1383,7 @@ export const EcoProvider: React.FC<{ children: React.ReactNode }> = ({ children 
     }
     notificationTimerRef.current = window.setTimeout(() => {
       setNotification(null);
-    }, 4000);
+    }, 5500);
   }, []);
 
   const clearNotification = useCallback(() => setNotification(null), []);

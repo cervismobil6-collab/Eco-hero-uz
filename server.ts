@@ -21,6 +21,10 @@ import {
   validateEcoHerouzPostInput,
 } from './src/utils/telegramNews';
 import {
+  BOT_PROFILE_SEO_PACK,
+  TOP_20_BOT_CATALOGS,
+} from './src/data/botCatalogPack';
+import {
   centralDb,
   saveCentralDb,
   findOrCreateSchool,
@@ -18191,71 +18195,130 @@ async function handleTelegramUpdateSerialized(update: any) {
 let lastSyncedMenuUrl = '';
 let isWebhookMode = false;
 
-async function syncTelegramBotProfile(token: string, targetUrl?: string, forceProfileMeta = false) {
-  const urlToUse = targetUrl || APP_URL;
-  if (!token || !urlToUse) return;
-  if (isPrivateAiStudioOrLocalUrl(urlToUse)) {
-    console.log(`[Telegram Bot] Private/local URL (${urlToUse}) Menu Button uchun o'tkazib yuborildi.`);
-    return;
-  }
-  if (!forceProfileMeta && lastSyncedMenuUrl === urlToUse) return;
+async function callTelegramBotApiPost(token: string, method: string, body: Record<string, any>) {
   try {
-    const menuRes = await fetch(`https://api.telegram.org/bot${token}/setChatMenuButton`, {
+    const res = await fetch(`https://api.telegram.org/bot${token}/${method}`, {
       method: 'POST',
       headers: { 'Content-Type': 'application/json' },
-      body: JSON.stringify({
+      body: JSON.stringify(body),
+      signal: AbortSignal.timeout(10000),
+    });
+    const data: any = await res.json().catch(() => ({ ok: false }));
+    return { ok: Boolean(data?.ok), description: data?.description || '' };
+  } catch (err: any) {
+    return { ok: false, description: err?.message || 'Network error' };
+  }
+}
+
+async function syncTelegramBotProfile(token: string, targetUrl?: string, forceProfileMeta = false) {
+  const urlToUse = targetUrl || APP_URL;
+  if (!token) return { ok: false, results: {} as Record<string, any> };
+  const isPrivateUrl = !urlToUse || isPrivateAiStudioOrLocalUrl(urlToUse);
+  if (!forceProfileMeta && !isPrivateUrl && lastSyncedMenuUrl === urlToUse) {
+    return { ok: true, skipped: true, results: {} as Record<string, any> };
+  }
+
+  const results: Record<string, any> = {};
+  try {
+    if (!isPrivateUrl && urlToUse.startsWith('https://')) {
+      const menuRes = await callTelegramBotApiPost(token, 'setChatMenuButton', {
         menu_button: {
           type: 'web_app',
           text: '🌍 ECO HERO',
           web_app: { url: urlToUse },
         },
-      }),
-    });
-    const menuData: any = await menuRes.json().catch(() => ({}));
-    if (menuData?.ok) {
-      lastSyncedMenuUrl = urlToUse;
+      });
+      results.menuButton = menuRes;
+      if (menuRes.ok) {
+        lastSyncedMenuUrl = urlToUse;
+      }
+    } else {
+      results.menuButton = { ok: false, skipped: true, description: 'HTTPS public URL required for menu button' };
     }
-    await fetch(`https://api.telegram.org/bot${token}/setMyCommands`, {
-      method: 'POST',
-      headers: { 'Content-Type': 'application/json' },
-      body: JSON.stringify({
-        commands: [
-          { command: 'start', description: 'ECO HERO ilovasini ochish' },
-          { command: 'menu', description: 'Mini App menyusini ochish' },
-          { command: 'web', description: 'Veb / PWA ilovasiga kirish havolasi' },
-          { command: 'link', description: 'Veb-hisobni Telegramga ulash' },
-          { command: 'sync', description: 'Yagona xotira natijalarini sinxronlash' },
-          { command: 'profile', description: 'Mening profilim va kodim' },
-          { command: 'report', description: 'Ekologik muammo xabar qilish' },
-          { command: 'activity', description: 'Eko-faoliyat (foto/video) yuklash' },
-          { command: 'tasks', description: 'Vazifalarim' },
-          { command: 'rank', description: 'Maktablar va ishtirokchilar reytingi' },
-          { command: 'stats', description: 'Jonli statistika (maktab va o‘quvchilar)' },
-          { command: 'coins', description: "ECO COIN balansi va sovg'alar" },
-          { command: 'invite', description: "Do'stni taklif qilib bonus olish" },
-          { command: 'apply', description: 'Sardor / Eko-Elchi lavozimiga ariza' },
-          { command: 'help', description: "Barcha buyruqlar ro'yxati" },
-          { command: 'cancel', description: 'Joriy amalni bekor qilish' },
-        ],
-      }),
-    });
+
+    const cmdDefault = BOT_PROFILE_SEO_PACK.commands.map(c => ({
+      command: c.command,
+      description: c.description,
+    }));
+    const cmdRu = BOT_PROFILE_SEO_PACK.commands.map(c => ({
+      command: c.command,
+      description: c.descriptionRu || c.description,
+    }));
+    const cmdEn = BOT_PROFILE_SEO_PACK.commands.map(c => ({
+      command: c.command,
+      description: c.descriptionEn || c.description,
+    }));
+
+    results.commands = await callTelegramBotApiPost(token, 'setMyCommands', { commands: cmdDefault });
+    await callTelegramBotApiPost(token, 'setMyCommands', { commands: cmdDefault, language_code: 'uz' });
+    await callTelegramBotApiPost(token, 'setMyCommands', { commands: cmdRu, language_code: 'ru' });
+    await callTelegramBotApiPost(token, 'setMyCommands', { commands: cmdEn, language_code: 'en' });
+
     if (forceProfileMeta) {
-      await fetch(`https://api.telegram.org/bot${token}/setMyName`, {
-        method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({ name: "ECO HERO 🌿 O'zbekiston" }),
-      }).catch(() => {});
-      await fetch(`https://api.telegram.org/bot${token}/setMyShortDescription`, {
-        method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({
-          short_description: "🌿 O'zbekiston yoshlari ekologik harakati. Muammolarni xabar qiling, EcoCoin yig'ing!",
-        }),
-      }).catch(() => {});
+      results.name = await callTelegramBotApiPost(token, 'setMyName', {
+        name: BOT_PROFILE_SEO_PACK.name.default,
+      });
+      await callTelegramBotApiPost(token, 'setMyName', {
+        name: BOT_PROFILE_SEO_PACK.name.uz,
+        language_code: 'uz',
+      });
+      await callTelegramBotApiPost(token, 'setMyName', {
+        name: BOT_PROFILE_SEO_PACK.name.ru,
+        language_code: 'ru',
+      });
+      await callTelegramBotApiPost(token, 'setMyName', {
+        name: BOT_PROFILE_SEO_PACK.name.en,
+        language_code: 'en',
+      });
+
+      results.shortDescription = await callTelegramBotApiPost(token, 'setMyShortDescription', {
+        short_description: BOT_PROFILE_SEO_PACK.shortDescription.default.slice(0, 120),
+      });
+      await callTelegramBotApiPost(token, 'setMyShortDescription', {
+        short_description: BOT_PROFILE_SEO_PACK.shortDescription.uz.slice(0, 120),
+        language_code: 'uz',
+      });
+      await callTelegramBotApiPost(token, 'setMyShortDescription', {
+        short_description: BOT_PROFILE_SEO_PACK.shortDescription.ru.slice(0, 120),
+        language_code: 'ru',
+      });
+      await callTelegramBotApiPost(token, 'setMyShortDescription', {
+        short_description: BOT_PROFILE_SEO_PACK.shortDescription.en.slice(0, 120),
+        language_code: 'en',
+      });
+
+      results.description = await callTelegramBotApiPost(token, 'setMyDescription', {
+        description: BOT_PROFILE_SEO_PACK.description.default.slice(0, 512),
+      });
+      await callTelegramBotApiPost(token, 'setMyDescription', {
+        description: BOT_PROFILE_SEO_PACK.description.uz.slice(0, 512),
+        language_code: 'uz',
+      });
+      await callTelegramBotApiPost(token, 'setMyDescription', {
+        description: BOT_PROFILE_SEO_PACK.description.ru.slice(0, 512),
+        language_code: 'ru',
+      });
+      await callTelegramBotApiPost(token, 'setMyDescription', {
+        description: BOT_PROFILE_SEO_PACK.description.en.slice(0, 512),
+        language_code: 'en',
+      });
+
+      if (!centralDb.meta) {
+        centralDb.meta = { version: 2, updatedAt: new Date().toISOString() };
+      }
+      centralDb.meta.botProfileLastSyncedAt = new Date().toISOString();
+      saveCentralDb();
     }
-    console.log(`[Telegram Bot] Menu Button & Profil sinxronlandi -> ${urlToUse} (ok=${Boolean(menuData?.ok)})`);
-  } catch (err) {
+    console.log(
+      `[Telegram Bot] Profil sinxronlandi -> ${urlToUse || 'local'} (commands=${Boolean(results.commands?.ok)}, meta=${forceProfileMeta})`
+    );
+    return {
+      ok: Boolean(results.commands?.ok || results.menuButton?.ok || results.description?.ok),
+      results,
+    };
+  } catch (err: any) {
     console.error('[Telegram Bot] Profil sinxronlashda xatolik:', err);
+    return { ok: false, error: err?.message || 'Sync error', results };
   }
 }
 
@@ -18307,7 +18370,7 @@ async function startTelegramPolling(token: string) {
       activeBotUsername = meData.result.username;
       console.log(`[Telegram Bot] Ulandi: @${activeBotUsername}`);
     }
-    await syncTelegramBotProfile(token, APP_URL);
+    await syncTelegramBotProfile(token, APP_URL, !centralDb.meta?.botProfileLastSyncedAt);
   } catch {}
   if (instanceId !== currentPollingInstanceId || !isPollingActive || isWebhookMode) return;
 
@@ -18613,6 +18676,167 @@ app.get('/api/telegram/info', (_req, res) => {
     isTemporaryTunnel: APP_URL.includes('trycloudflare.com'),
     isProduction247: APP_URL.startsWith('https://') && !isPrivateAiStudioOrLocalUrl(APP_URL) && !APP_URL.includes('trycloudflare.com'),
   });
+});
+
+// Public Machine-Readable Bot & Mini App Catalog Metadata (for directories, crawlers & Telegram catalogs)
+function buildPublicBotCatalogPayload(req: express.Request) {
+  const origin = resolveSeoOrigin(req);
+  const cleanBot = String(activeBotUsername || BOT_PROFILE_SEO_PACK.defaultBotUsername).replace(/^@/, '');
+  return {
+    schema: 'ecohero.telegram-bot-catalog.v1',
+    name: BOT_PROFILE_SEO_PACK.name,
+    username: `@${cleanBot}`,
+    telegramUrl: `https://t.me/${cleanBot}`,
+    miniAppUrl: `https://t.me/${cleanBot}/app`,
+    webUrl: `${origin}/`,
+    shortDescription: BOT_PROFILE_SEO_PACK.shortDescription,
+    description: BOT_PROFILE_SEO_PACK.description,
+    commands: BOT_PROFILE_SEO_PACK.commands,
+    keywords: BOT_PROFILE_SEO_PACK.keywords,
+    category: BOT_PROFILE_SEO_PACK.category,
+    languages: ['uz', 'ru', 'en'],
+    country: 'UZ',
+    avatarUrl: `${origin}${BOT_PROFILE_SEO_PACK.avatarPath}`,
+    coverUrl: `${origin}${BOT_PROFILE_SEO_PACK.coverPath}`,
+    sitemapUrl: `${origin}/sitemap.xml`,
+    manifestUrl: `${origin}/manifest.json`,
+    officialChannel: 'https://t.me/Ecoheros_uz',
+    updatedAt: centralDb.meta?.botProfileLastSyncedAt || new Date().toISOString(),
+  };
+}
+
+app.get('/api/bot/catalog-metadata', (req, res) => {
+  res.setHeader('Cache-Control', 'public, max-age=300');
+  res.json(buildPublicBotCatalogPayload(req));
+});
+
+app.get('/.well-known/telegram-bot.json', (req, res) => {
+  res.setHeader('Cache-Control', 'public, max-age=300');
+  res.json(buildPublicBotCatalogPayload(req));
+});
+
+app.get('/api/telegram/catalog-pack', requireRoles('super_admin'), (req, res) => {
+  const origin = resolveSeoOrigin(req);
+  const cleanBot = String(activeBotUsername || BOT_PROFILE_SEO_PACK.defaultBotUsername).replace(/^@/, '');
+  res.json({
+    success: true,
+    botUsername: cleanBot,
+    publicUrl: origin,
+    botProfileLastSyncedAt: centralDb.meta?.botProfileLastSyncedAt || null,
+    catalogSubmissions: centralDb.meta?.botCatalogSubmissions || {},
+    catalogsCount: TOP_20_BOT_CATALOGS.length,
+    pack: BOT_PROFILE_SEO_PACK,
+  });
+});
+
+app.post('/api/telegram/sync-botfather-profile', requireRoles('super_admin'), async (req: AuthenticatedRequest, res) => {
+  try {
+    if (!activeBotToken) {
+      return res.status(400).json({ error: 'TELEGRAM_BOT_TOKEN serverda sozlanmagan' });
+    }
+    lastSyncedMenuUrl = '';
+    const syncOutcome = await syncTelegramBotProfile(activeBotToken, APP_URL, true);
+
+    addAuditLog({
+      actorUid: req.authUser.uid,
+      actorName: req.authUser.fullName,
+      actorRole: 'super_admin',
+      action: 'telegram_botfather_profile_synced',
+      targetCollection: 'telegram_bot',
+      targetId: activeBotUsername || 'Ecoheros_bot',
+      details: syncOutcome.results || {},
+    });
+
+    res.json({
+      success: Boolean(syncOutcome.ok),
+      botUsername: activeBotUsername,
+      syncedAt: centralDb.meta?.botProfileLastSyncedAt || new Date().toISOString(),
+      results: syncOutcome.results,
+      message: syncOutcome.ok
+        ? `@${activeBotUsername} tavsifi, qisqa matni (/setabouttext), /setdescription, /setcommands va nomi Telegramga muvaffaqiyatli saqlandi!`
+        : 'Telegram API bilan sinxronlashda qisman xatolik yuz berdi.',
+    });
+  } catch (err: any) {
+    res.status(500).json({ error: err?.message || 'BotFather sinxronlash xatosi' });
+  }
+});
+
+app.post('/api/telegram/catalog-status', requireRoles('super_admin'), (req: AuthenticatedRequest, res) => {
+  try {
+    const catalogId = String(req.body?.catalogId || '').trim();
+    const submitted = Boolean(req.body?.submitted);
+    const catalog = TOP_20_BOT_CATALOGS.find(c => c.id === catalogId);
+    if (!catalog) {
+      return res.status(404).json({ error: 'Katalog topilmadi' });
+    }
+    if (!centralDb.meta) {
+      centralDb.meta = { version: 2, updatedAt: new Date().toISOString() };
+    }
+    if (!centralDb.meta.botCatalogSubmissions) {
+      centralDb.meta.botCatalogSubmissions = {};
+    }
+    centralDb.meta.botCatalogSubmissions[catalogId] = {
+      submitted,
+      submittedAt: submitted ? new Date().toISOString() : undefined,
+      updatedBy: req.authUser.fullName,
+    };
+    saveCentralDb();
+    addAuditLog({
+      actorUid: req.authUser.uid,
+      actorName: req.authUser.fullName,
+      actorRole: 'super_admin',
+      action: submitted ? 'bot_catalog_marked_connected' : 'bot_catalog_unmarked',
+      targetCollection: 'bot_catalogs',
+      targetId: catalogId,
+      details: { catalogName: catalog.name, submitted },
+    });
+    res.json({
+      success: true,
+      catalogSubmissions: centralDb.meta.botCatalogSubmissions,
+    });
+  } catch (err: any) {
+    res.status(500).json({ error: err?.message || 'Katalog holatini saqlash xatosi' });
+  }
+});
+
+app.post('/api/seo/verify-discovery', requireRoles('super_admin'), async (req, res) => {
+  try {
+    const origin = resolveSeoOrigin(req);
+    const publicDir = path.join(process.cwd(), 'public');
+    const checks = {
+      hasIcon512: fs.existsSync(path.join(publicDir, 'icon-512.png')),
+      hasOgCover: fs.existsSync(path.join(publicDir, 'og-cover.jpg')),
+      hasManifest: fs.existsSync(path.join(publicDir, 'manifest.json')),
+      hasRobots: fs.existsSync(path.join(publicDir, 'robots.txt')),
+      hasSitemap: fs.existsSync(path.join(publicDir, 'sitemap.xml')),
+      sitemapUrl: `${origin}/sitemap.xml`,
+      catalogMetadataUrl: `${origin}/api/bot/catalog-metadata`,
+      wellKnownUrl: `${origin}/.well-known/telegram-bot.json`,
+      telegramLiveProfile: null as any,
+    };
+
+    if (activeBotToken) {
+      const [nameR, shortR, descR, cmdR] = await Promise.all([
+        fetch(`https://api.telegram.org/bot${activeBotToken}/getMyName`).then(r => r.json()).catch(() => null),
+        fetch(`https://api.telegram.org/bot${activeBotToken}/getMyShortDescription`).then(r => r.json()).catch(() => null),
+        fetch(`https://api.telegram.org/bot${activeBotToken}/getMyDescription`).then(r => r.json()).catch(() => null),
+        fetch(`https://api.telegram.org/bot${activeBotToken}/getMyCommands`).then(r => r.json()).catch(() => null),
+      ]);
+      checks.telegramLiveProfile = {
+        name: nameR?.result?.name || '',
+        shortDescription: shortR?.result?.short_description || '',
+        descriptionLength: String(descR?.result?.description || '').length,
+        commandsCount: Array.isArray(cmdR?.result) ? cmdR.result.length : 0,
+      };
+    }
+
+    res.json({
+      success: true,
+      checks,
+    });
+  } catch (err: any) {
+    res.status(500).json({ error: err?.message || 'SEO tekshirishda xatolik' });
+  }
 });
 
 // ==========================================
@@ -19471,11 +19695,17 @@ function injectRuntimeSeoHtml(html: string, req: express.Request): string {
   const origin = resolveSeoOrigin(req);
   const pageUrl = `${origin}/`;
   const ogImageUrl = `${origin}/og-cover.jpg`;
+  const iconUrl = `${origin}/icon-512.png`;
   let out = html
     .replace(/<meta property="og:image" content="[^"]*"\s*\/?>/i, `<meta property="og:image" content="${ogImageUrl}" />`)
-    .replace(/<meta name="twitter:image" content="[^"]*"\s*\/?>/i, `<meta name="twitter:image" content="${ogImageUrl}" />`);
+    .replace(/<meta name="twitter:image" content="[^"]*"\s*\/?>/i, `<meta name="twitter:image" content="${ogImageUrl}" />`)
+    .replace(/"logo":\s*"\/icon-512\.png"/g, `"logo": "${iconUrl}"`)
+    .replace(/"target":\s*"\/\?q=\{search_term_string\}"/g, `"target": "${origin}/?q={search_term_string}"`);
 
-  const extraTags: string[] = [`<meta property="og:url" content="${pageUrl}" />`];
+  const extraTags: string[] = [
+    `<meta property="og:url" content="${pageUrl}" />`,
+    `<link rel="alternate" type="application/json" title="Telegram Bot Catalog Metadata" href="${origin}/api/bot/catalog-metadata" />`,
+  ];
   if (/<link rel="canonical"/i.test(out)) {
     out = out.replace(/<link rel="canonical" href="[^"]*"\s*\/?>/i, `<link rel="canonical" href="${pageUrl}" />`);
   } else {
@@ -19591,22 +19821,43 @@ async function startServer() {
     const origin = resolveSeoOrigin(req);
     res
       .type('text/plain; charset=utf-8')
-      .send(`User-agent: *\nAllow: /\nDisallow: /api/\n\nSitemap: ${origin}/sitemap.xml\n`);
+      .send(
+        `User-agent: *\nAllow: /\nAllow: /api/bot/catalog-metadata\nAllow: /.well-known/telegram-bot.json\nDisallow: /api/\n\nSitemap: ${origin}/sitemap.xml\n`
+      );
   });
 
   app.get('/sitemap.xml', (req, res) => {
     const origin = resolveSeoOrigin(req);
     const today = new Date().toISOString().split('T')[0];
+    const routes = [
+      { path: '/', priority: '1.0', freq: 'daily' },
+      { path: '/?tab=missions', priority: '0.9', freq: 'daily' },
+      { path: '/?tab=eco_bilim', priority: '0.9', freq: 'daily' },
+      { path: '/?tab=map', priority: '0.9', freq: 'daily' },
+      { path: '/?tab=shop', priority: '0.8', freq: 'daily' },
+      { path: '/?tab=championship', priority: '0.8', freq: 'daily' },
+      { path: '/?tab=rating', priority: '0.8', freq: 'daily' },
+      { path: '/?tab=school', priority: '0.8', freq: 'weekly' },
+      { path: '/?tab=media', priority: '0.8', freq: 'daily' },
+      { path: '/?tab=referral', priority: '0.7', freq: 'weekly' },
+      { path: '/?tab=partners', priority: '0.7', freq: 'weekly' },
+      { path: '/api/bot/catalog-metadata', priority: '0.7', freq: 'weekly' },
+    ];
     res.type('application/xml; charset=utf-8').send(
       `<?xml version="1.0" encoding="UTF-8"?>\n` +
         `<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n` +
-        `  <url>\n` +
-        `    <loc>${origin}/</loc>\n` +
-        `    <lastmod>${today}</lastmod>\n` +
-        `    <changefreq>daily</changefreq>\n` +
-        `    <priority>1.0</priority>\n` +
-        `  </url>\n` +
-        `</urlset>\n`
+        routes
+          .map(
+            r =>
+              `  <url>\n` +
+              `    <loc>${origin}${r.path}</loc>\n` +
+              `    <lastmod>${today}</lastmod>\n` +
+              `    <changefreq>${r.freq}</changefreq>\n` +
+              `    <priority>${r.priority}</priority>\n` +
+              `  </url>`
+          )
+          .join('\n') +
+        `\n</urlset>\n`
     );
   });
 

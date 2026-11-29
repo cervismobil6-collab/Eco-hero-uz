@@ -64,10 +64,10 @@
         } catch (e) {}
       })();
     </script>
-    <title>ECO HERO - O'zbekiston Yoshlari Ekologik Ekotizimi</title>
-    <meta name="description" content="Maktab o'quvchilari uchun sun'iy intellektga asoslangan ekologik platforma: muammolar xaritasi, ekomukofotlar, AI tahlil va eko-maktablar tarmog'i." />
+    <title>ECO HERO – O'zbekiston Ekologiya & EcoCoin Platformasi</title>
+    <meta name="description" content="O'zbekiston yoshlari ekologik harakati: missiyalar, EcoCoin mukofotlari, muammolar xaritasi, Eco Bilim testlari va maktablar chempionati." />
     <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1" />
-    <meta name="keywords" content="ECO HERO, EcoHero O'zbekiston, ekologiya, ekomaktab, ekologik muammolar xaritasi, ECO COIN, daraxt ekish, yashil O'zbekiston" />
+    <meta name="keywords" content="ECO HERO, EcoHero Uzbekistan, Ecoheros_bot, ekologiya, ekomaktab, ekologik muammolar xaritasi, EcoCoin, Eco Bozor, Eco Bilim, daraxt ekish, yashil O'zbekiston" />
     <meta name="author" content="ECO HERO O'zbekiston" />
     <meta name="theme-color" content="#012809" />
     <meta name="mobile-web-app-capable" content="yes" />
@@ -79,30 +79,82 @@
     <link rel="manifest" href="/manifest.json" />
     <meta property="og:type" content="website" />
     <meta property="og:locale" content="uz_UZ" />
+    <meta property="og:locale:alternate" content="ru_RU" />
+    <meta property="og:locale:alternate" content="en_US" />
     <meta property="og:site_name" content="ECO HERO" />
-    <meta property="og:title" content="ECO HERO - O'zbekiston Yoshlari Ekologik Ekotizimi" />
-    <meta property="og:description" content="Maktab o'quvchilari uchun sun'iy intellektga asoslangan ekologik platforma: muammolar xaritasi, ekomukofotlar, AI tahlil va eko-maktablar tarmog'i." />
+    <meta property="og:title" content="ECO HERO – O'zbekiston Ekologiya & EcoCoin Platformasi" />
+    <meta property="og:description" content="O'zbekiston yoshlari ekologik harakati: missiyalar, EcoCoin mukofotlari, muammolar xaritasi, Eco Bilim testlari va maktablar chempionati." />
     <meta property="og:image" content="/og-cover.jpg" />
+    <meta property="og:image:type" content="image/jpeg" />
+    <meta property="og:image:width" content="1280" />
+    <meta property="og:image:height" content="720" />
     <meta property="og:image:alt" content="ECO HERO - O'zbekiston Yoshlari Ekologik Ekotizimi" />
+    <meta name="telegram:channel" content="@Ecoheros_uz" />
     <meta name="twitter:card" content="summary_large_image" />
-    <meta name="twitter:title" content="ECO HERO - O'zbekiston Yoshlari Ekologik Ekotizimi" />
-    <meta name="twitter:description" content="Maktab o'quvchilari uchun sun'iy intellektga asoslangan ekologik platforma: muammolar xaritasi, ekomukofotlar, AI tahlil va eko-maktablar tarmog'i." />
+    <meta name="twitter:title" content="ECO HERO – O'zbekiston Ekologiya & EcoCoin Platformasi" />
+    <meta name="twitter:description" content="O'zbekiston yoshlari ekologik harakati: missiyalar, EcoCoin mukofotlari, muammolar xaritasi, Eco Bilim testlari va maktablar chempionati." />
     <meta name="twitter:image" content="/og-cover.jpg" />
     <script type="application/ld+json">
       {
         "@context": "https://schema.org",
-        "@type": "WebApplication",
-        "name": "ECO HERO - O'zbekiston Yoshlari Ekologik Ekotizimi",
-        "alternateName": "EcoHero Uzbekistan",
-        "applicationCategory": "EducationalApplication",
-        "operatingSystem": "All",
-        "inLanguage": "uz",
-        "description": "Maktab o'quvchilari uchun sun'iy intellektga asoslangan ekologik platforma: muammolar xaritasi, ekomukofotlar, AI tahlil va eko-maktablar tarmog'i.",
-        "offers": {
-          "@type": "Offer",
-          "price": "0",
-          "priceCurrency": "UZS"
-        }
+        "@graph": [
+          {
+            "@type": "Organization",
+            "name": "ECO HERO O'zbekiston",
+            "alternateName": ["EcoHero", "Ecoheros_bot"],
+            "sameAs": [
+              "https://t.me/Ecoheros_bot",
+              "https://t.me/Ecoheros_uz"
+            ],
+            "logo": "/icon-512.png"
+          },
+          {
+            "@type": "WebSite",
+            "name": "ECO HERO",
+            "alternateName": "EcoHero Uzbekistan",
+            "inLanguage": ["uz", "ru", "en"],
+            "potentialAction": {
+              "@type": "SearchAction",
+              "target": "/?q={search_term_string}",
+              "query-input": "required name=search_term_string"
+            }
+          },
+          {
+            "@type": "WebApplication",
+            "name": "ECO HERO – O'zbekiston Ekologiya & EcoCoin Platformasi",
+            "alternateName": "EcoHero Uzbekistan Telegram Mini App",
+            "applicationCategory": "EducationalApplication",
+            "operatingSystem": "All",
+            "inLanguage": "uz",
+            "description": "O'zbekiston yoshlari ekologik harakati: missiyalar, EcoCoin mukofotlari, muammolar xaritasi, Eco Bilim testlari va maktablar chempionati.",
+            "offers": {
+              "@type": "Offer",
+              "price": "0",
+              "priceCurrency": "UZS"
+            }
+          },
+          {
+            "@type": "FAQPage",
+            "mainEntity": [
+              {
+                "@type": "Question",
+                "name": "ECO HERO Telegram boti (@Ecoheros_bot) nima?",
+                "acceptedAnswer": {
+                  "@type": "Answer",
+                  "text": "ECO HERO (@Ecoheros_bot) — O'zbekiston yoshlari va maktablari uchun ekologik missiyalar, muammolar xaritasi, Eco Bilim viktorinalari va EcoCoin mukofotlarini birlashtiruvchi rasmiy Telegram Mini App va veb platforma."
+                }
+              },
+              {
+                "@type": "Question",
+                "name": "ECO HERO platformasida EcoCoin qanday ishlab topiladi?",
+                "acceptedAnswer": {
+                  "@type": "Answer",
+                  "text": "Daraxt ekish, hududni tozalash, chiqindilarni saralash missiyalari, Eco Bilim testlari, do'stlarni taklif qilish va Telegram kanal obunasi orqali EcoCoin yig'ish va Eco Bozor'dan sovg'alar olish mumkin."
+                }
+              }
+            ]
+          }
+        ]
       }
     </script>
     <link rel="preconnect" href="https://fonts.googleapis.com" />

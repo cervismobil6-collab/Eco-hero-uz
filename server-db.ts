@@ -139,6 +139,11 @@ export interface UnifiedDatabase {
     updatedAt: string;
     lastTelegramUpdateId?: number;
     purgedDemoDataV2?: boolean;
+    botProfileLastSyncedAt?: string;
+    botCatalogSubmissions?: Record<
+      string,
+      { submitted: boolean; submittedAt?: string; updatedBy?: string; note?: string }
+    >;
   };
 }
 

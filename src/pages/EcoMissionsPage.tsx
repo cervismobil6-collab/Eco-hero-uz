@@ -348,8 +348,9 @@ export const EcoMissionsPage: React.FC<EcoMissionsPageProps> = ({ mode = 'missio
   const [reviewNotes, setReviewNotes] = useState<Record<string, string>>({});
   const [reviewingSubId, setReviewingSubId] = useState<string | null>(null);
 
-  // Channel subscription inline errors & click tracking
+  // Channel & referral inline errors & click tracking
   const [channelErrors, setChannelErrors] = useState<Record<string, string>>({});
+  const [referralErrors, setReferralErrors] = useState<Record<string, string>>({});
   const [visitedChannels, setVisitedChannels] = useState<Record<string, boolean>>({});
 
   const getMissionChannelHref = (mission: EcoMission): string => {
@@ -981,6 +982,11 @@ export const EcoMissionsPage: React.FC<EcoMissionsPageProps> = ({ mode = 'missio
 
   const handleReferralVerify = async (mission: EcoMission) => {
     setSubmittingMissionId(mission.id);
+    setReferralErrors(prev => {
+      const next = { ...prev };
+      delete next[mission.id];
+      return next;
+    });
     try {
       const res = await submitMission(mission.id, {});
       if (res.success) {
@@ -991,8 +997,10 @@ export const EcoMissionsPage: React.FC<EcoMissionsPageProps> = ({ mode = 'missio
           'success'
         );
       } else {
+        const errMsg = res.error || 'Takliflar soni hali yetarli emas.';
+        setReferralErrors(prev => ({ ...prev, [mission.id]: errMsg }));
         triggerHaptic('warning');
-        showNotification(res.error || 'Takliflar soni hali yetarli emas.', 'warning');
+        showNotification(errMsg, 'warning');
       }
     } finally {
       setSubmittingMissionId(null);
@@ -1417,6 +1425,7 @@ export const EcoMissionsPage: React.FC<EcoMissionsPageProps> = ({ mode = 'missio
               const channelHref =
                 mission.type === 'channel_subscribe' ? getMissionChannelHref(mission) : '';
               const channelErr = channelErrors[mission.id];
+              const referralErr = referralErrors[mission.id];
               const hasVisited = Boolean(visitedChannels[mission.id]);
               const botCheck = botAdminCheckResult[mission.id];
               const targetRefs = Math.max(1, Number(mission.targetReferrals || 10));
@@ -1429,8 +1438,8 @@ export const EcoMissionsPage: React.FC<EcoMissionsPageProps> = ({ mode = 'missio
                   ? `${qCount} savol`
                   : mission.type === 'referral_invite'
                   ? `${targetRefs} ta do‘st`
-                  : mission.type === 'custom_task' && mission.ecoSubcategory
-                  ? resolveEcoSubcategoryLabel(mission.ecoSubcategory)
+                  : mission.type === 'custom_task'
+                  ? mission.durationLabel || 'Rasm / Video'
                   : mission.durationLabel || (mission.type === 'channel_subscribe' ? '1 daqiqa' : '3 kun');
 
               return (
@@ -1585,9 +1594,17 @@ export const EcoMissionsPage: React.FC<EcoMissionsPageProps> = ({ mode = 'missio
                         </div>
                       )}
 
+                      {referralErr && (
+                        <div className="px-2.5 py-2 rounded-xl bg-amber-500/12 border border-amber-400/35 text-amber-700 dark:text-amber-200 text-[11px] font-semibold leading-snug flex items-start gap-1.5">
+                          <AlertTriangle className="w-3.5 h-3.5 text-amber-400 shrink-0 mt-0.5" />
+                          <span>{referralErr}</span>
+                        </div>
+                      )}
+
                       {channelErr && (
-                        <div className="text-[10px] text-rose-400 font-semibold leading-snug">
-                          {channelErr}
+                        <div className="px-2.5 py-2 rounded-xl bg-rose-500/12 border border-rose-400/35 text-rose-700 dark:text-rose-200 text-[11px] font-semibold leading-snug flex items-start gap-1.5">
+                          <AlertTriangle className="w-3.5 h-3.5 text-rose-400 shrink-0 mt-0.5" />
+                          <span>{channelErr}</span>
                         </div>
                       )}
 

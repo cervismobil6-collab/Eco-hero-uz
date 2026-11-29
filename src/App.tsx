@@ -340,27 +340,33 @@ const AppContent: React.FC = () => {
 
       {/* Toast Notification */}
       {notification && (
-        <div className="fixed top-20 right-4 z-50 max-w-sm w-[calc(100%-2rem)] animate-bounce">
+        <div
+          role="alert"
+          aria-live="polite"
+          className="fixed top-[116px] sm:top-[112px] left-1/2 -translate-x-1/2 sm:left-auto sm:translate-x-0 sm:right-5 z-[220] w-[calc(100%-1.5rem)] max-w-md pointer-events-none"
+        >
           <div
-            className={`p-4 rounded-2xl shadow-xl flex items-center justify-between gap-3 text-xs font-semibold ${
+            className={`pointer-events-auto px-3.5 py-3 rounded-2xl shadow-2xl border backdrop-blur-md flex items-start justify-between gap-2.5 text-xs sm:text-[13px] font-semibold leading-snug ${
               notification.type === 'success'
-                ? 'bg-emerald-600 text-white'
+                ? 'bg-emerald-600/95 border-emerald-300/40 text-white shadow-emerald-950/40'
                 : notification.type === 'warning'
-                ? 'bg-amber-600 text-white'
-                : 'bg-slate-800 text-white'
+                ? 'bg-amber-600/95 border-amber-300/45 text-white shadow-amber-950/40'
+                : 'bg-slate-800/95 border-slate-600/60 text-white shadow-black/40'
             }`}
           >
-            <div className="flex items-center gap-2">
+            <div className="flex items-start gap-2.5 min-w-0">
               {notification.type === 'success' ? (
-                <CheckCircle2 className="w-5 h-5 shrink-0" />
+                <CheckCircle2 className="w-4 h-4 sm:w-5 sm:h-5 shrink-0 mt-0.5" />
               ) : (
-                <AlertTriangle className="w-5 h-5 shrink-0" />
+                <AlertTriangle className="w-4 h-4 sm:w-5 sm:h-5 shrink-0 mt-0.5" />
               )}
-              <span>{notification.message}</span>
+              <span className="break-words">{notification.message}</span>
             </div>
             <button
+              type="button"
+              aria-label="Xabarni yopish"
               onClick={clearNotification}
-              className="p-1 hover:bg-white/20 rounded-lg cursor-pointer"
+              className="p-1 hover:bg-white/20 rounded-lg cursor-pointer shrink-0 -mr-0.5"
             >
               <X className="w-4 h-4" />
             </button>
