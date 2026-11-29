@@ -71,6 +71,8 @@ export const TelegramBotCatalogHub: React.FC<TelegramBotCatalogHubProps> = ({
 
   const [syncingBotFather, setSyncingBotFather] = useState(false);
   const [syncResults, setSyncResults] = useState<Record<string, { ok?: boolean; skipped?: boolean; description?: string }> | null>(null);
+  const [indexNowLastPingAt, setIndexNowLastPingAt] = useState<string | null>(null);
+  const [indexNowResults, setIndexNowResults] = useState<Record<string, any> | null>(null);
 
   const [verifyingSeo, setVerifyingSeo] = useState(false);
   const [seoChecks, setSeoChecks] = useState<SeoChecksResponse | null>(null);
@@ -94,6 +96,9 @@ export const TelegramBotCatalogHub: React.FC<TelegramBotCatalogHubProps> = ({
         if (data.botUsername) setBotUsername(String(data.botUsername).replace(/^@/, ''));
         if (data.publicUrl) setPublicUrl(String(data.publicUrl));
         setLastSyncedAt(data.botProfileLastSyncedAt || null);
+        if (data.botProfileResults) setSyncResults(data.botProfileResults);
+        setIndexNowLastPingAt(data.indexNowLastPingAt || null);
+        if (data.indexNowResults) setIndexNowResults(data.indexNowResults);
         setCatalogSubmissions(data.catalogSubmissions || {});
       }
     } catch {
@@ -133,19 +138,26 @@ export const TelegramBotCatalogHub: React.FC<TelegramBotCatalogHubProps> = ({
   const handleSyncBotFatherProfile = async () => {
     setSyncingBotFather(true);
     try {
-      const res = await apiFetch('/api/telegram/sync-botfather-profile', { method: 'POST' });
+      const res = await apiFetch('/api/telegram/auto-setup-all', { method: 'POST' });
       const data = await res.json();
-      if (data?.results) {
-        setSyncResults(data.results);
+      if (data?.botSync?.results) {
+        setSyncResults(data.botSync.results);
+      }
+      if (data?.discovery?.results) {
+        setIndexNowResults(data.discovery.results);
+        setIndexNowLastPingAt(new Date().toISOString());
+      }
+      if (data?.catalogSubmissions) {
+        setCatalogSubmissions(data.catalogSubmissions);
       }
       if (res.ok && data?.success) {
         setLastSyncedAt(data.syncedAt || new Date().toISOString());
         showNotification(
-          data.message || 'Telegram Bot API bilan muvaffaqiyatli sinxronlandi!',
+          'Telegram Bot API profili, buyruqlar va qidiruv IndexNow pinglari avtomatik bajarildi!',
           'success'
         );
       } else {
-        showNotification(data?.error || data?.message || 'Telegram sinxronlashda xatolik', 'warning');
+        showNotification(data?.error || data?.botSync?.error || 'Avto-sozlashda qisman xatolik', 'warning');
       }
     } catch (err: any) {
       showNotification(err?.message || 'Tarmoq xatosi', 'warning');
@@ -326,8 +338,8 @@ export const TelegramBotCatalogHub: React.FC<TelegramBotCatalogHubProps> = ({
             <RefreshCw className={`w-4 h-4 ${syncingBotFather ? 'animate-spin' : ''}`} />
             <span>
               {syncingBotFather
-                ? 'Telegram Bot API ga yuborilmoqda...'
-                : 'Telegram Bot API ga hoziroq saqlash (/setname, /setabouttext, /setdescription, /setcommands)'}
+                ? 'Telegram API + IndexNow ishlamoqda...'
+                : 'Hammasini Avtomatik Bajarish (Telegram API + Yandex/Bing IndexNow)'}
             </span>
           </button>
 
@@ -364,6 +376,34 @@ export const TelegramBotCatalogHub: React.FC<TelegramBotCatalogHubProps> = ({
                   </div>
                 );
               })}
+            </div>
+          )}
+
+          {indexNowLastPingAt && indexNowResults && (
+            <div className="p-2.5 rounded-xl bg-slate-50 dark:bg-[#040D0A] border border-slate-200 dark:border-emerald-500/20 text-[11px] flex flex-wrap items-center gap-2">
+              <span className="font-bold text-slate-500">IndexNow Ping:</span>
+              {indexNowResults.bing_webmaster && (
+                <span
+                  className={`px-2 py-0.5 rounded-md font-bold ${
+                    indexNowResults.bing_webmaster.ok
+                      ? 'bg-emerald-500/15 text-emerald-500'
+                      : 'bg-amber-500/15 text-amber-500'
+                  }`}
+                >
+                  Bing/Copilot {indexNowResults.bing_webmaster.ok ? `OK (${indexNowResults.bing_webmaster.status})` : 'Kutilmoqda'}
+                </span>
+              )}
+              {indexNowResults.yandex_webmaster && (
+                <span
+                  className={`px-2 py-0.5 rounded-md font-bold ${
+                    indexNowResults.yandex_webmaster.ok
+                      ? 'bg-emerald-500/15 text-emerald-500'
+                      : 'bg-amber-500/15 text-amber-500'
+                  }`}
+                >
+                  Yandex {indexNowResults.yandex_webmaster.ok ? `OK (${indexNowResults.yandex_webmaster.status})` : 'Kutilmoqda'}
+                </span>
+              )}
             </div>
           )}
         </div>
@@ -423,6 +463,14 @@ export const TelegramBotCatalogHub: React.FC<TelegramBotCatalogHubProps> = ({
               {cleanOrigin && (
                 <>
                   <a
+                    href={`${cleanOrigin}/bot`}
+                    target="_blank"
+                    rel="noreferrer"
+                    className="px-2 py-1 rounded-md bg-emerald-500/10 text-emerald-600 dark:text-emerald-300 border border-emerald-500/20 hover:underline"
+                  >
+                    /bot
+                  </a>
+                  <a
                     href={`${cleanOrigin}/sitemap.xml`}
                     target="_blank"
                     rel="noreferrer"
@@ -437,6 +485,14 @@ export const TelegramBotCatalogHub: React.FC<TelegramBotCatalogHubProps> = ({
                     className="px-2 py-1 rounded-md bg-emerald-500/10 text-emerald-600 dark:text-emerald-300 border border-emerald-500/20 hover:underline"
                   >
                     /robots.txt
+                  </a>
+                  <a
+                    href={`${cleanOrigin}/opensearch.xml`}
+                    target="_blank"
+                    rel="noreferrer"
+                    className="px-2 py-1 rounded-md bg-emerald-500/10 text-emerald-600 dark:text-emerald-300 border border-emerald-500/20 hover:underline"
+                  >
+                    /opensearch.xml
                   </a>
                   <a
                     href={`${cleanOrigin}/.well-known/telegram-bot.json`}

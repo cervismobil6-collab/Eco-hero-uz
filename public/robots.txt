@@ -1,5 +1,9 @@
 User-agent: *
 Allow: /
+Allow: /bot
+Allow: /opensearch.xml
 Allow: /api/bot/catalog-metadata
 Allow: /.well-known/telegram-bot.json
 Disallow: /api/
+
+Sitemap: /sitemap.xml

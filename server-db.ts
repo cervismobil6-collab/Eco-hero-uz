@@ -140,6 +140,10 @@ export interface UnifiedDatabase {
     lastTelegramUpdateId?: number;
     purgedDemoDataV2?: boolean;
     botProfileLastSyncedAt?: string;
+    botProfilePackVersion?: string;
+    botProfileLastResults?: Record<string, any>;
+    indexNowLastPingAt?: string;
+    indexNowResults?: Record<string, any>;
     botCatalogSubmissions?: Record<
       string,
       { submitted: boolean; submittedAt?: string; updatedBy?: string; note?: string }

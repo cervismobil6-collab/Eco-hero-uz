@@ -337,12 +337,16 @@ app.use((req, _res, next) => {
       const origin = `https://${host}`;
       if (
         !isPrivateAiStudioOrLocalUrl(origin) &&
-        !origin.includes('trycloudflare.com') &&
-        APP_URL !== origin
+        !origin.includes('trycloudflare.com')
       ) {
-        APP_URL = origin;
-        if (activeBotToken && process.env.DISABLE_BOT_LISTENER !== 'true') {
-          syncTelegramBotProfile(activeBotToken, origin).catch(() => {});
+        const originChanged = APP_URL !== origin;
+        if (originChanged) APP_URL = origin;
+        const needsPackSync = centralDb.meta?.botProfilePackVersion !== BOT_PROFILE_PACK_VERSION;
+        if ((originChanged || needsPackSync) && activeBotToken && process.env.DISABLE_BOT_LISTENER !== 'true') {
+          syncTelegramBotProfile(activeBotToken, origin, needsPackSync).catch(() => {});
+        }
+        if (!centralDb.meta?.indexNowLastPingAt) {
+          runAutomatedCatalogAndSearchDiscovery(origin).catch(() => {});
         }
       }
     }
@@ -18192,6 +18196,121 @@ async function handleTelegramUpdateSerialized(update: any) {
   }
 }
 
+const BOT_PROFILE_PACK_VERSION = '2026-11-29-catalog-v2';
+const INDEXNOW_KEY = 'ecohero2026uzbekistanindexnowkey';
+let lastAutoDiscoveryAt = 0;
+
+function escapeHtmlAttr(str: string): string {
+  return String(str || '')
+    .replace(/&/g, '&amp;')
+    .replace(/</g, '&lt;')
+    .replace(/>/g, '&gt;')
+    .replace(/"/g, '&quot;');
+}
+
+async function runAutomatedCatalogAndSearchDiscovery(originInput?: string) {
+  const origin = (originInput || APP_URL || '').replace(/\/+$/, '');
+  const now = Date.now();
+  if (now - lastAutoDiscoveryAt < 30000) {
+    return {
+      ok: Boolean(centralDb.meta?.indexNowResults),
+      skippedCooldown: true,
+      origin,
+      results: centralDb.meta?.indexNowResults || {},
+    };
+  }
+  lastAutoDiscoveryAt = now;
+
+  const isPublicHttps = origin.startsWith('https://') && !isPrivateAiStudioOrLocalUrl(origin) && !origin.includes('trycloudflare.com');
+  const results: Record<string, any> = {
+    origin,
+    isPublicHttps,
+  };
+
+  if (!isPublicHttps) {
+    results.indexNow = {
+      ok: false,
+      skipped: true,
+      reason: 'IndexNow ping uchun ochiq HTTPS domen kerak (deploy qilingan serverda avtomatik yuboriladi)',
+    };
+    return { ok: false, origin, results };
+  }
+
+  let host = '';
+  try {
+    host = new URL(origin).hostname;
+  } catch {
+    return { ok: false, origin, results };
+  }
+
+  const urlList = [
+    `${origin}/`,
+    `${origin}/bot`,
+    `${origin}/?tab=missions`,
+    `${origin}/?tab=eco_bilim`,
+    `${origin}/?tab=map`,
+    `${origin}/?tab=shop`,
+    `${origin}/?tab=championship`,
+    `${origin}/.well-known/telegram-bot.json`,
+  ];
+  const payload = {
+    host,
+    key: INDEXNOW_KEY,
+    keyLocation: `${origin}/${INDEXNOW_KEY}.txt`,
+    urlList,
+  };
+
+  const endpoints = [
+    { id: 'bing_webmaster', endpoint: 'https://api.indexnow.org/indexnow', label: 'IndexNow (Bing / Copilot / DuckDuckGo)' },
+    { id: 'yandex_webmaster', endpoint: 'https://yandex.com/indexnow', label: 'Yandex IndexNow' },
+  ];
+
+  for (const ep of endpoints) {
+    try {
+      const r = await fetch(ep.endpoint, {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json; charset=utf-8' },
+        body: JSON.stringify(payload),
+        signal: AbortSignal.timeout(8000),
+      });
+      const accepted = r.ok || r.status === 200 || r.status === 202;
+      results[ep.id] = {
+        ok: accepted,
+        status: r.status,
+        label: ep.label,
+      };
+      if (accepted) {
+        if (!centralDb.meta) centralDb.meta = { version: 2, updatedAt: new Date().toISOString() };
+        if (!centralDb.meta.botCatalogSubmissions) centralDb.meta.botCatalogSubmissions = {};
+        centralDb.meta.botCatalogSubmissions[ep.id] = {
+          submitted: true,
+          submittedAt: new Date().toISOString(),
+          updatedBy: 'Auto Discovery System',
+          note: `${ep.label} HTTP ${r.status}`,
+        };
+      }
+    } catch (err: any) {
+      results[ep.id] = {
+        ok: false,
+        status: 0,
+        label: ep.label,
+        error: err?.message || 'Network error',
+      };
+    }
+  }
+
+  if (!centralDb.meta) centralDb.meta = { version: 2, updatedAt: new Date().toISOString() };
+  centralDb.meta.indexNowLastPingAt = new Date().toISOString();
+  centralDb.meta.indexNowResults = results;
+  saveCentralDb();
+
+  return {
+    ok: Boolean(results.bing_webmaster?.ok || results.yandex_webmaster?.ok),
+    origin,
+    results,
+  };
+}
+
 let lastSyncedMenuUrl = '';
 let isWebhookMode = false;
 
@@ -18214,8 +18333,11 @@ async function syncTelegramBotProfile(token: string, targetUrl?: string, forcePr
   const urlToUse = targetUrl || APP_URL;
   if (!token) return { ok: false, results: {} as Record<string, any> };
   const isPrivateUrl = !urlToUse || isPrivateAiStudioOrLocalUrl(urlToUse);
-  if (!forceProfileMeta && !isPrivateUrl && lastSyncedMenuUrl === urlToUse) {
-    return { ok: true, skipped: true, results: {} as Record<string, any> };
+  const needsVersionSync = centralDb.meta?.botProfilePackVersion !== BOT_PROFILE_PACK_VERSION;
+  const shouldSyncMeta = forceProfileMeta || needsVersionSync;
+
+  if (!shouldSyncMeta && !isPrivateUrl && lastSyncedMenuUrl === urlToUse) {
+    return { ok: true, skipped: true, results: (centralDb.meta?.botProfileLastResults || {}) as Record<string, any> };
   }
 
   const results: Record<string, any> = {};
@@ -18254,7 +18376,7 @@ async function syncTelegramBotProfile(token: string, targetUrl?: string, forcePr
     await callTelegramBotApiPost(token, 'setMyCommands', { commands: cmdRu, language_code: 'ru' });
     await callTelegramBotApiPost(token, 'setMyCommands', { commands: cmdEn, language_code: 'en' });
 
-    if (forceProfileMeta) {
+    if (shouldSyncMeta) {
       results.name = await callTelegramBotApiPost(token, 'setMyName', {
         name: BOT_PROFILE_SEO_PACK.name.default,
       });
@@ -18307,10 +18429,14 @@ async function syncTelegramBotProfile(token: string, targetUrl?: string, forcePr
         centralDb.meta = { version: 2, updatedAt: new Date().toISOString() };
       }
       centralDb.meta.botProfileLastSyncedAt = new Date().toISOString();
+      centralDb.meta.botProfileLastResults = results;
+      if (results.commands?.ok || results.description?.ok || results.shortDescription?.ok) {
+        centralDb.meta.botProfilePackVersion = BOT_PROFILE_PACK_VERSION;
+      }
       saveCentralDb();
     }
     console.log(
-      `[Telegram Bot] Profil sinxronlandi -> ${urlToUse || 'local'} (commands=${Boolean(results.commands?.ok)}, meta=${forceProfileMeta})`
+      `[Telegram Bot] Profil sinxronlandi -> ${urlToUse || 'local'} (commands=${Boolean(results.commands?.ok)}, meta=${shouldSyncMeta})`
     );
     return {
       ok: Boolean(results.commands?.ok || results.menuButton?.ok || results.description?.ok),
@@ -18370,7 +18496,7 @@ async function startTelegramPolling(token: string) {
       activeBotUsername = meData.result.username;
       console.log(`[Telegram Bot] Ulandi: @${activeBotUsername}`);
     }
-    await syncTelegramBotProfile(token, APP_URL, !centralDb.meta?.botProfileLastSyncedAt);
+    await syncTelegramBotProfile(token, APP_URL, centralDb.meta?.botProfilePackVersion !== BOT_PROFILE_PACK_VERSION);
   } catch {}
   if (instanceId !== currentPollingInstanceId || !isPollingActive || isWebhookMode) return;
 
@@ -18601,6 +18727,10 @@ app.get('/api/telegram/status', (_req, res) => {
     totalSubscribers: live.botUsersCount,
     broadcastsCount: centralDb.broadcasts.length,
     recentBroadcasts: centralDb.broadcasts.slice(0, 5),
+    botProfileLastSyncedAt: centralDb.meta?.botProfileLastSyncedAt || null,
+    botProfilePackVersion: centralDb.meta?.botProfilePackVersion || null,
+    botProfileResults: centralDb.meta?.botProfileLastResults || null,
+    indexNowLastPingAt: centralDb.meta?.indexNowLastPingAt || null,
   });
 });
 
@@ -18722,7 +18852,12 @@ app.get('/api/telegram/catalog-pack', requireRoles('super_admin'), (req, res) =>
     success: true,
     botUsername: cleanBot,
     publicUrl: origin,
+    botShowcaseUrl: `${origin}/bot`,
     botProfileLastSyncedAt: centralDb.meta?.botProfileLastSyncedAt || null,
+    botProfilePackVersion: centralDb.meta?.botProfilePackVersion || null,
+    botProfileResults: centralDb.meta?.botProfileLastResults || null,
+    indexNowLastPingAt: centralDb.meta?.indexNowLastPingAt || null,
+    indexNowResults: centralDb.meta?.indexNowResults || null,
     catalogSubmissions: centralDb.meta?.botCatalogSubmissions || {},
     catalogsCount: TOP_20_BOT_CATALOGS.length,
     pack: BOT_PROFILE_SEO_PACK,
@@ -18836,6 +18971,68 @@ app.post('/api/seo/verify-discovery', requireRoles('super_admin'), async (req, r
     });
   } catch (err: any) {
     res.status(500).json({ error: err?.message || 'SEO tekshirishda xatolik' });
+  }
+});
+
+app.post('/api/telegram/auto-setup-all', requireRoles('super_admin'), async (req: AuthenticatedRequest, res) => {
+  try {
+    const origin = resolveSeoOrigin(req);
+    lastSyncedMenuUrl = '';
+    lastAutoDiscoveryAt = 0;
+
+    let botSync: any = {
+      ok: false,
+      results: {},
+      error: activeBotToken ? undefined : 'TELEGRAM_BOT_TOKEN serverda sozlanmagan',
+    };
+    if (activeBotToken) {
+      botSync = await syncTelegramBotProfile(activeBotToken, origin.startsWith('https://') ? origin : APP_URL, true);
+    }
+
+    const discovery = await runAutomatedCatalogAndSearchDiscovery(origin);
+
+    let telegramLiveProfile: any = null;
+    if (activeBotToken) {
+      const [nameR, shortR, descR, cmdR] = await Promise.all([
+        fetch(`https://api.telegram.org/bot${activeBotToken}/getMyName`).then(r => r.json()).catch(() => null),
+        fetch(`https://api.telegram.org/bot${activeBotToken}/getMyShortDescription`).then(r => r.json()).catch(() => null),
+        fetch(`https://api.telegram.org/bot${activeBotToken}/getMyDescription`).then(r => r.json()).catch(() => null),
+        fetch(`https://api.telegram.org/bot${activeBotToken}/getMyCommands`).then(r => r.json()).catch(() => null),
+      ]);
+      telegramLiveProfile = {
+        name: nameR?.result?.name || '',
+        shortDescription: shortR?.result?.short_description || '',
+        descriptionLength: String(descR?.result?.description || '').length,
+        commandsCount: Array.isArray(cmdR?.result) ? cmdR.result.length : 0,
+      };
+    }
+
+    addAuditLog({
+      actorUid: req.authUser.uid,
+      actorName: req.authUser.fullName,
+      actorRole: 'super_admin',
+      action: 'telegram_auto_setup_all',
+      targetCollection: 'telegram_bot',
+      targetId: activeBotUsername || 'Ecoheros_bot',
+      details: {
+        botSyncOk: Boolean(botSync.ok),
+        discoveryOk: Boolean(discovery.ok),
+        origin,
+      },
+    });
+
+    res.json({
+      success: Boolean(botSync.ok || discovery.ok),
+      botUsername: activeBotUsername,
+      origin,
+      syncedAt: centralDb.meta?.botProfileLastSyncedAt || new Date().toISOString(),
+      botSync,
+      discovery,
+      telegramLiveProfile,
+      catalogSubmissions: centralDb.meta?.botCatalogSubmissions || {},
+    });
+  } catch (err: any) {
+    res.status(500).json({ error: err?.message || 'Avto-sozlash xatosi' });
   }
 });
 
@@ -19817,12 +20014,116 @@ async function startServer() {
     process.env.FORCE_VITE_DEV !== 'true' &&
     (process.env.NODE_ENV === 'production' || fs.existsSync(distIndexPath));
 
+  app.get(`/${INDEXNOW_KEY}.txt`, (_req, res) => {
+    res.type('text/plain; charset=utf-8').send(INDEXNOW_KEY);
+  });
+
+  app.get('/opensearch.xml', (req, res) => {
+    const origin = resolveSeoOrigin(req);
+    res
+      .type('application/opensearchdescription+xml; charset=utf-8')
+      .send(
+        `<?xml version="1.0" encoding="UTF-8"?>\n` +
+          `<OpenSearchDescription xmlns="http://a9.com/-/spec/opensearch/1.1/">\n` +
+          `  <ShortName>ECO HERO</ShortName>\n` +
+          `  <Description>O'zbekiston ekologiya platformasi, missiyalar, EcoCoin va maktablar reytingi qidiruvi</Description>\n` +
+          `  <InputEncoding>UTF-8</InputEncoding>\n` +
+          `  <Image width="512" height="512" type="image/png">${origin}/icon-512.png</Image>\n` +
+          `  <Url type="text/html" template="${origin}/?q={searchTerms}" />\n` +
+          `</OpenSearchDescription>\n`
+      );
+  });
+
+  app.get('/bot', (req, res) => {
+    const origin = resolveSeoOrigin(req);
+    const cleanBot = String(activeBotUsername || BOT_PROFILE_SEO_PACK.defaultBotUsername).replace(/^@/, '');
+    const commandsHtml = BOT_PROFILE_SEO_PACK.commands
+      .map(
+        c =>
+          `<li><code>/${escapeHtmlAttr(c.command)}</code> — ${escapeHtmlAttr(c.description)} <span style="opacity:.7">(${escapeHtmlAttr(c.descriptionEn || '')})</span></li>`
+      )
+      .join('');
+    const html = `<!doctype html>
+<html lang="uz">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>ECO HERO (@${escapeHtmlAttr(cleanBot)}) – Rasmiy Telegram Bot &amp; Mini App</title>
+  <meta name="description" content="${escapeHtmlAttr(BOT_PROFILE_SEO_PACK.shortDescription.uz)}" />
+  <meta name="keywords" content="${escapeHtmlAttr(BOT_PROFILE_SEO_PACK.keywords.join(', '))}" />
+  <meta name="robots" content="index, follow" />
+  <link rel="canonical" href="${origin}/bot" />
+  <link rel="alternate" type="application/json" href="${origin}/api/bot/catalog-metadata" />
+  <meta property="og:type" content="website" />
+  <meta property="og:url" content="${origin}/bot" />
+  <meta property="og:title" content="ECO HERO (@${escapeHtmlAttr(cleanBot)}) – Telegram Bot &amp; Mini App" />
+  <meta property="og:description" content="${escapeHtmlAttr(BOT_PROFILE_SEO_PACK.shortDescription.uz)}" />
+  <meta property="og:image" content="${origin}/og-cover.jpg" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="ECO HERO (@${escapeHtmlAttr(cleanBot)})" />
+  <meta name="twitter:description" content="${escapeHtmlAttr(BOT_PROFILE_SEO_PACK.shortDescription.uz)}" />
+  <meta name="twitter:image" content="${origin}/og-cover.jpg" />
+  <script type="application/ld+json">${JSON.stringify({
+    '@context': 'https://schema.org',
+    '@type': 'SoftwareApplication',
+    name: BOT_PROFILE_SEO_PACK.name.uz,
+    alternateName: [`@${cleanBot}`, 'ECO HERO Uzbekistan', 'EcoHero'],
+    applicationCategory: 'EducationalApplication',
+    operatingSystem: 'Telegram, Android, iOS, Web',
+    url: `${origin}/bot`,
+    installUrl: `https://t.me/${cleanBot}`,
+    image: `${origin}/icon-512.png`,
+    description: BOT_PROFILE_SEO_PACK.description.uz,
+    offers: { '@type': 'Offer', price: '0', priceCurrency: 'UZS' },
+  })}</script>
+  <style>
+    body{margin:0;font-family:system-ui,-apple-system,sans-serif;background:#040D0A;color:#ecfdf5;line-height:1.6}
+    main{max-width:780px;margin:0 auto;padding:32px 18px}
+    .card{background:#061812;border:1px solid rgba(16,185,129,.25);border-radius:20px;padding:24px;margin-bottom:18px}
+    .row{display:flex;gap:16px;align-items:center;flex-wrap:wrap}
+    img.ava{width:84px;height:84px;border-radius:18px;border:1px solid rgba(16,185,129,.4)}
+    a.btn{display:inline-block;padding:12px 18px;border-radius:12px;font-weight:800;text-decoration:none;margin-right:8px;margin-top:8px}
+    .primary{background:#10b981;color:#04110b}
+    .ghost{background:#0a261c;color:#6ee7b7;border:1px solid rgba(16,185,129,.35)}
+    code{background:#042419;padding:2px 6px;border-radius:6px;color:#34d399}
+    ul{padding-left:18px}
+  </style>
+</head>
+<body>
+  <main>
+    <div class="card">
+      <div class="row">
+        <img class="ava" src="${origin}/icon-512.png" alt="ECO HERO Logo" />
+        <div>
+          <h1 style="margin:0 0 6px">${escapeHtmlAttr(BOT_PROFILE_SEO_PACK.name.uz)}</h1>
+          <p style="margin:0;color:#6ee7b7">@${escapeHtmlAttr(cleanBot)} · ${escapeHtmlAttr(BOT_PROFILE_SEO_PACK.category)}</p>
+        </div>
+      </div>
+      <p>${escapeHtmlAttr(BOT_PROFILE_SEO_PACK.shortDescription.uz)}</p>
+      <a class="btn primary" href="https://t.me/${escapeHtmlAttr(cleanBot)}">Telegramda ochish (@${escapeHtmlAttr(cleanBot)})</a>
+      <a class="btn ghost" href="https://t.me/${escapeHtmlAttr(cleanBot)}/app">Mini App ishga tushirish</a>
+      <a class="btn ghost" href="${origin}/">Veb versiya</a>
+    </div>
+    <div class="card">
+      <h2>Bot tavsifi</h2>
+      <p style="white-space:pre-line">${escapeHtmlAttr(BOT_PROFILE_SEO_PACK.description.uz)}</p>
+    </div>
+    <div class="card">
+      <h2>Buyruqlar ro‘yxati (/setcommands)</h2>
+      <ul>${commandsHtml}</ul>
+    </div>
+  </main>
+</body>
+</html>`;
+    res.type('text/html; charset=utf-8').send(html);
+  });
+
   app.get('/robots.txt', (req, res) => {
     const origin = resolveSeoOrigin(req);
     res
       .type('text/plain; charset=utf-8')
       .send(
-        `User-agent: *\nAllow: /\nAllow: /api/bot/catalog-metadata\nAllow: /.well-known/telegram-bot.json\nDisallow: /api/\n\nSitemap: ${origin}/sitemap.xml\n`
+        `User-agent: *\nAllow: /\nAllow: /bot\nAllow: /opensearch.xml\nAllow: /${INDEXNOW_KEY}.txt\nAllow: /api/bot/catalog-metadata\nAllow: /.well-known/telegram-bot.json\nDisallow: /api/\n\nSitemap: ${origin}/sitemap.xml\n`
       );
   });
 
@@ -19831,6 +20132,7 @@ async function startServer() {
     const today = new Date().toISOString().split('T')[0];
     const routes = [
       { path: '/', priority: '1.0', freq: 'daily' },
+      { path: '/bot', priority: '0.95', freq: 'daily' },
       { path: '/?tab=missions', priority: '0.9', freq: 'daily' },
       { path: '/?tab=eco_bilim', priority: '0.9', freq: 'daily' },
       { path: '/?tab=map', priority: '0.9', freq: 'daily' },
@@ -19841,6 +20143,8 @@ async function startServer() {
       { path: '/?tab=media', priority: '0.8', freq: 'daily' },
       { path: '/?tab=referral', priority: '0.7', freq: 'weekly' },
       { path: '/?tab=partners', priority: '0.7', freq: 'weekly' },
+      { path: '/opensearch.xml', priority: '0.6', freq: 'monthly' },
+      { path: '/.well-known/telegram-bot.json', priority: '0.8', freq: 'weekly' },
       { path: '/api/bot/catalog-metadata', priority: '0.7', freq: 'weekly' },
     ];
     res.type('application/xml; charset=utf-8').send(
