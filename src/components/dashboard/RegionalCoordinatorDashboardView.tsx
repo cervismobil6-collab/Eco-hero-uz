@@ -36,6 +36,7 @@ export const RegionalCoordinatorDashboardView: React.FC<RegionalCoordinatorDashb
     user,
     schools,
     reports,
+    missionSubmissions,
     registrationApplications,
     monthlyAwards,
     notifications,
@@ -411,6 +412,9 @@ export const RegionalCoordinatorDashboardView: React.FC<RegionalCoordinatorDashb
           region={targetRegion}
           districts={summary?.districts || []}
           reports={regionalReports}
+          missionSubmissions={missionSubmissions.filter(
+            s => !s.region || s.region.toLowerCase() === targetRegion.toLowerCase()
+          )}
           globalSearchQuery={globalSearchQuery}
           initialDistrictFilter={ecoControlDistrictFilter}
           onDispatchReport={handleDispatchWrapper}

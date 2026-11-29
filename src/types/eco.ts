@@ -1110,7 +1110,14 @@ export interface LiveMetrics {
   activeAmbassadors: number;
 }
 
-export type MissionType = 'quiz' | 'channel_subscribe' | 'custom_task';
+export type MissionType = 'quiz' | 'channel_subscribe' | 'custom_task' | 'referral_invite';
+
+export type EcoMissionSubcategory =
+  | 'tree_planting'
+  | 'area_cleanup'
+  | 'waste_sorting'
+  | 'eco_event'
+  | 'other';
 
 export interface QuizQuestionItem {
   id: string;
@@ -1195,6 +1202,8 @@ export interface EcoMission {
   explanation?: string;
   channelUsername?: string;
   channelUrl?: string;
+  targetReferrals?: number;
+  ecoSubcategory?: EcoMissionSubcategory | string;
   requiresProof?: boolean;
   proofType?: 'image' | 'video' | 'text' | 'any';
   difficulty?: 'easy' | 'medium' | 'hard';
@@ -1202,6 +1211,7 @@ export interface EcoMission {
   durationLabel?: string;
   imageUrl?: string;
   createdAt: string;
+  updatedAt?: string;
   createdByUid?: string;
   createdByName?: string;
 }
@@ -1213,10 +1223,14 @@ export interface MissionSubmission {
   missionType: MissionType;
   userId: string;
   userName: string;
+  userGrade?: string;
   schoolId?: string;
   schoolName?: string;
+  region?: string;
+  district?: string;
   proofText?: string;
   mediaUrl?: string;
+  mediaType?: 'image' | 'video';
   status: 'pending' | 'approved' | 'rejected';
   awardedCoins: number;
   aiCheck?: {
@@ -1479,6 +1493,7 @@ export type DistrictSectionId =
   | 'district_captains'
   | 'district_applications'
   | 'district_reports'
+  | 'district_missions'
   | 'district_ambassadors'
   | 'district_ratings'
   | 'district_rewards'

@@ -18,6 +18,7 @@ import { DistrictStudentsSection } from './district/DistrictStudentsSection';
 import { DistrictCaptainsSection } from './district/DistrictCaptainsSection';
 import { DistrictApplicationsSection } from './district/DistrictApplicationsSection';
 import { DistrictReportsSection } from './district/DistrictReportsSection';
+import { DistrictMissionReviewsSection } from './district/DistrictMissionReviewsSection';
 import { DistrictAmbassadorsSection } from './district/DistrictAmbassadorsSection';
 import { DistrictRatingsSection } from './district/DistrictRatingsSection';
 import { DistrictRewardsSection } from './district/DistrictRewardsSection';
@@ -42,6 +43,8 @@ export const DistrictCoordinatorDashboardView: React.FC<DistrictCoordinatorDashb
     ambassadors,
     reports,
     mediaSubmissions,
+    ecoMissions,
+    missionSubmissions,
     registrationApplications,
     monthlyAwards,
     broadcasts,
@@ -354,6 +357,22 @@ export const DistrictCoordinatorDashboardView: React.FC<DistrictCoordinatorDashb
           reports={districtReports}
           mediaSubmissions={districtMedia}
           schools={districtSchools}
+          globalSearchQuery={globalSearchQuery}
+          onRefresh={loadAll}
+        />
+      )}
+
+      {currentSection === 'district_missions' && (
+        <DistrictMissionReviewsSection
+          district={targetDistrict}
+          submissions={missionSubmissions.filter(s => {
+            const sameDistrict =
+              !s.district || s.district.toLowerCase() === targetDistrict.toLowerCase();
+            const sameRegion =
+              !s.region || !targetRegion || s.region.toLowerCase() === targetRegion.toLowerCase();
+            return sameDistrict && sameRegion;
+          })}
+          missions={ecoMissions}
           globalSearchQuery={globalSearchQuery}
           onRefresh={loadAll}
         />

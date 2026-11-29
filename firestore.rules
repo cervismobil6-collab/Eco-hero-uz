@@ -501,17 +501,22 @@ service cloud.firestore {
       return data.keys().hasAll(['id', 'type', 'title', 'rewardCoins', 'status']) &&
         data.keys().hasOnly([
           'id', 'type', 'title', 'description', 'rewardCoins', 'status', 'category',
+          'ecoSubcategory', 'targetReferrals', 'durationLabel', 'imageUrl',
           'questions', 'passingPercent', 'question', 'options', 'correctIndex',
           'explanation', 'channelUsername', 'channelUrl', 'requiresProof', 'proofType',
           'createdByUid', 'createdByName', 'createdAt', 'updatedAt'
         ]) &&
         isValidId(data.id) &&
-        data.type in ['quiz', 'channel_subscribe', 'custom_task'] &&
+        data.type in ['quiz', 'channel_subscribe', 'custom_task', 'referral_invite'] &&
         data.title is string && data.title.size() >= 1 && data.title.size() <= 200 &&
         (!('description' in data) || (data.description is string && data.description.size() <= 2000)) &&
         data.rewardCoins is number && data.rewardCoins >= 1 && data.rewardCoins <= 100000 &&
         data.status in ['active', 'paused'] &&
         (!('category' in data) || (data.category is string && data.category.size() <= 64)) &&
+        (!('ecoSubcategory' in data) || (data.ecoSubcategory is string && data.ecoSubcategory.size() <= 64)) &&
+        (!('targetReferrals' in data) || (data.targetReferrals is number && data.targetReferrals >= 1 && data.targetReferrals <= 5000)) &&
+        (!('durationLabel' in data) || (data.durationLabel is string && data.durationLabel.size() <= 64)) &&
+        (!('imageUrl' in data) || (data.imageUrl is string && data.imageUrl.size() <= 1024)) &&
         (!('questions' in data) || (data.questions is list && data.questions.size() <= 50)) &&
         (!('passingPercent' in data) || (data.passingPercent is number && data.passingPercent >= 10 && data.passingPercent <= 100)) &&
         (!('question' in data) || (data.question is string && data.question.size() <= 500)) &&
@@ -526,6 +531,36 @@ service cloud.firestore {
         (!('createdByName' in data) || (data.createdByName is string && data.createdByName.size() <= 150)) &&
         (!('createdAt' in data) || data.createdAt is timestamp || (data.createdAt is string && data.createdAt.size() <= 64)) &&
         (!('updatedAt' in data) || data.updatedAt is timestamp || (data.updatedAt is string && data.updatedAt.size() <= 64));
+    }
+
+    function isValidMissionSubmission(data) {
+      return data.keys().hasAll(['id', 'missionId', 'userId', 'status', 'awardedCoins', 'createdAt']) &&
+        data.keys().hasOnly([
+          'id', 'missionId', 'missionTitle', 'missionType', 'userId', 'userName', 'userGrade',
+          'schoolId', 'schoolName', 'region', 'district', 'proofText', 'mediaUrl', 'mediaType',
+          'status', 'awardedCoins', 'aiCheck', 'adminNote', 'reviewedBy', 'reviewedAt', 'createdAt'
+        ]) &&
+        isValidId(data.id) &&
+        isValidId(data.missionId) &&
+        isValidId(data.userId) &&
+        data.status in ['pending', 'approved', 'rejected'] &&
+        data.awardedCoins is number && data.awardedCoins >= 0 && data.awardedCoins <= 100000 &&
+        (!('missionTitle' in data) || (data.missionTitle is string && data.missionTitle.size() <= 200)) &&
+        (!('missionType' in data) || data.missionType in ['quiz', 'channel_subscribe', 'custom_task', 'referral_invite']) &&
+        (!('userName' in data) || (data.userName is string && data.userName.size() <= 150)) &&
+        (!('userGrade' in data) || (data.userGrade is string && data.userGrade.size() <= 32)) &&
+        (!('schoolId' in data) || (data.schoolId is string && data.schoolId.size() <= 128)) &&
+        (!('schoolName' in data) || (data.schoolName is string && data.schoolName.size() <= 200)) &&
+        (!('region' in data) || (data.region is string && data.region.size() <= 100)) &&
+        (!('district' in data) || (data.district is string && data.district.size() <= 100)) &&
+        (!('proofText' in data) || (data.proofText is string && data.proofText.size() <= 2000)) &&
+        (!('mediaUrl' in data) || (data.mediaUrl is string && data.mediaUrl.size() <= 1024)) &&
+        (!('mediaType' in data) || data.mediaType in ['image', 'video']) &&
+        (!('aiCheck' in data) || data.aiCheck is map) &&
+        (!('adminNote' in data) || (data.adminNote is string && data.adminNote.size() <= 1000)) &&
+        (!('reviewedBy' in data) || (data.reviewedBy is string && data.reviewedBy.size() <= 150)) &&
+        (!('reviewedAt' in data) || data.reviewedAt is timestamp || (data.reviewedAt is string && data.reviewedAt.size() <= 64)) &&
+        (data.createdAt is timestamp || (data.createdAt is string && data.createdAt.size() <= 64));
     }
 
     function isValidCatalogTombstone(data) {
@@ -1122,6 +1157,41 @@ service cloud.firestore {
         isModerator() ||
         (userDocExists() && getUserData().role == 'school_admin')
       );
+    }
+
+    match /mission_submissions/{submissionId} {
+      allow get: if isValidId(submissionId) && isSignedIn() && (
+        isSuperAdmin() ||
+        isModerator() ||
+        existing().userId == request.auth.uid ||
+        ('district' in existing() && isDistrictCoordinator(existing().district)) ||
+        ('region' in existing() && isRegionalCoordinator(existing().region)) ||
+        ('schoolId' in existing() && isSchoolAdmin(existing().schoolId))
+      );
+      allow list: if isSignedIn() && (
+        existing().userId == request.auth.uid ||
+        isBootstrappedAdmin() ||
+        ('district' in existing() && isDistrictCoordinator(existing().district)) ||
+        ('region' in existing() && isRegionalCoordinator(existing().region))
+      );
+      allow create: if isValidId(submissionId) && isSignedIn() && isValidMissionSubmission(incoming()) && (
+        isSuperAdmin() || (
+          incoming().userId == request.auth.uid &&
+          incoming().status == 'pending'
+        )
+      );
+      allow update: if isValidId(submissionId) && isSignedIn() && isValidMissionSubmission(incoming()) &&
+        incoming().id == existing().id &&
+        incoming().userId == existing().userId && (
+        isSuperAdmin() ||
+        isModerator() || (
+          existing().status == 'pending' &&
+          'district' in existing() &&
+          isDistrictCoordinator(existing().district) &&
+          incoming().diff(existing()).affectedKeys().hasOnly(['status', 'adminNote', 'reviewedBy', 'reviewedAt'])
+        )
+      );
+      allow delete: if isValidId(submissionId) && isSuperAdmin();
     }
 
     match /catalog_tombstones/{tombstoneId} {

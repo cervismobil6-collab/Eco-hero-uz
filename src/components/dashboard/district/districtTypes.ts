@@ -11,6 +11,7 @@ import {
   Megaphone,
   BarChart3,
   Settings,
+  Target,
 } from 'lucide-react';
 import { DistrictSectionId } from '../../../types/eco';
 
@@ -28,6 +29,7 @@ export const DISTRICT_MENU_ITEMS: DistrictMenuItemConfig[] = [
   { id: 'district_captains', label: 'Maktab sardorlari', shortLabel: 'Sardorlar', icon: ShieldCheck },
   { id: 'district_applications', label: 'Arizalar va tasdiqlash', shortLabel: 'Arizalar', icon: Inbox },
   { id: 'district_reports', label: 'Ekologik hisobotlar', shortLabel: 'Hisobotlar', icon: FileWarning },
+  { id: 'district_missions', label: 'Missiyalar tekshiruvi', shortLabel: 'Missiyalar', icon: Target },
   { id: 'district_ambassadors', label: 'Eco Elchilar', shortLabel: 'Elchilar', icon: Users },
   { id: 'district_ratings', label: 'Reyting va musobaqalar', shortLabel: 'Reyting', icon: Trophy },
   { id: 'district_rewards', label: 'Sovg‘alar boshqaruvi', shortLabel: 'Sovg‘alar', icon: Gift },

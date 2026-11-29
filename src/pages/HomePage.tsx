@@ -2,7 +2,11 @@ import React, { useEffect, useMemo, useRef, useState } from 'react';
 import {
   ArrowRight,
   Calendar,
+  CheckCircle2,
+  ChevronLeft,
   ChevronRight,
+  Clock,
+  Coins,
   Edit2,
   ExternalLink,
   Globe,
@@ -12,6 +16,7 @@ import {
   Plus,
   Send,
   Sprout,
+  Target,
   Trash2,
   Video,
   X,
@@ -28,7 +33,8 @@ import {
   resolveNewsTelegramPostUrl,
   validateEcoHerouzPostInput,
 } from '../utils/telegramNews';
-import { HomePost, HomePostCategory } from '../types/eco';
+import { resolveMissionBadgeMeta, resolveMissionPhoto } from '../utils/missionMedia';
+import { EcoMission, HomePost, HomePostCategory } from '../types/eco';
 import heroEcoForestImg from '../assets/images/hero_eco_forest_1795179384249.jpg';
 import earthEmblemImg from '../assets/images/mission_photo_earth_1795603120184.jpg';
 import ecoCoinVaultImg from '../assets/images/wallet_ecocoin_vault_1795687842608.jpg';
@@ -68,6 +74,10 @@ export const HomePage: React.FC = () => {
     setActiveTab,
     user,
     homePosts,
+    ecoMissions,
+    missionCompletions,
+    missionSubmissions,
+    openMissionInTab,
     triggerHaptic,
     createHomePost,
     updateHomePost,
@@ -96,6 +106,20 @@ export const HomePage: React.FC = () => {
     typeof document !== 'undefined' ? document.hidden : false
   );
   const [rotationCycleNonce, setRotationCycleNonce] = useState(0);
+
+  // Independent 5-second rotation state for Tezkor Missiyalar carousel (never mutates Firebase)
+  const missionScrollRef = useRef<HTMLDivElement | null>(null);
+  const missionTrackRef = useRef<HTMLDivElement | null>(null);
+  const missionTouchPauseTimerRef = useRef<number | null>(null);
+  const missionSlideFinishTimerRef = useRef<number | null>(null);
+  const isMissionSlidingRef = useRef(false);
+  const activeFeaturedMissionsRef = useRef<EcoMission[]>([]);
+  const [orderedMissionIds, setOrderedMissionIds] = useState<string[]>([]);
+  const [isMissionSliding, setIsMissionSliding] = useState(false);
+  const [missionSlideShiftPx, setMissionSlideShiftPx] = useState(0);
+  const [isMissionInteracting, setIsMissionInteracting] = useState(false);
+  const [isMissionHovered, setIsMissionHovered] = useState(false);
+  const [missionCycleNonce, setMissionCycleNonce] = useState(0);
 
   // Super Admin inline post editor state
   const [postModalOpen, setPostModalOpen] = useState(false);
@@ -189,8 +213,179 @@ export const HomePage: React.FC = () => {
       if (slideFinishTimerRef.current) {
         window.clearTimeout(slideFinishTimerRef.current);
       }
+      if (missionTouchPauseTimerRef.current) {
+        window.clearTimeout(missionTouchPauseTimerRef.current);
+      }
+      if (missionSlideFinishTimerRef.current) {
+        window.clearTimeout(missionSlideFinishTimerRef.current);
+      }
     };
   }, []);
+
+  // Active non-quiz missions for 5-second HomePage mission posts carousel
+  const activeFeaturedMissions = useMemo(
+    () =>
+      [...ecoMissions]
+        .filter(m => m.status === 'active' && m.type !== 'quiz')
+        .sort((a, b) => Number(b.rewardCoins || 0) - Number(a.rewardCoins || 0)),
+    [ecoMissions]
+  );
+
+  useEffect(() => {
+    activeFeaturedMissionsRef.current = activeFeaturedMissions;
+  }, [activeFeaturedMissions]);
+
+  useEffect(() => {
+    const activeIds = activeFeaturedMissions.map(m => m.id);
+    const activeSet = new Set(activeIds);
+    setOrderedMissionIds(prev => {
+      if (prev.length === 0) return activeIds;
+      const kept = prev.filter(id => activeSet.has(id));
+      const keptSet = new Set(kept);
+      const newlyAdded = activeIds.filter(id => !keptSet.has(id));
+      const next = [...newlyAdded, ...kept];
+      if (next.length === prev.length && next.every((id, idx) => id === prev[idx])) {
+        return prev;
+      }
+      return next;
+    });
+  }, [activeFeaturedMissions]);
+
+  const rotatedMissions = useMemo(() => {
+    if (activeFeaturedMissions.length === 0) return [];
+    const byId = new Map(activeFeaturedMissions.map(m => [m.id, m]));
+    const resolved: EcoMission[] = [];
+    const seen = new Set<string>();
+    for (const id of orderedMissionIds) {
+      const m = byId.get(id);
+      if (m && !seen.has(id)) {
+        resolved.push(m);
+        seen.add(id);
+      }
+    }
+    for (const m of activeFeaturedMissions) {
+      if (!seen.has(m.id)) resolved.push(m);
+    }
+    return resolved;
+  }, [activeFeaturedMissions, orderedMissionIds]);
+
+  const renderMissions = useMemo(
+    () =>
+      isMissionSliding && rotatedMissions.length > 1
+        ? [...rotatedMissions, rotatedMissions[0]]
+        : rotatedMissions,
+    [isMissionSliding, rotatedMissions]
+  );
+
+  const completeMissionSlideRotation = () => {
+    if (!isMissionSlidingRef.current) return;
+    isMissionSlidingRef.current = false;
+    if (missionSlideFinishTimerRef.current) {
+      window.clearTimeout(missionSlideFinishTimerRef.current);
+      missionSlideFinishTimerRef.current = null;
+    }
+    setOrderedMissionIds(prev => {
+      const base = prev.length > 0 ? prev : activeFeaturedMissionsRef.current.map(m => m.id);
+      if (base.length <= 1) return base;
+      const [first, ...rest] = base;
+      return [...rest, first];
+    });
+    setIsMissionSliding(false);
+    setMissionSlideShiftPx(0);
+  };
+
+  const handleMissionTrackTransitionEnd = (e: React.TransitionEvent<HTMLDivElement>) => {
+    if (e.target !== missionTrackRef.current || e.propertyName !== 'transform') return;
+    completeMissionSlideRotation();
+  };
+
+  const triggerNextMissionSlide = () => {
+    if (rotatedMissions.length <= 1 || isMissionSlidingRef.current) return;
+    const scrollEl = missionScrollRef.current;
+    const trackEl = missionTrackRef.current;
+    if (scrollEl && scrollEl.scrollLeft > 4) {
+      scrollEl.scrollTo({ left: 0, behavior: 'smooth' });
+      return;
+    }
+    if (!trackEl) {
+      setOrderedMissionIds(prev => {
+        if (prev.length <= 1) return prev;
+        const [first, ...rest] = prev;
+        return [...rest, first];
+      });
+      return;
+    }
+    const cards = trackEl.querySelectorAll<HTMLElement>('[data-mission-card]');
+    if (cards.length < 2) return;
+    const stepPx = Math.max(180, cards[1].offsetLeft - cards[0].offsetLeft);
+    isMissionSlidingRef.current = true;
+    setMissionSlideShiftPx(stepPx);
+    setIsMissionSliding(true);
+    if (missionSlideFinishTimerRef.current) {
+      window.clearTimeout(missionSlideFinishTimerRef.current);
+    }
+    missionSlideFinishTimerRef.current = window.setTimeout(() => {
+      completeMissionSlideRotation();
+    }, 450);
+  };
+
+  const shiftMissionPrev = () => {
+    if (rotatedMissions.length <= 1) return;
+    if (isMissionSlidingRef.current) {
+      completeMissionSlideRotation();
+    }
+    setOrderedMissionIds(prev => {
+      const base = prev.length > 0 ? prev : activeFeaturedMissions.map(m => m.id);
+      if (base.length <= 1) return base;
+      const last = base[base.length - 1];
+      return [last, ...base.slice(0, base.length - 1)];
+    });
+    setMissionCycleNonce(n => n + 1);
+    missionScrollRef.current?.scrollTo({ left: 0, behavior: 'smooth' });
+  };
+
+  const shiftMissionNext = () => {
+    setMissionCycleNonce(n => n + 1);
+    triggerNextMissionSlide();
+  };
+
+  const focusMissionById = (missionId: string) => {
+    if (isMissionSlidingRef.current) {
+      isMissionSlidingRef.current = false;
+      if (missionSlideFinishTimerRef.current) {
+        window.clearTimeout(missionSlideFinishTimerRef.current);
+        missionSlideFinishTimerRef.current = null;
+      }
+      setIsMissionSliding(false);
+      setMissionSlideShiftPx(0);
+    }
+    setOrderedMissionIds(prev => {
+      const base = prev.length > 0 ? prev : activeFeaturedMissions.map(m => m.id);
+      const targetIdx = base.indexOf(missionId);
+      if (targetIdx <= 0) return base;
+      return [...base.slice(targetIdx), ...base.slice(0, targetIdx)];
+    });
+    setMissionCycleNonce(n => n + 1);
+    missionScrollRef.current?.scrollTo({ left: 0, behavior: 'smooth' });
+  };
+
+  const isMissionRotationPaused = Boolean(
+    openedPost ||
+      postModalOpen ||
+      isMissionInteracting ||
+      isMissionHovered ||
+      isTabHidden ||
+      rotatedMissions.length <= 1
+  );
+
+  // 5-second automatic rotation for HomePage Tezkor Missiyalar carousel
+  useEffect(() => {
+    if (isMissionRotationPaused || rotatedMissions.length <= 1) return;
+    const intervalId = window.setInterval(() => {
+      triggerNextMissionSlide();
+    }, 5000);
+    return () => window.clearInterval(intervalId);
+  }, [isMissionRotationPaused, rotatedMissions.length, missionCycleNonce]);
 
   const completeSlideRotation = () => {
     if (!isSlidingRef.current) return;
@@ -887,6 +1082,226 @@ export const HomePage: React.FC = () => {
           </div>
         )}
       </motion.section>
+
+      {/* SECTION 1.5: TEZKOR MISSIYALAR (5-second Auto-Rotating Dynamic Mission Posts Carousel) */}
+      {rotatedMissions.length > 0 && (
+        <motion.section
+          variants={itemVariants}
+          className="max-w-6xl mx-auto px-3 sm:px-6 lg:px-8 space-y-3"
+        >
+          <div className="flex items-center justify-between gap-2.5">
+            <div className="flex items-center gap-2.5 min-w-0">
+              <div className="w-8 h-8 sm:w-9 sm:h-9 rounded-xl bg-emerald-500/15 border border-emerald-400/45 shadow-[0_0_14px_rgba(16,232,138,0.25)] flex items-center justify-center shrink-0">
+                <Target className="w-4 h-4 sm:w-5 sm:h-5 text-[#00F5A0]" />
+              </div>
+              <div className="min-w-0">
+                <h2 className="font-display text-base sm:text-xl font-extrabold text-slate-900 dark:text-white tracking-tight truncate">
+                  Tezkor Missiyalar
+                </h2>
+                <p className="text-[10.5px] sm:text-xs font-medium text-slate-500 dark:text-emerald-100/70 truncate">
+                  Topshiriq bajaring va darhol EcoCoin ishlab toping
+                </p>
+              </div>
+            </div>
+
+            <div className="flex items-center gap-1.5 sm:gap-2 shrink-0">
+              {rotatedMissions.length > 1 && (
+                <div className="hidden sm:flex items-center gap-1">
+                  <button
+                    type="button"
+                    aria-label="Oldingi missiya"
+                    onClick={() => {
+                      triggerHaptic('light');
+                      shiftMissionPrev();
+                    }}
+                    className="w-9 h-9 rounded-full bg-white/95 dark:bg-[#082519]/90 border border-slate-200 dark:border-emerald-400/35 hover:border-emerald-400 text-slate-700 dark:text-emerald-200 flex items-center justify-center cursor-pointer transition-all"
+                  >
+                    <ChevronLeft className="w-4 h-4" />
+                  </button>
+                  <button
+                    type="button"
+                    aria-label="Keyingi missiya"
+                    onClick={() => {
+                      triggerHaptic('light');
+                      shiftMissionNext();
+                    }}
+                    className="w-9 h-9 rounded-full bg-white/95 dark:bg-[#082519]/90 border border-slate-200 dark:border-emerald-400/35 hover:border-emerald-400 text-slate-700 dark:text-emerald-200 flex items-center justify-center cursor-pointer transition-all"
+                  >
+                    <ChevronRight className="w-4 h-4" />
+                  </button>
+                </div>
+              )}
+
+              <button
+                type="button"
+                onClick={() => {
+                  triggerHaptic('light');
+                  setActiveTab('missions');
+                }}
+                className="min-h-[36px] px-3 sm:px-3.5 py-1.5 rounded-full bg-white/95 dark:bg-[#082519]/90 border border-slate-200 dark:border-emerald-400/35 hover:border-emerald-400/75 text-slate-800 dark:text-emerald-100 text-xs font-bold inline-flex items-center gap-1.5 shadow-sm cursor-pointer transition-all whitespace-nowrap shrink-0"
+              >
+                <span>Barcha missiyalar</span>
+                <ArrowRight className="w-3.5 h-3.5 text-emerald-500 dark:text-[#00F5A0]" />
+              </button>
+            </div>
+          </div>
+
+          <div
+            className="space-y-2"
+            onMouseEnter={() => setIsMissionHovered(true)}
+            onMouseLeave={() => setIsMissionHovered(false)}
+          >
+            <div
+              ref={missionScrollRef}
+              onTouchStart={() => {
+                if (missionTouchPauseTimerRef.current) {
+                  window.clearTimeout(missionTouchPauseTimerRef.current);
+                  missionTouchPauseTimerRef.current = null;
+                }
+                setIsMissionInteracting(true);
+              }}
+              onTouchEnd={() => {
+                if (missionTouchPauseTimerRef.current) {
+                  window.clearTimeout(missionTouchPauseTimerRef.current);
+                }
+                missionTouchPauseTimerRef.current = window.setTimeout(() => {
+                  setIsMissionInteracting(false);
+                }, 2000);
+              }}
+              onTouchCancel={() => setIsMissionInteracting(false)}
+              className={`overflow-x-auto scrollbar-hide pb-1 ${
+                isMissionSliding ? '' : 'snap-x snap-mandatory'
+              }`}
+            >
+              <div
+                ref={missionTrackRef}
+                onTransitionEnd={handleMissionTrackTransitionEnd}
+                style={{
+                  transform: isMissionSliding
+                    ? `translate3d(-${missionSlideShiftPx}px, 0, 0)`
+                    : 'translate3d(0, 0, 0)',
+                  transition: isMissionSliding
+                    ? 'transform 400ms cubic-bezier(0.22, 1, 0.36, 1)'
+                    : 'none',
+                  willChange: isMissionSliding ? 'transform' : 'auto',
+                }}
+                className="relative flex gap-2.5 sm:gap-3.5"
+              >
+                {renderMissions.map((mission, idx) => {
+                  const isTailClone = isMissionSliding && idx === renderMissions.length - 1;
+                  const badge = resolveMissionBadgeMeta(mission);
+                  const photoSrc = resolveMissionPhoto(mission);
+                  const isCompleted = missionCompletions.includes(mission.id);
+                  const mySub = missionSubmissions.find(
+                    s => s.missionId === mission.id && s.userId === user.uid
+                  );
+
+                  return (
+                    <article
+                      key={isTailClone ? `${mission.id}__mission_tail` : mission.id}
+                      data-mission-card
+                      onClick={() => {
+                        triggerHaptic('medium');
+                        openMissionInTab(mission.id);
+                      }}
+                      className="w-[78vw] max-w-[325px] sm:w-[320px] lg:w-[calc((100%-1.75rem)/3)] shrink-0 snap-start rounded-[20px] overflow-hidden border border-slate-200 dark:border-emerald-400/30 bg-white dark:bg-gradient-to-b dark:from-[#082418] dark:to-[#04140D] shadow-md shadow-emerald-950/15 flex flex-col justify-between transition-colors hover:border-emerald-400/70 cursor-pointer"
+                    >
+                      <div className="p-3 sm:p-3.5 flex gap-3 items-stretch">
+                        <div className="relative w-20 h-20 sm:w-22 sm:h-22 rounded-2xl overflow-hidden border border-emerald-400/30 bg-[#04120C] shrink-0">
+                          <img
+                            src={resolveMediaUrl(photoSrc)}
+                            alt={mission.title}
+                            referrerPolicy="no-referrer"
+                            onError={e => {
+                              e.currentTarget.src = missionPlantingImg;
+                            }}
+                            className="w-full h-full object-cover"
+                          />
+                        </div>
+
+                        <div className="flex-1 min-w-0 space-y-1">
+                          <div className="flex items-center justify-between gap-1.5">
+                            <span
+                              className={`inline-flex items-center px-2 py-0.5 rounded-full text-[10px] font-bold border truncate ${badge.pillClass}`}
+                            >
+                              {badge.label}
+                            </span>
+                            <span className="inline-flex items-center gap-0.5 text-[10.5px] font-mono font-extrabold text-amber-500 dark:text-amber-400 tabular-nums shrink-0">
+                              <Coins className="w-3 h-3 shrink-0" />
+                              <span>+{mission.rewardCoins} EC</span>
+                            </span>
+                          </div>
+
+                          <h3 className="font-display text-[13px] sm:text-sm font-extrabold text-slate-900 dark:text-white leading-snug line-clamp-1">
+                            {mission.title}
+                          </h3>
+                          <p className="text-[11px] text-slate-500 dark:text-emerald-100/70 leading-snug line-clamp-2">
+                            {mission.description}
+                          </p>
+                        </div>
+                      </div>
+
+                      <div className="px-3 sm:px-3.5 pb-3 pt-0.5 flex items-center justify-between gap-2">
+                        <span className="inline-flex items-center gap-1 text-[10.5px] font-semibold text-slate-500 dark:text-emerald-200/75 truncate">
+                          {isCompleted ? (
+                            <span className="text-emerald-500 dark:text-[#00F5A0] inline-flex items-center gap-1 font-bold">
+                              <CheckCircle2 className="w-3.5 h-3.5" />
+                              Bajarilgan
+                            </span>
+                          ) : mySub?.status === 'pending' ? (
+                            <span className="text-amber-500 dark:text-amber-300 inline-flex items-center gap-1 font-bold">
+                              <Clock className="w-3.5 h-3.5" />
+                              Tekshiruvda
+                            </span>
+                          ) : (
+                            <span>+{mission.rewardCoins * 4} XP mukofot</span>
+                          )}
+                        </span>
+
+                        <button
+                          type="button"
+                          onClick={e => {
+                            e.stopPropagation();
+                            triggerHaptic('medium');
+                            openMissionInTab(mission.id);
+                          }}
+                          className="min-h-[36px] px-3.5 py-1.5 rounded-xl bg-gradient-to-r from-[#00F5A0] to-[#10E88A] hover:brightness-105 text-[#04110B] font-extrabold text-xs inline-flex items-center gap-1 cursor-pointer shadow-sm shrink-0"
+                        >
+                          <span>{isCompleted ? 'Ko‘rish' : 'Bajarish'}</span>
+                          <ArrowRight className="w-3.5 h-3.5" />
+                        </button>
+                      </div>
+                    </article>
+                  );
+                })}
+              </div>
+            </div>
+
+            {rotatedMissions.length > 1 && (
+              <div className="flex items-center justify-between gap-2 px-0.5">
+                <div className="flex items-center gap-1.5 mx-auto">
+                  {activeFeaturedMissions.slice(0, 10).map((m, idx) => {
+                    const isLead = rotatedMissions[0]?.id === m.id;
+                    return (
+                      <button
+                        key={m.id}
+                        type="button"
+                        aria-label={`${idx + 1}-missiya`}
+                        onClick={() => focusMissionById(m.id)}
+                        className={`rounded-full transition-all cursor-pointer ${
+                          isLead
+                            ? 'w-5 h-2 bg-[#00F5A0] shadow-[0_0_8px_rgba(0,245,160,0.65)]'
+                            : 'w-2 h-2 bg-slate-300 dark:bg-emerald-500/30 hover:bg-emerald-400/60'
+                        }`}
+                      />
+                    );
+                  })}
+                </div>
+              </div>
+            )}
+          </div>
+        </motion.section>
+      )}
 
       {/* SECTION 2: MUSOBAQALAR & ECO MISSIYALAR (2-Column Feature Spotlights) */}
       <motion.section

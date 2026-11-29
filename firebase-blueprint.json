@@ -566,12 +566,16 @@
       "type": "object",
       "properties": {
         "id": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
-        "type": { "type": "string", "enum": ["quiz", "channel_subscribe", "custom_task"] },
+        "type": { "type": "string", "enum": ["quiz", "channel_subscribe", "custom_task", "referral_invite"] },
         "title": { "type": "string", "minLength": 1, "maxLength": 200 },
         "description": { "type": "string", "maxLength": 2000 },
         "rewardCoins": { "type": "number" },
         "status": { "type": "string", "enum": ["active", "paused"] },
         "category": { "type": "string", "maxLength": 64 },
+        "ecoSubcategory": { "type": "string", "maxLength": 64 },
+        "targetReferrals": { "type": "number" },
+        "durationLabel": { "type": "string", "maxLength": 64 },
+        "imageUrl": { "type": "string", "maxLength": 1024 },
         "questions": { "type": "array" },
         "passingPercent": { "type": "number" },
         "question": { "type": "string", "maxLength": 500 },
@@ -588,6 +592,34 @@
         "updatedAt": { "type": "string", "format": "date-time" }
       },
       "required": ["id", "type", "title", "rewardCoins", "status"]
+    },
+    "MissionSubmission": {
+      "title": "MissionSubmission",
+      "description": "Ekologik missiyalar bo'yicha o'quvchi dalillari va tuman koordinatori tekshiruvi yozuvlari",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "missionId": { "type": "string", "minLength": 1, "maxLength": 128 },
+        "missionTitle": { "type": "string", "maxLength": 200 },
+        "missionType": { "type": "string", "enum": ["quiz", "channel_subscribe", "custom_task", "referral_invite"] },
+        "userId": { "type": "string", "minLength": 1, "maxLength": 128 },
+        "userName": { "type": "string", "maxLength": 150 },
+        "userGrade": { "type": "string", "maxLength": 32 },
+        "schoolId": { "type": "string", "maxLength": 128 },
+        "schoolName": { "type": "string", "maxLength": 200 },
+        "region": { "type": "string", "maxLength": 100 },
+        "district": { "type": "string", "maxLength": 100 },
+        "proofText": { "type": "string", "maxLength": 2000 },
+        "mediaUrl": { "type": "string", "maxLength": 1024 },
+        "mediaType": { "type": "string", "enum": ["image", "video"] },
+        "status": { "type": "string", "enum": ["pending", "approved", "rejected"] },
+        "awardedCoins": { "type": "number" },
+        "adminNote": { "type": "string", "maxLength": 1000 },
+        "reviewedBy": { "type": "string", "maxLength": 150 },
+        "reviewedAt": { "type": "string", "format": "date-time" },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["id", "missionId", "userId", "status", "awardedCoins", "createdAt"]
     },
     "CatalogTombstone": {
       "title": "CatalogTombstone",
@@ -797,7 +829,11 @@
     },
     "/eco_missions/{missionId}": {
       "schema": "EcoMission",
-      "description": "Missiyalar bo'limidagi quiz, kanal obunasi va amaliy topshiriqlar"
+      "description": "Missiyalar bo'limidagi quiz, kanal obunasi, taklif va ekologik amaliy topshiriqlar"
+    },
+    "/mission_submissions/{submissionId}": {
+      "schema": "MissionSubmission",
+      "description": "O'quvchilarning ekologik missiya dalillari va tuman koordinatori tekshiruvlari"
     },
     "/catalog_tombstones/{tombstoneId}": {
       "schema": "CatalogTombstone",

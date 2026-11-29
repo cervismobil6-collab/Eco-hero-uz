@@ -10,6 +10,7 @@ import {
   ClipboardList,
   Clock,
   Coins,
+  Copy,
   Dna,
   Edit2,
   ExternalLink,
@@ -26,11 +27,15 @@ import {
   Plus,
   RotateCcw,
   Send,
+  Share2,
   ShieldAlert,
+  ShieldCheck,
   Star,
   Target,
   Trash2,
   Upload,
+  UserPlus,
+  Video,
   Wand2,
   X,
   XCircle,
@@ -39,6 +44,7 @@ import {
 import { useEco } from '../context/EcoContext';
 import {
   EcoMission,
+  EcoMissionSubcategory,
   MissionSubmission,
   MissionType,
   ProctoredQuizQuestionView,
@@ -51,7 +57,9 @@ import {
   resolveMediaUrl,
 } from '../utils/api';
 import {
+  ECO_SUBCATEGORY_OPTIONS,
   MISSION_ADMIN_CATEGORY_OPTIONS,
+  resolveEcoSubcategoryLabel,
   resolveMissionBadgeMeta,
   resolveMissionPhoto,
   resolveMissionSubjectKey,
@@ -62,6 +70,7 @@ type MissionFilter =
   | 'tasks'
   | 'custom_task'
   | 'channel_subscribe'
+  | 'referral_invite'
   | 'ecology'
   | 'english'
   | 'russian'
@@ -95,6 +104,8 @@ interface MissionFormState {
   rewardCoins: number;
   passingPercent: number;
   category: string;
+  ecoSubcategory: EcoMissionSubcategory;
+  targetReferrals: number;
   durationLabel: string;
   imageUrl: string;
   questions: EditableQuestion[];
@@ -149,6 +160,8 @@ const DEFAULT_FORM: MissionFormState = {
   rewardCoins: 50,
   passingPercent: 70,
   category: 'ecology',
+  ecoSubcategory: 'tree_planting',
+  targetReferrals: 10,
   durationLabel: '',
   imageUrl: '',
   questions: [makeBlankQuestion(1)],
@@ -217,10 +230,15 @@ export const EcoMissionsPage: React.FC<EcoMissionsPageProps> = ({ mode = 'missio
     ecoMissions,
     missionSubmissions,
     missionCompletions,
+    botUsername,
+    verifiedReferralsCount,
+    adminIntent,
+    clearAdminIntent,
     createMission,
     updateMission,
     deleteMission,
     fetchMissionAdminDetail,
+    checkMissionBotAdmin,
     startQuizSession,
     submitQuizAnswer,
     reportQuizViolation,
@@ -236,21 +254,51 @@ export const EcoMissionsPage: React.FC<EcoMissionsPageProps> = ({ mode = 'missio
   const isQuizzesMode = mode === 'quizzes';
   const isMissionsMode = !isQuizzesMode;
 
-  const canManageMissions =
+  const canManageQuizzes =
     isSuperAdmin ||
     user.role === 'super_admin' ||
     user.role === 'school_admin' ||
     user.role === 'moderator';
 
+  // Super Admin manages non-quiz missions; moderators/school_admins preserve quiz management
+  const canManageCurrentMode = isQuizzesMode ? canManageQuizzes : isSuperAdmin;
+  const canReviewSubmissionsInPage =
+    isMissionsMode && (isSuperAdmin || user.role === 'moderator' || user.role === 'district_coordinator');
+
   const [pageTab, setPageTab] = useState<PageTab>('missions');
   const [filterType, setFilterType] = useState<MissionFilter>('all');
   const [proofModalMission, setProofModalMission] = useState<EcoMission | null>(null);
+  const [highlightedMissionId, setHighlightedMissionId] = useState<string | null>(null);
+  const [copiedReferralMissionId, setCopiedReferralMissionId] = useState<string | null>(null);
+  const [botAdminCheckResult, setBotAdminCheckResult] = useState<
+    Record<string, { checking?: boolean; isAdmin?: boolean; message?: string }>
+  >({});
   const row2Ref = useRef<HTMLDivElement | null>(null);
 
   useEffect(() => {
     setFilterType('all');
     setPageTab('missions');
   }, [mode]);
+
+  // Focus or open targeted mission when navigated from HomePage or Cabinet
+  useEffect(() => {
+    if (!adminIntent?.focusMissionId || isQuizzesMode) return;
+    const target = ecoMissions.find(m => m.id === adminIntent.focusMissionId);
+    if (!target) return;
+    setPageTab('missions');
+    setFilterType('all');
+    setHighlightedMissionId(target.id);
+    const isCompleted = missionCompletions.includes(target.id);
+    const latestSub = missionSubmissions.find(
+      s => s.missionId === target.id && s.userId === user.uid
+    );
+    if (target.type === 'custom_task' && !isCompleted && latestSub?.status !== 'pending') {
+      setProofModalMission(target);
+    }
+    clearAdminIntent();
+    const t = window.setTimeout(() => setHighlightedMissionId(null), 3500);
+    return () => window.clearTimeout(t);
+  }, [adminIntent, isQuizzesMode, ecoMissions, missionCompletions, missionSubmissions, user.uid, clearAdminIntent]);
 
   // Server-Proctored Sequential Multi-Question Quiz Runner State
   const [activeQuizMission, setActiveQuizMission] = useState<EcoMission | null>(null);
@@ -277,9 +325,10 @@ export const EcoMissionsPage: React.FC<EcoMissionsPageProps> = ({ mode = 'missio
   );
   const autoTimeoutFiredRef = useRef<string>('');
 
-  // Custom task proof state per mission
+  // Custom task proof state per mission (image or video)
   const [proofTexts, setProofTexts] = useState<Record<string, string>>({});
   const [proofMediaUrls, setProofMediaUrls] = useState<Record<string, string>>({});
+  const [proofMediaTypes, setProofMediaTypes] = useState<Record<string, 'image' | 'video'>>({});
   const [uploadingMissionId, setUploadingMissionId] = useState<string | null>(null);
   const [submittingMissionId, setSubmittingMissionId] = useState<string | null>(null);
 
@@ -330,7 +379,7 @@ export const EcoMissionsPage: React.FC<EcoMissionsPageProps> = ({ mode = 'missio
   );
 
   const visibleMissions = useMemo(() => {
-    const list = canManageMissions
+    const list = canManageCurrentMode
       ? modeScopedMissions
       : modeScopedMissions.filter(m => m.status === 'active');
 
@@ -344,8 +393,11 @@ export const EcoMissionsPage: React.FC<EcoMissionsPageProps> = ({ mode = 'missio
     if (filterType === 'channel_subscribe') {
       return list.filter(m => m.type === 'channel_subscribe');
     }
+    if (filterType === 'referral_invite') {
+      return list.filter(m => m.type === 'referral_invite');
+    }
     return list.filter(m => resolveMissionSubjectKey(m) === filterType);
-  }, [modeScopedMissions, canManageMissions, filterType, missionCompletions]);
+  }, [modeScopedMissions, canManageCurrentMode, filterType, missionCompletions]);
 
   const pendingSubmissions = useMemo(
     () => missionSubmissions.filter(s => s.status === 'pending'),
@@ -584,9 +636,19 @@ export const EcoMissionsPage: React.FC<EcoMissionsPageProps> = ({ mode = 'missio
           ? 'greening'
           : resolvedType === 'channel_subscribe'
           ? 'telegram'
+          : resolvedType === 'referral_invite'
+          ? 'referral'
           : 'ecology',
+      ecoSubcategory: 'tree_planting',
+      targetReferrals: 10,
       rewardCoins:
-        resolvedType === 'quiz' ? 50 : resolvedType === 'channel_subscribe' ? 100 : 150,
+        resolvedType === 'quiz'
+          ? 50
+          : resolvedType === 'channel_subscribe'
+          ? 100
+          : resolvedType === 'referral_invite'
+          ? 500
+          : 150,
       questions: [makeBlankQuestion(1)],
     });
     setModalOpen(true);
@@ -634,6 +696,8 @@ export const EcoMissionsPage: React.FC<EcoMissionsPageProps> = ({ mode = 'missio
       rewardCoins: fullMission.rewardCoins,
       passingPercent: fullMission.passingPercent || 70,
       category: fullMission.category || 'ecology',
+      ecoSubcategory: (fullMission.ecoSubcategory as EcoMissionSubcategory) || 'tree_planting',
+      targetReferrals: fullMission.targetReferrals || 10,
       durationLabel: fullMission.durationLabel || '',
       imageUrl: fullMission.imageUrl || '',
       questions: editableQs,
@@ -818,7 +882,13 @@ export const EcoMissionsPage: React.FC<EcoMissionsPageProps> = ({ mode = 'missio
         ...(form.type === 'custom_task'
           ? {
               requiresProof: form.requiresProof,
-              proofType: 'image',
+              ecoSubcategory: form.ecoSubcategory || 'tree_planting',
+              proofType: 'any' as const,
+            }
+          : {}),
+        ...(form.type === 'referral_invite'
+          ? {
+              targetReferrals: Math.max(1, Math.min(500, Number(form.targetReferrals) || 10)),
             }
           : {}),
       };
@@ -892,6 +962,65 @@ export const EcoMissionsPage: React.FC<EcoMissionsPageProps> = ({ mode = 'missio
     }
   };
 
+  const handleCheckBotAdmin = async (mission: EcoMission) => {
+    setBotAdminCheckResult(prev => ({ ...prev, [mission.id]: { checking: true } }));
+    const res = await checkMissionBotAdmin(mission.id);
+    setBotAdminCheckResult(prev => ({
+      ...prev,
+      [mission.id]: {
+        checking: false,
+        isAdmin: Boolean(res.isAdmin),
+        message: res.message || res.error || (res.isAdmin ? 'Bot kanalda admin' : 'Bot kanalda admin emas'),
+      },
+    }));
+    showNotification(
+      res.message || res.error || 'Tekshiruv yakunlandi',
+      res.isAdmin ? 'success' : 'warning'
+    );
+  };
+
+  const handleReferralVerify = async (mission: EcoMission) => {
+    setSubmittingMissionId(mission.id);
+    try {
+      const res = await submitMission(mission.id, {});
+      if (res.success) {
+        triggerHaptic('heavy');
+        triggerConfetti();
+        showNotification(
+          res.message || `Taklif missiyasi bajarildi! +${mission.rewardCoins} EcoCoin`,
+          'success'
+        );
+      } else {
+        triggerHaptic('warning');
+        showNotification(res.error || 'Takliflar soni hali yetarli emas.', 'warning');
+      }
+    } finally {
+      setSubmittingMissionId(null);
+    }
+  };
+
+  const getPersonalReferralLinks = () => {
+    const code = encodeURIComponent(user.referralCode || user.uid || '');
+    const tgBot = (botUsername || 'Ecoheros_bot').replace(/^@/, '');
+    const tgLink = `https://t.me/${tgBot}?start=${code}`;
+    const webLink =
+      typeof window !== 'undefined' ? `${window.location.origin}/?ref=${code}` : tgLink;
+    return { tgLink, webLink };
+  };
+
+  const handleCopyReferral = async (missionId: string) => {
+    const { tgLink } = getPersonalReferralLinks();
+    try {
+      await navigator.clipboard.writeText(tgLink);
+      setCopiedReferralMissionId(missionId);
+      triggerHaptic('light');
+      showNotification('Shaxsiy referral havola nusxalandi!', 'success');
+      window.setTimeout(() => setCopiedReferralMissionId(null), 2200);
+    } catch {
+      showNotification(`Havola: ${tgLink}`, 'info');
+    }
+  };
+
   const handleProofFileChange = async (
     missionId: string,
     e: React.ChangeEvent<HTMLInputElement>
@@ -904,12 +1033,21 @@ export const EcoMissionsPage: React.FC<EcoMissionsPageProps> = ({ mode = 'missio
       return;
     }
 
+    const detectedMediaType: 'image' | 'video' =
+      file.type.startsWith('video/') || /\.(mp4|mov|webm|m4v|3gp|mkv)$/i.test(file.name)
+        ? 'video'
+        : 'image';
+
     setUploadingMissionId(missionId);
     try {
       const uploaded = await uploadMediaFile(file, file.name);
       if (uploaded.success && uploaded.url) {
         setProofMediaUrls(prev => ({ ...prev, [missionId]: uploaded.url! }));
-        showNotification('Dalil fayli yuklandi!', 'success');
+        setProofMediaTypes(prev => ({ ...prev, [missionId]: detectedMediaType }));
+        showNotification(
+          detectedMediaType === 'video' ? 'Video dalil yuklandi!' : 'Rasm dalil yuklandi!',
+          'success'
+        );
       } else {
         showNotification(uploaded.error || 'Fayl yuklashda xatolik.', 'warning');
       }
@@ -924,9 +1062,12 @@ export const EcoMissionsPage: React.FC<EcoMissionsPageProps> = ({ mode = 'missio
   const handleCustomTaskSubmit = async (mission: EcoMission) => {
     const text = (proofTexts[mission.id] || '').trim();
     const mediaUrl = proofMediaUrls[mission.id];
+    const mediaType =
+      proofMediaTypes[mission.id] ||
+      (mediaUrl && /\.(mp4|mov|webm|m4v|3gp|mkv)(\?|$)/i.test(mediaUrl) ? 'video' : 'image');
 
-    if (mission.requiresProof && !mediaUrl && !text) {
-      showNotification('Dalil rasmi yuklang yoki bajarilgan ish tavsifini yozing.', 'warning');
+    if (mission.requiresProof && !mediaUrl) {
+      showNotification('Iltimos, bajarilgan ish bo‘yicha rasm yoki video dalil yuklang.', 'warning');
       return;
     }
 
@@ -935,11 +1076,12 @@ export const EcoMissionsPage: React.FC<EcoMissionsPageProps> = ({ mode = 'missio
       const res = await submitMission(mission.id, {
         proofText: text || `${mission.title} bajarildi`,
         mediaUrl,
+        mediaType: mediaUrl ? mediaType : undefined,
       });
       if (res.success) {
         triggerHaptic('medium');
         showNotification(
-          res.message || 'Topshiriq yuborildi va admin tekshiruviga tushdi!',
+          res.message || 'Topshiriq yuborildi va tuman koordinatori tekshiruviga tushdi!',
           'success'
         );
         setProofTexts(prev => ({ ...prev, [mission.id]: '' }));
@@ -957,9 +1099,14 @@ export const EcoMissionsPage: React.FC<EcoMissionsPageProps> = ({ mode = 'missio
     sub: MissionSubmission,
     action: 'approve' | 'reject'
   ) => {
+    const note = (reviewNotes[sub.id] || '').trim();
+    if (action === 'reject' && !note) {
+      showNotification('Rad etish sababini yozish majburiy!', 'warning');
+      return;
+    }
     setReviewingSubId(sub.id);
     try {
-      const res = await reviewMissionSubmission(sub.id, action, reviewNotes[sub.id]);
+      const res = await reviewMissionSubmission(sub.id, action, note || undefined);
       if (res.success) {
         triggerHaptic(action === 'approve' ? 'heavy' : 'light');
         if (action === 'approve') triggerConfetti();
@@ -1019,9 +1166,10 @@ export const EcoMissionsPage: React.FC<EcoMissionsPageProps> = ({ mode = 'missio
     iconColor: string;
   }[] = [
     { id: 'all', label: 'Barchasi', icon: LayoutGrid, iconColor: 'text-emerald-400' },
-    { id: 'custom_task', label: 'Amaliy vazifalar', icon: ClipboardList, iconColor: 'text-emerald-400' },
-    { id: 'channel_subscribe', label: 'Telegram kanallar', icon: Send, iconColor: 'text-sky-400' },
-    { id: 'completed', label: 'Bajarilgan', icon: CheckCircle2, iconColor: 'text-amber-400' },
+    { id: 'custom_task', label: 'Ekologik', icon: ClipboardList, iconColor: 'text-emerald-400' },
+    { id: 'channel_subscribe', label: 'Telegram obuna', icon: Send, iconColor: 'text-sky-400' },
+    { id: 'referral_invite', label: 'Taklif', icon: UserPlus, iconColor: 'text-amber-400' },
+    { id: 'completed', label: 'Bajarilgan', icon: CheckCircle2, iconColor: 'text-emerald-300' },
   ];
 
   return (
@@ -1059,7 +1207,7 @@ export const EcoMissionsPage: React.FC<EcoMissionsPageProps> = ({ mode = 'missio
       </div>
 
       {/* Super Admin / Coordinator quick action strip */}
-      {canManageMissions && (
+      {(canManageCurrentMode || canReviewSubmissionsInPage) && (
         <div className="flex flex-wrap items-center justify-between gap-2">
           <div className="flex items-center gap-2">
             <button
@@ -1075,7 +1223,7 @@ export const EcoMissionsPage: React.FC<EcoMissionsPageProps> = ({ mode = 'missio
                 ? `Testlar (${visibleMissions.length})`
                 : `Missiyalar (${visibleMissions.length})`}
             </button>
-            {isMissionsMode && (
+            {canReviewSubmissionsInPage && (
               <button
                 type="button"
                 onClick={() => setPageTab('submissions')}
@@ -1095,20 +1243,22 @@ export const EcoMissionsPage: React.FC<EcoMissionsPageProps> = ({ mode = 'missio
             )}
           </div>
 
-          <button
-            type="button"
-            onClick={() => openCreateModal(isQuizzesMode ? 'quiz' : 'custom_task')}
-            className="min-h-[36px] px-3.5 py-1.5 rounded-xl bg-gradient-to-r from-[#00F5A0] to-[#10E88A] text-[#04110B] font-extrabold text-xs flex items-center gap-1.5 cursor-pointer shadow-sm hover:brightness-105 transition-all"
-          >
-            <Plus className="w-4 h-4" />
-            <span>{isQuizzesMode ? 'Yangi test' : 'Yangi missiya'}</span>
-          </button>
+          {canManageCurrentMode && (
+            <button
+              type="button"
+              onClick={() => openCreateModal(isQuizzesMode ? 'quiz' : 'custom_task')}
+              className="min-h-[36px] px-3.5 py-1.5 rounded-xl bg-gradient-to-r from-[#00F5A0] to-[#10E88A] text-[#04110B] font-extrabold text-xs flex items-center gap-1.5 cursor-pointer shadow-sm hover:brightness-105 transition-all"
+            >
+              <Plus className="w-4 h-4" />
+              <span>{isQuizzesMode ? 'Yangi test' : 'Yangi missiya'}</span>
+            </button>
+          )}
         </div>
       )}
 
       {/* 2. Mode-Specific Filter Bar */}
       {isMissionsMode ? (
-        <div className="grid grid-cols-2 sm:grid-cols-4 gap-1.5 sm:gap-2">
+        <div className="grid grid-cols-2 sm:grid-cols-5 gap-1.5 sm:gap-2">
           {missionFilterCategories.map(cat => {
             const isActive = pageTab === 'missions' && filterType === cat.id;
             const Icon = cat.icon;
@@ -1121,7 +1271,7 @@ export const EcoMissionsPage: React.FC<EcoMissionsPageProps> = ({ mode = 'missio
                   setPageTab('missions');
                   setFilterType(cat.id);
                 }}
-                className={`min-h-[52px] sm:min-h-[56px] px-2.5 py-2 rounded-2xl border flex items-center justify-center gap-2 text-center transition-all cursor-pointer ${
+                className={`min-h-[48px] sm:min-h-[54px] px-2.5 py-2 rounded-2xl border flex items-center justify-center gap-1.5 text-center transition-all cursor-pointer ${
                   isActive
                     ? 'bg-gradient-to-b from-[#34FC9E] to-[#10B981] border-emerald-300/70 text-[#04110B] shadow-[0_6px_18px_rgba(16,232,138,0.28)]'
                     : 'bg-white/95 dark:bg-[#061D15]/90 border-slate-200 dark:border-emerald-500/25 text-slate-700 dark:text-slate-100 hover:border-emerald-400/55'
@@ -1268,17 +1418,28 @@ export const EcoMissionsPage: React.FC<EcoMissionsPageProps> = ({ mode = 'missio
                 mission.type === 'channel_subscribe' ? getMissionChannelHref(mission) : '';
               const channelErr = channelErrors[mission.id];
               const hasVisited = Boolean(visitedChannels[mission.id]);
+              const botCheck = botAdminCheckResult[mission.id];
+              const targetRefs = Math.max(1, Number(mission.targetReferrals || 10));
+              const refProgressPct = Math.min(100, Math.round((verifiedReferralsCount / targetRefs) * 100));
+              const { tgLink } = getPersonalReferralLinks();
+              const isFocused = highlightedMissionId === mission.id;
 
               const metaDurationText =
                 mission.type === 'quiz'
                   ? `${qCount} savol`
+                  : mission.type === 'referral_invite'
+                  ? `${targetRefs} ta do‘st`
+                  : mission.type === 'custom_task' && mission.ecoSubcategory
+                  ? resolveEcoSubcategoryLabel(mission.ecoSubcategory)
                   : mission.durationLabel || (mission.type === 'channel_subscribe' ? '1 daqiqa' : '3 kun');
 
               return (
                 <div
                   key={mission.id}
                   className={`relative rounded-2xl bg-white/95 dark:bg-[#061D15]/95 border p-2.5 sm:p-3 flex items-stretch gap-2.5 sm:gap-3.5 shadow-lg transition-all ${
-                    mission.status === 'paused'
+                    isFocused
+                      ? 'border-[#00F5A0] ring-2 ring-[#00F5A0]/50'
+                      : mission.status === 'paused'
                       ? 'border-amber-500/40 opacity-75'
                       : isCompleted
                       ? 'border-emerald-400/65'
@@ -1305,7 +1466,7 @@ export const EcoMissionsPage: React.FC<EcoMissionsPageProps> = ({ mode = 'missio
                           </span>
                         </div>
 
-                        {canManageMissions && (
+                        {canManageCurrentMode && (
                           <div className="flex items-center gap-0.5 shrink-0">
                             <button
                               type="button"
@@ -1347,9 +1508,68 @@ export const EcoMissionsPage: React.FC<EcoMissionsPageProps> = ({ mode = 'missio
                         {mission.description}
                       </p>
 
+                      {/* Referral Progress & Personal Link */}
+                      {mission.type === 'referral_invite' && !isCompleted && (
+                        <div className="pt-1 space-y-1.5">
+                          <div className="flex items-center justify-between text-[10.5px] font-bold tabular-nums">
+                            <span className="text-slate-600 dark:text-emerald-200/80">
+                              Tasdiqlangan do‘stlar: {Math.min(verifiedReferralsCount, targetRefs)} / {targetRefs}
+                            </span>
+                            <span className="text-amber-500">{refProgressPct}%</span>
+                          </div>
+                          <div className="w-full h-2 rounded-full bg-slate-200 dark:bg-[#040D0A] border border-emerald-500/20 overflow-hidden">
+                            <div
+                              className="h-full rounded-full bg-gradient-to-r from-amber-400 to-[#00F5A0] transition-all"
+                              style={{ width: `${Math.max(4, refProgressPct)}%` }}
+                            />
+                          </div>
+                          <div className="flex items-center gap-1.5">
+                            <input
+                              type="text"
+                              readOnly
+                              value={tgLink}
+                              onClick={e => e.currentTarget.select()}
+                              className="flex-1 min-w-0 px-2.5 py-1 rounded-lg bg-slate-100 dark:bg-[#040D0A] border border-slate-200 dark:border-emerald-500/20 text-[10px] font-mono text-slate-600 dark:text-emerald-200 truncate"
+                            />
+                            <button
+                              type="button"
+                              onClick={() => handleCopyReferral(mission.id)}
+                              className="px-2.5 py-1 rounded-lg bg-slate-100 dark:bg-[#04110C] border border-slate-200 dark:border-emerald-500/25 text-[10.5px] font-bold text-slate-700 dark:text-emerald-300 inline-flex items-center gap-1 cursor-pointer shrink-0"
+                            >
+                              {copiedReferralMissionId === mission.id ? (
+                                <>
+                                  <Check className="w-3 h-3 text-emerald-400" />
+                                  <span>Nusxalandi</span>
+                                </>
+                              ) : (
+                                <>
+                                  <Copy className="w-3 h-3" />
+                                  <span>Nusxa</span>
+                                </>
+                              )}
+                            </button>
+                            <button
+                              type="button"
+                              onClick={() => {
+                                const text = encodeURIComponent(
+                                  `ECO HERO — tabiatni birga asraylik va EcoCoin yig'aylik! Mening havolam orqali qo'shiling:`
+                                );
+                                openAdTargetUrl(
+                                  `https://t.me/share/url?url=${encodeURIComponent(tgLink)}&text=${text}`
+                                );
+                              }}
+                              title="Telegramda ulashish"
+                              className="p-1.5 rounded-lg bg-sky-500/15 border border-sky-400/30 text-sky-400 cursor-pointer shrink-0"
+                            >
+                              <Share2 className="w-3 h-3" />
+                            </button>
+                          </div>
+                        </div>
+                      )}
+
                       {mission.type === 'custom_task' && latestSub && !isCompleted && (
                         <div
-                          className={`text-[10.5px] font-bold ${
+                          className={`text-[10.5px] font-bold leading-snug ${
                             latestSub.status === 'pending'
                               ? 'text-amber-400'
                               : latestSub.status === 'approved'
@@ -1358,16 +1578,39 @@ export const EcoMissionsPage: React.FC<EcoMissionsPageProps> = ({ mode = 'missio
                           }`}
                         >
                           {latestSub.status === 'pending'
-                            ? 'Admin tekshiruvida...'
+                            ? 'Tuman koordinatori tekshiruvida...'
                             : latestSub.status === 'approved'
                             ? 'Tasdiqlandi'
-                            : 'Rad etildi · Qayta yuboring'}
+                            : `Rad etildi${latestSub.adminNote ? `: ${latestSub.adminNote}` : ' · Qayta yuboring'}`}
                         </div>
                       )}
 
                       {channelErr && (
                         <div className="text-[10px] text-rose-400 font-semibold leading-snug">
                           {channelErr}
+                        </div>
+                      )}
+
+                      {mission.type === 'channel_subscribe' && isSuperAdmin && (
+                        <div className="flex flex-wrap items-center gap-1.5 pt-0.5">
+                          <button
+                            type="button"
+                            disabled={botCheck?.checking}
+                            onClick={() => handleCheckBotAdmin(mission)}
+                            className="px-2 py-0.5 rounded-lg bg-indigo-500/15 border border-indigo-400/30 text-[10px] font-bold text-indigo-300 inline-flex items-center gap-1 cursor-pointer"
+                          >
+                            <ShieldCheck className="w-3 h-3" />
+                            <span>{botCheck?.checking ? 'Tekshirilmoqda...' : 'Bot adminligini tekshirish'}</span>
+                          </button>
+                          {botCheck?.message && (
+                            <span
+                              className={`text-[10px] font-bold ${
+                                botCheck.isAdmin ? 'text-emerald-400' : 'text-amber-400'
+                              }`}
+                            >
+                              {botCheck.message}
+                            </span>
+                          )}
                         </div>
                       )}
                     </div>
@@ -1436,10 +1679,23 @@ export const EcoMissionsPage: React.FC<EcoMissionsPageProps> = ({ mode = 'missio
                             {isBusy ? (
                               <Loader2 className="w-3.5 h-3.5 animate-spin" />
                             ) : (
-                              <span>Tekshirish</span>
+                              <span>Tasdiqlash</span>
                             )}
                           </button>
                         </div>
+                      ) : mission.type === 'referral_invite' ? (
+                        <button
+                          type="button"
+                          disabled={isBusy || mission.status === 'paused'}
+                          onClick={() => handleReferralVerify(mission)}
+                          className="min-h-[34px] sm:min-h-[36px] px-3 py-1.5 rounded-xl bg-gradient-to-r from-[#00F5A0] to-[#10E88A] hover:brightness-105 disabled:opacity-50 text-[#04110B] font-extrabold text-xs flex items-center gap-1 shrink-0 cursor-pointer shadow-sm transition-all"
+                        >
+                          {isBusy ? (
+                            <Loader2 className="w-3.5 h-3.5 animate-spin" />
+                          ) : (
+                            <span>Tasdiqlash</span>
+                          )}
+                        </button>
                       ) : (
                         <button
                           type="button"
@@ -1447,7 +1703,11 @@ export const EcoMissionsPage: React.FC<EcoMissionsPageProps> = ({ mode = 'missio
                           onClick={() => setProofModalMission(mission)}
                           className="min-h-[34px] sm:min-h-[36px] px-3.5 sm:px-4 py-1.5 rounded-xl bg-gradient-to-r from-[#00F5A0] to-[#10E88A] hover:brightness-105 disabled:opacity-50 text-[#04110B] font-extrabold text-xs shrink-0 cursor-pointer shadow-sm transition-all"
                         >
-                          {latestSub?.status === 'pending' ? 'Kutilmoqda' : 'Bajarish'}
+                          {latestSub?.status === 'pending'
+                            ? 'Kutilmoqda'
+                            : latestSub?.status === 'rejected'
+                            ? 'Qayta yuborish'
+                            : 'Bajarish'}
                         </button>
                       )}
                     </div>
@@ -1473,6 +1733,9 @@ export const EcoMissionsPage: React.FC<EcoMissionsPageProps> = ({ mode = 'missio
           ) : (
             sortedSubmissions.map(sub => {
               const isBusy = reviewingSubId === sub.id;
+              const isVideoMedia =
+                sub.mediaType === 'video' ||
+                (sub.mediaUrl ? /\.(mp4|mov|webm|m4v|3gp|mkv)(\?|$)/i.test(sub.mediaUrl) : false);
               return (
                 <div
                   key={sub.id}
@@ -1480,11 +1743,12 @@ export const EcoMissionsPage: React.FC<EcoMissionsPageProps> = ({ mode = 'missio
                 >
                   <div className="flex flex-col sm:flex-row gap-4 flex-1 min-w-0">
                     {sub.mediaUrl ? (
-                      /\.(mp4|mov|webm|m4v)(\?|$)/i.test(sub.mediaUrl) ? (
+                      isVideoMedia ? (
                         <video
                           src={resolveMediaUrl(sub.mediaUrl)}
                           controls
-                          className="w-full sm:w-36 h-32 rounded-2xl object-cover border border-slate-700 shrink-0 bg-black"
+                          playsInline
+                          className="w-full sm:w-40 h-32 rounded-2xl object-cover border border-slate-700 shrink-0 bg-black"
                         />
                       ) : (
                         <img
@@ -1528,13 +1792,21 @@ export const EcoMissionsPage: React.FC<EcoMissionsPageProps> = ({ mode = 'missio
 
                       <div className="text-xs text-slate-500 dark:text-slate-400 font-semibold">
                         O‘quvchi: <span className="text-slate-900 dark:text-slate-200">{sub.userName}</span>
+                        {sub.userGrade ? ` (${sub.userGrade})` : ''}
                         {sub.schoolName ? ` · ${sub.schoolName}` : ''}
+                        {sub.district ? ` · ${sub.district}` : ''}
                       </div>
 
                       {sub.proofText && (
                         <p className="text-xs sm:text-sm text-slate-700 dark:text-slate-300 bg-slate-50 dark:bg-slate-950/60 p-3 rounded-xl border border-slate-200 dark:border-slate-800">
                           {sub.proofText}
                         </p>
+                      )}
+
+                      {sub.adminNote && sub.status !== 'pending' && (
+                        <div className="text-xs font-semibold text-rose-400">
+                          Izoh: {sub.adminNote}
+                        </div>
                       )}
 
                       {sub.aiCheck && (
@@ -1556,7 +1828,7 @@ export const EcoMissionsPage: React.FC<EcoMissionsPageProps> = ({ mode = 'missio
                     <div className="flex flex-col justify-between gap-2 w-full md:w-64 shrink-0">
                       <input
                         type="text"
-                        placeholder="Admin izohi (ixtiyoriy)"
+                        placeholder="Izoh (rad etishda sabab yozing)"
                         value={reviewNotes[sub.id] || ''}
                         onChange={e =>
                           setReviewNotes(prev => ({ ...prev, [sub.id]: e.target.value }))
@@ -1600,6 +1872,7 @@ export const EcoMissionsPage: React.FC<EcoMissionsPageProps> = ({ mode = 'missio
               <div>
                 <div className="text-xs font-bold text-emerald-500">
                   +{proofModalMission.rewardCoins} EcoCoin · +{proofModalMission.rewardCoins * 4} XP
+                  {proofModalMission.ecoSubcategory ? ` · ${resolveEcoSubcategoryLabel(proofModalMission.ecoSubcategory)}` : ''}
                 </div>
                 <h3 className="text-lg font-extrabold text-slate-900 dark:text-white leading-snug">
                   {proofModalMission.title}
@@ -1640,7 +1913,7 @@ export const EcoMissionsPage: React.FC<EcoMissionsPageProps> = ({ mode = 'missio
                 </span>
                 <input
                   type="file"
-                  accept="image/*,video/*,.mp4,.mov,.webm"
+                  accept="image/*,video/*,.mp4,.mov,.webm,.m4v"
                   className="hidden"
                   onChange={e => handleProofFileChange(proofModalMission.id, e)}
                 />
@@ -1648,23 +1921,33 @@ export const EcoMissionsPage: React.FC<EcoMissionsPageProps> = ({ mode = 'missio
 
               {proofMediaUrls[proofModalMission.id] && (
                 <div className="flex items-center gap-2">
-                  {/\.(mp4|mov|webm|m4v)(\?|$)/i.test(proofMediaUrls[proofModalMission.id]) ? (
-                    <video
-                      src={resolveMediaUrl(proofMediaUrls[proofModalMission.id])}
-                      className="w-14 h-11 rounded-xl object-cover border border-emerald-500/40 bg-black"
-                    />
+                  {(proofMediaTypes[proofModalMission.id] === 'video' ||
+                    /\.(mp4|mov|webm|m4v|3gp|mkv)(\?|$)/i.test(proofMediaUrls[proofModalMission.id])) ? (
+                    <div className="relative">
+                      <video
+                        src={resolveMediaUrl(proofMediaUrls[proofModalMission.id])}
+                        controls
+                        className="w-20 h-14 rounded-xl object-cover border border-emerald-500/40 bg-black"
+                      />
+                      <Video className="w-3 h-3 text-purple-300 absolute top-1 left-1 pointer-events-none" />
+                    </div>
                   ) : (
                     <img
                       src={resolveMediaUrl(proofMediaUrls[proofModalMission.id])}
                       alt="Dalil"
-                      className="w-11 h-11 rounded-xl object-cover border border-emerald-500/40"
+                      className="w-12 h-12 rounded-xl object-cover border border-emerald-500/40"
                     />
                   )}
                   <button
                     type="button"
-                    onClick={() =>
-                      setProofMediaUrls(prev => ({ ...prev, [proofModalMission.id]: '' }))
-                    }
+                    onClick={() => {
+                      setProofMediaUrls(prev => ({ ...prev, [proofModalMission.id]: '' }));
+                      setProofMediaTypes(prev => {
+                        const next = { ...prev };
+                        delete next[proofModalMission.id];
+                        return next;
+                      });
+                    }}
                     className="p-1.5 rounded-lg bg-rose-500/10 text-rose-400 cursor-pointer"
                   >
                     <X className="w-3.5 h-3.5" />
@@ -2182,7 +2465,7 @@ export const EcoMissionsPage: React.FC<EcoMissionsPageProps> = ({ mode = 'missio
       )}
 
       {/* ADMIN CREATE / EDIT MISSION MODAL */}
-      {modalOpen && canManageMissions && (
+      {modalOpen && canManageCurrentMode && (
         <div className="fixed inset-0 z-50 bg-[#020806]/85 backdrop-blur-lg flex items-center justify-center p-4 overflow-y-auto">
           <div className="w-full max-w-2xl rounded-3xl bg-white dark:bg-[#071812] border border-slate-200 dark:border-emerald-500/25 p-5 sm:p-7 space-y-5 shadow-2xl my-8 max-h-[92vh] overflow-y-auto">
             <div className="flex items-center justify-between">
@@ -2202,21 +2485,24 @@ export const EcoMissionsPage: React.FC<EcoMissionsPageProps> = ({ mode = 'missio
               <div
                 className={`grid gap-2 ${
                   editingMissionId
-                    ? 'grid-cols-3'
+                    ? 'grid-cols-2 sm:grid-cols-4'
                     : isQuizzesMode
                     ? 'grid-cols-1'
-                    : 'grid-cols-2'
+                    : 'grid-cols-3'
                 }`}
               >
                 {(
                   [
                     { id: 'quiz', label: 'Fan / Test' },
-                    { id: 'custom_task', label: 'Amaliy Topshiriq' },
+                    { id: 'custom_task', label: 'Ekologik' },
                     { id: 'channel_subscribe', label: 'Kanal Obuna' },
+                    { id: 'referral_invite', label: 'Taklif Missiya' },
                   ] as { id: MissionType; label: string }[]
                 )
                   .filter(t => {
-                    if (editingMissionId) return true;
+                    if (editingMissionId) {
+                      return isSuperAdmin ? true : t.id === 'quiz';
+                    }
                     return isQuizzesMode ? t.id === 'quiz' : t.id !== 'quiz';
                   })
                   .map(t => (
@@ -2243,7 +2529,7 @@ export const EcoMissionsPage: React.FC<EcoMissionsPageProps> = ({ mode = 'missio
                     type="text"
                     value={form.title}
                     onChange={e => setForm(prev => ({ ...prev, title: e.target.value }))}
-                    placeholder="Masalan: Geografiya testi"
+                    placeholder="Masalan: Maktab hovlisiga daraxt ekish"
                     className="w-full px-3.5 py-2.5 rounded-xl bg-slate-50 dark:bg-slate-950 border border-slate-200 dark:border-slate-800 text-sm text-slate-900 dark:text-white"
                   />
                 </div>
@@ -2631,21 +2917,66 @@ export const EcoMissionsPage: React.FC<EcoMissionsPageProps> = ({ mode = 'missio
                 </div>
               )}
 
+              {/* REFERRAL SPECIFIC */}
+              {form.type === 'referral_invite' && (
+                <div className="space-y-2 p-4 rounded-2xl bg-amber-500/5 border border-amber-500/25">
+                  <label className="text-xs font-bold text-amber-400 uppercase block">
+                    Talab qilinadigan do‘stlar soni (haqiqiy ro‘yxatdan o‘tganlar)
+                  </label>
+                  <input
+                    type="number"
+                    min={1}
+                    max={500}
+                    value={form.targetReferrals}
+                    onChange={e =>
+                      setForm(prev => ({
+                        ...prev,
+                        targetReferrals: Math.max(1, Math.min(500, Number(e.target.value) || 10)),
+                      }))
+                    }
+                    className="w-32 px-3 py-2 rounded-xl bg-white dark:bg-slate-950 border border-slate-200 dark:border-slate-800 text-sm font-mono font-black text-amber-400 tabular-nums"
+                  />
+                </div>
+              )}
+
               {/* CUSTOM TASK SPECIFIC */}
               {form.type === 'custom_task' && (
-                <label className="flex items-center gap-3 p-3.5 rounded-2xl bg-emerald-500/5 border border-emerald-500/20 cursor-pointer">
-                  <input
-                    type="checkbox"
-                    checked={form.requiresProof}
-                    onChange={e =>
-                      setForm(prev => ({ ...prev, requiresProof: e.target.checked }))
-                    }
-                    className="w-4 h-4 accent-emerald-500"
-                  />
-                  <span className="text-xs font-bold text-slate-700 dark:text-slate-200">
-                    Rasm / video dalil yuklash talab qilinsin
-                  </span>
-                </label>
+                <div className="space-y-3 p-4 rounded-2xl bg-emerald-500/5 border border-emerald-500/20">
+                  <div className="space-y-1">
+                    <label className="text-xs font-bold text-emerald-400 uppercase">
+                      Ekologik topshiriq yo‘nalishi
+                    </label>
+                    <select
+                      value={form.ecoSubcategory}
+                      onChange={e =>
+                        setForm(prev => ({
+                          ...prev,
+                          ecoSubcategory: e.target.value as EcoMissionSubcategory,
+                        }))
+                      }
+                      className="w-full px-3 py-2 rounded-xl bg-white dark:bg-slate-950 border border-slate-200 dark:border-slate-800 text-sm text-slate-900 dark:text-white"
+                    >
+                      {ECO_SUBCATEGORY_OPTIONS.map(opt => (
+                        <option key={opt.value} value={opt.value}>
+                          {opt.label}
+                        </option>
+                      ))}
+                    </select>
+                  </div>
+                  <label className="flex items-center gap-3 cursor-pointer">
+                    <input
+                      type="checkbox"
+                      checked={form.requiresProof}
+                      onChange={e =>
+                        setForm(prev => ({ ...prev, requiresProof: e.target.checked }))
+                      }
+                      className="w-4 h-4 accent-emerald-500"
+                    />
+                    <span className="text-xs font-bold text-slate-700 dark:text-slate-200">
+                      Rasm / video dalil yuklash talab qilinsin
+                    </span>
+                  </label>
+                </div>
               )}
 
               <div className="flex items-center justify-end gap-3 pt-2">

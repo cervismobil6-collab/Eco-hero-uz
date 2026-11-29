@@ -16,10 +16,12 @@ import {
   ShieldAlert,
   Sparkles,
   Star,
+  Target,
   Trophy,
   Upload,
   Users,
   X,
+  XCircle,
 } from 'lucide-react';
 import { useEco } from '../../context/EcoContext';
 import { EcoTelegramChatPanel } from '../chat/EcoTelegramChatPanel';
@@ -43,10 +45,13 @@ export const StudentDashboardView: React.FC = () => {
     dailyMissions,
     dailyMissionSubmissions,
     dailyMissionCompletions,
+    ecoMissions,
+    missionSubmissions,
     missionCompletions,
     adminIntent,
     clearAdminIntent,
     setActiveTab,
+    openMissionInTab,
     openRoleRequestModal,
     openOnboardingModal,
     updateUserProfile,
@@ -58,6 +63,7 @@ export const StudentDashboardView: React.FC = () => {
   } = useEco();
 
   const [detailTab, setDetailTab] = useState<'none' | 'reports' | 'media' | 'coins' | 'chat'>('none');
+  const [myMissionsFilter, setMyMissionsFilter] = useState<'active' | 'pending' | 'approved' | 'rejected'>('active');
   const [pendingChatRequests, setPendingChatRequests] = useState(0);
   const [avatarFailed, setAvatarFailed] = useState(false);
   const [uploadingAvatar, setUploadingAvatar] = useState(false);
@@ -180,6 +186,67 @@ export const StudentDashboardView: React.FC = () => {
     dailyMissionCompletions.length + missionCompletions.length + approvedMediaCount + myReports.filter((r) => r.status === 'resolved' || r.status === 'verified').length;
 
   const solvedTestsCount = missionCompletions.length;
+
+  const myMissionSubs = useMemo(
+    () => missionSubmissions.filter((s) => s.userId === user.uid),
+    [missionSubmissions, user.uid]
+  );
+
+  const categorizedMissions = useMemo(() => {
+    const activePlatformMissions = ecoMissions.filter((m) => m.status === 'active' && m.type !== 'quiz');
+    const latestSubByMission = new Map<string, (typeof myMissionSubs)[number]>();
+    for (const sub of [...myMissionSubs].sort(
+      (a, b) => new Date(b.createdAt).getTime() - new Date(a.createdAt).getTime()
+    )) {
+      if (!latestSubByMission.has(sub.missionId)) {
+        latestSubByMission.set(sub.missionId, sub);
+      }
+    }
+
+    const pendingSubs = myMissionSubs.filter((s) => s.status === 'pending');
+    const approvedSubs = myMissionSubs.filter((s) => s.status === 'approved');
+    const rejectedSubs = myMissionSubs.filter((s) => s.status === 'rejected');
+
+    const inProgress = activePlatformMissions.filter((m) => {
+      if (missionCompletions.includes(m.id)) return false;
+      const latest = latestSubByMission.get(m.id);
+      return latest?.status !== 'pending';
+    });
+
+    const completedDirectMissions = ecoMissions.filter(
+      (m) =>
+        m.type !== 'quiz' &&
+        missionCompletions.includes(m.id) &&
+        !approvedSubs.some((s) => s.missionId === m.id)
+    );
+
+    const missionCoinsEarned =
+      approvedSubs.reduce((acc, s) => acc + Number(s.awardedCoins || 0), 0) +
+      completedDirectMissions.reduce((acc, m) => acc + Number(m.rewardCoins || 0), 0);
+
+    return {
+      inProgress,
+      pendingSubs,
+      approvedItems: [
+        ...approvedSubs.map((s) => ({
+          id: s.id,
+          missionId: s.missionId,
+          title: s.missionTitle,
+          coins: Number(s.awardedCoins || 0),
+          date: s.createdAt,
+        })),
+        ...completedDirectMissions.map((m) => ({
+          id: m.id,
+          missionId: m.id,
+          title: m.title,
+          coins: Number(m.rewardCoins || 0),
+          date: m.createdAt,
+        })),
+      ],
+      rejectedSubs,
+      missionCoinsEarned,
+    };
+  }, [ecoMissions, myMissionSubs, missionCompletions]);
 
   const activityPercentage = useMemo(() => {
     const score = Math.min(
@@ -633,6 +700,181 @@ export const StudentDashboardView: React.FC = () => {
               {user.streakDays || 1} kun
             </div>
           </div>
+        </div>
+      </div>
+
+      {/* 5.5 MENING MISSIYALARIM TABBED PANEL */}
+      <div className="p-4 sm:p-5 rounded-[24px] bg-[#072617]/95 border border-emerald-400/20 space-y-4 shadow-md">
+        <div className="flex flex-wrap items-center justify-between gap-2">
+          <div className="flex items-center gap-2">
+            <Target className="w-5 h-5 text-[#00F5A0]" />
+            <h3 className="text-base font-extrabold text-white tracking-tight">Mening missiyalarim</h3>
+          </div>
+          <div className="flex items-center gap-2">
+            <span className="inline-flex items-center gap-1 px-2.5 py-1 rounded-full bg-amber-500/15 border border-amber-400/35 text-amber-300 text-[11px] font-mono font-bold tabular-nums">
+              <Coins className="w-3.5 h-3.5" />+{categorizedMissions.missionCoinsEarned} EC
+            </span>
+            <button
+              type="button"
+              onClick={() => openMissionInTab()}
+              className="text-xs font-bold text-emerald-400 hover:text-emerald-300 inline-flex items-center gap-1 cursor-pointer"
+            >
+              <span>Barchasi</span>
+              <ArrowRight className="w-3.5 h-3.5" />
+            </button>
+          </div>
+        </div>
+
+        <div className="grid grid-cols-2 sm:grid-cols-4 gap-1.5">
+          {(
+            [
+              {
+                id: 'active',
+                label: `Bajarilayotgan (${categorizedMissions.inProgress.length})`,
+              },
+              {
+                id: 'pending',
+                label: `Tekshiruvdagi (${categorizedMissions.pendingSubs.length})`,
+              },
+              {
+                id: 'approved',
+                label: `Tasdiqlangan (${categorizedMissions.approvedItems.length})`,
+              },
+              {
+                id: 'rejected',
+                label: `Rad etilgan (${categorizedMissions.rejectedSubs.length})`,
+              },
+            ] as const
+          ).map((tab) => (
+            <button
+              key={tab.id}
+              type="button"
+              onClick={() => setMyMissionsFilter(tab.id)}
+              className={`min-h-[38px] px-2.5 py-1.5 rounded-xl text-[11px] font-bold transition-all cursor-pointer tabular-nums ${
+                myMissionsFilter === tab.id
+                  ? 'bg-gradient-to-r from-[#00F5A0] to-[#10B981] text-[#04110B] font-extrabold'
+                  : 'bg-[#041b10]/90 text-emerald-100/75 border border-emerald-500/15 hover:border-emerald-400/40'
+              }`}
+            >
+              {tab.label}
+            </button>
+          ))}
+        </div>
+
+        <div className="space-y-2">
+          {myMissionsFilter === 'active' &&
+            (categorizedMissions.inProgress.length === 0 ? (
+              <p className="text-xs text-emerald-100/65 text-center py-4">
+                Barcha faol missiyalar bajarilgan yoki tekshiruvga yuborilgan!
+              </p>
+            ) : (
+              categorizedMissions.inProgress.slice(0, 5).map((m) => (
+                <div
+                  key={m.id}
+                  className="p-3 rounded-2xl bg-[#041b10]/90 border border-emerald-500/15 flex items-center justify-between gap-3"
+                >
+                  <div className="min-w-0">
+                    <div className="text-xs sm:text-sm font-extrabold text-white truncate">
+                      {m.title}
+                    </div>
+                    <div className="text-[11px] text-amber-300 font-mono font-bold">
+                      +{m.rewardCoins} EcoCoin · +{m.rewardCoins * 4} XP
+                    </div>
+                  </div>
+                  <button
+                    type="button"
+                    onClick={() => openMissionInTab(m.id)}
+                    className="min-h-[34px] px-3 py-1.5 rounded-xl bg-emerald-500 hover:bg-emerald-400 text-[#04110B] text-xs font-extrabold shrink-0 cursor-pointer"
+                  >
+                    Bajarish
+                  </button>
+                </div>
+              ))
+            ))}
+
+          {myMissionsFilter === 'pending' &&
+            (categorizedMissions.pendingSubs.length === 0 ? (
+              <p className="text-xs text-emerald-100/65 text-center py-4">
+                Tekshiruvda turgan missiyalar hozircha yo‘q.
+              </p>
+            ) : (
+              categorizedMissions.pendingSubs.map((s) => (
+                <div
+                  key={s.id}
+                  className="p-3 rounded-2xl bg-[#041b10]/90 border border-amber-500/25 flex items-center justify-between gap-3"
+                >
+                  <div className="min-w-0">
+                    <div className="text-xs sm:text-sm font-extrabold text-white truncate">
+                      {s.missionTitle}
+                    </div>
+                    <div className="text-[11px] text-amber-300 font-semibold flex items-center gap-1">
+                      <Clock className="w-3 h-3" />
+                      <span>Tuman koordinatori tekshiruvida · +{s.awardedCoins} EC</span>
+                    </div>
+                  </div>
+                  <span className="px-2.5 py-1 rounded-full bg-amber-500/15 text-amber-300 text-[10.5px] font-bold shrink-0">
+                    Kutilmoqda
+                  </span>
+                </div>
+              ))
+            ))}
+
+          {myMissionsFilter === 'approved' &&
+            (categorizedMissions.approvedItems.length === 0 ? (
+              <p className="text-xs text-emerald-100/65 text-center py-4">
+                Hali tasdiqlangan missiyalar mavjud emas.
+              </p>
+            ) : (
+              categorizedMissions.approvedItems.map((item) => (
+                <div
+                  key={item.id}
+                  className="p-3 rounded-2xl bg-[#041b10]/90 border border-emerald-500/25 flex items-center justify-between gap-3"
+                >
+                  <div className="min-w-0">
+                    <div className="text-xs sm:text-sm font-extrabold text-white truncate">
+                      {item.title}
+                    </div>
+                    <div className="text-[11px] text-emerald-300 font-semibold">
+                      Tasdiqlangan · {new Date(item.date).toLocaleDateString('uz-UZ')}
+                    </div>
+                  </div>
+                  <span className="inline-flex items-center gap-1 px-2.5 py-1 rounded-full bg-emerald-500/15 text-[#00F5A0] text-[11px] font-mono font-extrabold shrink-0">
+                    <CheckCircle2 className="w-3.5 h-3.5" />+{item.coins} EC
+                  </span>
+                </div>
+              ))
+            ))}
+
+          {myMissionsFilter === 'rejected' &&
+            (categorizedMissions.rejectedSubs.length === 0 ? (
+              <p className="text-xs text-emerald-100/65 text-center py-4">
+                Rad etilgan missiyalar yo‘q.
+              </p>
+            ) : (
+              categorizedMissions.rejectedSubs.map((s) => (
+                <div
+                  key={s.id}
+                  className="p-3 rounded-2xl bg-[#041b10]/90 border border-rose-500/30 flex items-center justify-between gap-3"
+                >
+                  <div className="min-w-0 space-y-0.5">
+                    <div className="text-xs sm:text-sm font-extrabold text-white truncate flex items-center gap-1.5">
+                      <XCircle className="w-3.5 h-3.5 text-rose-400 shrink-0" />
+                      <span className="truncate">{s.missionTitle}</span>
+                    </div>
+                    <div className="text-[11px] text-rose-300 leading-snug">
+                      Sabab: {s.adminNote || 'Dalil talablarga mos kelmadi'}
+                    </div>
+                  </div>
+                  <button
+                    type="button"
+                    onClick={() => openMissionInTab(s.missionId)}
+                    className="min-h-[34px] px-3 py-1.5 rounded-xl bg-rose-500/20 hover:bg-rose-500/30 border border-rose-400/40 text-rose-200 text-[11px] font-extrabold shrink-0 cursor-pointer"
+                  >
+                    Qayta yuborish
+                  </button>
+                </div>
+              ))
+            ))}
         </div>
       </div>
 

@@ -684,6 +684,15 @@ function isAuditLogInCallerDistrict(log: any, caller: any): boolean {
       return true;
     }
   }
+  if (log.targetCollection === 'mission_submissions' && log.targetId) {
+    const ms = (centralDb.missionSubmissions || []).find((s: any) => s.id === log.targetId);
+    if (ms) {
+      const sc = resolveMissionSubmissionScope(ms);
+      if (sc.district.toLowerCase() === cDist && (!cReg || !sc.region || sc.region.toLowerCase() === cReg)) {
+        return true;
+      }
+    }
+  }
   return false;
 }
 
@@ -736,6 +745,89 @@ function isOrderInCallerRegion(order: any, caller: any): boolean {
   if (sch && String(sch.region || '').trim().toLowerCase() === cReg) return true;
   const owner = order.userId ? findUserByAnyIdentifier({ uid: order.userId }) : null;
   return Boolean(owner && String(owner.region || '').trim().toLowerCase() === cReg);
+}
+
+function computeVerifiedReferralCountForUser(uid: string): { count: number; uniqueUids: string[] } {
+  if (!uid) return { count: 0, uniqueUids: [] };
+  const uniqueSet = new Set<string>();
+  const allRefs = Array.isArray(centralDb.referrals) ? centralDb.referrals : [];
+  for (const r of allRefs) {
+    if (!r || String(r.referrerUid || '') !== String(uid)) continue;
+    const referredUid = String(r.referredUid || '').trim();
+    if (!referredUid || referredUid === String(uid)) continue;
+    const referredUser = findUserByAnyIdentifier({ uid: referredUid });
+    if (!referredUser) continue;
+    uniqueSet.add(referredUser.uid || referredUid);
+  }
+  return { count: uniqueSet.size, uniqueUids: Array.from(uniqueSet) };
+}
+
+function resolveMissionSubmissionScope(sub: any): {
+  region: string;
+  district: string;
+  schoolId: string;
+  schoolName: string;
+} {
+  let region = String(sub?.region || '').trim();
+  let district = String(sub?.district || '').trim();
+  let schoolId = String(sub?.schoolId || '').trim();
+  let schoolName = String(sub?.schoolName || '').trim();
+
+  if (!region || !district || !schoolId) {
+    const owner = sub?.userId ? findUserByAnyIdentifier({ uid: sub.userId }) : null;
+    if (owner) {
+      if (!region) region = String(owner.region || '').trim();
+      if (!district) district = String(owner.district || '').trim();
+      if (!schoolId) schoolId = String(owner.schoolId || '').trim();
+      if (!schoolName) schoolName = String(owner.schoolName || '').trim();
+    }
+  }
+  if ((!region || !district) && (schoolId || schoolName)) {
+    const sch = (centralDb.schools || []).find(
+      (s: any) => (schoolId && s.id === schoolId) || (schoolName && s.name === schoolName)
+    );
+    if (sch) {
+      if (!region) region = String(sch.region || '').trim();
+      if (!district) district = String(sch.district || '').trim();
+    }
+  }
+  return { region, district, schoolId, schoolName };
+}
+
+function getScopedMissionSubmissions(caller: any): any[] {
+  if (!caller) return [];
+  const all = Array.isArray(centralDb.missionSubmissions) ? centralDb.missionSubmissions : [];
+  if (checkIsSuperAdmin(caller) || hasAnyRole(caller, ['moderator'])) {
+    return all;
+  }
+  const cReg = String(caller.region || '').trim().toLowerCase();
+  const cDist = String(caller.district || '').trim().toLowerCase();
+  if (hasAnyRole(caller, ['regional_coordinator'])) {
+    return all.filter((s: any) => {
+      if (s.userId === caller.uid) return true;
+      const sc = resolveMissionSubmissionScope(s);
+      return Boolean(cReg && sc.region.toLowerCase() === cReg);
+    });
+  }
+  if (hasAnyRole(caller, ['district_coordinator'])) {
+    return all.filter((s: any) => {
+      if (s.userId === caller.uid) return true;
+      const sc = resolveMissionSubmissionScope(s);
+      return Boolean(cDist && sc.district.toLowerCase() === cDist && (!cReg || !sc.region || sc.region.toLowerCase() === cReg));
+    });
+  }
+  if (hasAnyRole(caller, ['school_admin'])) {
+    return all.filter((s: any) => {
+      if (s.userId === caller.uid) return true;
+      const sc = resolveMissionSubmissionScope(s);
+      const sameSchoolId = Boolean(caller.schoolId && sc.schoolId && sc.schoolId === caller.schoolId);
+      const sameSchoolName = Boolean(
+        caller.schoolName && sc.schoolName && sc.schoolName.toLowerCase() === String(caller.schoolName).trim().toLowerCase()
+      );
+      return sameSchoolId || sameSchoolName;
+    });
+  }
+  return all.filter((s: any) => s.userId === caller.uid);
 }
 
 // Unified Scoped Bootstrap Endpoint (Strict RBAC & PII Redaction)
@@ -841,11 +933,7 @@ app.get('/api/bootstrap', (req: AuthenticatedRequest, res) => {
     const visibleMissions = (centralDb.ecoMissions || [])
       .filter((m: any) => m.status === 'active' || canManageMissions)
       .map((m: any) => sanitizeMissionForCaller(m, canManageMissions));
-    const visibleMissionSubmissions = !caller
-      ? []
-      : canManageMissions
-      ? centralDb.missionSubmissions || []
-      : (centralDb.missionSubmissions || []).filter((s: any) => s.userId === caller.uid);
+    const visibleMissionSubmissions = getScopedMissionSubmissions(caller);
     const callerCompletedMissions = caller ? centralDb.missionCompletions?.[caller.uid] || [] : [];
 
     const visibleDailyMissions = (centralDb.dailyMissions || []).filter(
@@ -918,6 +1006,8 @@ app.get('/api/bootstrap', (req: AuthenticatedRequest, res) => {
       ecoMissions: visibleMissions,
       missionSubmissions: visibleMissionSubmissions,
       missionCompletions: callerCompletedMissions,
+      botUsername: activeBotUsername,
+      verifiedReferralsCount: caller ? computeVerifiedReferralCountForUser(caller.uid).count : 0,
       dailyMissions: visibleDailyMissions,
       dailyMissionSubmissions: visibleDailyMissionSubmissions,
       dailyMissionCompletions: callerCompletedDailyMissions,
@@ -13811,13 +13901,16 @@ app.get('/api/missions', (req: AuthenticatedRequest, res) => {
   const missions = (centralDb.ecoMissions || [])
     .filter((m: any) => m.status === 'active' || isAdmin)
     .map((m: any) => sanitizeMissionForCaller(m, isAdmin));
-  const submissions = !caller
-    ? []
-    : isAdmin
-    ? centralDb.missionSubmissions || []
-    : (centralDb.missionSubmissions || []).filter((s: any) => s.userId === caller.uid);
+  const submissions = getScopedMissionSubmissions(caller);
   const completedIds = caller ? centralDb.missionCompletions?.[caller.uid] || [] : [];
-  res.json({ success: true, missions, submissions, completedIds });
+  res.json({
+    success: true,
+    missions,
+    submissions,
+    completedIds,
+    botUsername: activeBotUsername,
+    verifiedReferralsCount: caller ? computeVerifiedReferralCountForUser(caller.uid).count : 0,
+  });
 });
 
 app.post('/api/missions', requireRoles('super_admin', 'moderator', 'school_admin'), (req: AuthenticatedRequest, res) => {
@@ -13829,6 +13922,8 @@ app.post('/api/missions', requireRoles('super_admin', 'moderator', 'school_admin
       description,
       rewardCoins,
       category,
+      ecoSubcategory,
+      targetReferrals,
       questions,
       passingPercent,
       question,
@@ -13843,8 +13938,14 @@ app.post('/api/missions', requireRoles('super_admin', 'moderator', 'school_admin
       durationLabel,
     } = req.body || {};
 
-    if (!title || !['quiz', 'channel_subscribe', 'custom_task'].includes(type)) {
+    if (!title || !['quiz', 'channel_subscribe', 'custom_task', 'referral_invite'].includes(type)) {
       return res.status(400).json({ error: 'Topshiriq turi va sarlavhasi kiritilishi shart' });
+    }
+
+    if (type !== 'quiz' && !checkIsSuperAdmin(caller)) {
+      return res.status(403).json({
+        error: "Faqat Super Admin ekologik, obuna va taklif missiyalarini yaratishi mumkin.",
+      });
     }
 
     const nowIso = new Date().toISOString();
@@ -13855,7 +13956,7 @@ app.post('/api/missions', requireRoles('super_admin', 'moderator', 'school_admin
       description: String(description || '').trim(),
       rewardCoins: Math.max(1, Number(rewardCoins) || 100),
       status: 'active',
-      category: category || type,
+      category: category || (type === 'referral_invite' ? 'referral' : type),
       ...(imageUrl ? { imageUrl: String(imageUrl).trim() } : {}),
       ...(durationLabel ? { durationLabel: String(durationLabel).trim() } : {}),
       createdAt: nowIso,
@@ -13887,14 +13988,27 @@ app.post('/api/missions', requireRoles('super_admin', 'moderator', 'school_admin
       if (cleanUser && !cleanUser.startsWith('@')) cleanUser = `@${cleanUser}`;
       newMission.channelUsername = cleanUser;
       newMission.channelUrl = String(channelUrl || `https://t.me/${cleanUser.replace(/^@/, '')}`).trim();
+    } else if (type === 'referral_invite') {
+      newMission.targetReferrals = Math.max(1, Math.min(1000, Number(targetReferrals) || 10));
+      if (!newMission.durationLabel) newMission.durationLabel = 'Muddatsiz';
     } else {
       newMission.requiresProof = requiresProof !== false;
-      newMission.proofType = proofType || 'image';
+      newMission.proofType = ['image', 'video', 'any'].includes(proofType) ? proofType : 'any';
+      newMission.ecoSubcategory = String(ecoSubcategory || 'other').trim() || 'other';
     }
 
     if (!Array.isArray(centralDb.ecoMissions)) centralDb.ecoMissions = [];
     centralDb.ecoMissions.unshift(newMission);
     removeDeletedId(newMission.id);
+    addAuditLog({
+      actorUid: caller.uid,
+      actorName: caller.fullName,
+      actorRole: caller.role,
+      action: 'mission_created',
+      targetCollection: 'eco_missions',
+      targetId: newMission.id,
+      details: { type: newMission.type, title: newMission.title, rewardCoins: newMission.rewardCoins },
+    });
     saveCentralDb();
     broadcastRealtimeEvent('db:updated', { scope: 'missions' });
     upsertCatalogDocToFirestoreRest('eco_missions', newMission.id, newMission, getFirebaseTokenFromReq(req)).catch(() => {});
@@ -13910,10 +14024,66 @@ app.get('/api/missions/:id/admin-detail', requireRoles('super_admin', 'moderator
   res.json({ success: true, mission });
 });
 
-app.patch('/api/missions/:id', requireRoles('super_admin', 'moderator', 'school_admin'), (req: AuthenticatedRequest, res) => {
+app.get('/api/missions/:id/check-bot-admin', requireRoles('super_admin'), async (req: AuthenticatedRequest, res) => {
   try {
     const mission = (centralDb.ecoMissions || []).find((m: any) => m.id === req.params.id);
+    if (!mission) return res.status(404).json({ ok: false, error: 'Topshiriq topilmadi' });
+    const chatHandle = resolveTelegramChannelHandle(mission.channelUsername, mission.channelUrl);
+    if (!chatHandle) {
+      return res.status(400).json({ ok: false, isAdmin: false, error: 'Kanal @username ko‘rsatilmagan' });
+    }
+    if (!activeBotToken) {
+      return res.status(503).json({ ok: false, isAdmin: false, error: 'Telegram bot tokeni sozlanmagan' });
+    }
+    const meRes = await fetch(`https://api.telegram.org/bot${activeBotToken}/getMe`, {
+      signal: AbortSignal.timeout(5000),
+    });
+    const meJson: any = await meRes.json().catch(() => null);
+    if (!meJson?.ok || !meJson?.result?.id) {
+      return res.status(502).json({ ok: false, isAdmin: false, error: 'Bot maʼlumotini olishda xatolik' });
+    }
+    const botId = meJson.result.id;
+    const cmRes = await fetch(
+      `https://api.telegram.org/bot${activeBotToken}/getChatMember?chat_id=${encodeURIComponent(chatHandle)}&user_id=${encodeURIComponent(String(botId))}`,
+      { signal: AbortSignal.timeout(6000) }
+    );
+    const cmJson: any = await cmRes.json().catch(() => null);
+    if (!cmJson?.ok || !cmJson?.result) {
+      return res.json({
+        ok: true,
+        isAdmin: false,
+        status: 'not_in_chat',
+        botUsername: meJson.result.username || activeBotUsername,
+        chatHandle,
+        error: cmJson?.description || `Bot ${chatHandle} kanalida administrator emas.`,
+      });
+    }
+    const st = String(cmJson.result.status || '');
+    const isAdmin = st === 'administrator' || st === 'creator';
+    return res.json({
+      ok: true,
+      isAdmin,
+      status: st,
+      botUsername: meJson.result.username || activeBotUsername,
+      chatHandle,
+      ...(isAdmin ? {} : { error: `Bot ${chatHandle} kanalida oddiy a'zo (${st}), admin huquqi berilmagan.` }),
+    });
+  } catch (err: any) {
+    return res.status(502).json({ ok: false, isAdmin: false, error: err?.message || 'Telegram bilan ulanish xatosi' });
+  }
+});
+
+app.patch('/api/missions/:id', requireRoles('super_admin', 'moderator', 'school_admin'), (req: AuthenticatedRequest, res) => {
+  try {
+    const caller = req.authUser;
+    const mission = (centralDb.ecoMissions || []).find((m: any) => m.id === req.params.id);
     if (!mission) return res.status(404).json({ error: 'Topshiriq topilmadi' });
+
+    if (mission.type !== 'quiz' && !checkIsSuperAdmin(caller)) {
+      return res.status(403).json({
+        error: "Faqat Super Admin ekologik, obuna va taklif missiyalarini tahrirlashi mumkin.",
+      });
+    }
 
     const {
       title,
@@ -13929,6 +14099,9 @@ app.patch('/api/missions/:id', requireRoles('super_admin', 'moderator', 'school_
       channelUsername,
       channelUrl,
       requiresProof,
+      proofType,
+      ecoSubcategory,
+      targetReferrals,
       category,
       imageUrl,
       durationLabel,
@@ -13941,6 +14114,13 @@ app.patch('/api/missions/:id', requireRoles('super_admin', 'moderator', 'school_
     if (imageUrl !== undefined) mission.imageUrl = String(imageUrl).trim();
     if (durationLabel !== undefined) mission.durationLabel = String(durationLabel).trim();
     if (passingPercent !== undefined) mission.passingPercent = Math.max(10, Math.min(100, Number(passingPercent) || 70));
+    if (ecoSubcategory !== undefined) mission.ecoSubcategory = String(ecoSubcategory).trim() || 'other';
+    if (targetReferrals !== undefined) {
+      mission.targetReferrals = Math.max(1, Math.min(1000, Number(targetReferrals) || 10));
+    }
+    if (proofType !== undefined && ['image', 'video', 'any'].includes(proofType)) {
+      mission.proofType = proofType;
+    }
 
     if (Array.isArray(questions) && questions.length > 0) {
       const normalized = normalizeQuizQuestions({ questions });
@@ -13986,6 +14166,15 @@ app.patch('/api/missions/:id', requireRoles('super_admin', 'moderator', 'school_
     if (requiresProof !== undefined) mission.requiresProof = Boolean(requiresProof);
     mission.updatedAt = new Date().toISOString();
 
+    addAuditLog({
+      actorUid: caller.uid,
+      actorName: caller.fullName,
+      actorRole: caller.role,
+      action: 'mission_updated',
+      targetCollection: 'eco_missions',
+      targetId: mission.id,
+      details: { type: mission.type, title: mission.title, status: mission.status },
+    });
     saveCentralDb();
     broadcastRealtimeEvent('db:updated', { scope: 'missions' });
     upsertCatalogDocToFirestoreRest('eco_missions', mission.id, mission, getFirebaseTokenFromReq(req)).catch(() => {});
@@ -13997,11 +14186,27 @@ app.patch('/api/missions/:id', requireRoles('super_admin', 'moderator', 'school_
 
 app.delete('/api/missions/:id', requireRoles('super_admin', 'moderator', 'school_admin'), (req: AuthenticatedRequest, res) => {
   try {
+    const caller = req.authUser;
     const idx = (centralDb.ecoMissions || []).findIndex((m: any) => m.id === req.params.id);
+    const existingMission = idx !== -1 ? centralDb.ecoMissions[idx] : null;
+    if (existingMission && existingMission.type !== 'quiz' && !checkIsSuperAdmin(caller)) {
+      return res.status(403).json({
+        error: "Faqat Super Admin ekologik, obuna va taklif missiyalarini o'chirishi mumkin.",
+      });
+    }
     if (idx !== -1) {
       centralDb.ecoMissions.splice(idx, 1);
     }
     recordDeletedId(req.params.id);
+    addAuditLog({
+      actorUid: caller.uid,
+      actorName: caller.fullName,
+      actorRole: caller.role,
+      action: 'mission_deleted',
+      targetCollection: 'eco_missions',
+      targetId: req.params.id,
+      details: { title: existingMission?.title || req.params.id },
+    });
     saveCentralDb();
     broadcastRealtimeEvent('db:updated', { scope: 'missions' });
     deleteCatalogDocFromFirestoreRest('eco_missions', req.params.id, req.authUser.uid, getFirebaseTokenFromReq(req)).catch(() => {});
@@ -14468,11 +14673,76 @@ app.post('/api/missions/:id/submit', requireAuth, async (req: AuthenticatedReque
     }
 
     const reward = Math.max(1, Number(mission.rewardCoins) || 50);
+    const rewardXp = reward * 4;
     const nowIso = new Date().toISOString();
 
     if (mission.type === 'quiz') {
       return res.status(400).json({
         error: "Testlar nazorat ostida bittadan savol rejimida (/quiz/start va /quiz/answer) topshiriladi.",
+      });
+    }
+
+    if (mission.type === 'referral_invite') {
+      const targetReferrals = Math.max(1, Number(mission.targetReferrals) || 10);
+      const { count } = computeVerifiedReferralCountForUser(caller.uid);
+      if (count < targetReferrals) {
+        return res.status(400).json({
+          success: false,
+          verifiedCount: count,
+          targetReferrals,
+          error: `Hali yetarli do'st taklif qilinmagan (${count}/${targetReferrals}). Shaxsiy havolangiz orqali yangi foydalanuvchilar ro'yxatdan o'tishi kerak!`,
+        });
+      }
+
+      userCompleted.push(mission.id);
+      centralDb.missionCompletions[caller.uid] = userCompleted;
+      caller.ecoCoins = (caller.ecoCoins || 0) + reward;
+      caller.totalCoinsEarned = (caller.totalCoinsEarned || 0) + reward;
+      caller.ecoXP = Number(caller.ecoXP || 0) + rewardXp;
+      syncUserStatsConsistency(caller);
+      upsertUser(caller);
+
+      if (caller.schoolId) {
+        const sch = (centralDb.schools || []).find((s: any) => s.id === caller.schoolId);
+        if (sch) sch.totalCoins = (sch.totalCoins || 0) + reward;
+      }
+
+      recordTransaction({
+        userId: caller.uid,
+        amount: reward,
+        type: 'earn',
+        status: 'approved',
+        reason: `Taklif missiyasi bajarildi (${count}/${targetReferrals}): ${mission.title}`,
+      });
+      centralDb.notifications.unshift({
+        id: `notif_refm_${Date.now()}_${Math.random().toString(36).slice(2, 5)}`,
+        userId: caller.uid,
+        title: `🎉 +${reward} EcoCoin! Taklif missiyasi bajarildi`,
+        message: `"${mission.title}" missiyasi bo'yicha ${count} ta do'st tasdiqlandi va +${reward} EcoCoin berildi!`,
+        type: 'coin',
+        read: false,
+        createdAt: nowIso,
+      });
+      addAuditLog({
+        actorUid: caller.uid,
+        actorName: caller.fullName,
+        actorRole: caller.role,
+        action: 'referral_mission_claimed',
+        targetCollection: 'eco_missions',
+        targetId: mission.id,
+        details: { verifiedCount: count, targetReferrals, rewardCoins: reward },
+      });
+      saveCentralDb();
+      broadcastRealtimeEvent('db:updated', { scope: 'missions' });
+      return res.json({
+        success: true,
+        verifiedCount: count,
+        targetReferrals,
+        awardedCoins: reward,
+        awardedXp: rewardXp,
+        newBalance: caller.ecoCoins,
+        completedIds: userCompleted,
+        message: `Tabriklaymiz! ${count} nafar do'stingiz tasdiqlandi: +${reward} EcoCoin va +${rewardXp} XP berildi!`,
       });
     }
 
@@ -14496,6 +14766,15 @@ app.post('/api/missions/:id/submit', requireAuth, async (req: AuthenticatedReque
       centralDb.missionCompletions[caller.uid] = userCompleted;
       caller.ecoCoins = (caller.ecoCoins || 0) + reward;
       caller.totalCoinsEarned = (caller.totalCoinsEarned || 0) + reward;
+      caller.ecoXP = Number(caller.ecoXP || 0) + rewardXp;
+      syncUserStatsConsistency(caller);
+      upsertUser(caller);
+
+      if (caller.schoolId) {
+        const sch = (centralDb.schools || []).find((s: any) => s.id === caller.schoolId);
+        if (sch) sch.totalCoins = (sch.totalCoins || 0) + reward;
+      }
+
       recordTransaction({
         userId: caller.uid,
         amount: reward,
@@ -14503,33 +14782,61 @@ app.post('/api/missions/:id/submit', requireAuth, async (req: AuthenticatedReque
         status: 'approved',
         reason: `Telegram kanalga obuna: ${mission.title}`,
       });
+      centralDb.notifications.unshift({
+        id: `notif_ch_${Date.now()}_${Math.random().toString(36).slice(2, 5)}`,
+        userId: caller.uid,
+        title: `✅ +${reward} EcoCoin! Telegram obunasi tasdiqlandi`,
+        message: `"${mission.title}" kanali bo'yicha obunangiz tasdiqlandi!`,
+        type: 'coin',
+        read: false,
+        createdAt: nowIso,
+      });
+      addAuditLog({
+        actorUid: caller.uid,
+        actorName: caller.fullName,
+        actorRole: caller.role,
+        action: 'channel_mission_verified',
+        targetCollection: 'eco_missions',
+        targetId: mission.id,
+        details: { channel: verifyRes.chatHandle || mission.channelUsername, rewardCoins: reward },
+      });
       saveCentralDb();
+      broadcastRealtimeEvent('db:updated', { scope: 'missions' });
       return res.json({
         success: true,
         verified: true,
         awardedCoins: reward,
+        awardedXp: rewardXp,
         newBalance: caller.ecoCoins,
         completedIds: userCompleted,
-        message: `Obuna haqiqiy tasdiqlandi! +${reward} EcoCoin balansingizga qo'shildi!`,
+        message: `Obuna haqiqiy tasdiqlandi! +${reward} EcoCoin va +${rewardXp} XP balansingizga qo'shildi!`,
       });
     }
 
-    // custom_task
-    const { proofText, mediaUrl } = req.body || {};
+    // custom_task (ecological missions)
+    const { proofText, mediaUrl, mediaType } = req.body || {};
     const existingPending = (centralDb.missionSubmissions || []).find(
       (s: any) => s.missionId === mission.id && s.userId === caller.uid && s.status === 'pending'
     );
     if (existingPending) {
-      return res.status(400).json({ error: 'Ushbu topshiriq bo‘yicha arizangiz allaqachon admin tekshiruvida' });
+      return res.status(400).json({ error: 'Ushbu topshiriq bo‘yicha arizangiz allaqachon tuman koordinatori tekshiruvida' });
     }
 
-    if (mission.requiresProof !== false && !proofText && !mediaUrl) {
-      return res.status(400).json({ error: 'Topshiriq bajarilganini tasdiqlovchi rasm yoki izoh yuklang' });
+    const cleanMediaUrl = String(mediaUrl || '').trim();
+    if (mission.requiresProof !== false && !proofText && !cleanMediaUrl) {
+      return res.status(400).json({ error: 'Topshiriq bajarilganini tasdiqlovchi rasm yoki video dalil yuklang' });
     }
+
+    const isVideoUrl = /\.(mp4|mov|webm|m4v|3gp|mkv)(\?|$)/i.test(cleanMediaUrl);
+    const resolvedMediaType: 'image' | 'video' | undefined = cleanMediaUrl
+      ? mediaType === 'video' || isVideoUrl
+        ? 'video'
+        : 'image'
+      : undefined;
 
     let aiCheck: any = undefined;
-    if (mediaUrl && process.env.GEMINI_API_KEY) {
-      const inline = await resolveImageInputToInlineData(mediaUrl);
+    if (cleanMediaUrl && resolvedMediaType === 'image' && process.env.GEMINI_API_KEY) {
+      const inline = await resolveImageInputToInlineData(cleanMediaUrl);
       if (inline) {
         try {
           const resp: any = await generateContentWithModelFallback(
@@ -14559,22 +14866,34 @@ app.post('/api/missions/:id/submit', requireAuth, async (req: AuthenticatedReque
             });
           }
         } catch {
-          // allow admin manual review
+          // allow coordinator manual review
         }
       }
     }
 
-    const submission = {
+    const matchedSchool =
+      (caller.schoolId && (centralDb.schools || []).find((s: any) => s.id === caller.schoolId)) ||
+      (caller.schoolName &&
+        (centralDb.schools || []).find(
+          (s: any) => String(s.name || '').trim().toLowerCase() === String(caller.schoolName || '').trim().toLowerCase()
+        )) ||
+      null;
+
+    const submission: any = {
       id: `msub_${Date.now()}_${Math.random().toString(36).slice(2, 5)}`,
       missionId: mission.id,
       missionTitle: mission.title,
       missionType: mission.type,
       userId: caller.uid,
       userName: caller.fullName,
-      schoolId: caller.schoolId,
-      schoolName: caller.schoolName,
+      userGrade: caller.grade || '',
+      schoolId: caller.schoolId || matchedSchool?.id || '',
+      schoolName: caller.schoolName || matchedSchool?.name || '',
+      region: caller.region || matchedSchool?.region || '',
+      district: caller.district || matchedSchool?.district || '',
       proofText: String(proofText || '').trim(),
-      mediaUrl: String(mediaUrl || '').trim(),
+      mediaUrl: cleanMediaUrl,
+      ...(resolvedMediaType ? { mediaType: resolvedMediaType } : {}),
       status: 'pending',
       awardedCoins: reward,
       ...(aiCheck ? { aiCheck } : {}),
@@ -14583,29 +14902,142 @@ app.post('/api/missions/:id/submit', requireAuth, async (req: AuthenticatedReque
 
     if (!Array.isArray(centralDb.missionSubmissions)) centralDb.missionSubmissions = [];
     centralDb.missionSubmissions.unshift(submission);
+
+    // Notify District Coordinator(s) matching student's region & district
+    const subReg = String(submission.region || '').trim().toLowerCase();
+    const subDist = String(submission.district || '').trim().toLowerCase();
+    const allUsersList = Object.values(centralDb.users || {}) as any[];
+    const matchingDistCoords = allUsersList.filter((u: any) => {
+      if (!u || u.uid === caller.uid) return false;
+      const hasCoordRole =
+        u.role === 'district_coordinator' ||
+        (Array.isArray(u.approvedRoles) && u.approvedRoles.includes('district_coordinator'));
+      if (!hasCoordRole) return false;
+      const uDist = String(u.district || '').trim().toLowerCase();
+      const uReg = String(u.region || '').trim().toLowerCase();
+      return Boolean(subDist && uDist === subDist && (!subReg || !uReg || uReg === subReg));
+    });
+
+    const escapeTgHtml = (v: unknown) =>
+      String(v ?? '').replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
+    const reviewDeepLink = `${APP_URL}?tab=admin&adminTab=district_missions`;
+    const coordTgText =
+      `🌿 <b>YANGI EKOLOGIK MISSIYA DALILI!</b>\n\n` +
+      `👤 <b>O'quvchi:</b> ${escapeTgHtml(submission.userName)}${submission.userGrade ? ` (${escapeTgHtml(submission.userGrade)})` : ''}\n` +
+      `🏫 <b>Maktab:</b> ${escapeTgHtml(submission.schoolName || 'Ko‘rsatilmagan')}\n` +
+      `📍 <b>Hudud:</b> ${escapeTgHtml(submission.district || submission.region)}\n` +
+      `🎯 <b>Missiya:</b> ${escapeTgHtml(submission.missionTitle)}\n` +
+      (submission.proofText ? `💬 <b>Izoh:</b> ${escapeTgHtml(submission.proofText)}\n` : '') +
+      `💰 <b>Mukofot:</b> +${submission.awardedCoins} EcoCoin`;
+    const coordMarkup = {
+      reply_markup: {
+        inline_keyboard: [[{ text: '🔍 Tuman kabinetida tekshirish', web_app: { url: reviewDeepLink } }]],
+      },
+    };
+
+    const coordChatIds = new Set<string>();
+    for (const coord of matchingDistCoords) {
+      centralDb.notifications.unshift({
+        id: `notif_dc_${Date.now()}_${Math.random().toString(36).slice(2, 5)}`,
+        userId: coord.uid,
+        title: `🎯 ${submission.userName} missiya dalili yubordi`,
+        message: `"${submission.missionTitle}" — Tuman tekshiruvida ko'rib chiqing.`,
+        type: 'mission',
+        read: false,
+        createdAt: nowIso,
+      });
+      const tgChat = String(coord.telegramChatId || coord.telegramId || coord.chatId || '').trim();
+      if (tgChat) coordChatIds.add(tgChat);
+    }
+
+    addAuditLog({
+      actorUid: caller.uid,
+      actorName: caller.fullName,
+      actorRole: caller.role,
+      action: 'mission_proof_submitted',
+      targetCollection: 'mission_submissions',
+      targetId: submission.id,
+      details: {
+        missionId: mission.id,
+        missionTitle: mission.title,
+        region: submission.region,
+        district: submission.district,
+        mediaType: resolvedMediaType || 'text',
+      },
+    });
+
     saveCentralDb();
+    broadcastRealtimeEvent('db:updated', { scope: 'missions' });
+    upsertCatalogDocToFirestoreRest('mission_submissions', submission.id, submission, getFirebaseTokenFromReq(req)).catch(() => {});
+
+    if (coordChatIds.size > 0) {
+      Promise.allSettled(
+        Array.from(coordChatIds).map((cId) =>
+          resolvedMediaType === 'image' && submission.mediaUrl
+            ? sendTelegramPhoto(cId, submission.mediaUrl, coordTgText, coordMarkup)
+            : sendTelegramMessage(cId, coordTgText, coordMarkup)
+        )
+      ).catch(() => {});
+    }
+
     return res.json({
       success: true,
       submission,
-      message: "Topshiriq dalilingiz adminga yuborildi! Tasdiqlangach EcoCoin beriladi.",
+      message: "Topshiriq dalilingiz tuman koordinatori tekshiruviga yuborildi! Tasdiqlangach EcoCoin beriladi.",
     });
   } catch (err: any) {
     res.status(500).json({ error: err.message });
   }
 });
 
-app.post('/api/missions/submissions/:subId/review', requireRoles('super_admin', 'moderator', 'school_admin'), (req: AuthenticatedRequest, res) => {
+app.post('/api/missions/submissions/:subId/review', requireRoles('super_admin', 'moderator', 'district_coordinator', 'school_admin'), (req: AuthenticatedRequest, res) => {
   try {
     const caller = req.authUser;
     const sub = (centralDb.missionSubmissions || []).find((s: any) => s.id === req.params.subId);
     if (!sub) return res.status(404).json({ error: 'Ariza topilmadi' });
     if (sub.status !== 'pending') return res.status(400).json({ error: 'Ushbu ariza allaqachon ko‘rib chiqilgan' });
 
+    const isPrivileged = checkIsSuperAdmin(caller) || hasAnyRole(caller, ['moderator']);
+    const scope = resolveMissionSubmissionScope(sub);
+    if (!isPrivileged) {
+      if (hasAnyRole(caller, ['district_coordinator'])) {
+        const cDist = String(caller.district || '').trim().toLowerCase();
+        const cReg = String(caller.region || '').trim().toLowerCase();
+        const sameDistrict = Boolean(
+          cDist && scope.district.toLowerCase() === cDist && (!cReg || !scope.region || scope.region.toLowerCase() === cReg)
+        );
+        if (!sameDistrict) {
+          return res.status(403).json({
+            error: "Faqat o'z tumaningizdagi o'quvchilarning missiya dalillarini tekshirishingiz mumkin.",
+          });
+        }
+      } else if (hasAnyRole(caller, ['school_admin'])) {
+        const sameSchool =
+          (caller.schoolId && scope.schoolId === caller.schoolId) ||
+          (caller.schoolName &&
+            scope.schoolName &&
+            String(caller.schoolName).trim().toLowerCase() === scope.schoolName.toLowerCase());
+        if (!sameSchool) {
+          return res.status(403).json({
+            error: "Faqat o'z maktabingiz o'quvchilarining arizalarini tekshirishingiz mumkin.",
+          });
+        }
+      }
+    }
+
     const { action, adminNote } = req.body || {};
+    const trimmedNote = String(adminNote || '').trim();
+    if (action === 'reject' && !trimmedNote) {
+      return res.status(400).json({ error: 'Rad etish sababini kiriting!' });
+    }
+
     const nowIso = new Date().toISOString();
     sub.reviewedBy = caller.fullName;
     sub.reviewedAt = nowIso;
-    if (adminNote) sub.adminNote = String(adminNote).trim();
+    if (trimmedNote) sub.adminNote = trimmedNote;
+
+    const targetUser = findUserByAnyIdentifier({ uid: sub.userId });
+    let awardedCoins = 0;
 
     if (action === 'approve') {
       sub.status = 'approved';
@@ -14613,15 +15045,27 @@ app.post('/api/missions/submissions/:subId/review', requireRoles('super_admin', 
         centralDb.missionCompletions = {};
       }
       const list = centralDb.missionCompletions[sub.userId] || [];
-      if (!list.includes(sub.missionId)) {
+      const alreadyRewarded = list.includes(sub.missionId);
+      if (!alreadyRewarded) {
         list.push(sub.missionId);
         centralDb.missionCompletions[sub.userId] = list;
       }
-      const targetUser = findUserByAnyIdentifier({ uid: sub.userId });
-      if (targetUser) {
+
+      if (targetUser && !alreadyRewarded) {
         const amt = Math.max(1, Number(sub.awardedCoins) || 100);
+        const xpEarned = amt * 4;
+        awardedCoins = amt;
         targetUser.ecoCoins = (targetUser.ecoCoins || 0) + amt;
         targetUser.totalCoinsEarned = (targetUser.totalCoinsEarned || 0) + amt;
+        targetUser.ecoXP = Number(targetUser.ecoXP || 0) + xpEarned;
+        syncUserStatsConsistency(targetUser);
+        upsertUser(targetUser);
+
+        if (targetUser.schoolId) {
+          const sch = (centralDb.schools || []).find((s: any) => s.id === targetUser.schoolId);
+          if (sch) sch.totalCoins = (sch.totalCoins || 0) + amt;
+        }
+
         recordTransaction({
           userId: targetUser.uid,
           amount: amt,
@@ -14633,28 +15077,65 @@ app.post('/api/missions/submissions/:subId/review', requireRoles('super_admin', 
           id: `notif_${Date.now()}_${Math.random().toString(36).slice(2, 5)}`,
           userId: targetUser.uid,
           title: `+${amt} EcoCoin! Topshiriq tasdiqlandi`,
-          message: `"${sub.missionTitle}" bo'yicha hisobotingiz ${caller.fullName} tomonidan tasdiqlandi.`,
+          message: `"${sub.missionTitle}" bo'yicha hisobotingiz ${caller.fullName} tomonidan tasdiqlandi (+${xpEarned} XP).`,
           type: 'coin',
           read: false,
           createdAt: nowIso,
         });
-        const tgId = targetUser.telegramId || targetUser.chatId;
+        const tgId = targetUser.telegramChatId || targetUser.telegramId || targetUser.chatId;
         if (tgId) {
           sendTelegramMessage(
             tgId,
-            `🎉 <b>MISSIYA TASDIQLANDI! +${amt} EcoCoin</b>\n\n📌 ${sub.missionTitle}\n💳 Balansingiz: ${targetUser.ecoCoins} EcoCoin`
+            `🎉 <b>MISSIYA TASDIQLANDI! +${amt} EcoCoin (+${xpEarned} XP)</b>\n\n📌 ${sub.missionTitle}\n💳 Balansingiz: ${targetUser.ecoCoins} EcoCoin`
           ).catch(() => {});
         }
       }
     } else if (action === 'reject') {
       sub.status = 'rejected';
+      if (targetUser) {
+        centralDb.notifications.unshift({
+          id: `notif_mrej_${Date.now()}_${Math.random().toString(36).slice(2, 5)}`,
+          userId: targetUser.uid,
+          title: `Missiya dalili rad etildi`,
+          message: `"${sub.missionTitle}" arizangiz rad etildi. Sabab: ${trimmedNote}`,
+          type: 'system',
+          read: false,
+          createdAt: nowIso,
+        });
+        const tgId = targetUser.telegramChatId || targetUser.telegramId || targetUser.chatId;
+        if (tgId) {
+          sendTelegramMessage(
+            tgId,
+            `⚠️ <b>MISSIYA DALILI RAD ETILDI</b>\n\n📌 ${sub.missionTitle}\n📝 <b>Sabab:</b> ${trimmedNote}\n\nQaytadan aniq rasm yoki video yuklab yuborishingiz mumkin.`
+          ).catch(() => {});
+        }
+      }
     } else {
       return res.status(400).json({ error: "Noto'g'ri amal" });
     }
 
+    addAuditLog({
+      actorUid: caller.uid,
+      actorName: caller.fullName,
+      actorRole: caller.role,
+      action: action === 'approve' ? 'mission_submission_approved' : 'mission_submission_rejected',
+      targetCollection: 'mission_submissions',
+      targetId: sub.id,
+      details: {
+        missionId: sub.missionId,
+        missionTitle: sub.missionTitle,
+        studentUid: sub.userId,
+        region: scope.region,
+        district: scope.district,
+        awardedCoins,
+        adminNote: trimmedNote || undefined,
+      },
+    });
+
     saveCentralDb();
     broadcastRealtimeEvent('db:updated', { scope: 'missions' });
-    res.json({ success: true, submission: sub });
+    upsertCatalogDocToFirestoreRest('mission_submissions', sub.id, sub, getFirebaseTokenFromReq(req)).catch(() => {});
+    res.json({ success: true, submission: sub, awardedCoins });
   } catch (err: any) {
     res.status(500).json({ error: err.message });
   }

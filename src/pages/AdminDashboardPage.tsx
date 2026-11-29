@@ -125,6 +125,7 @@ export const AdminDashboardPage: React.FC = () => {
     liveMetrics,
     refreshBootstrap,
     dailyMissions,
+    missionSubmissions,
     notifications,
     adminIntent,
   } = useEco();
@@ -545,6 +546,12 @@ export const AdminDashboardPage: React.FC = () => {
         m.status === 'PENDING'
     ).length;
   const districtUnreadNotifsCount = notifications.filter(n => !n.read).length;
+  const districtPendingMissionsCount = missionSubmissions.filter(
+    s =>
+      s.status === 'pending' &&
+      (!s.district || s.district.toLowerCase() === (user.district || '').toLowerCase()) &&
+      (!s.region || !user.region || s.region.toLowerCase() === (user.region || '').toLowerCase())
+  ).length;
 
   const districtUnifiedMenu = DISTRICT_MENU_ITEMS.map(item => ({
     id: item.id as string,
@@ -556,6 +563,8 @@ export const AdminDashboardPage: React.FC = () => {
         ? districtPendingAppsCount
         : item.id === 'district_reports'
         ? districtPendingReportsCount
+        : item.id === 'district_missions'
+        ? districtPendingMissionsCount
         : item.id === 'district_announcements'
         ? districtUnreadNotifsCount
         : undefined,

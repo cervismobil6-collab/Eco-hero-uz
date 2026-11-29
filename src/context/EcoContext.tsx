@@ -653,11 +653,14 @@ interface EcoContextType {
   ecoMissions: EcoMission[];
   missionSubmissions: MissionSubmission[];
   missionCompletions: string[];
+  botUsername: string;
+  verifiedReferralsCount: number;
   dailyMissions: DailyMission[];
   dailyMissionSubmissions: DailyMissionSubmission[];
   dailyMissionCompletions: string[];
-  adminIntent: { adminTab?: string; verifyDailySubId?: string; openDailyMissions?: boolean; ts: number } | null;
+  adminIntent: { adminTab?: string; verifyDailySubId?: string; openDailyMissions?: boolean; focusMissionId?: string; ts: number } | null;
   clearAdminIntent: () => void;
+  openMissionInTab: (missionId?: string) => void;
   createDailyMission: (payload: {
     title: string;
     description: string;
@@ -706,6 +709,17 @@ interface EcoContextType {
   fetchMissionAdminDetail: (
     id: string
   ) => Promise<{ success: boolean; mission?: EcoMission; error?: string }>;
+  checkMissionBotAdmin: (
+    missionId: string
+  ) => Promise<{
+    success: boolean;
+    isAdmin?: boolean;
+    status?: string;
+    chatHandle?: string;
+    botUsername?: string;
+    message?: string;
+    error?: string;
+  }>;
   startQuizSession: (missionId: string) => Promise<ProctoredQuizStartResponse>;
   submitQuizAnswer: (
     missionId: string,
@@ -724,7 +738,13 @@ interface EcoContextType {
   }>;
   submitMission: (
     id: string,
-    payload: { selectedOptionIndex?: number; answers?: number[]; proofText?: string; mediaUrl?: string }
+    payload: {
+      selectedOptionIndex?: number;
+      answers?: number[];
+      proofText?: string;
+      mediaUrl?: string;
+      mediaType?: 'image' | 'video';
+    }
   ) => Promise<{
     success: boolean;
     passed?: boolean;
@@ -743,6 +763,10 @@ interface EcoContextType {
     error?: string;
     message?: string;
     awardedCoins?: number;
+    awardedXp?: number;
+    verifiedCount?: number;
+    targetReferrals?: number;
+    needsDistrictReview?: boolean;
     explanation?: string;
   }>;
   parseQuizFromText: (
@@ -1140,6 +1164,8 @@ export const EcoProvider: React.FC<{ children: React.ReactNode }> = ({ children 
   });
   const [missionSubmissions, setMissionSubmissions] = useState<MissionSubmission[]>([]);
   const [missionCompletions, setMissionCompletions] = useState<string[]>([]);
+  const [botUsername, setBotUsername] = useState<string>('Ecoheros_bot');
+  const [verifiedReferralsCount, setVerifiedReferralsCount] = useState<number>(0);
   const [dailyMissions, setDailyMissions] = useState<DailyMission[]>(() => {
     try {
       const saved = localStorage.getItem('ecohero_daily_missions');
@@ -1326,9 +1352,22 @@ export const EcoProvider: React.FC<{ children: React.ReactNode }> = ({ children 
     adminTab?: string;
     verifyDailySubId?: string;
     openDailyMissions?: boolean;
+    focusMissionId?: string;
     ts: number;
   } | null>(null);
   const clearAdminIntent = useCallback(() => setAdminIntent(null), []);
+  const openMissionInTab = useCallback((missionId?: string) => {
+    if (missionId) {
+      setAdminIntent({ focusMissionId: missionId, ts: Date.now() });
+    }
+    setActiveTabState('missions');
+    try {
+      window.history.pushState(null, '', '/missions');
+    } catch {}
+    if (typeof window !== 'undefined') {
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+  }, []);
   const [isTelegramMiniApp, setIsTelegramMiniApp] = useState(false);
   const [notification, setNotification] = useState<{ message: string; type: 'success' | 'info' | 'warning' } | null>(null);
   const notificationTimerRef = useRef<number | null>(null);
@@ -1573,6 +1612,12 @@ export const EcoProvider: React.FC<{ children: React.ReactNode }> = ({ children 
         }
         if (Array.isArray(data.missionSubmissions)) setMissionSubmissions(data.missionSubmissions);
         if (Array.isArray(data.missionCompletions)) setMissionCompletions(data.missionCompletions);
+        if (typeof data.botUsername === 'string' && data.botUsername.trim()) {
+          setBotUsername(data.botUsername.trim().replace(/^@/, ''));
+        }
+        if (typeof data.verifiedReferralsCount === 'number') {
+          setVerifiedReferralsCount(data.verifiedReferralsCount);
+        }
         if (Array.isArray(data.dailyMissions)) {
           setDailyMissions(data.dailyMissions);
           try {
@@ -4557,6 +4602,33 @@ export const EcoProvider: React.FC<{ children: React.ReactNode }> = ({ children 
     [apiFetch]
   );
 
+  const checkMissionBotAdmin: EcoContextType['checkMissionBotAdmin'] = useCallback(
+    async (missionId) => {
+      try {
+        const res = await apiFetch(`/api/missions/${encodeURIComponent(missionId)}/check-bot-admin`);
+        const data = await parseApiJson<any>(res);
+        if (!res.ok) {
+          return {
+            success: false,
+            error: data?.error || 'Bot adminligini tekshirib bo‘lmadi',
+          };
+        }
+        return {
+          success: Boolean(data?.success),
+          isAdmin: Boolean(data?.isAdmin),
+          status: data?.status,
+          chatHandle: data?.chatHandle,
+          botUsername: data?.botUsername,
+          message: data?.message,
+          error: data?.error,
+        };
+      } catch (err: any) {
+        return { success: false, error: err?.message || 'Tarmoq xatoligi' };
+      }
+    },
+    [apiFetch]
+  );
+
   const startQuizSession: EcoContextType['startQuizSession'] = useCallback(
     async (missionId) => {
       try {
@@ -4676,6 +4748,10 @@ export const EcoProvider: React.FC<{ children: React.ReactNode }> = ({ children 
           results: data.results,
           message: data.message,
           awardedCoins: data.awardedCoins,
+          awardedXp: data.awardedXp,
+          verifiedCount: data.verifiedCount,
+          targetReferrals: data.targetReferrals,
+          needsDistrictReview: data.needsDistrictReview,
           explanation: data.explanation,
         };
       } catch (err: any) {
@@ -5673,11 +5749,14 @@ export const EcoProvider: React.FC<{ children: React.ReactNode }> = ({ children 
         ecoMissions,
         missionSubmissions,
         missionCompletions,
+        botUsername,
+        verifiedReferralsCount,
         dailyMissions,
         dailyMissionSubmissions,
         dailyMissionCompletions,
         adminIntent,
         clearAdminIntent,
+        openMissionInTab,
         createDailyMission,
         deleteDailyMission,
         clearDailyMissions,
@@ -5694,6 +5773,7 @@ export const EcoProvider: React.FC<{ children: React.ReactNode }> = ({ children 
         updateMission,
         deleteMission,
         fetchMissionAdminDetail,
+        checkMissionBotAdmin,
         startQuizSession,
         submitQuizAnswer,
         reportQuizViolation,

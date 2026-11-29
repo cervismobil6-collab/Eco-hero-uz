@@ -9,8 +9,10 @@ import {
   Eye,
   Clock,
   MapPin,
+  Target,
+  Coins,
 } from 'lucide-react';
-import { EcoReport, RegionalDistrictSummary } from '../../../types/eco';
+import { EcoReport, MissionSubmission, RegionalDistrictSummary } from '../../../types/eco';
 import { REPORT_CATEGORY_LABELS } from '../district/districtTypes';
 import { getRegionalStatusLabel } from './regionalTypes';
 import { resolveMediaUrl } from '../../../utils/api';
@@ -19,6 +21,7 @@ interface RegionalEcoControlSectionProps {
   region: string;
   districts: RegionalDistrictSummary[];
   reports: EcoReport[];
+  missionSubmissions?: MissionSubmission[];
   globalSearchQuery: string;
   initialDistrictFilter?: string;
   onDispatchReport: (
@@ -31,6 +34,7 @@ interface RegionalEcoControlSectionProps {
 export const RegionalEcoControlSection: React.FC<RegionalEcoControlSectionProps> = ({
   districts,
   reports,
+  missionSubmissions = [],
   globalSearchQuery,
   initialDistrictFilter = 'all',
   onDispatchReport,
@@ -135,6 +139,84 @@ export const RegionalEcoControlSection: React.FC<RegionalEcoControlSectionProps>
           })}
         </div>
       )}
+
+      {/* Read-only Regional Mission Monitoring Across Districts */}
+      <div className="p-4 rounded-3xl bg-white dark:bg-[#061812] border border-slate-200 dark:border-emerald-500/20 space-y-3">
+        <div className="flex flex-wrap items-center justify-between gap-2">
+          <div className="flex items-center gap-2">
+            <Target className="w-4 h-4 text-emerald-500" />
+            <h3 className="text-sm font-black text-slate-900 dark:text-white">
+              Tumanlar kesimida missiyalar natijasi
+            </h3>
+          </div>
+          <div className="flex items-center gap-3 text-[11px] font-bold tabular-nums">
+            <span className="text-amber-500">
+              Kutilmoqda: {missionSubmissions.filter(s => s.status === 'pending').length}
+            </span>
+            <span className="text-emerald-500">
+              Tasdiqlangan: {missionSubmissions.filter(s => s.status === 'approved').length}
+            </span>
+            <span className="text-slate-400">
+              Jami: {missionSubmissions.length}
+            </span>
+          </div>
+        </div>
+
+        {missionSubmissions.length === 0 ? (
+          <p className="text-xs text-slate-500 dark:text-emerald-100/60">
+            Hozircha viloyat tumanlari bo‘yicha ekologik missiya dalillari kelib tushmagan.
+          </p>
+        ) : (
+          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-2.5">
+            {Array.from(
+              missionSubmissions.reduce((acc, sub) => {
+                const key = sub.district || 'Tuman ko‘rsatilmagan';
+                const row = acc.get(key) || {
+                  district: key,
+                  pending: 0,
+                  approved: 0,
+                  rejected: 0,
+                  coins: 0,
+                };
+                if (sub.status === 'pending') row.pending += 1;
+                else if (sub.status === 'approved') {
+                  row.approved += 1;
+                  row.coins += Number(sub.awardedCoins || 0);
+                } else if (sub.status === 'rejected') row.rejected += 1;
+                acc.set(key, row);
+                return acc;
+              }, new Map<string, { district: string; pending: number; approved: number; rejected: number; coins: number }>())
+            )
+              .map(([, stat]) => stat)
+              .filter(stat =>
+                districtFilter === 'all'
+                  ? true
+                  : stat.district.toLowerCase() === districtFilter.toLowerCase()
+              )
+              .sort((a, b) => b.approved - a.approved || b.pending - a.pending)
+              .map(stat => (
+                <div
+                  key={stat.district}
+                  className="p-3 rounded-2xl bg-slate-50 dark:bg-[#040D0A] border border-slate-200 dark:border-emerald-500/15 space-y-1.5"
+                >
+                  <div className="flex items-center justify-between gap-2">
+                    <span className="text-xs font-extrabold text-slate-900 dark:text-white truncate">
+                      {stat.district}
+                    </span>
+                    <span className="inline-flex items-center gap-1 text-[11px] font-mono font-bold text-amber-500 tabular-nums shrink-0">
+                      <Coins className="w-3 h-3" />+{stat.coins}
+                    </span>
+                  </div>
+                  <div className="flex items-center justify-between text-[11px] font-semibold tabular-nums">
+                    <span className="text-emerald-500">Tasdiq: {stat.approved}</span>
+                    <span className="text-amber-500">Kutilmoqda: {stat.pending}</span>
+                    <span className="text-rose-400">Rad: {stat.rejected}</span>
+                  </div>
+                </div>
+              ))}
+          </div>
+        )}
+      </div>
 
       {/* Search & Multi-filter Bar */}
       <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-2.5">
