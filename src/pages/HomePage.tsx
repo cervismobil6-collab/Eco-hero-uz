@@ -39,7 +39,6 @@ import heroEcoForestImg from '../assets/images/hero_eco_forest_1795179384249.jpg
 import earthEmblemImg from '../assets/images/mission_photo_earth_1795603120184.jpg';
 import ecoCoinVaultImg from '../assets/images/wallet_ecocoin_vault_1795687842608.jpg';
 import ecoCameraImg from '../assets/images/media_eco_camera_1795687842823.jpg';
-import cleanNatureImg from '../assets/images/report_clean_nature_1795687843689.jpg';
 import missionPlantingImg from '../assets/images/mission_photo_planting_1795603120304.jpg';
 import marketEcoGiftsPhoto from '../assets/images/market_eco_gifts_photo_1795843392666.jpg';
 import schoolChampionshipPhoto from '../assets/images/school_championship_photo_1795843393072.jpg';
@@ -725,6 +724,33 @@ export const HomePage: React.FC = () => {
     },
   };
 
+  const primaryActionTiles = [
+    {
+      id: 'report',
+      title: 'Muammoni xabar qilish',
+      subtitle: 'Ekologik muammoni suratga olib yuboring',
+      actionLabel: 'Xabar berish',
+      photo: ecoCameraImg,
+      photoAlt: "Tabiat qo'ynida ekologik muammoni suratga olish",
+      onClick: () => {
+        triggerHaptic('medium');
+        setActiveTab('report');
+      },
+    },
+    {
+      id: 'rating',
+      title: 'Musobaqalar',
+      subtitle: "Eng faol bo'ling va sovg'alar yuting",
+      actionLabel: 'Reyting',
+      photo: ecoCoinVaultImg,
+      photoAlt: 'EcoCoin mukofotlari va reyting musobaqalari',
+      onClick: () => {
+        triggerHaptic('medium');
+        setActiveTab('rating');
+      },
+    },
+  ];
+
   const quickOpportunityTiles = [
     {
       id: 'shop',
@@ -740,7 +766,7 @@ export const HomePage: React.FC = () => {
     {
       id: 'championship',
       title: 'Champiyonat',
-      subtitle: 'Eng kuchli maktab va tumanlar',
+      subtitle: 'Kuchli maktab va tumanlar',
       photo: schoolChampionshipPhoto,
       photoAlt: "Maktablararo ekologik chempionat kubogi",
       onClick: () => {
@@ -751,7 +777,7 @@ export const HomePage: React.FC = () => {
     {
       id: 'eco_bilim',
       title: 'Eco Bilim',
-      subtitle: 'Ekologiya testlari va viktorinalar',
+      subtitle: 'Testlar va viktorinalar',
       photo: ecoKnowledgeDeskPhoto,
       photoAlt: 'Ekologiya va botanika fanidan bilish kitoblari',
       onClick: () => {
@@ -1083,11 +1109,119 @@ export const HomePage: React.FC = () => {
         )}
       </motion.section>
 
-      {/* SECTION 1.5: TEZKOR MISSIYALAR (5-second Auto-Rotating Dynamic Mission Posts Carousel) */}
+      {/* SECTION 2: COMPACT SEQUENTIAL ACTION CARDS (Eco Missiyalar removed; real photography; zero truncation) */}
+      <motion.section
+        variants={itemVariants}
+        className="max-w-6xl mx-auto px-3 sm:px-6 lg:px-8 space-y-2 sm:space-y-2.5"
+      >
+        <div className="flex items-center justify-between gap-2.5">
+          <h2 className="font-display text-base sm:text-xl font-extrabold text-slate-900 dark:text-white tracking-tight truncate">
+            Tezkor bo&apos;limlar
+          </h2>
+
+          <button
+            type="button"
+            onClick={() => {
+              triggerHaptic('light');
+              setActiveTab('rewards');
+            }}
+            className="min-h-[36px] px-3.5 py-1.5 rounded-full bg-white/95 dark:bg-[#082519]/90 border border-slate-200 dark:border-emerald-400/35 hover:border-emerald-400/75 text-slate-800 dark:text-emerald-100 text-xs font-bold inline-flex items-center gap-1.5 shadow-sm cursor-pointer transition-all whitespace-nowrap shrink-0 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-emerald-400"
+          >
+            <span>Ko&apos;proq</span>
+            <ArrowRight className="w-3.5 h-3.5 text-emerald-500 dark:text-[#00F5A0]" />
+          </button>
+        </div>
+
+        {/* Step 1: Primary 2 Compact Photorealistic Cards (Muammoni xabar qilish + Musobaqalar) */}
+        <div className="grid grid-cols-2 gap-2 sm:gap-3.5">
+          {primaryActionTiles.map(tile => (
+            <motion.button
+              key={tile.id}
+              whileHover={{ y: -2 }}
+              whileTap={{ scale: 0.985 }}
+              type="button"
+              onClick={tile.onClick}
+              className="relative overflow-hidden rounded-2xl sm:rounded-[20px] border border-slate-200 dark:border-emerald-400/30 hover:border-emerald-400/75 bg-white dark:bg-[#061D14] flex flex-col text-left shadow-md shadow-emerald-950/15 group cursor-pointer transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-emerald-400 min-h-[118px]"
+            >
+              <div className="relative w-full h-[70px] sm:h-24 lg:h-28 overflow-hidden bg-gradient-to-br from-[#0B2E20] via-[#072116] to-[#04120C] shrink-0">
+                <img
+                  src={tile.photo}
+                  alt={tile.photoAlt}
+                  referrerPolicy="no-referrer"
+                  onError={e => {
+                    e.currentTarget.src = heroEcoForestImg;
+                  }}
+                  className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300"
+                />
+                <div className="pointer-events-none absolute inset-x-0 bottom-0 h-8 bg-gradient-to-t from-black/55 via-black/15 to-transparent dark:from-[#061D14] dark:via-[#061D14]/45 dark:to-transparent" />
+              </div>
+
+              <div className="flex-1 w-full px-2.5 py-2 sm:px-3.5 sm:py-2.5 flex items-center justify-between gap-2 min-w-0">
+                <div className="min-w-0 space-y-0.5">
+                  <div className="font-display text-[12px] sm:text-sm lg:text-[15px] font-extrabold text-slate-900 dark:text-white leading-tight line-clamp-1">
+                    {tile.title}
+                  </div>
+                  <div className="text-[10px] sm:text-xs font-medium text-slate-600 dark:text-emerald-100/75 leading-tight line-clamp-1">
+                    {tile.subtitle}
+                  </div>
+                </div>
+
+                <span className="w-6 h-6 sm:w-7 sm:h-7 rounded-full bg-emerald-500/12 dark:bg-emerald-400/15 border border-emerald-500/25 dark:border-emerald-400/35 flex items-center justify-center text-emerald-600 dark:text-[#00F5A0] shrink-0 group-hover:translate-x-0.5 transition-transform">
+                  <ChevronRight className="w-3.5 h-3.5" />
+                </span>
+              </div>
+            </motion.button>
+          ))}
+        </div>
+
+        {/* Step 2: Compact 3-Column Sequential Cards (Eco Bozor, Champiyonat, Eco Bilim) */}
+        <div className="grid grid-cols-3 gap-2 sm:gap-3.5">
+          {quickOpportunityTiles.map(tile => (
+            <motion.button
+              key={tile.id}
+              whileHover={{ y: -2 }}
+              whileTap={{ scale: 0.985 }}
+              type="button"
+              onClick={tile.onClick}
+              className="relative overflow-hidden rounded-2xl sm:rounded-[20px] border border-slate-200 dark:border-emerald-400/25 hover:border-emerald-400/70 bg-white dark:bg-[#061D14] flex flex-col text-left shadow-md shadow-emerald-950/15 group cursor-pointer transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-emerald-400 min-h-[108px]"
+            >
+              <div className="relative w-full h-[58px] sm:h-22 lg:h-24 overflow-hidden bg-gradient-to-br from-[#0B2E20] via-[#072116] to-[#04120C] shrink-0">
+                <img
+                  src={tile.photo}
+                  alt={tile.photoAlt}
+                  referrerPolicy="no-referrer"
+                  onError={e => {
+                    e.currentTarget.src = heroEcoForestImg;
+                  }}
+                  className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300"
+                />
+                <div className="pointer-events-none absolute inset-x-0 bottom-0 h-7 bg-gradient-to-t from-black/50 via-black/15 to-transparent dark:from-[#061D14] dark:via-[#061D14]/40 dark:to-transparent" />
+              </div>
+
+              <div className="flex-1 w-full px-2 py-1.5 sm:px-3 sm:py-2.5 flex items-center justify-between gap-1.5 min-w-0">
+                <div className="min-w-0 space-y-0.5">
+                  <div className="font-display text-[11px] sm:text-sm font-extrabold text-slate-900 dark:text-white leading-tight truncate">
+                    {tile.title}
+                  </div>
+                  <div className="text-[9px] sm:text-[11px] font-medium text-slate-600 dark:text-emerald-100/75 leading-tight line-clamp-2">
+                    {tile.subtitle}
+                  </div>
+                </div>
+
+                <span className="hidden sm:flex w-6 h-6 lg:w-7 lg:h-7 rounded-full bg-emerald-500/12 dark:bg-emerald-400/15 border border-emerald-500/25 dark:border-emerald-400/30 items-center justify-center text-emerald-600 dark:text-[#00F5A0] shrink-0 group-hover:translate-x-0.5 transition-transform">
+                  <ChevronRight className="w-3.5 h-3.5" />
+                </span>
+              </div>
+            </motion.button>
+          ))}
+        </div>
+      </motion.section>
+
+      {/* SECTION 3: TEZKOR MISSIYALAR (Directly below Eco Bozor / Champiyonat / Eco Bilim; 5s Auto-Rotation) */}
       {rotatedMissions.length > 0 && (
         <motion.section
           variants={itemVariants}
-          className="max-w-6xl mx-auto px-3 sm:px-6 lg:px-8 space-y-3"
+          className="max-w-6xl mx-auto px-3 sm:px-6 lg:px-8 space-y-2.5 sm:space-y-3"
         >
           <div className="flex items-center justify-between gap-2.5">
             <div className="flex items-center gap-2.5 min-w-0">
@@ -1242,7 +1376,7 @@ export const HomePage: React.FC = () => {
                       </div>
 
                       <div className="px-3 sm:px-3.5 pb-3 pt-0.5 flex items-center justify-between gap-2">
-                        <span className="inline-flex items-center gap-1 text-[10.5px] font-semibold text-slate-500 dark:text-emerald-200/75 truncate">
+                        <span className="inline-flex items-center gap-1 text-[10.5px] font-semibold text-slate-500 dark:text-emerald-200/75 truncate tabular-nums">
                           {isCompleted ? (
                             <span className="text-emerald-500 dark:text-[#00F5A0] inline-flex items-center gap-1 font-bold">
                               <CheckCircle2 className="w-3.5 h-3.5" />
@@ -1303,213 +1437,7 @@ export const HomePage: React.FC = () => {
         </motion.section>
       )}
 
-      {/* SECTION 2: MUSOBAQALAR & ECO MISSIYALAR (2-Column Feature Spotlights) */}
-      <motion.section
-        variants={itemVariants}
-        className="max-w-6xl mx-auto px-3 sm:px-6 lg:px-8"
-      >
-        <div className="grid grid-cols-2 gap-2.5 sm:gap-4">
-          {/* Musobaqalar Card */}
-          <motion.button
-            whileHover={{ scale: 1.012 }}
-            whileTap={{ scale: 0.985 }}
-            type="button"
-            onClick={() => {
-              triggerHaptic('medium');
-              setActiveTab('rating');
-            }}
-            className="relative overflow-hidden rounded-[20px] sm:rounded-[24px] border border-slate-200 dark:border-emerald-400/35 hover:border-emerald-400/75 bg-white dark:bg-gradient-to-br dark:from-[#0A2B1D] dark:via-[#072116] dark:to-[#04140D] p-2.5 sm:p-4 flex items-center justify-between gap-2 sm:gap-3.5 text-left shadow-xl shadow-emerald-950/20 group cursor-pointer min-h-[82px] sm:min-h-[98px] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-emerald-400"
-          >
-            <div className="pointer-events-none absolute -left-4 -bottom-4 w-24 h-24 rounded-full bg-amber-400/15 blur-2xl" />
-            <div className="flex items-center gap-2 sm:gap-3.5 min-w-0 relative z-10">
-              <div className="w-12 h-12 sm:w-16 sm:h-16 rounded-2xl overflow-hidden border border-amber-400/40 bg-gradient-to-br from-[#0B2D1F] to-[#04110B] shadow-md shrink-0">
-                <img
-                  src={ecoCoinVaultImg}
-                  alt="Musobaqalar va reyting"
-                  referrerPolicy="no-referrer"
-                  className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300"
-                />
-              </div>
-              <div className="min-w-0 space-y-0.5">
-                <h2 className="font-display text-[13px] sm:text-lg font-extrabold text-slate-900 dark:text-white leading-tight truncate">
-                  Musobaqalar
-                </h2>
-                <p className="text-[10px] sm:text-xs font-medium text-slate-500 dark:text-emerald-100/75 leading-snug line-clamp-2">
-                  Eng faol bo&apos;ling va sovg&apos;alar yuting!
-                </p>
-              </div>
-            </div>
-
-            <span className="w-7 h-7 sm:w-9 sm:h-9 rounded-full bg-emerald-500/15 dark:bg-emerald-500/20 border border-emerald-400/40 flex items-center justify-center shrink-0 text-emerald-600 dark:text-[#00F5A0] group-hover:translate-x-0.5 transition-transform relative z-10">
-              <ChevronRight className="w-4 h-4" />
-            </span>
-          </motion.button>
-
-          {/* Eco Missiyalar Card */}
-          <motion.button
-            whileHover={{ scale: 1.012 }}
-            whileTap={{ scale: 0.985 }}
-            type="button"
-            onClick={() => {
-              triggerHaptic('medium');
-              setActiveTab('missions');
-            }}
-            className="relative overflow-hidden rounded-[20px] sm:rounded-[24px] border border-slate-200 dark:border-emerald-400/35 hover:border-emerald-400/75 bg-white dark:bg-gradient-to-br dark:from-[#0A2B1D] dark:via-[#072116] dark:to-[#04140D] p-2.5 sm:p-4 flex items-center justify-between gap-2 sm:gap-3.5 text-left shadow-xl shadow-emerald-950/20 group cursor-pointer min-h-[82px] sm:min-h-[98px] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-emerald-400"
-          >
-            <div className="pointer-events-none absolute -left-4 -bottom-4 w-24 h-24 rounded-full bg-emerald-400/15 blur-2xl" />
-            <div className="flex items-center gap-2 sm:gap-3.5 min-w-0 relative z-10">
-              <div className="w-12 h-12 sm:w-16 sm:h-16 rounded-2xl overflow-hidden border border-emerald-400/40 bg-gradient-to-br from-[#0B2D1F] to-[#04110B] shadow-md shrink-0">
-                <img
-                  src={missionPlantingImg}
-                  alt="Eco Missiyalar"
-                  referrerPolicy="no-referrer"
-                  className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300"
-                />
-              </div>
-              <div className="min-w-0 space-y-0.5">
-                <h2 className="font-display text-[13px] sm:text-lg font-extrabold text-slate-900 dark:text-white leading-tight truncate">
-                  Eco Missiyalar
-                </h2>
-                <p className="text-[10px] sm:text-xs font-medium text-slate-500 dark:text-emerald-100/75 leading-snug line-clamp-2">
-                  Tabiat uchun vazifalarni bajaring!
-                </p>
-              </div>
-            </div>
-
-            <span className="w-7 h-7 sm:w-9 sm:h-9 rounded-full bg-emerald-500/15 dark:bg-emerald-500/20 border border-emerald-400/40 flex items-center justify-center shrink-0 text-emerald-600 dark:text-[#00F5A0] group-hover:translate-x-0.5 transition-transform relative z-10">
-              <ChevronRight className="w-4 h-4" />
-            </span>
-          </motion.button>
-        </div>
-      </motion.section>
-
-      {/* SECTION 3: WIDE ACTION BANNER — MUAMMONI XABAR QILISH */}
-      <motion.section
-        variants={itemVariants}
-        className="max-w-6xl mx-auto px-3 sm:px-6 lg:px-8"
-      >
-        <motion.div
-          whileHover={{ scale: 1.005 }}
-          whileTap={{ scale: 0.992 }}
-          role="button"
-          tabIndex={0}
-          onClick={() => {
-            triggerHaptic('medium');
-            setActiveTab('report');
-          }}
-          onKeyDown={e => {
-            if (e.key === 'Enter' || e.key === ' ') {
-              e.preventDefault();
-              setActiveTab('report');
-            }
-          }}
-          className="relative overflow-hidden rounded-[22px] sm:rounded-[26px] border border-emerald-400/45 hover:border-emerald-300/80 bg-[#051F14] px-3.5 sm:px-6 py-3.5 sm:py-5 flex items-center justify-between gap-3 sm:gap-5 shadow-2xl shadow-emerald-950/35 cursor-pointer group"
-        >
-          {/* Photorealistic nature & green city backdrop with high-contrast scrim */}
-          <img
-            src={cleanNatureImg}
-            alt=""
-            aria-hidden="true"
-            referrerPolicy="no-referrer"
-            className="pointer-events-none absolute right-0 top-0 h-full w-3/4 sm:w-2/3 object-cover opacity-50 group-hover:scale-105 transition-transform duration-500"
-          />
-          <div className="pointer-events-none absolute inset-0 bg-gradient-to-r from-[#051F14] via-[#062619]/92 to-[#051F14]/45" />
-          <div className="pointer-events-none absolute -left-8 top-1/2 -translate-y-1/2 w-40 h-28 rounded-full bg-emerald-400/20 blur-2xl" />
-
-          <div className="flex items-center gap-3 sm:gap-4 min-w-0 relative z-10">
-            <div className="w-12 h-12 sm:w-16 sm:h-16 rounded-2xl overflow-hidden border border-emerald-300/50 bg-[#04140D] shadow-[0_0_20px_rgba(16,232,138,0.28)] shrink-0">
-              <img
-                src={ecoCameraImg}
-                alt="Muammoni suratga olish"
-                referrerPolicy="no-referrer"
-                className="w-full h-full object-cover"
-              />
-            </div>
-
-            <div className="min-w-0 space-y-0.5 sm:space-y-1">
-              <h2 className="font-display text-sm sm:text-xl font-extrabold text-white tracking-tight truncate">
-                Muammoni xabar qilish
-              </h2>
-              <p className="text-[11px] sm:text-sm font-medium text-emerald-100/85 leading-snug line-clamp-2">
-                Atrof-muhitdagi muammolarni bizga xabar qiling!
-              </p>
-            </div>
-          </div>
-
-          <span className="relative z-10 min-h-[42px] sm:min-h-[46px] px-3.5 sm:px-6 py-2.5 rounded-full bg-gradient-to-r from-[#34FC9E] via-[#10E88A] to-[#00D992] text-[#04110B] font-extrabold text-xs sm:text-sm inline-flex items-center gap-1.5 shadow-[0_0_24px_rgba(16,232,138,0.45)] group-hover:brightness-105 transition-all whitespace-nowrap shrink-0">
-            <span>Xabar berish</span>
-            <ArrowRight className="w-4 h-4 group-hover:translate-x-0.5 transition-transform" />
-          </span>
-        </motion.div>
-      </motion.section>
-
-      {/* SECTION 4: BOSHQA IMKONIYATLAR + 3 COMPACT PHOTO CARDS */}
-      <motion.section
-        variants={itemVariants}
-        className="max-w-6xl mx-auto px-3 sm:px-6 lg:px-8 space-y-2.5 sm:space-y-3"
-      >
-        <div className="flex items-center justify-between gap-2.5">
-          <div className="flex items-center gap-2 min-w-0">
-            <h2 className="font-display text-base sm:text-xl font-extrabold text-slate-900 dark:text-white tracking-tight truncate">
-              Boshqa imkoniyatlar
-            </h2>
-          </div>
-
-          <button
-            type="button"
-            onClick={() => {
-              triggerHaptic('light');
-              setActiveTab('rewards');
-            }}
-            className="min-h-[38px] px-3.5 py-1.5 rounded-full bg-white/95 dark:bg-[#082519]/90 border border-slate-200 dark:border-emerald-400/35 hover:border-emerald-400/75 text-slate-800 dark:text-emerald-100 text-xs font-bold inline-flex items-center gap-1.5 shadow-sm cursor-pointer transition-all whitespace-nowrap shrink-0 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-emerald-400"
-          >
-            <span>Ko&apos;proq</span>
-            <ArrowRight className="w-3.5 h-3.5 text-emerald-500 dark:text-[#00F5A0]" />
-          </button>
-        </div>
-
-        <div className="grid grid-cols-3 gap-2 sm:gap-4">
-          {quickOpportunityTiles.map(tile => (
-            <motion.button
-              key={tile.id}
-              whileHover={{ y: -2 }}
-              whileTap={{ scale: 0.985 }}
-              type="button"
-              onClick={tile.onClick}
-              className="relative overflow-hidden rounded-2xl sm:rounded-[20px] border border-slate-200 dark:border-emerald-400/25 hover:border-emerald-400/70 bg-white dark:bg-[#061D14] flex flex-col text-left shadow-md shadow-emerald-950/15 group cursor-pointer transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-emerald-400"
-            >
-              {/* Compact Real Photo Header */}
-              <div className="relative w-full h-16 sm:h-24 lg:h-28 overflow-hidden bg-gradient-to-br from-[#0B2E20] via-[#072116] to-[#04120C] shrink-0">
-                <img
-                  src={tile.photo}
-                  alt={tile.photoAlt}
-                  referrerPolicy="no-referrer"
-                  className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300"
-                />
-                <div className="pointer-events-none absolute inset-x-0 bottom-0 h-8 bg-gradient-to-t from-black/45 via-black/10 to-transparent dark:from-[#061D14] dark:via-[#061D14]/35 dark:to-transparent" />
-              </div>
-
-              {/* Compact Typography + Affordance */}
-              <div className="flex-1 w-full p-2 sm:p-3 flex items-center justify-between gap-1.5 min-w-0">
-                <div className="min-w-0 space-y-0.5">
-                  <div className="font-display text-[11.5px] sm:text-sm lg:text-[15px] font-extrabold text-slate-900 dark:text-white leading-tight truncate">
-                    {tile.title}
-                  </div>
-                  <div className="text-[9.5px] sm:text-[11px] font-medium text-slate-600 dark:text-emerald-100/75 leading-tight line-clamp-2">
-                    {tile.subtitle}
-                  </div>
-                </div>
-
-                <span className="hidden sm:flex w-6 h-6 lg:w-7 lg:h-7 rounded-full bg-emerald-500/12 dark:bg-emerald-400/15 border border-emerald-500/25 dark:border-emerald-400/30 items-center justify-center text-emerald-600 dark:text-[#00F5A0] shrink-0 group-hover:translate-x-0.5 transition-transform">
-                  <ChevronRight className="w-3.5 h-3.5" />
-                </span>
-              </div>
-            </motion.button>
-          ))}
-        </div>
-      </motion.section>
-
-      {/* SECTION 5: PARTNER AD PLACEMENT */}
+      {/* SECTION 4: PARTNER AD PLACEMENT */}
       <section className="max-w-6xl mx-auto px-3 sm:px-6 lg:px-8">
         <EcoAdBanner placement="home_top" />
       </section>
