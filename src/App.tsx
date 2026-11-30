@@ -6,6 +6,8 @@ import { Footer } from './components/layout/Footer';
 import { AuthModal } from './components/auth/AuthModal';
 import { OnboardingModal } from './components/auth/OnboardingModal';
 import { RoleRequestModal } from './components/auth/RoleRequestModal';
+import { RoleSwitcherModal } from './components/auth/RoleSwitcherModal';
+import { CabinetProfileSettingsPanel } from './components/dashboard/CabinetProfileSettingsPanel';
 
 // Home Page is loaded directly for instant 0ms first-paint
 import { HomePage } from './pages/HomePage';
@@ -26,7 +28,6 @@ const EcoRewardsHubPage = lazy(() => import('./pages/EcoRewardsHubPage').then(m 
 const EcoMissionsPage = lazy(() => import('./pages/EcoMissionsPage').then(m => ({ default: m.EcoMissionsPage })));
 const EcoChampionshipPage = lazy(() => import('./pages/EcoChampionshipPage').then(m => ({ default: m.EcoChampionshipPage })));
 const EcoImpactPage = lazy(() => import('./pages/EcoImpactPage').then(m => ({ default: m.EcoImpactPage })));
-const EcoProfilePage = lazy(() => import('./pages/EcoProfilePage').then(m => ({ default: m.EcoProfilePage })));
 const VoucherPublicPage = lazy(() => import('./pages/VoucherPublicPage').then(m => ({ default: m.VoucherPublicPage })));
 
 import { GlobalErrorBoundary } from './components/common/GlobalErrorBoundary';
@@ -173,7 +174,7 @@ const AppContent: React.FC = () => {
         import('./pages/EcoAiPage');
         import('./pages/EcoRewardsHubPage');
         import('./pages/EcoMissionsPage');
-        import('./pages/EcoProfilePage');
+        import('./pages/AdminDashboardPage');
       });
     }
   }, []);
@@ -299,7 +300,7 @@ const AppContent: React.FC = () => {
       case 'user':
         return (
           <Suspense fallback={<PageSkeletonLoader />}>
-            <EcoProfilePage />
+            <AdminDashboardPage />
           </Suspense>
         );
       default:
@@ -416,6 +417,10 @@ const AppContent: React.FC = () => {
         isOpen={dailyStreakModalOpen}
         onClose={closeDailyStreakModal}
       />
+
+      {/* Multi-Role Switcher & Cabinet Profile Settings */}
+      <RoleSwitcherModal />
+      <CabinetProfileSettingsPanel />
     </div>
   );
 };

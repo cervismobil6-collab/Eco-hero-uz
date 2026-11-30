@@ -1,5 +1,5 @@
 import React from 'react';
-import { Home, MapPin, Sparkles, ShieldAlert, User } from 'lucide-react';
+import { Home, MapPin, Sparkles, ShieldAlert, ShoppingBag } from 'lucide-react';
 import { motion, AnimatePresence } from 'framer-motion';
 import { useEco } from '../../context/EcoContext';
 
@@ -15,7 +15,7 @@ export const MobileNav: React.FC = () => {
     { id: 'map', label: 'Xarita', icon: MapPin },
     { id: 'ai', label: 'Eco AI', icon: Sparkles, isCenter: true },
     { id: 'admin', label: 'Kabinet', icon: ShieldAlert },
-    { id: 'profile', label: 'Profil', icon: User },
+    { id: 'shop', label: 'Eco Bozor', icon: ShoppingBag },
   ];
 
   return (

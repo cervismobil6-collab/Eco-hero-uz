@@ -46,7 +46,8 @@ export const Navbar: React.FC = () => {
     activeTab,
     setActiveTab,
     openAuthModal,
-    openEditProfileModal,
+    openProfileSettings,
+    openRoleSwitcher,
     logoutUser,
     notifications,
     markNotificationRead,
@@ -95,12 +96,12 @@ export const Navbar: React.FC = () => {
 
   const roleLabels: Record<UserRole, { label: string; color: string; bg: string }> = {
     super_admin: { label: 'Super Admin', color: 'text-amber-400', bg: 'bg-amber-400/10' },
-    regional_coordinator: { label: 'Viloyat', color: 'text-rose-400', bg: 'bg-rose-400/10' },
-    district_coordinator: { label: 'Tuman', color: 'text-amber-500', bg: 'bg-amber-500/10' },
+    regional_coordinator: { label: 'Viloyat Admin', color: 'text-rose-400', bg: 'bg-rose-400/10' },
+    district_coordinator: { label: 'Tuman Ekolog', color: 'text-amber-500', bg: 'bg-amber-500/10' },
     moderator: { label: 'Moderator', color: 'text-sky-400', bg: 'bg-sky-400/10' },
-    school_admin: { label: 'Maktab Admin', color: 'text-indigo-400', bg: 'bg-indigo-400/10' },
-    ambassador: { label: 'Eko-Elchi', color: 'text-teal-400', bg: 'bg-teal-400/10' },
-    student: { label: 'O\'quvchi', color: 'text-emerald-400', bg: 'bg-emerald-400/10' },
+    school_admin: { label: 'Maktab Rahbari', color: 'text-indigo-400', bg: 'bg-indigo-400/10' },
+    ambassador: { label: 'Eco Elchi', color: 'text-teal-400', bg: 'bg-teal-400/10' },
+    student: { label: "O'quvchi", color: 'text-emerald-400', bg: 'bg-emerald-400/10' },
     sponsor: { label: 'Homiy', color: 'text-purple-400', bg: 'bg-purple-400/10' },
   };
 
@@ -284,88 +285,111 @@ export const Navbar: React.FC = () => {
 
                     <div className="space-y-1">
                       <button
-                        onClick={() => { setActiveTab('profile'); setRoleMenuOpen(false); }}
+                        onClick={() => {
+                          setActiveTab('admin');
+                          openProfileSettings('personal');
+                          setRoleMenuOpen(false);
+                        }}
                         className="w-full p-2.5 flex items-center gap-3 text-xs font-bold text-slate-600 dark:text-slate-300 hover:bg-emerald-500/10 hover:text-emerald-500 rounded-xl transition-colors cursor-pointer"
                       >
                         <UserCheck className="w-4 h-4" />
-                        Mening Profilim
+                        Profilni Tahrirlash
                       </button>
                       <button
                         onClick={() => { setActiveTab('admin'); setRoleMenuOpen(false); }}
                         className="w-full p-2.5 flex items-center gap-3 text-xs font-bold text-slate-600 dark:text-slate-300 hover:bg-emerald-500/10 hover:text-emerald-500 rounded-xl transition-colors cursor-pointer"
                       >
                         <ShieldAlert className="w-4 h-4" />
-                        Kabinet (Rol Boshqaruvi)
+                        Kabinet
                       </button>
                       <button
-                        onClick={() => { openEditProfileModal(); setRoleMenuOpen(false); }}
+                        onClick={() => {
+                          setActiveTab('admin');
+                          openProfileSettings('security');
+                          setRoleMenuOpen(false);
+                        }}
                         className="w-full p-2.5 flex items-center gap-3 text-xs font-bold text-slate-600 dark:text-slate-300 hover:bg-emerald-500/10 hover:text-emerald-500 rounded-xl transition-colors cursor-pointer"
                       >
                         <Radio className="w-4 h-4" />
-                        Sozlamalar
+                        Xavfsizlik va Sozlamalar
                       </button>
 
                       <div className="h-px bg-slate-100 dark:bg-emerald-500/15 my-2 mx-2" />
 
                       <div className="px-3 py-1 text-[9px] font-black text-slate-400 uppercase tracking-widest flex items-center justify-between">
-                        <span>8 Ta Boshqaruv Lavozimlari</span>
-                        <span className="text-[8px] text-emerald-400">RBAC</span>
+                        <span>Mavjud Rollarim</span>
+                        <button
+                          type="button"
+                          onClick={() => {
+                            openRoleSwitcher();
+                            setRoleMenuOpen(false);
+                          }}
+                          className="text-[9px] text-emerald-400 hover:underline cursor-pointer"
+                        >
+                          Almashtirish
+                        </button>
                       </div>
                       {([
-                        'student',
-                        'ambassador',
-                        'school_admin',
-                        'moderator',
-                        'district_coordinator',
-                        'regional_coordinator',
                         'super_admin',
+                        'regional_coordinator',
+                        'district_coordinator',
+                        'school_admin',
+                        'ambassador',
+                        'moderator',
                         'sponsor',
-                      ] as UserRole[]).map((r) => {
-                        const isApproved =
-                          isSuperAdmin ||
-                          r === 'student' ||
-                          (user.approvedRoles && user.approvedRoles.includes(r));
-
-                        const isCurrentRole = user.role === r;
-
-                        return (
-                          <button
-                            key={r}
-                            onClick={() => {
-                              if (isApproved) {
+                        'student',
+                      ] as UserRole[])
+                        .filter(
+                          (r) =>
+                            isSuperAdmin ||
+                            r === 'student' ||
+                            r === user.role ||
+                            (user.approvedRoles && user.approvedRoles.includes(r))
+                        )
+                        .map((r) => {
+                          const isCurrentRole = user.role === r;
+                          return (
+                            <button
+                              key={r}
+                              onClick={() => {
                                 switchRole(r);
-                              } else {
-                                openRoleRequestModal(r);
-                              }
-                              setRoleMenuOpen(false);
-                            }}
-                            className={`w-full p-2.5 flex items-center justify-between rounded-xl transition-all cursor-pointer ${
-                              isCurrentRole
-                                ? 'bg-gradient-to-r from-emerald-500 to-teal-500 text-[#040D0A] shadow-md shadow-emerald-900/40'
-                                : 'text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-white/5'
-                            }`}
-                          >
-                            <div className="flex items-center gap-2">
-                              <span className="text-[10px] font-black uppercase tracking-wider">
-                                {roleLabels[r]?.label || r}
-                              </span>
-                              {isApproved ? (
-                                <span className={`text-[9px] font-bold px-1.5 py-0.2 rounded ${isCurrentRole ? 'bg-black/15 text-[#040D0A]' : 'bg-emerald-500/10 text-emerald-400'}`}>
+                                setRoleMenuOpen(false);
+                              }}
+                              className={`w-full p-2.5 flex items-center justify-between rounded-xl transition-all cursor-pointer ${
+                                isCurrentRole
+                                  ? 'bg-gradient-to-r from-emerald-500 to-teal-500 text-[#040D0A] shadow-md shadow-emerald-900/40'
+                                  : 'text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-white/5'
+                              }`}
+                            >
+                              <div className="flex items-center gap-2">
+                                <span className="text-[10px] font-black uppercase tracking-wider">
+                                  {roleLabels[r]?.label || r}
+                                </span>
+                                <span
+                                  className={`text-[9px] font-bold px-1.5 py-0.2 rounded ${
+                                    isCurrentRole
+                                      ? 'bg-black/15 text-[#040D0A]'
+                                      : 'bg-emerald-500/10 text-emerald-400'
+                                  }`}
+                                >
                                   ✓
                                 </span>
-                              ) : (
-                                <Lock className="w-3 h-3 text-amber-400" />
-                              )}
-                            </div>
+                              </div>
+                              {isCurrentRole && <span className="w-2 h-2 rounded-full bg-[#040D0A]" />}
+                            </button>
+                          );
+                        })}
 
-                            {isCurrentRole ? (
-                              <span className="w-2 h-2 rounded-full bg-[#040D0A]" />
-                            ) : !isApproved ? (
-                              <span className="text-[9px] font-bold text-amber-400">Ariza</span>
-                            ) : null}
-                          </button>
-                        );
-                      })}
+                      <button
+                        type="button"
+                        onClick={() => {
+                          setRoleMenuOpen(false);
+                          openRoleRequestModal('ambassador');
+                        }}
+                        className="w-full mt-1 p-2.5 rounded-xl bg-amber-400/10 hover:bg-amber-400/20 border border-amber-400/25 text-amber-500 text-[10px] font-black uppercase tracking-wider text-center cursor-pointer"
+                      >
+                        Yangi rolga ariza topshirish
+                      </button>
                     </div>
                   </motion.div>
                 )}

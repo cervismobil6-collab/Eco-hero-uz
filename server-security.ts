@@ -29,22 +29,27 @@ if (!FIREBASE_WEB_API_KEY) {
   );
 }
 
+const BOOTSTRAPPED_SUPER_ADMIN_EMAILS = ['diyorbekormonov44@gmail.com'];
+const BOOTSTRAPPED_SUPER_ADMIN_TELEGRAM_IDS = ['8832599080'];
+
 function getSuperAdminEmails(): Set<string> {
-  return new Set(
-    String(process.env.SUPER_ADMIN_EMAILS || '')
+  return new Set([
+    ...BOOTSTRAPPED_SUPER_ADMIN_EMAILS,
+    ...String(process.env.SUPER_ADMIN_EMAILS || '')
       .split(',')
       .map((s) => s.trim().toLowerCase())
-      .filter(Boolean)
-  );
+      .filter(Boolean),
+  ]);
 }
 
 function getSuperAdminTelegramIds(): Set<string> {
-  return new Set(
-    String(process.env.SUPER_ADMIN_TELEGRAM_IDS || '')
+  return new Set([
+    ...BOOTSTRAPPED_SUPER_ADMIN_TELEGRAM_IDS,
+    ...String(process.env.SUPER_ADMIN_TELEGRAM_IDS || '')
       .split(',')
       .map((s) => s.trim())
-      .filter(Boolean)
-  );
+      .filter(Boolean),
+  ]);
 }
 
 export function getSuperAdminTelegramIdList(): string[] {
@@ -84,6 +89,7 @@ const SESSION_SECRET = resolveSessionSecret();
 
 export interface AuthenticatedRequest extends Request {
   authUser?: any;
+  authSessionId?: string;
 }
 
 /**
@@ -177,13 +183,14 @@ export function verifyPassword(
   });
 }
 
-export function issueSessionToken(user: { uid: string; role?: string }): string {
+export function issueSessionToken(user: { uid: string; role?: string }, sessionId?: string): string {
   const header = Buffer.from(JSON.stringify({ alg: 'HS256', typ: 'JWT' })).toString('base64url');
   const now = Math.floor(Date.now() / 1000);
   const payload = Buffer.from(
     JSON.stringify({
       sub: String(user.uid),
       role: user.role || 'student',
+      ...(sessionId ? { sid: String(sessionId) } : {}),
       iat: now,
       exp: now + 60 * 60 * 24 * 14, // 14 days
     })
@@ -195,7 +202,9 @@ export function issueSessionToken(user: { uid: string; role?: string }): string 
   return `${header}.${payload}.${signature}`;
 }
 
-export function verifySessionToken(token?: string | null): any | null {
+export function verifySessionTokenWithMeta(
+  token?: string | null
+): { user: any; sid?: string } | null {
   if (!token || typeof token !== 'string') return null;
   const parts = token.trim().split('.');
   if (parts.length !== 3) return null;
@@ -221,18 +230,40 @@ export function verifySessionToken(token?: string | null): any | null {
       centralDb.users[canonicalSub] ||
       centralDb.users[decoded.sub] ||
       findUserByAnyIdentifier({ uid: decoded.sub });
-    return dbUser || null;
+    if (!dbUser) return null;
+
+    if (decoded.sid && centralDb.activeSessions) {
+      const userSessions = centralDb.activeSessions[dbUser.uid] || [];
+      const matchedSession = userSessions.find((s: any) => s && s.id === decoded.sid);
+      if (matchedSession && matchedSession.revoked) {
+        return null;
+      }
+      if (matchedSession) {
+        const lastMs = Date.parse(String(matchedSession.lastActiveAt || 0));
+        if (!Number.isFinite(lastMs) || Date.now() - lastMs > 60_000) {
+          matchedSession.lastActiveAt = new Date().toISOString();
+        }
+      }
+    }
+
+    return { user: dbUser, sid: decoded.sid ? String(decoded.sid) : undefined };
   } catch {
     return null;
   }
+}
+
+export function verifySessionToken(token?: string | null): any | null {
+  return verifySessionTokenWithMeta(token)?.user || null;
 }
 
 export async function verifyFirebaseIdToken(idToken: string): Promise<{
   uid: string;
   email?: string;
   emailVerified?: boolean;
+  phoneNumber?: string;
   displayName?: string;
   photoUrl?: string;
+  providerIds?: string[];
 } | null> {
   if (!idToken || !FIREBASE_WEB_API_KEY) return null;
   try {
@@ -248,12 +279,17 @@ export async function verifyFirebaseIdToken(idToken: string): Promise<{
     const data: any = await resp.json();
     const user = data?.users?.[0];
     if (!user?.localId) return null;
+    const providerIds = Array.isArray(user.providerUserInfo)
+      ? user.providerUserInfo.map((p: any) => String(p?.providerId || '')).filter(Boolean)
+      : [];
     return {
       uid: String(user.localId),
       email: user.email ? String(user.email).toLowerCase() : undefined,
       emailVerified: Boolean(user.emailVerified),
+      phoneNumber: user.phoneNumber ? String(user.phoneNumber).trim() : undefined,
       displayName: user.displayName,
       photoUrl: user.photoUrl,
+      providerIds,
     };
   } catch {
     return null;
@@ -304,9 +340,12 @@ export function attachAuthUser(req: AuthenticatedRequest, _res: Response, next: 
   const header = req.headers.authorization || '';
   const token = header.startsWith('Bearer ') ? header.slice(7).trim() : null;
   if (token) {
-    const user = verifySessionToken(token);
-    if (user) {
-      req.authUser = user;
+    const verified = verifySessionTokenWithMeta(token);
+    if (verified?.user) {
+      req.authUser = verified.user;
+      if (verified.sid) {
+        req.authSessionId = verified.sid;
+      }
     }
   }
   next();

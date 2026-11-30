@@ -1,4 +1,4 @@
-import React, { useState, useEffect } from 'react';
+import React, { useState, useEffect, useRef } from 'react';
 import {
   CheckCircle2,
   XCircle,
@@ -49,6 +49,9 @@ import {
   ExternalLink,
   Megaphone,
   Download,
+  BadgeCheck,
+  Crown,
+  Loader2,
 } from 'lucide-react';
 import { motion, AnimatePresence } from 'framer-motion';
 import { useEco } from '../context/EcoContext';
@@ -56,6 +59,8 @@ import { DistrictUserGrowthResponse, DistrictSectionId, RegionalSectionId, EcoAd
 import { DISTRICT_MENU_ITEMS } from '../components/dashboard/district/districtTypes';
 import { REGIONAL_MENU_ITEMS } from '../components/dashboard/regional/regionalTypes';
 import { resolveMediaUrl, openAdTargetUrl } from '../utils/api';
+import { calculateLevelProgress } from '../utils/level';
+import { ROLE_DISPLAY_META } from '../components/auth/RoleSwitcherModal';
 import { EcoTelegramChatPanel } from '../components/chat/EcoTelegramChatPanel';
 import { StudentDashboardView } from '../components/dashboard/StudentDashboardView';
 import { AmbassadorDashboardView } from '../components/dashboard/AmbassadorDashboardView';
@@ -72,6 +77,8 @@ import { TelegramBotCatalogHub } from '../components/dashboard/TelegramBotCatalo
 import heroEcoForestImg from '../assets/images/hero_eco_forest_1795179384249.jpg';
 import realisticAvatarImg from '../assets/images/profile_avatar_realistic_1795605008121.jpg';
 import homeGiftLeavesImg from '../assets/images/home_gift_leaves_1795602395449.jpg';
+import heroForestBackdropImg from '../assets/images/profile_hero_forest_1795605007665.jpg';
+import kabinetEarthSproutImg from '../assets/images/kabinet_earth_sprout_1795606728116.jpg';
 
 function getDefaultTabForRole(role: string): string {
   switch (role) {
@@ -113,10 +120,13 @@ export const AdminDashboardPage: React.FC = () => {
     updateShopItem,
     createShopItem,
     uploadMediaFile,
+    updateUserProfile,
     roleRequests,
     registrationApplications,
     mediaSubmissions,
     openRoleRequestModal,
+    openProfileSettings,
+    openRoleSwitcher,
     logoutUser,
     setActiveTab: setGlobalTab,
     showNotification,
@@ -138,6 +148,44 @@ export const AdminDashboardPage: React.FC = () => {
   const [growthData, setGrowthData] = useState<DistrictUserGrowthResponse | null>(null);
   const [growthLoading, setGrowthLoading] = useState(false);
   const [growthForbidden, setGrowthForbidden] = useState(false);
+  const [avatarFailed, setAvatarFailed] = useState(false);
+  const [uploadingAvatar, setUploadingAvatar] = useState(false);
+  const heroAvatarInputRef = useRef<HTMLInputElement | null>(null);
+
+  const heroAvatarCandidate = resolveMediaUrl(user.profileImage || user.avatarUrl || '');
+  const heroXpTotal =
+    Number(user.ecoXP || 0) > 0
+      ? Number(user.ecoXP)
+      : Math.max(0, Number(user.totalCoinsEarned ?? user.ecoCoins ?? 0)) * 2 +
+        Number(user.reportsCount || 0) * 120 +
+        Number(user.treesPlanted || 0) * 180;
+  const heroLevelInfo = calculateLevelProgress(heroXpTotal);
+  const heroHandle = user.username
+    ? `@${user.username.replace(/^@/, '')}`
+    : user.telegramUsername
+    ? `@${user.telegramUsername.replace(/^@/, '')}`
+    : user.email && !user.email.endsWith('@ecohero.uz') && !user.email.endsWith('@telegram.ecohero.uz')
+    ? user.email
+    : `@eco_${String(user.uid || 'hero').slice(-5)}`;
+  const activeRoleMeta = ROLE_DISPLAY_META[user.role] || ROLE_DISPLAY_META.student;
+
+  const handleHeroAvatarUpload = async (e: React.ChangeEvent<HTMLInputElement>) => {
+    const file = e.target.files?.[0];
+    if (!file) return;
+    setUploadingAvatar(true);
+    try {
+      const up = await uploadMediaFile(file, file.name);
+      if (up.success && up.url) {
+        await updateUserProfile({ profileImage: up.url, avatarUrl: up.url });
+        setAvatarFailed(false);
+      } else {
+        showNotification(up.error || 'Rasm yuklanmadi', 'warning');
+      }
+    } finally {
+      setUploadingAvatar(false);
+      e.target.value = '';
+    }
+  };
 
   // States for modals
   const [showShopCreateModal, setShowShopCreateModal] = useState(false);
@@ -803,6 +851,28 @@ export const AdminDashboardPage: React.FC = () => {
                 </div>
               </div>
             </div>
+            <div className="grid grid-cols-2 gap-1.5">
+              <button
+                type="button"
+                onClick={() => {
+                  openProfileSettings('personal');
+                  setIsSidebarOpen(false);
+                }}
+                className="py-2 min-h-[38px] bg-emerald-500/15 text-emerald-500 dark:text-[#00F5A0] rounded-xl text-[10px] font-black uppercase tracking-wider hover:bg-emerald-500 hover:text-[#04110B] transition-all cursor-pointer"
+              >
+                Tahrirlash
+              </button>
+              <button
+                type="button"
+                onClick={() => {
+                  openRoleSwitcher();
+                  setIsSidebarOpen(false);
+                }}
+                className="py-2 min-h-[38px] bg-amber-400/15 text-amber-500 dark:text-amber-300 rounded-xl text-[10px] font-black uppercase tracking-wider hover:bg-amber-400 hover:text-[#04110B] transition-all cursor-pointer"
+              >
+                Rol
+              </button>
+            </div>
             <button
               onClick={() => {
                 logoutUser();
@@ -868,6 +938,133 @@ export const AdminDashboardPage: React.FC = () => {
             )}
           </div>
         </div>
+
+        {/* Unified Kabinet Profile Card (All Roles) */}
+        <section
+          aria-label="Kabinet Profil Kartasi"
+          className="relative rounded-[26px] border border-emerald-400/25 bg-[#062315] overflow-hidden shadow-[0_16px_40px_rgba(0,0,0,0.4)] p-4 sm:p-5 text-white"
+        >
+          <img
+            src={heroForestBackdropImg}
+            alt=""
+            aria-hidden="true"
+            className="absolute inset-0 w-full h-full object-cover opacity-35 pointer-events-none select-none"
+          />
+          <div
+            aria-hidden="true"
+            className="absolute inset-0 bg-gradient-to-r from-[#041a0f]/95 via-[#072918]/88 to-[#0b3a22]/78 pointer-events-none"
+          />
+          <img
+            src={kabinetEarthSproutImg}
+            alt=""
+            aria-hidden="true"
+            className="absolute -right-4 top-2 w-28 h-28 object-cover rounded-full opacity-45 mix-blend-screen pointer-events-none select-none hidden sm:block"
+          />
+
+          <div className="relative z-10 flex flex-col md:flex-row md:items-center gap-4">
+            <div className="flex items-center gap-4 flex-1 min-w-0">
+              {/* Avatar */}
+              <div className="relative shrink-0">
+                <div className="w-20 h-20 sm:w-22 sm:h-22 rounded-full p-[3px] bg-gradient-to-br from-emerald-300 via-emerald-500 to-teal-400 shadow-[0_0_24px_rgba(16,185,129,0.45)]">
+                  <div className="w-full h-full rounded-full overflow-hidden bg-[#062315]">
+                    <img
+                      src={!avatarFailed && heroAvatarCandidate ? heroAvatarCandidate : realisticAvatarImg}
+                      alt={user.fullName}
+                      referrerPolicy="no-referrer"
+                      onError={() => setAvatarFailed(true)}
+                      className="w-full h-full object-cover"
+                    />
+                  </div>
+                </div>
+                <button
+                  type="button"
+                  onClick={() => heroAvatarInputRef.current?.click()}
+                  disabled={uploadingAvatar}
+                  title="Profil rasmini almashtirish"
+                  className="absolute -bottom-0.5 -right-0.5 w-8 h-8 rounded-full bg-slate-950/90 border border-emerald-400/50 text-white flex items-center justify-center shadow-lg hover:bg-emerald-600 transition-colors cursor-pointer"
+                >
+                  {uploadingAvatar ? (
+                    <Loader2 className="w-3.5 h-3.5 animate-spin text-emerald-300" />
+                  ) : (
+                    <Camera className="w-3.5 h-3.5" />
+                  )}
+                </button>
+                <input
+                  ref={heroAvatarInputRef}
+                  type="file"
+                  accept="image/*"
+                  onChange={handleHeroAvatarUpload}
+                  className="hidden"
+                />
+              </div>
+
+              {/* Name, Username, School, Role Badge, Level & XP */}
+              <div className="flex-1 min-w-0 space-y-2">
+                <div>
+                  <div className="flex flex-wrap items-center gap-2 min-w-0">
+                    <h2 className="text-lg sm:text-xl font-extrabold text-white tracking-tight truncate">
+                      {user.fullName || 'EcoHero Foydalanuvchi'}
+                    </h2>
+                    <BadgeCheck className="w-4 h-4 text-emerald-400 shrink-0" />
+                    <span
+                      className={`inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full border text-[10px] font-black uppercase tracking-wider ${activeRoleMeta.badgeClass}`}
+                    >
+                      {activeRoleMeta.label}
+                    </span>
+                  </div>
+                  <p className="text-xs text-emerald-200/80 font-medium truncate mt-0.5">
+                    {heroHandle} · {user.schoolName || `${user.region}, ${user.district}`}
+                  </p>
+                </div>
+
+                <div className="flex items-center justify-between gap-2">
+                  <span className="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full bg-[#093821]/90 border border-emerald-400/35 text-xs font-extrabold text-white">
+                    <Crown className="w-3.5 h-3.5 text-amber-400 fill-amber-400" />
+                    <span>Lv. {heroLevelInfo.level}</span>
+                  </span>
+                  <span className="text-[11px] font-bold font-mono tabular-nums text-emerald-100/90">
+                    {heroLevelInfo.xpIntoLevel.toLocaleString()} / {heroLevelInfo.xpRequiredForNextLevel.toLocaleString()} XP
+                  </span>
+                </div>
+
+                <div className="w-full h-2.5 rounded-full bg-[#03150c]/90 border border-emerald-500/25 overflow-hidden">
+                  <div
+                    className="h-full rounded-full bg-gradient-to-r from-emerald-500 via-emerald-400 to-green-300 shadow-[0_0_12px_rgba(52,211,153,0.7)] transition-all duration-500"
+                    style={{ width: `${heroLevelInfo.progressPct}%` }}
+                  />
+                </div>
+              </div>
+            </div>
+
+            {/* Action Buttons: Tahrirlash, Xavfsizlik, Rolni almashtirish */}
+            <div className="flex flex-wrap sm:flex-nowrap md:flex-col gap-2 shrink-0">
+              <button
+                type="button"
+                onClick={() => openProfileSettings('personal')}
+                className="flex-1 md:flex-none inline-flex items-center justify-center gap-1.5 px-4 py-2.5 min-h-[42px] rounded-xl bg-gradient-to-r from-[#00F5A0] to-[#10B981] text-[#04110B] text-xs font-black uppercase tracking-wider border-b-[2px] border-emerald-700 cursor-pointer whitespace-nowrap"
+              >
+                <Edit2 className="w-3.5 h-3.5" />
+                Tahrirlash
+              </button>
+              <button
+                type="button"
+                onClick={() => openRoleSwitcher()}
+                className="flex-1 md:flex-none inline-flex items-center justify-center gap-1.5 px-4 py-2.5 min-h-[42px] rounded-xl bg-[#093821]/95 hover:bg-emerald-800/70 border border-emerald-400/35 text-emerald-100 text-xs font-extrabold cursor-pointer whitespace-nowrap"
+              >
+                <UserCheck className="w-3.5 h-3.5 text-amber-300" />
+                Rolni almashtirish
+              </button>
+              <button
+                type="button"
+                onClick={() => openProfileSettings('security')}
+                className="inline-flex items-center justify-center gap-1.5 px-3 py-2 min-h-[38px] rounded-xl bg-white/10 hover:bg-white/15 border border-white/15 text-white/90 text-[11px] font-bold cursor-pointer whitespace-nowrap"
+              >
+                <ShieldCheck className="w-3.5 h-3.5 text-emerald-300" />
+                Xavfsizlik
+              </button>
+            </div>
+          </div>
+        </section>
 
         {user.role === 'super_admin' && (
           <section
@@ -957,7 +1154,7 @@ export const AdminDashboardPage: React.FC = () => {
             className="space-y-5"
           >
             {/* ROLE-SPECIFIC DASHBOARDS */}
-            {activeTab === 'student_dashboard' && <StudentDashboardView />}
+            {activeTab === 'student_dashboard' && <StudentDashboardView hideHeroCard />}
 
             {activeTab === 'role_apply' && (
               <div className="space-y-4">

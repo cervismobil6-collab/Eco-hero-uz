@@ -90,6 +90,9 @@ export interface UserProfile {
   telegramId?: number | string;
   telegramChatId?: string | number;
   telegramAuth?: boolean;
+  username?: string;
+  activeRole?: UserRole;
+  linkedProviders?: ('google' | 'telegram' | 'phone' | 'password')[];
   referralCode?: string;
   referredBy?: string;
   referralCount?: number;
@@ -108,6 +111,7 @@ export interface UserProfile {
   allowStudentMessages?: boolean;
   notificationsEnabled?: boolean;
   preferredLanguage?: 'uz' | 'ru' | 'en';
+  lastUpdated?: string;
   // Legacy accessors
   reportsCount?: number;
   cleanupsCount?: number;
@@ -1647,3 +1651,45 @@ export interface RegionalAiAnalystMessage {
   createdAt: string;
   modelUsed?: string;
 }
+
+export type AuthProviderType = 'google' | 'telegram' | 'phone' | 'password';
+
+export interface UserRoleAssignment {
+  uid: string;
+  roles: UserRole[];
+  activeRole: UserRole;
+  updatedAt: string;
+}
+
+export interface LinkedAccountRecord {
+  id: string;
+  uid: string;
+  provider: AuthProviderType;
+  identifier: string;
+  displayName?: string;
+  verified: boolean;
+  linkedAt: string;
+  lastUsedAt?: string;
+}
+
+export interface ActiveSessionRecord {
+  id: string;
+  uid: string;
+  deviceName: string;
+  platform: 'android' | 'telegram' | 'pwa' | 'web';
+  loginMethod: AuthProviderType | 'session';
+  userAgent?: string;
+  ipMasked?: string;
+  createdAt: string;
+  lastActiveAt: string;
+  revoked?: boolean;
+  isCurrent?: boolean;
+}
+
+export interface RolePermissionRecord {
+  role: UserRole;
+  labelUz: string;
+  descriptionUz: string;
+  permissions: string[];
+}
+

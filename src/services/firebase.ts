@@ -3,6 +3,7 @@ import {
   getAuth,
   GoogleAuthProvider,
   signInWithPopup,
+  linkWithPopup,
   signInWithEmailAndPassword,
   createUserWithEmailAndPassword,
   signOut as fbSignOut,
@@ -214,6 +215,29 @@ export async function signInWithGoogle() {
     return result.user;
   } catch (err: any) {
     console.error('Google Sign In error:', err);
+    throw err;
+  }
+}
+
+export async function linkWithGooglePopup(): Promise<{ fbUser: FbUser; idToken: string }> {
+  if (!auth) throw new Error('Firebase Auth mavjud emas');
+  const provider = new GoogleAuthProvider();
+  try {
+    if (auth.currentUser) {
+      const linked = await linkWithPopup(auth.currentUser, provider);
+      const idToken = await linked.user.getIdToken(true);
+      return { fbUser: linked.user, idToken };
+    }
+    const result = await signInWithPopup(auth, provider);
+    const idToken = await result.user.getIdToken(true);
+    return { fbUser: result.user, idToken };
+  } catch (err: any) {
+    if (err?.code === 'auth/credential-already-in-use' || err?.code === 'auth/provider-already-linked') {
+      const result = await signInWithPopup(auth, provider);
+      const idToken = await result.user.getIdToken(true);
+      return { fbUser: result.user, idToken };
+    }
+    console.error('Google Link error:', err);
     throw err;
   }
 }

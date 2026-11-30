@@ -49,41 +49,46 @@ service cloud.firestore {
       );
     }
 
+    function hasApprovedRole(roleName) {
+      return userDocExists() && (
+        getUserData().role == roleName ||
+        ('approvedRoles' in getUserData() && getUserData().approvedRoles is list && roleName in getUserData().approvedRoles)
+      );
+    }
+
     function isSuperAdmin() {
       return isSignedIn() && (
         isBootstrappedAdmin() ||
-        (userDocExists() && (
-          getUserData().role == 'super_admin' ||
-          getUserData().telegramId == '8832599080'
-        ))
+        hasApprovedRole('super_admin') ||
+        (userDocExists() && getUserData().telegramId == '8832599080')
       );
     }
 
     function isModerator() {
       return isSignedIn() && (
         isSuperAdmin() ||
-        (userDocExists() && getUserData().role == 'moderator')
+        hasApprovedRole('moderator')
       );
     }
 
     function isRegionalCoordinator(region) {
       return isSignedIn() && (
         isSuperAdmin() ||
-        (userDocExists() && getUserData().role == 'regional_coordinator' && getUserData().region == region)
+        (hasApprovedRole('regional_coordinator') && getUserData().region == region)
       );
     }
 
     function isDistrictCoordinator(district) {
       return isSignedIn() && (
         isSuperAdmin() ||
-        (userDocExists() && getUserData().role == 'district_coordinator' && getUserData().district == district)
+        (hasApprovedRole('district_coordinator') && getUserData().district == district)
       );
     }
 
     function isSchoolAdmin(schoolId) {
       return isSignedIn() && (
         isSuperAdmin() ||
-        (userDocExists() && getUserData().role == 'school_admin' && getUserData().schoolId == schoolId)
+        (hasApprovedRole('school_admin') && getUserData().schoolId == schoolId)
       );
     }
 
@@ -91,7 +96,7 @@ service cloud.firestore {
       return isSignedIn() && (
         isSuperAdmin() ||
         isSchoolAdmin(schoolId) ||
-        (userDocExists() && getUserData().role == 'ambassador' && getUserData().schoolId == schoolId)
+        (hasApprovedRole('ambassador') && getUserData().schoolId == schoolId)
       );
     }
 
@@ -101,8 +106,8 @@ service cloud.firestore {
     function isValidUser(data) {
       return data.keys().hasAll(['uid', 'fullName', 'role', 'region', 'district', 'ecoCoins', 'registrationDate', 'createdAt']) &&
         data.keys().hasOnly([
-          'uid', 'fullName', 'email', 'phoneNumber', 'profileImage', 'avatarUrl',
-          'role', 'approvedRoles', 'schoolId', 'schoolName', 'schoolNumber',
+          'uid', 'fullName', 'username', 'email', 'phoneNumber', 'profileImage', 'avatarUrl',
+          'role', 'activeRole', 'approvedRoles', 'linkedProviders', 'schoolId', 'schoolName', 'schoolNumber',
           'region', 'district', 'grade', 'ecoCoins', 'ecoXP', 'level',
           'streakDays', 'lastStreakClaimDate', 'registrationDate',
           'isVerified', 'badge', 'telegramUsername', 'telegramId',
@@ -110,20 +115,24 @@ service cloud.firestore {
         ]) &&
         isValidId(data.uid) &&
         data.fullName is string && data.fullName.size() >= 2 && data.fullName.size() <= 150 &&
+        (!('username' in data) || (data.username is string && data.username.size() <= 64)) &&
         data.role is string && data.role in ['student', 'ambassador', 'school_admin', 'district_coordinator', 'regional_coordinator', 'moderator', 'super_admin', 'sponsor'] &&
+        (!('activeRole' in data) || (data.activeRole is string && data.activeRole in ['student', 'ambassador', 'school_admin', 'district_coordinator', 'regional_coordinator', 'moderator', 'super_admin', 'sponsor'])) &&
         data.region is string && data.region.size() >= 2 && data.region.size() <= 100 &&
         data.district is string && data.district.size() >= 2 && data.district.size() <= 100 &&
         data.ecoCoins is number && data.ecoCoins >= 0 &&
         data.registrationDate is string && data.registrationDate.size() <= 64 &&
         data.createdAt is timestamp &&
         (!('email' in data) || (data.email is string && data.email.size() <= 180)) &&
+        (!('phoneNumber' in data) || (data.phoneNumber is string && data.phoneNumber.size() <= 40)) &&
         (!('schoolId' in data) || (data.schoolId is string && data.schoolId.size() <= 128)) &&
         (!('schoolName' in data) || (data.schoolName is string && data.schoolName.size() <= 200)) &&
         (!('schoolNumber' in data) || (data.schoolNumber is string && data.schoolNumber.size() <= 40)) &&
         (!('profileImage' in data) || (data.profileImage is string && data.profileImage.size() <= 1024)) &&
         (!('badge' in data) || (data.badge is string && data.badge.size() <= 100)) &&
         (!('allowStudentMessages' in data) || data.allowStudentMessages is bool) &&
-        (!('approvedRoles' in data) || (data.approvedRoles is list && data.approvedRoles.size() <= 8));
+        (!('approvedRoles' in data) || (data.approvedRoles is list && data.approvedRoles.size() <= 8)) &&
+        (!('linkedProviders' in data) || (data.linkedProviders is list && data.linkedProviders.size() <= 8));
     }
 
     function isValidSchool(data) {
@@ -719,6 +728,49 @@ service cloud.firestore {
         data.updatedAt is timestamp;
     }
 
+    function isValidUserRoleAssignment(data) {
+      return data.keys().hasAll(['uid', 'roles', 'activeRole', 'updatedAt']) &&
+        data.keys().hasOnly(['uid', 'roles', 'activeRole', 'updatedAt']) &&
+        isValidId(data.uid) &&
+        data.roles is list && data.roles.size() >= 1 && data.roles.size() <= 8 &&
+        data.activeRole is string && data.activeRole in ['student', 'ambassador', 'school_admin', 'district_coordinator', 'regional_coordinator', 'moderator', 'super_admin', 'sponsor'] &&
+        data.updatedAt is timestamp;
+    }
+
+    function isValidLinkedAccount(data) {
+      return data.keys().hasAll(['id', 'uid', 'provider', 'identifier', 'verified', 'linkedAt']) &&
+        data.keys().hasOnly(['id', 'uid', 'provider', 'identifier', 'displayName', 'verified', 'linkedAt', 'lastUsedAt']) &&
+        isValidId(data.id) &&
+        isValidId(data.uid) &&
+        data.provider in ['google', 'telegram', 'phone', 'password'] &&
+        data.identifier is string && data.identifier.size() <= 180 &&
+        (!('displayName' in data) || (data.displayName is string && data.displayName.size() <= 150)) &&
+        data.verified is bool &&
+        data.linkedAt is timestamp;
+    }
+
+    function isValidActiveSession(data) {
+      return data.keys().hasAll(['id', 'uid', 'deviceName', 'platform', 'loginMethod', 'createdAt', 'lastActiveAt', 'revoked']) &&
+        data.keys().hasOnly(['id', 'uid', 'deviceName', 'platform', 'loginMethod', 'ipMasked', 'createdAt', 'lastActiveAt', 'revoked']) &&
+        isValidId(data.id) &&
+        isValidId(data.uid) &&
+        data.deviceName is string && data.deviceName.size() <= 120 &&
+        data.platform in ['android', 'telegram', 'pwa', 'web'] &&
+        data.loginMethod in ['google', 'telegram', 'phone', 'password', 'session'] &&
+        data.createdAt is timestamp &&
+        data.lastActiveAt is timestamp &&
+        data.revoked is bool;
+    }
+
+    function isValidRolePermission(data) {
+      return data.keys().hasAll(['id', 'role', 'labelUz', 'permissions']) &&
+        data.keys().hasOnly(['id', 'role', 'labelUz', 'permissions', 'updatedAt']) &&
+        isValidId(data.id) &&
+        data.role in ['student', 'ambassador', 'school_admin', 'district_coordinator', 'regional_coordinator', 'moderator', 'super_admin', 'sponsor'] &&
+        data.labelUz is string && data.labelUz.size() <= 80 &&
+        data.permissions is list && data.permissions.size() <= 20;
+    }
+
     // ========================================================
     // Collections
     // ========================================================
@@ -727,7 +779,7 @@ service cloud.firestore {
       allow get: if isSignedIn();
     }
 
-    // 1. Users (Strict PII Protection)
+    // 1. Users (Strict PII Protection + Non-Escalating Role View Switching)
     match /users/{userId} {
       allow get: if isValidId(userId) && (isOwner(userId) || isSuperAdmin());
       allow list: if isBootstrappedAdmin();
@@ -735,17 +787,25 @@ service cloud.firestore {
         isValidUser(incoming()) &&
         incoming().uid == request.auth.uid &&
         incoming().role == 'student' &&
+        (!('activeRole' in incoming()) || incoming().activeRole == 'student') &&
+        (!('approvedRoles' in incoming()) || (incoming().approvedRoles is list && incoming().approvedRoles.size() <= 1 && 'student' in incoming().approvedRoles)) &&
         incoming().ecoCoins == 0 &&
         incoming().createdAt == request.time;
       allow update: if isValidId(userId) && isSignedIn() && isValidUser(incoming()) && (
         isSuperAdmin() || (
           isOwner(userId) &&
           incoming().uid == existing().uid &&
-          incoming().role == existing().role &&
+          (
+            incoming().role == existing().role ||
+            incoming().role == 'student' ||
+            ('approvedRoles' in existing() && existing().approvedRoles is list && incoming().role in existing().approvedRoles)
+          ) &&
+          (!('activeRole' in incoming()) || incoming().activeRole == incoming().role) &&
+          (!('approvedRoles' in incoming()) || ('approvedRoles' in existing() && incoming().approvedRoles == existing().approvedRoles)) &&
           incoming().ecoCoins == existing().ecoCoins &&
           incoming().createdAt == existing().createdAt &&
           incoming().updatedAt == request.time &&
-          incoming().diff(existing()).affectedKeys().hasOnly(['fullName', 'phoneNumber', 'region', 'district', 'schoolId', 'schoolName', 'schoolNumber', 'grade', 'profileImage', 'avatarUrl', 'badge', 'allowStudentMessages', 'updatedAt'])
+          incoming().diff(existing()).affectedKeys().hasOnly(['fullName', 'username', 'phoneNumber', 'region', 'district', 'schoolId', 'schoolName', 'schoolNumber', 'grade', 'profileImage', 'avatarUrl', 'badge', 'role', 'activeRole', 'allowStudentMessages', 'updatedAt'])
         )
       );
       allow delete: if isValidId(userId) && isSuperAdmin();
@@ -1340,6 +1400,71 @@ service cloud.firestore {
         incoming().updatedByUid == request.auth.uid &&
         incoming().updatedAt == request.time;
       allow delete: if isValidId(backupId) && isSuperAdmin();
+    }
+
+    // 22. Unified Multi-Role Assignments (Never overwrites assigned roles on view switch)
+    match /user_roles/{userId} {
+      allow get: if isValidId(userId) && (isOwner(userId) || isSuperAdmin());
+      allow list: if isBootstrappedAdmin();
+      allow create: if isValidId(userId) && isSignedIn() && isValidUserRoleAssignment(incoming()) && (
+        isSuperAdmin() || (
+          isOwner(userId) &&
+          incoming().uid == request.auth.uid &&
+          incoming().activeRole == 'student' &&
+          incoming().roles.size() == 1 &&
+          'student' in incoming().roles
+        )
+      );
+      allow update: if isValidId(userId) && isSignedIn() && isValidUserRoleAssignment(incoming()) &&
+        incoming().uid == existing().uid && (
+        isSuperAdmin() || (
+          isOwner(userId) &&
+          incoming().roles == existing().roles &&
+          (incoming().activeRole in existing().roles || incoming().activeRole == 'student') &&
+          incoming().updatedAt == request.time
+        )
+      );
+      allow delete: if isValidId(userId) && isSuperAdmin();
+    }
+
+    // 23. Unified Linked Auth Providers
+    match /linked_accounts/{accountId} {
+      allow get: if isValidId(accountId) && isSignedIn() && (existing().uid == request.auth.uid || isSuperAdmin());
+      allow list: if isSignedIn() && (existing().uid == request.auth.uid || isBootstrappedAdmin());
+      allow create: if isValidId(accountId) && isSignedIn() && isValidLinkedAccount(incoming()) && (
+        isSuperAdmin() || incoming().uid == request.auth.uid
+      );
+      allow update: if isValidId(accountId) && isSignedIn() && isValidLinkedAccount(incoming()) &&
+        incoming().id == existing().id &&
+        incoming().uid == existing().uid && (
+        isSuperAdmin() || existing().uid == request.auth.uid
+      );
+      allow delete: if isValidId(accountId) && (isSuperAdmin() || (isSignedIn() && existing().uid == request.auth.uid));
+    }
+
+    // 24. Cross-Device Active Sessions
+    match /active_sessions/{sessionId} {
+      allow get: if isValidId(sessionId) && isSignedIn() && (existing().uid == request.auth.uid || isSuperAdmin());
+      allow list: if isSignedIn() && (existing().uid == request.auth.uid || isBootstrappedAdmin());
+      allow create: if isValidId(sessionId) && isSignedIn() && isValidActiveSession(incoming()) && (
+        isSuperAdmin() || (incoming().uid == request.auth.uid && incoming().revoked == false)
+      );
+      allow update: if isValidId(sessionId) && isSignedIn() && isValidActiveSession(incoming()) &&
+        incoming().id == existing().id &&
+        incoming().uid == existing().uid && (
+        isSuperAdmin() || (
+          existing().uid == request.auth.uid &&
+          incoming().diff(existing()).affectedKeys().hasOnly(['lastActiveAt', 'revoked'])
+        )
+      );
+      allow delete: if isValidId(sessionId) && (isSuperAdmin() || (isSignedIn() && existing().uid == request.auth.uid));
+    }
+
+    // 25. Role Permissions Catalog
+    match /role_permissions/{roleId} {
+      allow get: if isValidId(roleId);
+      allow list: if isSignedIn() || existing().role is string;
+      allow create, update, delete: if isValidId(roleId) && isSuperAdmin() && isValidRolePermission(incoming());
     }
   }
 }

@@ -59,6 +59,13 @@ import {
   mergeDatabaseSnapshotNonDestructive,
   exportCompactBackupSnapshot,
   getDetectedBotUsersReport,
+  ALL_USER_ROLES,
+  DEFAULT_ROLE_PERMISSIONS,
+  sanitizeUsername,
+  isUsernameAvailable,
+  recordActiveSession,
+  revokeUserSession,
+  syncUnifiedUserMetadata,
 } from './server-db';
 import {
   RETIRED_CATALOG_IDS,
@@ -1022,6 +1029,14 @@ app.get('/api/bootstrap', (req: AuthenticatedRequest, res) => {
       weeklyChallenge: buildWeeklyChallengeSummary(caller),
       schoolTeamMission: buildSchoolTeamMissionSummary(caller),
       championshipMeta: buildChampionshipEligibility(caller),
+      activeSessions: caller
+        ? (centralDb.activeSessions?.[caller.uid] || [])
+            .filter((s: any) => s && !s.revoked)
+            .map((s: any) => ({ ...s, isCurrent: Boolean(req.authSessionId && s.id === req.authSessionId) }))
+        : [],
+      linkedAccounts: caller ? centralDb.linkedAccounts?.[caller.uid] || [] : [],
+      userRoles: caller ? centralDb.userRoles?.[caller.uid] || null : null,
+      rolePermissions: DEFAULT_ROLE_PERMISSIONS,
       deletedCatalogIds: Array.isArray(centralDb.deletedIds) ? centralDb.deletedIds : [],
       studentsLeaderboard: sanitizePublicUsersList()
         .sort((a: any, b: any) => (b.totalCoinsEarned || b.ecoCoins || 0) - (a.totalCoinsEarned || a.ecoCoins || 0))
@@ -3798,16 +3813,20 @@ app.post('/api/auth/session', async (req, res) => {
       });
     }
 
-    let user = findUserByAnyIdentifier({ uid: verifiedFb.uid, email: verifiedFb.email });
+    let user = findUserByAnyIdentifier({
+      uid: verifiedFb.uid,
+      email: verifiedFb.email,
+      phoneNumber: verifiedFb.phoneNumber,
+    });
     const isVerifiedSuper = Boolean(
       verifiedFb.emailVerified && checkIsSuperAdmin({ email: verifiedFb.email, verifiedEmail: true })
     );
 
     if (user) {
-      // Link Firebase UID as an alias/linkedUid if user was matched via email on an existing Telegram/Web account
+      // Link Firebase UID as an alias/linkedUid if user was matched via email or phone on an existing account
       if (user.uid !== verifiedFb.uid) {
         const fbUidDuplicate = centralDb.users[verifiedFb.uid];
-        if (fbUidDuplicate && fbUidDuplicate.uid !== user.uid && verifiedFb.emailVerified) {
+        if (fbUidDuplicate && fbUidDuplicate.uid !== user.uid && (verifiedFb.emailVerified || verifiedFb.phoneNumber)) {
           user = mergeUserAccounts(user.uid, fbUidDuplicate.uid) || user;
         } else {
           if (!centralDb.uidAliases) centralDb.uidAliases = {};
@@ -3819,6 +3838,15 @@ app.post('/api/auth/session', async (req, res) => {
         }
       }
 
+      if (verifiedFb.email && !isSyntheticEmail(verifiedFb.email)) {
+        user.email = verifiedFb.email;
+        user.googleLinked = true;
+      }
+      if (verifiedFb.phoneNumber) {
+        user.phoneNumber = user.phoneNumber || verifiedFb.phoneNumber;
+        user.phoneVerified = true;
+      }
+
       // If Super Admin also has a Telegram Super Admin record under another UID, unify them automatically
       if (isVerifiedSuper) {
         const otherSuperAccounts = (Object.values(centralDb.users) as any[]).filter(
@@ -3827,25 +3855,22 @@ app.post('/api/auth/session', async (req, res) => {
         for (const other of otherSuperAccounts) {
           user = mergeUserAccounts(user.uid, other.uid) || user;
         }
-        if (user.role !== 'super_admin') {
-          user = upsertUser({
-            ...user,
-            role: 'super_admin',
-            approvedRoles: [
-              'student',
-              'ambassador',
-              'school_admin',
-              'district_coordinator',
-              'regional_coordinator',
-              'moderator',
-              'super_admin',
-              'sponsor',
-            ],
-            isVerified: true,
-            isOnboarded: true,
-          });
-        }
-        saveCentralDb();
+        const currentView =
+          user.activeRole && ALL_USER_ROLES.includes(user.activeRole)
+            ? user.activeRole
+            : user.role && ALL_USER_ROLES.includes(user.role)
+            ? user.role
+            : 'super_admin';
+        user = upsertUser({
+          ...user,
+          role: currentView,
+          activeRole: currentView,
+          approvedRoles: [...ALL_USER_ROLES],
+          isVerified: true,
+          isOnboarded: true,
+        });
+      } else {
+        user = upsertUser(user);
       }
     } else {
       // If Super Admin signs in for the first time via Google while Telegram Super Admin already exists, link into that canonical account
@@ -3855,23 +3880,24 @@ app.post('/api/auth/session', async (req, res) => {
           )
         : null;
       if (existingTgSuper) {
+        const preservedView =
+          existingTgSuper.activeRole && ALL_USER_ROLES.includes(existingTgSuper.activeRole)
+            ? existingTgSuper.activeRole
+            : existingTgSuper.role && ALL_USER_ROLES.includes(existingTgSuper.role)
+            ? existingTgSuper.role
+            : 'super_admin';
         user = upsertUser({
           ...existingTgSuper,
           email: verifiedFb.email || existingTgSuper.email,
+          googleLinked: Boolean(verifiedFb.email && !isSyntheticEmail(verifiedFb.email)),
+          phoneVerified: Boolean(verifiedFb.phoneNumber || existingTgSuper.phoneVerified),
+          phoneNumber: existingTgSuper.phoneNumber || verifiedFb.phoneNumber || '',
           fullName: existingTgSuper.fullName || verifiedFb.displayName || fullName || 'Super Admin',
           avatarUrl: existingTgSuper.avatarUrl || verifiedFb.photoUrl || DEFAULT_AVATAR,
           linkedUids: Array.from(new Set([...(existingTgSuper.linkedUids || [existingTgSuper.uid]), verifiedFb.uid])),
-          role: 'super_admin',
-          approvedRoles: [
-            'student',
-            'ambassador',
-            'school_admin',
-            'district_coordinator',
-            'regional_coordinator',
-            'moderator',
-            'super_admin',
-            'sponsor',
-          ],
+          role: preservedView,
+          activeRole: preservedView,
+          approvedRoles: [...ALL_USER_ROLES],
           isVerified: true,
           isOnboarded: true,
         });
@@ -3880,16 +3906,19 @@ app.post('/api/auth/session', async (req, res) => {
         saveCentralDb();
       } else {
         const welcomeBonus = getConfiguredReward('welcomeBonus');
+        const initRole = isVerifiedSuper ? 'super_admin' : 'student';
         user = upsertUser({
           uid: verifiedFb.uid,
           fullName: verifiedFb.displayName || fullName || 'Eko-Qahramon',
           email: verifiedFb.email || email || '',
+          phoneNumber: verifiedFb.phoneNumber || '',
+          phoneVerified: Boolean(verifiedFb.phoneNumber),
+          googleLinked: Boolean(verifiedFb.email && !isSyntheticEmail(verifiedFb.email)),
           avatarUrl: verifiedFb.photoUrl || DEFAULT_AVATAR,
           profileImage: verifiedFb.photoUrl || DEFAULT_AVATAR,
-          role: isVerifiedSuper ? 'super_admin' : 'student',
-          approvedRoles: isVerifiedSuper
-            ? ['student', 'ambassador', 'school_admin', 'district_coordinator', 'regional_coordinator', 'moderator', 'super_admin', 'sponsor']
-            : ['student'],
+          role: initRole,
+          activeRole: initRole,
+          approvedRoles: isVerifiedSuper ? [...ALL_USER_ROLES] : ['student'],
           ecoCoins: welcomeBonus,
           totalCoinsEarned: welcomeBonus,
           isVerified: isVerifiedSuper,
@@ -3908,8 +3937,15 @@ app.post('/api/auth/session', async (req, res) => {
       }
     }
 
-    const sessionToken = issueSessionToken(user);
-    res.json({ success: true, sessionToken, user: sanitizeSelfUser(user) });
+    const activeSess = recordActiveSession(user.uid, req, {
+      loginMethod: verifiedFb.phoneNumber && !verifiedFb.email ? 'phone' : 'google',
+    });
+    saveCentralDb();
+    const sessionToken = issueSessionToken(user, activeSess.id);
+    const activeSessions = (centralDb.activeSessions?.[user.uid] || [])
+      .filter((s: any) => s && !s.revoked)
+      .map((s: any) => ({ ...s, isCurrent: s.id === activeSess.id }));
+    res.json({ success: true, sessionToken, user: sanitizeSelfUser(user), activeSessions });
   } catch (err: any) {
     res.status(500).json({ error: err.message });
   }
@@ -3993,13 +4029,18 @@ app.post('/api/auth/telegram-magic-login', (req, res) => {
     }
 
     syncUserStatsConsistency(targetUser);
+    const activeSess = recordActiveSession(targetUser.uid, req, { loginMethod: 'telegram' });
     saveCentralDb();
 
-    const sessionToken = issueSessionToken(targetUser);
+    const sessionToken = issueSessionToken(targetUser, activeSess.id);
+    const activeSessions = (centralDb.activeSessions?.[targetUser.uid] || [])
+      .filter((s: any) => s && !s.revoked)
+      .map((s: any) => ({ ...s, isCurrent: s.id === activeSess.id }));
     res.json({
       success: true,
       sessionToken,
       user: sanitizeSelfUser(targetUser),
+      activeSessions,
     });
   } catch (err: any) {
     res.status(500).json({ error: err.message });
@@ -4020,7 +4061,42 @@ app.post('/api/auth/register-user', async (req, res) => {
 
     const existing = findUserByAnyIdentifier({ email, phoneNumber });
     if (existing) {
-      return res.status(409).json({ error: "Ushbu email yoki telefon raqam bilan foydalanuvchi allaqachon ro'yxatdan o'tgan" });
+      // Unified Single-Account Policy: if caller proves ownership with matching password, sign directly into that unified account
+      if (existing.passwordHash) {
+        const pwdCheck = await verifyPassword(cleanPassword, existing.passwordHash);
+        if (pwdCheck.valid) {
+          const cleanEmail = String(email).trim().toLowerCase();
+          const mergedExisting = upsertUser({
+            ...existing,
+            ...(isSyntheticEmail(existing.email) && cleanEmail ? { email: cleanEmail } : {}),
+            ...(!existing.phoneNumber && phoneNumber ? { phoneNumber: String(phoneNumber).trim() } : {}),
+          });
+          const activeSess = recordActiveSession(mergedExisting.uid, req, { loginMethod: 'password' });
+          saveCentralDb();
+          const sessionToken = issueSessionToken(mergedExisting, activeSess.id);
+          const activeSessions = (centralDb.activeSessions?.[mergedExisting.uid] || [])
+            .filter((s: any) => s && !s.revoked)
+            .map((s: any) => ({ ...s, isCurrent: s.id === activeSess.id }));
+          return res.json({
+            success: true,
+            signedIntoExisting: true,
+            sessionToken,
+            user: sanitizeSelfUser(mergedExisting),
+            activeSessions,
+            liveMetrics: computeLiveMetrics(),
+          });
+        }
+      }
+      const availableMethods: string[] = [];
+      if (existing.googleLinked || (existing.email && !isSyntheticEmail(existing.email))) availableMethods.push('google');
+      if (existing.passwordHash) availableMethods.push('password');
+      if (existing.telegramId || existing.chatId) availableMethods.push('telegram');
+      if (existing.phoneNumber) availableMethods.push('phone');
+      return res.status(409).json({
+        error: "Ushbu email yoki telefon raqami mavjud yagona hisobga ulangan. Yangi akkaunt ochilmaydi — mavjud hisobingizga kiring.",
+        code: 'ACCOUNT_EXISTS',
+        availableMethods,
+      });
     }
 
     const passwordHash = await hashPassword(cleanPassword);
@@ -4045,6 +4121,7 @@ app.post('/api/auth/register-user', async (req, res) => {
       passwordHash,
       phoneNumber: phoneNumber || '',
       role: 'student',
+      activeRole: 'student',
       approvedRoles: ['student'],
       schoolId: linkedSchool?.id || 'school_custom',
       schoolName: linkedSchool?.name || cleanSchoolName,
@@ -4084,6 +4161,7 @@ app.post('/api/auth/register-user', async (req, res) => {
       reason: `ECO HERO ro'yxatdan o'tish tabrik bonusi (+${welcomeBonus} EcoCoin)`,
     });
     reconcileSchoolsAndStudents(false);
+    const activeSess = recordActiveSession(userProfile.uid, req, { loginMethod: 'password' });
     saveCentralDb();
     broadcastRealtimeEvent('db:updated', { scope: 'users' });
 
@@ -4097,13 +4175,17 @@ app.post('/api/auth/register-user', async (req, res) => {
       details: { email: userProfile.email, schoolName: userProfile.schoolName, region: cleanRegion },
     });
 
-    const sessionToken = issueSessionToken(userProfile);
+    const sessionToken = issueSessionToken(userProfile, activeSess.id);
     const refreshedSchool = centralDb.schools.find((s) => s.id === userProfile.schoolId) || linkedSchool;
+    const activeSessions = (centralDb.activeSessions?.[userProfile.uid] || [])
+      .filter((s: any) => s && !s.revoked)
+      .map((s: any) => ({ ...s, isCurrent: s.id === activeSess.id }));
     res.json({
       success: true,
       sessionToken,
       user: sanitizeSelfUser(userProfile),
       school: refreshedSchool,
+      activeSessions,
       liveMetrics: computeLiveMetrics(),
     });
   } catch (err: any) {
@@ -4113,26 +4195,29 @@ app.post('/api/auth/register-user', async (req, res) => {
 
 app.post('/api/auth/login-user', async (req, res) => {
   try {
-    const { email, identifier, phoneNumber, password } = req.body || {};
-    const rawId = String(email || identifier || phoneNumber || '').trim();
+    const { email, identifier, phoneNumber, username, password } = req.body || {};
+    const rawId = String(email || identifier || phoneNumber || username || '').trim();
     if (!rawId) {
-      return res.status(400).json({ error: 'Email yoki telefon raqami kiritilishi shart' });
+      return res.status(400).json({ error: 'Email, telefon raqami yoki @username kiritilishi shart' });
     }
     const rawPassword = String(password || '');
     if (!rawPassword) {
       return res.status(400).json({ error: 'Parol kiritilishi shart' });
     }
 
-    const user = findUserByAnyIdentifier({
-      email: rawId.includes('@') ? rawId : undefined,
-      phoneNumber: !rawId.includes('@') ? rawId : undefined,
-    });
+    const user = findUserByAnyIdentifier(
+      rawId.startsWith('@')
+        ? { username: rawId }
+        : rawId.includes('@')
+        ? { email: rawId }
+        : { phoneNumber: rawId, username: rawId }
+    );
     if (!user) {
       return res.status(404).json({ error: "Hisob topilmadi. Iltimos avval ro'yxatdan o'ting." });
     }
     if (!user.passwordHash) {
       return res.status(401).json({
-        error: "Ushbu hisobda parol o'rnatilmagan. Google yoki Telegram orqali kiring.",
+        error: "Ushbu hisobda parol o'rnatilmagan. Google, Telegram yoki Telefon OTP orqali kiring.",
       });
     }
 
@@ -4143,11 +4228,16 @@ app.post('/api/auth/login-user', async (req, res) => {
 
     if (needsRehash) {
       user.passwordHash = await hashPassword(rawPassword);
-      saveCentralDb();
     }
 
-    const sessionToken = issueSessionToken(user);
-    res.json({ success: true, sessionToken, user: sanitizeSelfUser(user) });
+    const activeSess = recordActiveSession(user.uid, req, { loginMethod: 'password' });
+    saveCentralDb();
+
+    const sessionToken = issueSessionToken(user, activeSess.id);
+    const activeSessions = (centralDb.activeSessions?.[user.uid] || [])
+      .filter((s: any) => s && !s.revoked)
+      .map((s: any) => ({ ...s, isCurrent: s.id === activeSess.id }));
+    res.json({ success: true, sessionToken, user: sanitizeSelfUser(user), activeSessions });
   } catch (err: any) {
     res.status(500).json({ error: err.message });
   }
@@ -4272,7 +4362,11 @@ app.post('/api/user/onboarding', requireAuth, (req: AuthenticatedRequest, res) =
     saveCentralDb();
     broadcastRealtimeEvent('db:updated', { scope: 'users' });
 
-    const sessionToken = issueSessionToken(profile);
+    const activeSess = req.authSessionId
+      ? recordActiveSession(profile.uid, req, { sessionId: req.authSessionId })
+      : recordActiveSession(profile.uid, req, { loginMethod: callerTelegramId ? 'telegram' : 'session' });
+    saveCentralDb();
+    const sessionToken = issueSessionToken(profile, activeSess.id);
     const sanitized = sanitizeSelfUser(profile);
     const refreshedSchool = centralDb.schools.find((s) => s.id === profile.schoolId) || linkedSchool;
     res.json({
@@ -4289,12 +4383,14 @@ app.post('/api/user/onboarding', requireAuth, (req: AuthenticatedRequest, res) =
   }
 });
 
-// Safe profile update ONLY — explicitly rejects/strips role, ecoCoins, approvedRoles, and verification spoofing!
+// Safe profile update ONLY — explicitly rejects/strips arbitrary role, ecoCoins, approvedRoles, and verification spoofing!
 app.post('/api/user/profile', requireAuth, (req: AuthenticatedRequest, res) => {
   try {
     const caller = req.authUser;
     const {
       fullName,
+      username,
+      email,
       phoneNumber,
       region,
       district,
@@ -4307,15 +4403,53 @@ app.post('/api/user/profile', requireAuth, (req: AuthenticatedRequest, res) => {
       allowStudentMessages,
       notificationsEnabled,
       preferredLanguage,
-    } = req.body;
+    } = req.body || {};
 
     const existing = centralDb.users[caller.uid] || caller;
     const safeUpdates: Record<string, any> = {};
-    if (typeof fullName === 'string' && fullName.trim().length >= 2) safeUpdates.fullName = fullName.trim();
-    if (typeof phoneNumber === 'string') safeUpdates.phoneNumber = phoneNumber.trim();
-    if (typeof region === 'string' && region.trim()) safeUpdates.region = region.trim();
-    if (typeof district === 'string' && district.trim()) safeUpdates.district = district.trim();
-    if (typeof grade === 'string') safeUpdates.grade = grade.trim();
+    if (typeof fullName === 'string' && fullName.trim().length >= 2) {
+      safeUpdates.fullName = fullName.trim().slice(0, 150);
+    }
+    if (typeof username === 'string') {
+      const cleanUname = sanitizeUsername(username);
+      if (cleanUname && cleanUname.length < 3) {
+        return res.status(400).json({ error: "Username kamida 3 ta belgidan iborat bo'lishi kerak" });
+      }
+      if (cleanUname && !isUsernameAvailable(cleanUname, existing.uid)) {
+        return res.status(409).json({ error: `Bu @${cleanUname} username allaqachon band qilingan` });
+      }
+      safeUpdates.username = cleanUname;
+    }
+    if (typeof email === 'string' && email.trim()) {
+      const cleanEmail = email.trim().toLowerCase();
+      if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(cleanEmail)) {
+        return res.status(400).json({ error: "Email manzili formati noto'g'ri" });
+      }
+      const emailOwner = findUserByAnyIdentifier({ email: cleanEmail });
+      if (emailOwner && emailOwner.uid !== existing.uid) {
+        return res.status(409).json({
+          error: "Bu email boshqa hisobga biriktirilgan. Xavfsizlik bo'limidan Google orqali hisoblarni birlashtiring.",
+          code: 'EMAIL_LINK_REQUIRED',
+        });
+      }
+      safeUpdates.email = cleanEmail;
+    }
+    if (typeof phoneNumber === 'string') {
+      const cleanPhone = phoneNumber.trim();
+      if (cleanPhone && phoneMatchKey(cleanPhone).length >= 9) {
+        const phoneOwner = findUserByAnyIdentifier({ phoneNumber: cleanPhone });
+        if (phoneOwner && phoneOwner.uid !== existing.uid) {
+          return res.status(409).json({
+            error: "Bu telefon raqami boshqa hisobga ulangan. Xavfsizlik bo'limidan telefon raqamini tasdiqlab birlashtiring.",
+            code: 'PHONE_LINK_REQUIRED',
+          });
+        }
+      }
+      safeUpdates.phoneNumber = cleanPhone;
+    }
+    if (typeof region === 'string' && region.trim()) safeUpdates.region = region.trim().slice(0, 100);
+    if (typeof district === 'string' && district.trim()) safeUpdates.district = district.trim().slice(0, 100);
+    if (typeof grade === 'string') safeUpdates.grade = grade.trim().slice(0, 24);
     if (typeof avatarUrl === 'string') {
       safeUpdates.avatarUrl = avatarUrl;
       safeUpdates.customAvatar = true;
@@ -4330,11 +4464,15 @@ app.post('/api/user/profile', requireAuth, (req: AuthenticatedRequest, res) => {
       safeUpdates.preferredLanguage = preferredLanguage;
     }
 
-    // Allow switching active role ONLY within server-approved roles (never arbitrary!)
+    // Allow switching active role ONLY within server-approved roles (never overwrites approvedRoles!)
     if (typeof activeRole === 'string') {
+      if (!ALL_USER_ROLES.includes(activeRole as any)) {
+        return res.status(400).json({ error: "Noto'g'ri rol ko'rsatildi" });
+      }
       const approved = Array.isArray(existing.approvedRoles) ? existing.approvedRoles : [existing.role || 'student'];
       if (checkIsSuperAdmin(existing) || approved.includes(activeRole)) {
         safeUpdates.role = activeRole;
+        safeUpdates.activeRole = activeRole;
       } else {
         return res.status(403).json({ error: 'Sizda ushbu rolga o‘tish huquqi tasdiqlanmagan' });
       }
@@ -4363,7 +4501,375 @@ app.post('/api/user/profile', requireAuth, (req: AuthenticatedRequest, res) => {
     saveCentralDb();
     broadcastRealtimeEvent('db:updated', { scope: 'users' });
 
-    res.json({ success: true, profile: sanitizeSelfUser(updated), liveMetrics: computeLiveMetrics() });
+    res.json({
+      success: true,
+      profile: sanitizeSelfUser(updated),
+      user: sanitizeSelfUser(updated),
+      userRoles: centralDb.userRoles?.[updated.uid] || null,
+      linkedAccounts: centralDb.linkedAccounts?.[updated.uid] || [],
+      liveMetrics: computeLiveMetrics(),
+    });
+  } catch (err: any) {
+    res.status(500).json({ error: err.message });
+  }
+});
+
+// Dedicated non-destructive Multi-Role Switcher endpoint
+app.post('/api/user/switch-role', requireAuth, (req: AuthenticatedRequest, res) => {
+  try {
+    const caller = req.authUser;
+    const requested = String(req.body?.activeRole || req.body?.role || '').trim();
+    if (!requested || !ALL_USER_ROLES.includes(requested as any)) {
+      return res.status(400).json({ error: "Noto'g'ri rol ko'rsatildi" });
+    }
+
+    const existing = centralDb.users[caller.uid] || caller;
+    const approved = Array.isArray(existing.approvedRoles)
+      ? Array.from(new Set([...existing.approvedRoles, 'student']))
+      : ['student', existing.role].filter(Boolean);
+    const isSuper = checkIsSuperAdmin(existing);
+
+    if (!isSuper && !approved.includes(requested)) {
+      return res.status(403).json({
+        error: 'Sizda ushbu rolga o‘tish huquqi tasdiqlanmagan',
+        code: 'ROLE_NOT_ASSIGNED',
+      });
+    }
+
+    const preservedApproved = isSuper ? [...ALL_USER_ROLES] : approved;
+    const updated = upsertUser({
+      ...existing,
+      uid: existing.uid,
+      role: requested,
+      activeRole: requested,
+      approvedRoles: preservedApproved,
+    });
+    saveCentralDb();
+    broadcastRealtimeEvent('db:updated', { scope: 'users' });
+
+    const sessionToken = issueSessionToken(updated, req.authSessionId);
+    res.json({
+      success: true,
+      sessionToken,
+      user: sanitizeSelfUser(updated),
+      profile: sanitizeSelfUser(updated),
+      userRoles: centralDb.userRoles?.[updated.uid] || null,
+    });
+  } catch (err: any) {
+    res.status(500).json({ error: err.message });
+  }
+});
+
+// Active Device Sessions management (Web / PWA / Android / Telegram Mini App)
+app.get('/api/user/sessions', requireAuth, (req: AuthenticatedRequest, res) => {
+  const caller = req.authUser;
+  const list = (centralDb.activeSessions?.[caller.uid] || [])
+    .filter((s: any) => s && !s.revoked)
+    .map((s: any) => ({ ...s, isCurrent: Boolean(req.authSessionId && s.id === req.authSessionId) }));
+  res.json({ success: true, activeSessions: list });
+});
+
+app.delete('/api/user/sessions/:sessionId', requireAuth, (req: AuthenticatedRequest, res) => {
+  try {
+    const caller = req.authUser;
+    const targetId = String(req.params.sessionId || '').trim();
+    if (!targetId) {
+      return res.status(400).json({ error: 'Sessiya IDsi kiritilmagan' });
+    }
+    const result = revokeUserSession(caller.uid, targetId, req.authSessionId);
+    const activeSessions = (centralDb.activeSessions?.[caller.uid] || [])
+      .filter((s: any) => s && !s.revoked)
+      .map((s: any) => ({ ...s, isCurrent: Boolean(req.authSessionId && s.id === req.authSessionId) }));
+    res.json({
+      success: true,
+      revokedCount: result.revokedCount,
+      activeSessions,
+      message:
+        targetId === 'others'
+          ? 'Boshqa qurilmalardagi seanslar yopildi'
+          : 'Tanlangan seans bekor qilindi',
+    });
+  } catch (err: any) {
+    res.status(500).json({ error: err.message });
+  }
+});
+
+// Phone OTP request & verification (delivers code via user's linked Telegram Bot when available)
+app.post('/api/auth/phone-request-otp', async (req: AuthenticatedRequest, res) => {
+  try {
+    const cleanPhone = String(req.body?.phoneNumber || '').trim();
+    const key = phoneMatchKey(cleanPhone);
+    if (key.length < 9) {
+      return res.status(400).json({ error: "To'g'ri telefon raqamini kiriting (kamida 9 ta raqam)" });
+    }
+
+    if (!centralDb.phoneOtps) centralDb.phoneOtps = {};
+    const nowMs = Date.now();
+    for (const [k, v] of Object.entries(centralDb.phoneOtps)) {
+      if (!v?.expiresAt || Date.parse(v.expiresAt) < nowMs) {
+        delete centralDb.phoneOtps[k];
+      }
+    }
+
+    const otpCode = String(crypto.randomInt(100000, 999999));
+    const codeHash = crypto.createHash('sha256').update(`${key}:${otpCode}`).digest('hex');
+    const matchedUser = findUserByAnyIdentifier({ phoneNumber: cleanPhone });
+    const chatTarget =
+      matchedUser?.telegramChatId ||
+      matchedUser?.telegramId ||
+      req.authUser?.telegramChatId ||
+      req.authUser?.telegramId;
+
+    centralDb.phoneOtps[key] = {
+      phoneKey: key,
+      phoneNumber: cleanPhone,
+      codeHash,
+      uid: matchedUser?.uid || req.authUser?.uid,
+      targetAction: req.authUser ? 'link' : 'login',
+      channel: chatTarget && activeBotToken ? 'telegram' : 'web',
+      createdAt: new Date(nowMs).toISOString(),
+      expiresAt: new Date(nowMs + 5 * 60 * 1000).toISOString(),
+      attempts: 0,
+    };
+    saveCentralDb();
+
+    if (chatTarget && activeBotToken) {
+      await sendTelegramMessage(
+        chatTarget,
+        `🔐 <b>ECO HERO Tasdiqlash Kodi</b>\n\n📱 Raqam: <code>${cleanPhone}</code>\n🔢 Kod: <b>${otpCode}</b>\n⏳ Amal qilish muddati: 5 daqiqa.`
+      );
+      return res.json({
+        success: true,
+        deliveryChannel: 'telegram',
+        telegramHint: matchedUser?.telegramUsername || 'Telegram Bot',
+        expiresInSeconds: 300,
+        message: '6 xonali tasdiqlash kodi Telegram botingizga yuborildi!',
+      });
+    }
+
+    return res.json({
+      success: true,
+      deliveryChannel: matchedUser ? 'password_or_link' : 'new_phone',
+      hasExistingAccount: Boolean(matchedUser),
+      hasPassword: Boolean(matchedUser?.passwordHash),
+      expiresInSeconds: 300,
+      message: matchedUser
+        ? "Ushbu raqamga Telegram ulanmagan — mavjud parolingiz, Google yoki Telegram /web kodi orqali tasdiqlang."
+        : "Raqamingiz tasdiqlash uchun tayyor. Ro'yxatdan o'tish yoki profilingizga saqlashingiz mumkin.",
+    });
+  } catch (err: any) {
+    res.status(500).json({ error: err.message });
+  }
+});
+
+app.post('/api/auth/phone-verify-otp', async (req: AuthenticatedRequest, res) => {
+  try {
+    const cleanPhone = String(req.body?.phoneNumber || '').trim();
+    const rawCode = String(req.body?.code || '').trim();
+    const key = phoneMatchKey(cleanPhone);
+    if (key.length < 9 || !/^\d{6}$/.test(rawCode)) {
+      return res.status(400).json({ error: "Telefon raqami va 6 xonali kodni to'g'ri kiriting" });
+    }
+
+    const record = centralDb.phoneOtps?.[key];
+    if (!record || Date.parse(record.expiresAt) < Date.now()) {
+      return res.status(401).json({ error: 'Tasdiqlash kodi muddati tugagan yoki topilmadi' });
+    }
+    if ((record.attempts || 0) >= 5) {
+      delete centralDb.phoneOtps[key];
+      saveCentralDb();
+      return res.status(429).json({ error: "Juda ko'p noto'g'ri urinish. Yangi kod so'rang." });
+    }
+
+    const candidateHash = crypto.createHash('sha256').update(`${key}:${rawCode}`).digest('hex');
+    const a = Buffer.from(candidateHash, 'hex');
+    const b = Buffer.from(record.codeHash, 'hex');
+    if (a.length !== b.length || !crypto.timingSafeEqual(a, b)) {
+      record.attempts = (record.attempts || 0) + 1;
+      saveCentralDb();
+      return res.status(401).json({ error: "Tasdiqlash kodi noto'g'ri" });
+    }
+
+    delete centralDb.phoneOtps[key];
+
+    const phoneOwner = findUserByAnyIdentifier({ phoneNumber: cleanPhone });
+    let user: any = null;
+    if (req.authUser) {
+      const callerCanonical = centralDb.users[req.authUser.uid] || req.authUser;
+      if (phoneOwner && phoneOwner.uid !== callerCanonical.uid) {
+        user = mergeUserAccounts(callerCanonical.uid, phoneOwner.uid) || callerCanonical;
+      } else {
+        user = callerCanonical;
+      }
+      user = upsertUser({
+        ...user,
+        phoneNumber: cleanPhone,
+        phoneVerified: true,
+      });
+    } else if (phoneOwner) {
+      user = upsertUser({
+        ...phoneOwner,
+        phoneNumber: cleanPhone,
+        phoneVerified: true,
+      });
+    } else {
+      return res.status(404).json({ error: "Bu raqam bo'yicha hisob topilmadi" });
+    }
+
+    const activeSess = recordActiveSession(user.uid, req, {
+      sessionId: req.authSessionId,
+      loginMethod: 'phone',
+    });
+    saveCentralDb();
+    broadcastRealtimeEvent('db:updated', { scope: 'users' });
+    const sessionToken = issueSessionToken(user, activeSess.id);
+    const activeSessions = (centralDb.activeSessions?.[user.uid] || [])
+      .filter((s: any) => s && !s.revoked)
+      .map((s: any) => ({ ...s, isCurrent: s.id === activeSess.id }));
+    res.json({
+      success: true,
+      sessionToken,
+      user: sanitizeSelfUser(user),
+      activeSessions,
+      linkedAccounts: centralDb.linkedAccounts?.[user.uid] || [],
+    });
+  } catch (err: any) {
+    res.status(500).json({ error: err.message });
+  }
+});
+
+// Unified Single-Account Provider Linking (merges duplicate Google/Telegram/Phone/Email seamlessly into one UID)
+app.post('/api/auth/link-provider', requireAuth, async (req: AuthenticatedRequest, res) => {
+  try {
+    const caller = centralDb.users[req.authUser.uid] || req.authUser;
+    const { provider, firebaseIdToken, idToken, phoneNumber, otpCode, email, password, initData } = req.body || {};
+
+    let unified = caller;
+
+    if (provider === 'google') {
+      const tok = String(firebaseIdToken || idToken || '').trim();
+      const verifiedFb = await verifyFirebaseIdToken(tok);
+      if (!verifiedFb) {
+        return res.status(401).json({ error: 'Google tokeni tasdiqlanmadi' });
+      }
+      const otherByUidOrEmail = findUserByAnyIdentifier({ uid: verifiedFb.uid, email: verifiedFb.email });
+      if (otherByUidOrEmail && otherByUidOrEmail.uid !== unified.uid) {
+        unified = mergeUserAccounts(unified.uid, otherByUidOrEmail.uid) || unified;
+      } else if (verifiedFb.uid !== unified.uid) {
+        if (!centralDb.uidAliases) centralDb.uidAliases = {};
+        centralDb.uidAliases[verifiedFb.uid] = unified.uid;
+      }
+      const linkedSet = new Set<string>(Array.isArray(unified.linkedUids) ? unified.linkedUids : [unified.uid]);
+      linkedSet.add(verifiedFb.uid);
+      unified = upsertUser({
+        ...unified,
+        email: verifiedFb.email || unified.email,
+        googleLinked: true,
+        linkedUids: Array.from(linkedSet),
+        ...(verifiedFb.emailVerified && checkIsSuperAdmin({ email: verifiedFb.email, verifiedEmail: true })
+          ? { approvedRoles: [...ALL_USER_ROLES], isVerified: true }
+          : {}),
+      });
+    } else if (provider === 'phone') {
+      const cleanPhone = String(phoneNumber || '').trim();
+      const key = phoneMatchKey(cleanPhone);
+      if (key.length < 9) {
+        return res.status(400).json({ error: "To'g'ri telefon raqamini kiriting" });
+      }
+      const phoneOwner = findUserByAnyIdentifier({ phoneNumber: cleanPhone });
+      if (phoneOwner && phoneOwner.uid !== unified.uid) {
+        let verifiedOwnership = false;
+        if (firebaseIdToken || idToken) {
+          const fb = await verifyFirebaseIdToken(String(firebaseIdToken || idToken));
+          if (fb?.phoneNumber && phoneMatchKey(fb.phoneNumber) === key) verifiedOwnership = true;
+        }
+        if (!verifiedOwnership && otpCode && centralDb.phoneOtps?.[key]) {
+          const rec = centralDb.phoneOtps[key];
+          const candHash = crypto.createHash('sha256').update(`${key}:${String(otpCode).trim()}`).digest('hex');
+          if (Date.parse(rec.expiresAt) >= Date.now() && candHash === rec.codeHash) {
+            verifiedOwnership = true;
+            delete centralDb.phoneOtps[key];
+          }
+        }
+        if (!verifiedOwnership && password && phoneOwner.passwordHash) {
+          const pw = await verifyPassword(String(password), phoneOwner.passwordHash);
+          if (pw.valid) verifiedOwnership = true;
+        }
+        if (!verifiedOwnership) {
+          return res.status(409).json({
+            error: "Ushbu telefon raqami boshqa hisobga ulangan. Birlashtirish uchun Telegram OTP kodini yoki o'sha hisob parolini kiriting.",
+            code: 'PHONE_VERIFICATION_REQUIRED',
+          });
+        }
+        unified = mergeUserAccounts(unified.uid, phoneOwner.uid) || unified;
+      }
+      unified = upsertUser({
+        ...unified,
+        phoneNumber: cleanPhone,
+        phoneVerified: true,
+      });
+    } else if (provider === 'password') {
+      const cleanEmail = String(email || unified.email || '').trim().toLowerCase();
+      const nextPass = String(password || '');
+      if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(cleanEmail)) {
+        return res.status(400).json({ error: "Haqiqiy email manzilini kiriting" });
+      }
+      if (nextPass.length < 6) {
+        return res.status(400).json({ error: "Parol kamida 6 ta belgidan iborat bo'lishi kerak" });
+      }
+      const emailOwner = findUserByAnyIdentifier({ email: cleanEmail });
+      if (emailOwner && emailOwner.uid !== unified.uid) {
+        if (emailOwner.passwordHash) {
+          const pw = await verifyPassword(nextPass, emailOwner.passwordHash);
+          if (!pw.valid) {
+            return res.status(409).json({
+              error: "Bu email boshqa hisobga ulangan. Birlashtirish uchun o'sha hisobning to'g'ri parolini kiriting.",
+              code: 'PASSWORD_MISMATCH',
+            });
+          }
+        }
+        unified = mergeUserAccounts(unified.uid, emailOwner.uid) || unified;
+      }
+      const newHash = await hashPassword(nextPass);
+      unified = upsertUser({
+        ...unified,
+        email: cleanEmail,
+        passwordHash: newHash,
+      });
+    } else if (provider === 'telegram') {
+      const verification = verifyTelegramInitDataStrict(String(initData || ''), activeBotToken);
+      if (!verification.valid || !verification.user?.id) {
+        return res.status(401).json({ error: "Tasdiqlangan Telegram Mini App ma'lumotlari topilmadi" });
+      }
+      const tgIdStr = String(verification.user.id);
+      const otherTg = findUserByAnyIdentifier({ telegramId: tgIdStr, chatId: tgIdStr });
+      if (otherTg && otherTg.uid !== unified.uid) {
+        unified = mergeUserAccounts(unified.uid, otherTg.uid) || unified;
+      }
+      unified = upsertUser({
+        ...unified,
+        telegramId: Number(tgIdStr) || tgIdStr,
+        telegramChatId: tgIdStr,
+        chatId: tgIdStr,
+        telegramUsername: verification.user.username ? `@${verification.user.username}` : unified.telegramUsername,
+        telegramAuth: true,
+        ...(isSuperAdminTelegramId(tgIdStr) ? { approvedRoles: [...ALL_USER_ROLES], isVerified: true } : {}),
+      });
+    } else {
+      return res.status(400).json({ error: "Qo'llab-quvvatlanmaydigan ulash turi" });
+    }
+
+    saveCentralDb();
+    broadcastRealtimeEvent('db:updated', { scope: 'users' });
+    const sessionToken = issueSessionToken(unified, req.authSessionId);
+    res.json({
+      success: true,
+      sessionToken,
+      user: sanitizeSelfUser(unified),
+      linkedAccounts: centralDb.linkedAccounts?.[unified.uid] || [],
+      userRoles: centralDb.userRoles?.[unified.uid] || null,
+      message: 'Hisob muvaffaqiyatli yagona akkauntga ulandi!',
+    });
   } catch (err: any) {
     res.status(500).json({ error: err.message });
   }
@@ -16115,12 +16621,22 @@ app.post('/api/telegram/auth-webapp', (req, res) => {
         }
       }
 
-      const userRole = isVerifiedSuper ? 'super_admin' : registeredUser.role || 'student';
       const approvedRoles = isVerifiedSuper
-        ? ['student', 'ambassador', 'school_admin', 'district_coordinator', 'regional_coordinator', 'moderator', 'super_admin', 'sponsor']
-        : registeredUser.approvedRoles || [userRole];
+        ? [...ALL_USER_ROLES]
+        : Array.isArray(registeredUser.approvedRoles)
+        ? Array.from(new Set([...registeredUser.approvedRoles, registeredUser.role || 'student', 'student']))
+        : [registeredUser.role || 'student', 'student'];
+      const preferredView =
+        registeredUser.activeRole && approvedRoles.includes(registeredUser.activeRole)
+          ? registeredUser.activeRole
+          : registeredUser.role && approvedRoles.includes(registeredUser.role)
+          ? registeredUser.role
+          : isVerifiedSuper
+          ? 'super_admin'
+          : 'student';
 
-      registeredUser.role = userRole;
+      registeredUser.role = preferredView;
+      registeredUser.activeRole = preferredView;
       registeredUser.approvedRoles = approvedRoles;
       registeredUser.telegramId = Number(tgUser.id) || tgUser.id;
       registeredUser.telegramChatId = chatId;
@@ -16137,19 +16653,29 @@ app.post('/api/telegram/auth-webapp', (req, res) => {
         registeredUser.email = registeredUser.email || `${tgUser.username || tgUser.id}@telegram.ecohero.uz`;
       }
       syncUserStatsConsistency(registeredUser);
-      upsertUser(registeredUser);
+      const savedTgUser = upsertUser(registeredUser);
+      const activeSess = recordActiveSession(savedTgUser.uid, req, {
+        platform: 'telegram',
+        loginMethod: 'telegram',
+      });
       saveCentralDb();
       broadcastRealtimeEvent('db:updated', { scope: 'users' });
 
+      const activeSessions = (centralDb.activeSessions?.[savedTgUser.uid] || [])
+        .filter((s: any) => s && !s.revoked)
+        .map((s: any) => ({ ...s, isCurrent: s.id === activeSess.id }));
+
       return res.json({
         success: true,
-        sessionToken: issueSessionToken(registeredUser),
-        user: sanitizeSelfUser({ ...registeredUser, telegramAuth: true }),
+        sessionToken: issueSessionToken(savedTgUser, activeSess.id),
+        user: sanitizeSelfUser({ ...savedTgUser, telegramAuth: true }),
+        activeSessions,
         isDevBypass,
       });
     }
 
     const autoName = tgDisplayName || tgUser.username || 'Eko-Qahramon';
+    const createdInitRole = isVerifiedSuper ? 'super_admin' : 'student';
     const createdUser = upsertUser({
       uid: `user_tg_${tgUser.id}`,
       fullName: autoName,
@@ -16168,10 +16694,9 @@ app.post('/api/telegram/auth-webapp', (req, res) => {
       district: '',
       grade: '',
       phoneNumber: '',
-      role: isVerifiedSuper ? 'super_admin' : 'student',
-      approvedRoles: isVerifiedSuper
-        ? ['student', 'ambassador', 'school_admin', 'district_coordinator', 'regional_coordinator', 'moderator', 'super_admin', 'sponsor']
-        : ['student'],
+      role: createdInitRole,
+      activeRole: createdInitRole,
+      approvedRoles: isVerifiedSuper ? [...ALL_USER_ROLES] : ['student'],
       ecoCoins: 0,
       ecoXP: 0,
       level: 1,
@@ -16192,12 +16717,16 @@ app.post('/api/telegram/auth-webapp', (req, res) => {
       badge: isVerifiedSuper ? 'Bosh Administrator' : 'Yangi Eko-Qahramon',
       isOnboarded: isVerifiedSuper ? true : false,
     });
+    const activeSess = recordActiveSession(createdUser.uid, req, {
+      platform: 'telegram',
+      loginMethod: 'telegram',
+    });
     saveCentralDb();
     broadcastRealtimeEvent('db:updated', { scope: 'users' });
 
     res.json({
       success: true,
-      sessionToken: issueSessionToken(createdUser),
+      sessionToken: issueSessionToken(createdUser, activeSess.id),
       user: sanitizeSelfUser(createdUser),
       isDevBypass,
     });
@@ -16304,9 +16833,16 @@ async function completeTelegramRegistration(
     treesPlanted: existing?.treesPlanted || 0,
     cleanupsCount: existing?.cleanupsCount || 0,
     streakDays: existing?.streakDays || 1,
-    role: isVerifiedSuper ? 'super_admin' : existing?.role || 'student',
+    role:
+      existing?.activeRole && ALL_USER_ROLES.includes(existing.activeRole)
+        ? existing.activeRole
+        : existing?.role && ALL_USER_ROLES.includes(existing.role)
+        ? existing.role
+        : isVerifiedSuper
+        ? 'super_admin'
+        : 'student',
     approvedRoles: isVerifiedSuper
-      ? ['student', 'ambassador', 'school_admin', 'district_coordinator', 'regional_coordinator', 'moderator', 'super_admin', 'sponsor']
+      ? [...ALL_USER_ROLES]
       : existing?.approvedRoles || ['student'],
     welcomeBonusClaimed: true,
     avatarUrl: existing?.avatarUrl || DEFAULT_AVATAR,

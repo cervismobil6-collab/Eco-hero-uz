@@ -119,6 +119,23 @@ export interface UnifiedDatabase {
   schoolDuels: any[];
   certificates: any[];
   uidAliases: Record<string, string>;
+  userRoles: Record<string, { uid: string; roles: string[]; activeRole: string; updatedAt: string }>;
+  linkedAccounts: Record<string, any[]>;
+  activeSessions: Record<string, any[]>;
+  phoneOtps: Record<
+    string,
+    {
+      phoneKey: string;
+      phoneNumber: string;
+      codeHash: string;
+      uid?: string;
+      targetAction: 'login' | 'link';
+      channel: 'telegram' | 'web';
+      createdAt: string;
+      expiresAt: string;
+      attempts: number;
+    }
+  >;
   telegramLinkTokens: Record<
     string,
     { code: string; uid: string; createdAt: string; expiresAt: string }
@@ -1325,6 +1342,10 @@ function createDefaultDatabase(): UnifiedDatabase {
     schoolDuels: [],
     certificates: [],
     uidAliases: {},
+    userRoles: {},
+    linkedAccounts: {},
+    activeSessions: {},
+    phoneOtps: {},
     telegramLinkTokens: {},
     telegramLoginTokens: {},
     meta: {
@@ -1869,6 +1890,14 @@ function loadUnifiedDatabase(): { db: UnifiedDatabase; needsSave: boolean } {
         certificates: Array.isArray(parsed.certificates) ? parsed.certificates : [],
         uidAliases:
           parsed.uidAliases && typeof parsed.uidAliases === 'object' ? parsed.uidAliases : {},
+        userRoles:
+          parsed.userRoles && typeof parsed.userRoles === 'object' ? parsed.userRoles : {},
+        linkedAccounts:
+          parsed.linkedAccounts && typeof parsed.linkedAccounts === 'object' ? parsed.linkedAccounts : {},
+        activeSessions:
+          parsed.activeSessions && typeof parsed.activeSessions === 'object' ? parsed.activeSessions : {},
+        phoneOtps:
+          parsed.phoneOtps && typeof parsed.phoneOtps === 'object' ? parsed.phoneOtps : {},
         telegramLinkTokens:
           parsed.telegramLinkTokens && typeof parsed.telegramLinkTokens === 'object'
             ? parsed.telegramLinkTokens
@@ -3275,12 +3304,386 @@ export function syncUserStatsConsistency(u: any): any {
   return u;
 }
 
+export const ALL_USER_ROLES = [
+  'student',
+  'ambassador',
+  'school_admin',
+  'district_coordinator',
+  'regional_coordinator',
+  'moderator',
+  'super_admin',
+  'sponsor',
+] as const;
+
+export const DEFAULT_ROLE_PERMISSIONS = [
+  {
+    role: 'super_admin',
+    labelUz: 'Super Admin',
+    descriptionUz: 'Platforma bo‘yicha to‘liq boshqaruv, rollar, moliya va tizim xavfsizligi',
+    permissions: ['all', 'manage_roles', 'manage_rewards', 'manage_shop', 'manage_ads', 'manage_missions', 'moderate_all', 'audit_logs'],
+  },
+  {
+    role: 'regional_coordinator',
+    labelUz: 'Viloyat Admin',
+    descriptionUz: 'Viloyat tumanlari, maktablari va ekologik ko‘rsatkichlarini boshqarish',
+    permissions: ['view_region', 'manage_districts', 'review_district_apps', 'publish_regional_announcements'],
+  },
+  {
+    role: 'district_coordinator',
+    labelUz: 'Tuman Ekolog',
+    descriptionUz: 'Tuman maktablari, ekologik missiyalar va muammolarni tekshirish',
+    permissions: ['view_district', 'review_missions', 'review_school_apps', 'award_district_top3'],
+  },
+  {
+    role: 'school_admin',
+    labelUz: 'Maktab Rahbari',
+    descriptionUz: 'Maktab o‘quvchilari, Eko-Elchilar va kundalik topshiriqlarni boshqarish',
+    permissions: ['view_school', 'assign_tasks', 'verify_vouchers', 'review_ambassador_apps'],
+  },
+  {
+    role: 'ambassador',
+    labelUz: 'Eco Elchi',
+    descriptionUz: 'Maktab eko-patruli, topshiriqlarni hal etish va media hisobotlar',
+    permissions: ['resolve_assigned_reports', 'submit_media', 'team_chat'],
+  },
+  {
+    role: 'moderator',
+    labelUz: 'Moderator',
+    descriptionUz: 'Umumiy ekologik muammolar va media dalillarni tekshirish',
+    permissions: ['moderate_reports', 'moderate_media', 'verify_vouchers'],
+  },
+  {
+    role: 'sponsor',
+    labelUz: 'Homiy',
+    descriptionUz: 'Ekologik sovg‘alar, loyihalar va reklama kampaniyalarini boshqarish',
+    permissions: ['manage_sponsorship', 'view_shop_orders', 'view_sponsor_ads'],
+  },
+  {
+    role: 'student',
+    labelUz: 'O‘quvchi',
+    descriptionUz: 'Missiyalar, muammolar xabar berish, reyting va Eco Bozor',
+    permissions: ['submit_reports', 'complete_missions', 'redeem_shop', 'referrals'],
+  },
+];
+
+const BOOTSTRAPPED_ADMIN_EMAILS = new Set(['diyorbekormonov44@gmail.com']);
+const BOOTSTRAPPED_ADMIN_TG_IDS = new Set(['8832599080']);
+
+export function isPermanentSuperAdminRecord(u: any): boolean {
+  if (!u || typeof u !== 'object') return false;
+  if (u.role === 'super_admin') return true;
+  if (Array.isArray(u.approvedRoles) && u.approvedRoles.includes('super_admin')) return true;
+  const tgId = String(u.telegramId ?? u.chatId ?? u.telegramChatId ?? '').trim();
+  if (tgId && BOOTSTRAPPED_ADMIN_TG_IDS.has(tgId)) return true;
+  const email = String(u.email || '').trim().toLowerCase();
+  if (email && BOOTSTRAPPED_ADMIN_EMAILS.has(email) && u.isVerified !== false) return true;
+  return false;
+}
+
+export function sanitizeUsername(raw?: string | null): string {
+  const cleaned = String(raw || '')
+    .trim()
+    .replace(/^@+/, '')
+    .toLowerCase()
+    .replace(/[^a-z0-9_]/g, '_')
+    .replace(/_+/g, '_')
+    .replace(/^_+|_+$/g, '')
+    .slice(0, 30);
+  return cleaned;
+}
+
+export function isUsernameAvailable(username: string, excludeUid?: string): boolean {
+  const clean = sanitizeUsername(username);
+  if (!clean || clean.length < 3) return false;
+  for (const u of Object.values(centralDb.users || {}) as any[]) {
+    if (!u || (excludeUid && u.uid === excludeUid)) continue;
+    const uName = sanitizeUsername(u.username);
+    const tgName = sanitizeUsername(u.telegramUsername);
+    if (uName === clean || (!u.username && tgName === clean)) {
+      return false;
+    }
+  }
+  return true;
+}
+
+export function syncUnifiedUserMetadata(u: any): any {
+  if (!u || typeof u !== 'object' || !u.uid) return u;
+  const isSuper = isPermanentSuperAdminRecord(u);
+  const rawApproved = Array.isArray(u.approvedRoles) ? u.approvedRoles : [];
+  const mergedRoles = isSuper
+    ? [...ALL_USER_ROLES]
+    : Array.from(
+        new Set<string>([
+          'student',
+          ...rawApproved.filter((r: any) => ALL_USER_ROLES.includes(r)),
+          ...(u.role && ALL_USER_ROLES.includes(u.role) ? [u.role] : []),
+        ])
+      );
+
+  const preferredActive =
+    u.activeRole && mergedRoles.includes(u.activeRole)
+      ? u.activeRole
+      : u.role && mergedRoles.includes(u.role)
+      ? u.role
+      : isSuper
+      ? 'super_admin'
+      : 'student';
+
+  u.approvedRoles = mergedRoles;
+  u.role = preferredActive;
+  u.activeRole = preferredActive;
+  if (isSuper) {
+    u.isVerified = true;
+    u.isOnboarded = true;
+  }
+
+  // Derive normalized username if explicitly provided
+  if (u.username) {
+    u.username = sanitizeUsername(u.username);
+  }
+
+  // Linked providers & linkedAccounts map
+  const providers: ('google' | 'telegram' | 'phone' | 'password')[] = [];
+  const linkedRecords: any[] = [];
+  const nowIso = new Date().toISOString();
+
+  if (u.email && !isSyntheticEmail(u.email)) {
+    const isFbLinked = Array.isArray(u.linkedUids)
+      ? u.linkedUids.some((id: string) => id && !String(id).startsWith('user_'))
+      : !String(u.uid).startsWith('user_');
+    if (isFbLinked || u.googleLinked) {
+      providers.push('google');
+      linkedRecords.push({
+        id: `${u.uid}_google`,
+        uid: u.uid,
+        provider: 'google',
+        identifier: String(u.email).toLowerCase(),
+        displayName: u.fullName || String(u.email),
+        verified: true,
+        linkedAt: u.registrationDate || nowIso,
+        lastUsedAt: u.lastUpdated || nowIso,
+      });
+    }
+  }
+
+  if (u.passwordHash) {
+    providers.push('password');
+    linkedRecords.push({
+      id: `${u.uid}_password`,
+      uid: u.uid,
+      provider: 'password',
+      identifier: !isSyntheticEmail(u.email) ? String(u.email).toLowerCase() : u.phoneNumber || u.uid,
+      displayName: !isSyntheticEmail(u.email) ? String(u.email).toLowerCase() : 'Parolli kirish',
+      verified: true,
+      linkedAt: u.registrationDate || nowIso,
+      lastUsedAt: u.lastUpdated || nowIso,
+    });
+  }
+
+  if (phoneMatchKey(u.phoneNumber).length >= 9) {
+    providers.push('phone');
+    linkedRecords.push({
+      id: `${u.uid}_phone`,
+      uid: u.uid,
+      provider: 'phone',
+      identifier: String(u.phoneNumber).trim(),
+      displayName: String(u.phoneNumber).trim(),
+      verified: Boolean(u.phoneVerified || u.isOnboarded || u.telegramId),
+      linkedAt: u.registrationDate || nowIso,
+      lastUsedAt: u.lastUpdated || nowIso,
+    });
+  }
+
+  if (u.telegramId || u.telegramChatId || u.chatId) {
+    providers.push('telegram');
+    const tgIdStr = String(u.telegramId ?? u.telegramChatId ?? u.chatId);
+    linkedRecords.push({
+      id: `${u.uid}_telegram`,
+      uid: u.uid,
+      provider: 'telegram',
+      identifier: tgIdStr,
+      displayName: u.telegramUsername
+        ? u.telegramUsername.startsWith('@')
+          ? u.telegramUsername
+          : `@${u.telegramUsername}`
+        : `Telegram #${tgIdStr}`,
+      verified: true,
+      linkedAt: u.registrationDate || nowIso,
+      lastUsedAt: u.lastUpdated || nowIso,
+    });
+  }
+
+  u.linkedProviders = Array.from(new Set(providers));
+
+  if (!centralDb.userRoles) centralDb.userRoles = {};
+  centralDb.userRoles[u.uid] = {
+    uid: u.uid,
+    roles: mergedRoles,
+    activeRole: preferredActive,
+    updatedAt: nowIso,
+  };
+
+  if (!centralDb.linkedAccounts) centralDb.linkedAccounts = {};
+  centralDb.linkedAccounts[u.uid] = linkedRecords;
+
+  return u;
+}
+
+export function detectClientDeviceInfo(
+  req?: { headers?: Record<string, any>; ip?: string; socket?: any },
+  explicitMeta?: { platform?: 'android' | 'telegram' | 'pwa' | 'web'; deviceName?: string; loginMethod?: string }
+): {
+  deviceName: string;
+  platform: 'android' | 'telegram' | 'pwa' | 'web';
+  loginMethod: 'google' | 'telegram' | 'phone' | 'password' | 'session';
+  userAgent: string;
+  ipMasked: string;
+} {
+  const ua = String(req?.headers?.['user-agent'] || '').trim();
+  const uaLower = ua.toLowerCase();
+  const headerPlatform = String(req?.headers?.['x-client-platform'] || '').trim().toLowerCase();
+  const platform: 'android' | 'telegram' | 'pwa' | 'web' =
+    explicitMeta?.platform ||
+    (headerPlatform === 'telegram' || uaLower.includes('telegram')
+      ? 'telegram'
+      : headerPlatform === 'pwa'
+      ? 'pwa'
+      : headerPlatform === 'android' || uaLower.includes('android')
+      ? 'android'
+      : 'web');
+
+  let deviceName = explicitMeta?.deviceName || '';
+  if (!deviceName) {
+    if (platform === 'telegram') {
+      deviceName = uaLower.includes('android')
+        ? 'Telegram Android Mini App'
+        : uaLower.includes('iphone') || uaLower.includes('ios')
+        ? 'Telegram iOS Mini App'
+        : 'Telegram Mini App';
+    } else if (uaLower.includes('android')) {
+      deviceName = platform === 'pwa' ? 'Android PWA Ilova' : 'Android Qurilma';
+    } else if (uaLower.includes('iphone') || uaLower.includes('ipad')) {
+      deviceName = platform === 'pwa' ? 'iPhone / iPad PWA' : 'iOS Brauzer';
+    } else if (uaLower.includes('windows')) {
+      deviceName = 'Windows Kompyuter';
+    } else if (uaLower.includes('macintosh') || uaLower.includes('mac os')) {
+      deviceName = 'Mac Kompyuter';
+    } else if (uaLower.includes('linux')) {
+      deviceName = 'Linux Brauzer';
+    } else {
+      deviceName = 'Veb Brauzer';
+    }
+  }
+
+  const rawIp = String(req?.headers?.['x-forwarded-for'] || req?.ip || req?.socket?.remoteAddress || '')
+    .split(',')[0]
+    .trim();
+  const ipMasked = rawIp
+    ? rawIp.includes('.')
+      ? rawIp.split('.').slice(0, 2).join('.') + '.*.*'
+      : rawIp.slice(0, 12) + '***'
+    : 'Noma’lum IP';
+
+  const methodRaw = String(explicitMeta?.loginMethod || 'session');
+  const loginMethod = (
+    ['google', 'telegram', 'phone', 'password', 'session'].includes(methodRaw) ? methodRaw : 'session'
+  ) as 'google' | 'telegram' | 'phone' | 'password' | 'session';
+
+  return {
+    deviceName,
+    platform,
+    loginMethod,
+    userAgent: ua.slice(0, 220),
+    ipMasked,
+  };
+}
+
+export function recordActiveSession(
+  uid: string,
+  req?: { headers?: Record<string, any>; ip?: string; socket?: any },
+  explicitMeta?: {
+    sessionId?: string;
+    platform?: 'android' | 'telegram' | 'pwa' | 'web';
+    deviceName?: string;
+    loginMethod?: 'google' | 'telegram' | 'phone' | 'password' | 'session';
+  }
+) {
+  const canonicalUid = resolveCanonicalUid(uid) || uid;
+  if (!centralDb.activeSessions) centralDb.activeSessions = {};
+  const list = Array.isArray(centralDb.activeSessions[canonicalUid])
+    ? centralDb.activeSessions[canonicalUid]
+    : [];
+  const info = detectClientDeviceInfo(req, explicitMeta);
+  const nowIso = new Date().toISOString();
+
+  if (explicitMeta?.sessionId) {
+    const existing = list.find((s: any) => s && s.id === explicitMeta.sessionId && !s.revoked);
+    if (existing) {
+      existing.lastActiveAt = nowIso;
+      existing.deviceName = info.deviceName;
+      existing.platform = info.platform;
+      if (info.loginMethod !== 'session') existing.loginMethod = info.loginMethod;
+      centralDb.activeSessions[canonicalUid] = list;
+      return existing;
+    }
+  }
+
+  const sessionId = explicitMeta?.sessionId || `sess_${Date.now()}_${Math.random().toString(36).slice(2, 8)}`;
+  const record = {
+    id: sessionId,
+    uid: canonicalUid,
+    deviceName: info.deviceName,
+    platform: info.platform,
+    loginMethod: info.loginMethod,
+    userAgent: info.userAgent,
+    ipMasked: info.ipMasked,
+    createdAt: nowIso,
+    lastActiveAt: nowIso,
+    revoked: false,
+  };
+
+  // Deduplicate identical active device+platform+method entries older than current if list > 12
+  const updated = [record, ...list.filter((s: any) => s && s.id !== sessionId)].slice(0, 20);
+  centralDb.activeSessions[canonicalUid] = updated;
+  return record;
+}
+
+export function revokeUserSession(
+  uid: string,
+  target: string,
+  keepSessionId?: string
+): { revokedCount: number } {
+  const canonicalUid = resolveCanonicalUid(uid) || uid;
+  if (!centralDb.activeSessions) centralDb.activeSessions = {};
+  const list = Array.isArray(centralDb.activeSessions[canonicalUid])
+    ? centralDb.activeSessions[canonicalUid]
+    : [];
+  let revokedCount = 0;
+
+  for (const sess of list) {
+    if (!sess || sess.revoked) continue;
+    if (target === 'others') {
+      if (!keepSessionId || sess.id !== keepSessionId) {
+        sess.revoked = true;
+        revokedCount += 1;
+      }
+    } else if (sess.id === target) {
+      sess.revoked = true;
+      revokedCount += 1;
+    }
+  }
+  centralDb.activeSessions[canonicalUid] = list;
+  saveCentralDb();
+  return { revokedCount };
+}
+
 export function findUserByAnyIdentifier(identifier: {
   uid?: string;
   telegramId?: string | number;
   chatId?: string | number;
   email?: string;
   phoneNumber?: string;
+  username?: string;
 }) {
   const usersList = Object.values(centralDb.users);
   if (identifier.uid) {
@@ -3330,6 +3733,16 @@ export function findUserByAnyIdentifier(identifier: {
       if (byPhone) return byPhone;
     }
   }
+  if (identifier.username) {
+    const uname = sanitizeUsername(identifier.username);
+    if (uname.length >= 3) {
+      const byUname = usersList.find(
+        (u: any) =>
+          sanitizeUsername(u.username) === uname || sanitizeUsername(u.telegramUsername) === uname
+      );
+      if (byUname) return byUname;
+    }
+  }
   return null;
 }
 
@@ -3345,7 +3758,7 @@ export function upsertUser(profile: any) {
       uid: rawUid,
       telegramId: profile.telegramId || profile.chatId || profile.telegramChatId,
       phoneNumber: profile.phoneNumber,
-      email: profile.email,
+      email: isSyntheticEmail(profile.email) ? undefined : profile.email,
     });
 
   const targetUid = existing?.uid || canonicalRaw || rawUid;
@@ -3360,14 +3773,16 @@ export function upsertUser(profile: any) {
     centralDb.uidAliases[rawUid] = targetUid;
   }
 
-  const merged = syncUserStatsConsistency({
-    ...(existing || {}),
-    ...profile,
-    uid: targetUid,
-    userId: targetUid,
-    linkedUids: Array.from(linkedSet),
-    lastUpdated: new Date().toISOString(),
-  });
+  const merged = syncUnifiedUserMetadata(
+    syncUserStatsConsistency({
+      ...(existing || {}),
+      ...profile,
+      uid: targetUid,
+      userId: targetUid,
+      linkedUids: Array.from(linkedSet),
+      lastUpdated: new Date().toISOString(),
+    })
+  );
 
   centralDb.users[merged.uid] = merged;
   saveCentralDb();
@@ -3437,8 +3852,14 @@ export function mergeUserAccounts(
 
   const primaryRoleRank = ROLE_PRIVILEGE_RANK[String(primary.role || 'student')] || 1;
   const secondaryRoleRank = ROLE_PRIVILEGE_RANK[String(secondary.role || 'student')] || 1;
-  const highestRole =
-    secondaryRoleRank > primaryRoleRank ? secondary.role : primary.role || 'student';
+  const preservedActiveRole =
+    primary.activeRole && mergedApprovedRoles.includes(primary.activeRole)
+      ? primary.activeRole
+      : primary.role && primary.role !== 'student' && mergedApprovedRoles.includes(primary.role)
+      ? primary.role
+      : secondaryRoleRank > primaryRoleRank
+      ? secondary.role
+      : primary.role || 'student';
 
   const latestStreakDate =
     String(secondary.lastStreakClaimDate || '') > String(primary.lastStreakClaimDate || '')
@@ -3468,48 +3889,54 @@ export function mergeUserAccounts(
     ...(Array.isArray(secondary.linkedUids) ? secondary.linkedUids : []),
   ]);
 
-  const merged = syncUserStatsConsistency({
-    ...secondary,
-    ...primary,
-    uid: primaryUid,
-    userId: primaryUid,
-    fullName: preferredName,
-    email: preferredEmail,
-    passwordHash: primary.passwordHash || secondary.passwordHash,
-    phoneNumber: primary.phoneNumber || secondary.phoneNumber || '',
-    telegramId: primary.telegramId || secondary.telegramId,
-    telegramChatId: primary.telegramChatId || secondary.telegramChatId || primary.chatId || secondary.chatId,
-    chatId: primary.chatId || secondary.chatId || primary.telegramChatId || secondary.telegramChatId,
-    telegramUsername: primary.telegramUsername || secondary.telegramUsername || '',
-    telegramAuth: Boolean(primary.telegramAuth || secondary.telegramAuth || primary.telegramId || secondary.telegramId),
-    schoolId: schoolOwner.schoolId,
-    schoolName: schoolOwner.schoolName,
-    schoolNumber: schoolOwner.schoolNumber,
-    region: schoolOwner.region || primary.region || secondary.region,
-    district: schoolOwner.district || primary.district || secondary.district,
-    grade: primary.grade || secondary.grade || '',
-    role: highestRole,
-    approvedRoles: mergedApprovedRoles,
-    isVerified: Boolean(primary.isVerified || secondary.isVerified),
-    isOnboarded: Boolean(primary.isOnboarded || secondary.isOnboarded),
-    welcomeBonusClaimed: Boolean(primary.welcomeBonusClaimed || secondary.welcomeBonusClaimed),
-    privacyConsentAccepted: Boolean(primary.privacyConsentAccepted || secondary.privacyConsentAccepted),
-    ecoCoins: Number(primary.ecoCoins || 0) + addedEcoCoins,
-    totalCoinsEarned: Number(primary.totalCoinsEarned || 0) + addedTotalEarned,
-    ecoXP: Math.max(
-      Number(primary.ecoXP || 0) + Number(secondary.ecoXP || 0),
-      (Number(primary.totalCoinsEarned || 0) + addedTotalEarned) * 4
-    ),
-    reportsCount: Number(primary.reportsCount || 0) + Number(secondary.reportsCount || 0),
-    cleanupsCount: Number(primary.cleanupsCount || 0) + Number(secondary.cleanupsCount || 0),
-    treesPlanted: Number(primary.treesPlanted || 0) + Number(secondary.treesPlanted || 0),
-    referralCount: Number(primary.referralCount || 0) + Number(secondary.referralCount || 0),
-    referralEarnings: Number(primary.referralEarnings || 0) + Number(secondary.referralEarnings || 0),
-    streakDays: Math.max(Number(primary.streakDays || 1), Number(secondary.streakDays || 1)),
-    ...(latestStreakDate ? { lastStreakClaimDate: latestStreakDate } : {}),
-    linkedUids: Array.from(linkedSet),
-    lastUpdated: new Date().toISOString(),
-  });
+  const merged = syncUnifiedUserMetadata(
+    syncUserStatsConsistency({
+      ...secondary,
+      ...primary,
+      uid: primaryUid,
+      userId: primaryUid,
+      fullName: preferredName,
+      username: primary.username || secondary.username || '',
+      email: preferredEmail,
+      passwordHash: primary.passwordHash || secondary.passwordHash,
+      phoneNumber: primary.phoneNumber || secondary.phoneNumber || '',
+      telegramId: primary.telegramId || secondary.telegramId,
+      telegramChatId: primary.telegramChatId || secondary.telegramChatId || primary.chatId || secondary.chatId,
+      chatId: primary.chatId || secondary.chatId || primary.telegramChatId || secondary.telegramChatId,
+      telegramUsername: primary.telegramUsername || secondary.telegramUsername || '',
+      telegramAuth: Boolean(primary.telegramAuth || secondary.telegramAuth || primary.telegramId || secondary.telegramId),
+      googleLinked: Boolean(primary.googleLinked || secondary.googleLinked),
+      phoneVerified: Boolean(primary.phoneVerified || secondary.phoneVerified),
+      schoolId: schoolOwner.schoolId,
+      schoolName: schoolOwner.schoolName,
+      schoolNumber: schoolOwner.schoolNumber,
+      region: schoolOwner.region || primary.region || secondary.region,
+      district: schoolOwner.district || primary.district || secondary.district,
+      grade: primary.grade || secondary.grade || '',
+      role: preservedActiveRole,
+      activeRole: preservedActiveRole,
+      approvedRoles: mergedApprovedRoles,
+      isVerified: Boolean(primary.isVerified || secondary.isVerified),
+      isOnboarded: Boolean(primary.isOnboarded || secondary.isOnboarded),
+      welcomeBonusClaimed: Boolean(primary.welcomeBonusClaimed || secondary.welcomeBonusClaimed),
+      privacyConsentAccepted: Boolean(primary.privacyConsentAccepted || secondary.privacyConsentAccepted),
+      ecoCoins: Number(primary.ecoCoins || 0) + addedEcoCoins,
+      totalCoinsEarned: Number(primary.totalCoinsEarned || 0) + addedTotalEarned,
+      ecoXP: Math.max(
+        Number(primary.ecoXP || 0) + Number(secondary.ecoXP || 0),
+        (Number(primary.totalCoinsEarned || 0) + addedTotalEarned) * 4
+      ),
+      reportsCount: Number(primary.reportsCount || 0) + Number(secondary.reportsCount || 0),
+      cleanupsCount: Number(primary.cleanupsCount || 0) + Number(secondary.cleanupsCount || 0),
+      treesPlanted: Number(primary.treesPlanted || 0) + Number(secondary.treesPlanted || 0),
+      referralCount: Number(primary.referralCount || 0) + Number(secondary.referralCount || 0),
+      referralEarnings: Number(primary.referralEarnings || 0) + Number(secondary.referralEarnings || 0),
+      streakDays: Math.max(Number(primary.streakDays || 1), Number(secondary.streakDays || 1)),
+      ...(latestStreakDate ? { lastStreakClaimDate: latestStreakDate } : {}),
+      linkedUids: Array.from(linkedSet),
+      lastUpdated: new Date().toISOString(),
+    })
+  );
 
   // Re-point all child records from secondaryUid -> primaryUid
   for (const r of centralDb.reports || []) {
@@ -3604,6 +4031,31 @@ export function mergeUserAccounts(
     delete centralDb.weeklyChallenge.participants[secondaryUid];
   }
 
+  if (centralDb.dailyMissionCompletions && centralDb.dailyMissionCompletions[secondaryUid]) {
+    const combinedDaily = Array.from(
+      new Set([
+        ...(centralDb.dailyMissionCompletions[primaryUid] || []),
+        ...centralDb.dailyMissionCompletions[secondaryUid],
+      ])
+    );
+    centralDb.dailyMissionCompletions[primaryUid] = combinedDaily;
+    delete centralDb.dailyMissionCompletions[secondaryUid];
+  }
+  if (centralDb.activeSessions && centralDb.activeSessions[secondaryUid]) {
+    const combinedSess = [
+      ...(centralDb.activeSessions[primaryUid] || []),
+      ...centralDb.activeSessions[secondaryUid].map((s: any) => ({ ...s, uid: primaryUid })),
+    ];
+    centralDb.activeSessions[primaryUid] = combinedSess.slice(0, 20);
+    delete centralDb.activeSessions[secondaryUid];
+  }
+  if (centralDb.userRoles) {
+    delete centralDb.userRoles[secondaryUid];
+  }
+  if (centralDb.linkedAccounts) {
+    delete centralDb.linkedAccounts[secondaryUid];
+  }
+
   if (!centralDb.uidAliases) centralDb.uidAliases = {};
   centralDb.uidAliases[secondaryUid] = primaryUid;
   for (const [aliasKey, targetVal] of Object.entries(centralDb.uidAliases)) {
@@ -3612,7 +4064,7 @@ export function mergeUserAccounts(
     }
   }
   delete centralDb.users[secondaryUid];
-  centralDb.users[primaryUid] = merged;
+  centralDb.users[primaryUid] = syncUnifiedUserMetadata(merged);
 
   recalculateSchoolRanks();
   saveCentralDb();

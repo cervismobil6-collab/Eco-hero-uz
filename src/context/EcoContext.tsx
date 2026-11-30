@@ -67,6 +67,9 @@ import {
   RegionalCommandSummaryResponse,
   RegionalAnnouncementRecord,
   RegionalAnalyticsPeriodResponse,
+  ActiveSessionRecord,
+  LinkedAccountRecord,
+  RolePermissionRecord,
 } from '../types/eco';
 import {
   INITIAL_USER,
@@ -82,6 +85,7 @@ import {
   loginWithEmail,
   registerWithEmail,
   signInWithGoogle,
+  linkWithGooglePopup,
   logOutFirebase,
   testFirestoreConnection,
 } from '../services/firebase';
@@ -100,6 +104,7 @@ import {
   syncSchoolsToFirestore,
 } from '../services/firestoreCatalogSync';
 import { clearMapDataCache } from '../services/mapDataService';
+import { syncUnifiedAccountToFirestore } from '../services/unifiedAccountSync';
 
 // One-time cleanup of legacy cached demo records in browser storage
 if (typeof window !== 'undefined') {
@@ -163,7 +168,30 @@ interface AddReportInput
 interface EcoContextType {
   user: UserProfile;
   studentsLeaderboard: UserProfile[];
-  switchRole: (role: UserRole) => void;
+  switchRole: (role: UserRole) => Promise<void>;
+  activeSessions: ActiveSessionRecord[];
+  linkedAccounts: LinkedAccountRecord[];
+  rolePermissions: RolePermissionRecord[];
+  roleSwitcherOpen: boolean;
+  openRoleSwitcher: () => void;
+  closeRoleSwitcher: () => void;
+  profileSettingsOpen: boolean;
+  profileSettingsInitialSection: 'personal' | 'security' | 'preferences';
+  openProfileSettings: (section?: 'personal' | 'security' | 'preferences') => void;
+  closeProfileSettings: () => void;
+  fetchActiveSessions: () => Promise<ActiveSessionRecord[]>;
+  revokeSession: (sessionId: string) => Promise<{ success: boolean; error?: string }>;
+  linkGoogleAccount: () => Promise<void>;
+  linkTelegramMiniApp: () => Promise<void>;
+  requestPhoneOtp: (phoneNumber: string) => Promise<{
+    success: boolean;
+    deliveryChannel?: string;
+    hasExistingAccount?: boolean;
+    hasPassword?: boolean;
+    message?: string;
+    error?: string;
+  }>;
+  verifyPhoneOtp: (phoneNumber: string, code: string) => Promise<void>;
   roleRequests: RoleRequest[];
   roleRequestModalOpen: boolean;
   targetRequestedRole: UserRole | null;
@@ -1179,6 +1207,12 @@ export const EcoProvider: React.FC<{ children: React.ReactNode }> = ({ children 
   const [weeklyChallenge, setWeeklyChallenge] = useState<WeeklyChallengeSummary | null>(null);
   const [schoolTeamMission, setSchoolTeamMission] = useState<SchoolTeamMissionSummary | null>(null);
   const [championshipMeta, setChampionshipMeta] = useState<ChampionshipEligibility | null>(null);
+  const [activeSessions, setActiveSessions] = useState<ActiveSessionRecord[]>([]);
+  const [linkedAccounts, setLinkedAccounts] = useState<LinkedAccountRecord[]>([]);
+  const [rolePermissions, setRolePermissions] = useState<RolePermissionRecord[]>([]);
+  const [roleSwitcherOpen, setRoleSwitcherOpen] = useState(false);
+  const [profileSettingsOpen, setProfileSettingsOpen] = useState(false);
+  const [profileSettingsInitialSection, setProfileSettingsInitialSection] = useState<'personal' | 'security' | 'preferences'>('personal');
   const [sessionToken, setSessionToken] = useState<string | null>(() => {
     try {
       return localStorage.getItem('ecohero_session_token');
@@ -1285,6 +1319,13 @@ export const EcoProvider: React.FC<{ children: React.ReactNode }> = ({ children 
         const tokenToUse = tokenOverride !== undefined ? tokenOverride : sessionTokenRef.current;
         if (tokenToUse) {
           headers.set('Authorization', `Bearer ${tokenToUse}`);
+        }
+        if (!headers.has('x-client-platform') && typeof window !== 'undefined') {
+          const w = window as any;
+          const isTg = Boolean(w.Telegram?.WebApp?.initData || w.Telegram?.WebApp?.initDataUnsafe?.user);
+          const isStandalone = Boolean(window.matchMedia?.('(display-mode: standalone)')?.matches || (navigator as any).standalone);
+          const isAndroid = /android/i.test(navigator.userAgent || '');
+          headers.set('x-client-platform', isTg ? 'telegram' : isStandalone ? 'pwa' : isAndroid ? 'android' : 'web');
         }
         if (fetchInit.body && typeof fetchInit.body === 'string' && !headers.has('Content-Type')) {
           headers.set('Content-Type', 'application/json');
@@ -1633,6 +1674,15 @@ export const EcoProvider: React.FC<{ children: React.ReactNode }> = ({ children 
         if (data.sessionToken) {
           saveSessionToken(data.sessionToken);
         }
+        if (Array.isArray(data.activeSessions)) {
+          setActiveSessions(data.activeSessions);
+        }
+        if (Array.isArray(data.linkedAccounts)) {
+          setLinkedAccounts(data.linkedAccounts);
+        }
+        if (Array.isArray(data.rolePermissions)) {
+          setRolePermissions(data.rolePermissions);
+        }
 
         if (data.user) {
           const hasCompleteProfile = Boolean(
@@ -1661,6 +1711,11 @@ export const EcoProvider: React.FC<{ children: React.ReactNode }> = ({ children 
           if (data.user.welcomeBonusClaimed) {
             localStorage.setItem('ecohero_welcome_bonus_claimed', 'true');
           }
+          syncUnifiedAccountToFirestore({
+            user: mergedUser,
+            activeSessions: Array.isArray(data.activeSessions) ? data.activeSessions : undefined,
+            linkedAccounts: Array.isArray(data.linkedAccounts) ? data.linkedAccounts : undefined,
+          }).catch(() => {});
         } else {
           const tg = typeof window !== 'undefined' ? (window as any).Telegram?.WebApp : null;
           const canSilentRefresh = Boolean(auth?.currentUser || tg?.initData);
@@ -1671,11 +1726,11 @@ export const EcoProvider: React.FC<{ children: React.ReactNode }> = ({ children 
                 syncBootstrap();
               }
             });
-          } else if (!canSilentRefresh && userRef.current.role !== 'student') {
-            if (sessionTokenRef.current) saveSessionToken(null);
+          } else if (!canSilentRefresh && !sessionTokenRef.current && userRef.current.role !== 'student') {
             setUser(prev => ({
               ...prev,
               role: 'student',
+              activeRole: 'student',
               approvedRoles: ['student'],
               isVerified: false,
             }));
@@ -2463,48 +2518,69 @@ export const EcoProvider: React.FC<{ children: React.ReactNode }> = ({ children 
       return;
     }
 
+    const roleUzMap: Record<UserRole, string> = {
+      super_admin: 'Super Admin',
+      regional_coordinator: 'Viloyat Admin',
+      district_coordinator: 'Tuman Ekolog',
+      school_admin: 'Maktab Rahbari',
+      ambassador: 'Eco Elchi',
+      student: 'O‘quvchi',
+      moderator: 'Moderator',
+      sponsor: 'Homiy',
+    };
+
     try {
-      const res = await apiFetch('/api/user/profile', {
+      const res = await apiFetch('/api/user/switch-role', {
         method: 'POST',
         body: JSON.stringify({ activeRole: newRole }),
       });
-      const data = await res.json();
-      if (res.ok && data.success && data.profile) {
-        setUser(prev => ({ ...prev, ...data.profile }));
-        showNotification(`Hozirgi rolingiz: ${newRole.replace('_', ' ').toUpperCase()}`, 'info');
-        await syncBootstrap();
+      const data = await parseApiJson<any>(res);
+      if (res.ok && data?.success && data?.user) {
+        if (data.sessionToken) saveSessionToken(data.sessionToken);
+        setUser(prev => {
+          const updated = { ...prev, ...data.user };
+          try {
+            localStorage.setItem('ecohero_user', JSON.stringify(updated));
+          } catch {}
+          syncUnifiedAccountToFirestore({ user: updated }).catch(() => {});
+          return updated;
+        });
+        showNotification(`Faol rol: ${roleUzMap[newRole] || newRole}`, 'success');
+        await syncBootstrap(data.user.uid, data.user.telegramId);
         return;
       }
       if (!res.ok) {
-        showNotification(data.error || "Rolni almashtirish rad etildi", 'warning');
+        showNotification(data?.error || "Rolni almashtirish rad etildi", 'warning');
         return;
       }
     } catch {
       // ignore if offline
     }
-    setUser(prev => ({ ...prev, role: newRole }));
+    setUser(prev => ({ ...prev, role: newRole, activeRole: newRole }));
   };
 
   const loginUser = async (email: string, pass: string) => {
     let fbUid: string | null = null;
-    try {
-      const fbUser = await loginWithEmail(email, pass);
-      fbUid = fbUser?.uid || null;
-    } catch {
-      // ignore if Firebase Auth account only exists in centralDb
+    if (email.includes('@')) {
+      try {
+        const fbUser = await loginWithEmail(email, pass);
+        fbUid = fbUser?.uid || null;
+      } catch {
+        // ignore if Firebase Auth account uses phone/username or centralDb only
+      }
     }
 
-    const res = await fetch(apiUrl('/api/auth/login-user'), {
+    const res = await apiFetch('/api/auth/login-user', {
       method: 'POST',
-      headers: { 'Content-Type': 'application/json' },
-      body: JSON.stringify({ email: email.trim(), password: pass }),
+      body: JSON.stringify({ identifier: email.trim(), email: email.trim(), password: pass }),
     });
     const data = await parseApiJson<any>(res);
-    if (!res.ok || !data.success || !data.user) {
-      throw new Error(data.error || "Email yoki parol noto'g'ri");
+    if (!res.ok || !data?.success || !data?.user) {
+      throw new Error(data?.error || "Login yoki parol noto'g'ri");
     }
 
     if (data.sessionToken) saveSessionToken(data.sessionToken);
+    if (Array.isArray(data.activeSessions)) setActiveSessions(data.activeSessions);
     setUser(prev => ({
       ...prev,
       ...data.user,
@@ -2520,15 +2596,8 @@ export const EcoProvider: React.FC<{ children: React.ReactNode }> = ({ children 
   };
 
   const registerUser = async (email: string, pass: string, profileData: Partial<UserProfile>) => {
-    try {
-      await registerWithEmail(email, pass, profileData);
-    } catch {
-      // proceed with unified centralDb registration
-    }
-
-    const res = await fetch(apiUrl('/api/auth/register-user'), {
+    const res = await apiFetch('/api/auth/register-user', {
       method: 'POST',
-      headers: { 'Content-Type': 'application/json' },
       body: JSON.stringify({
         email: email.trim(),
         password: pass,
@@ -2543,11 +2612,23 @@ export const EcoProvider: React.FC<{ children: React.ReactNode }> = ({ children 
     });
 
     const data = await parseApiJson<any>(res);
-    if (!res.ok || !data.success || !data.user) {
-      throw new Error(data.error || "Ro'yxatdan o'tishda xatolik yuz berdi");
+    if (!res.ok || !data?.success || !data?.user) {
+      const err: any = new Error(data?.error || "Ro'yxatdan o'tishda xatolik yuz berdi");
+      if (data?.code) err.code = data.code;
+      if (Array.isArray(data?.availableMethods)) err.availableMethods = data.availableMethods;
+      throw err;
+    }
+
+    if (!data.signedIntoExisting) {
+      try {
+        await registerWithEmail(email, pass, profileData);
+      } catch {
+        // non-blocking Firebase Auth mirror
+      }
     }
 
     if (data.sessionToken) saveSessionToken(data.sessionToken);
+    if (Array.isArray(data.activeSessions)) setActiveSessions(data.activeSessions);
     setUser(data.user);
     localStorage.setItem('ecohero_session_uid', data.user.uid);
     localStorage.setItem('ecohero_onboarded', 'true');
@@ -2562,15 +2643,19 @@ export const EcoProvider: React.FC<{ children: React.ReactNode }> = ({ children 
     await syncBootstrap(data.user.uid, data.user.telegramId);
     triggerConfetti();
     triggerHaptic('success');
-    showNotification(`Ro'yxatdan muvaffaqiyatli o'tdingiz! +${rewardSettings.welcomeBonus} EcoCoin qo'shildi.`, 'success');
+    showNotification(
+      data.signedIntoExisting
+        ? `Yagona hisobingizga muvaffaqiyatli kirdingiz, ${data.user.fullName}!`
+        : `Ro'yxatdan muvaffaqiyatli o'tdingiz! +${rewardSettings.welcomeBonus} EcoCoin qo'shildi.`,
+      'success'
+    );
   };
 
   const loginWithGoogle = async () => {
     const fbUser = await signInWithGoogle();
     const idToken = await fbUser.getIdToken();
-    const res = await fetch(apiUrl('/api/auth/session'), {
+    const res = await apiFetch('/api/auth/session', {
       method: 'POST',
-      headers: { 'Content-Type': 'application/json' },
       body: JSON.stringify({
         idToken,
         firebaseIdToken: idToken,
@@ -2580,10 +2665,11 @@ export const EcoProvider: React.FC<{ children: React.ReactNode }> = ({ children 
       }),
     });
     const data = await parseApiJson<any>(res);
-    if (!res.ok || !data.success || !data.user) {
-      throw new Error(data.error || "Google orqali sessiya ochib bo'lmadi");
+    if (!res.ok || !data?.success || !data?.user) {
+      throw new Error(data?.error || "Google orqali sessiya ochib bo'lmadi");
     }
     if (data.sessionToken) saveSessionToken(data.sessionToken);
+    if (Array.isArray(data.activeSessions)) setActiveSessions(data.activeSessions);
     setUser(prev => ({ ...prev, ...data.user }));
     if (data.user.uid) localStorage.setItem('ecohero_session_uid', data.user.uid);
     if (data.user.isOnboarded) localStorage.setItem('ecohero_onboarded', 'true');
@@ -2591,6 +2677,122 @@ export const EcoProvider: React.FC<{ children: React.ReactNode }> = ({ children 
     await syncBootstrap(data.user.uid, data.user.telegramId);
     triggerHaptic('success');
     showNotification(`Xush kelibsiz, ${data.user.fullName || fbUser.displayName || 'Eko-Qahramon'}!`, 'success');
+  };
+
+  const fetchActiveSessions = useCallback(async (): Promise<ActiveSessionRecord[]> => {
+    try {
+      const res = await apiFetch('/api/user/sessions');
+      const data = await parseApiJson<any>(res);
+      if (res.ok && data?.success && Array.isArray(data.activeSessions)) {
+        setActiveSessions(data.activeSessions);
+        return data.activeSessions as ActiveSessionRecord[];
+      }
+    } catch {
+      // ignore
+    }
+    return [];
+  }, [apiFetch]);
+
+  const revokeSession = useCallback(
+    async (sessionId: string): Promise<{ success: boolean; error?: string }> => {
+      try {
+        const res = await apiFetch(`/api/user/sessions/${encodeURIComponent(sessionId)}`, {
+          method: 'DELETE',
+        });
+        const data = await parseApiJson<any>(res);
+        if (!res.ok || !data?.success) {
+          showNotification(data?.error || 'Seansni yopib bo‘lmadi', 'warning');
+          return { success: false, error: data?.error || 'Xatolik' };
+        }
+        if (Array.isArray(data.activeSessions)) {
+          setActiveSessions(data.activeSessions);
+        }
+        showNotification(data?.message || 'Seans yopildi', 'success');
+        return { success: true };
+      } catch (err: any) {
+        return { success: false, error: err?.message || 'Tarmoq xatoligi' };
+      }
+    },
+    [apiFetch, showNotification]
+  );
+
+  const linkGoogleAccount = async () => {
+    const { fbUser, idToken } = await linkWithGooglePopup();
+    const res = await apiFetch('/api/auth/link-provider', {
+      method: 'POST',
+      body: JSON.stringify({
+        provider: 'google',
+        firebaseIdToken: idToken,
+        idToken,
+      }),
+    });
+    const data = await parseApiJson<any>(res);
+    if (!res.ok || !data?.success || !data?.user) {
+      throw new Error(data?.error || 'Google hisobini ulashda xatolik');
+    }
+    if (data.sessionToken) saveSessionToken(data.sessionToken);
+    if (Array.isArray(data.linkedAccounts)) setLinkedAccounts(data.linkedAccounts);
+    setUser(prev => ({ ...prev, ...data.user }));
+    await syncBootstrap(data.user.uid, data.user.telegramId);
+    showNotification(
+      `Google hisobi (${fbUser.email || data.user.email}) yagona akkauntga ulandi!`,
+      'success'
+    );
+  };
+
+  const linkTelegramMiniApp = async () => {
+    const tg = typeof window !== 'undefined' ? (window as any).Telegram?.WebApp : null;
+    if (!tg?.initData) {
+      throw new Error("Tasdiqlangan Telegram Mini App ma'lumotlari topilmadi");
+    }
+    const res = await apiFetch('/api/auth/link-provider', {
+      method: 'POST',
+      body: JSON.stringify({
+        provider: 'telegram',
+        initData: tg.initData,
+      }),
+    });
+    const data = await parseApiJson<any>(res);
+    if (!res.ok || !data?.success || !data?.user) {
+      throw new Error(data?.error || 'Telegram hisobini birlashtirishda xatolik');
+    }
+    if (data.sessionToken) saveSessionToken(data.sessionToken);
+    if (Array.isArray(data.linkedAccounts)) setLinkedAccounts(data.linkedAccounts);
+    setUser(prev => ({ ...prev, ...data.user }));
+    await syncBootstrap(data.user.uid, data.user.telegramId);
+    showNotification('Telegram hisobi yagona akkauntga muvaffaqiyatli ulandi!', 'success');
+  };
+
+  const requestPhoneOtp = async (phoneNumber: string) => {
+    const res = await apiFetch('/api/auth/phone-request-otp', {
+      method: 'POST',
+      body: JSON.stringify({ phoneNumber }),
+    });
+    const data = await parseApiJson<any>(res);
+    if (!res.ok || !data?.success) {
+      throw new Error(data?.error || 'Tasdiqlash kodi yuborilmadi');
+    }
+    return data;
+  };
+
+  const verifyPhoneOtp = async (phoneNumber: string, code: string) => {
+    const res = await apiFetch('/api/auth/phone-verify-otp', {
+      method: 'POST',
+      body: JSON.stringify({ phoneNumber, code }),
+    });
+    const data = await parseApiJson<any>(res);
+    if (!res.ok || !data?.success || !data?.user) {
+      throw new Error(data?.error || "Kod noto'g'ri yoki muddati tugagan");
+    }
+    if (data.sessionToken) saveSessionToken(data.sessionToken);
+    if (Array.isArray(data.activeSessions)) setActiveSessions(data.activeSessions);
+    if (Array.isArray(data.linkedAccounts)) setLinkedAccounts(data.linkedAccounts);
+    setUser(prev => ({ ...prev, ...data.user }));
+    if (data.user.uid) localStorage.setItem('ecohero_session_uid', data.user.uid);
+    if (data.user.isOnboarded) localStorage.setItem('ecohero_onboarded', 'true');
+    await syncBootstrap(data.user.uid, data.user.telegramId);
+    triggerHaptic('success');
+    showNotification(`Telefon raqamingiz bilan yagona hisobga ulandi!`, 'success');
   };
 
   const logoutUser = async () => {
@@ -2606,6 +2808,8 @@ export const EcoProvider: React.FC<{ children: React.ReactNode }> = ({ children 
       uid: freshUid,
     };
     setUser(resetUser);
+    setActiveSessions([]);
+    setLinkedAccounts([]);
     setShopOrders([]);
     await syncBootstrap(freshUid, null);
     showNotification('Tizimdan chiqdingiz', 'info');
@@ -2613,8 +2817,18 @@ export const EcoProvider: React.FC<{ children: React.ReactNode }> = ({ children 
 
   const openOnboardingModal = () => setOnboardingModalOpen(true);
   const closeOnboardingModal = () => setOnboardingModalOpen(false);
-  const openEditProfileModal = () => setEditProfileModalOpen(true);
+  const openEditProfileModal = () => {
+    setProfileSettingsInitialSection('personal');
+    setProfileSettingsOpen(true);
+  };
   const closeEditProfileModal = () => setEditProfileModalOpen(false);
+  const openRoleSwitcher = () => setRoleSwitcherOpen(true);
+  const closeRoleSwitcher = () => setRoleSwitcherOpen(false);
+  const openProfileSettings = (section: 'personal' | 'security' | 'preferences' = 'personal') => {
+    setProfileSettingsInitialSection(section);
+    setProfileSettingsOpen(true);
+  };
+  const closeProfileSettings = () => setProfileSettingsOpen(false);
 
   const completeOnboarding = async (data: {
     fullName: string;
@@ -2687,23 +2901,26 @@ export const EcoProvider: React.FC<{ children: React.ReactNode }> = ({ children 
   };
 
   const updateUserProfile = async (data: Partial<UserProfile>) => {
-    try {
-      const res = await apiFetch('/api/user/profile', {
-        method: 'POST',
-        body: JSON.stringify({ ...data }),
-      });
-      const result = await res.json();
-      if (result.success && result.profile) {
-        setUser(prev => {
-          const updated = { ...prev, ...result.profile };
-          localStorage.setItem('ecohero_user', JSON.stringify(updated));
-          return updated;
-        });
-        await syncBootstrap(result.profile.uid, result.profile.telegramId);
-      }
-    } catch (e) {
-      console.warn('Profile sync error:', e);
+    const res = await apiFetch('/api/user/profile', {
+      method: 'POST',
+      body: JSON.stringify({ ...data }),
+    });
+    const result = await parseApiJson<any>(res);
+    if (!res.ok || !result?.success || !result?.profile) {
+      const errMsg = result?.error || "Ma'lumotlarni saqlashda xatolik yuz berdi";
+      showNotification(errMsg, 'warning');
+      throw new Error(errMsg);
     }
+    setUser(prev => {
+      const updated = { ...prev, ...result.profile };
+      localStorage.setItem('ecohero_user', JSON.stringify(updated));
+      syncUnifiedAccountToFirestore({ user: updated }).catch(() => {});
+      return updated;
+    });
+    if (Array.isArray(result.linkedAccounts)) {
+      setLinkedAccounts(result.linkedAccounts);
+    }
+    await syncBootstrap(result.profile.uid, result.profile.telegramId);
     showNotification("Ma'lumotlar saqlandi", 'success');
   };
 
@@ -5792,6 +6009,22 @@ export const EcoProvider: React.FC<{ children: React.ReactNode }> = ({ children 
         joinWeeklyChallenge,
         claimWeeklyChallenge,
         fetchChampionshipLive,
+        activeSessions,
+        linkedAccounts,
+        rolePermissions,
+        roleSwitcherOpen,
+        openRoleSwitcher,
+        closeRoleSwitcher,
+        profileSettingsOpen,
+        profileSettingsInitialSection,
+        openProfileSettings,
+        closeProfileSettings,
+        fetchActiveSessions,
+        revokeSession,
+        linkGoogleAccount,
+        linkTelegramMiniApp,
+        requestPhoneOtp,
+        verifyPhoneOtp,
         refreshBootstrap: () => syncBootstrap(),
       }}
     >

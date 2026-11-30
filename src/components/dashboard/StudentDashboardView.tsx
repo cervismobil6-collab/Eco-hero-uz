@@ -33,7 +33,7 @@ import heroForestBackdropImg from '../../assets/images/profile_hero_forest_17956
 import leafEmblemImg from '../../assets/images/profile_leaf_emblem_1795605008107.jpg';
 import kabinetEarthSproutImg from '../../assets/images/kabinet_earth_sprout_1795606728116.jpg';
 
-export const StudentDashboardView: React.FC = () => {
+export const StudentDashboardView: React.FC<{ hideHeroCard?: boolean }> = ({ hideHeroCard = false }) => {
   const {
     user,
     schools,
@@ -383,6 +383,7 @@ export const StudentDashboardView: React.FC = () => {
       )}
 
       {/* 1. HERO PROFILE CARD */}
+      {!hideHeroCard && (
       <div className="relative rounded-[26px] border border-emerald-400/25 bg-[#062315] overflow-hidden shadow-[0_16px_40px_rgba(0,0,0,0.45)] p-5">
         <img
           src={heroForestBackdropImg}
@@ -470,6 +471,7 @@ export const StudentDashboardView: React.FC = () => {
           </div>
         </div>
       </div>
+      )}
 
       {/* 2. 3-COLUMN QUICK STATS ROW */}
       <div className="grid grid-cols-3 gap-2.5 sm:gap-3">

@@ -7,16 +7,27 @@
       "properties": {
         "uid": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$", "description": "Foydalanuvchi ID" },
         "fullName": { "type": "string", "minLength": 2, "maxLength": 150, "description": "To'liq ism va familiya" },
+        "username": { "type": "string", "maxLength": 64, "description": "Unikal @username" },
         "email": { "type": "string", "maxLength": 180, "description": "Elektron pochta (PII)" },
+        "phoneNumber": { "type": "string", "maxLength": 40, "description": "Telefon raqami" },
         "profileImage": { "type": "string", "maxLength": 1024, "description": "Profil fotosurati" },
         "role": {
           "type": "string",
           "enum": ["student", "ambassador", "school_admin", "district_coordinator", "regional_coordinator", "moderator", "super_admin", "sponsor"],
-          "description": "Foydalanuvchining joriy roli"
+          "description": "Foydalanuvchining joriy ko'rinish roli"
+        },
+        "activeRole": {
+          "type": "string",
+          "enum": ["student", "ambassador", "school_admin", "district_coordinator", "regional_coordinator", "moderator", "super_admin", "sponsor"],
+          "description": "Faol ishchi rol"
         },
         "approvedRoles": {
           "type": "array",
-          "description": "Tasdiqlangan rollar ro'yxati"
+          "description": "Tasdiqlangan barcha rollar ro'yxati"
+        },
+        "linkedProviders": {
+          "type": "array",
+          "description": "Ulangan kirish usullari (google, telegram, phone, password)"
         },
         "schoolId": { "type": "string", "maxLength": 128, "description": "Biriktirilgan maktab IDsi" },
         "schoolName": { "type": "string", "maxLength": 200, "description": "Maktab nomi" },
@@ -736,6 +747,64 @@
         "updatedAt": { "type": "string", "format": "date-time" }
       },
       "required": ["id", "version", "totalUsers", "totalSchools", "botUsersCount", "usersMap", "schoolsList", "botStartersMap", "updatedByUid", "updatedAt"]
+    },
+    "UserRoleAssignment": {
+      "title": "UserRoleAssignment",
+      "description": "Foydalanuvchining yagona hisobidagi barcha biriktirilgan rollari va faol roli",
+      "type": "object",
+      "properties": {
+        "uid": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "roles": { "type": "array" },
+        "activeRole": { "type": "string", "enum": ["student", "ambassador", "school_admin", "district_coordinator", "regional_coordinator", "moderator", "super_admin", "sponsor"] },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["uid", "roles", "activeRole", "updatedAt"]
+    },
+    "LinkedAccount": {
+      "title": "LinkedAccount",
+      "description": "Yagona UID ga bog'langan Google, Telegram, Telefon yoki Email/Parol provayderi",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string", "minLength": 1, "maxLength": 160, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "uid": { "type": "string", "minLength": 1, "maxLength": 128 },
+        "provider": { "type": "string", "enum": ["google", "telegram", "phone", "password"] },
+        "identifier": { "type": "string", "maxLength": 180 },
+        "displayName": { "type": "string", "maxLength": 150 },
+        "verified": { "type": "boolean" },
+        "linkedAt": { "type": "string", "format": "date-time" },
+        "lastUsedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["id", "uid", "provider", "identifier", "verified", "linkedAt"]
+    },
+    "ActiveSession": {
+      "title": "ActiveSession",
+      "description": "Foydalanuvchining qurilmalararo faol kirish seansi",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "uid": { "type": "string", "minLength": 1, "maxLength": 128 },
+        "deviceName": { "type": "string", "maxLength": 120 },
+        "platform": { "type": "string", "enum": ["android", "telegram", "pwa", "web"] },
+        "loginMethod": { "type": "string", "enum": ["google", "telegram", "phone", "password", "session"] },
+        "ipMasked": { "type": "string", "maxLength": 64 },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "lastActiveAt": { "type": "string", "format": "date-time" },
+        "revoked": { "type": "boolean" }
+      },
+      "required": ["id", "uid", "deviceName", "platform", "loginMethod", "createdAt", "lastActiveAt", "revoked"]
+    },
+    "RolePermission": {
+      "title": "RolePermission",
+      "description": "Har bir rol uchun ruxsatlar va nomlar katalogi",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string", "minLength": 1, "maxLength": 64, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "role": { "type": "string", "enum": ["student", "ambassador", "school_admin", "district_coordinator", "regional_coordinator", "moderator", "super_admin", "sponsor"] },
+        "labelUz": { "type": "string", "maxLength": 80 },
+        "permissions": { "type": "array" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["id", "role", "labelUz", "permissions"]
     }
   },
   "firestore": {
@@ -870,6 +939,22 @@
     "/ultra_backups/{backupId}": {
       "schema": "UltraBackup",
       "description": "Faqat Super Admin uchun yagona xotira bulut zaxira hujjatlari"
+    },
+    "/user_roles/{userId}": {
+      "schema": "UserRoleAssignment",
+      "description": "Yagona hisobga biriktirilgan barcha rollar va faol rol"
+    },
+    "/linked_accounts/{accountId}": {
+      "schema": "LinkedAccount",
+      "description": "Yagona UID ga bog'langan kirish usullari (Google, Telegram, Telefon, Parol)"
+    },
+    "/active_sessions/{sessionId}": {
+      "schema": "ActiveSession",
+      "description": "Qurilmalar bo'yicha faol seanslar tarixi va bekor qilish"
+    },
+    "/role_permissions/{roleId}": {
+      "schema": "RolePermission",
+      "description": "Platforma rollari va ruxsatlar katalogi"
     }
   }
 }
