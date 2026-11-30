@@ -20,9 +20,10 @@ import {
 import { useEco } from '../../context/EcoContext';
 import { UZBEKISTAN_REGIONS, UZBEKISTAN_DISTRICTS } from '../../data/mockData';
 import { MediaCategory, RewardSettings, RosterCoordinatorEntry, UserRole } from '../../types/eco';
+import { CoordinatorChampionshipPanel } from '../championship/CoordinatorChampionshipPanel';
 
 interface SuperAdminModerationViewProps {
-  section: 'applications' | 'media_moderation' | 'problem_workflow' | 'reward_settings' | 'role_management';
+  section: 'applications' | 'media_moderation' | 'problem_workflow' | 'reward_settings' | 'role_management' | 'championship_awards';
 }
 
 const CATEGORY_LABELS: Record<MediaCategory, string> = {
@@ -191,6 +192,10 @@ export const SuperAdminModerationView: React.FC<SuperAdminModerationViewProps> =
       setCreatingCoord(false);
     }
   };
+
+  if (section === 'championship_awards') {
+    return <CoordinatorChampionshipPanel roleScope="super_admin" />;
+  }
 
   if (section === 'applications') {
     const pendingApps = registrationApplications.filter(a => a.status === 'pending' || a.status === 'needs_info');

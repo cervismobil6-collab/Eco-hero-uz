@@ -2,6 +2,7 @@ import React, { useState } from 'react';
 import { Trophy, Crown, Lock, School as SchoolIcon, TrendingUp, Award } from 'lucide-react';
 import { DistrictLeaderboardDetailsResponse, DistrictUserGrowthResponse } from '../../../types/eco';
 import { StudentRatingManagerCard } from '../StudentRatingManagerCard';
+import { CoordinatorChampionshipPanel } from '../../championship/CoordinatorChampionshipPanel';
 
 interface DistrictRatingsSectionProps {
   region: string;
@@ -26,7 +27,7 @@ export const DistrictRatingsSection: React.FC<DistrictRatingsSectionProps> = ({
   lbLoading,
   lbForbidden,
 }) => {
-  const [subTab, setSubTab] = useState<'schools' | 'growth_race' | 'students' | 'coordinators'>('schools');
+  const [subTab, setSubTab] = useState<'championship' | 'schools' | 'growth_race' | 'students' | 'coordinators'>('championship');
   const schoolRatings = districtDetails?.schoolRatings || [];
   const top3Schools = schoolRatings.slice(0, 3);
 
@@ -35,6 +36,7 @@ export const DistrictRatingsSection: React.FC<DistrictRatingsSectionProps> = ({
       {/* Sub-view switcher inside unified ratings section */}
       <div className="p-3 rounded-2xl bg-white dark:bg-[#061812] border border-slate-200 dark:border-emerald-500/20 flex flex-wrap gap-2">
         {[
+          { id: 'championship', label: 'Chempionat & Sardor Taqdirlash', icon: Crown },
           { id: 'schools', label: 'Maktablar TOP-3 & Reyting', icon: SchoolIcon },
           { id: 'growth_race', label: 'Foydalanuvchi Poygasi (TOP-3)', icon: TrendingUp },
           { id: 'students', label: 'O‘quvchilar Oylik Reytingi', icon: Trophy },
@@ -55,6 +57,15 @@ export const DistrictRatingsSection: React.FC<DistrictRatingsSectionProps> = ({
           </button>
         ))}
       </div>
+
+      {/* 0. Anti-Cheat District Championship & School Captain Awards */}
+      {subTab === 'championship' && (
+        <CoordinatorChampionshipPanel
+          roleScope="district_coordinator"
+          region={region}
+          district={district}
+        />
+      )}
 
       {/* 1. District Schools Ranking */}
       {subTab === 'schools' && (

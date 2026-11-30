@@ -805,6 +805,65 @@
         "updatedAt": { "type": "string", "format": "date-time" }
       },
       "required": ["id", "role", "labelUz", "permissions"]
+    },
+    "SchoolActivityStat": {
+      "title": "SchoolActivityStat",
+      "description": "Maktablarning haqiqiy, dublikatsiyasiz (anti-cheat) ekologik faollik ko'rsatkichlari",
+      "type": "object",
+      "properties": {
+        "schoolId": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "schoolName": { "type": "string", "minLength": 2, "maxLength": 200 },
+        "region": { "type": "string", "minLength": 2, "maxLength": 100 },
+        "district": { "type": "string", "minLength": 2, "maxLength": 100 },
+        "loggedInStudentsCount": { "type": "number", "minimum": 0 },
+        "activeUsersCount": { "type": "number", "minimum": 0 },
+        "completedTestsCount": { "type": "number", "minimum": 0 },
+        "totalXp": { "type": "number", "minimum": 0 },
+        "completedMissionsCount": { "type": "number", "minimum": 0 },
+        "verifiedReportsCount": { "type": "number", "minimum": 0 },
+        "ecoEventsCount": { "type": "number", "minimum": 0 },
+        "realScore": { "type": "number", "minimum": 0 },
+        "captainUid": { "type": "string", "maxLength": 128 },
+        "captainName": { "type": "string", "maxLength": 150 },
+        "periodKey": { "type": "string", "maxLength": 32 },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["schoolId", "schoolName", "region", "district", "realScore", "updatedAt"]
+    },
+    "SchoolCaptainAward": {
+      "title": "SchoolCaptainAward",
+      "description": "Maktab sardorlarini taqdirlash takliflari va Super Admin tasdiqlash tarixi",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "stage": { "type": "string", "enum": ["school", "district", "regional", "national"] },
+        "periodKey": { "type": "string", "minLength": 2, "maxLength": 40 },
+        "periodLabel": { "type": "string", "maxLength": 80 },
+        "region": { "type": "string", "minLength": 2, "maxLength": 100 },
+        "district": { "type": "string", "minLength": 2, "maxLength": 100 },
+        "schoolId": { "type": "string", "minLength": 1, "maxLength": 128 },
+        "schoolName": { "type": "string", "minLength": 2, "maxLength": 200 },
+        "rank": { "type": "number", "minimum": 1, "maximum": 10 },
+        "realScore": { "type": "number", "minimum": 0 },
+        "captainUid": { "type": "string", "maxLength": 128 },
+        "captainName": { "type": "string", "minLength": 2, "maxLength": 150 },
+        "prizeTitle": { "type": "string", "minLength": 2, "maxLength": 160 },
+        "bonusCoins": { "type": "number", "minimum": 0 },
+        "bonusXp": { "type": "number", "minimum": 0 },
+        "badgeTitle": { "type": "string", "maxLength": 120 },
+        "promoCode": { "type": "string", "maxLength": 64 },
+        "status": { "type": "string", "enum": ["pending_super_admin", "approved", "rejected"] },
+        "proposedByUid": { "type": "string", "minLength": 1, "maxLength": 128 },
+        "proposedByName": { "type": "string", "maxLength": 150 },
+        "proposedByRole": { "type": "string", "maxLength": 64 },
+        "reviewedByUid": { "type": "string", "maxLength": 128 },
+        "reviewedByName": { "type": "string", "maxLength": 150 },
+        "reviewedAt": { "type": "string", "format": "date-time" },
+        "credited": { "type": "boolean" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["id", "stage", "periodKey", "region", "district", "schoolId", "schoolName", "rank", "captainName", "prizeTitle", "bonusCoins", "status", "proposedByUid", "createdAt"]
     }
   },
   "firestore": {
@@ -955,6 +1014,14 @@
     "/role_permissions/{roleId}": {
       "schema": "RolePermission",
       "description": "Platforma rollari va ruxsatlar katalogi"
+    },
+    "/school_activity_stats/{schoolId}": {
+      "schema": "SchoolActivityStat",
+      "description": "Maktablarning tasdiqlangan real ekologik faollik ko'rsatkichlari"
+    },
+    "/school_captain_awards/{awardId}": {
+      "schema": "SchoolCaptainAward",
+      "description": "Maktab sardorlarini taqdirlash takliflari va Super Admin tasdiqlari"
     }
   }
 }

@@ -17,6 +17,7 @@ import {
   School,
 } from '../../../types/eco';
 import { VoucherVerifierPanel } from '../../shop/VoucherVerifierPanel';
+import { CoordinatorChampionshipPanel } from '../../championship/CoordinatorChampionshipPanel';
 import championshipHeroImg from '../../../assets/images/school_championship_photo_1795843393072.jpg';
 import realisticAvatarImg from '../../../assets/images/profile_avatar_realistic_1795605008121.jpg';
 
@@ -50,7 +51,7 @@ export const RegionalChampionshipSection: React.FC<RegionalChampionshipSectionPr
   onAwardChampionship,
 }) => {
   const [periodType, setPeriodType] = useState<'monthly' | 'yearly'>('monthly');
-  const [activeTab, setActiveTab] = useState<'districts' | 'schools' | 'students' | 'awards'>('districts');
+  const [activeTab, setActiveTab] = useState<'anti_cheat' | 'districts' | 'schools' | 'students' | 'awards'>('anti_cheat');
   const [search, setSearch] = useState('');
   const [awardModalTarget, setAwardModalTarget] = useState<{
     category: 'district' | 'school' | 'student';
@@ -191,6 +192,7 @@ export const RegionalChampionshipSection: React.FC<RegionalChampionshipSectionPr
       <div className="flex flex-col md:flex-row md:items-center justify-between gap-3">
         <div className="flex flex-wrap gap-2">
           {[
+            { id: 'anti_cheat' as const, label: 'Real Chempionat & Sardorlar', icon: Trophy },
             { id: 'districts' as const, label: 'Tumanlar Reytingi', icon: Globe },
             { id: 'schools' as const, label: 'Maktablar Reytingi', icon: Building2 },
             { id: 'students' as const, label: 'O‘quvchilar Reytingi', icon: GraduationCap },
@@ -223,6 +225,14 @@ export const RegionalChampionshipSection: React.FC<RegionalChampionshipSectionPr
           />
         </div>
       </div>
+
+      {/* ANTI-CHEAT REAL REGIONAL CHAMPIONSHIP & SCHOOL CAPTAIN AWARDS */}
+      {activeTab === 'anti_cheat' && (
+        <CoordinatorChampionshipPanel
+          roleScope="regional_coordinator"
+          region={region}
+        />
+      )}
 
       {/* DISTRICTS LEADERBOARD */}
       {activeTab === 'districts' && (

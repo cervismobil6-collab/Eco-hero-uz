@@ -52,6 +52,41 @@ export interface DistrictStudentRatingConfig {
   updatedAt: string;
 }
 
+export interface SchoolCaptainAwardRecord {
+  id: string;
+  stage: 'district' | 'regional' | 'national';
+  periodKey: string;
+  periodLabel: string;
+  region: string;
+  district: string;
+  schoolId: string;
+  schoolName: string;
+  rank: 1 | 2 | 3;
+  realScore: number;
+  captainUid: string;
+  captainName: string;
+  captainEmail?: string;
+  captainTelegramId?: string;
+  prizeTitle: string;
+  bonusCoins: number;
+  bonusXp: number;
+  badgeTitle: string;
+  promoCode: string;
+  note?: string;
+  status: 'pending_super_admin' | 'approved' | 'rejected';
+  proposedByUid: string;
+  proposedByName: string;
+  proposedByRole: string;
+  proposedAt: string;
+  reviewedByUid?: string;
+  reviewedByName?: string;
+  reviewedAt?: string;
+  rejectionReason?: string;
+  credited?: boolean;
+  notifiedCount?: number;
+  lastNotifiedAt?: string;
+}
+
 export interface UnifiedDatabase {
   users: Record<string, any>;
   schools: any[];
@@ -76,6 +111,7 @@ export interface UnifiedDatabase {
   mapLayers?: any[];
   homePosts: any[];
   monthlyAwards: any[];
+  schoolCaptainAwards: SchoolCaptainAwardRecord[];
   ratingConfigs: {
     schoolRatings: Record<string, SchoolStudentRatingConfig>;
     districtStudentRatings: Record<string, DistrictStudentRatingConfig>;
@@ -1317,6 +1353,7 @@ function createDefaultDatabase(): UnifiedDatabase {
     mapLayers: [...SEED_MAP_LAYERS],
     homePosts: [...SEED_HOME_POSTS],
     monthlyAwards: [],
+    schoolCaptainAwards: [],
     ratingConfigs: {
       schoolRatings: {},
       districtStudentRatings: {},
@@ -1827,6 +1864,7 @@ function loadUnifiedDatabase(): { db: UnifiedDatabase; needsSave: boolean } {
           );
         })(),
         monthlyAwards: Array.isArray(parsed.monthlyAwards) ? parsed.monthlyAwards : [],
+        schoolCaptainAwards: Array.isArray(parsed.schoolCaptainAwards) ? parsed.schoolCaptainAwards : [],
         ratingConfigs: {
           schoolRatings:
             parsed.ratingConfigs?.schoolRatings && typeof parsed.ratingConfigs.schoolRatings === 'object'
@@ -3013,6 +3051,7 @@ export function exportCompactBackupSnapshot() {
       ratingConfigs: centralDb.ratingConfigs || { schoolRatings: {}, districtStudentRatings: {} },
       studentMonthlyAwards: centralDb.studentMonthlyAwards || [],
       monthlyAwards: centralDb.monthlyAwards || [],
+      schoolCaptainAwards: centralDb.schoolCaptainAwards || [],
       adRewardClaims: centralDb.adRewardClaims || [],
     }),
   };
@@ -3051,6 +3090,7 @@ export function mergeDatabaseSnapshotNonDestructive(rawSnapshot: any): {
       dailyMissionSubmissions: rawSnapshot.dailyMissionSubmissions,
       dailyMissionCompletions: rawSnapshot.dailyMissionCompletions,
       monthlyAwards: rawSnapshot.monthlyAwards,
+      schoolCaptainAwards: rawSnapshot.schoolCaptainAwards,
       studentMonthlyAwards: rawSnapshot.studentMonthlyAwards,
       adRewardClaims: rawSnapshot.adRewardClaims,
       uidAliases: rawSnapshot.uidAliases,
@@ -3205,6 +3245,7 @@ export function mergeDatabaseSnapshotNonDestructive(rawSnapshot: any): {
       mergeArrayById('dailyMissionSubmissions', extra.dailyMissionSubmissions);
     }
     if (Array.isArray(extra.monthlyAwards)) mergeArrayById('monthlyAwards', extra.monthlyAwards);
+    if (Array.isArray(extra.schoolCaptainAwards)) mergeArrayById('schoolCaptainAwards', extra.schoolCaptainAwards);
     if (Array.isArray(extra.studentMonthlyAwards)) mergeArrayById('studentMonthlyAwards', extra.studentMonthlyAwards);
     if (Array.isArray(extra.adRewardClaims)) mergeArrayById('adRewardClaims', extra.adRewardClaims);
 

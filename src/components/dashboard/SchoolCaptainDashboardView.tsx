@@ -27,6 +27,7 @@ import { useEco } from '../../context/EcoContext';
 import { VoucherVerifierPanel } from '../shop/VoucherVerifierPanel';
 import { EcoTelegramChatPanel } from '../chat/EcoTelegramChatPanel';
 import { StudentRatingManagerCard } from './StudentRatingManagerCard';
+import { CoordinatorChampionshipPanel } from '../championship/CoordinatorChampionshipPanel';
 import { resolveMediaUrl } from '../../utils/api';
 import {
   getProblemCategoryLabel,
@@ -576,8 +577,14 @@ export const SchoolCaptainDashboardView: React.FC = () => {
 
       {sectionTab === 'rating_voucher' && (
         <div className="space-y-4">
-      {/* Real District School Rating & Month-End TOP-3 Tracker */}
-      <div className="p-4 sm:p-5 rounded-2xl bg-white dark:bg-[#061812] border border-slate-200 dark:border-emerald-500/20 space-y-4">
+          <CoordinatorChampionshipPanel
+            roleScope="school_admin"
+            region={mySchool?.region || user.region}
+            district={mySchool?.district || user.district}
+            schoolId={mySchool?.id || user.schoolId}
+          />
+          {/* Real District School Rating & Month-End TOP-3 Tracker */}
+          <div className="p-4 sm:p-5 rounded-2xl bg-white dark:bg-[#061812] border border-slate-200 dark:border-emerald-500/20 space-y-4">
         <div className="flex flex-col md:flex-row md:items-center justify-between gap-3">
           <div>
             <h3 className="text-sm sm:text-base font-extrabold text-slate-900 dark:text-white flex items-center gap-2">

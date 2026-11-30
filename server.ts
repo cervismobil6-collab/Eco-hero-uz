@@ -48,6 +48,7 @@ import {
   createDefaultWeeklyChallenge,
   SchoolStudentRatingConfig,
   DistrictStudentRatingConfig,
+  SchoolCaptainAwardRecord,
   removeDeletedId,
   getPersistentDataDir,
   mergeUserAccounts,
@@ -7208,6 +7209,310 @@ app.post('/api/admin/coins/adjust', requireRoles('super_admin'), (req: Authentic
 // Specific leaderboard routes MUST be declared before parameterized /api/leaderboards/:tier
 app.get('/api/leaderboards/district-details', requireAuth, handleDistrictLeaderboardDetails);
 
+// ==========================================
+// 2. ANTI-CHEAT REAL SCHOOL STATS & ROLE-GATED LEADERBOARDS / CHAMPIONSHIP
+// ==========================================
+
+function normalizeSchoolMatchKey(school: any): string {
+  if (!school) return '';
+  if (school.id) return String(school.id).trim();
+  return `${String(school.region || '').trim().toLowerCase()}__${String(school.district || '').trim().toLowerCase()}__${String(school.name || '').trim().toLowerCase()}`;
+}
+
+function matchUserToSchool(u: any, school: any): boolean {
+  if (!u || !school) return false;
+  if (u.schoolId && school.id && String(u.schoolId).trim() === String(school.id).trim()) return true;
+  const uName = String(u.schoolName || '').trim().toLowerCase();
+  const sName = String(school.name || '').trim().toLowerCase();
+  const uDist = String(u.district || '').trim().toLowerCase();
+  const sDist = String(school.district || '').trim().toLowerCase();
+  const uReg = String(u.region || '').trim().toLowerCase();
+  const sReg = String(school.region || '').trim().toLowerCase();
+  if (sName && uName && uName === sName && (!sDist || !uDist || uDist === sDist)) return true;
+  if (school.number && u.schoolNumber && String(u.schoolNumber).trim() === String(school.number).trim() && sDist && uDist === sDist && (!sReg || !uReg || uReg === sReg)) {
+    return true;
+  }
+  return false;
+}
+
+function computeRealSchoolStatsMap(period?: 'monthly' | 'quarterly' | 'yearly') {
+  const allUsers = Object.values(centralDb.users || {}) as any[];
+  const quizMissionIds = new Set(
+    (centralDb.ecoMissions || [])
+      .filter((m: any) => m && m.type === 'quiz')
+      .map((m: any) => String(m.id))
+  );
+
+  // Deduplicate unique users per UID (exclude banned/spam accounts if flagged)
+  const uniqueUsersByUid = new Map<string, any>();
+  for (const u of allUsers) {
+    if (!u || typeof u !== 'object' || !u.uid) continue;
+    if (u.status === 'banned' || u.status === 'suspended' || u.isDeleted) continue;
+    uniqueUsersByUid.set(String(u.uid), u);
+  }
+
+  // Deduplicated activity sets per user UID
+  const userTestsMap = new Map<string, Set<string>>();
+  const userMissionsMap = new Map<string, Set<string>>();
+  const userVerifiedReportsMap = new Map<string, Set<string>>();
+  const userEcoEventsMap = new Map<string, Set<string>>();
+  const userActiveSet = new Set<string>();
+
+  const ensureSet = (map: Map<string, Set<string>>, uid: string) => {
+    let s = map.get(uid);
+    if (!s) {
+      s = new Set<string>();
+      map.set(uid, s);
+    }
+    return s;
+  };
+
+  // 1) Mission completions (deduplicated per uid + missionId)
+  for (const [uid, mIds] of Object.entries(centralDb.missionCompletions || {}) as [string, any][]) {
+    if (!uid || !Array.isArray(mIds)) continue;
+    for (const mId of mIds) {
+      const cleanMid = String(mId || '').trim();
+      if (!cleanMid) continue;
+      if (quizMissionIds.has(cleanMid)) {
+        ensureSet(userTestsMap, uid).add(`mission_${cleanMid}`);
+      } else {
+        ensureSet(userMissionsMap, uid).add(`mission_${cleanMid}`);
+      }
+      userActiveSet.add(uid);
+    }
+  }
+
+  // 2) Approved mission submissions (deduplicated per uid + missionId)
+  for (const sub of centralDb.missionSubmissions || []) {
+    if (!sub || !sub.userId || String(sub.status || '').toLowerCase() !== 'approved') continue;
+    if (period && !isWithinPeriod(sub.reviewedAt || sub.createdAt, period)) continue;
+    const uid = String(sub.userId);
+    const key = `mission_${String(sub.missionId || sub.id)}`;
+    if (quizMissionIds.has(String(sub.missionId || ''))) {
+      ensureSet(userTestsMap, uid).add(key);
+    } else {
+      ensureSet(userMissionsMap, uid).add(key);
+    }
+    userActiveSet.add(uid);
+  }
+
+  // 3) Daily quiz claims (deduplicated per uid + dateKey)
+  for (const [uid, dateKey] of Object.entries(centralDb.dailyQuizClaims || {}) as [string, any][]) {
+    if (!uid || !dateKey) continue;
+    if (period && !isWithinPeriod(String(dateKey), period)) continue;
+    ensureSet(userTestsMap, uid).add(`daily_quiz_${String(dateKey)}`);
+    userActiveSet.add(uid);
+  }
+
+  // 4) Daily mission completions & approved submissions (deduplicated)
+  for (const [uid, dmIds] of Object.entries(centralDb.dailyMissionCompletions || {}) as [string, any][]) {
+    if (!uid || !Array.isArray(dmIds)) continue;
+    for (const dmId of dmIds) {
+      if (!dmId) continue;
+      ensureSet(userMissionsMap, uid).add(`daily_${String(dmId)}`);
+      userActiveSet.add(uid);
+    }
+  }
+  for (const dsub of centralDb.dailyMissionSubmissions || []) {
+    if (!dsub || !dsub.userId || String(dsub.status || '').toLowerCase() !== 'approved') continue;
+    if (period && !isWithinPeriod(dsub.reviewedAt || dsub.createdAt, period)) continue;
+    ensureSet(userMissionsMap, String(dsub.userId)).add(`daily_${String(dsub.missionId || dsub.id)}`);
+    userActiveSet.add(String(dsub.userId));
+  }
+
+  // 5) Verified / Resolved Eco Reports (deduplicated by report.id; never unapproved/rejected)
+  const schoolVerifiedReportIds = new Map<string, Set<string>>();
+  for (const rep of centralDb.reports || []) {
+    if (!rep || !rep.id) continue;
+    const st = String(rep.status || '');
+    if (!['verified', 'in_progress', 'resolved', 'APPROVED', 'RESOLVED'].includes(st)) continue;
+    if (period && !isWithinPeriod(rep.resolvedAt || rep.updatedAt || rep.createdAt, period)) continue;
+    const rUid = String(rep.reporterUid || '');
+    if (rUid) {
+      ensureSet(userVerifiedReportsMap, rUid).add(String(rep.id));
+      userActiveSet.add(rUid);
+    }
+    if (rep.assignedAmbassadorUid) {
+      userActiveSet.add(String(rep.assignedAmbassadorUid));
+    }
+    const matchedSchool = (centralDb.schools || []).find(
+      (sc) =>
+        (rep.schoolId && sc.id === rep.schoolId) ||
+        (rep.schoolName && String(sc.name || '').toLowerCase() === String(rep.schoolName).toLowerCase())
+    );
+    if (matchedSchool?.id) {
+      ensureSet(schoolVerifiedReportIds, String(matchedSchool.id)).add(String(rep.id));
+    }
+  }
+
+  // 6) Approved eco media & verified eco tasks (eco events / activities)
+  const schoolEcoEventIds = new Map<string, Set<string>>();
+  for (const med of centralDb.mediaSubmissions || []) {
+    if (!med || !med.id || med.status !== 'APPROVED') continue;
+    if (period && !isWithinPeriod(med.moderatedAt || med.createdAt, period)) continue;
+    const mUid = String(med.userId || '');
+    if (mUid) {
+      ensureSet(userEcoEventsMap, mUid).add(`media_${med.id}`);
+      userActiveSet.add(mUid);
+    }
+    const matchedSchool = (centralDb.schools || []).find(
+      (sc) =>
+        (med.schoolId && sc.id === med.schoolId) ||
+        (med.schoolName && String(sc.name || '').toLowerCase() === String(med.schoolName).toLowerCase())
+    );
+    if (matchedSchool?.id) {
+      ensureSet(schoolEcoEventIds, String(matchedSchool.id)).add(`media_${med.id}`);
+    }
+  }
+  for (const task of centralDb.ecoTasks || []) {
+    if (!task || !task.id || task.status !== 'verified') continue;
+    if (period && !isWithinPeriod(task.updatedAt || task.createdAt, period)) continue;
+    const tUid = String(task.assigneeUid || '');
+    if (tUid) {
+      ensureSet(userEcoEventsMap, tUid).add(`task_${task.id}`);
+      userActiveSet.add(tUid);
+    }
+    if (task.schoolId) {
+      ensureSet(schoolEcoEventIds, String(task.schoolId)).add(`task_${task.id}`);
+    }
+  }
+
+  // 7) Verified transactions mark user active + guard against synthetic XP inflation
+  const userVerifiedEarnedCoins = new Map<string, number>();
+  for (const tx of centralDb.transactions || []) {
+    if (!tx || !tx.userId || tx.status === 'rejected') continue;
+    if (tx.type !== 'earn' && tx.type !== 'bonus') continue;
+    const amt = Math.max(0, Number(tx.amount || 0));
+    if (amt <= 0) continue;
+    if (period && !isWithinPeriod(tx.createdAt, period)) continue;
+    const uid = String(tx.userId);
+    userVerifiedEarnedCoins.set(uid, (userVerifiedEarnedCoins.get(uid) || 0) + amt);
+    userActiveSet.add(uid);
+  }
+
+  const schoolMetricsMap = new Map<string, any>();
+
+  for (const s of centralDb.schools || []) {
+    if (!s || !s.id) continue;
+    const schoolUsers: any[] = [];
+    const seenUids = new Set<string>();
+    for (const u of uniqueUsersByUid.values()) {
+      if (seenUids.has(String(u.uid))) continue;
+      if (matchUserToSchool(u, s)) {
+        seenUids.add(String(u.uid));
+        schoolUsers.push(u);
+      }
+    }
+
+    let activeUsersCount = 0;
+    let totalXp = 0;
+    let completedTestsCount = 0;
+    let completedMissionsCount = 0;
+    const schoolRepIds = new Set<string>(schoolVerifiedReportIds.get(String(s.id)) || []);
+    const schoolEvtIds = new Set<string>(schoolEcoEventIds.get(String(s.id)) || []);
+
+    const studentsBreakdown: any[] = [];
+    for (const u of schoolUsers) {
+      const uid = String(u.uid);
+      const tests = userTestsMap.get(uid)?.size || 0;
+      const missions = userMissionsMap.get(uid)?.size || 0;
+      const repSet = userVerifiedReportsMap.get(uid);
+      if (repSet) repSet.forEach((rid) => schoolRepIds.add(rid));
+      const evtSet = userEcoEventsMap.get(uid);
+      if (evtSet) evtSet.forEach((eid) => schoolEvtIds.add(eid));
+
+      const verifiedCoins = userVerifiedEarnedCoins.get(uid) || 0;
+      const rawXp = Number(u.ecoXP || 0);
+      // Ground XP in real activity / earned coins so synthetic XP cannot bloat school score
+      const groundedXp = Math.max(
+        verifiedCoins * 2 + tests * 40 + missions * 60 + (repSet?.size || 0) * 120 + (evtSet?.size || 0) * 80,
+        Math.min(rawXp, Math.max(Number(u.totalCoinsEarned || u.ecoCoins || 0) * 4, 250))
+      );
+
+      const isActive =
+        userActiveSet.has(uid) ||
+        Boolean(u.lastLoginAt || u.lastActiveAt || Number(u.ecoXP || 0) > 0 || Number(u.totalCoinsEarned || 0) > 0);
+      if (isActive) activeUsersCount += 1;
+
+      completedTestsCount += tests;
+      completedMissionsCount += missions;
+      totalXp += period ? verifiedCoins * 2 + tests * 40 + missions * 60 : groundedXp;
+
+      if (u.role === 'student' || u.role === 'ambassador' || u.role === 'school_admin') {
+        studentsBreakdown.push({
+          uid,
+          fullName: String(u.fullName || "O'quvchi"),
+          grade: u.grade || '',
+          role: u.role || 'student',
+          avatarUrl: u.avatarUrl || u.profileImage || '',
+          ecoCoins: Number(u.ecoCoins || 0),
+          ecoXP: groundedXp,
+          completedTestsCount: tests,
+          completedMissionsCount: missions,
+          verifiedReportsCount: repSet?.size || 0,
+          ecoEventsCount: evtSet?.size || 0,
+          isActive,
+        });
+      }
+    }
+
+    studentsBreakdown.sort((a, b) => b.ecoXP - a.ecoXP || b.completedMissionsCount - a.completedMissionsCount);
+
+    const captainUser =
+      (s.captainId && uniqueUsersByUid.get(String(s.captainId))) ||
+      schoolUsers.find(
+        (u) => u.role === 'school_admin' || (Array.isArray(u.approvedRoles) && u.approvedRoles.includes('school_admin'))
+      );
+
+    const loggedInStudentsCount = Math.max(schoolUsers.length, getSchoolLiveStudentCount(s));
+    const verifiedReportsCount = schoolRepIds.size;
+    const ecoEventsCount = schoolEvtIds.size;
+    const treesPlanted = Number(s.treesPlanted || 0);
+    const cleanupsCompleted = Number(s.cleanupsCompleted || 0);
+    const totalCoins = Number(s.totalCoins || 0);
+
+    const realScore =
+      Math.round(totalXp) +
+      verifiedReportsCount * 200 +
+      completedTestsCount * 80 +
+      completedMissionsCount * 100 +
+      ecoEventsCount * 120 +
+      activeUsersCount * 50 +
+      treesPlanted * 15 +
+      cleanupsCompleted * 60;
+
+    schoolMetricsMap.set(String(s.id), {
+      schoolId: String(s.id),
+      schoolName: String(s.name || 'Maktab'),
+      schoolNumber: String(s.number || ''),
+      region: String(s.region || ''),
+      district: String(s.district || ''),
+      captainUid: captainUser?.uid ? String(captainUser.uid) : String(s.captainId || ''),
+      captainName: captainUser?.fullName ? String(captainUser.fullName) : String(s.ambassadorName || 'Maktab Sardori'),
+      captainEmail: captainUser?.email || '',
+      captainTelegramId: captainUser?.telegramId || captainUser?.chatId || '',
+      loggedInStudentsCount,
+      activeUsersCount,
+      completedTestsCount,
+      totalXp: Math.round(totalXp),
+      completedMissionsCount,
+      verifiedReportsCount,
+      ecoEventsCount,
+      treesPlanted,
+      cleanupsCompleted,
+      totalCoins,
+      realScore,
+      logoUrl: s.logoUrl || '',
+      studentsBreakdown,
+    });
+  }
+
+  return schoolMetricsMap;
+}
+
+// Specific leaderboard routes MUST be declared before parameterized /api/leaderboards/:tier
+app.get('/api/leaderboards/district-details', requireAuth, handleDistrictLeaderboardDetails);
+
 // EXCLUSIVE District User-Growth Competition Leaderboard (Visible ONLY to district_coordinator & super_admin)
 app.get(
   '/api/leaderboards/district-user-growth',
@@ -7292,46 +7597,141 @@ app.get(
   }
 );
 
-// Multi-Tier Role-Gated Leaderboards (Verified Activity Only)
+// Multi-Tier Role-Gated Leaderboards (Strict Role + Territory Isolation + Verified Activity Only)
 app.get('/api/leaderboards/:tier', (req: AuthenticatedRequest, res) => {
   try {
     const tier = String(req.params.tier);
     const caller = req.authUser || null;
+    if (!caller) {
+      return res.status(403).json({
+        error: "Reytinglarni ko'rish uchun avval hisobingizga kiring.",
+        code: 'AUTH_REQUIRED_LEADERBOARD',
+      });
+    }
+
     const period = (['monthly', 'quarterly', 'yearly'].includes(String(req.query.period))
       ? String(req.query.period)
       : 'monthly') as 'monthly' | 'quarterly' | 'yearly';
-    const regionFilter = req.query.region ? String(req.query.region) : '';
-    const districtFilter = req.query.district ? String(req.query.district) : '';
+    const scopeParam = String(req.query.scope || '').trim().toLowerCase();
+    let regionFilter = req.query.region ? String(req.query.region).trim() : '';
+    let districtFilter = req.query.district ? String(req.query.district).trim() : '';
+    let schoolFilter = req.query.schoolId ? String(req.query.schoolId).trim() : '';
     const search = req.query.search ? String(req.query.search).toLowerCase() : '';
     const page = Math.max(1, Number(req.query.page) || 1);
     const limit = Math.min(50, Math.max(1, Number(req.query.limit) || 15));
 
-    // STRICT ROLE GATING
-    if (tier === 'ambassador') {
-      if (
-        !caller ||
-        !hasAnyRole(caller, [
-          'ambassador',
-          'school_admin',
-          'district_coordinator',
-          'regional_coordinator',
-          'moderator',
-          'super_admin',
-        ])
-      ) {
-        return res.status(403).json({
-          error: "Eko-Elchilar reytingini faqat tasdiqlangan Eko-Elchilar va vakolatli administratorlar ko'ra oladi.",
-          code: 'FORBIDDEN_LEADERBOARD',
-        });
-      }
-    }
+    const isSuper = checkIsSuperAdmin(caller);
+    const role = String(caller.role || 'student');
+    const callerReg = String(caller.region || '').trim();
+    const callerDist = String(caller.district || '').trim();
+    const callerSchoolId = String(caller.schoolId || '').trim();
+    const callerSchoolName = String(caller.schoolName || '').trim();
 
-    if (tier === 'district_leaders') {
-      if (!caller || !hasAnyRole(caller, ['district_coordinator', 'regional_coordinator', 'super_admin'])) {
-        return res.status(403).json({
-          error: "Tuman koordinatorlari reytingini faqat tuman/viloyat koordinatorlari va Super Admin ko'ra oladi.",
-          code: 'FORBIDDEN_LEADERBOARD',
-        });
+    if (!isSuper) {
+      if (role === 'student') {
+        if (tier !== 'student') {
+          return res.status(403).json({
+            error: "O'quvchi faqat o'z maktabi va o'z tumanidagi o'quvchilar reytingini ko'ra oladi.",
+            code: 'FORBIDDEN_LEADERBOARD',
+          });
+        }
+        if (
+          (regionFilter && regionFilter !== 'all' && callerReg && regionFilter.toLowerCase() !== callerReg.toLowerCase()) ||
+          (districtFilter && districtFilter !== 'all' && callerDist && districtFilter.toLowerCase() !== callerDist.toLowerCase())
+        ) {
+          return res.status(403).json({
+            error: "Boshqa tuman yoki viloyat reytingini ko'rish taqiqlangan.",
+            code: 'FORBIDDEN_TERRITORY',
+          });
+        }
+        regionFilter = callerReg;
+        districtFilter = callerDist;
+        if (scopeParam === 'school') {
+          schoolFilter = callerSchoolId || '__by_name__';
+        }
+      } else if (role === 'ambassador') {
+        if (tier !== 'ambassador') {
+          return res.status(403).json({
+            error: "Eco Elchi faqat o'z tumanidagi Eco Elchilar reytingini ko'ra oladi.",
+            code: 'FORBIDDEN_LEADERBOARD',
+          });
+        }
+        if (
+          (regionFilter && regionFilter !== 'all' && callerReg && regionFilter.toLowerCase() !== callerReg.toLowerCase()) ||
+          (districtFilter && districtFilter !== 'all' && callerDist && districtFilter.toLowerCase() !== callerDist.toLowerCase())
+        ) {
+          return res.status(403).json({
+            error: "Boshqa tuman Eco Elchilar reytingini ko'rish mumkin emas.",
+            code: 'FORBIDDEN_TERRITORY',
+          });
+        }
+        regionFilter = callerReg;
+        districtFilter = callerDist;
+      } else if (role === 'school_admin') {
+        if (!['student', 'school', 'ambassador', 'class', 'classes'].includes(tier)) {
+          return res.status(403).json({
+            error: "Maktab sardori faqat o'z maktabi o'quvchilari va o'z tumanidagi maktablar reytingini ko'ra oladi.",
+            code: 'FORBIDDEN_LEADERBOARD',
+          });
+        }
+        if (
+          (regionFilter && regionFilter !== 'all' && callerReg && regionFilter.toLowerCase() !== callerReg.toLowerCase()) ||
+          (districtFilter && districtFilter !== 'all' && callerDist && districtFilter.toLowerCase() !== callerDist.toLowerCase())
+        ) {
+          return res.status(403).json({
+            error: "Boshqa tuman reytingini ko'rish taqiqlangan.",
+            code: 'FORBIDDEN_TERRITORY',
+          });
+        }
+        regionFilter = callerReg;
+        districtFilter = callerDist;
+        if (tier === 'student' || tier === 'ambassador' || tier === 'class' || tier === 'classes') {
+          schoolFilter = callerSchoolId || '__by_name__';
+        }
+      } else if (role === 'district_coordinator') {
+        if (!['school', 'student', 'ambassador', 'district', 'district_leaders', 'class', 'classes'].includes(tier)) {
+          return res.status(403).json({
+            error: "Tuman koordinatori faqat tuman darajasidagi reytinglarni ko'ra oladi.",
+            code: 'FORBIDDEN_LEADERBOARD',
+          });
+        }
+        if (['school', 'student', 'ambassador', 'class', 'classes'].includes(tier)) {
+          if (
+            (regionFilter && regionFilter !== 'all' && callerReg && regionFilter.toLowerCase() !== callerReg.toLowerCase()) ||
+            (districtFilter && districtFilter !== 'all' && callerDist && districtFilter.toLowerCase() !== callerDist.toLowerCase())
+          ) {
+            return res.status(403).json({
+              error: "Boshqa tuman ma'lumotlarini ko'rish mumkin emas.",
+              code: 'FORBIDDEN_TERRITORY',
+            });
+          }
+          regionFilter = callerReg;
+          districtFilter = callerDist;
+        } else if (callerReg) {
+          regionFilter = callerReg;
+        }
+      } else if (role === 'regional_coordinator') {
+        if (!['district', 'school', 'student', 'ambassador', 'district_leaders', 'class', 'classes'].includes(tier)) {
+          return res.status(403).json({
+            error: "Viloyat koordinatori faqat o'z viloyati reytinglarini ko'ra oladi.",
+            code: 'FORBIDDEN_LEADERBOARD',
+          });
+        }
+        if (regionFilter && regionFilter !== 'all' && callerReg && regionFilter.toLowerCase() !== callerReg.toLowerCase()) {
+          return res.status(403).json({
+            error: "Boshqa viloyat ma'lumotlarini ko'rish mumkin emas.",
+            code: 'FORBIDDEN_TERRITORY',
+          });
+        }
+        regionFilter = callerReg;
+      } else {
+        // moderator / sponsor
+        if (['district_leaders'].includes(tier)) {
+          return res.status(403).json({
+            error: "Ushbu reyting faqat vakolatli koordinatorlar va Super Admin uchun.",
+            code: 'FORBIDDEN_LEADERBOARD',
+          });
+        }
       }
     }
 
@@ -7342,47 +7742,73 @@ app.get('/api/leaderboards/:tier', (req: AuthenticatedRequest, res) => {
     const verifiedReports = centralDb.reports.filter(
       (r) => ['verified', 'in_progress', 'resolved', 'APPROVED', 'RESOLVED'].includes(r.status) && isWithinPeriod(r.createdAt, period)
     );
+    const realStatsMap = computeRealSchoolStatsMap(period);
 
     let items: any[] = [];
 
     if (tier === 'school') {
       recalculateSchoolRanks();
       items = centralDb.schools.map((s) => {
-        const periodMediaCoins = verifiedMedia.filter((m) => m.schoolId === s.id).reduce((sum, m) => sum + (m.awardedCoins || 0), 0);
-        const periodReportCoins = verifiedReports.filter((r) => r.schoolId === s.id).reduce((sum, r) => sum + (r.rewardCoins || 0), 0);
+        const rs = realStatsMap.get(String(s.id));
         return {
           id: s.id,
           name: s.name,
           number: s.number,
           region: s.region,
           district: s.district,
-          points: period === 'yearly' ? (s.totalCoins || 0) : Math.max(s.totalCoins || 0, periodMediaCoins + periodReportCoins),
-          verifiedActivities: verifiedMedia.filter((m) => m.schoolId === s.id).length + verifiedReports.filter((r) => r.schoolId === s.id).length,
+          captainName: rs?.captainName || s.ambassadorName || 'Tayinlanmagan',
+          points: rs ? rs.realScore : Number(s.totalCoins || 0),
+          totalXp: rs?.totalXp || 0,
+          activeUsersCount: rs?.activeUsersCount || 0,
+          completedTestsCount: rs?.completedTestsCount || 0,
+          completedMissionsCount: rs?.completedMissionsCount || 0,
+          verifiedActivities: (rs?.verifiedReportsCount || 0) + (rs?.ecoEventsCount || 0),
           treesPlanted: s.treesPlanted || 0,
-          studentsCount: getSchoolLiveStudentCount(s),
+          studentsCount: rs?.loggedInStudentsCount || getSchoolLiveStudentCount(s),
           status: s.status,
+          isMine: Boolean(callerSchoolId && s.id === callerSchoolId),
         };
       });
     } else if (tier === 'student') {
       items = getAllPublicUsersForRankings()
         .filter((u: any) => u.role === 'student' || u.role === 'ambassador')
+        .filter((u: any) => {
+          if (!schoolFilter || schoolFilter === 'all') return true;
+          if (schoolFilter === '__by_name__') {
+            return callerSchoolName && String(u.schoolName || '').trim().toLowerCase() === callerSchoolName.toLowerCase();
+          }
+          return (
+            String(u.schoolId || '').trim() === schoolFilter ||
+            (callerSchoolName && String(u.schoolName || '').trim().toLowerCase() === callerSchoolName.toLowerCase())
+          );
+        })
         .map((u: any) => {
+          const mediaCount = verifiedMedia.filter((m) => m.userId === u.uid).length;
           const mediaCoins = verifiedMedia.filter((m) => m.userId === u.uid).reduce((s, m) => s + (m.awardedCoins || 0), 0);
+          const compMissions = Array.isArray(centralDb.missionCompletions?.[u.uid]) ? centralDb.missionCompletions[u.uid].length : 0;
+          const earnedXp = Number(u.ecoXP || 0) || Number(u.totalCoinsEarned || u.ecoCoins || 0) * 2;
           return {
             id: u.uid,
+            uid: u.uid,
             name: u.fullName,
+            schoolId: u.schoolId || '',
             schoolName: u.schoolName,
+            grade: u.grade || '',
             region: u.region,
             district: u.district,
+            avatarUrl: u.avatarUrl || '',
+            ecoXP: earnedXp,
             points: (u.totalCoinsEarned || u.ecoCoins || 0) + mediaCoins,
-            verifiedActivities: (u.reportsCount || 0) + verifiedMedia.filter((m) => m.userId === u.uid).length,
+            verifiedActivities: (u.reportsCount || 0) + mediaCount + compMissions,
             badge: u.badge || 'Eko-Lochin',
+            isMe: String(u.uid) === String(caller.uid),
           };
         });
     } else if (tier === 'ambassador') {
       const ambMap = new Map<string, any>();
       for (const a of centralDb.ambassadors || []) {
         if (a.status === 'revoked') continue;
+        if (schoolFilter && schoolFilter !== 'all' && schoolFilter !== '__by_name__' && String(a.schoolId || '') !== schoolFilter) continue;
         ambMap.set(a.id, {
           id: a.id,
           name: a.fullName,
@@ -7394,10 +7820,12 @@ app.get('/api/leaderboards/:tier', (req: AuthenticatedRequest, res) => {
           verifiedActivities: Number(a.verifiedActivitiesCount || 0),
           tasksCompleted: Number(a.tasksCompletedCount || 0),
           status: a.status,
+          isMe: String(a.id) === String(caller.uid),
         });
       }
       for (const u of Object.values(centralDb.users) as any[]) {
         if (u.role === 'ambassador' || (Array.isArray(u.approvedRoles) && u.approvedRoles.includes('ambassador'))) {
+          if (schoolFilter && schoolFilter !== 'all' && schoolFilter !== '__by_name__' && String(u.schoolId || '') !== schoolFilter) continue;
           const cur = ambMap.get(u.uid) || {
             id: u.uid,
             name: u.fullName,
@@ -7409,12 +7837,14 @@ app.get('/api/leaderboards/:tier', (req: AuthenticatedRequest, res) => {
             verifiedActivities: 0,
             tasksCompleted: 0,
             status: 'active',
+            isMe: String(u.uid) === String(caller.uid),
           };
           const mediaSum = verifiedMedia.filter((m) => m.userId === u.uid).reduce((s, m) => s + (m.awardedCoins || 0), 0);
           const taskDone = (centralDb.ecoTasks || []).filter((t) => t.assigneeUid === u.uid && t.status === 'verified').length;
           cur.points = (u.totalCoinsEarned || u.ecoCoins || 0) + mediaSum;
           cur.verifiedActivities = (u.cleanupsCount || 0) + verifiedMedia.filter((m) => m.userId === u.uid).length;
           cur.tasksCompleted = taskDone;
+          cur.isMe = String(u.uid) === String(caller.uid);
           ambMap.set(u.uid, cur);
         }
       }
@@ -7422,6 +7852,7 @@ app.get('/api/leaderboards/:tier', (req: AuthenticatedRequest, res) => {
     } else if (tier === 'district' || tier === 'district_leaders') {
       const distMap = new Map<string, any>();
       for (const s of centralDb.schools) {
+        const rs = realStatsMap.get(String(s.id));
         const key = `${s.region}__${s.district}`;
         const cur = distMap.get(key) || {
           id: key,
@@ -7430,20 +7861,23 @@ app.get('/api/leaderboards/:tier', (req: AuthenticatedRequest, res) => {
           district: s.district,
           schoolsCount: 0,
           studentsCount: 0,
+          activeUsersCount: 0,
+          completedTestsCount: 0,
+          completedMissionsCount: 0,
+          totalXp: 0,
           points: 0,
           resolvedCount: 0,
           coordinatorName: 'Tayinlanmagan',
         };
         cur.schoolsCount += 1;
-        cur.studentsCount += getSchoolLiveStudentCount(s);
-        cur.points += s.totalCoins || 0;
+        cur.studentsCount += rs?.loggedInStudentsCount || getSchoolLiveStudentCount(s);
+        cur.activeUsersCount += rs?.activeUsersCount || 0;
+        cur.completedTestsCount += rs?.completedTestsCount || 0;
+        cur.completedMissionsCount += rs?.completedMissionsCount || 0;
+        cur.totalXp += rs?.totalXp || 0;
+        cur.points += rs ? rs.realScore : Number(s.totalCoins || 0);
+        cur.resolvedCount += rs?.verifiedReportsCount || 0;
         distMap.set(key, cur);
-      }
-      for (const r of verifiedReports) {
-        const key = `${r.region}__${r.district}`;
-        if (distMap.has(key) && (r.status === 'resolved' || r.status === 'RESOLVED')) {
-          distMap.get(key).resolvedCount += 1;
-        }
       }
       for (const u of Object.values(centralDb.users) as any[]) {
         if (u.role === 'district_coordinator') {
@@ -7455,18 +7889,23 @@ app.get('/api/leaderboards/:tier', (req: AuthenticatedRequest, res) => {
     } else if (tier === 'regional') {
       const regMap = new Map<string, any>();
       for (const s of centralDb.schools) {
+        const rs = realStatsMap.get(String(s.id));
         const cur = regMap.get(s.region) || {
           id: s.region,
           name: s.region,
           region: s.region,
           schoolsCount: 0,
           studentsCount: 0,
+          activeUsersCount: 0,
+          totalXp: 0,
           points: 0,
           treesPlanted: 0,
         };
         cur.schoolsCount += 1;
-        cur.studentsCount += getSchoolLiveStudentCount(s);
-        cur.points += s.totalCoins || 0;
+        cur.studentsCount += rs?.loggedInStudentsCount || getSchoolLiveStudentCount(s);
+        cur.activeUsersCount += rs?.activeUsersCount || 0;
+        cur.totalXp += rs?.totalXp || 0;
+        cur.points += rs ? rs.realScore : Number(s.totalCoins || 0);
         cur.treesPlanted += s.treesPlanted || 0;
         regMap.set(s.region, cur);
       }
@@ -7474,13 +7913,12 @@ app.get('/api/leaderboards/:tier', (req: AuthenticatedRequest, res) => {
     } else if (tier === 'class' || tier === 'classes') {
       const classMap = new Map<string, any>();
       const usersList = Object.values(centralDb.users || {}) as any[];
-      const schoolFilter = req.query.schoolId ? String(req.query.schoolId).trim() : '';
       for (const u of usersList) {
         if (!u || typeof u !== 'object') continue;
         const rawGrade = String(u.grade || '').trim().toUpperCase();
         if (!rawGrade) continue;
         const sId = String(u.schoolId || u.schoolName || 'unknown');
-        if (schoolFilter && schoolFilter !== 'all' && sId !== schoolFilter) continue;
+        if (schoolFilter && schoolFilter !== 'all' && schoolFilter !== '__by_name__' && sId !== schoolFilter) continue;
         const key = `${sId}__${rawGrade}`;
         const cur = classMap.get(key) || {
           id: key,
@@ -7531,12 +7969,14 @@ app.get('/api/leaderboards/:tier', (req: AuthenticatedRequest, res) => {
     const ranked = items.map((item, idx) => ({ ...item, rank: idx + 1 }));
     const total = ranked.length;
     const paged = ranked.slice((page - 1) * limit, page * limit);
+    const myRankEntry = ranked.find((r) => r.isMe || r.isMine) || null;
 
     res.json({
       success: true,
       tier,
       period,
       items: paged,
+      myRankEntry,
       total,
       page,
       totalPages: Math.max(1, Math.ceil(total / limit)),
@@ -7546,174 +7986,774 @@ app.get('/api/leaderboards/:tier', (req: AuthenticatedRequest, res) => {
   }
 });
 
-// 3-Stage Live Championship Endpoint (District 1mo / Regional 3mo Top-3 Gated / National 3mo)
-app.get('/api/championship/live', (req: AuthenticatedRequest, res) => {
-  try {
-    const caller = req.authUser || null;
-    const level = (['district', 'regional', 'national'].includes(String(req.query.level))
-      ? String(req.query.level)
-      : 'district') as 'district' | 'regional' | 'national';
-    const entity = req.query.entity === 'students' ? 'students' : 'schools';
-    const regionFilter = req.query.region ? String(req.query.region).trim() : '';
-    const districtFilter = req.query.district ? String(req.query.district).trim() : '';
+// 3-Stage Live Championship Endpoint (Coordinator/Captain/Admin ONLY — Strictly Role & Territory Scoped)
+app.get(
+  '/api/championship/live',
+  requireRoles('school_admin', 'district_coordinator', 'regional_coordinator', 'super_admin'),
+  (req: AuthenticatedRequest, res) => {
+    try {
+      const caller = req.authUser;
+      const isSuper = checkIsSuperAdmin(caller);
+      const role = String(caller.role || '');
+      const callerReg = String(caller.region || '').trim();
+      const callerDist = String(caller.district || '').trim();
 
-    const eligibility = buildChampionshipEligibility(caller);
+      const level = (['district', 'regional', 'national'].includes(String(req.query.level))
+        ? String(req.query.level)
+        : role === 'regional_coordinator'
+        ? 'regional'
+        : 'district') as 'district' | 'regional' | 'national';
+      const entity = req.query.entity === 'students' ? 'students' : 'schools';
+      const reqRegion = req.query.region ? String(req.query.region).trim() : '';
+      const reqDistrict = req.query.district ? String(req.query.district).trim() : '';
 
-    if (level === 'regional' && !eligibility.regionalUnlocked) {
-      return res.json({
+      if (!isSuper) {
+        if (role === 'school_admin') {
+          if (level !== 'district') {
+            return res.status(403).json({
+              error: "Maktab sardori faqat maktab va tuman bosqichi chempionatini ko'ra oladi.",
+              code: 'FORBIDDEN_CHAMPIONSHIP_STAGE',
+            });
+          }
+          if (
+            (reqRegion && reqRegion !== 'all' && callerReg && reqRegion.toLowerCase() !== callerReg.toLowerCase()) ||
+            (reqDistrict && reqDistrict !== 'all' && callerDist && reqDistrict.toLowerCase() !== callerDist.toLowerCase())
+          ) {
+            return res.status(403).json({
+              error: "Faqat o'z maktabingiz va tumaningiz chempionatini ko'ra olasiz.",
+              code: 'FORBIDDEN_TERRITORY',
+            });
+          }
+        } else if (role === 'district_coordinator') {
+          if (level !== 'district') {
+            return res.status(403).json({
+              error: "Tuman koordinatori faqat o'z tumani bosqichini boshqaradi.",
+              code: 'FORBIDDEN_CHAMPIONSHIP_STAGE',
+            });
+          }
+          if (
+            (reqRegion && reqRegion !== 'all' && callerReg && reqRegion.toLowerCase() !== callerReg.toLowerCase()) ||
+            (reqDistrict && reqDistrict !== 'all' && callerDist && reqDistrict.toLowerCase() !== callerDist.toLowerCase())
+          ) {
+            return res.status(403).json({
+              error: "Faqat o'z tumaningiz chempionatini ko'ra olasiz.",
+              code: 'FORBIDDEN_TERRITORY',
+            });
+          }
+        } else if (role === 'regional_coordinator') {
+          if (level === 'national') {
+            return res.status(403).json({
+              error: "Respublika bosqichi faqat Super Admin uchun ochiq.",
+              code: 'FORBIDDEN_CHAMPIONSHIP_STAGE',
+            });
+          }
+          if (reqRegion && reqRegion !== 'all' && callerReg && reqRegion.toLowerCase() !== callerReg.toLowerCase()) {
+            return res.status(403).json({
+              error: "Faqat o'z viloyatingiz chempionatini ko'ra olasiz.",
+              code: 'FORBIDDEN_TERRITORY',
+            });
+          }
+        }
+      }
+
+      const regionFilter = isSuper ? reqRegion : callerReg || reqRegion;
+      const districtFilter =
+        isSuper || role === 'regional_coordinator'
+          ? reqDistrict
+          : level === 'district'
+          ? callerDist || reqDistrict
+          : reqDistrict;
+
+      const eligibility = buildChampionshipEligibility(caller);
+
+      recalculateSchoolRanks();
+      const realStatsMap = computeRealSchoolStatsMap('monthly');
+
+      const matchRegion = (reg?: string) =>
+        !regionFilter || regionFilter === 'all' || String(reg || '').trim().toLowerCase() === regionFilter.toLowerCase();
+      const matchDistrict = (dist?: string) =>
+        !districtFilter || districtFilter === 'all' || String(dist || '').trim().toLowerCase() === districtFilter.toLowerCase();
+
+      const schoolsList = centralDb.schools.filter((s: any) => {
+        if (level === 'district') return matchRegion(s.region) && matchDistrict(s.district);
+        if (level === 'regional') return matchRegion(s.region);
+        return true;
+      });
+
+      const enrichedSchools = schoolsList.map((s: any) => {
+        const rs = realStatsMap.get(String(s.id));
+        return {
+          id: s.id,
+          name: s.name,
+          number: s.number || '',
+          region: s.region || '',
+          district: s.district || '',
+          captainUid: rs?.captainUid || s.captainId || '',
+          captainName: rs?.captainName || s.ambassadorName || 'Tayinlanmagan',
+          studentsCount: rs?.loggedInStudentsCount || getSchoolLiveStudentCount(s),
+          loggedInStudentsCount: rs?.loggedInStudentsCount || getSchoolLiveStudentCount(s),
+          activeUsersCount: rs?.activeUsersCount || 0,
+          completedTestsCount: rs?.completedTestsCount || 0,
+          totalXp: rs?.totalXp || 0,
+          completedMissionsCount: rs?.completedMissionsCount || 0,
+          verifiedReportsCount: rs?.verifiedReportsCount || 0,
+          ecoEventsCount: rs?.ecoEventsCount || 0,
+          treesPlanted: Number(s.treesPlanted || 0),
+          resolvedReports: rs?.verifiedReportsCount || 0,
+          approvedMedia: rs?.ecoEventsCount || 0,
+          totalCoins: Number(s.totalCoins || 0),
+          points: rs?.realScore ?? Number(s.totalCoins || 0),
+          realScore: rs?.realScore ?? Number(s.totalCoins || 0),
+          logoUrl: s.logoUrl || '',
+          isMine: Boolean(caller?.schoolId && caller.schoolId === s.id),
+        };
+      });
+
+      enrichedSchools.sort((a: any, b: any) => b.realScore - a.realScore);
+      const rankedSchools = enrichedSchools.map((s: any, idx: number) => ({
+        ...s,
+        rank: idx + 1,
+        qualified: idx < 3,
+        isTop3: idx < 3,
+      }));
+
+      // Build District aggregation for Stage 3 (Viloyat & Milliy)
+      const districtAggMap = new Map<string, any>();
+      for (const sc of rankedSchools) {
+        const key = `${sc.region}__${sc.district}`;
+        const cur = districtAggMap.get(key) || {
+          id: key,
+          district: sc.district,
+          region: sc.region,
+          schoolsCount: 0,
+          loggedInStudentsCount: 0,
+          activeUsersCount: 0,
+          completedTestsCount: 0,
+          totalXp: 0,
+          completedMissionsCount: 0,
+          verifiedReportsCount: 0,
+          ecoEventsCount: 0,
+          realScore: 0,
+          topSchoolName: sc.name,
+        };
+        cur.schoolsCount += 1;
+        cur.loggedInStudentsCount += sc.loggedInStudentsCount;
+        cur.activeUsersCount += sc.activeUsersCount;
+        cur.completedTestsCount += sc.completedTestsCount;
+        cur.totalXp += sc.totalXp;
+        cur.completedMissionsCount += sc.completedMissionsCount;
+        cur.verifiedReportsCount += sc.verifiedReportsCount;
+        cur.ecoEventsCount += sc.ecoEventsCount;
+        cur.realScore += sc.realScore;
+        districtAggMap.set(key, cur);
+      }
+      const districtsStanding = Array.from(districtAggMap.values())
+        .sort((a, b) => b.realScore - a.realScore)
+        .map((d, idx) => ({
+          ...d,
+          rank: idx + 1,
+          isTop3: idx < 3,
+          isMyDistrict: Boolean(callerDist && d.district.toLowerCase() === callerDist.toLowerCase()),
+        }));
+
+      // Student standings scoped strictly (school_admin only sees own school's students)
+      const allUsers = getAllPublicUsersForRankings() as any[];
+      const studentUsers = allUsers.filter((u: any) => {
+        if (!u || typeof u !== 'object') return false;
+        if (role === 'school_admin' && !isSuper) {
+          return (
+            (caller.schoolId && u.schoolId === caller.schoolId) ||
+            (caller.schoolName && String(u.schoolName || '').toLowerCase() === String(caller.schoolName).toLowerCase())
+          );
+        }
+        if (level === 'district') return matchRegion(u.region) && matchDistrict(u.district);
+        if (level === 'regional') return matchRegion(u.region);
+        return true;
+      });
+
+      const monthStatus = getTashkentMonthStatus();
+      const monthlyStats = computeMonthlyStudentActivityStats(monthStatus);
+      const enrichedStudents = studentUsers.map((u: any) => {
+        const mStat = monthlyStats.get(u.uid);
+        const totalEarned = Number(u.totalCoinsEarned || u.ecoCoins || 0);
+        const monthlyScore = mStat
+          ? mStat.earnedCoins + mStat.reportsCount * 50 + mStat.mediaCount * 40 + mStat.missionsCount * 30
+          : 0;
+        const score =
+          level === 'district' && mStat
+            ? Math.max(monthlyScore, totalEarned)
+            : totalEarned + Number(u.reportsCount || 0) * 100 + Number(u.treesPlanted || 0) * 30;
+        return {
+          uid: u.uid,
+          name: u.fullName || 'Eko-Qahramon',
+          schoolId: u.schoolId || '',
+          schoolName: u.schoolName || 'Maktab',
+          grade: u.grade || '',
+          region: u.region || '',
+          district: u.district || '',
+          avatarUrl: u.avatarUrl || u.profileImage || '',
+          badge: u.badge || 'Eko-Qahramon',
+          totalCoins: Number(u.ecoCoins || 0),
+          ecoXP: Number(u.ecoXP || 0),
+          points: score,
+          treesPlanted: Number(u.treesPlanted || 0),
+          reportsCount: Number(u.reportsCount || 0),
+          isMe: Boolean(caller?.uid && caller.uid === u.uid),
+        };
+      });
+      enrichedStudents.sort((a: any, b: any) => b.points - a.points);
+      const rankedStudents = enrichedStudents.map((st: any, idx: number) => ({
+        ...st,
+        rank: idx + 1,
+        qualified: idx < 3,
+      }));
+
+      // Selected/Own school students breakdown (anti-cheat deduplicated)
+      const targetSchoolId =
+        role === 'school_admin' && !isSuper
+          ? caller.schoolId
+          : req.query.schoolId
+          ? String(req.query.schoolId)
+          : caller.schoolId || rankedSchools[0]?.id;
+      const mySchoolStats = targetSchoolId ? realStatsMap.get(String(targetSchoolId)) : null;
+
+      // Scoped captain awards
+      const allCaptainAwards = (centralDb.schoolCaptainAwards || []).filter((aw: SchoolCaptainAwardRecord) => {
+        if (isSuper) return true;
+        if (role === 'regional_coordinator') return String(aw.region || '').toLowerCase() === callerReg.toLowerCase();
+        if (role === 'district_coordinator') {
+          return (
+            String(aw.region || '').toLowerCase() === callerReg.toLowerCase() &&
+            String(aw.district || '').toLowerCase() === callerDist.toLowerCase()
+          );
+        }
+        return String(aw.schoolId || '') === String(caller.schoolId || '');
+      });
+
+      const recentWinners = [
+        ...allCaptainAwards
+          .filter((a) => a.status === 'approved')
+          .slice(0, 4)
+          .map((a) => ({
+            id: a.id,
+            title: `${a.periodLabel} · ${a.stage === 'district' ? a.district : a.region} (Sardorlar)`,
+            winners: [`${a.rank}. ${a.schoolName} — ${a.captainName}`],
+            awardedAt: a.reviewedAt || a.proposedAt,
+          })),
+        ...(centralDb.monthlyAwards || [])
+          .filter((w: any) => {
+            if (isSuper) return true;
+            if (role === 'regional_coordinator') return String(w.region || '').toLowerCase() === callerReg.toLowerCase();
+            return String(w.district || '').toLowerCase() === callerDist.toLowerCase();
+          })
+          .slice(0, 4)
+          .map((w: any) => ({
+            id: w.id,
+            title: `${w.periodLabel} · ${w.district || w.region}`,
+            winners: (w.topSchools || []).slice(0, 3).map((x: any) => `${x.rank}. ${x.name}`),
+            awardedAt: w.awardedAt,
+          })),
+      ].slice(0, 8);
+
+      res.json({
         success: true,
         level,
         entity,
         serverNow: new Date().toISOString(),
-        locked: true,
-        lockReason: eligibility.reasonUz,
+        locked: false,
         eligibility,
-        schools: [],
-        students: [],
+        schools: rankedSchools.slice(0, 50),
+        districtsStanding: districtsStanding.slice(0, 50),
+        students: rankedStudents.slice(0, 50),
+        mySchoolStudents: mySchoolStats?.studentsBreakdown?.slice(0, 50) || [],
+        mySchoolSummary: mySchoolStats
+          ? {
+              schoolId: mySchoolStats.schoolId,
+              schoolName: mySchoolStats.schoolName,
+              loggedInStudentsCount: mySchoolStats.loggedInStudentsCount,
+              activeUsersCount: mySchoolStats.activeUsersCount,
+              completedTestsCount: mySchoolStats.completedTestsCount,
+              totalXp: mySchoolStats.totalXp,
+              completedMissionsCount: mySchoolStats.completedMissionsCount,
+              verifiedReportsCount: mySchoolStats.verifiedReportsCount,
+              ecoEventsCount: mySchoolStats.ecoEventsCount,
+              realScore: mySchoolStats.realScore,
+              rank: rankedSchools.find((s: any) => s.id === mySchoolStats.schoolId)?.rank || null,
+            }
+          : null,
+        captainAwards: allCaptainAwards,
         totals: {
-          schoolsCount: 0,
-          studentsCount: 0,
+          schoolsCount: rankedSchools.length,
+          studentsCount: rankedStudents.length,
           allPlatformSchools: centralDb.schools.length,
           allPlatformUsers: Object.keys(centralDb.users || {}).length,
         },
-        recentWinners: [],
+        recentWinners,
+      });
+    } catch (err: any) {
+      res.status(500).json({ error: err.message });
+    }
+  }
+);
+
+// ==========================================
+// 2B. SCHOOL CAPTAIN AWARDS (WITH MANDATORY SUPER ADMIN APPROVAL)
+// ==========================================
+
+function resolveSchoolCaptainUser(schoolId: string) {
+  const school = (centralDb.schools || []).find((s: any) => String(s.id) === String(schoolId));
+  if (!school) return { school: null, captain: null };
+  const allUsers = Object.values(centralDb.users || {}) as any[];
+  const captain =
+    (school.captainId && centralDb.users?.[school.captainId]) ||
+    allUsers.find(
+      (u) =>
+        (u.role === 'school_admin' || (Array.isArray(u.approvedRoles) && u.approvedRoles.includes('school_admin'))) &&
+        matchUserToSchool(u, school)
+    ) ||
+    null;
+  return { school, captain };
+}
+
+function finalizeCaptainAwardCredit(award: SchoolCaptainAwardRecord, reviewer: { uid: string; fullName: string }) {
+  if (award.credited) return;
+  const nowIso = new Date().toISOString();
+  award.status = 'approved';
+  award.reviewedByUid = reviewer.uid;
+  award.reviewedByName = reviewer.fullName;
+  award.reviewedAt = nowIso;
+  award.credited = true;
+
+  const school = (centralDb.schools || []).find((s: any) => String(s.id) === String(award.schoolId));
+  if (school && award.bonusCoins > 0) {
+    school.totalCoins = Number(school.totalCoins || 0) + Number(award.bonusCoins || 0);
+  }
+
+  const captain = award.captainUid ? centralDb.users?.[award.captainUid] : null;
+  if (captain) {
+    if (award.bonusCoins > 0) {
+      captain.ecoCoins = Number(captain.ecoCoins || 0) + Number(award.bonusCoins || 0);
+      captain.totalCoinsEarned = Number(captain.totalCoinsEarned || 0) + Number(award.bonusCoins || 0);
+      recordTransaction({
+        userId: captain.uid,
+        amount: award.bonusCoins,
+        type: 'bonus',
+        status: 'approved',
+        reason: `Maktab Sardori Taqdirlovi (${award.rank}-o'rin · ${award.promoCode})`,
       });
     }
+    if (award.bonusXp > 0) {
+      captain.ecoXP = Number(captain.ecoXP || 0) + Number(award.bonusXp || 0);
+      captain.level = calculateLevelFromXp(captain.ecoXP);
+    }
+    if (award.badgeTitle) {
+      captain.badge = award.badgeTitle;
+    }
 
-    recalculateSchoolRanks();
-    const resolvedReports = (centralDb.reports || []).filter((r: any) =>
-      ['resolved', 'RESOLVED', 'verified'].includes(String(r.status || ''))
-    );
-    const approvedMedia = (centralDb.mediaSubmissions || []).filter((m: any) => m.status === 'APPROVED');
-    const allUsers = getAllPublicUsersForRankings() as any[];
-
-    const matchRegion = (reg?: string) =>
-      !regionFilter || regionFilter === 'all' || String(reg || '').trim().toLowerCase() === regionFilter.toLowerCase();
-    const matchDistrict = (dist?: string) =>
-      !districtFilter || districtFilter === 'all' || String(dist || '').trim().toLowerCase() === districtFilter.toLowerCase();
-
-    // When regional stage is open, show top-3 district qualifiers per district (or all active in region if none marked yet)
-    let schoolsList = centralDb.schools.filter((s: any) => {
-      if (level === 'district') return matchRegion(s.region) && matchDistrict(s.district);
-      if (level === 'regional') return matchRegion(s.region);
-      return true;
+    centralDb.notifications.unshift({
+      id: `notif_${Date.now()}_${Math.random().toString(36).slice(2, 6)}`,
+      userId: captain.uid,
+      title: `🏆 Maktab Sardori Taqdirlovi — ${award.rank}-o'rin!`,
+      message: `Tabriklaymiz! "${award.schoolName}" ${award.periodLabel} chempionatida ${award.rank}-o'rinni egalladi. Mukofot: ${award.prizeTitle} (+${award.bonusCoins} EcoCoin, +${award.bonusXp} XP). Promokod: ${award.promoCode}`,
+      type: 'award',
+      read: false,
+      createdAt: nowIso,
     });
 
-    const enrichedSchools = schoolsList.map((s: any) => {
-      const resCount = resolvedReports.filter((r: any) => r.schoolId === s.id || r.schoolName === s.name).length;
-      const medCount = approvedMedia.filter((m: any) => m.schoolId === s.id || m.schoolName === s.name).length;
-      const studentsCount = getSchoolLiveStudentCount(s);
-      const points =
-        Number(s.totalCoins || 0) +
-        resCount * 150 +
-        medCount * 100 +
-        Number(s.treesPlanted || 0) * 15 +
-        Number(s.cleanupsCompleted || 0) * 80;
-      return {
-        id: s.id,
-        name: s.name,
-        number: s.number || '',
-        region: s.region || '',
-        district: s.district || '',
-        studentsCount,
-        treesPlanted: Number(s.treesPlanted || 0),
-        resolvedReports: resCount,
-        approvedMedia: medCount,
-        totalCoins: Number(s.totalCoins || 0),
-        points,
-        logoUrl: s.logoUrl || '',
-        isMine: Boolean(caller?.schoolId && caller.schoolId === s.id),
-      };
+    centralDb.shopOrders.unshift({
+      id: `ord_cap_aw_${Date.now()}_${Math.random().toString(36).slice(2, 6)}`,
+      orderType: 'monthly_award',
+      awardTier: 'school_captain',
+      rank: award.rank,
+      periodKey: award.periodKey,
+      userId: captain.uid,
+      userName: captain.fullName || award.captainName,
+      userEmail: captain.email || '',
+      schoolId: award.schoolId,
+      schoolName: award.schoolName,
+      district: award.district,
+      region: award.region,
+      itemId: `award_captain_rank_${award.rank}`,
+      itemTitle: `${award.periodLabel} · ${award.prizeTitle}`,
+      itemImageUrl: '/assets/schools/eco_courtyard.jpg',
+      priceCoins: 0,
+      voucherCode: award.promoCode,
+      qrToken: crypto.randomUUID(),
+      status: 'approved',
+      approvedAt: nowIso,
+      createdAt: nowIso,
+      sponsorName: 'EcoHero Super Admin',
+      verifiedBySchoolAdmin: true,
     });
 
-    enrichedSchools.sort((a: any, b: any) => b.points - a.points);
-    const rankedSchools = enrichedSchools.map((s: any, idx: number) => ({
-      ...s,
-      rank: idx + 1,
-      qualified: idx < 3,
-    }));
-
-    const studentUsers = allUsers.filter((u: any) => {
-      if (!u || typeof u !== 'object') return false;
-      if (level === 'district') return matchRegion(u.region) && matchDistrict(u.district);
-      if (level === 'regional') return matchRegion(u.region);
-      return true;
-    });
-
-    const monthStatus = getTashkentMonthStatus();
-    const monthlyStats = computeMonthlyStudentActivityStats(monthStatus);
-
-    const enrichedStudents = studentUsers.map((u: any) => {
-      const mStat = monthlyStats.get(u.uid);
-      const totalEarned = Number(u.totalCoinsEarned || u.ecoCoins || 0);
-      const monthlyScore = mStat
-        ? mStat.earnedCoins + mStat.reportsCount * 50 + mStat.mediaCount * 40 + mStat.missionsCount * 30
-        : 0;
-      const score =
-        level === 'district' && mStat
-          ? Math.max(monthlyScore, totalEarned)
-          : totalEarned + Number(u.reportsCount || 0) * 100 + Number(u.treesPlanted || 0) * 30;
-      return {
-        uid: u.uid,
-        name: u.fullName || 'Eko-Qahramon',
-        schoolId: u.schoolId || '',
-        schoolName: u.schoolName || 'Maktab',
-        grade: u.grade || '',
-        region: u.region || '',
-        district: u.district || '',
-        avatarUrl: u.avatarUrl || u.profileImage || '',
-        badge: u.badge || 'Eko-Qahramon',
-        totalCoins: Number(u.ecoCoins || 0),
-        points: score,
-        treesPlanted: Number(u.treesPlanted || 0),
-        reportsCount: Number(u.reportsCount || 0),
-        isMe: Boolean(caller?.uid && caller.uid === u.uid),
-      };
-    });
-
-    enrichedStudents.sort((a: any, b: any) => b.points - a.points);
-    const rankedStudents = enrichedStudents.map((st: any, idx: number) => ({
-      ...st,
-      rank: idx + 1,
-      qualified: idx < 3,
-    }));
-
-    const recentWinners = [
-      ...(centralDb.studentMonthlyAwards || []).slice(0, 4).map((w: any) => ({
-        id: w.id,
-        title: `${w.periodLabel} · ${w.district || w.region}`,
-        winners: (w.winners || []).slice(0, 3).map((x: any) => `${x.rank}. ${x.fullName}`),
-        awardedAt: w.awardedAt,
-      })),
-      ...(centralDb.monthlyAwards || []).slice(0, 4).map((w: any) => ({
-        id: w.id,
-        title: `${w.periodLabel} · ${w.district} (Maktablar)`,
-        winners: (w.topSchools || []).slice(0, 3).map((x: any) => `${x.rank}. ${x.name}`),
-        awardedAt: w.awardedAt,
-      })),
-    ].slice(0, 6);
-
-    res.json({
-      success: true,
-      level,
-      entity,
-      serverNow: new Date().toISOString(),
-      locked: false,
-      eligibility,
-      schools: rankedSchools.slice(0, 50),
-      students: rankedStudents.slice(0, 50),
-      totals: {
-        schoolsCount: rankedSchools.length,
-        studentsCount: rankedStudents.length,
-        allPlatformSchools: centralDb.schools.length,
-        allPlatformUsers: Object.keys(centralDb.users || {}).length,
-      },
-      recentWinners,
-    });
-  } catch (err: any) {
-    res.status(500).json({ error: err.message });
+    const tgTarget = captain.telegramId || captain.chatId || award.captainTelegramId;
+    if (tgTarget) {
+      sendTelegramMessage(
+        tgTarget,
+        `🏆 <b>TABRIKLAYMIZ, MAKTAB SARDORI!</b>\n\n` +
+          `<b>${award.schoolName}</b> (${award.district}) chempionatda <b>${award.rank}-o'rin</b>ni egalladi!\n` +
+          `🎁 <b>Mukofot:</b> ${award.prizeTitle}\n` +
+          `🏅 <b>Nishon:</b> ${award.badgeTitle}\n` +
+          `🎟 <b>Promokod:</b> <code>${award.promoCode}</code>\n` +
+          `💰 <b>Bonus:</b> +${award.bonusCoins} EcoCoin · +${award.bonusXp} XP\n\n` +
+          `Super Admin tomonidan tasdiqlandi!`
+      ).catch(() => {});
+    }
   }
-});
+}
+
+app.get(
+  '/api/championship/captain-awards',
+  requireRoles('school_admin', 'district_coordinator', 'regional_coordinator', 'super_admin'),
+  (req: AuthenticatedRequest, res) => {
+    try {
+      const caller = req.authUser;
+      const isSuper = checkIsSuperAdmin(caller);
+      const role = String(caller.role || '');
+      const callerReg = String(caller.region || '').trim().toLowerCase();
+      const callerDist = String(caller.district || '').trim().toLowerCase();
+      const callerSchool = String(caller.schoolId || '').trim();
+
+      if (!Array.isArray(centralDb.schoolCaptainAwards)) {
+        centralDb.schoolCaptainAwards = [];
+      }
+
+      const scoped = centralDb.schoolCaptainAwards.filter((aw) => {
+        if (isSuper) return true;
+        if (role === 'regional_coordinator') return String(aw.region || '').trim().toLowerCase() === callerReg;
+        if (role === 'district_coordinator') {
+          return (
+            String(aw.region || '').trim().toLowerCase() === callerReg &&
+            String(aw.district || '').trim().toLowerCase() === callerDist
+          );
+        }
+        return String(aw.schoolId || '').trim() === callerSchool;
+      });
+
+      res.json({ success: true, awards: scoped });
+    } catch (err: any) {
+      res.status(500).json({ error: err.message });
+    }
+  }
+);
+
+app.post(
+  '/api/championship/captain-awards/propose',
+  requireRoles('district_coordinator', 'regional_coordinator', 'super_admin'),
+  (req: AuthenticatedRequest, res) => {
+    try {
+      const caller = req.authUser;
+      const isSuper = checkIsSuperAdmin(caller);
+      const role = String(caller.role || '');
+      const {
+        stage = 'district',
+        schoolId,
+        rank,
+        prizeTitle,
+        bonusCoins,
+        bonusXp,
+        badgeTitle,
+        note,
+      } = req.body || {};
+
+      const cleanStage = (['district', 'regional', 'national'].includes(String(stage))
+        ? String(stage)
+        : 'district') as 'district' | 'regional' | 'national';
+
+      if (!isSuper && role === 'district_coordinator' && cleanStage !== 'district') {
+        return res.status(403).json({ error: "Tuman koordinatori faqat tuman bosqichi g'oliblari uchun taklif yubora oladi." });
+      }
+      if (!isSuper && role === 'regional_coordinator' && cleanStage === 'national') {
+        return res.status(403).json({ error: "Respublika bosqichi taklifi faqat Super Admin vakolatida." });
+      }
+      if (!schoolId) {
+        return res.status(400).json({ error: 'Maktab ID kiritilishi shart.' });
+      }
+
+      const { school, captain } = resolveSchoolCaptainUser(String(schoolId));
+      if (!school) {
+        return res.status(404).json({ error: 'Maktab topilmadi.' });
+      }
+
+      if (!isSuper) {
+        if (role === 'district_coordinator') {
+          if (
+            String(school.district || '').trim().toLowerCase() !== String(caller.district || '').trim().toLowerCase() ||
+            String(school.region || '').trim().toLowerCase() !== String(caller.region || '').trim().toLowerCase()
+          ) {
+            return res.status(403).json({ error: "Faqat o'z tumaningiz maktab sardorini taqdirlashga taklif qila olasiz." });
+          }
+        } else if (role === 'regional_coordinator') {
+          if (String(school.region || '').trim().toLowerCase() !== String(caller.region || '').trim().toLowerCase()) {
+            return res.status(403).json({ error: "Faqat o'z viloyatingiz maktab sardorini taqdirlashga taklif qila olasiz." });
+          }
+        }
+      }
+
+      const realStatsMap = computeRealSchoolStatsMap('monthly');
+      const scopeSchools = Array.from(realStatsMap.values())
+        .filter((m) => {
+          if (cleanStage === 'district') {
+            return (
+              String(m.region || '').toLowerCase() === String(school.region || '').toLowerCase() &&
+              String(m.district || '').toLowerCase() === String(school.district || '').toLowerCase()
+            );
+          }
+          if (cleanStage === 'regional') {
+            return String(m.region || '').toLowerCase() === String(school.region || '').toLowerCase();
+          }
+          return true;
+        })
+        .sort((a, b) => b.realScore - a.realScore);
+
+      const computedRankIdx = scopeSchools.findIndex((m) => String(m.schoolId) === String(school.id));
+      const actualRank = computedRankIdx >= 0 ? computedRankIdx + 1 : Number(rank) || 1;
+      if (actualRank > 3 && !isSuper) {
+        return res.status(400).json({
+          error: `Faqat haqiqiy TOP-3 o'rinni olgan maktab sardori taqdirlashga tavsiya qilinadi (hozirgi o'rni: #${actualRank}).`,
+        });
+      }
+
+      const boundedRank = (Math.min(3, Math.max(1, Number(rank) || actualRank)) as 1 | 2 | 3);
+      const schoolMetric = scopeSchools[computedRankIdx] || realStatsMap.get(String(school.id));
+      const monthStatus = getTashkentMonthStatus();
+      if (!Array.isArray(centralDb.schoolCaptainAwards)) {
+        centralDb.schoolCaptainAwards = [];
+      }
+
+      const duplicate = centralDb.schoolCaptainAwards.find(
+        (aw) =>
+          aw.periodKey === monthStatus.periodKey &&
+          aw.stage === cleanStage &&
+          String(aw.schoolId) === String(school.id) &&
+          aw.status !== 'rejected'
+      );
+      if (duplicate) {
+        return res.status(409).json({
+          error: `Ushbu maktab sardori (${school.name}) joriy davr uchun allaqachon taqdirlash ro'yxatiga kiritilgan (${duplicate.status}).`,
+        });
+      }
+
+      const defaultCoins = boundedRank === 1 ? 1000 : boundedRank === 2 ? 700 : 500;
+      const defaultXp = boundedRank === 1 ? 1500 : boundedRank === 2 ? 1000 : 700;
+      const nowIso = new Date().toISOString();
+      const promoCode = `ECO-SRD-${monthStatus.yymm}-${boundedRank}-${crypto.randomBytes(2).toString('hex').toUpperCase()}`;
+
+      const record: SchoolCaptainAwardRecord = {
+        id: `cap_aw_${Date.now()}_${Math.random().toString(36).slice(2, 6)}`,
+        stage: cleanStage,
+        periodKey: monthStatus.periodKey,
+        periodLabel: monthStatus.periodLabel,
+        region: String(school.region || caller.region || ''),
+        district: String(school.district || caller.district || ''),
+        schoolId: String(school.id),
+        schoolName: String(school.name || ''),
+        rank: boundedRank,
+        realScore: Number(schoolMetric?.realScore || 0),
+        captainUid: captain?.uid ? String(captain.uid) : String(school.captainId || ''),
+        captainName: captain?.fullName ? String(captain.fullName) : String(school.ambassadorName || 'Maktab Sardori'),
+        captainEmail: captain?.email || '',
+        captainTelegramId: captain?.telegramId || captain?.chatId || '',
+        prizeTitle:
+          typeof prizeTitle === 'string' && prizeTitle.trim()
+            ? prizeTitle.trim().slice(0, 140)
+            : `${boundedRank}-o'rin · Eng Faol Maktab Sardori Mukofoti`,
+        bonusCoins: Math.max(0, Math.min(20000, Math.round(Number(bonusCoins ?? defaultCoins) || defaultCoins))),
+        bonusXp: Math.max(0, Math.min(30000, Math.round(Number(bonusXp ?? defaultXp) || defaultXp))),
+        badgeTitle:
+          typeof badgeTitle === 'string' && badgeTitle.trim()
+            ? badgeTitle.trim().slice(0, 80)
+            : boundedRank === 1
+            ? 'Oltin Maktab Sardori'
+            : boundedRank === 2
+            ? 'Kumush Maktab Sardori'
+            : 'Bronza Maktab Sardori',
+        promoCode,
+        note: typeof note === 'string' ? note.trim().slice(0, 400) : '',
+        status: isSuper ? 'approved' : 'pending_super_admin',
+        proposedByUid: caller.uid,
+        proposedByName: caller.fullName,
+        proposedByRole: caller.role,
+        proposedAt: nowIso,
+        credited: false,
+        notifiedCount: 0,
+      };
+
+      if (isSuper) {
+        finalizeCaptainAwardCredit(record, { uid: caller.uid, fullName: caller.fullName });
+      } else {
+        // Notify Super Admins about pending approval
+        for (const u of Object.values(centralDb.users || {}) as any[]) {
+          if (checkIsSuperAdmin(u)) {
+            centralDb.notifications.unshift({
+              id: `notif_${Date.now()}_${Math.random().toString(36).slice(2, 6)}`,
+              userId: u.uid,
+              title: `🏅 Sardor taqdirlash taklifi (${record.rank}-o'rin)`,
+              message: `${caller.fullName} (${caller.role}) "${record.schoolName}" sardori ${record.captainName} uchun mukofot taklif qildi. Super Admin tasdiqlashi kutilmoqda.`,
+              type: 'approval_required',
+              read: false,
+              createdAt: nowIso,
+            });
+          }
+        }
+      }
+
+      centralDb.schoolCaptainAwards.unshift(record);
+      recalculateSchoolRanks();
+      saveCentralDb();
+      broadcastRealtimeEvent('db:updated', { scope: 'captain_awards' });
+      addAuditLog({
+        actorUid: caller.uid,
+        actorName: caller.fullName,
+        actorRole: caller.role,
+        action: isSuper ? 'captain_award_approved_direct' : 'captain_award_proposed',
+        targetCollection: 'school_captain_awards',
+        targetId: record.id,
+        details: {
+          schoolId: record.schoolId,
+          schoolName: record.schoolName,
+          rank: record.rank,
+          status: record.status,
+          bonusCoins: record.bonusCoins,
+        },
+      });
+
+      res.json({ success: true, award: record });
+    } catch (err: any) {
+      res.status(500).json({ error: err.message });
+    }
+  }
+);
+
+app.post(
+  '/api/championship/captain-awards/:id/review',
+  requireRoles('super_admin'),
+  (req: AuthenticatedRequest, res) => {
+    try {
+      const caller = req.authUser;
+      const awardId = String(req.params.id || '').trim();
+      const { action, rejectionReason, bonusCoins, bonusXp, prizeTitle } = req.body || {};
+
+      if (!['approve', 'reject'].includes(String(action))) {
+        return res.status(400).json({ error: "Noto'g'ri amal (approve yoki reject)." });
+      }
+      const award = (centralDb.schoolCaptainAwards || []).find((a) => a.id === awardId);
+      if (!award) {
+        return res.status(404).json({ error: 'Taqdirlash taklifi topilmadi.' });
+      }
+      if (award.status !== 'pending_super_admin') {
+        return res.status(409).json({
+          error: `Ushbu taqdirlash allaqachon ko'rib chiqilgan (${award.status}). Qayta tasdiqlash mumkin emas.`,
+        });
+      }
+
+      const nowIso = new Date().toISOString();
+      if (action === 'approve') {
+        if (bonusCoins !== undefined) {
+          award.bonusCoins = Math.max(0, Math.min(20000, Math.round(Number(bonusCoins) || 0)));
+        }
+        if (bonusXp !== undefined) {
+          award.bonusXp = Math.max(0, Math.min(30000, Math.round(Number(bonusXp) || 0)));
+        }
+        if (typeof prizeTitle === 'string' && prizeTitle.trim()) {
+          award.prizeTitle = prizeTitle.trim().slice(0, 140);
+        }
+        finalizeCaptainAwardCredit(award, { uid: caller.uid, fullName: caller.fullName });
+      } else {
+        award.status = 'rejected';
+        award.reviewedByUid = caller.uid;
+        award.reviewedByName = caller.fullName;
+        award.reviewedAt = nowIso;
+        award.rejectionReason = typeof rejectionReason === 'string' ? rejectionReason.trim().slice(0, 300) : 'Super Admin tomonidan rad etildi';
+        if (award.proposedByUid) {
+          centralDb.notifications.unshift({
+            id: `notif_${Date.now()}_${Math.random().toString(36).slice(2, 6)}`,
+            userId: award.proposedByUid,
+            title: `Taqdirlash taklifi rad etildi`,
+            message: `"${award.schoolName}" (${award.captainName}) uchun taqdirlash taklifi rad etildi: ${award.rejectionReason}`,
+            type: 'warning',
+            read: false,
+            createdAt: nowIso,
+          });
+        }
+      }
+
+      recalculateSchoolRanks();
+      saveCentralDb();
+      broadcastRealtimeEvent('db:updated', { scope: 'captain_awards' });
+      addAuditLog({
+        actorUid: caller.uid,
+        actorName: caller.fullName,
+        actorRole: caller.role,
+        action: action === 'approve' ? 'captain_award_approved' : 'captain_award_rejected',
+        targetCollection: 'school_captain_awards',
+        targetId: award.id,
+        details: { schoolName: award.schoolName, captainUid: award.captainUid, status: award.status },
+      });
+
+      res.json({ success: true, award });
+    } catch (err: any) {
+      res.status(500).json({ error: err.message });
+    }
+  }
+);
+
+app.post(
+  '/api/championship/captain-awards/:id/notify',
+  requireRoles('district_coordinator', 'regional_coordinator', 'super_admin'),
+  (req: AuthenticatedRequest, res) => {
+    try {
+      const caller = req.authUser;
+      const isSuper = checkIsSuperAdmin(caller);
+      const role = String(caller.role || '');
+      const award = (centralDb.schoolCaptainAwards || []).find((a) => a.id === String(req.params.id));
+      if (!award) {
+        return res.status(404).json({ error: 'Taqdirlash yozuvi topilmadi.' });
+      }
+      if (!isSuper) {
+        if (role === 'district_coordinator' && String(award.district).toLowerCase() !== String(caller.district || '').toLowerCase()) {
+          return res.status(403).json({ error: "Boshqa tuman sardoriga xabar yuborish taqiqlangan." });
+        }
+        if (role === 'regional_coordinator' && String(award.region).toLowerCase() !== String(caller.region || '').toLowerCase()) {
+          return res.status(403).json({ error: "Boshqa viloyat sardoriga xabar yuborish taqiqlangan." });
+        }
+      }
+
+      const nowIso = new Date().toISOString();
+      const customMessage =
+        typeof req.body?.message === 'string' && req.body.message.trim()
+          ? req.body.message.trim().slice(0, 350)
+          : `Tabriklaymiz! "${award.schoolName}" ${award.periodLabel} chempionatida ${award.rank}-o'rin g'olibi bo'ldi. ${award.status === 'approved' ? `Promokod: ${award.promoCode}` : 'Super Admin tasdiqlashi kutilmoqda.'}`;
+
+      let sentCount = 0;
+      if (award.captainUid && centralDb.users?.[award.captainUid]) {
+        const cap = centralDb.users[award.captainUid];
+        centralDb.notifications.unshift({
+          id: `notif_${Date.now()}_${Math.random().toString(36).slice(2, 6)}`,
+          userId: cap.uid,
+          title: `📣 G'olib Maktab Sardori E'loni (#${award.rank})`,
+          message: customMessage,
+          type: 'award',
+          read: false,
+          createdAt: nowIso,
+        });
+        sentCount += 1;
+        const tg = cap.telegramId || cap.chatId || award.captainTelegramId;
+        if (tg) {
+          sendTelegramMessage(tg, `🏅 <b>${award.schoolName} (#${award.rank})</b>\n${customMessage}`).catch(() => {});
+        }
+      }
+
+      award.notifiedCount = Number(award.notifiedCount || 0) + 1;
+      award.lastNotifiedAt = nowIso;
+      saveCentralDb();
+      broadcastRealtimeEvent('db:updated', { scope: 'captain_awards' });
+      res.json({ success: true, award, sentCount });
+    } catch (err: any) {
+      res.status(500).json({ error: err.message });
+    }
+  }
+);
 
 // Real-Time District Schools & Ambassadors Leaderboard (Monthly + Overall, Verified Activity Only)
 function computeDistrictLeaderboardDetails(params: {
@@ -7968,13 +9008,38 @@ function computeDistrictLeaderboardDetails(params: {
 function handleDistrictLeaderboardDetails(req: AuthenticatedRequest, res: any) {
   try {
     const caller = req.authUser;
-    const allowOverride = checkIsSuperAdmin(caller) || hasAnyRole(caller, ['regional_coordinator']);
-    const region =
-      allowOverride && req.query.region ? String(req.query.region) : caller.region || '';
-    const district =
-      (allowOverride || hasAnyRole(caller, ['district_coordinator'])) && req.query.district
-        ? String(req.query.district)
-        : caller.district || '';
+    const isSuper = checkIsSuperAdmin(caller);
+    const role = String(caller.role || 'student');
+    if (
+      !isSuper &&
+      !hasAnyRole(caller, ['school_admin', 'ambassador', 'district_coordinator', 'regional_coordinator', 'moderator'])
+    ) {
+      return res.status(403).json({
+        error: "Ushbu tuman tafsilotlari faqat vakolatli a'zolar va koordinatorlar uchun.",
+        code: 'FORBIDDEN_DISTRICT_DETAILS',
+      });
+    }
+
+    const allowOverride = isSuper || hasAnyRole(caller, ['regional_coordinator']);
+    const reqRegion = req.query.region ? String(req.query.region).trim() : '';
+    const reqDistrict = req.query.district ? String(req.query.district).trim() : '';
+
+    if (!isSuper) {
+      if (role === 'regional_coordinator' && reqRegion && caller.region && reqRegion.toLowerCase() !== String(caller.region).toLowerCase()) {
+        return res.status(403).json({ error: "Boshqa viloyat tumanlarini ko'rish mumkin emas." });
+      }
+      if (
+        ['ambassador', 'school_admin', 'district_coordinator'].includes(role) &&
+        reqDistrict &&
+        caller.district &&
+        reqDistrict.toLowerCase() !== String(caller.district).toLowerCase()
+      ) {
+        return res.status(403).json({ error: "Boshqa tuman ma'lumotlarini ko'rish mumkin emas." });
+      }
+    }
+
+    const region = allowOverride && reqRegion ? reqRegion : caller.region || '';
+    const district = (allowOverride && reqDistrict) ? reqDistrict : caller.district || '';
     const mode = req.query.mode === 'overall' ? 'overall' : 'monthly';
 
     const details = computeDistrictLeaderboardDetails({
@@ -7984,6 +9049,17 @@ function handleDistrictLeaderboardDetails(req: AuthenticatedRequest, res: any) {
       viewerSchoolId: caller.schoolId,
       mode,
     });
+
+    // Strict ambassador isolation: do NOT expose school captain / school rating management rosters
+    if (!isSuper && role === 'ambassador') {
+      return res.json({
+        ...details,
+        schoolRatings: [],
+        mySchoolRating: null,
+        totalSchoolsInDistrict: 0,
+      });
+    }
+
     res.json(details);
   } catch (err: any) {
     res.status(500).json({ error: err.message });

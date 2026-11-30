@@ -771,6 +771,69 @@ service cloud.firestore {
         data.permissions is list && data.permissions.size() <= 20;
     }
 
+    function isValidSchoolActivityStat(data) {
+      return data.keys().hasAll(['schoolId', 'schoolName', 'region', 'district', 'realScore', 'updatedAt']) &&
+        data.keys().hasOnly([
+          'schoolId', 'schoolName', 'region', 'district',
+          'loggedInStudentsCount', 'activeUsersCount', 'completedTestsCount',
+          'totalXp', 'completedMissionsCount', 'verifiedReportsCount',
+          'ecoEventsCount', 'realScore', 'captainUid', 'captainName',
+          'periodKey', 'updatedAt'
+        ]) &&
+        isValidId(data.schoolId) &&
+        data.schoolName is string && data.schoolName.size() >= 2 && data.schoolName.size() <= 200 &&
+        data.region is string && data.region.size() >= 2 && data.region.size() <= 100 &&
+        data.district is string && data.district.size() >= 2 && data.district.size() <= 100 &&
+        data.realScore is number && data.realScore >= 0 &&
+        (!('loggedInStudentsCount' in data) || (data.loggedInStudentsCount is number && data.loggedInStudentsCount >= 0)) &&
+        (!('activeUsersCount' in data) || (data.activeUsersCount is number && data.activeUsersCount >= 0)) &&
+        (!('completedTestsCount' in data) || (data.completedTestsCount is number && data.completedTestsCount >= 0)) &&
+        (!('totalXp' in data) || (data.totalXp is number && data.totalXp >= 0)) &&
+        (!('completedMissionsCount' in data) || (data.completedMissionsCount is number && data.completedMissionsCount >= 0)) &&
+        (!('verifiedReportsCount' in data) || (data.verifiedReportsCount is number && data.verifiedReportsCount >= 0)) &&
+        (!('ecoEventsCount' in data) || (data.ecoEventsCount is number && data.ecoEventsCount >= 0)) &&
+        (!('captainUid' in data) || (data.captainUid is string && data.captainUid.size() <= 128)) &&
+        (!('captainName' in data) || (data.captainName is string && data.captainName.size() <= 150)) &&
+        (!('periodKey' in data) || (data.periodKey is string && data.periodKey.size() <= 32)) &&
+        data.updatedAt is timestamp;
+    }
+
+    function isValidSchoolCaptainAward(data) {
+      return data.keys().hasAll([
+          'id', 'stage', 'periodKey', 'region', 'district', 'schoolId',
+          'schoolName', 'rank', 'captainName', 'prizeTitle', 'bonusCoins',
+          'status', 'proposedByUid', 'createdAt'
+        ]) &&
+        data.keys().hasOnly([
+          'id', 'stage', 'periodKey', 'periodLabel', 'region', 'district',
+          'schoolId', 'schoolName', 'rank', 'realScore', 'captainUid',
+          'captainName', 'prizeTitle', 'bonusCoins', 'bonusXp', 'badgeTitle',
+          'promoCode', 'note', 'status', 'proposedByUid', 'proposedByName',
+          'proposedByRole', 'reviewedByUid', 'reviewedByName', 'reviewedAt',
+          'reviewNote', 'credited', 'lastNotifiedAt', 'createdAt', 'updatedAt'
+        ]) &&
+        isValidId(data.id) &&
+        data.stage in ['school', 'district', 'regional', 'national'] &&
+        data.periodKey is string && data.periodKey.size() >= 2 && data.periodKey.size() <= 40 &&
+        data.region is string && data.region.size() >= 2 && data.region.size() <= 100 &&
+        data.district is string && data.district.size() >= 2 && data.district.size() <= 100 &&
+        isValidId(data.schoolId) &&
+        data.schoolName is string && data.schoolName.size() >= 2 && data.schoolName.size() <= 200 &&
+        data.rank is number && data.rank >= 1 && data.rank <= 10 &&
+        data.captainName is string && data.captainName.size() >= 2 && data.captainName.size() <= 150 &&
+        data.prizeTitle is string && data.prizeTitle.size() >= 2 && data.prizeTitle.size() <= 160 &&
+        data.bonusCoins is number && data.bonusCoins >= 0 && data.bonusCoins <= 50000 &&
+        (!('bonusXp' in data) || (data.bonusXp is number && data.bonusXp >= 0 && data.bonusXp <= 50000)) &&
+        (!('realScore' in data) || (data.realScore is number && data.realScore >= 0)) &&
+        (!('captainUid' in data) || (data.captainUid is string && data.captainUid.size() <= 128)) &&
+        (!('note' in data) || (data.note is string && data.note.size() <= 500)) &&
+        (!('reviewNote' in data) || (data.reviewNote is string && data.reviewNote.size() <= 500)) &&
+        data.status in ['pending_super_admin', 'approved', 'rejected'] &&
+        isValidId(data.proposedByUid) &&
+        (!('credited' in data) || data.credited is bool) &&
+        data.createdAt is timestamp;
+    }
+
     // ========================================================
     // Collections
     // ========================================================
@@ -1165,8 +1228,19 @@ service cloud.firestore {
     }
 
     match /school_rankings/{rankingId} {
-      allow get: if isValidId(rankingId);
-      allow list: if existing().rank >= 1 || isBootstrappedAdmin();
+      allow get: if isValidId(rankingId) && isSignedIn() && (
+        isSuperAdmin() ||
+        ('region' in existing() && isRegionalCoordinator(existing().region)) ||
+        ('district' in existing() && isDistrictCoordinator(existing().district)) ||
+        ('schoolId' in existing() && isSchoolAdmin(existing().schoolId))
+      );
+      allow list: if isSignedIn() && (
+        isBootstrappedAdmin() ||
+        isSuperAdmin() ||
+        ('region' in existing() && isRegionalCoordinator(existing().region)) ||
+        ('district' in existing() && isDistrictCoordinator(existing().district)) ||
+        ('schoolId' in existing() && isSchoolAdmin(existing().schoolId))
+      );
       allow create, update: if isValidId(rankingId) && isSuperAdmin() && isValidSchoolRanking(incoming()) && incoming().updatedAt == request.time;
       allow delete: if isValidId(rankingId) && isSuperAdmin();
     }
@@ -1465,6 +1539,69 @@ service cloud.firestore {
       allow get: if isValidId(roleId);
       allow list: if isSignedIn() || existing().role is string;
       allow create, update, delete: if isValidId(roleId) && isSuperAdmin() && isValidRolePermission(incoming());
+    }
+
+    // 26. Anti-Cheat Verified School Activity Metrics (Championship & Coordinators Only)
+    match /school_activity_stats/{schoolId} {
+      allow get: if isValidId(schoolId) && isSignedIn() && (
+        isSuperAdmin() ||
+        isRegionalCoordinator(existing().region) ||
+        isDistrictCoordinator(existing().district) ||
+        isSchoolAdmin(schoolId)
+      );
+      allow list: if isSignedIn() && (
+        isBootstrappedAdmin() ||
+        isSuperAdmin() ||
+        isRegionalCoordinator(existing().region) ||
+        isDistrictCoordinator(existing().district) ||
+        isSchoolAdmin(existing().schoolId)
+      );
+      allow create, update: if isValidId(schoolId) && isSignedIn() &&
+        isValidSchoolActivityStat(incoming()) &&
+        incoming().updatedAt == request.time && (
+        isSuperAdmin() ||
+        isRegionalCoordinator(incoming().region) ||
+        isDistrictCoordinator(incoming().district)
+      );
+      allow delete: if isValidId(schoolId) && isSuperAdmin();
+    }
+
+    // 27. School Captain Championship Awards (Coordinators Propose, Super Admin Approves)
+    match /school_captain_awards/{awardId} {
+      allow get: if isValidId(awardId) && isSignedIn() && (
+        isSuperAdmin() ||
+        existing().proposedByUid == request.auth.uid ||
+        ('captainUid' in existing() && existing().captainUid == request.auth.uid) ||
+        isRegionalCoordinator(existing().region) ||
+        isDistrictCoordinator(existing().district) ||
+        isSchoolAdmin(existing().schoolId)
+      );
+      allow list: if isSignedIn() && (
+        isBootstrappedAdmin() ||
+        isSuperAdmin() ||
+        existing().proposedByUid == request.auth.uid ||
+        ('captainUid' in existing() && existing().captainUid == request.auth.uid) ||
+        isRegionalCoordinator(existing().region) ||
+        isDistrictCoordinator(existing().district) ||
+        isSchoolAdmin(existing().schoolId)
+      );
+      allow create: if isValidId(awardId) && isSignedIn() &&
+        isValidSchoolCaptainAward(incoming()) &&
+        incoming().proposedByUid == request.auth.uid &&
+        incoming().status == 'pending_super_admin' &&
+        incoming().createdAt == request.time && (
+        isSuperAdmin() ||
+        isRegionalCoordinator(incoming().region) ||
+        isDistrictCoordinator(incoming().district)
+      );
+      allow update: if isValidId(awardId) && isSignedIn() &&
+        isValidSchoolCaptainAward(incoming()) &&
+        incoming().id == existing().id &&
+        incoming().proposedByUid == existing().proposedByUid &&
+        incoming().createdAt == existing().createdAt &&
+        isSuperAdmin() &&
+        incoming().updatedAt == request.time;
+      allow delete: if isValidId(awardId) && isSuperAdmin();
     }
   }
 }

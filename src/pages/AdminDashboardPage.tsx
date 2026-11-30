@@ -3,6 +3,7 @@ import {
   CheckCircle2,
   XCircle,
   Clock,
+  Trophy,
   School as SchoolIcon,
   Database,
   ShieldCheck,
@@ -660,6 +661,7 @@ export const AdminDashboardPage: React.FC = () => {
     { id: 'media_moderation', label: 'Media Moderatsiya', icon: Camera, roles: ['super_admin', 'moderator'], badge: pendingMediaCount },
     { id: 'problem_workflow', label: 'Muammo 6-Bosqich', icon: AlertTriangle, roles: ['super_admin', 'moderator'] },
     { id: 'reward_settings', label: 'EcoCoin Sozlamalari', icon: Coins, roles: ['super_admin'] },
+    { id: 'championship_awards', label: 'Chempionat & Sardorlar', icon: Trophy, roles: ['super_admin'] },
     { id: 'role_management', label: 'Rollar Boshqaruvi', icon: Users, roles: ['super_admin'] },
     { id: 'regional_dashboard', label: 'Viloyat Dashbordi', icon: Globe, roles: ['super_admin'] },
     { id: 'district_dashboard', label: 'Tuman Dashbordi', icon: MapPin, roles: ['super_admin'] },
@@ -1238,6 +1240,7 @@ export const AdminDashboardPage: React.FC = () => {
             {activeTab === 'media_moderation' && <SuperAdminModerationView section="media_moderation" />}
             {activeTab === 'problem_workflow' && <SuperAdminModerationView section="problem_workflow" />}
             {activeTab === 'reward_settings' && <SuperAdminModerationView section="reward_settings" />}
+            {activeTab === 'championship_awards' && <SuperAdminModerationView section="championship_awards" />}
             {activeTab === 'role_management' && <SuperAdminModerationView section="role_management" />}
             {activeTab === 'regional_dashboard' && <RegionalCoordinatorDashboardView />}
             {user.role === 'regional_coordinator' &&

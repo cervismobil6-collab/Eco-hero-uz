@@ -66,7 +66,13 @@ export const EcoChampionshipPage: React.FC = () => {
   const [loading, setLoading] = useState<boolean>(true);
   const [showArchiveModal, setShowArchiveModal] = useState<boolean>(false);
 
+  const canAccessChampionship = ['school_admin', 'district_coordinator', 'regional_coordinator', 'super_admin'].includes(user.role);
+
   const loadChampionship = useCallback(async (silent = false) => {
+    if (!canAccessChampionship) {
+      setLoading(false);
+      return;
+    }
     if (!silent) setLoading(true);
     try {
       const data = await fetchChampionshipLive({
@@ -81,17 +87,17 @@ export const EcoChampionshipPage: React.FC = () => {
     } finally {
       if (!silent) setLoading(false);
     }
-  }, [activeLevel, activeEntity, registeredRegion, registeredDistrict, fetchChampionshipLive]);
+  }, [canAccessChampionship, activeLevel, activeEntity, registeredRegion, registeredDistrict, fetchChampionshipLive]);
 
   useEffect(() => {
     loadChampionship(false);
   }, [loadChampionship]);
 
   useEffect(() => {
-    if (liveSyncVersion > 0) {
+    if (liveSyncVersion > 0 && canAccessChampionship) {
       loadChampionship(true);
     }
-  }, [liveSyncVersion, loadChampionship]);
+  }, [liveSyncVersion, canAccessChampionship, loadChampionship]);
 
   const eligibility = liveData?.eligibility || championshipMeta;
   const stageSchedule = eligibility?.stageSchedule || {
@@ -154,6 +160,31 @@ export const EcoChampionshipPage: React.FC = () => {
   const recentWinners = liveData?.recentWinners?.length ? liveData.recentWinners : monthlyAwards;
 
   const podiumOrder = top3.length === 3 ? [top3[1], top3[0], top3[2]] : top3;
+
+  if (!canAccessChampionship) {
+    return (
+      <div className="max-w-2xl mx-auto px-4 py-12 pb-24">
+        <div className="rounded-3xl bg-[#061812] border border-emerald-500/30 p-6 sm:p-8 text-center text-white space-y-4 shadow-2xl">
+          <div className="w-14 h-14 rounded-2xl bg-amber-500/20 border border-amber-400/40 text-amber-400 flex items-center justify-center mx-auto">
+            <Lock className="w-7 h-7" />
+          </div>
+          <h2 className="font-display text-xl font-black">
+            Chempionat bo‘limi koordinatorlar kabinetiga ko‘chirildi
+          </h2>
+          <p className="text-xs sm:text-sm text-emerald-100/75 leading-relaxed">
+            Maktablararo 3 bosqichli chempionat faqat maktab sardori, tuman va viloyat koordinatorlari kabinetida boshqariladi. Siz o‘z reytingingizni Musobaqalar bo‘limida kuzatishingiz mumkin.
+          </p>
+          <button
+            type="button"
+            onClick={() => setActiveTab('rating')}
+            className="px-6 py-3 min-h-[44px] rounded-xl bg-gradient-to-r from-[#00F5A0] to-[#10B981] text-[#040D0A] text-xs font-black cursor-pointer"
+          >
+            Musobaqalar bo‘limiga o‘tish
+          </button>
+        </div>
+      </div>
+    );
+  }
 
   return (
     <div className="max-w-7xl mx-auto px-3 sm:px-6 lg:px-8 py-4 sm:py-8 space-y-5 sm:space-y-7 pb-24">

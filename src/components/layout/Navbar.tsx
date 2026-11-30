@@ -75,6 +75,8 @@ export const Navbar: React.FC = () => {
     serverDateKey
   );
 
+  const canViewChampionship = ['school_admin', 'district_coordinator', 'regional_coordinator', 'super_admin'].includes(user.role);
+
   const navLinks = [
     { id: 'home', label: 'Bosh sahifa', icon: Leaf },
     { id: 'map', label: 'Eko Xarita', icon: MapPin },
@@ -87,7 +89,7 @@ export const Navbar: React.FC = () => {
     { id: 'impact', label: 'Analitika', icon: BarChart3 },
     { id: 'ai', label: 'Eco AI', icon: Sparkles },
     { id: 'rewards', label: 'Mukofotlar', icon: Trophy },
-    { id: 'championship', label: 'Battle', icon: Trophy },
+    ...(canViewChampionship ? [{ id: 'championship', label: 'Battle', icon: Trophy }] : []),
     { id: 'coins', label: 'Hamyon', icon: Coins },
     { id: 'school', label: 'Maktab', icon: SchoolIcon },
     { id: 'referral', label: 'Invite', icon: Users },

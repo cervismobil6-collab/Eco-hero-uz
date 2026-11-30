@@ -38,10 +38,7 @@ import { EcoMission, HomePost, HomePostCategory } from '../types/eco';
 import heroEcoForestImg from '../assets/images/hero_eco_forest_1795179384249.jpg';
 import earthEmblemImg from '../assets/images/mission_photo_earth_1795603120184.jpg';
 import ecoCoinVaultImg from '../assets/images/wallet_ecocoin_vault_1795687842608.jpg';
-import ecoCameraImg from '../assets/images/media_eco_camera_1795687842823.jpg';
 import missionPlantingImg from '../assets/images/mission_photo_planting_1795603120304.jpg';
-import marketEcoGiftsPhoto from '../assets/images/market_eco_gifts_photo_1795843392666.jpg';
-import schoolChampionshipPhoto from '../assets/images/school_championship_photo_1795843393072.jpg';
 import ecoKnowledgeDeskPhoto from '../assets/images/eco_knowledge_desk_photo_1795843393217.jpg';
 
 const UZ_MONTHS = [
@@ -726,21 +723,9 @@ export const HomePage: React.FC = () => {
 
   const primaryActionTiles = [
     {
-      id: 'report',
-      title: 'Muammoni xabar qilish',
-      subtitle: 'Ekologik muammoni suratga olib yuboring',
-      actionLabel: 'Xabar berish',
-      photo: ecoCameraImg,
-      photoAlt: "Tabiat qo'ynida ekologik muammoni suratga olish",
-      onClick: () => {
-        triggerHaptic('medium');
-        setActiveTab('report');
-      },
-    },
-    {
       id: 'rating',
       title: 'Musobaqalar',
-      subtitle: "Eng faol bo'ling va sovg'alar yuting",
+      subtitle: "Eng faol bo'ling va reytingda ko'tariling",
       actionLabel: 'Reyting',
       photo: ecoCoinVaultImg,
       photoAlt: 'EcoCoin mukofotlari va reyting musobaqalari',
@@ -749,35 +734,11 @@ export const HomePage: React.FC = () => {
         setActiveTab('rating');
       },
     },
-  ];
-
-  const quickOpportunityTiles = [
-    {
-      id: 'shop',
-      title: 'Eco Bozor',
-      subtitle: "Sovg'alar va chegirmalar",
-      photo: marketEcoGiftsPhoto,
-      photoAlt: "Ekologik sovg'alar va eko-mahsulotlar to'plami",
-      onClick: () => {
-        triggerHaptic('light');
-        setActiveTab('shop');
-      },
-    },
-    {
-      id: 'championship',
-      title: 'Champiyonat',
-      subtitle: 'Kuchli maktab va tumanlar',
-      photo: schoolChampionshipPhoto,
-      photoAlt: "Maktablararo ekologik chempionat kubogi",
-      onClick: () => {
-        triggerHaptic('medium');
-        setActiveTab('championship');
-      },
-    },
     {
       id: 'eco_bilim',
       title: 'Eco Bilim',
-      subtitle: 'Testlar va viktorinalar',
+      subtitle: 'Ekologik testlar va viktorinalar',
+      actionLabel: 'Testlar',
       photo: ecoKnowledgeDeskPhoto,
       photoAlt: 'Ekologiya va botanika fanidan bilish kitoblari',
       onClick: () => {
@@ -1132,8 +1093,8 @@ export const HomePage: React.FC = () => {
           </button>
         </div>
 
-        {/* Step 1: Primary 2 Compact Photorealistic Cards (Muammoni xabar qilish + Musobaqalar) */}
-        <div className="grid grid-cols-2 gap-2 sm:gap-3.5">
+        {/* Compact 2-Column Photorealistic Quick Cards: Musobaqalar & Eco Bilim */}
+        <div className="grid grid-cols-2 gap-2.5 sm:gap-3.5">
           {primaryActionTiles.map(tile => (
             <motion.button
               key={tile.id}
@@ -1143,7 +1104,7 @@ export const HomePage: React.FC = () => {
               onClick={tile.onClick}
               className="relative overflow-hidden rounded-2xl sm:rounded-[20px] border border-slate-200 dark:border-emerald-400/30 hover:border-emerald-400/75 bg-white dark:bg-[#061D14] flex flex-col text-left shadow-md shadow-emerald-950/15 group cursor-pointer transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-emerald-400 min-h-[118px]"
             >
-              <div className="relative w-full h-[70px] sm:h-24 lg:h-28 overflow-hidden bg-gradient-to-br from-[#0B2E20] via-[#072116] to-[#04120C] shrink-0">
+              <div className="relative w-full h-[72px] sm:h-24 lg:h-28 overflow-hidden bg-gradient-to-br from-[#0B2E20] via-[#072116] to-[#04120C] shrink-0">
                 <img
                   src={tile.photo}
                   alt={tile.photoAlt}
@@ -1173,51 +1134,9 @@ export const HomePage: React.FC = () => {
             </motion.button>
           ))}
         </div>
-
-        {/* Step 2: Compact 3-Column Sequential Cards (Eco Bozor, Champiyonat, Eco Bilim) */}
-        <div className="grid grid-cols-3 gap-2 sm:gap-3.5">
-          {quickOpportunityTiles.map(tile => (
-            <motion.button
-              key={tile.id}
-              whileHover={{ y: -2 }}
-              whileTap={{ scale: 0.985 }}
-              type="button"
-              onClick={tile.onClick}
-              className="relative overflow-hidden rounded-2xl sm:rounded-[20px] border border-slate-200 dark:border-emerald-400/25 hover:border-emerald-400/70 bg-white dark:bg-[#061D14] flex flex-col text-left shadow-md shadow-emerald-950/15 group cursor-pointer transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-emerald-400 min-h-[108px]"
-            >
-              <div className="relative w-full h-[58px] sm:h-22 lg:h-24 overflow-hidden bg-gradient-to-br from-[#0B2E20] via-[#072116] to-[#04120C] shrink-0">
-                <img
-                  src={tile.photo}
-                  alt={tile.photoAlt}
-                  referrerPolicy="no-referrer"
-                  onError={e => {
-                    e.currentTarget.src = heroEcoForestImg;
-                  }}
-                  className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300"
-                />
-                <div className="pointer-events-none absolute inset-x-0 bottom-0 h-7 bg-gradient-to-t from-black/50 via-black/15 to-transparent dark:from-[#061D14] dark:via-[#061D14]/40 dark:to-transparent" />
-              </div>
-
-              <div className="flex-1 w-full px-2 py-1.5 sm:px-3 sm:py-2.5 flex items-center justify-between gap-1.5 min-w-0">
-                <div className="min-w-0 space-y-0.5">
-                  <div className="font-display text-[11px] sm:text-sm font-extrabold text-slate-900 dark:text-white leading-tight truncate">
-                    {tile.title}
-                  </div>
-                  <div className="text-[9px] sm:text-[11px] font-medium text-slate-600 dark:text-emerald-100/75 leading-tight line-clamp-2">
-                    {tile.subtitle}
-                  </div>
-                </div>
-
-                <span className="hidden sm:flex w-6 h-6 lg:w-7 lg:h-7 rounded-full bg-emerald-500/12 dark:bg-emerald-400/15 border border-emerald-500/25 dark:border-emerald-400/30 items-center justify-center text-emerald-600 dark:text-[#00F5A0] shrink-0 group-hover:translate-x-0.5 transition-transform">
-                  <ChevronRight className="w-3.5 h-3.5" />
-                </span>
-              </div>
-            </motion.button>
-          ))}
-        </div>
       </motion.section>
 
-      {/* SECTION 3: TEZKOR MISSIYALAR (Directly below Eco Bozor / Champiyonat / Eco Bilim; 5s Auto-Rotation) */}
+      {/* SECTION 3: TEZKOR MISSIYALAR (Directly below Musobaqalar / Eco Bilim; 5s Auto-Rotation) */}
       {rotatedMissions.length > 0 && (
         <motion.section
           variants={itemVariants}

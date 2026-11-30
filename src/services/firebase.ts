@@ -30,6 +30,7 @@ import {
   limit,
   onSnapshot,
   getDocFromServer,
+  serverTimestamp,
 } from 'firebase/firestore';
 import { getStorage, ref, uploadBytes, getDownloadURL } from 'firebase/storage';
 import {
@@ -327,5 +328,125 @@ export async function syncEcoReportToFirestore(report: EcoReport): Promise<void>
     await setDoc(doc(db, 'reports', report.id), sanitized, { merge: true });
   } catch (err) {
     handleFirestoreError(err, OperationType.WRITE, `reports/${report?.id || 'unknown'}`);
+  }
+}
+
+export async function syncSchoolActivityStatsToFirestore(stats: {
+  schoolId: string;
+  schoolName: string;
+  region: string;
+  district: string;
+  loggedInStudentsCount?: number;
+  activeUsersCount?: number;
+  completedTestsCount?: number;
+  totalXp?: number;
+  completedMissionsCount?: number;
+  verifiedReportsCount?: number;
+  ecoEventsCount?: number;
+  realScore: number;
+  captainUid?: string;
+  captainName?: string;
+  periodKey?: string;
+}): Promise<void> {
+  try {
+    if (!db || !auth?.currentUser || !stats?.schoolId) return;
+    const safeId = String(stats.schoolId).replace(/[^a-zA-Z0-9_-]/g, '_').slice(0, 128);
+    if (!safeId) return;
+    await setDoc(
+      doc(db, 'school_activity_stats', safeId),
+      {
+        schoolId: safeId,
+        schoolName: String(stats.schoolName || 'Maktab').slice(0, 200),
+        region: String(stats.region || 'Toshkent shahri').slice(0, 100),
+        district: String(stats.district || 'Tuman').slice(0, 100),
+        loggedInStudentsCount: Math.max(0, Number(stats.loggedInStudentsCount || 0)),
+        activeUsersCount: Math.max(0, Number(stats.activeUsersCount || 0)),
+        completedTestsCount: Math.max(0, Number(stats.completedTestsCount || 0)),
+        totalXp: Math.max(0, Number(stats.totalXp || 0)),
+        completedMissionsCount: Math.max(0, Number(stats.completedMissionsCount || 0)),
+        verifiedReportsCount: Math.max(0, Number(stats.verifiedReportsCount || 0)),
+        ecoEventsCount: Math.max(0, Number(stats.ecoEventsCount || 0)),
+        realScore: Math.max(0, Number(stats.realScore || 0)),
+        ...(stats.captainUid ? { captainUid: String(stats.captainUid).slice(0, 128) } : {}),
+        ...(stats.captainName ? { captainName: String(stats.captainName).slice(0, 150) } : {}),
+        ...(stats.periodKey ? { periodKey: String(stats.periodKey).slice(0, 32) } : {}),
+        updatedAt: serverTimestamp(),
+      },
+      { merge: true }
+    );
+  } catch (err) {
+    handleFirestoreError(err, OperationType.WRITE, `school_activity_stats/${stats?.schoolId || 'unknown'}`);
+  }
+}
+
+export async function syncSchoolCaptainAwardToFirestore(award: {
+  id: string;
+  stage: 'school' | 'district' | 'regional' | 'national';
+  periodKey: string;
+  periodLabel?: string;
+  region: string;
+  district: string;
+  schoolId: string;
+  schoolName: string;
+  rank: number;
+  realScore?: number;
+  captainUid?: string;
+  captainName: string;
+  prizeTitle: string;
+  bonusCoins: number;
+  bonusXp?: number;
+  badgeTitle?: string;
+  promoCode?: string;
+  note?: string;
+  status: 'pending_super_admin' | 'approved' | 'rejected';
+  proposedByUid: string;
+  proposedByName?: string;
+  proposedByRole?: string;
+  reviewedByUid?: string;
+  reviewedByName?: string;
+  reviewedAt?: string;
+  reviewNote?: string;
+  credited?: boolean;
+  lastNotifiedAt?: string;
+}): Promise<void> {
+  try {
+    if (!db || !auth?.currentUser || !award?.id) return;
+    const safeId = String(award.id).replace(/[^a-zA-Z0-9_-]/g, '_').slice(0, 128);
+    if (!safeId) return;
+    const payload: Record<string, any> = {
+      id: safeId,
+      stage: award.stage,
+      periodKey: String(award.periodKey || 'current').slice(0, 40),
+      ...(award.periodLabel ? { periodLabel: String(award.periodLabel).slice(0, 80) } : {}),
+      region: String(award.region || 'Toshkent shahri').slice(0, 100),
+      district: String(award.district || 'Tuman').slice(0, 100),
+      schoolId: String(award.schoolId || 'school').replace(/[^a-zA-Z0-9_-]/g, '_').slice(0, 128),
+      schoolName: String(award.schoolName || 'Maktab').slice(0, 200),
+      rank: Math.max(1, Math.min(10, Number(award.rank || 1))),
+      realScore: Math.max(0, Number(award.realScore || 0)),
+      ...(award.captainUid ? { captainUid: String(award.captainUid).slice(0, 128) } : {}),
+      captainName: String(award.captainName || 'Maktab Sardori').slice(0, 150),
+      prizeTitle: String(award.prizeTitle || 'Mukofot').slice(0, 160),
+      bonusCoins: Math.max(0, Math.min(50000, Number(award.bonusCoins || 0))),
+      bonusXp: Math.max(0, Math.min(50000, Number(award.bonusXp || 0))),
+      ...(award.badgeTitle ? { badgeTitle: String(award.badgeTitle).slice(0, 120) } : {}),
+      ...(award.promoCode ? { promoCode: String(award.promoCode).slice(0, 64) } : {}),
+      ...(award.note ? { note: String(award.note).slice(0, 500) } : {}),
+      status: award.status,
+      proposedByUid: String(award.proposedByUid || auth.currentUser.uid).replace(/[^a-zA-Z0-9_-]/g, '_').slice(0, 128),
+      ...(award.proposedByName ? { proposedByName: String(award.proposedByName).slice(0, 150) } : {}),
+      ...(award.proposedByRole ? { proposedByRole: String(award.proposedByRole).slice(0, 64) } : {}),
+      ...(award.reviewedByUid ? { reviewedByUid: String(award.reviewedByUid).slice(0, 128) } : {}),
+      ...(award.reviewedByName ? { reviewedByName: String(award.reviewedByName).slice(0, 150) } : {}),
+      ...(award.reviewedAt ? { reviewedAt: String(award.reviewedAt).slice(0, 64) } : {}),
+      ...(award.reviewNote ? { reviewNote: String(award.reviewNote).slice(0, 500) } : {}),
+      credited: Boolean(award.credited),
+      ...(award.lastNotifiedAt ? { lastNotifiedAt: String(award.lastNotifiedAt).slice(0, 64) } : {}),
+      createdAt: serverTimestamp(),
+      updatedAt: serverTimestamp(),
+    };
+    await setDoc(doc(db, 'school_captain_awards', safeId), payload, { merge: true });
+  } catch (err) {
+    handleFirestoreError(err, OperationType.WRITE, `school_captain_awards/${award?.id || 'unknown'}`);
   }
 }

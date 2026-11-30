@@ -1404,7 +1404,18 @@ export interface ChampionshipEligibility {
   };
 }
 
-export interface ChampionshipSchoolEntry {
+export interface RealSchoolActivityMetrics {
+  loggedInStudentsCount: number;
+  activeUsersCount: number;
+  completedTestsCount: number;
+  totalXp: number;
+  completedMissionsCount: number;
+  verifiedReportsCount: number;
+  ecoEventsCount: number;
+  realScore: number;
+}
+
+export interface ChampionshipSchoolEntry extends Partial<RealSchoolActivityMetrics> {
   id: string;
   name: string;
   number?: string;
@@ -1417,9 +1428,79 @@ export interface ChampionshipSchoolEntry {
   totalCoins: number;
   points: number;
   logoUrl?: string;
+  captainUid?: string;
+  captainName?: string;
   isMine?: boolean;
   rank: number;
   qualified?: boolean;
+}
+
+export interface ChampionshipDistrictStanding {
+  district: string;
+  region: string;
+  schoolsCount: number;
+  studentsCount: number;
+  activeUsersCount: number;
+  completedTestsCount: number;
+  completedMissionsCount: number;
+  verifiedReportsCount: number;
+  ecoEventsCount: number;
+  totalXp: number;
+  points: number;
+  rank: number;
+  isMine?: boolean;
+  topSchoolName?: string;
+}
+
+export interface ChampionshipMySchoolStudent {
+  uid: string;
+  fullName: string;
+  grade?: string;
+  avatarUrl?: string;
+  ecoCoins: number;
+  ecoXP: number;
+  testsCount: number;
+  missionsCount: number;
+  verifiedReportsCount: number;
+  ecoEventsCount: number;
+  realScore: number;
+  rank: number;
+}
+
+export interface SchoolCaptainAwardRecord {
+  id: string;
+  stage: 'school' | 'district' | 'regional' | 'national';
+  periodKey: string;
+  periodLabel: string;
+  region: string;
+  district: string;
+  schoolId: string;
+  schoolName: string;
+  rank: number;
+  realScore: number;
+  captainUid: string;
+  captainName: string;
+  captainEmail?: string;
+  captainTelegramId?: string;
+  prizeTitle: string;
+  bonusCoins: number;
+  bonusXp: number;
+  badgeTitle: string;
+  promoCode: string;
+  note?: string;
+  status: 'pending_super_admin' | 'approved' | 'rejected';
+  proposedByUid: string;
+  proposedByName: string;
+  proposedByRole: UserRole;
+  proposedAt: string;
+  reviewedByUid?: string;
+  reviewedByName?: string;
+  reviewedAt?: string;
+  reviewNote?: string;
+  credited?: boolean;
+  lastNotifiedAt?: string;
+  createdAt: string;
+  updatedAt?: string;
 }
 
 export interface ChampionshipStudentEntry {
@@ -1452,6 +1533,10 @@ export interface ChampionshipLiveResponse {
   eligibility: ChampionshipEligibility;
   schools: ChampionshipSchoolEntry[];
   students: ChampionshipStudentEntry[];
+  districtsStanding?: ChampionshipDistrictStanding[];
+  mySchoolStudents?: ChampionshipMySchoolStudent[];
+  mySchoolSummary?: ChampionshipSchoolEntry | null;
+  captainAwards?: SchoolCaptainAwardRecord[];
   totals: {
     schoolsCount: number;
     studentsCount: number;

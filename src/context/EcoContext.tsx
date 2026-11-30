@@ -70,6 +70,7 @@ import {
   ActiveSessionRecord,
   LinkedAccountRecord,
   RolePermissionRecord,
+  SchoolCaptainAwardRecord,
 } from '../types/eco';
 import {
   INITIAL_USER,
@@ -88,6 +89,8 @@ import {
   linkWithGooglePopup,
   logOutFirebase,
   testFirestoreConnection,
+  syncSchoolActivityStatsToFirestore,
+  syncSchoolCaptainAwardToFirestore,
 } from '../services/firebase';
 import { onAuthStateChanged } from 'firebase/auth';
 import { getPendingReports, removePendingReport } from '../services/offlineQueue';
@@ -440,6 +443,7 @@ interface EcoContextType {
     tier: LeaderboardTier,
     params?: {
       period?: LeaderboardPeriod;
+      scope?: 'school' | 'district';
       region?: string;
       district?: string;
       search?: string;
@@ -454,6 +458,7 @@ interface EcoContextType {
     total: number;
     page: number;
     totalPages: number;
+    myRankEntry?: any;
   }>;
   homePosts: HomePost[];
   monthlyAwards: MonthlyAwardRecord[];
@@ -852,6 +857,31 @@ interface EcoContextType {
     region?: string;
     district?: string;
   }) => Promise<ChampionshipLiveResponse | null>;
+  fetchCaptainAwards: (params?: {
+    stage?: string;
+    status?: string;
+    region?: string;
+    district?: string;
+    schoolId?: string;
+  }) => Promise<{ success: boolean; awards: SchoolCaptainAwardRecord[]; error?: string }>;
+  proposeCaptainAward: (payload: {
+    stage?: 'school' | 'district' | 'regional' | 'national';
+    schoolId: string;
+    rank?: number;
+    prizeTitle: string;
+    bonusCoins?: number;
+    bonusXp?: number;
+    badgeTitle?: string;
+    note?: string;
+  }) => Promise<{ success: boolean; award?: SchoolCaptainAwardRecord; error?: string }>;
+  reviewCaptainAward: (
+    awardId: string,
+    payload: { action: 'approve' | 'reject'; reviewNote?: string }
+  ) => Promise<{ success: boolean; award?: SchoolCaptainAwardRecord; error?: string }>;
+  notifyCaptainAward: (
+    awardId: string,
+    customMessage?: string
+  ) => Promise<{ success: boolean; award?: SchoolCaptainAwardRecord; error?: string }>;
   refreshBootstrap: () => Promise<void>;
 }
 
@@ -4120,6 +4150,7 @@ export const EcoProvider: React.FC<{ children: React.ReactNode }> = ({ children 
       try {
         const q = new URLSearchParams();
         if (params.period) q.set('period', params.period);
+        if (params.scope) q.set('scope', params.scope);
         if (params.region) q.set('region', params.region);
         if (params.district) q.set('district', params.district);
         if (params.search) q.set('search', params.search);
@@ -4137,10 +4168,19 @@ export const EcoProvider: React.FC<{ children: React.ReactNode }> = ({ children 
             total: 0,
             page: 1,
             totalPages: 1,
+            myRankEntry: null,
           };
         }
         if (!res.ok || !data.success) {
-          return { success: false, error: data.error, items: [], total: 0, page: 1, totalPages: 1 };
+          return {
+            success: false,
+            error: data.error,
+            items: [],
+            total: 0,
+            page: 1,
+            totalPages: 1,
+            myRankEntry: null,
+          };
         }
         return {
           success: true,
@@ -4148,9 +4188,18 @@ export const EcoProvider: React.FC<{ children: React.ReactNode }> = ({ children 
           total: data.total || 0,
           page: data.page || 1,
           totalPages: data.totalPages || 1,
+          myRankEntry: data.myRankEntry || null,
         };
       } catch (err: any) {
-        return { success: false, error: err.message, items: [], total: 0, page: 1, totalPages: 1 };
+        return {
+          success: false,
+          error: err.message,
+          items: [],
+          total: 0,
+          page: 1,
+          totalPages: 1,
+          myRankEntry: null,
+        };
       }
     },
     [apiFetch]
@@ -4793,6 +4842,25 @@ export const EcoProvider: React.FC<{ children: React.ReactNode }> = ({ children 
         const data = await parseApiJson<ChampionshipLiveResponse>(res);
         if (res.ok && data?.success) {
           if (data.eligibility) setChampionshipMeta(data.eligibility);
+          if (data.mySchoolSummary && data.mySchoolSummary.id) {
+            void syncSchoolActivityStatsToFirestore({
+              schoolId: data.mySchoolSummary.id,
+              schoolName: data.mySchoolSummary.name,
+              region: data.mySchoolSummary.region,
+              district: data.mySchoolSummary.district,
+              loggedInStudentsCount: data.mySchoolSummary.loggedInStudentsCount,
+              activeUsersCount: data.mySchoolSummary.activeUsersCount,
+              completedTestsCount: data.mySchoolSummary.completedTestsCount,
+              totalXp: data.mySchoolSummary.totalXp,
+              completedMissionsCount: data.mySchoolSummary.completedMissionsCount,
+              verifiedReportsCount: data.mySchoolSummary.verifiedReportsCount,
+              ecoEventsCount: data.mySchoolSummary.ecoEventsCount,
+              realScore: Number(data.mySchoolSummary.realScore ?? data.mySchoolSummary.points ?? 0),
+              captainUid: data.mySchoolSummary.captainUid,
+              captainName: data.mySchoolSummary.captainName,
+              periodKey: data.eligibility?.stageSchedule?.[level]?.periodKey,
+            });
+          }
           return data;
         }
         return null;
@@ -4801,6 +4869,100 @@ export const EcoProvider: React.FC<{ children: React.ReactNode }> = ({ children 
       }
     },
     [apiFetch]
+  );
+
+  const fetchCaptainAwards: EcoContextType['fetchCaptainAwards'] = useCallback(
+    async (params = {}) => {
+      try {
+        const qs = new URLSearchParams();
+        if (params.stage) qs.set('stage', params.stage);
+        if (params.status) qs.set('status', params.status);
+        if (params.region) qs.set('region', params.region);
+        if (params.district) qs.set('district', params.district);
+        if (params.schoolId) qs.set('schoolId', params.schoolId);
+        const res = await apiFetch(`/api/championship/captain-awards?${qs.toString()}`);
+        const data = await parseApiJson<any>(res);
+        if (!res.ok || !data?.success) {
+          return { success: false, awards: [], error: data?.error || 'Mukofotlar yuklanmadi' };
+        }
+        return { success: true, awards: data.awards || [] };
+      } catch (err: any) {
+        return { success: false, awards: [], error: err?.message || 'Tarmoq xatoligi' };
+      }
+    },
+    [apiFetch]
+  );
+
+  const proposeCaptainAward: EcoContextType['proposeCaptainAward'] = useCallback(
+    async (payload) => {
+      try {
+        const res = await apiFetch('/api/championship/captain-awards/propose', {
+          method: 'POST',
+          body: JSON.stringify(payload),
+        });
+        const data = await parseApiJson<any>(res);
+        if (!res.ok || !data?.success) {
+          showNotification(data?.error || 'Taklif yuborishda xatolik', 'warning');
+          return { success: false, error: data?.error || 'Xatolik' };
+        }
+        if (data.award) {
+          void syncSchoolCaptainAwardToFirestore(data.award);
+        }
+        await syncBootstrap();
+        showNotification(data.message || 'Taklif Super Adminga yuborildi!', 'success');
+        return { success: true, award: data.award };
+      } catch (err: any) {
+        return { success: false, error: err?.message || 'Tarmoq xatoligi' };
+      }
+    },
+    [apiFetch, showNotification, syncBootstrap]
+  );
+
+  const reviewCaptainAward: EcoContextType['reviewCaptainAward'] = useCallback(
+    async (awardId, payload) => {
+      try {
+        const res = await apiFetch(`/api/championship/captain-awards/${encodeURIComponent(awardId)}/review`, {
+          method: 'POST',
+          body: JSON.stringify(payload),
+        });
+        const data = await parseApiJson<any>(res);
+        if (!res.ok || !data?.success) {
+          showNotification(data?.error || 'Tasdiqlashda xatolik', 'warning');
+          return { success: false, error: data?.error || 'Xatolik' };
+        }
+        if (data.award) {
+          void syncSchoolCaptainAwardToFirestore(data.award);
+        }
+        await syncBootstrap();
+        if (payload.action === 'approve') triggerConfetti();
+        showNotification(data.message || 'Qaror saqlandi!', 'success');
+        return { success: true, award: data.award };
+      } catch (err: any) {
+        return { success: false, error: err?.message || 'Tarmoq xatoligi' };
+      }
+    },
+    [apiFetch, showNotification, syncBootstrap, triggerConfetti]
+  );
+
+  const notifyCaptainAward: EcoContextType['notifyCaptainAward'] = useCallback(
+    async (awardId, customMessage) => {
+      try {
+        const res = await apiFetch(`/api/championship/captain-awards/${encodeURIComponent(awardId)}/notify`, {
+          method: 'POST',
+          body: JSON.stringify({ customMessage }),
+        });
+        const data = await parseApiJson<any>(res);
+        if (!res.ok || !data?.success) {
+          showNotification(data?.error || 'Tabrik yuborishda xatolik', 'warning');
+          return { success: false, error: data?.error || 'Xatolik' };
+        }
+        showNotification(data.message || 'Maktab sardoriga tabrik yuborildi!', 'success');
+        return { success: true, award: data.award };
+      } catch (err: any) {
+        return { success: false, error: err?.message || 'Tarmoq xatoligi' };
+      }
+    },
+    [apiFetch, showNotification]
   );
 
   const fetchMissionAdminDetail: EcoContextType['fetchMissionAdminDetail'] = useCallback(
@@ -6009,6 +6171,10 @@ export const EcoProvider: React.FC<{ children: React.ReactNode }> = ({ children 
         joinWeeklyChallenge,
         claimWeeklyChallenge,
         fetchChampionshipLive,
+        fetchCaptainAwards,
+        proposeCaptainAward,
+        reviewCaptainAward,
+        notifyCaptainAward,
         activeSessions,
         linkedAccounts,
         rolePermissions,
