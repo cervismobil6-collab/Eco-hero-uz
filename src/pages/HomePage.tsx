@@ -1437,10 +1437,8 @@ export const HomePage: React.FC = () => {
         </motion.section>
       )}
 
-      {/* SECTION 4: PARTNER AD PLACEMENT */}
-      <section className="max-w-6xl mx-auto px-3 sm:px-6 lg:px-8">
-        <EcoAdBanner placement="home_top" />
-      </section>
+      {/* SECTION 4: PARTNER FULL-SCREEN INTERSTITIAL AD PLACEMENT */}
+      <EcoAdBanner placement="home_top" />
 
       {/* Post Reader & Video Viewer Modal (pauses auto-rotation while open) */}
       {openedPost && (

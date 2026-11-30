@@ -581,7 +581,7 @@ export interface EcoAd {
   sponsorId: string;
   sponsorName: string;
   sponsorLogo?: string;
-  type: 'banner' | 'video' | 'card';
+  type: 'banner' | 'video' | 'card' | 'interactive';
   placement: EcoAdPlacement;
   headline: string;
   subheadline: string;

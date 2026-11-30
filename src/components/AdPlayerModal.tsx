@@ -1,4 +1,5 @@
-import React, { useEffect, useRef, useState } from 'react';
+import React, { useCallback, useEffect, useRef, useState } from 'react';
+import { createPortal } from 'react-dom';
 import {
   Clock,
   Coins,
@@ -16,16 +17,26 @@ import {
   Send,
   X,
   Lock,
+  Pause,
+  Play,
+  Maximize2,
+  ArrowUpRight,
+  Layers,
 } from 'lucide-react';
 import { motion } from 'framer-motion';
 import { EcoAd } from '../types/eco';
 import { useEco } from '../context/EcoContext';
 import { openAdTargetUrl, resolveMediaUrl } from '../utils/api';
+import {
+  enterAndroidImmersiveFullscreen,
+  isAndroidDevice,
+  markInterstitialDismissed,
+} from '../utils/adInterstitialController';
 import heroEcoForestImg from '../assets/images/hero_eco_forest_1795179384249.jpg';
 
 interface AdPlayerModalProps {
   ad: EcoAd;
-  mode: 'post_purchase' | 'earn_coins';
+  mode: 'interstitial' | 'post_purchase' | 'earn_coins';
   onComplete: (result?: { awardedCoins?: number }) => void;
   onClose?: () => void;
 }
@@ -45,7 +56,7 @@ function isLogoImage(val?: string): boolean {
 
 export const AdPlayerModal: React.FC<AdPlayerModalProps> = ({ ad, mode, onComplete, onClose }) => {
   const { startAdWatch, claimAdWatchReward, recordAdClick, recordAdImpression } = useEco();
-  const totalSeconds = Math.max(5, Math.min(300, Number(ad.skipAfterSeconds || 15)));
+  const totalSeconds = Math.max(5, Math.min(300, Number(ad.skipAfterSeconds || (mode === 'interstitial' ? 10 : 15))));
   const [secondsLeft, setSecondsLeft] = useState<number>(totalSeconds);
   const [watchSessionId, setWatchSessionId] = useState<string | null>(null);
   const [claiming, setClaiming] = useState(false);
@@ -53,11 +64,48 @@ export const AdPlayerModal: React.FC<AdPlayerModalProps> = ({ ad, mode, onComple
   const [claimError, setClaimError] = useState<string | null>(null);
   const [cooldownBlocked, setCooldownBlocked] = useState(false);
   const [muted, setMuted] = useState(true);
+  const [videoPaused, setVideoPaused] = useState(false);
   const [videoReady, setVideoReady] = useState(false);
   const [videoFailed, setVideoFailed] = useState(false);
   const [posterFailed, setPosterFailed] = useState(false);
+  const [logoFailed, setLogoFailed] = useState(false);
+  const [interactiveStep, setInteractiveStep] = useState<0 | 1 | 2>(0);
   const autoClaimTriggeredRef = useRef(false);
   const videoRef = useRef<HTMLVideoElement | null>(null);
+
+  const isPassiveInterstitial = mode === 'interstitial';
+  const isInteractiveAd = ad.type === 'interactive' || ad.type === 'card';
+  const androidDevice = isAndroidDevice();
+
+  const handleCloseInterstitial = useCallback(() => {
+    if (isPassiveInterstitial) {
+      markInterstitialDismissed(ad.id);
+    }
+    if (onClose) {
+      onClose();
+    } else if (isPassiveInterstitial) {
+      onComplete();
+    }
+  }, [isPassiveInterstitial, ad.id, onClose, onComplete]);
+
+  // Android Full-Screen Immersive & body scroll lock while overlay is mounted
+  useEffect(() => {
+    const exitImmersive = enterAndroidImmersiveFullscreen();
+    return () => {
+      exitImmersive();
+    };
+  }, []);
+
+  // Escape key dismissal (works cleanly for interstitial / closeable modes without touching history)
+  useEffect(() => {
+    const onKeyDown = (e: KeyboardEvent) => {
+      if (e.key === 'Escape' && (isPassiveInterstitial || onClose)) {
+        handleCloseInterstitial();
+      }
+    };
+    window.addEventListener('keydown', onKeyDown);
+    return () => window.removeEventListener('keydown', onKeyDown);
+  }, [isPassiveInterstitial, onClose, handleCloseInterstitial]);
 
   useEffect(() => {
     setSecondsLeft(totalSeconds);
@@ -65,32 +113,41 @@ export const AdPlayerModal: React.FC<AdPlayerModalProps> = ({ ad, mode, onComple
     setClaimedCoins(null);
     setClaimError(null);
     setCooldownBlocked(false);
+    setVideoPaused(false);
     setVideoReady(false);
     setVideoFailed(false);
     setPosterFailed(false);
+    setLogoFailed(false);
+    setInteractiveStep(0);
     autoClaimTriggeredRef.current = false;
 
     recordAdImpression(ad.id);
+
     if (mode === 'earn_coins') {
       let active = true;
-      startAdWatch(ad.id).then(res => {
-        if (!active) return;
-        if (res.success && res.watchSessionId) {
-          setWatchSessionId(res.watchSessionId);
-        } else if (res.error) {
-          setClaimError(res.error);
-          if (res.cooldownActive) {
-            setCooldownBlocked(true);
+      startAdWatch(ad.id)
+        .then(res => {
+          if (!active) return;
+          if (res.success && res.watchSessionId) {
+            setWatchSessionId(res.watchSessionId);
+          } else if (res.error) {
+            setClaimError(res.error);
+            if (res.cooldownActive) {
+              setCooldownBlocked(true);
+            }
           }
-        }
-      });
+        })
+        .catch(() => {
+          // Silent failure safety: never crash user session on ad network failure
+          if (active && onClose) onClose();
+        });
       return () => {
         active = false;
       };
     }
   }, [ad.id, mode, totalSeconds]);
 
-  // Single stable 1s interval (never recreate interval every second!)
+  // Single stable 1s interval
   useEffect(() => {
     if (cooldownBlocked) return;
     const timer = window.setInterval(() => {
@@ -123,6 +180,14 @@ export const AdPlayerModal: React.FC<AdPlayerModalProps> = ({ ad, mode, onComple
       .finally(() => setClaiming(false));
   }, [mode, cooldownBlocked, secondsLeft, watchSessionId, ad.id, ad.rewardCoins]);
 
+  // Silent fallback: if passive interstitial fails to render valid visual & copy, dismiss silently
+  useEffect(() => {
+    if (!isPassiveInterstitial) return;
+    if (posterFailed && (!ad.videoUrl || videoFailed) && !ad.headline?.trim()) {
+      handleCloseInterstitial();
+    }
+  }, [isPassiveInterstitial, posterFailed, videoFailed, ad.videoUrl, ad.headline, handleCloseInterstitial]);
+
   const progressPercent = Math.min(100, Math.round(((totalSeconds - secondsLeft) / totalSeconds) * 100));
   const rewardAmount = Number(ad.rewardCoins) > 0 ? Number(ad.rewardCoins) : 100;
 
@@ -140,56 +205,109 @@ export const AdPlayerModal: React.FC<AdPlayerModalProps> = ({ ad, mode, onComple
       ? "Botga o'tish"
       : ctaKind === 'telegram_channel'
       ? "Kanalga o'tish"
-      : 'Saytga kirish';
+      : "O'rnatish / Batafsil";
 
-  const handleOpenDestination = () => {
+  const handleOpenDestination = (e?: React.MouseEvent) => {
+    if (e) e.stopPropagation();
     recordAdClick(ad.id);
     if (ad.ctaUrl) {
       openAdTargetUrl(ad.ctaUrl);
     }
   };
 
-  const hasSponsorAvatar = isLogoImage(ad.sponsorLogo);
+  const toggleVideoPlayPause = (e: React.MouseEvent) => {
+    e.stopPropagation();
+    const el = videoRef.current;
+    if (!el) return;
+    if (el.paused) {
+      el.play().catch(() => {});
+      setVideoPaused(false);
+    } else {
+      el.pause();
+      setVideoPaused(true);
+    }
+  };
+
+  const handleRequestExplicitFullscreen = (e: React.MouseEvent) => {
+    e.stopPropagation();
+    try {
+      const docEl = document.documentElement as any;
+      if (document.fullscreenElement) {
+        document.exitFullscreen?.().catch(() => {});
+      } else if (typeof docEl?.requestFullscreen === 'function') {
+        docEl.requestFullscreen({ navigationUI: 'hide' }).catch(() => {});
+      }
+    } catch {
+      // ignore if unsupported
+    }
+  };
+
+  const hasSponsorAvatar = isLogoImage(ad.sponsorLogo) && !logoFailed;
   const rawPosterUrl = resolveMediaUrl(ad.imageUrl);
   const posterUrl = !posterFailed && rawPosterUrl ? rawPosterUrl : heroEcoForestImg;
   const videoUrl = ad.videoUrl ? resolveMediaUrl(ad.videoUrl) : '';
 
-  return (
-    <div className="fixed inset-0 z-[130] flex items-start justify-center pt-3 sm:pt-6 px-2.5 sm:px-5 pb-6 overflow-y-auto bg-[#020907]/95">
-      <motion.div
-        initial={{ opacity: 0, scale: 0.97, y: -8 }}
-        animate={{ opacity: 1, scale: 1, y: 0 }}
-        transition={{ duration: 0.18 }}
-        className="w-full max-w-2xl rounded-[28px] bg-[#071812] border border-emerald-500/25 text-white shadow-2xl overflow-hidden"
-      >
-        {/* Top Progress Line */}
-        <div className="h-1.5 w-full bg-slate-900">
-          <div
-            className="h-full bg-gradient-to-r from-emerald-500 via-teal-400 to-amber-400 transition-[width] duration-700 ease-linear"
-            style={{ width: `${progressPercent}%` }}
-          />
-        </div>
+  const interactiveSlides = [
+    {
+      badge: 'Taklif',
+      title: ad.headline,
+      detail: ad.subheadline || `${ad.sponsorName} hamkorligidagi maxsus ekologik dastur.`,
+    },
+    {
+      badge: 'Afzallik',
+      title: ad.sponsorName || 'Rasmiy Hamkor',
+      detail: ad.complianceNote || "O'quvchilar va yoshlar uchun xavfsiz va tasdiqlangan hamkorlik.",
+    },
+    {
+      badge: 'Harakat',
+      title: ad.ctaText || defaultCtaLabel,
+      detail: ad.ctaUrl
+        ? `Havolaga o'tish uchun pastdagi tugmani bosing (${ctaKind === 'website' ? 'Rasmiy sahifa' : 'Telegram'}).`
+        : 'ECO HERO hamkorlik tarmog‘i',
+    },
+  ];
 
-        {/* ~60% Viewport Cinema Media Stage */}
-        <div
-          onClick={() => {
-            if (!videoUrl && ad.clickOpensLink !== false && ad.ctaUrl) {
-              handleOpenDestination();
-            }
-          }}
-          className={`relative h-[50dvh] min-h-[300px] sm:h-[55dvh] max-h-[62dvh] w-full bg-[#030A07] overflow-hidden ${
-            !videoUrl && ad.clickOpensLink !== false && ad.ctaUrl ? 'cursor-pointer' : ''
-          }`}
-        >
-          {/* Ambient poster layer prevents black blank flicker & cushions portrait/landscape videos */}
+  const canDismissNow =
+    isPassiveInterstitial ||
+    cooldownBlocked ||
+    mode === 'earn_coins' ||
+    (mode === 'post_purchase' && secondsLeft <= 0);
+
+  const modalContent = (
+    <div
+      role="dialog"
+      aria-modal="true"
+      aria-label={`${ad.sponsorName || 'Homiy'} reklamasi`}
+      className="fixed inset-0 z-[260] flex items-center justify-center bg-[#020907] sm:bg-[#020907]/95 sm:backdrop-blur-md sm:p-4 overflow-hidden select-none"
+    >
+      <motion.div
+        initial={{ opacity: 0, scale: 0.985 }}
+        animate={{ opacity: 1, scale: 1 }}
+        transition={{ duration: 0.2, ease: 'easeOut' }}
+        onClick={() => {
+          if (!videoUrl && !isInteractiveAd && ad.clickOpensLink !== false && ad.ctaUrl) {
+            handleOpenDestination();
+          }
+        }}
+        className={`relative w-full h-[100dvh] sm:h-[94dvh] sm:max-w-[520px] md:max-w-[720px] rounded-none sm:rounded-[28px] bg-[#030B08] sm:border sm:border-emerald-500/30 text-white shadow-2xl overflow-hidden flex flex-col justify-between ${
+          !videoUrl && !isInteractiveAd && ad.clickOpensLink !== false && ad.ctaUrl ? 'cursor-pointer' : ''
+        }`}
+      >
+        {/* FULL-BLEED BACKGROUND VISUAL STAGE (occupies ~100% phone screen) */}
+        <div className="absolute inset-0 z-0 bg-[#030B08] overflow-hidden">
           {posterUrl && (
             <img
               src={posterUrl}
               alt=""
               aria-hidden="true"
+              referrerPolicy="no-referrer"
               onError={() => setPosterFailed(true)}
               className={`absolute inset-0 w-full h-full object-cover ${
-                videoUrl && !videoFailed ? 'opacity-25 scale-105' : 'opacity-100'
+                videoUrl && !videoFailed
+                  ? 'opacity-30 scale-110 blur-xl'
+                  : isInteractiveAd
+                  ? 'opacity-45 scale-105'
+                  : 'opacity-100'
               }`}
             />
           )}
@@ -206,195 +324,347 @@ export const AdPlayerModal: React.FC<AdPlayerModalProps> = ({ ad, mode, onComple
                 playsInline
                 preload="auto"
                 muted={muted}
-                controls
+                onClick={toggleVideoPlayPause}
                 onCanPlay={() => setVideoReady(true)}
-                onPlaying={() => setVideoReady(true)}
+                onPlaying={() => {
+                  setVideoReady(true);
+                  setVideoPaused(false);
+                }}
                 onWaiting={() => setVideoReady(false)}
                 onError={() => {
                   setVideoFailed(true);
                   setVideoReady(true);
                 }}
-                className="relative z-[1] w-full h-full object-contain"
+                className="relative z-[1] w-full h-full object-contain sm:object-cover cursor-pointer"
               />
               {!videoReady && (
                 <div className="absolute inset-0 z-[2] flex flex-col items-center justify-center gap-2 bg-black/45 pointer-events-none">
                   <Loader2 className="w-8 h-8 text-emerald-400 animate-spin" />
-                  <span className="text-[11px] font-bold text-slate-200">Video yuklanmoqda...</span>
+                  <span className="text-[11px] font-bold text-slate-200">Yuklanmoqda...</span>
                 </div>
               )}
-              <button
-                type="button"
-                onClick={e => {
-                  e.stopPropagation();
-                  setMuted(m => {
-                    const next = !m;
-                    if (videoRef.current) videoRef.current.muted = next;
-                    return next;
-                  });
-                }}
-                className="absolute bottom-14 right-3 px-3 py-2 rounded-full bg-black/75 border border-white/15 text-white hover:bg-black/90 cursor-pointer z-10 flex items-center gap-1.5 text-[11px] font-bold"
-                aria-label="Ovoz"
-              >
-                {muted ? <VolumeX className="w-4 h-4 text-amber-400" /> : <Volume2 className="w-4 h-4 text-emerald-400" />}
-                <span>{muted ? 'Ovozni yoqish' : 'Ovoz yoniq'}</span>
-              </button>
             </>
           ) : (
             <img
               src={posterUrl}
               alt={ad.title}
+              referrerPolicy="no-referrer"
               onError={() => setPosterFailed(true)}
-              className="relative z-[1] w-full h-full object-cover"
+              className={`relative z-[1] w-full h-full object-cover transition-transform duration-700 ${
+                isInteractiveAd ? 'opacity-65' : 'opacity-100'
+              }`}
             />
           )}
 
-          <div className="absolute inset-x-0 top-0 h-20 bg-gradient-to-b from-black/75 to-transparent pointer-events-none z-[3]" />
-          <div className="absolute inset-x-0 bottom-0 h-16 bg-gradient-to-t from-[#071812] to-transparent pointer-events-none z-[3]" />
-
-          {/* Top Left Sponsor Profile Avatar & Name */}
-          <div className="absolute top-3 left-3 z-10 flex items-center gap-2 pr-3 pl-1.5 py-1 rounded-full bg-black/75 border border-white/15 text-xs font-bold max-w-[64%]">
-            {hasSponsorAvatar ? (
-              <img
-                src={resolveMediaUrl(ad.sponsorLogo!)}
-                alt={ad.sponsorName}
-                className="w-7 h-7 rounded-full object-cover border border-emerald-400/50 shrink-0"
-              />
-            ) : (
-              <div className="w-7 h-7 rounded-full bg-gradient-to-br from-emerald-500 to-teal-400 text-slate-950 font-black text-[11px] flex items-center justify-center shrink-0">
-                {(ad.sponsorName || 'E').trim().charAt(0).toUpperCase()}
-              </div>
-            )}
-            <span className="truncate text-white">{ad.sponsorName}</span>
-            <ShieldCheck className="w-3.5 h-3.5 text-emerald-400 shrink-0" />
-          </div>
-
-          {/* Top Right Timer / Close */}
-          <div className="absolute top-3 right-3 z-10 flex items-center gap-2">
-            {cooldownBlocked ? (
-              <div className="flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-amber-500/20 border border-amber-400/40 text-amber-300 text-xs font-black">
-                <Lock className="w-3.5 h-3.5" />
-                <span>5 soat kutilmoqda</span>
-              </div>
-            ) : secondsLeft > 0 ? (
-              <div className="flex items-center gap-1.5 px-3.5 py-1.5 rounded-full bg-black/80 border border-white/15 text-xs font-black font-mono tabular-nums">
-                <Clock className="w-3.5 h-3.5 text-amber-400 animate-pulse" />
-                <span>{formatTimer(secondsLeft)}</span>
-              </div>
-            ) : mode === 'post_purchase' ? (
-              <button
-                type="button"
-                onClick={e => {
-                  e.stopPropagation();
-                  onComplete();
-                }}
-                className="flex items-center gap-1.5 px-3.5 py-1.5 rounded-full bg-emerald-500 hover:bg-emerald-400 text-slate-950 font-black text-xs uppercase tracking-wider shadow-lg cursor-pointer"
-              >
-                <span>O'tkazib yuborish</span>
-                <SkipForward className="w-3.5 h-3.5" />
-              </button>
-            ) : (
-              <div className="flex items-center gap-1.5 px-3.5 py-1.5 rounded-full bg-emerald-500 text-slate-950 text-xs font-black">
-                <CheckCircle2 className="w-4 h-4" />
-                <span>Tayyor!</span>
-              </div>
-            )}
-            {onClose && (
-              <button
-                type="button"
-                onClick={e => {
-                  e.stopPropagation();
-                  onClose();
-                }}
-                aria-label="Yopish"
-                className="w-8 h-8 rounded-full bg-black/75 border border-white/15 text-slate-300 hover:text-white flex items-center justify-center cursor-pointer"
-              >
-                <X className="w-4 h-4" />
-              </button>
-            )}
-          </div>
+          {/* Edge-to-edge contrast scrims for crisp readability */}
+          <div className="absolute inset-x-0 top-0 h-32 bg-gradient-to-b from-black/85 via-black/45 to-transparent pointer-events-none z-[3]" />
+          <div className="absolute inset-x-0 bottom-0 h-[58%] bg-gradient-to-t from-[#020907] via-[#020907]/90 to-transparent pointer-events-none z-[3]" />
         </div>
 
-        {/* Sleek Footer Info & Action Controls */}
-        <div className="p-4 sm:p-6 space-y-4">
-          <div className="space-y-1.5">
-            <div className="flex items-center justify-between gap-2 flex-wrap">
-              <span className="inline-flex items-center gap-1.5 text-[11px] font-black uppercase tracking-wider text-emerald-400">
-                {mode === 'post_purchase' ? (
-                  <>
-                    <Gift className="w-3.5 h-3.5" /> Sovg&apos;a vaucheringiz tayyorlanmoqda
-                  </>
-                ) : (
-                  <>
-                    <Coins className="w-3.5 h-3.5 text-amber-400" /> +{rewardAmount} EcoCoin · {formatTimer(totalSeconds)}
-                  </>
-                )}
+        {/* TOP SAFE-AREA PROGRESS BAR + CONTROLS */}
+        <div
+          className="relative z-20 shrink-0"
+          style={{ paddingTop: 'max(0px, env(safe-area-inset-top))' }}
+        >
+          {/* Thin top progress strip */}
+          <div className="h-1 w-full bg-white/15">
+            <div
+              className="h-full bg-gradient-to-r from-[#00F5A0] via-emerald-400 to-amber-400 transition-[width] duration-700 ease-linear"
+              style={{ width: `${progressPercent}%` }}
+            />
+          </div>
+
+          <div className="px-3.5 sm:px-5 pt-3 pb-2 flex items-center justify-between gap-2">
+            {/* Left status / format indicator */}
+            <div className="flex items-center gap-2 min-w-0">
+              <span className="px-2.5 py-1 rounded-full bg-black/70 border border-white/15 text-[10px] font-black uppercase tracking-wider text-amber-300 shrink-0">
+                Reklama
               </span>
-              {ad.ctaUrl && (
+              {videoUrl && !videoFailed && (
+                <div className="flex items-center gap-1">
+                  <button
+                    type="button"
+                    onClick={e => {
+                      e.stopPropagation();
+                      setMuted(m => {
+                        const next = !m;
+                        if (videoRef.current) videoRef.current.muted = next;
+                        return next;
+                      });
+                    }}
+                    className="min-h-[36px] px-2.5 py-1 rounded-full bg-black/70 border border-white/15 text-white hover:bg-black/90 cursor-pointer flex items-center gap-1 text-[11px] font-bold"
+                    aria-label={muted ? 'Ovozni yoqish' : "Ovozni o'chirish"}
+                  >
+                    {muted ? (
+                      <VolumeX className="w-3.5 h-3.5 text-amber-400" />
+                    ) : (
+                      <Volume2 className="w-3.5 h-3.5 text-emerald-400" />
+                    )}
+                    <span className="hidden xs:inline">{muted ? 'Ovoz' : 'Yoniq'}</span>
+                  </button>
+                  <button
+                    type="button"
+                    onClick={toggleVideoPlayPause}
+                    className="w-9 h-9 rounded-full bg-black/70 border border-white/15 text-white hover:bg-black/90 cursor-pointer flex items-center justify-center"
+                    aria-label={videoPaused ? 'Davom ettirish' : "To'xtatish"}
+                  >
+                    {videoPaused ? <Play className="w-3.5 h-3.5" /> : <Pause className="w-3.5 h-3.5" />}
+                  </button>
+                </div>
+              )}
+              {isInteractiveAd && (
+                <span className="px-2.5 py-1 rounded-full bg-emerald-500/20 border border-emerald-400/35 text-[10px] font-bold text-emerald-300 inline-flex items-center gap-1">
+                  <Layers className="w-3 h-3" /> Interaktiv
+                </span>
+              )}
+              {androidDevice && (
                 <button
                   type="button"
-                  onClick={handleOpenDestination}
-                  className="px-3 py-1.5 rounded-xl bg-sky-500/15 hover:bg-sky-500/25 border border-sky-400/30 text-xs font-black text-sky-300 inline-flex items-center gap-1.5 cursor-pointer transition-colors"
+                  onClick={handleRequestExplicitFullscreen}
+                  className="w-9 h-9 rounded-full bg-black/70 border border-white/15 text-slate-200 hover:text-white flex items-center justify-center cursor-pointer"
+                  aria-label="To'liq ekran"
+                  title="To'liq ekran"
                 >
-                  <CtaIcon className="w-3.5 h-3.5" />
-                  <span>{ad.ctaText || defaultCtaLabel}</span>
-                  <ExternalLink className="w-3.5 h-3.5" />
+                  <Maximize2 className="w-3.5 h-3.5" />
                 </button>
               )}
             </div>
-            <h3 className="text-lg sm:text-xl font-black leading-snug">{ad.headline}</h3>
-            {ad.subheadline && <p className="text-xs sm:text-sm text-slate-300 leading-relaxed line-clamp-2">{ad.subheadline}</p>}
+
+            {/* Right Timer + Ergonomic Close Button */}
+            <div className="flex items-center gap-2 shrink-0" onClick={e => e.stopPropagation()}>
+              {cooldownBlocked ? (
+                <div className="flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-amber-500/25 border border-amber-400/40 text-amber-300 text-[11px] font-black">
+                  <Lock className="w-3.5 h-3.5" />
+                  <span>5 soat tanaffus</span>
+                </div>
+              ) : secondsLeft > 0 ? (
+                <div className="flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-black/75 border border-white/15 text-xs font-black font-mono tabular-nums">
+                  <Clock className="w-3.5 h-3.5 text-amber-400 animate-pulse" />
+                  <span>{formatTimer(secondsLeft)}</span>
+                </div>
+              ) : mode === 'post_purchase' ? (
+                <button
+                  type="button"
+                  onClick={() => onComplete()}
+                  className="min-h-[40px] flex items-center gap-1.5 px-3.5 py-1.5 rounded-full bg-emerald-500 hover:bg-emerald-400 text-slate-950 font-black text-xs uppercase tracking-wider shadow-lg cursor-pointer"
+                >
+                  <span>O&apos;tkazib yuborish</span>
+                  <SkipForward className="w-3.5 h-3.5" />
+                </button>
+              ) : mode === 'earn_coins' ? (
+                <div className="flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-emerald-500 text-slate-950 text-xs font-black">
+                  <CheckCircle2 className="w-3.5 h-3.5" />
+                  <span>Tayyor!</span>
+                </div>
+              ) : null}
+
+              {canDismissNow && (
+                <button
+                  type="button"
+                  onClick={
+                    mode === 'post_purchase'
+                      ? () => onComplete()
+                      : handleCloseInterstitial
+                  }
+                  aria-label="Reklamani yopish"
+                  className="min-h-[44px] px-3.5 rounded-full bg-black/80 hover:bg-white/20 border border-white/25 text-white text-xs font-black flex items-center gap-1.5 shadow-lg cursor-pointer transition-colors"
+                >
+                  <X className="w-4 h-4" />
+                  <span className="hidden sm:inline">Yopish</span>
+                </button>
+              )}
+            </div>
+          </div>
+        </div>
+
+        {/* CENTER INTERACTIVE STAGE (Only for interactive/card ads so user can engage directly) */}
+        {isInteractiveAd && (
+          <div
+            onClick={e => e.stopPropagation()}
+            className="relative z-10 flex-1 flex items-center justify-center px-4 sm:px-8 py-4 overflow-y-auto"
+          >
+            <div className="w-full max-w-md rounded-3xl bg-[#071812]/88 backdrop-blur-xl border border-emerald-400/30 p-4 sm:p-5 shadow-2xl space-y-3.5">
+              <div className="flex items-center justify-between gap-2">
+                <span className="px-2.5 py-1 rounded-lg bg-emerald-500/20 text-[#00F5A0] text-[10px] font-black uppercase tracking-wider">
+                  {interactiveSlides[interactiveStep].badge}
+                </span>
+                <div className="flex items-center gap-1">
+                  {interactiveSlides.map((slide, idx) => (
+                    <button
+                      key={slide.badge}
+                      type="button"
+                      onClick={() => setInteractiveStep(idx as 0 | 1 | 2)}
+                      className={`px-2.5 py-1 rounded-lg text-[10px] font-bold transition-colors cursor-pointer ${
+                        interactiveStep === idx
+                          ? 'bg-emerald-500 text-[#04110B]'
+                          : 'bg-white/5 text-slate-300 hover:bg-white/10'
+                      }`}
+                    >
+                      {idx + 1}
+                    </button>
+                  ))}
+                </div>
+              </div>
+
+              <div className="space-y-1.5">
+                <h4 className="text-base sm:text-lg font-black text-white leading-snug">
+                  {interactiveSlides[interactiveStep].title}
+                </h4>
+                <p className="text-xs sm:text-sm text-slate-200 leading-relaxed">
+                  {interactiveSlides[interactiveStep].detail}
+                </p>
+              </div>
+
+              <div className="flex items-center justify-between gap-2 pt-1">
+                <button
+                  type="button"
+                  onClick={() => setInteractiveStep(prev => ((prev + 1) % 3) as 0 | 1 | 2)}
+                  className="px-3 py-2 rounded-xl bg-white/10 hover:bg-white/15 text-xs font-bold text-white cursor-pointer"
+                >
+                  Keyingi ma&apos;lumot →
+                </button>
+                {ad.ctaUrl && (
+                  <button
+                    type="button"
+                    onClick={handleOpenDestination}
+                    className="px-3.5 py-2 rounded-xl bg-emerald-500 hover:bg-emerald-400 text-[#04110B] text-xs font-black inline-flex items-center gap-1 cursor-pointer"
+                  >
+                    <span>Ochish</span>
+                    <ArrowUpRight className="w-3.5 h-3.5" />
+                  </button>
+                )}
+              </div>
+            </div>
+          </div>
+        )}
+
+        {/* BOTTOM ADVERTISER IDENTITY, DESCRIPTION & CTA HUD */}
+        <div
+          onClick={e => e.stopPropagation()}
+          className="relative z-20 shrink-0 px-4 sm:px-6 pt-6 space-y-3.5 bg-gradient-to-t from-[#020907] via-[#020907]/95 to-transparent"
+          style={{ paddingBottom: 'max(18px, env(safe-area-inset-bottom))' }}
+        >
+          {/* Advertiser Logo + Name + Mode tag */}
+          <div className="flex items-center justify-between gap-3">
+            <div className="flex items-center gap-3 min-w-0">
+              {hasSponsorAvatar ? (
+                <img
+                  src={resolveMediaUrl(ad.sponsorLogo!)}
+                  alt={ad.sponsorName}
+                  referrerPolicy="no-referrer"
+                  onError={() => setLogoFailed(true)}
+                  className="w-12 h-12 rounded-2xl object-cover border-2 border-emerald-400/50 bg-[#071812] shadow-lg shrink-0"
+                />
+              ) : (
+                <div className="w-12 h-12 rounded-2xl bg-gradient-to-br from-[#00F5A0] to-emerald-600 text-[#04110B] font-black text-base flex items-center justify-center shadow-lg shrink-0">
+                  {ad.sponsorLogo && ad.sponsorLogo.trim().length <= 3
+                    ? ad.sponsorLogo
+                    : (ad.sponsorName || 'E').trim().charAt(0).toUpperCase()}
+                </div>
+              )}
+
+              <div className="min-w-0">
+                <div className="flex items-center gap-1.5">
+                  <span className="text-sm sm:text-base font-black text-white truncate">
+                    {ad.sponsorName || 'ECO HERO Hamkori'}
+                  </span>
+                  <ShieldCheck className="w-4 h-4 text-[#00F5A0] shrink-0" />
+                </div>
+                <div className="flex items-center gap-1.5 text-[11px] font-semibold text-emerald-300/90 truncate">
+                  {mode === 'post_purchase' ? (
+                    <>
+                      <Gift className="w-3.5 h-3.5 text-amber-400 shrink-0" />
+                      <span>Sovg&apos;a vaucheringiz tayyorlanmoqda</span>
+                    </>
+                  ) : mode === 'earn_coins' ? (
+                    <>
+                      <Coins className="w-3.5 h-3.5 text-amber-400 shrink-0" />
+                      <span>+{rewardAmount} EcoCoin · {formatTimer(totalSeconds)}</span>
+                    </>
+                  ) : (
+                    <>
+                      <CtaIcon className="w-3.5 h-3.5 shrink-0" />
+                      <span>Rasmiy hamkor taklifi</span>
+                    </>
+                  )}
+                </div>
+              </div>
+            </div>
+          </div>
+
+          {/* Ad Headline & Description */}
+          <div className="space-y-1">
+            <h3 className="text-lg sm:text-2xl font-black text-white leading-tight tracking-tight">
+              {ad.headline}
+            </h3>
+            {ad.subheadline && (
+              <p className="text-xs sm:text-sm text-slate-200/90 leading-relaxed line-clamp-3">
+                {ad.subheadline}
+              </p>
+            )}
           </div>
 
           {mode === 'earn_coins' && claimError && (
-            <div className="p-3 rounded-2xl bg-amber-500/10 border border-amber-500/30 text-xs font-semibold text-amber-200 flex items-center gap-2">
+            <div className="p-3 rounded-2xl bg-amber-500/15 border border-amber-500/35 text-xs font-semibold text-amber-200 flex items-center gap-2">
               <Lock className="w-4 h-4 text-amber-400 shrink-0" />
               <span>{claimError}</span>
             </div>
           )}
 
           {mode === 'earn_coins' && claimedCoins !== null && (
-            <div className="p-3.5 rounded-2xl bg-emerald-500/15 border border-emerald-500/30 flex items-center justify-between gap-3">
-              <div className="flex items-center gap-2 text-emerald-300 font-bold text-xs sm:text-sm">
-                <Sparkles className="w-5 h-5 text-amber-400 shrink-0" />
-                <span>Tabriklaymiz! +{claimedCoins} EcoCoin qo&apos;shildi! Keyingi reklama 5 soatdan so&apos;ng ochiladi.</span>
-              </div>
+            <div className="p-3 rounded-2xl bg-emerald-500/20 border border-emerald-400/40 flex items-center gap-2 text-emerald-200 font-bold text-xs sm:text-sm">
+              <Sparkles className="w-5 h-5 text-amber-400 shrink-0" />
+              <span>Tabriklaymiz! +{claimedCoins} EcoCoin qo&apos;shildi!</span>
             </div>
           )}
 
-          <div className="flex flex-col sm:flex-row items-center gap-2.5 pt-2 border-t border-white/10">
+          {/* Action CTA & Reward / Navigation Controls */}
+          <div className="flex flex-col sm:flex-row items-stretch sm:items-center gap-2.5 pt-1">
+            {ad.ctaUrl && (
+              <button
+                type="button"
+                onClick={handleOpenDestination}
+                className="flex-1 min-h-[48px] px-5 py-3 rounded-2xl bg-gradient-to-r from-[#00F5A0] to-[#10B981] hover:brightness-105 text-[#04110B] font-black text-xs sm:text-sm uppercase tracking-wider flex items-center justify-center gap-2 shadow-xl shadow-emerald-500/25 cursor-pointer active:scale-[0.98] transition-all"
+              >
+                <CtaIcon className="w-4 h-4 shrink-0" />
+                <span>{ad.ctaText || defaultCtaLabel}</span>
+                <ExternalLink className="w-4 h-4 shrink-0" />
+              </button>
+            )}
+
             {mode === 'post_purchase' ? (
               <button
                 type="button"
                 disabled={secondsLeft > 0}
                 onClick={() => onComplete()}
-                className={`w-full py-3.5 rounded-2xl font-black text-xs uppercase tracking-wider flex items-center justify-center gap-2 transition-all ${
+                className={`sm:w-auto min-h-[48px] px-5 py-3 rounded-2xl font-black text-xs uppercase tracking-wider flex items-center justify-center gap-2 transition-all ${
                   secondsLeft > 0
-                    ? 'bg-slate-800 text-slate-400 cursor-not-allowed'
-                    : 'bg-emerald-500 hover:bg-emerald-400 text-slate-950 shadow-lg shadow-emerald-500/20 cursor-pointer'
+                    ? 'bg-white/10 text-slate-300 cursor-not-allowed'
+                    : 'bg-white text-[#04110B] hover:bg-emerald-100 cursor-pointer'
                 }`}
               >
                 {secondsLeft > 0 ? (
                   <>
                     <Clock className="w-4 h-4" />
-                    <span>Vaucherni ochishga {formatTimer(secondsLeft)} qoldi...</span>
+                    <span>Vaucherga {formatTimer(secondsLeft)}</span>
                   </>
                 ) : (
                   <>
                     <SkipForward className="w-4 h-4" />
-                    <span>O&apos;tkazib yuborish va Vaucher + QR kodni ko&apos;rish</span>
+                    <span>Vaucherni ko&apos;rish</span>
                   </>
                 )}
               </button>
-            ) : cooldownBlocked ? (
-              <button
-                type="button"
-                onClick={() => (onClose ? onClose() : onComplete())}
-                className="w-full py-3.5 rounded-2xl bg-slate-800 hover:bg-slate-700 text-white font-black text-xs uppercase tracking-wider cursor-pointer"
-              >
-                Yopish
-              </button>
-            ) : (
-              <>
+            ) : mode === 'earn_coins' ? (
+              cooldownBlocked ? (
+                <button
+                  type="button"
+                  onClick={handleCloseInterstitial}
+                  className="sm:w-auto min-h-[48px] px-5 py-3 rounded-2xl bg-white/15 hover:bg-white/25 text-white font-black text-xs uppercase tracking-wider cursor-pointer"
+                >
+                  Yopish
+                </button>
+              ) : (
                 <button
                   type="button"
                   disabled={secondsLeft > 0 || claiming}
@@ -414,26 +684,26 @@ export const AdPlayerModal: React.FC<AdPlayerModalProps> = ({ ad, mode, onComple
                         .finally(() => setClaiming(false));
                     }
                   }}
-                  className={`flex-1 w-full py-3.5 rounded-2xl font-black text-xs uppercase tracking-wider flex items-center justify-center gap-2 transition-all ${
+                  className={`sm:w-auto min-h-[48px] px-5 py-3 rounded-2xl font-black text-xs uppercase tracking-wider flex items-center justify-center gap-2 transition-all ${
                     secondsLeft > 0 || claiming
-                      ? 'bg-slate-800 text-slate-400 cursor-not-allowed'
-                      : 'bg-gradient-to-r from-amber-500 to-emerald-500 hover:brightness-110 text-slate-950 shadow-lg cursor-pointer'
+                      ? 'bg-white/10 text-slate-300 cursor-not-allowed'
+                      : 'bg-amber-400 hover:bg-amber-300 text-[#04110B] shadow-lg cursor-pointer'
                   }`}
                 >
                   {claiming ? (
                     <>
                       <Loader2 className="w-4 h-4 animate-spin" />
-                      <span>+{rewardAmount} EcoCoin o&apos;tkazilmoqda...</span>
+                      <span>+{rewardAmount} EcoCoin...</span>
                     </>
                   ) : secondsLeft > 0 ? (
                     <>
                       <Clock className="w-4 h-4" />
-                      <span>+{rewardAmount} EcoCoin olish ({formatTimer(secondsLeft)})</span>
+                      <span>+{rewardAmount} EcoCoin ({formatTimer(secondsLeft)})</span>
                     </>
                   ) : claimedCoins !== null ? (
                     <>
                       <CheckCircle2 className="w-4 h-4" />
-                      <span>Davom etish (+{claimedCoins} EcoCoin olindi)</span>
+                      <span>Davom etish (+{claimedCoins})</span>
                     </>
                   ) : (
                     <>
@@ -442,22 +712,24 @@ export const AdPlayerModal: React.FC<AdPlayerModalProps> = ({ ad, mode, onComple
                     </>
                   )}
                 </button>
-                {onClose && secondsLeft > 0 && (
-                  <button
-                    type="button"
-                    onClick={onClose}
-                    className="w-full sm:w-auto px-5 py-3.5 rounded-2xl bg-white/5 hover:bg-white/10 text-slate-300 text-xs font-bold cursor-pointer"
-                  >
-                    Bekor qilish
-                  </button>
-                )}
-              </>
+              )
+            ) : (
+              <button
+                type="button"
+                onClick={handleCloseInterstitial}
+                className="sm:w-auto min-h-[48px] px-5 py-3 rounded-2xl bg-white/10 hover:bg-white/20 border border-white/15 text-white font-bold text-xs uppercase tracking-wider cursor-pointer transition-colors"
+              >
+                Yopish va qaytish
+              </button>
             )}
           </div>
         </div>
       </motion.div>
     </div>
   );
+
+  if (typeof document !== 'undefined') {
+    return createPortal(modalContent, document.body);
+  }
+  return modalContent;
 };
-
-

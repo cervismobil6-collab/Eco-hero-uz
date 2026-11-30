@@ -143,6 +143,7 @@ export const EcoShopPage: React.FC = () => {
   const [uploadingAdImg, setUploadingAdImg] = useState(false);
   const [uploadingAdLogo, setUploadingAdLogo] = useState(false);
   const [uploadingAdVideo, setUploadingAdVideo] = useState(false);
+  const [adFormatType, setAdFormatType] = useState<'banner' | 'video' | 'interactive'>('banner');
   const [cooldownTickMs, setCooldownTickMs] = useState(() => Date.now());
 
   useEffect(() => {
@@ -360,6 +361,7 @@ export const EcoShopPage: React.FC = () => {
     setAdClickOpensLink(true);
     setAdSkipSecondsInput('15');
     setAdRewardInput('100');
+    setAdFormatType('banner');
     setShowShopAdModal(true);
   };
 
@@ -386,6 +388,13 @@ export const EcoShopPage: React.FC = () => {
     setAdClickOpensLink(ad.clickOpensLink !== false);
     setAdSkipSecondsInput(String(ad.skipAfterSeconds || 15));
     setAdRewardInput(String(ad.rewardCoins || 100));
+    setAdFormatType(
+      ad.videoUrl || ad.type === 'video'
+        ? 'video'
+        : ad.type === 'interactive' || ad.type === 'card'
+        ? 'interactive'
+        : 'banner'
+    );
     setShowShopAdModal(true);
   };
 
@@ -395,12 +404,13 @@ export const EcoShopPage: React.FC = () => {
     const cleanSkip = Math.max(5, Math.min(300, Number(adSkipSecondsInput) || 15));
     const cleanReward = Math.max(10, Number(adRewardInput) || 100);
     const cleanLogo = adSponsorLogoInput.trim() || '🌿';
+    const resolvedFormat = adVideoInput.trim() ? 'video' : adFormatType;
     if (editingAd) {
       const res = await updateEcoAd(editingAd.id, {
         title: adTitleInput.trim(),
         sponsorName: adSponsorInput.trim() || 'Eco Sponsor',
         sponsorLogo: cleanLogo,
-        type: adVideoInput.trim() ? 'video' : 'banner',
+        type: resolvedFormat,
         placement: adPlacementChoice,
         headline: adHeadlineInput.trim() || adTitleInput.trim(),
         subheadline: adSubheadlineInput.trim(),
@@ -425,7 +435,7 @@ export const EcoShopPage: React.FC = () => {
       sponsorId: `sp_${Date.now()}`,
       sponsorName: adSponsorInput.trim() || 'Eco Sponsor',
       sponsorLogo: cleanLogo,
-      type: adVideoInput.trim() ? 'video' : 'banner',
+      type: resolvedFormat,
       placement: adPlacementChoice,
       headline: adHeadlineInput.trim() || adTitleInput.trim(),
       subheadline:
@@ -1688,11 +1698,33 @@ export const EcoShopPage: React.FC = () => {
                 onChange={e => setAdPlacementChoice(e.target.value as any)}
                 className="w-full min-h-[40px] px-3.5 py-2.5 rounded-xl bg-slate-50 dark:bg-[#040D0A] border border-slate-200 dark:border-emerald-500/20 text-xs font-bold outline-none"
               >
-                <option value="earn_coins">Reklama ko'rib EcoCoin olish</option>
-                <option value="post_purchase">Sovg'a sotib olgandan keyin (Skip)</option>
-                <option value="shop_top">Do'kon tepa banneri</option>
-                <option value="home_top">Bosh sahifa tepa banneri</option>
+                <option value="earn_coins">Reklama ko'rib EcoCoin olish (To'liq ekran)</option>
+                <option value="post_purchase">Sovg'a sotib olgandan keyin (Interstitial)</option>
+                <option value="shop_top">Do'kon to'liq ekranli reklama (Interstitial)</option>
+                <option value="home_top">Bosh sahifa to'liq ekranli reklama (Interstitial)</option>
               </select>
+              <div className="grid grid-cols-3 gap-2">
+                {(
+                  [
+                    { id: 'banner', label: 'Rasm reklama' },
+                    { id: 'video', label: 'Video reklama' },
+                    { id: 'interactive', label: 'Interaktiv' },
+                  ] as const
+                ).map(fmt => (
+                  <button
+                    key={fmt.id}
+                    type="button"
+                    onClick={() => setAdFormatType(fmt.id)}
+                    className={`py-2 px-2 rounded-xl border text-[11px] font-black cursor-pointer transition-all ${
+                      adFormatType === fmt.id
+                        ? 'bg-emerald-500/15 border-emerald-500 text-emerald-500'
+                        : 'bg-slate-50 dark:bg-[#040D0A] border-slate-200 dark:border-emerald-500/20 text-slate-500'
+                    }`}
+                  >
+                    {fmt.label}
+                  </button>
+                ))}
+              </div>
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
                 <input
                   type="text"

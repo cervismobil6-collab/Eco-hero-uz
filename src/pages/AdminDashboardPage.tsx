@@ -168,7 +168,7 @@ export const AdminDashboardPage: React.FC = () => {
   const [newAdCtaType, setNewAdCtaType] = useState<'website' | 'telegram_bot' | 'telegram_channel'>('telegram_bot');
   const [newAdClickOpensLink, setNewAdClickOpensLink] = useState(true);
   const [newAdPlacement, setNewAdPlacement] = useState<'home_top' | 'shop_top' | 'post_purchase' | 'earn_coins'>('post_purchase');
-  const [newAdType, setNewAdType] = useState<'banner' | 'video'>('banner');
+  const [newAdType, setNewAdType] = useState<'banner' | 'video' | 'interactive'>('banner');
   const [newAdImageUrl, setNewAdImageUrl] = useState('/assets/schools/eco_courtyard.jpg');
   const [newAdVideoUrl, setNewAdVideoUrl] = useState('');
   const [newAdRewardCoins, setNewAdRewardCoins] = useState('100');
@@ -252,7 +252,13 @@ export const AdminDashboardPage: React.FC = () => {
     );
     setNewAdClickOpensLink(ad.clickOpensLink !== false);
     setNewAdPlacement((['home_top', 'shop_top', 'post_purchase', 'earn_coins'].includes(ad.placement) ? ad.placement : 'earn_coins') as any);
-    setNewAdType(ad.videoUrl || ad.type === 'video' ? 'video' : 'banner');
+    setNewAdType(
+      ad.videoUrl || ad.type === 'video'
+        ? 'video'
+        : ad.type === 'interactive' || ad.type === 'card'
+        ? 'interactive'
+        : 'banner'
+    );
     setNewAdImageUrl(ad.imageUrl || '');
     setNewAdVideoUrl(ad.videoUrl || '');
     setNewAdRewardCoins(String(ad.rewardCoins || 100));
@@ -2248,11 +2254,34 @@ export const AdminDashboardPage: React.FC = () => {
                 onChange={e => setNewAdPlacement(e.target.value as any)}
                 className="w-full px-4 py-2.5 rounded-xl bg-slate-50 dark:bg-[#040D0A] border border-slate-200 dark:border-emerald-500/20 text-xs font-bold outline-none"
               >
-                <option value="earn_coins">Reklama ko'rib EcoCoin olish</option>
-                <option value="post_purchase">Sovg'a sotib olgandan keyin</option>
-                <option value="home_top">Bosh sahifa tepa banneri</option>
-                <option value="shop_top">Do'kon tepa banneri</option>
+                <option value="earn_coins">Reklama ko'rib EcoCoin olish (To'liq ekran)</option>
+                <option value="post_purchase">Sovg'a sotib olgandan keyin (Interstitial)</option>
+                <option value="home_top">Bosh sahifa to'liq ekranli reklama (Interstitial)</option>
+                <option value="shop_top">Do'kon to'liq ekranli reklama (Interstitial)</option>
               </select>
+
+              <div className="grid grid-cols-3 gap-2">
+                {(
+                  [
+                    { id: 'banner', label: 'Rasm reklama' },
+                    { id: 'video', label: 'Video reklama' },
+                    { id: 'interactive', label: 'Interaktiv' },
+                  ] as const
+                ).map(fmt => (
+                  <button
+                    key={fmt.id}
+                    type="button"
+                    onClick={() => setNewAdType(fmt.id)}
+                    className={`py-2 px-2 rounded-xl border text-[11px] font-black cursor-pointer transition-all ${
+                      newAdType === fmt.id
+                        ? 'bg-emerald-500/15 border-emerald-500 text-emerald-400'
+                        : 'bg-slate-50 dark:bg-[#040D0A] border-slate-200 dark:border-emerald-500/20 text-slate-500'
+                    }`}
+                  >
+                    {fmt.label}
+                  </button>
+                ))}
+              </div>
 
               <div className="space-y-1.5">
                 <label className="text-[10px] font-black uppercase tracking-wider text-slate-400 px-1">
