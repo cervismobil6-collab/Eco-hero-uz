@@ -147,6 +147,23 @@ export const AdminDashboardPage: React.FC = () => {
   const [searchQuery, setSearchQuery] = useState('');
   const [reportFilterStatus, setReportFilterStatus] = useState<'all' | 'pending' | 'resolved' | 'rejected'>('all');
   const [isSidebarOpen, setIsSidebarOpen] = useState(false);
+
+  useEffect(() => {
+    if (!isSidebarOpen) return;
+    const onKeyDown = (e: KeyboardEvent) => {
+      if (e.key === 'Escape') setIsSidebarOpen(false);
+    };
+    const prevOverflow = document.body.style.overflow;
+    if (window.innerWidth < 1024) {
+      document.body.style.overflow = 'hidden';
+    }
+    window.addEventListener('keydown', onKeyDown);
+    return () => {
+      document.body.style.overflow = prevOverflow;
+      window.removeEventListener('keydown', onKeyDown);
+    };
+  }, [isSidebarOpen]);
+
   const [growthData, setGrowthData] = useState<DistrictUserGrowthResponse | null>(null);
   const [growthLoading, setGrowthLoading] = useState(false);
   const [growthForbidden, setGrowthForbidden] = useState(false);
@@ -777,13 +794,21 @@ export const AdminDashboardPage: React.FC = () => {
       {isSidebarOpen && (
         <div
           onClick={() => setIsSidebarOpen(false)}
-          className="fixed inset-0 z-40 bg-black/70 backdrop-blur-sm lg:hidden"
+          aria-hidden="true"
+          className="fixed inset-0 z-[70] bg-black/75 backdrop-blur-sm lg:hidden"
         />
       )}
 
       {/* Sidebar */}
-      <aside className={`fixed inset-y-0 left-0 z-50 w-68 bg-white dark:bg-[#061812] border-r border-slate-200 dark:border-emerald-500/20 transition-transform duration-300 lg:translate-x-0 ${isSidebarOpen ? 'translate-x-0' : '-translate-x-full'}`}>
-        <div className="h-full flex flex-col p-4 space-y-4 overflow-y-auto scrollbar-hide">
+      <aside
+        aria-label="Kabinet menyusi"
+        className={`fixed inset-y-0 left-0 z-[80] lg:z-30 w-68 max-w-[85vw] bg-white dark:bg-[#061812] border-r border-slate-200 dark:border-emerald-500/20 transition-transform duration-300 lg:translate-x-0 ${
+          isSidebarOpen
+            ? 'translate-x-0 pointer-events-auto shadow-2xl'
+            : '-translate-x-full pointer-events-none lg:pointer-events-auto'
+        }`}
+      >
+        <div className="h-full flex flex-col p-4 lg:pt-28 space-y-4 overflow-y-auto scrollbar-hide">
           <div className="flex items-center justify-between px-1">
             <div className="flex items-center gap-2.5">
               <div className="w-10 h-10 rounded-xl bg-gradient-to-br from-[#00F5A0] to-[#10B981] flex items-center justify-center text-[#04110B] border-b-2 border-emerald-700 shrink-0">
@@ -879,6 +904,7 @@ export const AdminDashboardPage: React.FC = () => {
             </div>
             <button
               onClick={() => {
+                setIsSidebarOpen(false);
                 logoutUser();
                 setGlobalTab('home');
               }}

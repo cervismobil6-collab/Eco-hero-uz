@@ -323,11 +323,11 @@ const AppContent: React.FC = () => {
   }
 
   return (
-    <div className="min-h-screen w-full max-w-full overflow-x-clip bg-[var(--eco-void)] text-[var(--eco-text)] relative flex flex-col transition-colors selection:bg-emerald-500/20">
+    <div className="min-h-screen w-full max-w-full overflow-x-clip bg-[var(--eco-void)] text-[var(--eco-text)] relative isolate flex flex-col transition-colors selection:bg-emerald-500/20">
       <NationalPatternBg
         pattern={siteSettings.theme?.nationalPattern || 'atlas'}
         opacity={siteSettings.theme?.patternOpacity ?? 0.045}
-        className="z-0"
+        className="fixed inset-0 -z-10"
       />
       {gmpQuotaExceeded && (
         <div className="bg-amber-50 border-b border-amber-200 text-amber-900 px-4 py-2.5 text-xs md:text-sm text-center sticky top-0 z-50 shadow-sm">
@@ -389,7 +389,7 @@ const AppContent: React.FC = () => {
       <Navbar />
 
       {/* Main Viewport Content */}
-      <main className="relative z-10 flex-1 w-full max-w-full min-w-0 pb-28 xl:pb-8">
+      <main className="relative flex-1 w-full max-w-full min-w-0 pb-28 xl:pb-8">
         {renderActivePage()}
       </main>
 
