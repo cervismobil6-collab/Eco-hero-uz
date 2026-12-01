@@ -185,6 +185,10 @@ const ALLOWED_CATALOG_FIELDS: Record<string, string[]> = {
     'duplicateWindowHours', 'updatedAt', 'updatedBy',
   ],
   catalog_tombstones: ['id', 'collectionName', 'targetId', 'deletedByUid', 'deletedAt'],
+  site_settings: [
+    'id', 'version', 'brand', 'images', 'homeCards', 'theme', 'texts',
+    'updatedAt', 'updatedByUid', 'updatedByName',
+  ],
 };
 
 function sanitizeCatalogRecord(collectionName: string, record: Record<string, any>): Record<string, any> | null {
@@ -303,17 +307,19 @@ export async function fetchAllCatalogFromFirestoreRest(): Promise<{
   ecoAds: any[];
   homePosts: any[];
   rewardSettings: Record<string, any> | null;
+  siteSettings: Record<string, any> | null;
   tombstones: { id: string; collectionName: string; targetId: string; deletedAt: string }[];
 } | null> {
   const cfg = getFirebaseConfig();
   if (!cfg) return null;
 
-  const [missions, shopItems, ecoAds, homePosts, rewardSettings, rawTombstones] = await Promise.all([
+  const [missions, shopItems, ecoAds, homePosts, rewardSettings, siteSettings, rawTombstones] = await Promise.all([
     runFirestoreQuery('eco_missions', { fieldPath: 'status', op: 'IN', value: ['active', 'paused'] }),
     runFirestoreQuery('shopItems', { fieldPath: 'stock', op: 'GREATER_THAN_OR_EQUAL', value: 0 }),
     runFirestoreQuery('eco_ads', { fieldPath: 'status', op: 'IN', value: ['active', 'paused'] }),
     runFirestoreQuery('home_posts', { fieldPath: 'status', op: 'IN', value: ['active', 'paused'] }),
     getSingleFirestoreDoc('reward_settings', 'default'),
+    getSingleFirestoreDoc('site_settings', 'global'),
     runFirestoreQuery('catalog_tombstones', {
       fieldPath: 'collectionName',
       op: 'IN',
@@ -330,7 +336,7 @@ export async function fetchAllCatalogFromFirestoreRest(): Promise<{
       deletedAt: String(t.deletedAt || ''),
     }));
 
-  return { missions, shopItems, ecoAds, homePosts, rewardSettings, tombstones };
+  return { missions, shopItems, ecoAds, homePosts, rewardSettings, siteSettings, tombstones };
 }
 
 export async function upsertCatalogDocToFirestoreRest(

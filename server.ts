@@ -67,7 +67,9 @@ import {
   recordActiveSession,
   revokeUserSession,
   syncUnifiedUserMetadata,
+  sanitizeSiteSettingsPayload,
 } from './server-db';
+import { mergeSiteSettings, DEFAULT_SITE_SETTINGS } from './src/config/siteSettingsDefaults';
 import {
   RETIRED_CATALOG_IDS,
   fetchAllCatalogFromFirestoreRest,
@@ -118,9 +120,21 @@ const HAS_EXTERNAL_DATA_DIR = Boolean(
   String(process.env.DATA_DIR || process.env.RAILWAY_VOLUME_MOUNT_PATH || '').trim()
 );
 const LEGACY_PUBLIC_UPLOADS_DIR = path.join(process.cwd(), 'public', 'uploads');
-const UPLOADS_DIR = HAS_EXTERNAL_DATA_DIR
-  ? path.join(PERSISTENT_DATA_DIR, 'uploads')
-  : LEGACY_PUBLIC_UPLOADS_DIR;
+const DEFAULT_DATA_UPLOADS_DIR = '/data/uploads';
+function resolveUploadsDir(): string {
+  if (HAS_EXTERNAL_DATA_DIR) {
+    return path.join(PERSISTENT_DATA_DIR, 'uploads');
+  }
+  try {
+    if (fs.existsSync('/data')) {
+      fs.mkdirSync(DEFAULT_DATA_UPLOADS_DIR, { recursive: true });
+      fs.accessSync(DEFAULT_DATA_UPLOADS_DIR, fs.constants.W_OK);
+      return DEFAULT_DATA_UPLOADS_DIR;
+    }
+  } catch {}
+  return LEGACY_PUBLIC_UPLOADS_DIR;
+}
+const UPLOADS_DIR = resolveUploadsDir();
 try {
   fs.mkdirSync(UPLOADS_DIR, { recursive: true });
   if (UPLOADS_DIR !== LEGACY_PUBLIC_UPLOADS_DIR && fs.existsSync(LEGACY_PUBLIC_UPLOADS_DIR)) {
@@ -978,6 +992,7 @@ app.get('/api/bootstrap', (req: AuthenticatedRequest, res) => {
       ecoTasks: visibleTasks,
       registrationApplications: visibleApplications,
       rewardSettings: centralDb.rewardSettings,
+      siteSettings: centralDb.siteSettings || mergeSiteSettings(DEFAULT_SITE_SETTINGS),
       ambassadors: visibleAmbassadors,
       shopItems: centralDb.shopItems,
       shopOrders: visibleOrders,
@@ -7149,6 +7164,76 @@ app.patch('/api/admin/reward-settings', requireRoles('super_admin'), (req: Authe
     });
 
     res.json({ success: true, settings: updated });
+  } catch (err: any) {
+    res.status(500).json({ error: err.message });
+  }
+});
+
+// Configurable Site Design, Content, Images, Home Cards & National Themes (Super Admin)
+app.get('/api/site-settings', (_req, res) => {
+  res.json({
+    success: true,
+    settings: centralDb.siteSettings || mergeSiteSettings(DEFAULT_SITE_SETTINGS),
+  });
+});
+
+app.put('/api/admin/site-settings', requireRoles('super_admin'), (req: AuthenticatedRequest, res) => {
+  try {
+    const sanitized = sanitizeSiteSettingsPayload(req.body, {
+      uid: req.authUser.uid,
+      fullName: req.authUser.fullName,
+    });
+    sanitized.version = ((centralDb.siteSettings?.version as number) || 1) + 1;
+    centralDb.siteSettings = sanitized;
+    saveCentralDb();
+    broadcastRealtimeEvent('db:updated', { scope: 'site_settings' });
+    upsertCatalogDocToFirestoreRest('site_settings', 'global', sanitized, getFirebaseTokenFromReq(req)).catch(() => {});
+
+    addAuditLog({
+      actorUid: req.authUser.uid,
+      actorName: req.authUser.fullName,
+      actorRole: 'super_admin',
+      action: 'update_site_settings',
+      targetCollection: 'site_settings',
+      targetId: 'global',
+      details: {
+        preset: sanitized.theme.activePresetId,
+        pattern: sanitized.theme.nationalPattern,
+        homeCardsCount: sanitized.homeCards.length,
+        appName: sanitized.brand.appName,
+      },
+    });
+
+    res.json({ success: true, settings: sanitized });
+  } catch (err: any) {
+    res.status(500).json({ error: err.message });
+  }
+});
+
+app.post('/api/admin/site-settings/reset', requireRoles('super_admin'), (req: AuthenticatedRequest, res) => {
+  try {
+    const resetSettings = mergeSiteSettings(DEFAULT_SITE_SETTINGS);
+    resetSettings.version = ((centralDb.siteSettings?.version as number) || 1) + 1;
+    resetSettings.updatedAt = new Date().toISOString();
+    resetSettings.updatedByUid = req.authUser.uid;
+    resetSettings.updatedByName = req.authUser.fullName;
+
+    centralDb.siteSettings = resetSettings;
+    saveCentralDb();
+    broadcastRealtimeEvent('db:updated', { scope: 'site_settings' });
+    upsertCatalogDocToFirestoreRest('site_settings', 'global', resetSettings, getFirebaseTokenFromReq(req)).catch(() => {});
+
+    addAuditLog({
+      actorUid: req.authUser.uid,
+      actorName: req.authUser.fullName,
+      actorRole: 'super_admin',
+      action: 'reset_site_settings',
+      targetCollection: 'site_settings',
+      targetId: 'global',
+      details: { resetToDefault: true },
+    });
+
+    res.json({ success: true, settings: resetSettings });
   } catch (err: any) {
     res.status(500).json({ error: err.message });
   }
@@ -18959,14 +19044,22 @@ async function handleTelegramUpdateSerialized(update: any) {
         return;
       }
 
+      const brandName = centralDb.siteSettings?.brand?.appName || 'ECO HERO';
+      const welcomeBannerUrl = String(centralDb.siteSettings?.images?.botWelcomeBannerUrl || '').trim();
+      const sendWelcome = async (caption: string, extraOptions: any) => {
+        if (welcomeBannerUrl) {
+          return await sendTelegramPhoto(chatId, welcomeBannerUrl, caption, extraOptions);
+        }
+        return await sendTelegramMessage(chatId, caption, extraOptions);
+      };
+
       if (checkIsSuperAdmin({ telegramId: chatKey, verifiedTelegram: true }) || Boolean(regUser && checkIsSuperAdmin(regUser))) {
-        await sendTelegramMessage(
-          chatId,
+        await sendWelcome(
           `👑 <b>Assalomu alaykum, Bosh Administrator!</b>\n\nBot, Mini App va Veb/PWA yagona xotirada faol ishlamoqda.\nBuyruqlar: /admin · /profile · /web · /sync · /apply · /activity · /report · /tasks · /rank · /coins · /invite`,
           {
             reply_markup: {
               inline_keyboard: [
-                [{ text: '🌍 ECO HERO Boshqaruv Paneli', web_app: { url: APP_URL } }],
+                [{ text: `🌍 ${brandName} Boshqaruv Paneli`, web_app: { url: APP_URL } }],
                 [{ text: '✏️ Profilni yangilash', callback_data: 'restart_reg' }],
               ],
             },
@@ -18980,13 +19073,12 @@ async function handleTelegramUpdateSerialized(update: any) {
           startParam && !startParam.startsWith('link_')
             ? `\n\nℹ️ <i>Siz botga avvaldan qo'shilganingiz sababli referal bonusi faqat botga birinchi marta kirayotgan do'stlarga beriladi.</i>`
             : '';
-        await sendTelegramMessage(
-          chatId,
+        await sendWelcome(
           `🌿 <b>Assalomu alaykum, ${regUser.fullName}!</b>\n\n💰 <b>Balans:</b> ${regUser.ecoCoins} EcoCoin · ⚡ <b>${regUser.ecoXP || 0} XP</b>\n🏫 <b>Maktab:</b> ${regUser.schoolName}\n🛡 <b>Rol:</b> ${regUser.role}${refRejectedNotice}\n\n<b>Mavjud buyruqlar:</b>\n• /report — Ekologik muammo xabar qilish\n• /activity — Eko-faoliyat (foto/video) yuklash\n• /web — Veb / PWA ga kirish kodi · /sync — Sinxronlash\n• /profile — Profilim · /invite — Do'st taklif qilish\n• /tasks — Vazifalarim · /rank — Reytinglar · /coins — Hamyon`,
           {
             reply_markup: {
               inline_keyboard: [
-                [{ text: '🌍 ECO HERO ilovasini ochish', web_app: { url: APP_URL } }],
+                [{ text: `🌍 ${brandName} ilovasini ochish`, web_app: { url: APP_URL } }],
                 [{ text: '✏️ Profilni tahrirlash', callback_data: 'restart_reg' }],
               ],
             },
@@ -19010,9 +19102,8 @@ async function handleTelegramUpdateSerialized(update: any) {
         firstTimeRefEligible: canApplyReferral,
         updatedAt: Date.now(),
       });
-      await sendTelegramMessage(
-        chatId,
-        `🌿 <b>Assalomu alaykum! ECO HERO platformasiga xush kelibsiz!</b>\n\nRo'yxatdan o'tib +${welcomeBonus} EcoCoin${canApplyReferral ? ` (+${inviteeBonus} birinchi qo'shilish bonusi)` : ''} olish uchun telefon raqamingizni yuboring:\n\n1️⃣ Pastdagi <b>«📲 Telefon raqamni yuborish»</b> tugmasini bosing:`,
+      await sendWelcome(
+        `🌿 <b>Assalomu alaykum! ${brandName} platformasiga xush kelibsiz!</b>\n\nRo'yxatdan o'tib +${welcomeBonus} EcoCoin${canApplyReferral ? ` (+${inviteeBonus} birinchi qo'shilish bonusi)` : ''} olish uchun telefon raqamingizni yuboring:\n\n1️⃣ Pastdagi <b>«📲 Telefon raqamni yuborish»</b> tugmasini bosing:`,
         {
           reply_markup: {
             keyboard: [[{ text: '📲 Telefon raqamni yuborish', request_contact: true }]],

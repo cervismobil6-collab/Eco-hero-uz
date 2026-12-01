@@ -1,6 +1,8 @@
 import fs from 'fs';
 import path from 'path';
 import { calculateLevelFromXp } from './src/utils/level';
+import { SiteSettingsConfig, SiteThemeId, NationalPatternId } from './src/types/eco';
+import { DEFAULT_SITE_SETTINGS, mergeSiteSettings } from './src/config/siteSettingsDefaults';
 
 export interface RewardSettingsRecord {
   id: string;
@@ -97,6 +99,7 @@ export interface UnifiedDatabase {
   mediaSubmissions: any[];
   ecoTasks: any[];
   rewardSettings: RewardSettingsRecord;
+  siteSettings?: SiteSettingsConfig;
   shopItems: any[];
   shopOrders: any[];
   transactions: any[];
@@ -1339,6 +1342,7 @@ function createDefaultDatabase(): UnifiedDatabase {
     mediaSubmissions: [...SEED_MEDIA_SUBMISSIONS],
     ecoTasks: [...SEED_ECO_TASKS],
     rewardSettings: { ...DEFAULT_REWARD_SETTINGS },
+    siteSettings: mergeSiteSettings(null),
     shopItems: [...SEED_SHOP_ITEMS],
     shopOrders: [...SEED_SHOP_ORDERS],
     transactions: [...SEED_TRANSACTIONS],
@@ -1944,6 +1948,7 @@ function loadUnifiedDatabase(): { db: UnifiedDatabase; needsSave: boolean } {
           parsed.telegramLoginTokens && typeof parsed.telegramLoginTokens === 'object'
             ? parsed.telegramLoginTokens
             : {},
+        siteSettings: sanitizeSiteSettingsPayload(parsed.siteSettings),
       };
 
       const { db: purgedDb, changed } = purgeDemoRecordsFromDb(hydrated);
@@ -4292,3 +4297,143 @@ export function removeDeletedId(id: string) {
   if (!id || !Array.isArray(centralDb.deletedIds)) return;
   centralDb.deletedIds = centralDb.deletedIds.filter((entry) => entry !== id);
 }
+
+function isSafeMediaOrLinkUrl(value: unknown, allowEmpty = true): boolean {
+  if (value === undefined || value === null) return allowEmpty;
+  const s = String(value).trim();
+  if (!s) return allowEmpty;
+  if (s.length > 1024) return false;
+  if (/^(javascript|vbscript|data):/i.test(s)) return false;
+  return /^(https?:\/\/|\/uploads\/|\/assets\/|\/[a-zA-Z0-9._-]+\.(png|jpg|jpeg|webp|svg|ico)$)/i.test(s);
+}
+
+function sanitizeHexColor(value: unknown): string | undefined {
+  if (typeof value !== 'string') return undefined;
+  const trimmed = value.trim();
+  return /^#([0-9a-fA-F]{3}|[0-9a-fA-F]{6}|[0-9a-fA-F]{8})$/.test(trimmed) ? trimmed : undefined;
+}
+
+export function sanitizeSiteSettingsPayload(
+  raw: any,
+  actor?: { uid?: string; fullName?: string }
+): SiteSettingsConfig {
+  const validThemePresets = new Set<SiteThemeId>([
+    'default',
+    'samarqand',
+    'registon',
+    'paxta',
+    'atirgul',
+    'tog',
+    'quyosh',
+  ]);
+  const validPatterns = new Set<NationalPatternId>(['none', 'atlas', 'ikat', 'kosa_gul', 'girih']);
+
+  const base = mergeSiteSettings(DEFAULT_SITE_SETTINGS);
+  if (!raw || typeof raw !== 'object') {
+    return base;
+  }
+
+  const sanitizedImages: Record<string, string> = { ...base.images };
+  if (raw.images && typeof raw.images === 'object') {
+    for (const [k, v] of Object.entries(raw.images)) {
+      if (!/^[a-zA-Z0-9_]{1,64}$/.test(k)) continue;
+      if (v === '') {
+        sanitizedImages[k] = '';
+      } else if (isSafeMediaOrLinkUrl(v, false)) {
+        sanitizedImages[k] = String(v).trim().slice(0, 1024);
+      }
+    }
+  }
+
+  const sanitizedHomeCards =
+    Array.isArray(raw.homeCards) && raw.homeCards.length > 0
+      ? raw.homeCards.slice(0, 24).map((c: any, idx: number) => {
+          const safeId = String(c?.id || `card_${idx + 1}`).replace(/[^a-zA-Z0-9_-]/g, '_').slice(0, 64) || `card_${idx + 1}`;
+          return {
+            id: safeId,
+            title: {
+              uz: String(c?.title?.uz || 'Karta').trim().slice(0, 120),
+              ru: String(c?.title?.ru || c?.title?.uz || 'Карточка').trim().slice(0, 120),
+              en: String(c?.title?.en || c?.title?.uz || 'Card').trim().slice(0, 120),
+            },
+            subtitle: {
+              uz: String(c?.subtitle?.uz || '').trim().slice(0, 260),
+              ru: String(c?.subtitle?.ru || c?.subtitle?.uz || '').trim().slice(0, 260),
+              en: String(c?.subtitle?.en || c?.subtitle?.uz || '').trim().slice(0, 260),
+            },
+            actionLabel: {
+              uz: String(c?.actionLabel?.uz || 'Ochish').trim().slice(0, 48),
+              ru: String(c?.actionLabel?.ru || c?.actionLabel?.uz || 'Открыть').trim().slice(0, 48),
+              en: String(c?.actionLabel?.en || c?.actionLabel?.uz || 'Open').trim().slice(0, 48),
+            },
+            imageUrl: isSafeMediaOrLinkUrl(c?.imageUrl, false)
+              ? String(c.imageUrl).trim().slice(0, 1024)
+              : '/assets/eco/eco_forest.jpg',
+            targetTab: String(c?.targetTab || 'home').replace(/[^a-zA-Z0-9_-]/g, '').slice(0, 40) || 'home',
+            externalUrl:
+              c?.externalUrl && /^https?:\/\//i.test(String(c.externalUrl).trim())
+                ? String(c.externalUrl).trim().slice(0, 1024)
+                : undefined,
+            visible: c?.visible !== false,
+            order: typeof c?.order === 'number' && Number.isFinite(c.order) ? Math.max(0, Math.min(100, Math.round(c.order))) : idx,
+          };
+        })
+      : base.homeCards;
+
+  const customColorsRaw = raw.theme?.customColors && typeof raw.theme.customColors === 'object' ? raw.theme.customColors : {};
+  const customColors: Record<string, string> = {};
+  for (const ck of ['primary', 'secondary', 'background', 'surface', 'button', 'buttonText', 'text']) {
+    const cleanHex = sanitizeHexColor(customColorsRaw[ck]);
+    if (cleanHex) customColors[ck] = cleanHex;
+  }
+
+  const presetId = validThemePresets.has(raw.theme?.activePresetId) ? raw.theme.activePresetId : base.theme.activePresetId;
+  const patternId = validPatterns.has(raw.theme?.nationalPattern) ? raw.theme.nationalPattern : base.theme.nationalPattern;
+
+  const sanitizedTexts: Record<'uz' | 'ru' | 'en', Record<string, string>> = { uz: {}, ru: {}, en: {} };
+  for (const lang of ['uz', 'ru', 'en'] as const) {
+    const src = raw.texts?.[lang];
+    if (src && typeof src === 'object') {
+      for (const [tk, tv] of Object.entries(src)) {
+        if (!/^[a-zA-Z0-9._-]{1,80}$/.test(tk)) continue;
+        if (typeof tv === 'string' && tv.trim().length > 0) {
+          sanitizedTexts[lang][tk] = tv.trim().slice(0, 500);
+        }
+      }
+    }
+  }
+
+  return {
+    id: 'global',
+    version: typeof raw.version === 'number' && Number.isFinite(raw.version) ? Math.max(1, Math.round(raw.version)) : base.version,
+    brand: {
+      appName: String(raw.brand?.appName || base.brand.appName).trim().slice(0, 64) || base.brand.appName,
+      appSubtitle: String(raw.brand?.appSubtitle ?? base.brand.appSubtitle).trim().slice(0, 64),
+      tagline: {
+        uz: String(raw.brand?.tagline?.uz || base.brand.tagline.uz).trim().slice(0, 220),
+        ru: String(raw.brand?.tagline?.ru || base.brand.tagline.ru).trim().slice(0, 220),
+        en: String(raw.brand?.tagline?.en || base.brand.tagline.en).trim().slice(0, 220),
+      },
+      botUsername: String(raw.brand?.botUsername || base.brand.botUsername).trim().replace(/^@/, '').slice(0, 64) || base.brand.botUsername,
+      supportUrl: isSafeMediaOrLinkUrl(raw.brand?.supportUrl, false) ? String(raw.brand.supportUrl).trim().slice(0, 256) : base.brand.supportUrl,
+      newsChannelUrl: isSafeMediaOrLinkUrl(raw.brand?.newsChannelUrl, false) ? String(raw.brand.newsChannelUrl).trim().slice(0, 256) : base.brand.newsChannelUrl,
+    },
+    images: sanitizedImages,
+    homeCards: sanitizedHomeCards.sort((a: any, b: any) => a.order - b.order),
+    theme: {
+      activePresetId: presetId,
+      allowUserThemeOverride: raw.theme?.allowUserThemeOverride !== false,
+      nationalPattern: patternId,
+      patternOpacity:
+        typeof raw.theme?.patternOpacity === 'number' && Number.isFinite(raw.theme.patternOpacity)
+          ? Math.max(0, Math.min(0.25, raw.theme.patternOpacity))
+          : base.theme.patternOpacity,
+      customColors,
+    },
+    texts: sanitizedTexts,
+    updatedAt: new Date().toISOString(),
+    updatedByUid: actor?.uid || raw.updatedByUid || base.updatedByUid,
+    updatedByName: actor?.fullName || raw.updatedByName || base.updatedByName,
+  };
+}
+

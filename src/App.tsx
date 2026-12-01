@@ -33,6 +33,7 @@ const VoucherPublicPage = lazy(() => import('./pages/VoucherPublicPage').then(m 
 import { GlobalErrorBoundary } from './components/common/GlobalErrorBoundary';
 import { OfflineSyncBanner } from './components/common/OfflineSyncBanner';
 import { DailyStreakModal } from './components/common/DailyStreakModal';
+import { NationalPatternBg } from './components/common/NationalPatternBg';
 import { CheckCircle2, AlertTriangle, X, Loader2, Sparkles, WifiOff, RotateCw } from 'lucide-react';
 
 function getVoucherCodeFromLocation(): string | null {
@@ -114,6 +115,7 @@ const AppContent: React.FC = () => {
     isServerConnected,
     isCheckingConnection,
     checkServerHealth,
+    siteSettings,
   } = useEco();
 
   const [publicVoucherCode, setPublicVoucherCode] = React.useState<string | null>(() => getVoucherCodeFromLocation());
@@ -321,7 +323,12 @@ const AppContent: React.FC = () => {
   }
 
   return (
-    <div className="min-h-screen w-full max-w-full overflow-x-clip bg-[#F4F8F5] dark:bg-[#040D0A] text-slate-900 dark:text-slate-100 flex flex-col transition-colors selection:bg-emerald-500/25 selection:text-emerald-300">
+    <div className="min-h-screen w-full max-w-full overflow-x-clip bg-[var(--eco-void)] text-[var(--eco-text)] relative flex flex-col transition-colors selection:bg-emerald-500/20">
+      <NationalPatternBg
+        pattern={siteSettings.theme?.nationalPattern || 'atlas'}
+        opacity={siteSettings.theme?.patternOpacity ?? 0.045}
+        className="z-0"
+      />
       {gmpQuotaExceeded && (
         <div className="bg-amber-50 border-b border-amber-200 text-amber-900 px-4 py-2.5 text-xs md:text-sm text-center sticky top-0 z-50 shadow-sm">
           <span>
@@ -382,7 +389,7 @@ const AppContent: React.FC = () => {
       <Navbar />
 
       {/* Main Viewport Content */}
-      <main className="flex-1 w-full max-w-full min-w-0 pb-28 xl:pb-8">
+      <main className="relative z-10 flex-1 w-full max-w-full min-w-0 pb-28 xl:pb-8">
         {renderActivePage()}
       </main>
 

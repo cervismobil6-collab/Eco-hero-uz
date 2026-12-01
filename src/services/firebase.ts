@@ -40,7 +40,9 @@ import {
   AuditLog,
   Notification,
   UserRole,
+  SiteSettingsConfig,
 } from '../types/eco';
+import { mergeSiteSettings } from '../config/siteSettingsDefaults';
 
 // Fallback configuration if cloud provisioning has not completed yet
 import firebaseConfig from '../../firebase-applet-config.json';
@@ -450,3 +452,51 @@ export async function syncSchoolCaptainAwardToFirestore(award: {
     handleFirestoreError(err, OperationType.WRITE, `school_captain_awards/${award?.id || 'unknown'}`);
   }
 }
+
+export async function fetchSiteSettingsFromFirestore(): Promise<SiteSettingsConfig | null> {
+  try {
+    if (!db) return null;
+    const snap = await getDoc(doc(db, 'site_settings', 'global'));
+    if (!snap.exists()) return null;
+    return mergeSiteSettings(snap.data() as Partial<SiteSettingsConfig>);
+  } catch (err) {
+    handleFirestoreError(err, OperationType.GET, 'site_settings/global');
+    return null;
+  }
+}
+
+export async function saveSiteSettingsToFirestore(settings: SiteSettingsConfig): Promise<void> {
+  try {
+    if (!db || !auth?.currentUser) return;
+    const payload = {
+      ...settings,
+      id: 'global',
+      updatedAt: settings.updatedAt || new Date().toISOString(),
+    };
+    await setDoc(doc(db, 'site_settings', 'global'), payload, { merge: false });
+  } catch (err) {
+    handleFirestoreError(err, OperationType.WRITE, 'site_settings/global');
+  }
+}
+
+export function subscribeSiteSettingsFromFirestore(
+  onUpdate: (settings: SiteSettingsConfig) => void
+): () => void {
+  if (!db) return () => {};
+  try {
+    return onSnapshot(
+      doc(db, 'site_settings', 'global'),
+      (snap) => {
+        if (snap.exists()) {
+          onUpdate(mergeSiteSettings(snap.data() as Partial<SiteSettingsConfig>));
+        }
+      },
+      (err) => {
+        handleFirestoreError(err, OperationType.GET, 'site_settings/global');
+      }
+    );
+  } catch {
+    return () => {};
+  }
+}
+

@@ -4,25 +4,25 @@ import { motion, AnimatePresence } from 'framer-motion';
 import { useEco } from '../../context/EcoContext';
 
 export const MobileNav: React.FC = () => {
-  const { activeTab, setActiveTab, triggerHaptic } = useEco();
+  const { activeTab, setActiveTab, triggerHaptic, t } = useEco();
 
   if (['ai', 'quiz', 'knowledge', 'innovation'].includes(activeTab)) {
     return null;
   }
 
   const items = [
-    { id: 'home', label: 'Bosh', icon: Home },
-    { id: 'map', label: 'Xarita', icon: MapPin },
-    { id: 'ai', label: 'Eco AI', icon: Sparkles, isCenter: true },
-    { id: 'admin', label: 'Kabinet', icon: ShieldAlert },
-    { id: 'shop', label: 'Eco Bozor', icon: ShoppingBag },
+    { id: 'home', label: t('nav.mobileHome'), icon: Home },
+    { id: 'map', label: t('nav.mobileMap'), icon: MapPin },
+    { id: 'ai', label: t('nav.ai'), icon: Sparkles, isCenter: true },
+    { id: 'admin', label: t('nav.admin'), icon: ShieldAlert },
+    { id: 'shop', label: t('nav.shop'), icon: ShoppingBag },
   ];
 
   return (
     <div className="fixed bottom-3 sm:bottom-5 left-3 right-3 sm:left-4 sm:right-4 max-w-md mx-auto z-50 xl:hidden">
       <nav
         aria-label="Mobil navigatsiya"
-        className="bg-white/92 dark:bg-[#06150F]/92 backdrop-blur-2xl border border-emerald-500/20 shadow-[0_18px_45px_rgba(4,13,10,0.45)] rounded-[28px] px-2 py-1.5"
+        className="bg-white/95 dark:bg-[#06150F]/95 backdrop-blur-xl border border-[var(--eco-border)] shadow-lg rounded-[26px] px-2 py-1.5"
       >
         <div className="flex items-center justify-between relative">
           {items.map((item) => {
@@ -38,19 +38,22 @@ export const MobileNav: React.FC = () => {
                     setActiveTab(item.id);
                   }}
                   aria-label={item.label}
-                  className="relative -mt-9 group cursor-pointer"
+                  className="relative -mt-8 group cursor-pointer"
                 >
                   <motion.div
-                    whileTap={{ scale: 0.9 }}
-                    className={`w-14 h-14 rounded-2xl rotate-3 flex items-center justify-center shadow-xl transition-all duration-300 border-2 ${
-                      isActive
-                        ? 'bg-gradient-to-tr from-emerald-400 to-teal-300 text-[#040D0A] border-emerald-200 shadow-emerald-400/40'
-                        : 'bg-gradient-to-tr from-emerald-600 to-teal-500 text-white border-white dark:border-[#06150F] shadow-emerald-500/30'
-                    }`}
+                    whileTap={{ scale: 0.92 }}
+                    style={{
+                      backgroundColor: 'var(--eco-button)',
+                      color: 'var(--eco-button-text)',
+                    }}
+                    className="w-13 h-13 rounded-2xl flex items-center justify-center shadow-md border-2 border-white dark:border-[#06150F] transition-all duration-200"
                   >
-                    <Icon className="w-6 h-6 -rotate-3" />
+                    <Icon className="w-6 h-6" />
                   </motion.div>
-                  <span className="block text-[9px] font-black text-emerald-600 dark:text-emerald-400 uppercase tracking-wider mt-1">
+                  <span
+                    style={{ color: 'var(--eco-primary)' }}
+                    className="block text-[9px] font-black uppercase tracking-wider mt-1"
+                  >
                     {item.label}
                   </span>
                 </button>
@@ -70,21 +73,27 @@ export const MobileNav: React.FC = () => {
                   {isActive && (
                     <motion.div
                       layoutId="mobile-nav-active"
-                      className="absolute inset-0.5 bg-emerald-500/12 dark:bg-emerald-400/15 rounded-2xl border border-emerald-500/30"
+                      style={{
+                        backgroundColor: 'var(--eco-accent-soft)',
+                        borderColor: 'var(--eco-border)',
+                      }}
+                      className="absolute inset-0.5 rounded-2xl border"
                       transition={{ type: 'spring', stiffness: 320, damping: 28 }}
                     />
                   )}
                 </AnimatePresence>
 
                 <Icon
+                  style={isActive ? { color: 'var(--eco-primary)' } : undefined}
                   className={`w-5 h-5 relative z-10 transition-colors duration-200 ${
-                    isActive ? 'text-emerald-600 dark:text-emerald-400' : 'text-slate-400 dark:text-slate-500'
+                    isActive ? '' : 'text-slate-400 dark:text-slate-500'
                   }`}
                 />
 
                 <span
+                  style={isActive ? { color: 'var(--eco-primary)' } : undefined}
                   className={`text-[9px] font-extrabold tracking-tight mt-0.5 relative z-10 transition-colors ${
-                    isActive ? 'text-emerald-600 dark:text-emerald-400' : 'text-slate-400 dark:text-slate-500'
+                    isActive ? '' : 'text-slate-400 dark:text-slate-500'
                   }`}
                 >
                   {item.label}

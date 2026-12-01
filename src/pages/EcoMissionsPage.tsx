@@ -189,8 +189,9 @@ function getMissionQuestions(mission: EcoMission): QuizQuestionItem[] {
 }
 
 const MissionCardPhoto: React.FC<{ mission: EcoMission }> = ({ mission }) => {
+  const { siteSettings } = useEco();
   const [failed, setFailed] = useState(false);
-  const src = resolveMissionPhoto(mission);
+  const src = resolveMissionPhoto(mission, siteSettings.images);
 
   return (
     <div className="relative w-[88px] sm:w-[112px] min-h-[96px] sm:min-h-[112px] rounded-xl overflow-hidden shrink-0 bg-[#04110C] border border-emerald-500/20">

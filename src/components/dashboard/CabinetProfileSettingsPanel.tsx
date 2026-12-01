@@ -20,6 +20,7 @@ import {
   MessageSquare,
   MonitorSmartphone,
   Moon,
+  Palette,
   Phone,
   School as SchoolIcon,
   Settings,
@@ -32,6 +33,8 @@ import {
 } from 'lucide-react';
 import { motion, AnimatePresence } from 'framer-motion';
 import { useEco } from '../../context/EcoContext';
+import { NATIONAL_THEME_PRESETS } from '../../config/themes';
+import { SiteThemeId } from '../../types/eco';
 import { UZBEKISTAN_DISTRICTS, UZBEKISTAN_REGIONS } from '../../data/mockData';
 import { openAdTargetUrl, parseApiJson, resolveMediaUrl } from '../../utils/api';
 import realisticAvatarImg from '../../assets/images/profile_avatar_realistic_1795605008121.jpg';
@@ -68,6 +71,14 @@ export const CabinetProfileSettingsPanel: React.FC = () => {
     apiFetch,
     showNotification,
     setActiveTab: setGlobalTab,
+    siteSettings,
+    language,
+    setLanguage,
+    t,
+    userThemePresetId,
+    setUserThemePresetId,
+    resolvedThemeId,
+    resolveSiteImage,
   } = useEco();
 
   const [activeTab, setActiveTab] = useState<PanelTab>(profileSettingsInitialSection || 'personal');
@@ -146,17 +157,19 @@ export const CabinetProfileSettingsPanel: React.FC = () => {
       setPhoneToLink(user.phoneNumber || '+998 ');
       setAllowMessages(user.allowStudentMessages ?? true);
       setNotifsEnabled(user.notificationsEnabled ?? true);
-      setPreferredLang(user.preferredLanguage || 'uz');
+      setPreferredLang(user.preferredLanguage || language || 'uz');
       setPersonalError(null);
       setPasswordFeedback(null);
       setLoadingSessions(true);
       fetchActiveSessions().finally(() => setLoadingSessions(false));
     }
-  }, [profileSettingsOpen, profileSettingsInitialSection]);
+  }, [profileSettingsOpen, profileSettingsInitialSection, language]);
 
   if (!profileSettingsOpen) return null;
 
   const avatarCandidate = resolveMediaUrl(user.profileImage || user.avatarUrl || '');
+  const defaultAvatarFallback =
+    resolveMediaUrl(resolveSiteImage('defaultAvatarUrl', realisticAvatarImg)) || realisticAvatarImg;
   const isGoogleLinked =
     Boolean(user.linkedProviders?.includes('google')) ||
     linkedAccounts.some((a) => a.provider === 'google') ||
@@ -358,6 +371,7 @@ export const CabinetProfileSettingsPanel: React.FC = () => {
   };
 
   const handleSavePreferences = async () => {
+    setLanguage(preferredLang);
     await updateUserProfile({
       allowStudentMessages: allowMessages,
       notificationsEnabled: notifsEnabled,
@@ -429,7 +443,7 @@ export const CabinetProfileSettingsPanel: React.FC = () => {
                 <div className="flex items-center gap-4 p-3.5 rounded-2xl bg-slate-50 dark:bg-[#040D0A] border border-slate-200 dark:border-emerald-500/15">
                   <div className="relative shrink-0">
                     <img
-                      src={!avatarFailed && avatarCandidate ? avatarCandidate : realisticAvatarImg}
+                      src={!avatarFailed && avatarCandidate ? avatarCandidate : defaultAvatarFallback}
                       alt={user.fullName}
                       onError={() => setAvatarFailed(true)}
                       className="w-16 h-16 rounded-2xl object-cover border-2 border-emerald-400/50"
@@ -955,7 +969,8 @@ export const CabinetProfileSettingsPanel: React.FC = () => {
             )}
 
             {activeTab === 'preferences' && (
-              <div className="space-y-3">
+              <div className="space-y-3.5">
+                {/* Light / Dark Mode */}
                 <div className="p-3.5 rounded-2xl bg-slate-50 dark:bg-[#040D0A] border border-slate-200 dark:border-emerald-500/15 flex items-center justify-between gap-3">
                   <div className="flex items-center gap-3">
                     {theme === 'dark' ? (
@@ -965,25 +980,109 @@ export const CabinetProfileSettingsPanel: React.FC = () => {
                     )}
                     <div>
                       <div className="text-xs font-black text-slate-900 dark:text-white">
-                        Mavzu rejimi
+                        {t('profile.appearanceTitle')}
                       </div>
                       <div className="text-[11px] text-slate-500 dark:text-slate-400">
-                        {theme === 'dark' ? 'Tungi (Dark) rejim faol' : 'Kunduzgi (Light) rejim faol'}
+                        {theme === 'dark' ? t('profile.darkMode') : t('profile.lightMode')}
                       </div>
                     </div>
                   </div>
                   <button
                     type="button"
                     onClick={toggleTheme}
-                    className="px-3.5 py-2 rounded-xl bg-emerald-500/15 border border-emerald-500/30 text-emerald-500 text-xs font-extrabold cursor-pointer min-h-[40px]"
+                    style={{
+                      backgroundColor: 'var(--eco-accent-soft)',
+                      borderColor: 'var(--eco-border)',
+                      color: 'var(--eco-primary)',
+                    }}
+                    className="px-3.5 py-2 rounded-xl border text-xs font-extrabold cursor-pointer min-h-[40px]"
                   >
                     Almashtirish
                   </button>
                 </div>
 
+                {/* 7 National Color Themes */}
+                <div className="p-3.5 rounded-2xl bg-slate-50 dark:bg-[#040D0A] border border-slate-200 dark:border-emerald-500/15 space-y-2.5">
+                  <div className="flex items-center justify-between gap-2">
+                    <div className="flex items-center gap-2 text-xs font-black text-slate-900 dark:text-white">
+                      <Palette className="w-4 h-4" style={{ color: 'var(--eco-primary)' }} />
+                      <span>{t('profile.themeSelectTitle')}</span>
+                    </div>
+                    {userThemePresetId && siteSettings.theme?.allowUserThemeOverride !== false && (
+                      <button
+                        type="button"
+                        onClick={() => {
+                          setUserThemePresetId(null);
+                          showNotification('Umumiy sayt mavzusi tiklandi', 'info');
+                        }}
+                        className="text-[10px] font-bold text-slate-500 hover:text-slate-900 dark:hover:text-white underline cursor-pointer"
+                      >
+                        Sayt mavzusiga qaytish
+                      </button>
+                    )}
+                  </div>
+
+                  {siteSettings.theme?.allowUserThemeOverride === false ? (
+                    <p className="text-[11px] text-slate-500 dark:text-slate-400">
+                      Hozirda administrator tomonidan barcha uchun yagona rang mavzusi belgilangan.
+                    </p>
+                  ) : (
+                    <div className="grid grid-cols-1 sm:grid-cols-2 gap-2">
+                      {(Object.keys(NATIONAL_THEME_PRESETS) as SiteThemeId[]).map((presetKey) => {
+                        const preset = NATIONAL_THEME_PRESETS[presetKey];
+                        const isSelected = resolvedThemeId === presetKey;
+                        return (
+                          <button
+                            key={presetKey}
+                            type="button"
+                            onClick={() => {
+                              setUserThemePresetId(presetKey);
+                              showNotification(
+                                `${preset.name[language] || preset.name.uz} mavzusi tanlandi`,
+                                'success'
+                              );
+                            }}
+                            style={
+                              isSelected
+                                ? {
+                                    borderColor: 'var(--eco-primary)',
+                                    backgroundColor: 'var(--eco-accent-soft)',
+                                  }
+                                : undefined
+                            }
+                            className={`p-2.5 rounded-xl border text-left transition-all cursor-pointer flex items-center justify-between gap-2.5 ${
+                              isSelected
+                                ? 'shadow-xs'
+                                : 'bg-white dark:bg-[#061812] border-slate-200 dark:border-emerald-500/15 hover:border-slate-300'
+                            }`}
+                          >
+                            <div className="min-w-0">
+                              <div className="text-xs font-extrabold text-slate-900 dark:text-white truncate">
+                                {preset.name[language] || preset.name.uz}
+                              </div>
+                              <div className="text-[10px] text-slate-500 dark:text-slate-400 truncate">
+                                {preset.description[language] || preset.description.uz}
+                              </div>
+                            </div>
+                            <div className="flex items-center gap-1 shrink-0">
+                              {preset.swatches.map((hex, sIdx) => (
+                                <span
+                                  key={sIdx}
+                                  style={{ backgroundColor: hex }}
+                                  className="w-3.5 h-3.5 rounded-full border border-black/15 dark:border-white/20"
+                                />
+                              ))}
+                            </div>
+                          </button>
+                        );
+                      })}
+                    </div>
+                  )}
+                </div>
+
                 <label className="p-3.5 rounded-2xl bg-slate-50 dark:bg-[#040D0A] border border-slate-200 dark:border-emerald-500/15 flex items-center justify-between gap-3 cursor-pointer">
                   <div className="flex items-center gap-3">
-                    <Bell className="w-5 h-5 text-emerald-400" />
+                    <Bell className="w-5 h-5 text-emerald-500" />
                     <div>
                       <div className="text-xs font-black text-slate-900 dark:text-white">
                         Bildirishnomalar
@@ -1003,7 +1102,7 @@ export const CabinetProfileSettingsPanel: React.FC = () => {
 
                 <label className="p-3.5 rounded-2xl bg-slate-50 dark:bg-[#040D0A] border border-slate-200 dark:border-emerald-500/15 flex items-center justify-between gap-3 cursor-pointer">
                   <div className="flex items-center gap-3">
-                    <MessageSquare className="w-5 h-5 text-emerald-400" />
+                    <MessageSquare className="w-5 h-5 text-emerald-500" />
                     <div>
                       <div className="text-xs font-black text-slate-900 dark:text-white">
                         O‘quvchilararo chat ruxsati
@@ -1023,18 +1122,30 @@ export const CabinetProfileSettingsPanel: React.FC = () => {
 
                 <div className="p-3.5 rounded-2xl bg-slate-50 dark:bg-[#040D0A] border border-slate-200 dark:border-emerald-500/15 space-y-2">
                   <div className="flex items-center gap-2 text-xs font-black text-slate-900 dark:text-white">
-                    <Globe className="w-4 h-4 text-emerald-400" />
-                    <span>Interfeys tili</span>
+                    <Globe className="w-4 h-4 text-emerald-500" />
+                    <span>{t('profile.languageTitle')}</span>
                   </div>
                   <div className="grid grid-cols-3 gap-2">
                     {LANGUAGE_OPTIONS.map((opt) => (
                       <button
                         key={opt.code}
                         type="button"
-                        onClick={() => setPreferredLang(opt.code)}
+                        onClick={() => {
+                          setPreferredLang(opt.code);
+                          setLanguage(opt.code);
+                        }}
+                        style={
+                          preferredLang === opt.code
+                            ? {
+                                backgroundColor: 'var(--eco-accent-soft)',
+                                borderColor: 'var(--eco-primary)',
+                                color: 'var(--eco-primary)',
+                              }
+                            : undefined
+                        }
                         className={`py-2 px-2 rounded-xl text-[11px] font-bold border cursor-pointer min-h-[40px] ${
                           preferredLang === opt.code
-                            ? 'bg-emerald-500/20 border-emerald-400 text-emerald-400'
+                            ? ''
                             : 'bg-white dark:bg-[#061812] border-slate-200 dark:border-emerald-500/15 text-slate-500'
                         }`}
                       >
@@ -1047,9 +1158,10 @@ export const CabinetProfileSettingsPanel: React.FC = () => {
                 <button
                   type="button"
                   onClick={handleSavePreferences}
-                  className="w-full py-3 min-h-[44px] rounded-2xl bg-gradient-to-r from-[#00F5A0] to-[#10B981] text-[#04110B] font-black text-xs uppercase tracking-wider border-b-[3px] border-emerald-700 cursor-pointer"
+                  style={{ backgroundColor: 'var(--eco-button)', color: 'var(--eco-button-text)' }}
+                  className="w-full py-3 min-h-[44px] rounded-2xl font-black text-xs uppercase tracking-wider cursor-pointer"
                 >
-                  Sozlamalarni saqlash
+                  {t('profile.saveBtn')}
                 </button>
               </div>
             )}

@@ -1778,3 +1778,68 @@ export interface RolePermissionRecord {
   permissions: string[];
 }
 
+export type SiteLanguage = 'uz' | 'ru' | 'en';
+
+export type SiteThemeId =
+  | 'default'
+  | 'samarqand'
+  | 'registon'
+  | 'paxta'
+  | 'atirgul'
+  | 'tog'
+  | 'quyosh';
+
+export type NationalPatternId = 'none' | 'atlas' | 'ikat' | 'kosa_gul' | 'girih';
+
+export interface SiteThemeColors {
+  primary: string;
+  secondary: string;
+  background: string;
+  surface: string;
+  button: string;
+  buttonText: string;
+  text: string;
+}
+
+export interface SiteHomeCardConfig {
+  id: string;
+  title: Record<SiteLanguage, string>;
+  subtitle: Record<SiteLanguage, string>;
+  actionLabel: Record<SiteLanguage, string>;
+  imageUrl: string;
+  targetTab: string;
+  externalUrl?: string;
+  visible: boolean;
+  order: number;
+}
+
+export interface SiteThemeConfig {
+  activePresetId: SiteThemeId;
+  allowUserThemeOverride: boolean;
+  nationalPattern: NationalPatternId;
+  patternOpacity: number;
+  customColors: Partial<SiteThemeColors>;
+}
+
+export interface SiteBrandConfig {
+  appName: string;
+  appSubtitle: string;
+  tagline: Record<SiteLanguage, string>;
+  botUsername: string;
+  supportUrl: string;
+  newsChannelUrl: string;
+}
+
+export interface SiteSettingsConfig {
+  id: string;
+  version: number;
+  brand: SiteBrandConfig;
+  images: Record<string, string>;
+  homeCards: SiteHomeCardConfig[];
+  theme: SiteThemeConfig;
+  texts: Record<SiteLanguage, Record<string, string>>;
+  updatedAt: string;
+  updatedByUid?: string;
+  updatedByName?: string;
+}
+

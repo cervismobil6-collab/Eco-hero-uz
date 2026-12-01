@@ -34,6 +34,8 @@ import {
   validateEcoHerouzPostInput,
 } from '../utils/telegramNews';
 import { resolveMissionBadgeMeta, resolveMissionPhoto } from '../utils/missionMedia';
+import { getNationalGreeting } from '../config/themes';
+import { NationalPatternBg } from '../components/common/NationalPatternBg';
 import { EcoMission, HomePost, HomePostCategory } from '../types/eco';
 import heroEcoForestImg from '../assets/images/hero_eco_forest_1795179384249.jpg';
 import earthEmblemImg from '../assets/images/mission_photo_earth_1795603120184.jpg';
@@ -80,6 +82,10 @@ export const HomePage: React.FC = () => {
     deleteHomePost,
     uploadMediaFile,
     showNotification,
+    siteSettings,
+    language,
+    t,
+    resolveSiteImage,
   } = useEco();
 
   const newsScrollRef = useRef<HTMLDivElement | null>(null);
@@ -553,6 +559,10 @@ export const HomePage: React.FC = () => {
     setOpenedPost(post);
   };
 
+  const defaultPostImage = resolveSiteImage('defaultPostImageUrl', '/assets/schools/eco_courtyard.jpg');
+  const newsEmblemSrc = resolveMediaUrl(resolveSiteImage('newsEmblemUrl', earthEmblemImg)) || earthEmblemImg;
+  const heroBannerSrc = resolveMediaUrl(resolveSiteImage('homeHeroBannerUrl', heroEcoForestImg)) || heroEcoForestImg;
+
   const resolvePostAction = (post: HomePost) => {
     const telegramPostUrl = resolveNewsTelegramPostUrl(post);
     const fallbackCtaUrl =
@@ -564,8 +574,8 @@ export const HomePage: React.FC = () => {
     const targetUrl = telegramPostUrl || fallbackCtaUrl;
     const buttonLabel = telegramPostUrl
       ? post.category === 'news'
-        ? 'Batafsil o‘qish'
-        : post.ctaText?.trim() || 'Batafsil o‘qish'
+        ? t('home.newsReadMore')
+        : post.ctaText?.trim() || t('home.newsReadMore')
       : post.ctaText?.trim() || 'Ochish';
     return { targetUrl, buttonLabel };
   };
@@ -721,32 +731,41 @@ export const HomePage: React.FC = () => {
     },
   };
 
-  const primaryActionTiles = [
-    {
-      id: 'rating',
-      title: 'Musobaqalar',
-      subtitle: "Eng faol bo'ling va reytingda ko'tariling",
-      actionLabel: 'Reyting',
-      photo: ecoCoinVaultImg,
-      photoAlt: 'EcoCoin mukofotlari va reyting musobaqalari',
-      onClick: () => {
-        triggerHaptic('medium');
-        setActiveTab('rating');
-      },
-    },
-    {
-      id: 'eco_bilim',
-      title: 'Eco Bilim',
-      subtitle: 'Ekologik testlar va viktorinalar',
-      actionLabel: 'Testlar',
-      photo: ecoKnowledgeDeskPhoto,
-      photoAlt: 'Ekologiya va botanika fanidan bilish kitoblari',
-      onClick: () => {
-        triggerHaptic('medium');
-        setActiveTab('eco_bilim');
-      },
-    },
-  ];
+  const nationalGreeting = useMemo(() => getNationalGreeting(language), [language]);
+  const firstName = useMemo(() => {
+    const raw = String(user.fullName || '').trim();
+    if (!raw || /mehmon|foydalanuvchi|student|guest/i.test(raw)) return '';
+    return raw.split(/\s+/)[0] || '';
+  }, [user.fullName]);
+
+  const dynamicHomeCards = useMemo(() => {
+    const cards = (siteSettings.homeCards || [])
+      .filter(c => c.visible !== false)
+      .sort((a, b) => Number(a.order || 0) - Number(b.order || 0));
+    return cards.map(card => {
+      let resolvedPhoto = card.imageUrl;
+      if (card.id === 'card_rating' && card.imageUrl === '/assets/eco/ecocoin_vault.jpg') {
+        resolvedPhoto = resolveSiteImage('quickRatingPhotoUrl', ecoCoinVaultImg);
+      } else if (card.id === 'card_eco_bilim' && card.imageUrl === '/assets/eco/mission_books.jpg') {
+        resolvedPhoto = resolveSiteImage('quickBilimPhotoUrl', ecoKnowledgeDeskPhoto);
+      }
+      return {
+        id: card.id,
+        title: card.title?.[language] || card.title?.uz || '',
+        subtitle: card.subtitle?.[language] || card.subtitle?.uz || '',
+        actionLabel: card.actionLabel?.[language] || card.actionLabel?.uz || '',
+        photo: resolveMediaUrl(resolvedPhoto) || heroEcoForestImg,
+        onClick: () => {
+          triggerHaptic('medium');
+          if (card.externalUrl && card.externalUrl.trim()) {
+            openAdTargetUrl(card.externalUrl.trim());
+          } else if (card.targetTab) {
+            setActiveTab(card.targetTab);
+          }
+        },
+      };
+    });
+  }, [siteSettings.homeCards, language, resolveSiteImage, triggerHaptic, setActiveTab]);
 
   return (
     <motion.div
@@ -755,11 +774,57 @@ export const HomePage: React.FC = () => {
       variants={containerVariants}
       className="relative w-full max-w-full overflow-x-clip pb-28 pt-1 sm:pt-2 space-y-4 sm:space-y-6"
     >
-      {/* Ambient emerald botanical aura */}
-      <div className="pointer-events-none fixed inset-0 -z-10 overflow-hidden">
-        <div className="absolute -top-24 left-1/2 -translate-x-1/2 w-[120%] h-80 bg-gradient-to-b from-emerald-500/14 via-teal-500/5 to-transparent blur-3xl" />
-        <div className="hidden dark:block absolute bottom-10 left-1/2 -translate-x-1/2 w-[92%] max-w-5xl h-48 rounded-full bg-emerald-400/10 blur-3xl" />
-      </div>
+      {/* MILLIY SALOMLASHUV VA SHIOR KARTASI */}
+      <motion.section
+        variants={itemVariants}
+        className="max-w-6xl mx-auto px-3 sm:px-6 lg:px-8"
+      >
+        <div
+          style={{ borderColor: 'var(--eco-border)' }}
+          className="relative overflow-hidden rounded-[22px] border bg-white dark:bg-[#081A14] shadow-sm p-4 sm:p-5"
+        >
+          <NationalPatternBg
+            className="absolute inset-0"
+            pattern={siteSettings.theme?.nationalPattern || 'atlas'}
+            opacity={0.07}
+          />
+          <div className="relative z-10 flex items-center justify-between gap-4">
+            <div className="min-w-0 space-y-1.5">
+              <div className="flex flex-wrap items-center gap-2">
+                <span
+                  style={{
+                    backgroundColor: 'var(--eco-accent-soft)',
+                    color: 'var(--eco-primary)',
+                    borderColor: 'var(--eco-border)',
+                  }}
+                  className="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-lg border text-[11px] font-bold"
+                >
+                  <Sprout className="w-3.5 h-3.5 shrink-0" />
+                  <span>{siteSettings.brand?.tagline?.[language] || t('brand.slogan')}</span>
+                </span>
+              </div>
+              <h2 className="font-display text-lg sm:text-2xl font-extrabold text-slate-900 dark:text-white tracking-tight leading-snug">
+                {nationalGreeting.greeting}
+                {firstName ? `, ${firstName}` : ''}!
+              </h2>
+              <p className="text-xs sm:text-sm text-slate-600 dark:text-slate-300 leading-relaxed max-w-2xl">
+                {t('home.heroMotto1')} · {t('home.heroMotto2')}
+              </p>
+            </div>
+
+            <div className="hidden sm:block relative w-28 h-20 md:w-36 md:h-24 rounded-2xl overflow-hidden border border-[var(--eco-border)] shrink-0">
+              <img
+                src={heroBannerSrc}
+                alt={siteSettings.brand?.appName || 'EcoHero'}
+                onError={e => {
+                  e.currentTarget.src = heroEcoForestImg;
+                }}
+                className="w-full h-full object-cover"
+              />
+            </div>
+          </div>
+        </div>
+      </motion.section>
 
       {/* SECTION 1: EKOLOGIK YANGILIKLAR */}
       <motion.section
@@ -769,16 +834,22 @@ export const HomePage: React.FC = () => {
         {/* Header Bar */}
         <div className="flex items-center justify-between gap-2.5">
           <div className="flex items-center gap-2.5 min-w-0">
-            <div className="relative w-8 h-8 sm:w-9 sm:h-9 rounded-full overflow-hidden border border-emerald-400/45 shadow-[0_0_14px_rgba(16,232,138,0.28)] shrink-0 bg-[#04120C]">
+            <div
+              style={{ borderColor: 'var(--eco-border)' }}
+              className="relative w-8 h-8 sm:w-9 sm:h-9 rounded-full overflow-hidden border shrink-0 bg-[#04120C]"
+            >
               <img
-                src={earthEmblemImg}
-                alt="Ekologik yangiliklar"
+                src={newsEmblemSrc}
+                alt={t('home.newsTitle')}
                 referrerPolicy="no-referrer"
+                onError={e => {
+                  e.currentTarget.src = earthEmblemImg;
+                }}
                 className="w-full h-full object-cover"
               />
             </div>
             <h1 className="font-display text-base sm:text-xl font-extrabold text-slate-900 dark:text-white tracking-tight truncate">
-              Ekologik yangiliklar
+              {t('home.newsTitle')}
             </h1>
           </div>
 
@@ -787,7 +858,12 @@ export const HomePage: React.FC = () => {
               <button
                 type="button"
                 onClick={openCreatePost}
-                className="min-h-[36px] px-3 py-1.5 rounded-full bg-emerald-500/15 hover:bg-emerald-500/25 border border-emerald-400/40 text-emerald-700 dark:text-[#00F5A0] text-xs font-bold inline-flex items-center gap-1 cursor-pointer transition-all whitespace-nowrap"
+                style={{
+                  backgroundColor: 'var(--eco-accent-soft)',
+                  borderColor: 'var(--eco-border)',
+                  color: 'var(--eco-primary)',
+                }}
+                className="min-h-[36px] px-3 py-1.5 rounded-full border text-xs font-bold inline-flex items-center gap-1 cursor-pointer transition-all whitespace-nowrap"
               >
                 <Plus className="w-3.5 h-3.5" />
                 <span className="hidden sm:inline">Post qo‘shish</span>
@@ -799,10 +875,11 @@ export const HomePage: React.FC = () => {
                 triggerHaptic('light');
                 setActiveTab('media');
               }}
-              className="min-h-[36px] px-3.5 py-1.5 rounded-full bg-white/95 dark:bg-[#082519]/90 border border-slate-200 dark:border-emerald-400/35 hover:border-emerald-400/75 text-slate-800 dark:text-emerald-100 text-xs font-bold inline-flex items-center gap-1.5 shadow-sm cursor-pointer transition-all whitespace-nowrap shrink-0"
+              style={{ borderColor: 'var(--eco-border)' }}
+              className="min-h-[36px] px-3.5 py-1.5 rounded-full bg-white/95 dark:bg-[#082519]/90 border text-slate-800 dark:text-slate-100 text-xs font-bold inline-flex items-center gap-1.5 shadow-xs cursor-pointer transition-all whitespace-nowrap shrink-0"
             >
-              <span>Barchasi</span>
-              <ArrowRight className="w-3.5 h-3.5 text-emerald-500 dark:text-[#00F5A0]" />
+              <span>{t('home.newsAll')}</span>
+              <ArrowRight className="w-3.5 h-3.5" style={{ color: 'var(--eco-primary)' }} />
             </button>
           </div>
         </div>
@@ -914,7 +991,11 @@ export const HomePage: React.FC = () => {
                           ) : (
                             <>
                               <img
-                                src={resolveMediaUrl(post.imageUrl || '/assets/schools/eco_courtyard.jpg')}
+                                src={resolveMediaUrl(
+                                  !post.imageUrl || post.imageUrl === '/assets/schools/eco_courtyard.jpg'
+                                    ? defaultPostImage
+                                    : post.imageUrl
+                                )}
                                 onError={e => {
                                   e.currentTarget.src = heroEcoForestImg;
                                 }}
@@ -1005,7 +1086,8 @@ export const HomePage: React.FC = () => {
                                 openAdTargetUrl(targetUrl);
                               }
                             }}
-                            className="w-full min-h-[40px] px-3 py-2 rounded-xl bg-gradient-to-r from-[#10B981] to-[#059669] dark:from-[#138D59] dark:to-[#0C6A42] hover:brightness-110 border border-emerald-400/45 text-white font-bold text-xs sm:text-[13px] flex items-center justify-center gap-1.5 shadow-[0_4px_12px_rgba(16,185,129,0.2)] transition-all"
+                            style={{ backgroundColor: 'var(--eco-button)', color: 'var(--eco-button-text)' }}
+                            className="w-full min-h-[40px] px-3 py-2 rounded-xl hover:brightness-105 font-bold text-xs sm:text-[13px] flex items-center justify-center gap-1.5 shadow-xs transition-all"
                           >
                             <span>{buttonLabel}</span>
                             <ChevronRight className="w-4 h-4 shrink-0" />
@@ -1036,10 +1118,11 @@ export const HomePage: React.FC = () => {
                       type="button"
                       aria-label={`${idx + 1}-yangilik`}
                       onClick={() => focusPostById(post.id)}
+                      style={isCurrent ? { backgroundColor: 'var(--eco-primary)' } : undefined}
                       className={`rounded-full transition-all cursor-pointer ${
                         isCurrent
-                          ? 'w-5 h-2 bg-[#00F5A0] shadow-[0_0_8px_rgba(0,245,160,0.65)]'
-                          : 'w-2 h-2 bg-slate-300 dark:bg-emerald-500/30 hover:bg-emerald-400/60'
+                          ? 'w-5 h-2'
+                          : 'w-2 h-2 bg-slate-300 dark:bg-emerald-500/30 hover:opacity-80'
                       }`}
                     />
                   );
@@ -1048,10 +1131,13 @@ export const HomePage: React.FC = () => {
             )}
           </div>
         ) : (
-          <div className="rounded-[22px] border border-slate-200 dark:border-emerald-400/25 bg-white/95 dark:bg-[#061D15]/90 p-6 flex items-center justify-between gap-4">
+          <div
+            style={{ borderColor: 'var(--eco-border)' }}
+            className="rounded-[22px] border bg-white/95 dark:bg-[#061D15]/90 p-6 flex items-center justify-between gap-4"
+          >
             <div className="space-y-1">
               <div className="font-display text-sm font-extrabold text-slate-900 dark:text-white">
-                Ekologik yangiliklar tez orada joylanadi
+                {t('home.newsEmptyTitle')}
               </div>
               <p className="text-xs text-slate-500 dark:text-emerald-100/70">
                 Rasmiy {ECOHERO_NEWS_CHANNEL_USERNAME} kanali postlarini bu yerdan kuzatishingiz mumkin.
@@ -1061,7 +1147,8 @@ export const HomePage: React.FC = () => {
               href={ECOHERO_NEWS_CHANNEL_URL}
               target="_blank"
               rel="noopener noreferrer"
-              className="min-h-[40px] px-4 py-2 rounded-xl bg-emerald-500 text-[#04110B] font-bold text-xs inline-flex items-center gap-1.5 shrink-0"
+              style={{ backgroundColor: 'var(--eco-button)', color: 'var(--eco-button-text)' }}
+              className="min-h-[40px] px-4 py-2 rounded-xl font-bold text-xs inline-flex items-center gap-1.5 shrink-0"
             >
               <span>Kanal</span>
               <ExternalLink className="w-3.5 h-3.5" />
@@ -1070,71 +1157,85 @@ export const HomePage: React.FC = () => {
         )}
       </motion.section>
 
-      {/* SECTION 2: COMPACT SEQUENTIAL ACTION CARDS (Eco Missiyalar removed; real photography; zero truncation) */}
-      <motion.section
-        variants={itemVariants}
-        className="max-w-6xl mx-auto px-3 sm:px-6 lg:px-8 space-y-2 sm:space-y-2.5"
-      >
-        <div className="flex items-center justify-between gap-2.5">
-          <h2 className="font-display text-base sm:text-xl font-extrabold text-slate-900 dark:text-white tracking-tight truncate">
-            Tezkor bo&apos;limlar
-          </h2>
+      {/* SECTION 2: COMPACT SEQUENTIAL ACTION CARDS (Admin-editable homeCards) */}
+      {dynamicHomeCards.length > 0 && (
+        <motion.section
+          variants={itemVariants}
+          className="max-w-6xl mx-auto px-3 sm:px-6 lg:px-8 space-y-2 sm:space-y-2.5"
+        >
+          <div className="flex items-center justify-between gap-2.5">
+            <h2 className="font-display text-base sm:text-xl font-extrabold text-slate-900 dark:text-white tracking-tight truncate">
+              {t('home.quickTitle')}
+            </h2>
 
-          <button
-            type="button"
-            onClick={() => {
-              triggerHaptic('light');
-              setActiveTab('rewards');
-            }}
-            className="min-h-[36px] px-3.5 py-1.5 rounded-full bg-white/95 dark:bg-[#082519]/90 border border-slate-200 dark:border-emerald-400/35 hover:border-emerald-400/75 text-slate-800 dark:text-emerald-100 text-xs font-bold inline-flex items-center gap-1.5 shadow-sm cursor-pointer transition-all whitespace-nowrap shrink-0 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-emerald-400"
-          >
-            <span>Ko&apos;proq</span>
-            <ArrowRight className="w-3.5 h-3.5 text-emerald-500 dark:text-[#00F5A0]" />
-          </button>
-        </div>
-
-        {/* Compact 2-Column Photorealistic Quick Cards: Musobaqalar & Eco Bilim */}
-        <div className="grid grid-cols-2 gap-2.5 sm:gap-3.5">
-          {primaryActionTiles.map(tile => (
-            <motion.button
-              key={tile.id}
-              whileHover={{ y: -2 }}
-              whileTap={{ scale: 0.985 }}
+            <button
               type="button"
-              onClick={tile.onClick}
-              className="relative overflow-hidden rounded-2xl sm:rounded-[20px] border border-slate-200 dark:border-emerald-400/30 hover:border-emerald-400/75 bg-white dark:bg-[#061D14] flex flex-col text-left shadow-md shadow-emerald-950/15 group cursor-pointer transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-emerald-400 min-h-[118px]"
+              onClick={() => {
+                triggerHaptic('light');
+                setActiveTab('rewards');
+              }}
+              style={{ borderColor: 'var(--eco-border)' }}
+              className="min-h-[36px] px-3.5 py-1.5 rounded-full bg-white/95 dark:bg-[#082519]/90 border text-slate-800 dark:text-slate-100 text-xs font-bold inline-flex items-center gap-1.5 shadow-xs cursor-pointer transition-all whitespace-nowrap shrink-0 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-emerald-400"
             >
-              <div className="relative w-full h-[72px] sm:h-24 lg:h-28 overflow-hidden bg-gradient-to-br from-[#0B2E20] via-[#072116] to-[#04120C] shrink-0">
-                <img
-                  src={tile.photo}
-                  alt={tile.photoAlt}
-                  referrerPolicy="no-referrer"
-                  onError={e => {
-                    e.currentTarget.src = heroEcoForestImg;
-                  }}
-                  className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300"
-                />
-                <div className="pointer-events-none absolute inset-x-0 bottom-0 h-8 bg-gradient-to-t from-black/55 via-black/15 to-transparent dark:from-[#061D14] dark:via-[#061D14]/45 dark:to-transparent" />
-              </div>
+              <span>{t('home.quickMore')}</span>
+              <ArrowRight className="w-3.5 h-3.5" style={{ color: 'var(--eco-primary)' }} />
+            </button>
+          </div>
 
-              <div className="flex-1 w-full px-2.5 py-2 sm:px-3.5 sm:py-2.5 flex items-center justify-between gap-2 min-w-0">
-                <div className="min-w-0 space-y-0.5">
-                  <div className="font-display text-[12px] sm:text-sm lg:text-[15px] font-extrabold text-slate-900 dark:text-white leading-tight line-clamp-1">
-                    {tile.title}
-                  </div>
-                  <div className="text-[10px] sm:text-xs font-medium text-slate-600 dark:text-emerald-100/75 leading-tight line-clamp-1">
-                    {tile.subtitle}
-                  </div>
+          <div
+            className={`grid gap-2.5 sm:gap-3.5 ${
+              dynamicHomeCards.length >= 3 ? 'grid-cols-2 md:grid-cols-3' : 'grid-cols-2'
+            }`}
+          >
+            {dynamicHomeCards.map(tile => (
+              <motion.button
+                key={tile.id}
+                whileHover={{ y: -2 }}
+                whileTap={{ scale: 0.985 }}
+                type="button"
+                onClick={tile.onClick}
+                style={{ borderColor: 'var(--eco-border)' }}
+                className="relative overflow-hidden rounded-2xl sm:rounded-[20px] border bg-white dark:bg-[#061D14] flex flex-col text-left shadow-sm group cursor-pointer transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-emerald-400 min-h-[118px]"
+              >
+                <div className="relative w-full h-[72px] sm:h-24 lg:h-28 overflow-hidden bg-gradient-to-br from-[#0B2E20] via-[#072116] to-[#04120C] shrink-0">
+                  <img
+                    src={tile.photo}
+                    alt={tile.title}
+                    referrerPolicy="no-referrer"
+                    onError={e => {
+                      e.currentTarget.src = heroEcoForestImg;
+                    }}
+                    className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300"
+                  />
+                  <div className="pointer-events-none absolute inset-x-0 bottom-0 h-8 bg-gradient-to-t from-black/55 via-black/15 to-transparent dark:from-[#061D14] dark:via-[#061D14]/45 dark:to-transparent" />
                 </div>
 
-                <span className="w-6 h-6 sm:w-7 sm:h-7 rounded-full bg-emerald-500/12 dark:bg-emerald-400/15 border border-emerald-500/25 dark:border-emerald-400/35 flex items-center justify-center text-emerald-600 dark:text-[#00F5A0] shrink-0 group-hover:translate-x-0.5 transition-transform">
-                  <ChevronRight className="w-3.5 h-3.5" />
-                </span>
-              </div>
-            </motion.button>
-          ))}
-        </div>
-      </motion.section>
+                <div className="flex-1 w-full px-2.5 py-2 sm:px-3.5 sm:py-2.5 flex items-center justify-between gap-2 min-w-0">
+                  <div className="min-w-0 space-y-0.5">
+                    <div className="font-display text-[12px] sm:text-sm lg:text-[15px] font-extrabold text-slate-900 dark:text-white leading-tight line-clamp-1">
+                      {tile.title}
+                    </div>
+                    <div className="text-[10px] sm:text-xs font-medium text-slate-600 dark:text-emerald-100/75 leading-tight line-clamp-1">
+                      {tile.subtitle}
+                    </div>
+                  </div>
+
+                  <span
+                    style={{
+                      backgroundColor: 'var(--eco-accent-soft)',
+                      borderColor: 'var(--eco-border)',
+                      color: 'var(--eco-primary)',
+                    }}
+                    className="w-6 h-6 sm:w-7 sm:h-7 rounded-full border flex items-center justify-center shrink-0 group-hover:translate-x-0.5 transition-transform"
+                  >
+                    <ChevronRight className="w-3.5 h-3.5" />
+                  </span>
+                </div>
+              </motion.button>
+            ))}
+          </div>
+        </motion.section>
+      )}
 
       {/* SECTION 3: TEZKOR MISSIYALAR (Directly below Musobaqalar / Eco Bilim; 5s Auto-Rotation) */}
       {rotatedMissions.length > 0 && (
@@ -1144,15 +1245,22 @@ export const HomePage: React.FC = () => {
         >
           <div className="flex items-center justify-between gap-2.5">
             <div className="flex items-center gap-2.5 min-w-0">
-              <div className="w-8 h-8 sm:w-9 sm:h-9 rounded-xl bg-emerald-500/15 border border-emerald-400/45 shadow-[0_0_14px_rgba(16,232,138,0.25)] flex items-center justify-center shrink-0">
-                <Target className="w-4 h-4 sm:w-5 sm:h-5 text-[#00F5A0]" />
+              <div
+                style={{
+                  backgroundColor: 'var(--eco-accent-soft)',
+                  borderColor: 'var(--eco-border)',
+                  color: 'var(--eco-primary)',
+                }}
+                className="w-8 h-8 sm:w-9 sm:h-9 rounded-xl border flex items-center justify-center shrink-0"
+              >
+                <Target className="w-4 h-4 sm:w-5 sm:h-5" />
               </div>
               <div className="min-w-0">
                 <h2 className="font-display text-base sm:text-xl font-extrabold text-slate-900 dark:text-white tracking-tight truncate">
-                  Tezkor Missiyalar
+                  {t('home.missionsTitle')}
                 </h2>
                 <p className="text-[10.5px] sm:text-xs font-medium text-slate-500 dark:text-emerald-100/70 truncate">
-                  Topshiriq bajaring va darhol EcoCoin ishlab toping
+                  {t('home.missionsSubtitle')}
                 </p>
               </div>
             </div>
@@ -1167,7 +1275,7 @@ export const HomePage: React.FC = () => {
                       triggerHaptic('light');
                       shiftMissionPrev();
                     }}
-                    className="w-9 h-9 rounded-full bg-white/95 dark:bg-[#082519]/90 border border-slate-200 dark:border-emerald-400/35 hover:border-emerald-400 text-slate-700 dark:text-emerald-200 flex items-center justify-center cursor-pointer transition-all"
+                    className="w-9 h-9 rounded-full bg-white/95 dark:bg-[#082519]/90 border border-[var(--eco-border)] text-slate-700 dark:text-emerald-200 flex items-center justify-center cursor-pointer transition-all"
                   >
                     <ChevronLeft className="w-4 h-4" />
                   </button>
@@ -1178,7 +1286,7 @@ export const HomePage: React.FC = () => {
                       triggerHaptic('light');
                       shiftMissionNext();
                     }}
-                    className="w-9 h-9 rounded-full bg-white/95 dark:bg-[#082519]/90 border border-slate-200 dark:border-emerald-400/35 hover:border-emerald-400 text-slate-700 dark:text-emerald-200 flex items-center justify-center cursor-pointer transition-all"
+                    className="w-9 h-9 rounded-full bg-white/95 dark:bg-[#082519]/90 border border-[var(--eco-border)] text-slate-700 dark:text-emerald-200 flex items-center justify-center cursor-pointer transition-all"
                   >
                     <ChevronRight className="w-4 h-4" />
                   </button>
@@ -1191,10 +1299,11 @@ export const HomePage: React.FC = () => {
                   triggerHaptic('light');
                   setActiveTab('missions');
                 }}
-                className="min-h-[36px] px-3 sm:px-3.5 py-1.5 rounded-full bg-white/95 dark:bg-[#082519]/90 border border-slate-200 dark:border-emerald-400/35 hover:border-emerald-400/75 text-slate-800 dark:text-emerald-100 text-xs font-bold inline-flex items-center gap-1.5 shadow-sm cursor-pointer transition-all whitespace-nowrap shrink-0"
+                style={{ borderColor: 'var(--eco-border)' }}
+                className="min-h-[36px] px-3 sm:px-3.5 py-1.5 rounded-full bg-white/95 dark:bg-[#082519]/90 border text-slate-800 dark:text-slate-100 text-xs font-bold inline-flex items-center gap-1.5 shadow-xs cursor-pointer transition-all whitespace-nowrap shrink-0"
               >
-                <span>Barcha missiyalar</span>
-                <ArrowRight className="w-3.5 h-3.5 text-emerald-500 dark:text-[#00F5A0]" />
+                <span>{t('home.missionsAll')}</span>
+                <ArrowRight className="w-3.5 h-3.5" style={{ color: 'var(--eco-primary)' }} />
               </button>
             </div>
           </div>
@@ -1243,7 +1352,7 @@ export const HomePage: React.FC = () => {
                 {renderMissions.map((mission, idx) => {
                   const isTailClone = isMissionSliding && idx === renderMissions.length - 1;
                   const badge = resolveMissionBadgeMeta(mission);
-                  const photoSrc = resolveMissionPhoto(mission);
+                  const photoSrc = resolveMissionPhoto(mission, siteSettings.images);
                   const isCompleted = missionCompletions.includes(mission.id);
                   const mySub = missionSubmissions.find(
                     s => s.missionId === mission.id && s.userId === user.uid
@@ -1318,9 +1427,10 @@ export const HomePage: React.FC = () => {
                             triggerHaptic('medium');
                             openMissionInTab(mission.id);
                           }}
-                          className="min-h-[36px] px-3.5 py-1.5 rounded-xl bg-gradient-to-r from-[#00F5A0] to-[#10E88A] hover:brightness-105 text-[#04110B] font-extrabold text-xs inline-flex items-center gap-1 cursor-pointer shadow-sm shrink-0"
+                          style={{ backgroundColor: 'var(--eco-button)', color: 'var(--eco-button-text)' }}
+                          className="min-h-[36px] px-3.5 py-1.5 rounded-xl hover:brightness-105 font-extrabold text-xs inline-flex items-center gap-1 cursor-pointer shadow-xs shrink-0"
                         >
-                          <span>{isCompleted ? 'Ko‘rish' : 'Bajarish'}</span>
+                          <span>{isCompleted ? t('home.missionActionView') : t('home.missionActionDo')}</span>
                           <ArrowRight className="w-3.5 h-3.5" />
                         </button>
                       </div>
@@ -1341,10 +1451,11 @@ export const HomePage: React.FC = () => {
                         type="button"
                         aria-label={`${idx + 1}-missiya`}
                         onClick={() => focusMissionById(m.id)}
+                        style={isLead ? { backgroundColor: 'var(--eco-primary)' } : undefined}
                         className={`rounded-full transition-all cursor-pointer ${
                           isLead
-                            ? 'w-5 h-2 bg-[#00F5A0] shadow-[0_0_8px_rgba(0,245,160,0.65)]'
-                            : 'w-2 h-2 bg-slate-300 dark:bg-emerald-500/30 hover:bg-emerald-400/60'
+                            ? 'w-5 h-2'
+                            : 'w-2 h-2 bg-slate-300 dark:bg-emerald-500/30 hover:opacity-80'
                         }`}
                       />
                     );

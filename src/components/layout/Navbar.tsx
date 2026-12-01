@@ -33,6 +33,7 @@ import { useEco } from '../../context/EcoContext';
 import { UserRole } from '../../types/eco';
 import { PWAInstallButton } from '../common/PWAInstallButton';
 import { computeUserStreakState } from '../../utils/streak';
+import { resolveMediaUrl } from '../../utils/api';
 import realisticAvatarImg from '../../assets/images/profile_avatar_realistic_1795605008121.jpg';
 
 export const Navbar: React.FC = () => {
@@ -53,6 +54,11 @@ export const Navbar: React.FC = () => {
     markNotificationRead,
     serverDateKey,
     openDailyStreakModal,
+    siteSettings,
+    t,
+    resolveSiteImage,
+    language,
+    setLanguage,
   } = useEco();
 
   const [roleMenuOpen, setRoleMenuOpen] = useState(false);
@@ -77,17 +83,25 @@ export const Navbar: React.FC = () => {
 
   const canViewChampionship = ['school_admin', 'district_coordinator', 'regional_coordinator', 'super_admin'].includes(user.role);
 
+  const customLogoRaw = resolveSiteImage('logoUrl', '/icon-192.png');
+  const hasCustomLogo = Boolean(customLogoRaw && customLogoRaw !== '/icon-192.png');
+  const customLogoUrl = hasCustomLogo ? resolveMediaUrl(customLogoRaw) : '';
+  const defaultAvatarSrc =
+    resolveMediaUrl(resolveSiteImage('defaultAvatarUrl', realisticAvatarImg)) || realisticAvatarImg;
+  const brandName = (siteSettings.brand?.appName || t('brand.name') || 'EcoHero').trim();
+  const brandSubtitle = (siteSettings.brand?.appSubtitle || t('brand.subtitle') || "O'zbekiston").trim();
+
   const navLinks = [
-    { id: 'home', label: 'Bosh sahifa', icon: Leaf },
-    { id: 'map', label: 'Eko Xarita', icon: MapPin },
-    { id: 'missions', label: 'Missiyalar', icon: Target },
-    { id: 'eco_bilim', label: 'Eco Bilim', icon: BookOpen },
-    { id: 'media', label: 'Eko-Media', icon: Video },
-    { id: 'rating', label: 'Reyting', icon: Award },
-    { id: 'shop', label: 'Eko Bozor', icon: ShoppingBag },
-    { id: 'admin', label: 'Kabinet', icon: ShieldAlert },
+    { id: 'home', label: t('nav.home'), icon: Leaf },
+    { id: 'map', label: t('nav.map'), icon: MapPin },
+    { id: 'missions', label: t('nav.missions'), icon: Target },
+    { id: 'eco_bilim', label: t('nav.ecoBilim'), icon: BookOpen },
+    { id: 'media', label: t('nav.media'), icon: Video },
+    { id: 'rating', label: t('nav.rating'), icon: Award },
+    { id: 'shop', label: t('nav.shop'), icon: ShoppingBag },
+    { id: 'admin', label: t('nav.admin'), icon: ShieldAlert },
     { id: 'impact', label: 'Analitika', icon: BarChart3 },
-    { id: 'ai', label: 'Eco AI', icon: Sparkles },
+    { id: 'ai', label: t('nav.ai'), icon: Sparkles },
     { id: 'rewards', label: 'Mukofotlar', icon: Trophy },
     ...(canViewChampionship ? [{ id: 'championship', label: 'Battle', icon: Trophy }] : []),
     { id: 'coins', label: 'Hamyon', icon: Coins },
@@ -111,7 +125,7 @@ export const Navbar: React.FC = () => {
     <header
       className={`sticky top-0 z-50 w-full transition-all duration-300 ${
         scrolled
-          ? 'bg-white/88 dark:bg-[#040D0A]/88 backdrop-blur-xl border-b border-emerald-500/15 shadow-lg shadow-emerald-950/10'
+          ? 'bg-white/92 dark:bg-[#040D0A]/90 backdrop-blur-xl border-b border-[var(--eco-border)] shadow-sm'
           : 'bg-transparent border-b border-transparent'
       }`}
     >
@@ -125,23 +139,47 @@ export const Navbar: React.FC = () => {
               className="flex items-center gap-2.5 sm:gap-3 group transition-transform active:scale-95 min-w-0 cursor-pointer"
             >
               <div className="relative shrink-0">
-                <div className="w-9 h-9 sm:w-11 sm:h-11 rounded-xl sm:rounded-2xl bg-gradient-to-tr from-emerald-600 via-emerald-500 to-teal-400 flex items-center justify-center text-[#040D0A] shadow-lg shadow-emerald-500/25 ring-1 ring-emerald-300/30 group-hover:rotate-3 transition-transform">
-                  <Leaf className="w-5 h-5 sm:w-6 sm:h-6 stroke-[2.4]" />
+                <div
+                  style={{
+                    backgroundColor: hasCustomLogo ? 'var(--eco-surface)' : 'var(--eco-primary)',
+                    color: 'var(--eco-button-text)',
+                    borderColor: 'var(--eco-border)',
+                  }}
+                  className="w-9 h-9 sm:w-10 sm:h-10 rounded-xl sm:rounded-2xl border flex items-center justify-center overflow-hidden shadow-xs group-hover:scale-105 transition-transform"
+                >
+                  {hasCustomLogo ? (
+                    <img
+                      src={customLogoUrl}
+                      alt={brandName}
+                      className="w-full h-full object-cover"
+                    />
+                  ) : (
+                    <Leaf className="w-5 h-5 sm:w-5.5 sm:h-5.5 stroke-[2.3]" />
+                  )}
                 </div>
               </div>
               <div className="flex flex-col min-w-0 text-left">
-                <span className="font-display font-extrabold text-lg sm:text-2xl tracking-tight text-slate-900 dark:text-white leading-none whitespace-nowrap">
-                  ECO<span className="text-emerald-500 dark:text-emerald-400">HERO</span>
+                <span className="font-display font-extrabold text-lg sm:text-xl tracking-tight text-slate-900 dark:text-white leading-none whitespace-nowrap">
+                  {brandName.toLowerCase() === 'ecohero' ? (
+                    <>
+                      Eco<span style={{ color: 'var(--eco-primary)' }}>Hero</span>
+                    </>
+                  ) : (
+                    brandName
+                  )}
                 </span>
-                <span className="text-[9px] sm:text-[10px] text-emerald-700 dark:text-emerald-400/80 font-bold uppercase tracking-widest mt-0.5 whitespace-nowrap">
-                  Uzbekistan 2.0
+                <span
+                  style={{ color: 'var(--eco-primary)' }}
+                  className="text-[9px] sm:text-[10px] font-bold uppercase tracking-widest mt-0.5 whitespace-nowrap opacity-85"
+                >
+                  {brandSubtitle}
                 </span>
               </div>
             </button>
           </div>
 
           {/* Desktop Nav */}
-          <nav className="hidden xl:flex items-center bg-white/75 dark:bg-[#071812]/80 rounded-full p-1 border border-emerald-500/15 backdrop-blur-md shadow-sm">
+          <nav className="hidden xl:flex items-center bg-white/85 dark:bg-[#071812]/85 rounded-full p-1 border border-[var(--eco-border)] backdrop-blur-md shadow-xs">
             {navLinks.slice(0, 8).map(link => {
               const Icon = link.icon;
               const isActive =
@@ -152,16 +190,18 @@ export const Navbar: React.FC = () => {
                 <button
                   key={link.id}
                   onClick={() => setActiveTab(link.id)}
+                  style={isActive ? { color: 'var(--eco-button-text)' } : undefined}
                   className={`relative flex items-center gap-1.5 px-3.5 py-2 text-xs font-bold rounded-full transition-colors whitespace-nowrap shrink-0 cursor-pointer ${
                     isActive
-                      ? 'text-[#040D0A]'
-                      : 'text-slate-600 dark:text-slate-300 hover:text-slate-900 dark:hover:text-emerald-300'
+                      ? ''
+                      : 'text-slate-600 dark:text-slate-300 hover:text-slate-900 dark:hover:text-white'
                   }`}
                 >
                   {isActive && (
                     <motion.div
                       layoutId="nav-pill"
-                      className="absolute inset-0 bg-gradient-to-r from-emerald-400 to-teal-300 rounded-full shadow-md shadow-emerald-500/30"
+                      style={{ backgroundColor: 'var(--eco-button)' }}
+                      className="absolute inset-0 rounded-full shadow-xs"
                       transition={{ type: 'spring', duration: 0.45 }}
                     />
                   )}
@@ -255,14 +295,17 @@ export const Navbar: React.FC = () => {
                   roleLabels[user.role]?.bg || 'bg-slate-100 dark:bg-white/5'
                 } ${roleLabels[user.role]?.color || 'text-slate-600 dark:text-slate-300'}`}
               >
-                <div className="w-7 h-7 sm:w-8 sm:h-8 rounded-full overflow-hidden border-2 border-emerald-400/50 bg-[#040D0A]">
+                <div className="w-7 h-7 sm:w-8 sm:h-8 rounded-full overflow-hidden border-2 border-[var(--eco-border)] bg-[#040D0A]">
                   <img
                     src={
                       user.avatarUrl && !user.avatarUrl.includes('dicebear.com')
-                        ? user.avatarUrl
-                        : realisticAvatarImg
+                        ? resolveMediaUrl(user.avatarUrl)
+                        : defaultAvatarSrc
                     }
                     alt=""
+                    onError={(e) => {
+                      e.currentTarget.src = realisticAvatarImg;
+                    }}
                     className="w-full h-full object-cover"
                   />
                 </div>
@@ -414,7 +457,8 @@ export const Navbar: React.FC = () => {
             <button
               onClick={() => setMobileMenuOpen(!mobileMenuOpen)}
               aria-label="Menyu"
-              className="xl:hidden p-2 sm:p-2.5 rounded-full bg-gradient-to-tr from-emerald-500 to-teal-400 text-[#040D0A] shadow-lg shadow-emerald-500/25 active:scale-90 transition-transform cursor-pointer"
+              style={{ backgroundColor: 'var(--eco-button)', color: 'var(--eco-button-text)' }}
+              className="xl:hidden p-2 sm:p-2.5 rounded-full shadow-sm active:scale-90 transition-transform cursor-pointer"
             >
               {mobileMenuOpen ? <X className="w-4 h-4 sm:w-5 sm:h-5" /> : <Menu className="w-4 h-4 sm:w-5 sm:h-5" />}
             </button>
@@ -470,6 +514,28 @@ export const Navbar: React.FC = () => {
                   </button>
                 </div>
 
+                <div className="flex items-center gap-1.5 mb-4 p-1 rounded-xl bg-slate-100 dark:bg-white/5 border border-[var(--eco-border)]">
+                  {(['uz', 'ru', 'en'] as const).map(langOpt => (
+                    <button
+                      key={langOpt}
+                      type="button"
+                      onClick={() => setLanguage(langOpt)}
+                      style={
+                        language === langOpt
+                          ? { backgroundColor: 'var(--eco-button)', color: 'var(--eco-button-text)' }
+                          : undefined
+                      }
+                      className={`flex-1 py-1.5 rounded-lg text-[11px] font-black uppercase cursor-pointer transition-colors ${
+                        language === langOpt
+                          ? ''
+                          : 'text-slate-600 dark:text-slate-300 hover:bg-white/50 dark:hover:bg-white/5'
+                      }`}
+                    >
+                      {langOpt.toUpperCase()}
+                    </button>
+                  ))}
+                </div>
+
                 <div className="flex-1 space-y-1.5 overflow-y-auto pr-1">
                   {navLinks.map(link => {
                     const Icon = link.icon;
@@ -478,13 +544,18 @@ export const Navbar: React.FC = () => {
                       <button
                         key={link.id}
                         onClick={() => { setActiveTab(link.id); setMobileMenuOpen(false); }}
+                        style={
+                          isActive
+                            ? { backgroundColor: 'var(--eco-button)', color: 'var(--eco-button-text)' }
+                            : undefined
+                        }
                         className={`w-full flex items-center gap-3.5 p-3.5 rounded-2xl transition-all cursor-pointer ${
                           isActive
-                            ? 'bg-gradient-to-r from-emerald-500 to-teal-400 text-[#040D0A] shadow-lg shadow-emerald-500/20'
+                            ? 'shadow-sm'
                             : 'text-slate-700 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-emerald-950/60'
                         }`}
                       >
-                        <div className={`p-2 rounded-xl ${isActive ? 'bg-black/15' : 'bg-emerald-500/10 text-emerald-500 dark:text-emerald-400'}`}>
+                        <div className={`p-2 rounded-xl ${isActive ? 'bg-black/15' : 'bg-emerald-500/10 text-emerald-600 dark:text-emerald-400'}`}>
                           <Icon className="w-4 h-4" />
                         </div>
                         <span className="font-extrabold text-xs uppercase tracking-wider">{link.label}</span>
@@ -498,15 +569,20 @@ export const Navbar: React.FC = () => {
                     <img
                       src={
                         user.avatarUrl && !user.avatarUrl.includes('dicebear.com')
-                          ? user.avatarUrl
-                          : realisticAvatarImg
+                          ? resolveMediaUrl(user.avatarUrl)
+                          : defaultAvatarSrc
                       }
-                      className="w-11 h-11 rounded-2xl border-2 border-emerald-500/30 object-cover"
+                      onError={(e) => {
+                        e.currentTarget.src = realisticAvatarImg;
+                      }}
+                      className="w-11 h-11 rounded-2xl border-2 border-[var(--eco-border)] object-cover"
                       alt=""
                     />
                     <div className="min-w-0">
                       <div className="font-black text-xs text-slate-900 dark:text-white truncate">{user.fullName}</div>
-                      <div className="text-[10px] text-emerald-600 dark:text-emerald-400 uppercase tracking-widest">{roleLabels[user.role]?.label}</div>
+                      <div className="text-[10px] uppercase tracking-widest font-bold" style={{ color: 'var(--eco-primary)' }}>
+                        {roleLabels[user.role]?.label}
+                      </div>
                     </div>
                   </div>
                   <button
@@ -518,10 +594,11 @@ export const Navbar: React.FC = () => {
                         openAuthModal();
                       }
                     }}
-                    className="w-full py-3.5 bg-slate-900 dark:bg-emerald-500 text-white dark:text-[#040D0A] rounded-2xl font-black text-xs uppercase tracking-widest flex items-center justify-center gap-2 cursor-pointer"
+                    style={{ backgroundColor: 'var(--eco-button)', color: 'var(--eco-button-text)' }}
+                    className="w-full py-3.5 rounded-2xl font-black text-xs uppercase tracking-widest flex items-center justify-center gap-2 cursor-pointer"
                   >
                     <LogIn className="w-4 h-4" />
-                    {user.isOnboarded ? 'Tizimdan Chiqish' : 'Kirish / Hisob'}
+                    {user.isOnboarded ? t('profile.logoutBtn') : 'Kirish / Hisob'}
                   </button>
                 </div>
               </div>

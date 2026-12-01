@@ -834,6 +834,25 @@ service cloud.firestore {
         data.createdAt is timestamp;
     }
 
+    function isValidSiteSettings(data) {
+      return data.keys().hasAll(['id', 'version', 'brand', 'images', 'homeCards', 'theme', 'texts', 'updatedAt']) &&
+        data.keys().hasOnly([
+          'id', 'version', 'brand', 'images', 'homeCards', 'theme', 'texts',
+          'updatedAt', 'updatedByUid', 'updatedByName'
+        ]) &&
+        isValidId(data.id) &&
+        data.id == 'global' &&
+        data.version is number && data.version >= 1 &&
+        data.brand is map &&
+        data.images is map &&
+        data.homeCards is list && data.homeCards.size() <= 24 &&
+        data.theme is map &&
+        data.texts is map &&
+        (!('updatedByUid' in data) || (data.updatedByUid is string && data.updatedByUid.size() <= 128)) &&
+        (!('updatedByName' in data) || (data.updatedByName is string && data.updatedByName.size() <= 150)) &&
+        (data.updatedAt is timestamp || (data.updatedAt is string && data.updatedAt.size() <= 64));
+    }
+
     // ========================================================
     // Collections
     // ========================================================
@@ -953,10 +972,7 @@ service cloud.firestore {
       );
       allow list: if isSignedIn() && (
         existing().userId == request.auth.uid ||
-        isBootstrappedAdmin() ||
-        isRegionalCoordinator(existing().region) ||
-        isDistrictCoordinator(existing().district) ||
-        (existing().requestedRole == 'ambassador' && 'schoolId' in existing() && isSchoolAdmin(existing().schoolId))
+        isBootstrappedAdmin()
       );
       allow create: if isValidId(applicationId) && isSignedIn() &&
         isValidRegistrationApplication(incoming()) &&
@@ -1097,10 +1113,7 @@ service cloud.firestore {
       );
       allow list: if isSignedIn() && (
         existing().id == request.auth.uid ||
-        isBootstrappedAdmin() ||
-        isSchoolAdmin(existing().schoolId) ||
-        ('district' in existing() && isDistrictCoordinator(existing().district)) ||
-        ('region' in existing() && isRegionalCoordinator(existing().region))
+        isBootstrappedAdmin()
       );
       allow create: if isValidId(ambassadorId) && isSignedIn() && isValidAmbassador(incoming()) && (
         isSuperAdmin() ||
@@ -1234,13 +1247,7 @@ service cloud.firestore {
         ('district' in existing() && isDistrictCoordinator(existing().district)) ||
         ('schoolId' in existing() && isSchoolAdmin(existing().schoolId))
       );
-      allow list: if isSignedIn() && (
-        isBootstrappedAdmin() ||
-        isSuperAdmin() ||
-        ('region' in existing() && isRegionalCoordinator(existing().region)) ||
-        ('district' in existing() && isDistrictCoordinator(existing().district)) ||
-        ('schoolId' in existing() && isSchoolAdmin(existing().schoolId))
-      );
+      allow list: if isBootstrappedAdmin();
       allow create, update: if isValidId(rankingId) && isSuperAdmin() && isValidSchoolRanking(incoming()) && incoming().updatedAt == request.time;
       allow delete: if isValidId(rankingId) && isSuperAdmin();
     }
@@ -1549,13 +1556,7 @@ service cloud.firestore {
         isDistrictCoordinator(existing().district) ||
         isSchoolAdmin(schoolId)
       );
-      allow list: if isSignedIn() && (
-        isBootstrappedAdmin() ||
-        isSuperAdmin() ||
-        isRegionalCoordinator(existing().region) ||
-        isDistrictCoordinator(existing().district) ||
-        isSchoolAdmin(existing().schoolId)
-      );
+      allow list: if isBootstrappedAdmin();
       allow create, update: if isValidId(schoolId) && isSignedIn() &&
         isValidSchoolActivityStat(incoming()) &&
         incoming().updatedAt == request.time && (
@@ -1578,12 +1579,8 @@ service cloud.firestore {
       );
       allow list: if isSignedIn() && (
         isBootstrappedAdmin() ||
-        isSuperAdmin() ||
         existing().proposedByUid == request.auth.uid ||
-        ('captainUid' in existing() && existing().captainUid == request.auth.uid) ||
-        isRegionalCoordinator(existing().region) ||
-        isDistrictCoordinator(existing().district) ||
-        isSchoolAdmin(existing().schoolId)
+        ('captainUid' in existing() && existing().captainUid == request.auth.uid)
       );
       allow create: if isValidId(awardId) && isSignedIn() &&
         isValidSchoolCaptainAward(incoming()) &&
@@ -1602,6 +1599,14 @@ service cloud.firestore {
         isSuperAdmin() &&
         incoming().updatedAt == request.time;
       allow delete: if isValidId(awardId) && isSuperAdmin();
+    }
+
+    // 28. Global Site Design, Images, Themes & Content Settings (Public read 'global', Super Admin write)
+    match /site_settings/{settingId} {
+      allow get: if isValidId(settingId) && settingId == 'global';
+      allow list: if isBootstrappedAdmin();
+      allow create, update: if isValidId(settingId) && settingId == 'global' && isSuperAdmin() && isValidSiteSettings(incoming());
+      allow delete: if false;
     }
   }
 }

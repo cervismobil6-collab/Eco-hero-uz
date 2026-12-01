@@ -60,6 +60,7 @@ export const StudentDashboardView: React.FC<{ hideHeroCard?: boolean }> = ({ hid
     fetchChatPermissions,
     subscribeChatEvents,
     showNotification,
+    resolveSiteImage,
   } = useEco();
 
   const [detailTab, setDetailTab] = useState<'none' | 'reports' | 'media' | 'coins' | 'chat'>('none');
@@ -386,9 +387,15 @@ export const StudentDashboardView: React.FC<{ hideHeroCard?: boolean }> = ({ hid
       {!hideHeroCard && (
       <div className="relative rounded-[26px] border border-emerald-400/25 bg-[#062315] overflow-hidden shadow-[0_16px_40px_rgba(0,0,0,0.45)] p-5">
         <img
-          src={heroForestBackdropImg}
+          src={resolveMediaUrl(resolveSiteImage('profileHeroBackdropUrl', heroForestBackdropImg))}
           alt=""
           aria-hidden="true"
+          onError={(e) => {
+            if (!e.currentTarget.dataset.fallbackUsed) {
+              e.currentTarget.dataset.fallbackUsed = '1';
+              e.currentTarget.src = heroForestBackdropImg;
+            }
+          }}
           className="absolute inset-0 w-full h-full object-cover opacity-35 pointer-events-none select-none"
         />
         <div
@@ -396,9 +403,15 @@ export const StudentDashboardView: React.FC<{ hideHeroCard?: boolean }> = ({ hid
           className="absolute inset-0 bg-gradient-to-r from-[#041a0f]/95 via-[#072918]/85 to-[#0b3a22]/75 pointer-events-none"
         />
         <img
-          src={kabinetEarthSproutImg}
+          src={resolveMediaUrl(resolveSiteImage('kabinetEarthSproutUrl', kabinetEarthSproutImg))}
           alt=""
           aria-hidden="true"
+          onError={(e) => {
+            if (!e.currentTarget.dataset.fallbackUsed) {
+              e.currentTarget.dataset.fallbackUsed = '1';
+              e.currentTarget.src = kabinetEarthSproutImg;
+            }
+          }}
           className="absolute -right-4 top-2 w-28 h-28 object-cover rounded-full opacity-55 mix-blend-screen pointer-events-none select-none"
         />
 
@@ -408,10 +421,17 @@ export const StudentDashboardView: React.FC<{ hideHeroCard?: boolean }> = ({ hid
             <div className="w-20 h-20 sm:w-24 sm:h-24 rounded-full p-[3px] bg-gradient-to-br from-emerald-300 via-emerald-500 to-teal-400 shadow-[0_0_24px_rgba(16,185,129,0.5)]">
               <div className="w-full h-full rounded-full overflow-hidden bg-[#062315]">
                 <img
-                  src={!avatarFailed && avatarCandidate ? avatarCandidate : realisticAvatarImg}
+                  src={!avatarFailed && avatarCandidate ? avatarCandidate : resolveMediaUrl(resolveSiteImage('defaultAvatarUrl', realisticAvatarImg))}
                   alt={user.fullName}
                   referrerPolicy="no-referrer"
-                  onError={() => setAvatarFailed(true)}
+                  onError={(e) => {
+                    if (!avatarFailed && avatarCandidate) {
+                      setAvatarFailed(true);
+                    } else if (!e.currentTarget.dataset.fallbackUsed) {
+                      e.currentTarget.dataset.fallbackUsed = '1';
+                      e.currentTarget.src = realisticAvatarImg;
+                    }
+                  }}
                   className="w-full h-full object-cover"
                 />
               </div>
@@ -519,17 +539,29 @@ export const StudentDashboardView: React.FC<{ hideHeroCard?: boolean }> = ({ hid
       {/* 3. BUGUNGI MISSIYALAR BANNER CARD */}
       <div className="relative rounded-[22px] border border-emerald-400/30 bg-gradient-to-r from-[#0a3520] via-[#0e4429] to-[#082919] overflow-hidden p-4 shadow-[0_12px_30px_rgba(0,0,0,0.35)]">
         <img
-          src={heroForestBackdropImg}
+          src={resolveMediaUrl(resolveSiteImage('profileHeroBackdropUrl', heroForestBackdropImg))}
           alt=""
           aria-hidden="true"
+          onError={(e) => {
+            if (!e.currentTarget.dataset.fallbackUsed) {
+              e.currentTarget.dataset.fallbackUsed = '1';
+              e.currentTarget.src = heroForestBackdropImg;
+            }
+          }}
           className="absolute inset-0 w-full h-full object-cover opacity-20 pointer-events-none select-none"
         />
         <div className="relative z-10 flex items-center justify-between gap-3">
           <div className="flex items-center gap-3.5 min-w-0">
             <div className="w-12 h-12 rounded-full p-0.5 bg-gradient-to-br from-emerald-300 to-emerald-600 shadow-[0_0_20px_rgba(16,185,129,0.45)] shrink-0 overflow-hidden">
               <img
-                src={leafEmblemImg}
+                src={resolveMediaUrl(resolveSiteImage('profileEmblemUrl', leafEmblemImg))}
                 alt="Bugungi missiyalar"
+                onError={(e) => {
+                  if (!e.currentTarget.dataset.fallbackUsed) {
+                    e.currentTarget.dataset.fallbackUsed = '1';
+                    e.currentTarget.src = leafEmblemImg;
+                  }
+                }}
                 className="w-full h-full object-cover rounded-full"
               />
             </div>

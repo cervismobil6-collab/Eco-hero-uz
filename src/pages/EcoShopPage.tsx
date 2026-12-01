@@ -79,6 +79,8 @@ export const EcoShopPage: React.FC = () => {
     triggerConfetti,
     triggerHaptic,
     showNotification,
+    resolveSiteImage,
+    t,
   } = useEco();
   const [activeTabMode, setActiveTabMode] = useState<'catalog' | 'my_orders'>('catalog');
   const [selectedCategory, setSelectedCategory] = useState<string>('all');
@@ -568,15 +570,27 @@ export const EcoShopPage: React.FC = () => {
         {/* Compact Duolingo Hero Header */}
         <div className="relative overflow-hidden rounded-3xl bg-gradient-to-br from-[#072419] via-[#051811] to-[#040D0A] border border-emerald-500/30 p-4 sm:p-6 text-white shadow-sm">
           <img
-            src={heroEcoForestImg}
-            alt="Eko-Bozor"
+            src={resolveMediaUrl(resolveSiteImage('shopBannerUrl', heroEcoForestImg))}
+            alt={t('shop.title')}
+            onError={(e) => {
+              if (!e.currentTarget.dataset.fallbackUsed) {
+                e.currentTarget.dataset.fallbackUsed = '1';
+                e.currentTarget.src = heroEcoForestImg;
+              }
+            }}
             className="absolute inset-0 w-full h-full object-cover opacity-15 pointer-events-none"
           />
           <div className="relative z-10 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
             <div className="flex items-center gap-3.5 min-w-0">
               <img
-                src={homeGiftLeavesImg}
+                src={resolveMediaUrl(resolveSiteImage('quickGiftLeavesUrl', homeGiftLeavesImg))}
                 alt="Eko-Bozor sovg'alari"
+                onError={(e) => {
+                  if (!e.currentTarget.dataset.fallbackUsed) {
+                    e.currentTarget.dataset.fallbackUsed = '1';
+                    e.currentTarget.src = homeGiftLeavesImg;
+                  }
+                }}
                 className="w-16 h-16 sm:w-20 sm:h-20 rounded-2xl object-cover border border-emerald-400/40 shrink-0 shadow-md"
               />
               <div className="min-w-0">
@@ -584,10 +598,10 @@ export const EcoShopPage: React.FC = () => {
                   <Sparkles className="w-3.5 h-3.5" /> Eksklyuziv Eko-Bozor
                 </span>
                 <h1 className="text-2xl sm:text-3xl font-black tracking-tight leading-tight">
-                  Eco <span className="text-[#00F5A0]">Shop</span>
+                  {t('shop.title')}
                 </h1>
                 <p className="text-xs text-slate-300 mt-0.5 max-w-xl">
-                  EcoCoinlaringizni qimmatbaho sovg&apos;alar va vaucherlarga almashtiring.
+                  {t('shop.subtitle')}
                 </p>
               </div>
             </div>
@@ -617,7 +631,7 @@ export const EcoShopPage: React.FC = () => {
                   : 'text-slate-500 dark:text-slate-300 hover:text-slate-900 dark:hover:text-white'
               }`}
             >
-              Katalog
+              {t('shop.catalogTab')}
             </button>
             <button
               onClick={() => setActiveTabMode('my_orders')}
@@ -627,7 +641,7 @@ export const EcoShopPage: React.FC = () => {
                   : 'text-slate-500 dark:text-slate-300 hover:text-slate-900 dark:hover:text-white'
               }`}
             >
-              Buyurtmalarim ({myOrders.length})
+              {t('shop.ordersTab')} ({myOrders.length})
             </button>
           </div>
 
@@ -730,11 +744,14 @@ export const EcoShopPage: React.FC = () => {
                     >
                       <div className="relative h-40 bg-[#040D0A] overflow-hidden">
                         <img
-                          src={resolveMediaUrl(ad.imageUrl) || heroEcoForestImg}
+                          src={resolveMediaUrl(ad.imageUrl) || resolveMediaUrl(resolveSiteImage('adDefaultBannerUrl', heroEcoForestImg)) || heroEcoForestImg}
                           alt={ad.title}
                           loading="lazy"
                           onError={e => {
-                            e.currentTarget.src = heroEcoForestImg;
+                            if (!e.currentTarget.dataset.fallbackUsed) {
+                              e.currentTarget.dataset.fallbackUsed = '1';
+                              e.currentTarget.src = heroEcoForestImg;
+                            }
                           }}
                           className="w-full h-full object-cover"
                         />
@@ -913,8 +930,14 @@ export const EcoShopPage: React.FC = () => {
                         >
                           <div className="relative h-28 sm:h-36 w-full overflow-hidden bg-slate-100 dark:bg-[#040D0A] shrink-0">
                             <img
-                              src={resolveMediaUrl(item.imageUrl)}
+                              src={resolveMediaUrl(item.imageUrl || resolveSiteImage('shopDefaultItemUrl', homeGiftLeavesImg))}
                               referrerPolicy="no-referrer"
+                              onError={e => {
+                                if (!e.currentTarget.dataset.fallbackUsed) {
+                                  e.currentTarget.dataset.fallbackUsed = '1';
+                                  e.currentTarget.src = homeGiftLeavesImg;
+                                }
+                              }}
                               className={`w-full h-full object-cover transition-transform duration-500 group-hover:scale-105 ${isOutOfStock ? 'grayscale opacity-50' : ''}`}
                               alt={item.title}
                             />
@@ -1025,8 +1048,14 @@ export const EcoShopPage: React.FC = () => {
                         >
                           <div className="relative h-28 sm:h-36 w-full overflow-hidden bg-slate-100 dark:bg-[#040D0A] shrink-0">
                             <img
-                              src={resolveMediaUrl(item.imageUrl)}
+                              src={resolveMediaUrl(item.imageUrl || resolveSiteImage('shopDefaultItemUrl', homeGiftLeavesImg))}
                               referrerPolicy="no-referrer"
+                              onError={e => {
+                                if (!e.currentTarget.dataset.fallbackUsed) {
+                                  e.currentTarget.dataset.fallbackUsed = '1';
+                                  e.currentTarget.src = homeGiftLeavesImg;
+                                }
+                              }}
                               className={`w-full h-full object-cover transition-transform duration-500 group-hover:scale-105 ${isOutOfStock ? 'grayscale opacity-50' : ''}`}
                               alt={item.title}
                             />
@@ -1257,7 +1286,17 @@ export const EcoShopPage: React.FC = () => {
               className="relative w-full max-w-md bg-white dark:bg-[#061812] rounded-3xl border border-slate-200 dark:border-emerald-500/25 shadow-2xl overflow-hidden"
             >
               <div className="relative aspect-video">
-                <img src={resolveMediaUrl(activeModalItem.imageUrl)} className="w-full h-full object-cover" alt="" />
+                <img
+                  src={resolveMediaUrl(activeModalItem.imageUrl || resolveSiteImage('shopDefaultItemUrl', homeGiftLeavesImg))}
+                  onError={e => {
+                    if (!e.currentTarget.dataset.fallbackUsed) {
+                      e.currentTarget.dataset.fallbackUsed = '1';
+                      e.currentTarget.src = homeGiftLeavesImg;
+                    }
+                  }}
+                  className="w-full h-full object-cover"
+                  alt={activeModalItem.title}
+                />
                 <div className="absolute inset-0 bg-gradient-to-t from-white dark:from-[#061812] via-transparent to-transparent" />
                 <button 
                   onClick={() => setActiveModalItem(null)}
@@ -1774,9 +1813,12 @@ export const EcoShopPage: React.FC = () => {
                 </div>
                 <div className="relative w-full aspect-video rounded-xl overflow-hidden bg-[#040D0A] border border-slate-200 dark:border-emerald-500/20">
                   <img
-                    src={resolveMediaUrl(adImageInput) || heroEcoForestImg}
+                    src={resolveMediaUrl(adImageInput) || resolveMediaUrl(resolveSiteImage('adDefaultBannerUrl', heroEcoForestImg)) || heroEcoForestImg}
                     onError={e => {
-                      e.currentTarget.src = heroEcoForestImg;
+                      if (!e.currentTarget.dataset.fallbackUsed) {
+                        e.currentTarget.dataset.fallbackUsed = '1';
+                        e.currentTarget.src = heroEcoForestImg;
+                      }
                     }}
                     alt="Reklama ekran rasmi"
                     className="w-full h-full object-cover"

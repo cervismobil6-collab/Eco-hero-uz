@@ -27,6 +27,7 @@ export const EcoSchoolPage: React.FC = () => {
     openRoleRequestModal,
     setActiveTab,
     showNotification,
+    resolveSiteImage,
   } = useEco();
 
   const [selectedSchoolId, setSelectedSchoolId] = useState<string>(schools[0]?.id || '');
@@ -213,7 +214,13 @@ export const EcoSchoolPage: React.FC = () => {
                 >
                   <div className="relative h-44 sm:h-52 bg-[#040D0A] overflow-hidden">
                     <img
-                      src={resolveMediaUrl(selectedSchool.logoUrl) || '/assets/schools/tashkent_campus.jpg'}
+                      src={resolveMediaUrl(selectedSchool.logoUrl || resolveSiteImage('schoolDefaultLogoUrl', '/assets/schools/tashkent_campus.jpg'))}
+                      onError={(e) => {
+                        if (!e.currentTarget.dataset.fallbackUsed) {
+                          e.currentTarget.dataset.fallbackUsed = '1';
+                          e.currentTarget.src = '/assets/schools/tashkent_campus.jpg';
+                        }
+                      }}
                       className="w-full h-full object-cover opacity-55 transition-all duration-700"
                       alt={selectedSchool.name}
                     />

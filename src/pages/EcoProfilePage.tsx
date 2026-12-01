@@ -28,6 +28,8 @@ import {
   X,
 } from 'lucide-react';
 import { useEco } from '../context/EcoContext';
+import { NATIONAL_THEME_PRESETS } from '../config/themes';
+import { SiteThemeId } from '../types/eco';
 import { UZBEKISTAN_DISTRICTS, UZBEKISTAN_REGIONS } from '../data/mockData';
 import { openAdTargetUrl, parseApiJson, resolveMediaUrl } from '../utils/api';
 import { calculateLevelProgress } from '../utils/level';
@@ -72,6 +74,14 @@ export const EcoProfilePage: React.FC = () => {
     sessionToken,
     showNotification,
     triggerHaptic,
+    siteSettings,
+    language,
+    setLanguage,
+    t,
+    userThemePresetId,
+    setUserThemePresetId,
+    resolvedThemeId,
+    resolveSiteImage,
   } = useEco();
 
   const fileInputRef = useRef<HTMLInputElement | null>(null);
@@ -183,7 +193,13 @@ export const EcoProfilePage: React.FC = () => {
   // Non-cartoon realistic avatar resolution
   const rawAvatar = (user.avatarUrl || user.profileImage || '').trim();
   const isCartoonOrEmpty = !rawAvatar || rawAvatar.includes('dicebear.com');
-  const displayAvatar = avatarFailed || isCartoonOrEmpty ? realisticAvatarImg : resolveMediaUrl(rawAvatar);
+  const defaultAvatarFallback =
+    resolveMediaUrl(resolveSiteImage('defaultAvatarUrl', realisticAvatarImg)) || realisticAvatarImg;
+  const heroBackdropSrc =
+    resolveMediaUrl(resolveSiteImage('profileHeroBackdropUrl', heroForestBackdropImg)) || heroForestBackdropImg;
+  const emblemImgSrc =
+    resolveMediaUrl(resolveSiteImage('logoUrl', leafEmblemImg)) || leafEmblemImg;
+  const displayAvatar = avatarFailed || isCartoonOrEmpty ? defaultAvatarFallback : resolveMediaUrl(rawAvatar);
 
   // Username / handle line
   const cleanedTg = (user.telegramUsername || '').replace(/^@/, '').trim();
@@ -267,6 +283,7 @@ export const EcoProfilePage: React.FC = () => {
 
   const handleSelectLanguage = async (lang: LanguageCode) => {
     setPreferredLanguage(lang);
+    setLanguage(lang);
     triggerHaptic('success');
     try {
       localStorage.setItem(LANG_STORAGE_KEY, lang);
@@ -461,8 +478,11 @@ export const EcoProfilePage: React.FC = () => {
           {/* Realistic forest leaves background on right edge (dark mode) */}
           <div aria-hidden="true" className="absolute inset-0 pointer-events-none hidden dark:block">
             <img
-              src={heroForestBackdropImg}
+              src={heroBackdropSrc}
               alt=""
+              onError={e => {
+                e.currentTarget.src = heroForestBackdropImg;
+              }}
               className="w-full h-full object-cover object-right opacity-65"
             />
             <div className="absolute inset-0 bg-gradient-to-r from-[#051710] via-[#061A12]/85 to-transparent" />
@@ -760,16 +780,19 @@ export const EcoProfilePage: React.FC = () => {
         <footer className="rounded-[20px] bg-white dark:bg-[#061A12]/85 border border-slate-200/90 dark:border-emerald-500/20 px-4 py-3 flex items-center justify-between gap-3 shadow-sm">
           <div className="flex items-center gap-3 min-w-0">
             <img
-              src={leafEmblemImg}
-              alt="EcoHero 2.0"
+              src={emblemImgSrc}
+              alt={siteSettings.brand?.appName || 'EcoHero'}
+              onError={e => {
+                e.currentTarget.src = leafEmblemImg;
+              }}
               className="w-10 h-10 rounded-xl object-cover border border-emerald-500/25 shrink-0"
             />
             <div className="min-w-0">
               <div className="text-sm font-bold text-slate-900 dark:text-white truncate">
-                EcoHero 2.0
+                {siteSettings.brand?.appName || 'EcoHero'} {siteSettings.brand?.appSubtitle || ''}
               </div>
               <div className="text-xs text-slate-500 dark:text-slate-400 truncate">
-                Yashil kelajak uchun birgalikda!
+                {siteSettings.brand?.tagline?.[language] || t('brand.slogan')}
               </div>
             </div>
           </div>
@@ -1199,20 +1222,20 @@ export const EcoProfilePage: React.FC = () => {
       {/* 4. Ilova ko‘rinishi modal */}
       {activeSheet === 'appearance' && (
         <div
-          className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/70 backdrop-blur-sm"
+          className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/70 backdrop-blur-sm overflow-y-auto"
           onClick={() => setActiveSheet(null)}
         >
           <div
             onClick={e => e.stopPropagation()}
-            className="w-full max-w-md rounded-3xl bg-white dark:bg-[#061A12] border border-slate-200 dark:border-emerald-500/30 p-5 sm:p-6 shadow-2xl space-y-5"
+            className="w-full max-w-md max-h-[90vh] overflow-y-auto rounded-3xl bg-white dark:bg-[#061A12] border border-slate-200 dark:border-emerald-500/30 p-5 sm:p-6 shadow-2xl space-y-5 my-4"
           >
             <div className="flex items-center justify-between">
               <div>
                 <h2 className="text-lg font-bold text-slate-900 dark:text-white">
-                  Ilova ko&lsquo;rinishi
+                  {t('profile.appearanceTitle')}
                 </h2>
                 <p className="text-xs text-slate-500 dark:text-slate-400">
-                  Mavzu va interfeys qulayliklari
+                  {t('profile.appearanceHint')}
                 </p>
               </div>
               <button
@@ -1239,8 +1262,8 @@ export const EcoProfilePage: React.FC = () => {
                 }`}
               >
                 <Moon className="w-5 h-5 text-emerald-400" />
-                <div className="text-sm font-bold">Tungi rejim</div>
-                <div className="text-[11px] opacity-75">To&lsquo;q yashil obsidian mavzu</div>
+                <div className="text-sm font-bold">{t('profile.darkMode')}</div>
+                <div className="text-[11px] opacity-75">Kecha va kam yorug‘lik uchun</div>
               </button>
 
               <button
@@ -1255,10 +1278,90 @@ export const EcoProfilePage: React.FC = () => {
                     : 'bg-slate-50 dark:bg-[#04110B] border-slate-200 dark:border-emerald-500/15 text-slate-600 dark:text-slate-300'
                 }`}
               >
-                <Sun className="w-5 h-5 text-amber-400" />
-                <div className="text-sm font-bold">Kunduzgi rejim</div>
-                <div className="text-[11px] opacity-75">Yorug&lsquo; va tiniq ko&lsquo;rinish</div>
+                <Sun className="w-5 h-5 text-amber-500" />
+                <div className="text-sm font-bold">{t('profile.lightMode')}</div>
+                <div className="text-[11px] opacity-75">Yorug‘ va tiniq ko‘rinish</div>
               </button>
+            </div>
+
+            {/* 7 National Color Themes */}
+            <div className="space-y-2.5">
+              <div className="flex items-center justify-between gap-2">
+                <div className="text-xs font-bold text-slate-900 dark:text-white">
+                  {t('profile.themeSelectTitle')}
+                </div>
+                {userThemePresetId && siteSettings.theme?.allowUserThemeOverride !== false && (
+                  <button
+                    type="button"
+                    onClick={() => {
+                      setUserThemePresetId(null);
+                      triggerHaptic('light');
+                    }}
+                    className="text-[11px] font-semibold text-slate-500 hover:underline cursor-pointer"
+                  >
+                    Sayt mavzusi
+                  </button>
+                )}
+              </div>
+
+              {siteSettings.theme?.allowUserThemeOverride === false ? (
+                <p className="text-xs text-slate-500 dark:text-slate-400">
+                  Administrator tomonidan umumiy rang mavzusi belgilangan.
+                </p>
+              ) : (
+                <div className="grid grid-cols-1 gap-2">
+                  {(Object.keys(NATIONAL_THEME_PRESETS) as SiteThemeId[]).map(presetKey => {
+                    const preset = NATIONAL_THEME_PRESETS[presetKey];
+                    const selected = resolvedThemeId === presetKey;
+                    return (
+                      <button
+                        key={presetKey}
+                        type="button"
+                        onClick={() => {
+                          setUserThemePresetId(presetKey);
+                          triggerHaptic('success');
+                          showNotification(
+                            `${preset.name[language] || preset.name.uz} mavzusi yoqildi`,
+                            'success'
+                          );
+                        }}
+                        style={
+                          selected
+                            ? {
+                                borderColor: 'var(--eco-primary)',
+                                backgroundColor: 'var(--eco-accent-soft)',
+                              }
+                            : undefined
+                        }
+                        className={`w-full px-3.5 py-2.5 rounded-2xl border flex items-center justify-between gap-3 text-left transition-colors cursor-pointer ${
+                          selected
+                            ? ''
+                            : 'bg-slate-50 dark:bg-[#04110B] border-slate-200 dark:border-emerald-500/15 hover:border-slate-300'
+                        }`}
+                      >
+                        <div className="min-w-0">
+                          <div className="text-xs font-bold text-slate-900 dark:text-white truncate">
+                            {preset.name[language] || preset.name.uz}
+                          </div>
+                          <div className="text-[11px] text-slate-500 dark:text-slate-400 truncate">
+                            {preset.description[language] || preset.description.uz}
+                          </div>
+                        </div>
+                        <div className="flex items-center gap-1.5 shrink-0">
+                          {preset.swatches.map((hex, sIdx) => (
+                            <span
+                              key={sIdx}
+                              style={{ backgroundColor: hex }}
+                              className="w-4 h-4 rounded-full border border-black/15 dark:border-white/20"
+                            />
+                          ))}
+                          {selected && <Check className="w-4 h-4 ml-1" style={{ color: 'var(--eco-primary)' }} />}
+                        </div>
+                      </button>
+                    );
+                  })}
+                </div>
+              )}
             </div>
 
             <div className="flex items-center justify-between gap-3 p-3.5 rounded-2xl bg-slate-50 dark:bg-[#04110B] border border-slate-200 dark:border-emerald-500/15">

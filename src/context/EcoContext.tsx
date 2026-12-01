@@ -71,7 +71,13 @@ import {
   LinkedAccountRecord,
   RolePermissionRecord,
   SchoolCaptainAwardRecord,
+  SiteLanguage,
+  SiteThemeId,
+  SiteSettingsConfig,
 } from '../types/eco';
+import { DEFAULT_SITE_SETTINGS, mergeSiteSettings } from '../config/siteSettingsDefaults';
+import { applySiteThemeToDocument, NATIONAL_THEME_PRESETS } from '../config/themes';
+import { translateKey } from '../i18n/translations';
 import {
   INITIAL_USER,
   INITIAL_SHOP_ITEMS,
@@ -91,6 +97,9 @@ import {
   testFirestoreConnection,
   syncSchoolActivityStatsToFirestore,
   syncSchoolCaptainAwardToFirestore,
+  fetchSiteSettingsFromFirestore,
+  saveSiteSettingsToFirestore,
+  subscribeSiteSettingsFromFirestore,
 } from '../services/firebase';
 import { onAuthStateChanged } from 'firebase/auth';
 import { getPendingReports, removePendingReport } from '../services/offlineQueue';
@@ -882,6 +891,18 @@ interface EcoContextType {
     awardId: string,
     customMessage?: string
   ) => Promise<{ success: boolean; award?: SchoolCaptainAwardRecord; error?: string }>;
+  siteSettings: SiteSettingsConfig;
+  language: SiteLanguage;
+  setLanguage: (lang: SiteLanguage) => void;
+  t: (key: string) => string;
+  userThemePresetId: SiteThemeId | null;
+  setUserThemePresetId: (presetId: SiteThemeId | null) => void;
+  resolvedThemeId: SiteThemeId;
+  updateSiteSettings: (
+    next: SiteSettingsConfig
+  ) => Promise<{ success: boolean; settings?: SiteSettingsConfig; error?: string }>;
+  resetSiteSettings: () => Promise<{ success: boolean; settings?: SiteSettingsConfig; error?: string }>;
+  resolveSiteImage: (slotKey: string, fallbackUrl?: string) => string;
   refreshBootstrap: () => Promise<void>;
 }
 
@@ -1409,7 +1430,74 @@ export const EcoProvider: React.FC<{ children: React.ReactNode }> = ({ children 
   );
 
   const [authModalOpen, setAuthModalOpen] = useState(false);
-  const [theme, setTheme] = useState<'dark' | 'light'>('dark');
+  const [theme, setTheme] = useState<'dark' | 'light'>(() => {
+    try {
+      const savedMode = localStorage.getItem('ecohero_color_mode');
+      if (savedMode === 'light' || savedMode === 'dark') return savedMode;
+    } catch {}
+    return 'light';
+  });
+  const [language, setLanguageState] = useState<SiteLanguage>(() => {
+    try {
+      const savedLang = localStorage.getItem('ecohero_lang');
+      if (savedLang === 'uz' || savedLang === 'ru' || savedLang === 'en') return savedLang;
+    } catch {}
+    return 'uz';
+  });
+  const [userThemePresetId, setUserThemePresetIdState] = useState<SiteThemeId | null>(() => {
+    try {
+      const savedPreset = localStorage.getItem('ecohero_user_theme') as SiteThemeId | null;
+      if (savedPreset && NATIONAL_THEME_PRESETS[savedPreset]) return savedPreset;
+    } catch {}
+    return null;
+  });
+  const [siteSettings, setSiteSettings] = useState<SiteSettingsConfig>(() => {
+    try {
+      const cached = localStorage.getItem('ecohero_site_settings');
+      if (cached) return mergeSiteSettings(JSON.parse(cached));
+    } catch {}
+    return mergeSiteSettings(DEFAULT_SITE_SETTINGS);
+  });
+
+  const setLanguage = useCallback((nextLang: SiteLanguage) => {
+    setLanguageState(nextLang);
+    try {
+      localStorage.setItem('ecohero_lang', nextLang);
+    } catch {}
+  }, []);
+
+  const setUserThemePresetId = useCallback((presetId: SiteThemeId | null) => {
+    setUserThemePresetIdState(presetId);
+    try {
+      if (presetId) localStorage.setItem('ecohero_user_theme', presetId);
+      else localStorage.removeItem('ecohero_user_theme');
+    } catch {}
+  }, []);
+
+  const t = useCallback(
+    (key: string) => translateKey(language, key, siteSettings.texts),
+    [language, siteSettings.texts]
+  );
+
+  const resolveSiteImage = useCallback(
+    (slotKey: string, fallbackUrl = '') => {
+      const customVal = siteSettings.images?.[slotKey];
+      if (typeof customVal === 'string' && customVal.trim().length > 0) {
+        return customVal.trim();
+      }
+      return fallbackUrl;
+    },
+    [siteSettings.images]
+  );
+
+  const resolvedThemeId: SiteThemeId =
+    siteSettings.theme?.allowUserThemeOverride !== false &&
+    userThemePresetId &&
+    NATIONAL_THEME_PRESETS[userThemePresetId]
+      ? userThemePresetId
+      : NATIONAL_THEME_PRESETS[siteSettings.theme?.activePresetId]
+      ? siteSettings.theme.activePresetId
+      : 'default';
 
   const getTabFromPath = () => {
     if (typeof window === 'undefined') return 'home';
@@ -1610,6 +1698,14 @@ export const EcoProvider: React.FC<{ children: React.ReactNode }> = ({ children 
           const fsTs = Date.parse(String(fsSettings?.updatedAt || '')) || 0;
           const chosen = fsSettings && fsTs > serverTs ? { ...serverSettings, ...fsSettings } : serverSettings;
           setRewardSettings(prev => ({ ...prev, ...chosen }));
+        }
+
+        if (data.siteSettings) {
+          const mergedSite = mergeSiteSettings(data.siteSettings);
+          setSiteSettings(mergedSite);
+          try {
+            localStorage.setItem('ecohero_site_settings', JSON.stringify(mergedSite));
+          } catch {}
         }
 
         if (Array.isArray(data.partners)) setPartners(data.partners);
@@ -2062,7 +2158,7 @@ export const EcoProvider: React.FC<{ children: React.ReactNode }> = ({ children 
     serverDateKey,
   ]);
 
-  // Sync theme
+  // Sync color mode + national theme palette + brand title/favicon
   useEffect(() => {
     const root = document.documentElement;
     if (theme === 'dark') {
@@ -2070,7 +2166,52 @@ export const EcoProvider: React.FC<{ children: React.ReactNode }> = ({ children 
     } else {
       root.classList.remove('dark');
     }
-  }, [theme]);
+    try {
+      localStorage.setItem('ecohero_color_mode', theme);
+    } catch {}
+    applySiteThemeToDocument(siteSettings, theme, userThemePresetId);
+  }, [theme, siteSettings, userThemePresetId]);
+
+  // Live Firestore & server sync for site_settings/global
+  useEffect(() => {
+    let active = true;
+    fetchSiteSettingsFromFirestore()
+      .then((fsCfg) => {
+        if (!active || !fsCfg) return;
+        setSiteSettings((prev) => {
+          const prevTs = Date.parse(String(prev.updatedAt || '')) || 0;
+          const nextTs = Date.parse(String(fsCfg.updatedAt || '')) || 0;
+          if (nextTs > prevTs) {
+            try {
+              localStorage.setItem('ecohero_site_settings', JSON.stringify(fsCfg));
+            } catch {}
+            return fsCfg;
+          }
+          return prev;
+        });
+      })
+      .catch(() => {});
+
+    const unsub = subscribeSiteSettingsFromFirestore((fsCfg) => {
+      if (!active) return;
+      setSiteSettings((prev) => {
+        const prevTs = Date.parse(String(prev.updatedAt || '')) || 0;
+        const nextTs = Date.parse(String(fsCfg.updatedAt || '')) || 0;
+        if (nextTs >= prevTs) {
+          try {
+            localStorage.setItem('ecohero_site_settings', JSON.stringify(fsCfg));
+          } catch {}
+          return fsCfg;
+        }
+        return prev;
+      });
+    });
+
+    return () => {
+      active = false;
+      unsub();
+    };
+  }, []);
 
   // Test Firestore connection safely (guarded when anonymous)
   useEffect(() => {
@@ -5963,6 +6104,58 @@ export const EcoProvider: React.FC<{ children: React.ReactNode }> = ({ children 
     [apiFetch]
   );
 
+  const updateSiteSettings: EcoContextType['updateSiteSettings'] = useCallback(
+    async (nextSettings) => {
+      try {
+        const merged = mergeSiteSettings(nextSettings);
+        const res = await apiFetch('/api/admin/site-settings', {
+          method: 'PUT',
+          body: JSON.stringify(merged),
+        });
+        const data = await parseApiJson<any>(res);
+        if (!res.ok || !data?.success) {
+          return { success: false, error: data?.error || 'Saqlashda xatolik yuz berdi' };
+        }
+        const saved = mergeSiteSettings(data.settings);
+        setSiteSettings(saved);
+        try {
+          localStorage.setItem('ecohero_site_settings', JSON.stringify(saved));
+        } catch {}
+        saveSiteSettingsToFirestore(saved).catch(() => {});
+        showNotification('Dizayn va kontent sozlamalari saqlandi!', 'success');
+        triggerHaptic('success');
+        return { success: true, settings: saved };
+      } catch (err: any) {
+        return { success: false, error: err?.message || 'Tarmoq xatoligi' };
+      }
+    },
+    [apiFetch, showNotification, triggerHaptic]
+  );
+
+  const resetSiteSettings: EcoContextType['resetSiteSettings'] = useCallback(async () => {
+    try {
+      const res = await apiFetch('/api/admin/site-settings/reset', {
+        method: 'POST',
+      });
+      const data = await parseApiJson<any>(res);
+      if (!res.ok || !data?.success) {
+        return { success: false, error: data?.error || 'Qayta tiklashda xatolik yuz berdi' };
+      }
+      const restored = mergeSiteSettings(data.settings);
+      setSiteSettings(restored);
+      setUserThemePresetId(null);
+      try {
+        localStorage.setItem('ecohero_site_settings', JSON.stringify(restored));
+      } catch {}
+      saveSiteSettingsToFirestore(restored).catch(() => {});
+      showNotification('Sozlamalar standart holatga qaytarildi', 'info');
+      triggerHaptic('medium');
+      return { success: true, settings: restored };
+    } catch (err: any) {
+      return { success: false, error: err?.message || 'Tarmoq xatoligi' };
+    }
+  }, [apiFetch, setUserThemePresetId, showNotification, triggerHaptic]);
+
   return (
     <EcoContext.Provider
       value={{
@@ -6191,6 +6384,16 @@ export const EcoProvider: React.FC<{ children: React.ReactNode }> = ({ children 
         linkTelegramMiniApp,
         requestPhoneOtp,
         verifyPhoneOtp,
+        siteSettings,
+        language,
+        setLanguage,
+        t,
+        userThemePresetId,
+        setUserThemePresetId,
+        resolvedThemeId,
+        updateSiteSettings,
+        resetSiteSettings,
+        resolveSiteImage,
         refreshBootstrap: () => syncBootstrap(),
       }}
     >

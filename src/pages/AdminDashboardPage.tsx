@@ -75,6 +75,7 @@ import { GiftGateConfigEditor } from '../components/shop/GiftGateConfigEditor';
 import { HomePostsManagerPanel } from '../components/dashboard/HomePostsManagerPanel';
 import { DailyMissionsManagerPanel } from '../components/dashboard/DailyMissionsManagerPanel';
 import { TelegramBotCatalogHub } from '../components/dashboard/TelegramBotCatalogHub';
+import { SiteDesignContentPanel } from '../components/dashboard/SiteDesignContentPanel';
 import heroEcoForestImg from '../assets/images/hero_eco_forest_1795179384249.jpg';
 import realisticAvatarImg from '../assets/images/profile_avatar_realistic_1795605008121.jpg';
 import homeGiftLeavesImg from '../assets/images/home_gift_leaves_1795602395449.jpg';
@@ -678,6 +679,7 @@ export const AdminDashboardPage: React.FC = () => {
     { id: 'ads', label: 'Reklama (ADS)', icon: Sparkles, roles: ['super_admin', 'sponsor'] },
     { id: 'daily_missions', label: 'Bugungi Missiyalar', icon: Sparkles, roles: ['super_admin'], badge: dailyMissions.length },
     { id: 'home_posts', label: 'Bosh Sahifa Postlari', icon: Megaphone, roles: ['super_admin'] },
+    { id: 'design_content', label: 'Dizayn va kontent', icon: Settings, roles: ['super_admin'] },
     { id: 'telegram', label: 'Telegram Bot', icon: Bot, roles: ['super_admin'] },
     { id: 'audit', label: 'Audit Log', icon: History, roles: ['super_admin'] },
     { id: 'firebase_guide', label: 'Firebase Info', icon: Database, roles: ['super_admin'] },
@@ -2257,6 +2259,9 @@ export const AdminDashboardPage: React.FC = () => {
 
             {/* SUPER ADMIN DAILY MISSIONS MANAGER */}
             {activeTab === 'daily_missions' && user.role === 'super_admin' && <DailyMissionsManagerPanel />}
+
+            {/* SUPER ADMIN DESIGN & CONTENT SETTINGS */}
+            {activeTab === 'design_content' && user.role === 'super_admin' && <SiteDesignContentPanel />}
 
             {/* FIREBASE INFO GUIDE */}
             {activeTab === 'firebase_guide' && (

@@ -26,7 +26,7 @@ import { motion, AnimatePresence } from 'framer-motion';
 import { INITIAL_ARTICLES } from '../data/mockData';
 import { EcoArticle, MediaCategory } from '../types/eco';
 import { useEco } from '../context/EcoContext';
-import { isInsideTelegramWebApp, openAdTargetUrl, parseApiJson } from '../utils/api';
+import { isInsideTelegramWebApp, openAdTargetUrl, parseApiJson, resolveMediaUrl } from '../utils/api';
 import { resolveNewsTelegramPostUrl } from '../utils/telegramNews';
 import { EcoAdBanner } from '../components/EcoAdBanner';
 import mediaEcoCameraImg from '../assets/images/media_eco_camera_1795687842823.jpg';
@@ -42,6 +42,7 @@ export const EcoMediaPage: React.FC = () => {
     showNotification,
     apiFetch,
     openAuthModal,
+    resolveSiteImage,
   } = useEco();
 
   const [articles] = useState<EcoArticle[]>(INITIAL_ARTICLES);
@@ -197,7 +198,13 @@ export const EcoMediaPage: React.FC = () => {
           <div className="flex flex-col md:flex-row md:items-center justify-between gap-4">
             <div className="flex items-center gap-3.5 min-w-0">
               <img
-                src={mediaEcoCameraImg}
+                src={resolveMediaUrl(resolveSiteImage('mediaCameraUrl', mediaEcoCameraImg))}
+                onError={(e) => {
+                  if (!e.currentTarget.dataset.fallbackUsed) {
+                    e.currentTarget.dataset.fallbackUsed = '1';
+                    e.currentTarget.src = mediaEcoCameraImg;
+                  }
+                }}
                 alt="Eco Media"
                 className="w-16 h-16 sm:w-20 sm:h-20 rounded-2xl object-cover border border-emerald-400/40 shrink-0 shadow-md"
               />
@@ -566,9 +573,9 @@ export const EcoMediaPage: React.FC = () => {
 
           <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
             {[
-              { title: 'Plastikni saralash sirlari', author: 'Sanfa Academy', duration: '4:20', image: '/assets/eco/eco_camera.jpg' },
-              { title: "Daraxtni to'g'ri sug'orish", author: 'Yashil Makon', duration: '3:45', image: '/assets/eco/mission_planting.jpg' },
-              { title: 'Quyosh panelini tanlash', author: 'Green Tech', duration: '6:12', image: '/assets/eco/mission_ecology.jpg' },
+              { title: 'Plastikni saralash sirlari', author: 'Sanfa Academy', duration: '4:20', image: resolveMediaUrl(resolveSiteImage('mediaCameraUrl', mediaEcoCameraImg)) },
+              { title: "Daraxtni to'g'ri sug'orish", author: 'Yashil Makon', duration: '3:45', image: resolveMediaUrl(resolveSiteImage('missionPlantingPhotoUrl', '/assets/eco/mission_planting.jpg')) },
+              { title: 'Quyosh panelini tanlash', author: 'Green Tech', duration: '6:12', image: resolveMediaUrl(resolveSiteImage('missionDefaultPhotoUrl', '/assets/eco/mission_ecology.jpg')) },
             ].map((vid, i) => (
               <div key={i} className="group relative aspect-video rounded-2xl overflow-hidden border border-slate-200 dark:border-emerald-500/20 shadow-sm">
                 <img src={vid.image} className="w-full h-full object-cover" alt={vid.title} />

@@ -55,7 +55,7 @@ function isLogoImage(val?: string): boolean {
 }
 
 export const AdPlayerModal: React.FC<AdPlayerModalProps> = ({ ad, mode, onComplete, onClose }) => {
-  const { startAdWatch, claimAdWatchReward, recordAdClick, recordAdImpression } = useEco();
+  const { startAdWatch, claimAdWatchReward, recordAdClick, recordAdImpression, resolveSiteImage } = useEco();
   const totalSeconds = Math.max(5, Math.min(300, Number(ad.skipAfterSeconds || (mode === 'interstitial' ? 10 : 15))));
   const [secondsLeft, setSecondsLeft] = useState<number>(totalSeconds);
   const [watchSessionId, setWatchSessionId] = useState<string | null>(null);
@@ -244,7 +244,8 @@ export const AdPlayerModal: React.FC<AdPlayerModalProps> = ({ ad, mode, onComple
 
   const hasSponsorAvatar = isLogoImage(ad.sponsorLogo) && !logoFailed;
   const rawPosterUrl = resolveMediaUrl(ad.imageUrl);
-  const posterUrl = !posterFailed && rawPosterUrl ? rawPosterUrl : heroEcoForestImg;
+  const defaultAdPoster = resolveMediaUrl(resolveSiteImage('adDefaultBannerUrl', heroEcoForestImg)) || heroEcoForestImg;
+  const posterUrl = !posterFailed && rawPosterUrl ? rawPosterUrl : defaultAdPoster;
   const videoUrl = ad.videoUrl ? resolveMediaUrl(ad.videoUrl) : '';
 
   const interactiveSlides = [

@@ -1,4 +1,5 @@
 import { EcoMission, EcoMissionSubcategory } from '../types/eco';
+import { DEFAULT_SITE_IMAGES } from '../config/siteSettingsDefaults';
 import plantingPhoto from '../assets/images/mission_photo_planting_1795603120304.jpg';
 import earthPhoto from '../assets/images/mission_photo_earth_1795603120184.jpg';
 import englishPhoto from '../assets/images/mission_photo_english_1795603120960.jpg';
@@ -92,30 +93,45 @@ export function resolveMissionSubjectKey(mission: EcoMission): SubjectCategoryKe
   return 'ecology';
 }
 
-export function resolveMissionPhoto(mission: EcoMission): string {
+export function resolveMissionPhoto(mission: EcoMission, customImages?: Record<string, string>): string {
   if (mission.imageUrl && mission.imageUrl.trim()) {
     return mission.imageUrl.trim();
   }
+  const pickCustomSlot = (slotKey: string, bundledFallback: string): string => {
+    const custom = customImages?.[slotKey]?.trim();
+    const defaultVal = DEFAULT_SITE_IMAGES[slotKey];
+    if (custom && custom !== defaultVal) {
+      return custom;
+    }
+    return bundledFallback;
+  };
+
   const key = resolveMissionSubjectKey(mission);
   const titleLower = `${mission.title || ''} ${mission.category || ''} ${mission.ecoSubcategory || ''}`.toLowerCase();
 
   if (key === 'english') return englishPhoto;
   if (key === 'russian') return russianPhoto;
   if (key === 'biology') return biologyPhoto;
-  if (key === 'geography') return earthPhoto;
+  if (key === 'geography') return pickCustomSlot('missionEarthPhotoUrl', earthPhoto);
   if (key === 'math') return mathPhoto;
   if (key === 'logic') return logicPhoto;
-  if (key === 'literature') return booksPhoto;
-  if (mission.type === 'referral_invite') return marketGiftsPhoto;
-  if (mission.type === 'channel_subscribe') return schoolChampPhoto;
+  if (key === 'literature') return pickCustomSlot('missionBooksPhotoUrl', booksPhoto);
+  if (mission.type === 'referral_invite') return pickCustomSlot('quickInviteGiftUrl', marketGiftsPhoto);
+  if (mission.type === 'channel_subscribe') return pickCustomSlot('quickChampionshipCupUrl', schoolChampPhoto);
   if (key === 'tasks') {
-    if (/daraxt|ko'chat|ekish|tree_planting|greening/i.test(titleLower)) return plantingPhoto;
-    if (/tozala|cleanup|chiqindi|sarala|waste_sorting|area_cleanup/i.test(titleLower)) return cleanNaturePhoto;
-    if (/tadbir|eco_event/i.test(titleLower)) return schoolChampPhoto;
-    return ecologyPhoto;
+    if (/daraxt|ko'chat|ekish|tree_planting|greening/i.test(titleLower)) {
+      return pickCustomSlot('missionPlantingPhotoUrl', plantingPhoto);
+    }
+    if (/tozala|cleanup|chiqindi|sarala|waste_sorting|area_cleanup/i.test(titleLower)) {
+      return pickCustomSlot('missionCleanupPhotoUrl', cleanNaturePhoto);
+    }
+    if (/tadbir|eco_event/i.test(titleLower)) {
+      return pickCustomSlot('quickChampionshipCupUrl', schoolChampPhoto);
+    }
+    return pickCustomSlot('missionDefaultPhotoUrl', ecologyPhoto);
   }
-  if (/daraxt|ko'chat|yashil/i.test(titleLower)) return plantingPhoto;
-  return ecologyPhoto;
+  if (/daraxt|ko'chat|yashil/i.test(titleLower)) return pickCustomSlot('missionPlantingPhotoUrl', plantingPhoto);
+  return pickCustomSlot('missionDefaultPhotoUrl', ecologyPhoto);
 }
 
 export function resolveMissionBadgeMeta(mission: EcoMission): {

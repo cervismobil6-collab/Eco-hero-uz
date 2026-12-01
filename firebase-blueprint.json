@@ -864,6 +864,24 @@
         "updatedAt": { "type": "string", "format": "date-time" }
       },
       "required": ["id", "stage", "periodKey", "region", "district", "schoolId", "schoolName", "rank", "captainName", "prizeTitle", "bonusCoins", "status", "proposedByUid", "createdAt"]
+    },
+    "SiteSettings": {
+      "title": "SiteSettings",
+      "description": "Super Admin boshqaradigan global dizayn, logotip, rasmlar, rang mavzulari, bosh sahifa kartalari va tarjima matnlari",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string", "minLength": 1, "maxLength": 64, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "version": { "type": "number", "minimum": 1 },
+        "brand": { "type": "object" },
+        "images": { "type": "object" },
+        "homeCards": { "type": "array" },
+        "theme": { "type": "object" },
+        "texts": { "type": "object" },
+        "updatedAt": { "type": "string", "format": "date-time" },
+        "updatedByUid": { "type": "string", "maxLength": 128 },
+        "updatedByName": { "type": "string", "maxLength": 150 }
+      },
+      "required": ["id", "version", "brand", "images", "homeCards", "theme", "texts", "updatedAt"]
     }
   },
   "firestore": {
@@ -1022,6 +1040,10 @@
     "/school_captain_awards/{awardId}": {
       "schema": "SchoolCaptainAward",
       "description": "Maktab sardorlarini taqdirlash takliflari va Super Admin tasdiqlari"
+    },
+    "/site_settings/{settingId}": {
+      "schema": "SiteSettings",
+      "description": "Global dizayn, rasmlar, rang mavzulari, bosh sahifa kartalari va i18n kontent sozlamalari"
     }
   }
 }
