@@ -266,22 +266,22 @@ export const SiteDesignContentPanel: React.FC = () => {
   return (
     <div className="space-y-5">
       {/* Top Header & Save Bar */}
-      <div className="p-4 sm:p-5 rounded-2xl bg-white dark:bg-[#0B1D15] border border-slate-200 dark:border-emerald-500/20 flex flex-col lg:flex-row lg:items-center lg:justify-between gap-4">
+      <div className="p-4 sm:p-5 rounded-2xl eco-glass-panel flex flex-col lg:flex-row lg:items-center lg:justify-between gap-4">
         <div>
           <div className="flex items-center gap-2">
-            <span className="inline-flex items-center justify-center w-8 h-8 rounded-xl bg-emerald-500/10 text-emerald-700 dark:text-emerald-300 border border-emerald-500/20">
+            <span className="inline-flex items-center justify-center w-8 h-8 rounded-xl bg-emerald-500/15 text-[#00F5A0] border border-emerald-500/25">
               <Palette className="w-4 h-4" />
             </span>
-            <h2 className="text-lg sm:text-xl font-black text-slate-900 dark:text-white tracking-tight">
+            <h2 className="text-lg sm:text-xl font-black text-white tracking-tight">
               Dizayn va kontent
             </h2>
             {hasChanges && (
-              <span className="px-2 py-0.5 text-[11px] font-bold rounded-lg bg-amber-500/15 text-amber-700 dark:text-amber-300 border border-amber-500/30">
+              <span className="px-2 py-0.5 text-[11px] font-bold rounded-lg bg-amber-500/15 text-amber-300 border border-amber-500/30">
                 Saqlanmagan o‘zgarishlar
               </span>
             )}
           </div>
-          <p className="text-xs sm:text-sm text-slate-600 dark:text-slate-400 mt-1">
+          <p className="text-xs sm:text-sm text-emerald-100/75 mt-1">
             Rasmlar, logotip, rang mavzulari, bosh sahifa kartalari va matnlarni kodga tegmasdan jonli boshqaring.
           </p>
         </div>
@@ -291,10 +291,10 @@ export const SiteDesignContentPanel: React.FC = () => {
             type="button"
             onClick={handleReset}
             disabled={resetting || saving}
-            className={`px-3.5 py-2.5 rounded-xl text-xs font-bold border inline-flex items-center gap-1.5 transition-colors cursor-pointer ${
+            className={`min-h-[44px] px-3.5 py-2.5 rounded-xl text-xs font-bold border inline-flex items-center gap-1.5 transition-colors cursor-pointer ${
               confirmReset
                 ? 'bg-rose-600 text-white border-rose-600'
-                : 'bg-slate-50 dark:bg-white/5 text-slate-700 dark:text-slate-200 border-slate-200 dark:border-white/10 hover:bg-slate-100 dark:hover:bg-white/10'
+                : 'eco-glass-subtle text-emerald-100 hover:border-emerald-400/50'
             }`}
           >
             {resetting ? <Loader2 className="w-3.5 h-3.5 animate-spin" /> : <RotateCcw className="w-3.5 h-3.5" />}
@@ -305,7 +305,7 @@ export const SiteDesignContentPanel: React.FC = () => {
             type="button"
             onClick={handleSave}
             disabled={saving}
-            className="px-4 py-2.5 rounded-xl text-xs font-bold eco-btn-primary inline-flex items-center gap-1.5 border border-black/10 hover:opacity-95 disabled:opacity-60 cursor-pointer"
+            className="min-h-[44px] px-4 py-2.5 rounded-xl text-xs font-bold eco-btn-neon inline-flex items-center gap-1.5 hover:opacity-95 disabled:opacity-60 cursor-pointer"
           >
             {saving ? <Loader2 className="w-3.5 h-3.5 animate-spin" /> : <Save className="w-3.5 h-3.5" />}
             {saving ? 'Saqlanmoqda...' : 'Saqlash'}
@@ -328,10 +328,10 @@ export const SiteDesignContentPanel: React.FC = () => {
               key={tab.id}
               type="button"
               onClick={() => setSubTab(tab.id)}
-              className={`px-3.5 py-2 rounded-xl text-xs sm:text-sm font-bold inline-flex items-center gap-2 border transition-colors cursor-pointer ${
+              className={`min-h-[44px] px-3.5 py-2 rounded-xl text-xs sm:text-sm font-bold inline-flex items-center gap-2 transition-colors cursor-pointer ${
                 active
-                  ? 'eco-btn-primary border-transparent'
-                  : 'bg-white dark:bg-[#0B1D15] text-slate-700 dark:text-slate-300 border-slate-200 dark:border-emerald-500/20 hover:bg-slate-50 dark:hover:bg-white/5'
+                  ? 'eco-btn-neon'
+                  : 'eco-glass-subtle text-emerald-100/80 hover:text-white'
               }`}
             >
               <Icon className="w-4 h-4" />
@@ -344,13 +344,13 @@ export const SiteDesignContentPanel: React.FC = () => {
       {/* TAB 1: IMAGES & MEDIA */}
       {subTab === 'images' && (
         <div className="space-y-6">
-          <div className="p-4 sm:p-5 rounded-2xl bg-white dark:bg-[#0B1D15] border border-slate-200 dark:border-emerald-500/20 space-y-4">
+          <div className="p-4 sm:p-5 rounded-2xl eco-glass-card space-y-4">
             <div className="flex flex-wrap items-center justify-between gap-3">
               <div>
-                <h3 className="text-base font-black text-slate-900 dark:text-white">
+                <h3 className="text-base font-black text-white">
                   Ilova va Botning asosiy rasmlari
                 </h3>
-                <p className="text-xs text-slate-500 dark:text-slate-400">
+                <p className="text-xs text-emerald-100/70">
                   Yuklangan barcha rasmlar serverning /data/uploads papkasiga saqlanadi va barcha qurilmalarda ko‘rinadi.
                 </p>
               </div>
@@ -363,7 +363,7 @@ export const SiteDesignContentPanel: React.FC = () => {
                     className={`px-2.5 py-1.5 rounded-lg text-[11px] font-bold border cursor-pointer ${
                       imageGroupFilter === g
                         ? 'bg-emerald-600 text-white border-emerald-600'
-                        : 'bg-slate-50 dark:bg-white/5 text-slate-600 dark:text-slate-300 border-slate-200 dark:border-white/10'
+                        : 'eco-glass-subtle text-emerald-100/80 hover:text-white'
                     }`}
                   >
                     {GROUP_LABELS[g]}
@@ -381,9 +381,9 @@ export const SiteDesignContentPanel: React.FC = () => {
                 return (
                   <div
                     key={slot.key}
-                    className="p-3.5 rounded-xl border border-slate-200 dark:border-white/10 bg-slate-50/70 dark:bg-[#07150F] flex gap-3 items-start"
+                    className="p-3.5 rounded-xl eco-glass-subtle flex gap-3 items-start"
                   >
-                    <div className="w-20 h-20 rounded-xl bg-white dark:bg-black/30 border border-slate-200 dark:border-white/10 overflow-hidden shrink-0 flex items-center justify-center">
+                    <div className="w-20 h-20 rounded-xl eco-glass-subtle overflow-hidden shrink-0 flex items-center justify-center">
                       {previewSrc ? (
                         <img
                           src={previewSrc}
@@ -397,10 +397,10 @@ export const SiteDesignContentPanel: React.FC = () => {
 
                     <div className="flex-1 min-w-0 space-y-2">
                       <div>
-                        <div className="text-xs font-bold text-slate-900 dark:text-white truncate">
+                        <div className="text-xs font-bold text-white truncate">
                           {slot.label}
                         </div>
-                        <div className="text-[11px] text-slate-500 dark:text-slate-400 line-clamp-2">
+                        <div className="text-[11px] text-emerald-100/70 line-clamp-2">
                           {slot.description}
                         </div>
                       </div>
@@ -415,7 +415,7 @@ export const SiteDesignContentPanel: React.FC = () => {
                           }))
                         }
                         placeholder="https://... yoki /uploads/..."
-                        className="w-full px-2.5 py-1.5 rounded-lg text-[11px] font-mono bg-white dark:bg-[#040D0A] border border-slate-200 dark:border-white/10 text-slate-800 dark:text-slate-200"
+                        className="w-full px-2.5 py-1.5 rounded-lg text-[11px] font-mono eco-glass-input"
                       />
 
                       <div className="flex items-center gap-2">
@@ -448,7 +448,7 @@ export const SiteDesignContentPanel: React.FC = () => {
                                 images: { ...prev.images, [slot.key]: DEFAULT_SITE_IMAGES[slot.key] ?? '' },
                               }))
                             }
-                            className="px-2.5 py-1.5 rounded-lg text-[11px] font-semibold bg-white dark:bg-white/5 border border-slate-200 dark:border-white/10 text-slate-600 dark:text-slate-300 hover:bg-slate-100 cursor-pointer"
+                            className="px-2.5 py-1.5 rounded-lg text-[11px] font-semibold eco-glass-subtle text-emerald-100/80 hover:text-white cursor-pointer"
                           >
                             Asliga qaytarish
                           </button>
@@ -462,13 +462,13 @@ export const SiteDesignContentPanel: React.FC = () => {
           </div>
 
           {/* Quick-edit existing catalog items' images */}
-          <div className="p-4 sm:p-5 rounded-2xl bg-white dark:bg-[#0B1D15] border border-slate-200 dark:border-emerald-500/20 space-y-4">
+          <div className="p-4 sm:p-5 rounded-2xl eco-glass-card space-y-4">
             <div className="flex flex-wrap items-center justify-between gap-3">
               <div>
-                <h3 className="text-base font-black text-slate-900 dark:text-white">
+                <h3 className="text-base font-black text-white">
                   Mavjud mahsulot, missiya, post va reklama rasmlari
                 </h3>
-                <p className="text-xs text-slate-500 dark:text-slate-400">
+                <p className="text-xs text-emerald-100/70">
                   Har bir bo‘limdagi alohida kartochkalarning surati yuklanishi bilan darhol bazada yangilanadi.
                 </p>
               </div>
@@ -486,7 +486,7 @@ export const SiteDesignContentPanel: React.FC = () => {
                     className={`px-3 py-1.5 rounded-lg text-xs font-bold border cursor-pointer ${
                       entityImageType === et.id
                         ? 'bg-emerald-600 text-white border-emerald-600'
-                        : 'bg-slate-50 dark:bg-white/5 text-slate-700 dark:text-slate-300 border-slate-200 dark:border-white/10'
+                        : 'eco-glass-subtle text-emerald-100/80 hover:text-white'
                     }`}
                   >
                     {et.label}
@@ -508,9 +508,9 @@ export const SiteDesignContentPanel: React.FC = () => {
                 return (
                   <div
                     key={entry.id}
-                    className="p-3 rounded-xl border border-slate-200 dark:border-white/10 bg-slate-50/70 dark:bg-[#07150F] flex items-center gap-3"
+                    className="p-3 rounded-xl eco-glass-subtle flex items-center gap-3"
                   >
-                    <div className="w-14 h-14 rounded-lg bg-white dark:bg-black/30 border border-slate-200 dark:border-white/10 overflow-hidden shrink-0 flex items-center justify-center">
+                    <div className="w-14 h-14 rounded-lg eco-glass-subtle overflow-hidden shrink-0 flex items-center justify-center">
                       {entry.img ? (
                         <img src={resolveMediaUrl(entry.img)} alt={entry.title} className="w-full h-full object-cover" />
                       ) : (
@@ -518,8 +518,8 @@ export const SiteDesignContentPanel: React.FC = () => {
                       )}
                     </div>
                     <div className="flex-1 min-w-0">
-                      <div className="text-xs font-bold text-slate-900 dark:text-white truncate">{entry.title}</div>
-                      <div className="text-[11px] text-slate-500 dark:text-slate-400 truncate mb-1.5">{entry.meta}</div>
+                      <div className="text-xs font-bold text-white truncate">{entry.title}</div>
+                      <div className="text-[11px] text-emerald-100/70 truncate mb-1.5">{entry.meta}</div>
                       <label className="px-2.5 py-1 rounded-lg text-[11px] font-bold bg-emerald-600 text-white hover:bg-emerald-700 inline-flex items-center gap-1 cursor-pointer">
                         {isUp ? <Loader2 className="w-3 h-3 animate-spin" /> : <Upload className="w-3 h-3" />}
                         Almashtirish
@@ -548,17 +548,17 @@ export const SiteDesignContentPanel: React.FC = () => {
       {subTab === 'themes' && (
         <div className="space-y-5">
           {/* 7 National Theme Presets */}
-          <div className="p-4 sm:p-5 rounded-2xl bg-white dark:bg-[#0B1D15] border border-slate-200 dark:border-emerald-500/20 space-y-4">
+          <div className="p-4 sm:p-5 rounded-2xl eco-glass-card space-y-4">
             <div className="flex flex-wrap items-center justify-between gap-2">
               <div>
-                <h3 className="text-base font-black text-slate-900 dark:text-white">
+                <h3 className="text-base font-black text-white">
                   Milliy rang mavzulari (7 ta tayyor palitra)
                 </h3>
-                <p className="text-xs text-slate-500 dark:text-slate-400">
+                <p className="text-xs text-emerald-100/70">
                   Bir bosish bilan butun ilova ranglarini milliy palitraga o‘tkazing.
                 </p>
               </div>
-              <label className="inline-flex items-center gap-2 text-xs font-semibold text-slate-700 dark:text-slate-300 cursor-pointer">
+              <label className="inline-flex items-center gap-2 text-xs font-semibold text-emerald-100/85 cursor-pointer">
                 <input
                   type="checkbox"
                   checked={draft.theme.allowUserThemeOverride}
@@ -568,7 +568,7 @@ export const SiteDesignContentPanel: React.FC = () => {
                       theme: { ...prev.theme, allowUserThemeOverride: e.target.checked },
                     }))
                   }
-                  className="rounded border-slate-300 text-emerald-600 focus:ring-emerald-500"
+                  className="rounded border-emerald-500/30 accent-[#00F5A0]"
                 />
                 Foydalanuvchilar ham Profildan mavzu tanlay olsin
               </label>
@@ -585,24 +585,24 @@ export const SiteDesignContentPanel: React.FC = () => {
                     onClick={() => selectThemePreset(presetId)}
                     className={`p-3.5 rounded-xl border text-left transition-all cursor-pointer ${
                       isSelected
-                        ? 'border-emerald-600 bg-emerald-50/70 dark:bg-emerald-500/15 ring-1 ring-emerald-500/40'
-                        : 'border-slate-200 dark:border-white/10 bg-slate-50/60 dark:bg-[#07150F] hover:border-slate-300'
+                        ? 'border-[#00F5A0]/60 bg-emerald-500/15 ring-1 ring-emerald-400/40'
+                        : 'eco-glass-subtle hover:border-emerald-400/40'
                     }`}
                   >
                     <div className="flex items-center justify-between gap-2 mb-2">
-                      <span className="text-sm font-black text-slate-900 dark:text-white">{preset.name.uz}</span>
-                      {isSelected && <Check className="w-4 h-4 text-emerald-600 dark:text-emerald-400" />}
+                      <span className="text-sm font-black text-white">{preset.name.uz}</span>
+                      {isSelected && <Check className="w-4 h-4 text-[#00F5A0]" />}
                     </div>
                     <div className="flex items-center gap-1.5 mb-2">
                       {preset.swatches.map((hex, i) => (
                         <span
                           key={i}
-                          className="w-6 h-6 rounded-lg border border-black/10 dark:border-white/15"
+                          className="w-6 h-6 rounded-lg border border-white/15"
                           style={{ backgroundColor: hex }}
                         />
                       ))}
                     </div>
-                    <div className="text-[11px] text-slate-600 dark:text-slate-400">{preset.description.uz}</div>
+                    <div className="text-[11px] text-emerald-100/70">{preset.description.uz}</div>
                   </button>
                 );
               })}
@@ -611,11 +611,11 @@ export const SiteDesignContentPanel: React.FC = () => {
 
           {/* Custom Colors & National Pattern */}
           <div className="grid grid-cols-1 lg:grid-cols-2 gap-5">
-            <div className="p-4 sm:p-5 rounded-2xl bg-white dark:bg-[#0B1D15] border border-slate-200 dark:border-emerald-500/20 space-y-4">
+            <div className="p-4 sm:p-5 rounded-2xl eco-glass-card space-y-4">
               <div className="flex items-center justify-between">
                 <div>
-                  <h3 className="text-base font-black text-slate-900 dark:text-white">Maxsus rang sozlamalari</h3>
-                  <p className="text-xs text-slate-500 dark:text-slate-400">
+                  <h3 className="text-base font-black text-white">Maxsus rang sozlamalari</h3>
+                  <p className="text-xs text-emerald-100/70">
                     Mavzuning istalgan rangini qo‘lda o‘zgartiring (bo‘sh qoldirsangiz mavzu rangi ishlaydi).
                   </p>
                 </div>
@@ -650,9 +650,9 @@ export const SiteDesignContentPanel: React.FC = () => {
                   return (
                     <div
                       key={c.key}
-                      className="p-2.5 rounded-xl border border-slate-200 dark:border-white/10 bg-slate-50/60 dark:bg-[#07150F] flex items-center justify-between gap-2"
+                      className="p-2.5 rounded-xl eco-glass-subtle flex items-center justify-between gap-2"
                     >
-                      <span className="text-xs font-bold text-slate-700 dark:text-slate-200">{c.label}</span>
+                      <span className="text-xs font-bold text-emerald-100/80">{c.label}</span>
                       <div className="flex items-center gap-1.5">
                         <input
                           type="color"
@@ -687,7 +687,7 @@ export const SiteDesignContentPanel: React.FC = () => {
                               },
                             }))
                           }
-                          className="w-20 px-2 py-1 rounded-lg text-[11px] font-mono bg-white dark:bg-[#040D0A] border border-slate-200 dark:border-white/10"
+                          className="w-20 px-2 py-1 rounded-lg text-[11px] font-mono eco-glass-input"
                         />
                       </div>
                     </div>
@@ -696,10 +696,10 @@ export const SiteDesignContentPanel: React.FC = () => {
               </div>
             </div>
 
-            <div className="p-4 sm:p-5 rounded-2xl bg-white dark:bg-[#0B1D15] border border-slate-200 dark:border-emerald-500/20 space-y-4">
+            <div className="p-4 sm:p-5 rounded-2xl eco-glass-card space-y-4">
               <div>
-                <h3 className="text-base font-black text-slate-900 dark:text-white">Milliy naqsh va brend</h3>
-                <p className="text-xs text-slate-500 dark:text-slate-400">
+                <h3 className="text-base font-black text-white">Milliy naqsh va brend</h3>
+                <p className="text-xs text-emerald-100/70">
                   Yengil vektor naqsh orqa fonda mayin ko‘rinadi va yuklanishni sekinlashtirmaydi.
                 </p>
               </div>
@@ -719,19 +719,19 @@ export const SiteDesignContentPanel: React.FC = () => {
                       }
                       className={`p-2.5 rounded-xl border text-left cursor-pointer ${
                         active
-                          ? 'border-emerald-600 bg-emerald-50/70 dark:bg-emerald-500/15'
-                          : 'border-slate-200 dark:border-white/10 bg-slate-50/60 dark:bg-[#07150F]'
+                          ? 'border-[#00F5A0]/60 bg-emerald-500/15'
+                          : 'eco-glass-subtle'
                       }`}
                     >
-                      <div className="text-xs font-bold text-slate-900 dark:text-white">{p.label.uz}</div>
-                      <div className="text-[10px] text-slate-500 dark:text-slate-400 mt-0.5">{p.hint.uz}</div>
+                      <div className="text-xs font-bold text-white">{p.label.uz}</div>
+                      <div className="text-[10px] text-emerald-100/70 mt-0.5">{p.hint.uz}</div>
                     </button>
                   );
                 })}
               </div>
 
               <div>
-                <div className="flex justify-between text-xs font-bold text-slate-700 dark:text-slate-200 mb-1">
+                <div className="flex justify-between text-xs font-bold text-emerald-100/80 mb-1">
                   <span>Naqsh shaffofligi</span>
                   <span>{Math.round((draft.theme.patternOpacity || 0) * 100)}%</span>
                 </div>
@@ -751,9 +751,9 @@ export const SiteDesignContentPanel: React.FC = () => {
                 />
               </div>
 
-              <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 pt-2 border-t border-slate-200 dark:border-white/10">
+              <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 pt-2 border-t border-emerald-500/20">
                 <div>
-                  <label className="block text-[11px] font-bold text-slate-600 dark:text-slate-300 mb-1">Ilova nomi</label>
+                  <label className="block text-[11px] font-bold text-emerald-100/80 mb-1">Ilova nomi</label>
                   <input
                     type="text"
                     value={draft.brand.appName}
@@ -763,11 +763,11 @@ export const SiteDesignContentPanel: React.FC = () => {
                         brand: { ...prev.brand, appName: e.target.value },
                       }))
                     }
-                    className="w-full px-3 py-2 rounded-xl text-xs bg-slate-50 dark:bg-[#07150F] border border-slate-200 dark:border-white/10"
+                    className="w-full px-3 py-2 rounded-xl text-xs eco-glass-input"
                   />
                 </div>
                 <div>
-                  <label className="block text-[11px] font-bold text-slate-600 dark:text-slate-300 mb-1">Ostsarlavha</label>
+                  <label className="block text-[11px] font-bold text-emerald-100/80 mb-1">Ostsarlavha</label>
                   <input
                     type="text"
                     value={draft.brand.appSubtitle}
@@ -777,11 +777,11 @@ export const SiteDesignContentPanel: React.FC = () => {
                         brand: { ...prev.brand, appSubtitle: e.target.value },
                       }))
                     }
-                    className="w-full px-3 py-2 rounded-xl text-xs bg-slate-50 dark:bg-[#07150F] border border-slate-200 dark:border-white/10"
+                    className="w-full px-3 py-2 rounded-xl text-xs eco-glass-input"
                   />
                 </div>
                 <div>
-                  <label className="block text-[11px] font-bold text-slate-600 dark:text-slate-300 mb-1">Bot username</label>
+                  <label className="block text-[11px] font-bold text-emerald-100/80 mb-1">Bot username</label>
                   <input
                     type="text"
                     value={draft.brand.botUsername}
@@ -791,11 +791,11 @@ export const SiteDesignContentPanel: React.FC = () => {
                         brand: { ...prev.brand, botUsername: e.target.value.replace(/^@/, '') },
                       }))
                     }
-                    className="w-full px-3 py-2 rounded-xl text-xs bg-slate-50 dark:bg-[#07150F] border border-slate-200 dark:border-white/10"
+                    className="w-full px-3 py-2 rounded-xl text-xs eco-glass-input"
                   />
                 </div>
                 <div>
-                  <label className="block text-[11px] font-bold text-slate-600 dark:text-slate-300 mb-1">Yordam havolasi</label>
+                  <label className="block text-[11px] font-bold text-emerald-100/80 mb-1">Yordam havolasi</label>
                   <input
                     type="text"
                     value={draft.brand.supportUrl}
@@ -805,7 +805,7 @@ export const SiteDesignContentPanel: React.FC = () => {
                         brand: { ...prev.brand, supportUrl: e.target.value },
                       }))
                     }
-                    className="w-full px-3 py-2 rounded-xl text-xs bg-slate-50 dark:bg-[#07150F] border border-slate-200 dark:border-white/10"
+                    className="w-full px-3 py-2 rounded-xl text-xs eco-glass-input"
                   />
                 </div>
               </div>
@@ -816,13 +816,13 @@ export const SiteDesignContentPanel: React.FC = () => {
 
       {/* TAB 3: HOME CARDS */}
       {subTab === 'cards' && (
-        <div className="p-4 sm:p-5 rounded-2xl bg-white dark:bg-[#0B1D15] border border-slate-200 dark:border-emerald-500/20 space-y-4">
+        <div className="p-4 sm:p-5 rounded-2xl eco-glass-card space-y-4">
           <div className="flex flex-wrap items-center justify-between gap-3">
             <div>
-              <h3 className="text-base font-black text-slate-900 dark:text-white">
+              <h3 className="text-base font-black text-white">
                 Bosh sahifa tezkor kartalari
               </h3>
-              <p className="text-xs text-slate-500 dark:text-slate-400">
+              <p className="text-xs text-emerald-100/70">
                 Kartalarni qo‘shing, tartibini o‘zgartiring, rasm va havolasini tahrirlang.
               </p>
             </div>
@@ -842,14 +842,14 @@ export const SiteDesignContentPanel: React.FC = () => {
               return (
                 <div
                   key={card.id}
-                  className="p-4 rounded-xl border border-slate-200 dark:border-white/10 bg-slate-50/70 dark:bg-[#07150F] space-y-3"
+                  className="p-4 rounded-xl eco-glass-subtle space-y-3"
                 >
                   <div className="flex flex-wrap items-center justify-between gap-2">
                     <div className="flex items-center gap-2">
-                      <span className="px-2 py-0.5 rounded-md text-[11px] font-bold bg-slate-200/70 dark:bg-white/10 text-slate-700 dark:text-slate-200 tabular-nums">
+                      <span className="px-2 py-0.5 rounded-md text-[11px] font-bold bg-white/10 text-emerald-100/85 tabular-nums">
                         #{index + 1}
                       </span>
-                      <span className="text-sm font-black text-slate-900 dark:text-white">{card.title.uz}</span>
+                      <span className="text-sm font-black text-white">{card.title.uz}</span>
                     </div>
 
                     <div className="flex items-center gap-1.5">
@@ -865,8 +865,8 @@ export const SiteDesignContentPanel: React.FC = () => {
                         }
                         className={`px-2.5 py-1.5 rounded-lg text-[11px] font-bold inline-flex items-center gap-1 border cursor-pointer ${
                           card.visible
-                            ? 'bg-emerald-500/15 text-emerald-700 dark:text-emerald-300 border-emerald-500/30'
-                            : 'bg-slate-200/60 dark:bg-white/5 text-slate-500 border-slate-300 dark:border-white/10'
+                            ? 'bg-emerald-500/15 text-[#00F5A0] border-emerald-500/30'
+                            : 'bg-white/5 text-emerald-100/60 border-white/15'
                         }`}
                       >
                         {card.visible ? <Eye className="w-3.5 h-3.5" /> : <EyeOff className="w-3.5 h-3.5" />}
@@ -877,7 +877,7 @@ export const SiteDesignContentPanel: React.FC = () => {
                         type="button"
                         onClick={() => moveCard(card.id, -1)}
                         disabled={index === 0}
-                        className="p-1.5 rounded-lg border border-slate-200 dark:border-white/10 bg-white dark:bg-white/5 disabled:opacity-40 cursor-pointer"
+                        className="p-1.5 rounded-lg eco-glass-subtle text-emerald-100/80 disabled:opacity-40 cursor-pointer"
                         title="Yuqoriga"
                       >
                         <ArrowUp className="w-3.5 h-3.5" />
@@ -886,7 +886,7 @@ export const SiteDesignContentPanel: React.FC = () => {
                         type="button"
                         onClick={() => moveCard(card.id, 1)}
                         disabled={index === sortedCards.length - 1}
-                        className="p-1.5 rounded-lg border border-slate-200 dark:border-white/10 bg-white dark:bg-white/5 disabled:opacity-40 cursor-pointer"
+                        className="p-1.5 rounded-lg eco-glass-subtle text-emerald-100/80 disabled:opacity-40 cursor-pointer"
                         title="Pastga"
                       >
                         <ArrowDown className="w-3.5 h-3.5" />
@@ -909,10 +909,11 @@ export const SiteDesignContentPanel: React.FC = () => {
 
                   <div className="grid grid-cols-1 lg:grid-cols-[150px_1fr] gap-4">
                     <div className="space-y-2">
-                      <div className="aspect-[4/3] rounded-xl overflow-hidden bg-white dark:bg-black/30 border border-slate-200 dark:border-white/10">
+                      <div className="aspect-[4/3] rounded-xl overflow-hidden eco-glass-subtle">
                         <img
                           src={resolveMediaUrl(card.imageUrl)}
                           alt={card.title.uz}
+                          referrerPolicy="no-referrer"
                           className="w-full h-full object-cover"
                         />
                       </div>
@@ -935,8 +936,8 @@ export const SiteDesignContentPanel: React.FC = () => {
 
                     <div className="grid grid-cols-1 sm:grid-cols-3 gap-2.5">
                       {(['uz', 'ru', 'en'] as const).map((lng) => (
-                        <div key={lng} className="space-y-2 p-2.5 rounded-xl bg-white dark:bg-[#040D0A] border border-slate-200 dark:border-white/10">
-                          <div className="text-[11px] font-black uppercase text-slate-500">{lng}</div>
+                        <div key={lng} className="space-y-2 p-2.5 rounded-xl eco-glass-subtle">
+                          <div className="text-[11px] font-black uppercase text-emerald-100/70">{lng}</div>
                           <input
                             type="text"
                             value={card.title[lng]}
@@ -949,7 +950,7 @@ export const SiteDesignContentPanel: React.FC = () => {
                                 ),
                               }))
                             }
-                            className="w-full px-2.5 py-1.5 rounded-lg text-xs border border-slate-200 dark:border-white/10 bg-slate-50 dark:bg-white/5"
+                            className="w-full px-2.5 py-1.5 rounded-lg text-xs eco-glass-input"
                           />
                           <input
                             type="text"
@@ -963,7 +964,7 @@ export const SiteDesignContentPanel: React.FC = () => {
                                 ),
                               }))
                             }
-                            className="w-full px-2.5 py-1.5 rounded-lg text-xs border border-slate-200 dark:border-white/10 bg-slate-50 dark:bg-white/5"
+                            className="w-full px-2.5 py-1.5 rounded-lg text-xs eco-glass-input"
                           />
                           <input
                             type="text"
@@ -979,14 +980,14 @@ export const SiteDesignContentPanel: React.FC = () => {
                                 ),
                               }))
                             }
-                            className="w-full px-2.5 py-1.5 rounded-lg text-xs border border-slate-200 dark:border-white/10 bg-slate-50 dark:bg-white/5"
+                            className="w-full px-2.5 py-1.5 rounded-lg text-xs eco-glass-input"
                           />
                         </div>
                       ))}
 
                       <div className="sm:col-span-3 grid grid-cols-1 sm:grid-cols-2 gap-2.5 pt-1">
                         <div>
-                          <label className="block text-[11px] font-bold text-slate-600 dark:text-slate-300 mb-1">
+                          <label className="block text-[11px] font-bold text-emerald-100/80 mb-1">
                             Ichki bo‘lim (sahifa)
                           </label>
                           <select
@@ -999,10 +1000,10 @@ export const SiteDesignContentPanel: React.FC = () => {
                                 ),
                               }))
                             }
-                            className="w-full px-2.5 py-2 rounded-xl text-xs bg-white dark:bg-[#040D0A] border border-slate-200 dark:border-white/10"
+                            className="w-full min-h-[42px] px-2.5 py-2 rounded-xl text-xs eco-glass-input"
                           >
                             {TARGET_TAB_OPTIONS.map((opt) => (
-                              <option key={opt.value} value={opt.value}>
+                              <option key={opt.value} value={opt.value} className="bg-[#041B12] text-white">
                                 {opt.label}
                               </option>
                             ))}
@@ -1010,7 +1011,7 @@ export const SiteDesignContentPanel: React.FC = () => {
                         </div>
 
                         <div>
-                          <label className="block text-[11px] font-bold text-slate-600 dark:text-slate-300 mb-1">
+                          <label className="block text-[11px] font-bold text-emerald-100/80 mb-1">
                             Tashqi havola (ixtiyoriy, https://...)
                           </label>
                           <input
@@ -1025,7 +1026,7 @@ export const SiteDesignContentPanel: React.FC = () => {
                                 ),
                               }))
                             }
-                            className="w-full px-2.5 py-2 rounded-xl text-xs bg-white dark:bg-[#040D0A] border border-slate-200 dark:border-white/10"
+                            className="w-full min-h-[42px] px-2.5 py-2 rounded-xl text-xs eco-glass-input"
                           />
                         </div>
                       </div>
@@ -1040,13 +1041,13 @@ export const SiteDesignContentPanel: React.FC = () => {
 
       {/* TAB 4: TEXTS & TRANSLATIONS */}
       {subTab === 'texts' && (
-        <div className="p-4 sm:p-5 rounded-2xl bg-white dark:bg-[#0B1D15] border border-slate-200 dark:border-emerald-500/20 space-y-4">
+        <div className="p-4 sm:p-5 rounded-2xl eco-glass-card space-y-4">
           <div className="flex flex-wrap items-center justify-between gap-3">
             <div>
-              <h3 className="text-base font-black text-slate-900 dark:text-white">
+              <h3 className="text-base font-black text-white">
                 Ilova matnlari va tarjimalar
               </h3>
-              <p className="text-xs text-slate-500 dark:text-slate-400">
+              <p className="text-xs text-emerald-100/70">
                 Har bir til uchun sarlavha, tugma va shiorlarni tahrirlang. Bo‘sh qoldirilsa standart matn chiqadi.
               </p>
             </div>
@@ -1064,7 +1065,7 @@ export const SiteDesignContentPanel: React.FC = () => {
                   className={`px-3 py-1.5 rounded-lg text-xs font-bold border cursor-pointer ${
                     textLang === l.id
                       ? 'bg-emerald-600 text-white border-emerald-600'
-                      : 'bg-slate-50 dark:bg-white/5 text-slate-600 dark:text-slate-300 border-slate-200 dark:border-white/10'
+                      : 'eco-glass-subtle text-emerald-100/80 hover:text-white'
                   }`}
                 >
                   {l.label}
@@ -1075,28 +1076,28 @@ export const SiteDesignContentPanel: React.FC = () => {
 
           <div className="flex flex-col sm:flex-row gap-2.5">
             <div className="relative flex-1">
-              <Search className="w-4 h-4 text-slate-400 absolute left-3 top-1/2 -translate-y-1/2" />
+              <Search className="w-4 h-4 text-emerald-300/70 absolute left-3 top-1/2 -translate-y-1/2" />
               <input
                 type="text"
                 value={textSearch}
                 onChange={(e) => setTextSearch(e.target.value)}
                 placeholder="Matn yoki kalit so‘zni qidiring..."
-                className="w-full pl-9 pr-3 py-2 rounded-xl text-xs bg-slate-50 dark:bg-[#07150F] border border-slate-200 dark:border-white/10"
+                className="w-full min-h-[42px] pl-9 pr-3 py-2 rounded-xl text-xs eco-glass-input"
               />
             </div>
 
             <select
               value={textCategory}
               onChange={(e) => setTextCategory(e.target.value)}
-              className="px-3 py-2 rounded-xl text-xs font-semibold bg-slate-50 dark:bg-[#07150F] border border-slate-200 dark:border-white/10"
+              className="min-h-[42px] px-3 py-2 rounded-xl text-xs font-semibold eco-glass-input"
             >
-              <option value="all">Barcha bo‘limlar</option>
-              <option value="brand">Brend</option>
-              <option value="nav">Navigatsiya</option>
-              <option value="home">Bosh sahifa</option>
-              <option value="profile">Profil</option>
-              <option value="footer">Footer</option>
-              <option value="common">Umumiy tugmalar</option>
+              <option value="all" className="bg-[#041B12] text-white">Barcha bo‘limlar</option>
+              <option value="brand" className="bg-[#041B12] text-white">Brend</option>
+              <option value="nav" className="bg-[#041B12] text-white">Navigatsiya</option>
+              <option value="home" className="bg-[#041B12] text-white">Bosh sahifa</option>
+              <option value="profile" className="bg-[#041B12] text-white">Profil</option>
+              <option value="footer" className="bg-[#041B12] text-white">Footer</option>
+              <option value="common" className="bg-[#041B12] text-white">Umumiy tugmalar</option>
             </select>
           </div>
 
@@ -1107,11 +1108,11 @@ export const SiteDesignContentPanel: React.FC = () => {
               return (
                 <div
                   key={item.key}
-                  className="p-3 rounded-xl border border-slate-200 dark:border-white/10 bg-slate-50/70 dark:bg-[#07150F] space-y-1.5"
+                  className="p-3 rounded-xl eco-glass-subtle space-y-1.5"
                 >
                   <div className="flex flex-wrap items-center justify-between gap-2">
-                    <span className="text-xs font-bold text-slate-900 dark:text-white">{item.label}</span>
-                    <span className="text-[10px] font-mono text-slate-400">{item.key}</span>
+                    <span className="text-xs font-bold text-white">{item.label}</span>
+                    <span className="text-[10px] font-mono text-emerald-100/60">{item.key}</span>
                   </div>
                   <input
                     type="text"
@@ -1132,10 +1133,10 @@ export const SiteDesignContentPanel: React.FC = () => {
                         };
                       });
                     }}
-                    className="w-full px-3 py-2 rounded-lg text-xs bg-white dark:bg-[#040D0A] border border-slate-200 dark:border-white/10 text-slate-900 dark:text-white"
+                    className="w-full px-3 py-2 rounded-lg text-xs eco-glass-input"
                   />
                   {currentOverride && (
-                    <div className="flex items-center justify-between text-[11px] text-slate-500">
+                    <div className="flex items-center justify-between text-[11px] text-emerald-100/65">
                       <span>Standart: {defaultVal}</span>
                       <button
                         type="button"
@@ -1149,7 +1150,7 @@ export const SiteDesignContentPanel: React.FC = () => {
                             };
                           })
                         }
-                        className="text-rose-600 hover:underline font-semibold cursor-pointer"
+                        className="text-rose-400 hover:underline font-semibold cursor-pointer"
                       >
                         Standartga qaytarish
                       </button>

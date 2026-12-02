@@ -18,7 +18,6 @@ import {
 } from '../../../types/eco';
 import { VoucherVerifierPanel } from '../../shop/VoucherVerifierPanel';
 import { CoordinatorChampionshipPanel } from '../../championship/CoordinatorChampionshipPanel';
-import championshipHeroImg from '../../../assets/images/school_championship_photo_1795843393072.jpg';
 import realisticAvatarImg from '../../../assets/images/profile_avatar_realistic_1795605008121.jpg';
 
 interface RegionalChampionshipSectionProps {
@@ -147,44 +146,36 @@ export const RegionalChampionshipSection: React.FC<RegionalChampionshipSectionPr
 
   return (
     <div className="space-y-4">
-      {/* Real Photography Championship Header */}
-      <div className="relative overflow-hidden rounded-3xl border border-emerald-500/30 bg-[#040D0A] text-white shadow-xl">
-        <img
-          src={championshipHeroImg}
-          alt="Viloyat Ekologik Chempionati"
-          className="absolute inset-0 w-full h-full object-cover opacity-35"
-        />
-        <div className="absolute inset-0 bg-gradient-to-r from-[#040D0A] via-[#041D14]/90 to-[#040D0A]/65" />
-        <div className="relative p-4 sm:p-6 flex flex-col lg:flex-row lg:items-center justify-between gap-4">
-          <div className="space-y-1">
-            <div className="inline-flex items-center gap-2 text-xs font-bold text-[#00F5A0]">
-              <Trophy className="w-4 h-4 text-amber-400" />
-              <span>{region} — Viloyat Ekologik Chempionati</span>
-            </div>
-            <h2 className="text-xl sm:text-2xl font-black tracking-tight">
-              Tumanlar, Maktablar va O‘quvchilar Bellashuvi
-            </h2>
-            <p className="text-xs text-emerald-100/80 max-w-2xl">
-              Oylik va yillik ko‘rsatkichlar bo‘yicha yetakchilarni aniqlang, rasmiy g‘oliblarni taqdirlang va sovrin vaucherlarini boshqaring.
-            </p>
+      {/* Glassmorphism Championship Header (No background photo) */}
+      <div className="rounded-3xl eco-glass-panel text-white p-4 sm:p-6 flex flex-col lg:flex-row lg:items-center justify-between gap-4">
+        <div className="space-y-1">
+          <div className="inline-flex items-center gap-2 text-xs font-bold text-[#00F5A0]">
+            <Trophy className="w-4 h-4 text-amber-300" />
+            <span>{region} — Viloyat Ekologik Chempionati</span>
           </div>
+          <h2 className="text-xl sm:text-2xl font-black tracking-tight text-white">
+            Tumanlar, Maktablar va O‘quvchilar Bellashuvi
+          </h2>
+          <p className="text-xs text-emerald-100/80 max-w-2xl">
+            Oylik va yillik ko‘rsatkichlar bo‘yicha yetakchilarni aniqlang, rasmiy g‘oliblarni taqdirlang va sovrin vaucherlarini boshqaring.
+          </p>
+        </div>
 
-          <div className="flex items-center gap-2 shrink-0">
-            {(['monthly', 'yearly'] as const).map(p => (
-              <button
-                key={p}
-                type="button"
-                onClick={() => setPeriodType(p)}
-                className={`px-4 py-2.5 min-h-[44px] rounded-xl text-xs font-black transition-all cursor-pointer ${
-                  periodType === p
-                    ? 'bg-gradient-to-r from-[#00F5A0] to-[#10B981] text-[#04110B] border-b-[3px] border-emerald-700'
-                    : 'bg-white/10 text-emerald-100 hover:bg-white/20 border border-white/15'
-                }`}
-              >
-                {p === 'monthly' ? 'Oylik Natija' : 'Yillik Natija'}
-              </button>
-            ))}
-          </div>
+        <div className="flex items-center gap-2 shrink-0">
+          {(['monthly', 'yearly'] as const).map(p => (
+            <button
+              key={p}
+              type="button"
+              onClick={() => setPeriodType(p)}
+              className={`px-4 py-2.5 min-h-[44px] rounded-xl text-xs font-black transition-all cursor-pointer ${
+                periodType === p
+                  ? 'eco-btn-neon'
+                  : 'eco-glass-subtle text-emerald-100/80 hover:text-white'
+              }`}
+            >
+              {p === 'monthly' ? 'Oylik Natija' : 'Yillik Natija'}
+            </button>
+          ))}
         </div>
       </div>
 
@@ -204,8 +195,8 @@ export const RegionalChampionshipSection: React.FC<RegionalChampionshipSectionPr
               onClick={() => setActiveTab(t.id)}
               className={`px-3.5 py-2.5 min-h-[44px] rounded-xl text-xs font-extrabold inline-flex items-center gap-2 transition-all cursor-pointer ${
                 activeTab === t.id
-                  ? 'bg-gradient-to-r from-[#00F5A0] to-[#10B981] text-[#04110B] border-b-[3px] border-emerald-700'
-                  : 'bg-white dark:bg-[#061812] border border-slate-200 dark:border-emerald-500/20 text-slate-600 dark:text-emerald-100/75'
+                  ? 'eco-btn-neon'
+                  : 'eco-glass-subtle text-emerald-100/75 hover:text-white'
               }`}
             >
               <t.icon className="w-4 h-4 shrink-0" />
@@ -215,13 +206,13 @@ export const RegionalChampionshipSection: React.FC<RegionalChampionshipSectionPr
         </div>
 
         <div className="relative w-full md:w-64">
-          <Search className="w-4 h-4 text-slate-400 absolute left-3 top-1/2 -translate-y-1/2" />
+          <Search className="w-4 h-4 text-emerald-300/70 absolute left-3 top-1/2 -translate-y-1/2" />
           <input
             type="text"
             value={search}
             onChange={e => setSearch(e.target.value)}
             placeholder="Reytingdan qidirish..."
-            className="w-full pl-9 pr-3 py-2.5 min-h-[44px] rounded-xl bg-white dark:bg-[#061812] border border-slate-200 dark:border-emerald-500/20 text-xs font-semibold outline-none focus:border-emerald-400"
+            className="w-full pl-9 pr-3 py-2.5 min-h-[44px] rounded-xl eco-glass-input text-xs font-semibold outline-none"
           />
         </div>
       </div>
@@ -244,12 +235,12 @@ export const RegionalChampionshipSection: React.FC<RegionalChampionshipSectionPr
                   key={d.district}
                   className={`p-4 rounded-2xl border space-y-2.5 ${
                     idx === 0
-                      ? 'bg-gradient-to-br from-amber-500/15 to-emerald-500/10 border-amber-500/40'
-                      : 'bg-white dark:bg-[#061812] border-slate-200 dark:border-emerald-500/20'
+                      ? 'eco-glass-panel border-amber-400/40 bg-gradient-to-br from-amber-500/15 to-emerald-500/10'
+                      : 'eco-glass-card'
                   }`}
                 >
                   <div className="flex items-center justify-between">
-                    <span className="text-lg font-black font-mono tabular-nums text-amber-500">#{idx + 1}</span>
+                    <span className="text-lg font-black font-mono tabular-nums text-amber-300">#{idx + 1}</span>
                     <button
                       type="button"
                       onClick={() =>
@@ -260,31 +251,31 @@ export const RegionalChampionshipSection: React.FC<RegionalChampionshipSectionPr
                           rank: idx + 1,
                         })
                       }
-                      className="px-3 py-1.5 min-h-[36px] rounded-xl bg-emerald-500/15 text-emerald-600 dark:text-[#00F5A0] text-[11px] font-black hover:bg-emerald-500 hover:text-[#04110B] transition-colors cursor-pointer"
+                      className="px-3 py-1.5 min-h-[44px] rounded-xl bg-emerald-500/15 border border-emerald-500/30 text-[#00F5A0] text-[11px] font-black hover:bg-[#00F5A0] hover:text-[#03150D] transition-colors cursor-pointer"
                     >
                       Taqdirlash
                     </button>
                   </div>
                   <div>
-                    <div className="text-base font-black text-slate-900 dark:text-white">{d.district}</div>
-                    <div className="text-xs text-slate-500 dark:text-slate-400">
+                    <div className="text-base font-black text-white">{d.district}</div>
+                    <div className="text-xs text-emerald-100/70">
                       Koordinator: {d.coordinator?.fullName || 'Tayinlanmagan'}
                     </div>
                   </div>
-                  <div className="grid grid-cols-3 gap-2 pt-2 border-t border-slate-200/70 dark:border-emerald-500/15 text-center">
+                  <div className="grid grid-cols-3 gap-2 pt-2 border-t border-emerald-500/15 text-center">
                     <div>
-                      <div className="text-[10px] text-slate-400">Ball</div>
-                      <div className="text-xs font-black font-mono tabular-nums text-emerald-500">
+                      <div className="text-[10px] text-emerald-100/60">Ball</div>
+                      <div className="text-xs font-black font-mono tabular-nums text-[#00F5A0]">
                         {d.champScore.toLocaleString()}
                       </div>
                     </div>
                     <div>
-                      <div className="text-[10px] text-slate-400">Maktab</div>
-                      <div className="text-xs font-black font-mono tabular-nums">{d.schoolsCount}</div>
+                      <div className="text-[10px] text-emerald-100/60">Maktab</div>
+                      <div className="text-xs font-black font-mono tabular-nums text-white">{d.schoolsCount}</div>
                     </div>
                     <div>
-                      <div className="text-[10px] text-slate-400">Hal etildi</div>
-                      <div className="text-xs font-black font-mono tabular-nums text-sky-500">{d.resolvedReports}</div>
+                      <div className="text-[10px] text-emerald-100/60">Hal etildi</div>
+                      <div className="text-xs font-black font-mono tabular-nums text-sky-300">{d.resolvedReports}</div>
                     </div>
                   </div>
                 </div>
@@ -292,10 +283,10 @@ export const RegionalChampionshipSection: React.FC<RegionalChampionshipSectionPr
             </div>
           )}
 
-          <div className="p-4 rounded-2xl bg-white dark:bg-[#061812] border border-slate-200 dark:border-emerald-500/20 overflow-x-auto">
+          <div className="p-4 rounded-2xl eco-glass-card overflow-x-auto">
             <table className="w-full text-left border-collapse min-w-[600px]">
-              <thead>
-                <tr className="border-b border-slate-200 dark:border-emerald-500/20 text-[11px] font-bold text-slate-400 uppercase">
+              <thead className="sticky top-0 bg-[#041B12]/95 backdrop-blur-md text-emerald-100/75 border-b border-emerald-500/20">
+                <tr className="text-[11px] font-bold uppercase">
                   <th className="py-2.5 pr-3">O‘rin</th>
                   <th className="py-2.5 px-3">Tuman / Shahar</th>
                   <th className="py-2.5 px-3">Koordinator</th>
@@ -305,19 +296,19 @@ export const RegionalChampionshipSection: React.FC<RegionalChampionshipSectionPr
                   <th className="py-2.5 pl-3 text-right">Amal</th>
                 </tr>
               </thead>
-              <tbody className="divide-y divide-slate-100 dark:divide-emerald-500/10 text-xs">
+              <tbody className="divide-y divide-emerald-500/10 text-xs text-emerald-100/85">
                 {rankedDistricts.map((d, idx) => (
                   <tr key={d.district} className={idx < 3 ? 'bg-amber-500/5' : ''}>
-                    <td className="py-3 pr-3 font-black font-mono tabular-nums text-amber-500">#{idx + 1}</td>
-                    <td className="py-3 px-3 font-bold text-slate-900 dark:text-white">{d.district}</td>
-                    <td className="py-3 px-3 text-slate-500 dark:text-slate-300">
+                    <td className="py-3 pr-3 font-black font-mono tabular-nums text-amber-300">#{idx + 1}</td>
+                    <td className="py-3 px-3 font-bold text-white">{d.district}</td>
+                    <td className="py-3 px-3 text-emerald-100/75">
                       {d.coordinator?.fullName || 'Tayinlanmagan'}
                     </td>
-                    <td className="py-3 px-3 text-right font-mono tabular-nums">{d.schoolsCount}</td>
-                    <td className="py-3 px-3 text-right font-mono tabular-nums text-sky-500 font-bold">
+                    <td className="py-3 px-3 text-right font-mono tabular-nums text-white">{d.schoolsCount}</td>
+                    <td className="py-3 px-3 text-right font-mono tabular-nums text-sky-300 font-bold">
                       {d.resolvedReports}/{d.totalReports}
                     </td>
-                    <td className="py-3 px-3 text-right font-mono tabular-nums font-black text-emerald-500">
+                    <td className="py-3 px-3 text-right font-mono tabular-nums font-black text-[#00F5A0]">
                       {d.totalCoins.toLocaleString()}
                     </td>
                     <td className="py-3 pl-3 text-right">
@@ -331,7 +322,7 @@ export const RegionalChampionshipSection: React.FC<RegionalChampionshipSectionPr
                             rank: idx + 1,
                           })
                         }
-                        className="px-3 py-1.5 min-h-[34px] rounded-lg bg-emerald-500/10 text-emerald-600 dark:text-[#00F5A0] text-[11px] font-bold hover:bg-emerald-500 hover:text-[#04110B] transition-colors cursor-pointer"
+                        className="px-3 py-2 min-h-[44px] rounded-lg bg-emerald-500/15 border border-emerald-500/30 text-[#00F5A0] text-[11px] font-bold hover:bg-[#00F5A0] hover:text-[#03150D] transition-colors cursor-pointer"
                       >
                         Sovrin berish
                       </button>
@@ -346,28 +337,28 @@ export const RegionalChampionshipSection: React.FC<RegionalChampionshipSectionPr
 
       {/* SCHOOLS LEADERBOARD */}
       {activeTab === 'schools' && (
-        <div className="p-4 rounded-2xl bg-white dark:bg-[#061812] border border-slate-200 dark:border-emerald-500/20 overflow-x-auto">
+        <div className="p-4 rounded-2xl eco-glass-card overflow-x-auto">
           <table className="w-full text-left border-collapse min-w-[640px]">
-            <thead>
-              <tr className="border-b border-slate-200 dark:border-emerald-500/20 text-[11px] font-bold text-slate-400 uppercase">
+            <thead className="sticky top-0 bg-[#041B12]/95 backdrop-blur-md text-emerald-100/75 border-b border-emerald-500/20">
+              <tr className="text-[11px] font-bold uppercase">
                 <th className="py-2.5 pr-3">O‘rin</th>
                 <th className="py-2.5 px-3">Maktab</th>
                 <th className="py-2.5 px-3">Tuman</th>
-                <th className="py-2.5 px-3">Sardor / Mas'ul</th>
+                <th className="py-2.5 px-3">Sardor / Mas&apos;ul</th>
                 <th className="py-2.5 px-3 text-right">Daraxtlar</th>
                 <th className="py-2.5 px-3 text-right">Ball ({periodType === 'monthly' ? 'Oylik' : 'Yillik'})</th>
                 <th className="py-2.5 pl-3 text-right">Taqdirlash</th>
               </tr>
             </thead>
-            <tbody className="divide-y divide-slate-100 dark:divide-emerald-500/10 text-xs">
+            <tbody className="divide-y divide-emerald-500/10 text-xs text-emerald-100/85">
               {rankedSchools.slice(0, 40).map((sc, idx) => (
                 <tr key={sc.id} className={idx < 3 ? 'bg-emerald-500/5' : ''}>
-                  <td className="py-3 pr-3 font-black font-mono tabular-nums text-amber-500">#{idx + 1}</td>
-                  <td className="py-3 px-3 font-bold text-slate-900 dark:text-white">{sc.name}</td>
-                  <td className="py-3 px-3 text-slate-500 dark:text-slate-300">{sc.district}</td>
-                  <td className="py-3 px-3 text-slate-500 dark:text-slate-400">{sc.ambassadorName || '—'}</td>
-                  <td className="py-3 px-3 text-right font-mono tabular-nums">{sc.treesPlanted || 0}</td>
-                  <td className="py-3 px-3 text-right font-mono tabular-nums font-black text-emerald-500">
+                  <td className="py-3 pr-3 font-black font-mono tabular-nums text-amber-300">#{idx + 1}</td>
+                  <td className="py-3 px-3 font-bold text-white">{sc.name}</td>
+                  <td className="py-3 px-3 text-emerald-100/75">{sc.district}</td>
+                  <td className="py-3 px-3 text-emerald-100/65">{sc.ambassadorName || '—'}</td>
+                  <td className="py-3 px-3 text-right font-mono tabular-nums text-white">{sc.treesPlanted || 0}</td>
+                  <td className="py-3 px-3 text-right font-mono tabular-nums font-black text-[#00F5A0]">
                     {sc.champScore.toLocaleString()}
                   </td>
                   <td className="py-3 pl-3 text-right">
@@ -382,7 +373,7 @@ export const RegionalChampionshipSection: React.FC<RegionalChampionshipSectionPr
                           rank: idx + 1,
                         })
                       }
-                      className="px-3 py-1.5 min-h-[34px] rounded-lg bg-emerald-500/10 text-emerald-600 dark:text-[#00F5A0] text-[11px] font-bold hover:bg-emerald-500 hover:text-[#04110B] transition-colors cursor-pointer"
+                      className="px-3 py-2 min-h-[44px] rounded-lg bg-emerald-500/15 border border-emerald-500/30 text-[#00F5A0] text-[11px] font-bold hover:bg-[#00F5A0] hover:text-[#03150D] transition-colors cursor-pointer"
                     >
                       Taqdirlash
                     </button>
@@ -391,7 +382,7 @@ export const RegionalChampionshipSection: React.FC<RegionalChampionshipSectionPr
               ))}
               {rankedSchools.length === 0 && (
                 <tr>
-                  <td colSpan={7} className="py-8 text-center text-slate-400">
+                  <td colSpan={7} className="py-8 text-center text-emerald-100/60">
                     Maktablar topilmadi
                   </td>
                 </tr>
@@ -403,10 +394,10 @@ export const RegionalChampionshipSection: React.FC<RegionalChampionshipSectionPr
 
       {/* STUDENTS LEADERBOARD */}
       {activeTab === 'students' && (
-        <div className="p-4 rounded-2xl bg-white dark:bg-[#061812] border border-slate-200 dark:border-emerald-500/20 overflow-x-auto">
+        <div className="p-4 rounded-2xl eco-glass-card overflow-x-auto">
           <table className="w-full text-left border-collapse min-w-[640px]">
-            <thead>
-              <tr className="border-b border-slate-200 dark:border-emerald-500/20 text-[11px] font-bold text-slate-400 uppercase">
+            <thead className="sticky top-0 bg-[#041B12]/95 backdrop-blur-md text-emerald-100/75 border-b border-emerald-500/20">
+              <tr className="text-[11px] font-bold uppercase">
                 <th className="py-2.5 pr-3">O‘rin</th>
                 <th className="py-2.5 px-3">O‘quvchi</th>
                 <th className="py-2.5 px-3">Maktab & Tuman</th>
@@ -415,10 +406,10 @@ export const RegionalChampionshipSection: React.FC<RegionalChampionshipSectionPr
                 <th className="py-2.5 pl-3 text-right">Taqdirlash</th>
               </tr>
             </thead>
-            <tbody className="divide-y divide-slate-100 dark:divide-emerald-500/10 text-xs">
+            <tbody className="divide-y divide-emerald-500/10 text-xs text-emerald-100/85">
               {rankedStudents.slice(0, 40).map((st, idx) => (
                 <tr key={st.uid} className={idx < 3 ? 'bg-emerald-500/5' : ''}>
-                  <td className="py-3 pr-3 font-black font-mono tabular-nums text-amber-500">#{idx + 1}</td>
+                  <td className="py-3 pr-3 font-black font-mono tabular-nums text-amber-300">#{idx + 1}</td>
                   <td className="py-3 px-3">
                     <div className="flex items-center gap-2.5">
                       <img
@@ -428,20 +419,21 @@ export const RegionalChampionshipSection: React.FC<RegionalChampionshipSectionPr
                             : realisticAvatarImg
                         }
                         alt={st.fullName}
+                        referrerPolicy="no-referrer"
                         className="w-8 h-8 rounded-full object-cover border border-emerald-400/40 shrink-0"
                       />
                       <div>
-                        <div className="font-bold text-slate-900 dark:text-white">{st.fullName}</div>
-                        <div className="text-[11px] text-slate-400">{st.grade || 'Eco Qahramon'}</div>
+                        <div className="font-bold text-white">{st.fullName}</div>
+                        <div className="text-[11px] text-emerald-100/65">{st.grade || 'Eco Qahramon'}</div>
                       </div>
                     </div>
                   </td>
                   <td className="py-3 px-3">
-                    <div className="font-semibold text-slate-700 dark:text-slate-200">{st.schoolName}</div>
-                    <div className="text-[11px] text-slate-400">{st.district}</div>
+                    <div className="font-semibold text-emerald-100/90">{st.schoolName}</div>
+                    <div className="text-[11px] text-emerald-100/65">{st.district}</div>
                   </td>
-                  <td className="py-3 px-3 text-right font-mono tabular-nums">{st.reportsCount || 0}</td>
-                  <td className="py-3 px-3 text-right font-mono tabular-nums font-black text-emerald-500">
+                  <td className="py-3 px-3 text-right font-mono tabular-nums text-white">{st.reportsCount || 0}</td>
+                  <td className="py-3 px-3 text-right font-mono tabular-nums font-black text-[#00F5A0]">
                     {st.ecoCoins.toLocaleString()}
                   </td>
                   <td className="py-3 pl-3 text-right">
@@ -456,7 +448,7 @@ export const RegionalChampionshipSection: React.FC<RegionalChampionshipSectionPr
                           rank: idx + 1,
                         })
                       }
-                      className="px-3 py-1.5 min-h-[34px] rounded-lg bg-emerald-500/10 text-emerald-600 dark:text-[#00F5A0] text-[11px] font-bold hover:bg-emerald-500 hover:text-[#04110B] transition-colors cursor-pointer"
+                      className="px-3 py-2 min-h-[44px] rounded-lg bg-emerald-500/15 border border-emerald-500/30 text-[#00F5A0] text-[11px] font-bold hover:bg-[#00F5A0] hover:text-[#03150D] transition-colors cursor-pointer"
                     >
                       Sovg‘a berish
                     </button>
@@ -465,7 +457,7 @@ export const RegionalChampionshipSection: React.FC<RegionalChampionshipSectionPr
               ))}
               {rankedStudents.length === 0 && (
                 <tr>
-                  <td colSpan={6} className="py-8 text-center text-slate-400">
+                  <td colSpan={6} className="py-8 text-center text-emerald-100/60">
                     O‘quvchilar topilmadi
                   </td>
                 </tr>
@@ -478,37 +470,37 @@ export const RegionalChampionshipSection: React.FC<RegionalChampionshipSectionPr
       {/* AWARDS & VOUCHER VERIFIER */}
       {activeTab === 'awards' && (
         <div className="grid grid-cols-1 lg:grid-cols-2 gap-4">
-          <div className="p-4 sm:p-5 rounded-2xl bg-white dark:bg-[#061812] border border-slate-200 dark:border-emerald-500/20 space-y-3">
+          <div className="p-4 sm:p-5 rounded-2xl eco-glass-card space-y-3">
             <div className="flex items-center justify-between">
               <div className="flex items-center gap-2">
-                <Award className="w-5 h-5 text-amber-500" />
-                <h3 className="text-sm font-black">Taqdirlangan G‘oliblar Tarixi</h3>
+                <Award className="w-5 h-5 text-amber-300" />
+                <h3 className="text-sm font-black text-white">Taqdirlangan G‘oliblar Tarixi</h3>
               </div>
-              <span className="text-xs font-mono tabular-nums text-slate-400">{regionalAwardHistory.length} ta</span>
+              <span className="text-xs font-mono tabular-nums text-emerald-100/70">{regionalAwardHistory.length} ta</span>
             </div>
 
             <div className="space-y-2.5 max-h-[520px] overflow-y-auto pr-1">
               {regionalAwardHistory.map(aw => (
                 <div
                   key={aw.id}
-                  className="p-3.5 rounded-xl bg-slate-50 dark:bg-[#040D0A] border border-slate-200 dark:border-emerald-500/15 space-y-1.5"
+                  className="p-3.5 rounded-xl eco-glass-subtle space-y-1.5"
                 >
                   <div className="flex items-center justify-between gap-2">
-                    <span className="text-xs font-black text-emerald-600 dark:text-[#00F5A0]">{aw.periodLabel}</span>
-                    <span className="text-[11px] font-mono text-slate-400">
+                    <span className="text-xs font-black text-[#00F5A0]">{aw.periodLabel}</span>
+                    <span className="text-[11px] font-mono tabular-nums text-emerald-100/65">
                       {new Date(aw.awardedAt).toLocaleDateString()}
                     </span>
                   </div>
-                  <div className="text-[11px] text-slate-500 dark:text-slate-300">
+                  <div className="text-[11px] text-emerald-100/75">
                     {aw.district} · Taqdirladi: {aw.awardedByName}
                   </div>
                   {aw.topSchools?.map(ts => (
                     <div
                       key={`${aw.id}-${ts.id}`}
-                      className="flex items-center justify-between text-xs pt-1 border-t border-slate-200/70 dark:border-emerald-500/10"
+                      className="flex items-center justify-between text-xs pt-1 border-t border-emerald-500/15"
                     >
-                      <span className="font-bold">#{ts.rank} {ts.name}</span>
-                      <span className="font-mono font-black text-amber-500">
+                      <span className="font-bold text-white">#{ts.rank} {ts.name}</span>
+                      <span className="font-mono tabular-nums font-black text-amber-300">
                         +{ts.bonusCoins} ECO {ts.promoCode ? `· ${ts.promoCode}` : ''}
                       </span>
                     </div>
@@ -516,10 +508,10 @@ export const RegionalChampionshipSection: React.FC<RegionalChampionshipSectionPr
                   {aw.topAmbassadors?.map(ta => (
                     <div
                       key={`${aw.id}-${ta.id}`}
-                      className="flex items-center justify-between text-xs pt-1 border-t border-slate-200/70 dark:border-emerald-500/10"
+                      className="flex items-center justify-between text-xs pt-1 border-t border-emerald-500/15"
                     >
-                      <span className="font-bold">#{ta.rank} {ta.fullName}</span>
-                      <span className="font-mono font-black text-amber-500">
+                      <span className="font-bold text-white">#{ta.rank} {ta.fullName}</span>
+                      <span className="font-mono tabular-nums font-black text-amber-300">
                         +{ta.bonusCoins} ECO {ta.promoCode ? `· ${ta.promoCode}` : ''}
                       </span>
                     </div>
@@ -527,17 +519,17 @@ export const RegionalChampionshipSection: React.FC<RegionalChampionshipSectionPr
                 </div>
               ))}
               {regionalAwardHistory.length === 0 && (
-                <div className="py-10 text-center text-xs text-slate-400">
+                <div className="py-10 text-center text-xs text-emerald-100/65">
                   Hozircha taqdirlangan g‘oliblar mavjud emas. Reyting jadvallaridan g‘oliblarni tanlab taqdirlang.
                 </div>
               )}
             </div>
           </div>
 
-          <div className="p-4 sm:p-5 rounded-2xl bg-white dark:bg-[#061812] border border-slate-200 dark:border-emerald-500/20 space-y-3">
+          <div className="p-4 sm:p-5 rounded-2xl eco-glass-card space-y-3">
             <div className="flex items-center gap-2">
-              <QrCode className="w-5 h-5 text-emerald-500" />
-              <h3 className="text-sm font-black">Sovg‘a Vaucherlarini Tekshirish</h3>
+              <QrCode className="w-5 h-5 text-[#00F5A0]" />
+              <h3 className="text-sm font-black text-white">Sovg‘a Vaucherlarini Tekshirish</h3>
             </div>
             <VoucherVerifierPanel />
           </div>
@@ -546,47 +538,47 @@ export const RegionalChampionshipSection: React.FC<RegionalChampionshipSectionPr
 
       {/* AWARD MODAL */}
       {awardModalTarget && (
-        <div className="fixed inset-0 z-50 bg-black/75 backdrop-blur-sm flex items-center justify-center p-4">
+        <div className="fixed inset-0 z-50 bg-black/75 backdrop-blur-md flex items-center justify-center p-4">
           <form
             onSubmit={handleConfirmAward}
-            className="w-full max-w-md bg-white dark:bg-[#061812] border border-emerald-500/30 rounded-3xl p-5 space-y-4 shadow-2xl"
+            className="w-full max-w-md eco-glass-panel rounded-3xl p-5 space-y-4 shadow-2xl"
           >
             <div className="flex items-center justify-between">
               <div className="flex items-center gap-2">
-                <Trophy className="w-5 h-5 text-amber-500" />
-                <h3 className="text-base font-black">G‘olibni Taqdirlash</h3>
+                <Trophy className="w-5 h-5 text-amber-300" />
+                <h3 className="text-base font-black text-white">G‘olibni Taqdirlash</h3>
               </div>
               <button
                 type="button"
                 onClick={() => setAwardModalTarget(null)}
-                className="text-xs font-bold text-slate-400 hover:text-white cursor-pointer"
+                className="min-h-[44px] px-3 rounded-xl text-xs font-bold text-emerald-100/75 hover:text-white cursor-pointer"
               >
                 Yopish
               </button>
             </div>
 
-            <div className="p-3.5 rounded-2xl bg-slate-50 dark:bg-[#040D0A] border border-slate-200 dark:border-emerald-500/15 space-y-1">
-              <div className="text-xs font-black text-emerald-600 dark:text-[#00F5A0]">
+            <div className="p-3.5 rounded-2xl eco-glass-subtle space-y-1">
+              <div className="text-xs font-black text-[#00F5A0]">
                 #{awardModalTarget.rank}-o‘rin · {awardModalTarget.targetName}
               </div>
-              <div className="text-[11px] text-slate-500">
+              <div className="text-[11px] text-emerald-100/70">
                 {awardModalTarget.district || region} · {periodType === 'monthly' ? 'Oylik Chempionat' : 'Yillik Chempionat'}
               </div>
             </div>
 
             <div className="space-y-3">
               <div className="space-y-1">
-                <label className="text-xs font-bold text-slate-600 dark:text-slate-300">Sovrin / Nominatsiya nomi</label>
+                <label className="text-xs font-bold text-emerald-100/85">Sovrin / Nominatsiya nomi</label>
                 <input
                   type="text"
                   required
                   value={prizeTitle}
                   onChange={e => setPrizeTitle(e.target.value)}
-                  className="w-full px-3.5 py-2.5 min-h-[44px] rounded-xl bg-slate-50 dark:bg-[#040D0A] border border-slate-200 dark:border-emerald-500/20 text-xs font-semibold outline-none focus:border-emerald-400"
+                  className="w-full px-3.5 py-2.5 min-h-[44px] rounded-xl eco-glass-input text-xs font-semibold outline-none"
                 />
               </div>
               <div className="space-y-1">
-                <label className="text-xs font-bold text-slate-600 dark:text-slate-300">Mukofot EcoCoin miqdori</label>
+                <label className="text-xs font-bold text-emerald-100/85">Mukofot EcoCoin miqdori</label>
                 <input
                   type="number"
                   min={50}
@@ -594,7 +586,7 @@ export const RegionalChampionshipSection: React.FC<RegionalChampionshipSectionPr
                   required
                   value={bonusCoins}
                   onChange={e => setBonusCoins(e.target.value)}
-                  className="w-full px-3.5 py-2.5 min-h-[44px] rounded-xl bg-slate-50 dark:bg-[#040D0A] border border-slate-200 dark:border-emerald-500/20 text-xs font-mono font-bold outline-none focus:border-emerald-400"
+                  className="w-full px-3.5 py-2.5 min-h-[44px] rounded-xl eco-glass-input text-xs font-mono tabular-nums font-bold outline-none"
                 />
               </div>
             </div>
@@ -603,14 +595,14 @@ export const RegionalChampionshipSection: React.FC<RegionalChampionshipSectionPr
               <button
                 type="button"
                 onClick={() => setAwardModalTarget(null)}
-                className="flex-1 py-2.5 min-h-[44px] rounded-xl bg-slate-100 dark:bg-[#040D0A] text-xs font-bold cursor-pointer"
+                className="flex-1 py-2.5 min-h-[44px] rounded-xl eco-glass-subtle text-emerald-100/85 hover:text-white text-xs font-bold cursor-pointer"
               >
                 Bekor qilish
               </button>
               <button
                 type="submit"
                 disabled={awarding}
-                className="flex-1 py-2.5 min-h-[44px] rounded-xl bg-gradient-to-r from-[#00F5A0] to-[#10B981] text-[#04110B] border-b-[3px] border-emerald-700 text-xs font-black inline-flex items-center justify-center gap-1.5 cursor-pointer disabled:opacity-50"
+                className="flex-1 py-2.5 min-h-[44px] rounded-xl eco-btn-neon text-xs font-black inline-flex items-center justify-center gap-1.5 cursor-pointer disabled:opacity-50"
               >
                 <CheckCircle2 className="w-4 h-4" />
                 <span>{awarding ? 'Saqlanmoqda...' : 'Tasdiqlash & Promo Kod'}</span>

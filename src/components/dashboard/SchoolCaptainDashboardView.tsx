@@ -342,11 +342,12 @@ export const SchoolCaptainDashboardView: React.FC = () => {
   return (
     <div className="space-y-4">
       {/* Compact Duolingo Dark-Emerald Hero Header */}
-      <div className="p-4 sm:p-5 rounded-3xl bg-gradient-to-br from-[#072419] via-[#051811] to-[#040D0A] border border-emerald-500/30 text-white shadow-xl flex flex-col lg:flex-row lg:items-center justify-between gap-4">
+      <div className="p-4 sm:p-5 rounded-3xl eco-glass-panel text-white flex flex-col lg:flex-row lg:items-center justify-between gap-4">
         <div className="flex items-center gap-3.5 min-w-0">
           <img
             src={cabinetCaptainBannerImg}
             alt="Maktab Sardori Kabineti"
+            referrerPolicy="no-referrer"
             className="w-14 h-14 sm:w-16 sm:h-16 rounded-2xl object-cover border border-emerald-400/40 shrink-0 shadow-md"
           />
           <div className="min-w-0">
@@ -356,54 +357,54 @@ export const SchoolCaptainDashboardView: React.FC = () => {
             <h2 className="text-lg sm:text-2xl font-extrabold tracking-tight text-white truncate">
               {mySchool?.name || user.schoolName}
             </h2>
-            <p className="text-xs text-emerald-100/70 truncate">
+            <p className="text-xs text-emerald-100/75 truncate">
               {mySchool?.region || user.region} · Sardor: {user.fullName}
             </p>
           </div>
         </div>
         <div className="grid grid-cols-2 gap-2.5 shrink-0">
-          <div className="px-3.5 py-2.5 rounded-2xl bg-[#040D0A]/80 border border-emerald-500/25">
+          <div className="px-3.5 py-2.5 rounded-2xl eco-glass-subtle">
             <div className="text-lg sm:text-xl font-black font-mono tabular-nums text-[#00F5A0]">
               {(mySchoolRating?.realScore ?? mySchool?.totalCoins ?? 0).toLocaleString()}
             </div>
-            <div className="text-[10px] font-semibold text-emerald-100/65">Maktab real bali</div>
+            <div className="text-[10px] font-semibold text-emerald-100/70">Maktab real bali</div>
           </div>
-          <div className="px-3.5 py-2.5 rounded-2xl bg-[#040D0A]/80 border border-amber-500/30">
+          <div className="px-3.5 py-2.5 rounded-2xl eco-glass-subtle !border-amber-500/30">
             <div className="text-lg sm:text-xl font-black font-mono tabular-nums text-amber-400">
               #{mySchoolRating?.rank || mySchool?.ratingRank || 1}
               {districtDetails?.totalSchoolsInDistrict ? ` / ${districtDetails.totalSchoolsInDistrict}` : ''}
             </div>
-            <div className="text-[10px] font-semibold text-emerald-100/65">Tuman reytingi</div>
+            <div className="text-[10px] font-semibold text-emerald-100/70">Tuman reytingi</div>
           </div>
         </div>
       </div>
 
       {/* Compact KPI Row */}
       <div className="grid grid-cols-2 lg:grid-cols-4 gap-3">
-        <div className="p-3.5 rounded-2xl bg-white dark:bg-[#061812] border border-slate-200 dark:border-emerald-500/20 space-y-0.5">
-          <div className="text-[11px] font-medium text-slate-500 dark:text-emerald-100/60">O‘quvchilar (Jonli)</div>
-          <div className="text-xl font-black font-mono tabular-nums text-slate-900 dark:text-white">
+        <div className="p-3.5 rounded-2xl eco-glass-card space-y-0.5">
+          <div className="text-[11px] font-medium text-emerald-100/70">O‘quvchilar (Jonli)</div>
+          <div className="text-xl font-black font-mono tabular-nums text-white">
             {exactRegisteredStudentsCount} ta
           </div>
         </div>
-        <div className="p-3.5 rounded-2xl bg-white dark:bg-[#061812] border border-slate-200 dark:border-emerald-500/20 space-y-0.5">
-          <div className="text-[11px] font-medium text-slate-500 dark:text-emerald-100/60">Maktab Eko-Elchilari</div>
-          <div className="text-xl font-black font-mono tabular-nums text-emerald-500">{schoolAmbassadors.length}</div>
+        <div className="p-3.5 rounded-2xl eco-glass-card space-y-0.5">
+          <div className="text-[11px] font-medium text-emerald-100/70">Maktab Eko-Elchilari</div>
+          <div className="text-xl font-black font-mono tabular-nums text-[#00F5A0]">{schoolAmbassadors.length}</div>
         </div>
-        <div className="p-3.5 rounded-2xl bg-white dark:bg-[#061812] border border-slate-200 dark:border-emerald-500/20 space-y-0.5">
-          <div className="text-[11px] font-medium text-slate-500 dark:text-emerald-100/60">Kelgan elchi arizalari</div>
-          <div className="text-xl font-black font-mono tabular-nums text-amber-500">{incomingAmbassadorApplications.length}</div>
+        <div className="p-3.5 rounded-2xl eco-glass-card space-y-0.5">
+          <div className="text-[11px] font-medium text-emerald-100/70">Kelgan elchi arizalari</div>
+          <div className="text-xl font-black font-mono tabular-nums text-amber-400">{incomingAmbassadorApplications.length}</div>
         </div>
-        <div className="p-3.5 rounded-2xl bg-white dark:bg-[#061812] border border-slate-200 dark:border-emerald-500/20 space-y-0.5">
-          <div className="text-[11px] font-medium text-slate-500 dark:text-emerald-100/60">Oy oxirigacha qoldi</div>
-          <div className="text-xl font-black font-mono tabular-nums text-emerald-400">
+        <div className="p-3.5 rounded-2xl eco-glass-card space-y-0.5">
+          <div className="text-[11px] font-medium text-emerald-100/70">Oy oxirigacha qoldi</div>
+          <div className="text-xl font-black font-mono tabular-nums text-emerald-300">
             {districtDetails?.daysRemainingInMonth ?? 15} kun
           </div>
         </div>
       </div>
 
       {/* Role-Specific Compact Top Sub-Tabs */}
-      <div className="flex flex-wrap gap-2 p-1.5 rounded-2xl bg-white dark:bg-[#061812] border border-slate-200 dark:border-emerald-500/20">
+      <div className="flex flex-wrap gap-2 p-1.5 rounded-2xl eco-glass-card">
         {[
           { id: 'reviews' as const, label: 'Tekshiruvlar', badge: pendingReviewsTotal },
           { id: 'team' as const, label: 'Jamoa & Vazifalar', badge: incomingAmbassadorApplications.length },
@@ -418,15 +419,15 @@ export const SchoolCaptainDashboardView: React.FC = () => {
               onClick={() => setSectionTab(tab.id)}
               className={`flex-1 min-w-[140px] min-h-[44px] px-3.5 py-2 rounded-xl text-xs font-extrabold flex items-center justify-center gap-2 transition-all cursor-pointer ${
                 active
-                  ? 'bg-gradient-to-r from-[#00F5A0] to-[#10B981] text-[#04110B] border-b-[3px] border-emerald-700 shadow-sm'
-                  : 'text-slate-600 dark:text-emerald-100/75 hover:bg-slate-100 dark:hover:bg-[#040D0A]'
+                  ? 'eco-btn-neon'
+                  : 'text-emerald-100/80 hover:bg-emerald-500/10 hover:text-white'
               }`}
             >
               <span>{tab.label}</span>
               {tab.badge > 0 && (
                 <span
                   className={`px-1.5 py-0.5 rounded-full text-[10px] font-black font-mono tabular-nums ${
-                    active ? 'bg-[#04110B] text-[#00F5A0]' : 'bg-amber-500 text-slate-950'
+                    active ? 'bg-[#03150D] text-[#00F5A0]' : 'bg-amber-500 text-slate-950'
                   }`}
                 >
                   {tab.badge}
@@ -450,7 +451,7 @@ export const SchoolCaptainDashboardView: React.FC = () => {
       >
         <div className="flex flex-wrap items-center justify-between gap-3">
           <div>
-            <h3 className="text-sm sm:text-base font-extrabold text-slate-900 dark:text-white flex items-center gap-2">
+            <h3 className="text-sm sm:text-base font-extrabold text-white flex items-center gap-2">
               <CheckCircle2 className="w-4 h-4 text-emerald-500" />
               <span>Bugungi Missiyalarni Tekshirish</span>
               {pendingDailySubmissions.length > 0 && (
@@ -459,14 +460,14 @@ export const SchoolCaptainDashboardView: React.FC = () => {
                 </span>
               )}
             </h3>
-            <p className="text-xs text-slate-500 dark:text-emerald-100/65">
+            <p className="text-xs text-emerald-100/75">
               O‘quvchilar bugungi missiyani bajarib yuborgan rasmlarni tekshiring. Tasdiqlangach o‘quvchiga EcoCoin va chat xabari boradi.
             </p>
           </div>
         </div>
 
         {pendingDailySubmissions.length === 0 ? (
-          <div className="py-6 text-center text-xs text-slate-500 dark:text-emerald-100/60 border border-dashed border-slate-200 dark:border-emerald-500/20 rounded-2xl">
+          <div className="eco-glass-subtle py-6 text-center text-xs text-emerald-100/75 border border-dashed border-emerald-500/25 rounded-2xl">
             Hozircha tekshirish kutilayotgan bugungi missiya rasmlari yo‘q.
           </div>
         ) : (
@@ -477,33 +478,33 @@ export const SchoolCaptainDashboardView: React.FC = () => {
               return (
                 <div
                   key={sub.id}
-                  className={`rounded-2xl border overflow-hidden flex flex-col justify-between bg-slate-50 dark:bg-[#040D0A] ${
+                  className={`eco-glass-subtle rounded-2xl border overflow-hidden flex flex-col justify-between ${
                     isHighlighted
-                      ? 'border-emerald-400 ring-2 ring-emerald-400/50'
-                      : 'border-slate-200 dark:border-emerald-500/20'
+                      ? 'border-[#00F5A0] ring-2 ring-[#00F5A0]/40'
+                      : 'border-emerald-500/25'
                   }`}
                 >
                   <div className="space-y-3 p-4">
                     <div className="flex items-start justify-between gap-2">
                       <div className="min-w-0">
-                        <div className="text-sm font-extrabold text-slate-900 dark:text-white truncate">
+                        <div className="text-sm font-extrabold text-white truncate">
                           {sub.userName} {sub.userGrade ? `(${sub.userGrade})` : ''}
                         </div>
-                        <div className="text-[11px] text-slate-500 dark:text-emerald-100/60 truncate">
+                        <div className="text-[11px] text-emerald-100/70 truncate">
                           {sub.schoolName} · {new Date(sub.createdAt).toLocaleString('uz-UZ')}
                         </div>
                       </div>
-                      <span className="px-2.5 py-1 rounded-lg bg-amber-500/15 text-amber-500 font-mono tabular-nums text-xs font-extrabold shrink-0">
+                      <span className="px-2.5 py-1 rounded-lg bg-amber-500/15 text-amber-400 font-mono tabular-nums text-xs font-extrabold shrink-0">
                         +{sub.awardedCoins} ECO
                       </span>
                     </div>
 
-                    <div className="text-xs font-bold text-emerald-600 dark:text-[#00F5A0]">
+                    <div className="text-xs font-bold text-[#00F5A0]">
                       🎯 {sub.missionTitle}
                     </div>
 
                     {sub.comment && (
-                      <p className="text-xs text-slate-600 dark:text-emerald-100/80 bg-white dark:bg-[#061812] p-2.5 rounded-xl border border-slate-200/70 dark:border-emerald-500/20">
+                      <p className="text-xs text-emerald-100/80 eco-glass-subtle p-2.5 rounded-xl">
                         {sub.comment}
                       </p>
                     )}
@@ -511,7 +512,7 @@ export const SchoolCaptainDashboardView: React.FC = () => {
                     <button
                       type="button"
                       onClick={() => setDailyPreviewPhoto(resolveMediaUrl(sub.photoUrl))}
-                      className="block w-full aspect-video rounded-xl overflow-hidden bg-slate-200 dark:bg-[#061812] border border-slate-200 dark:border-emerald-500/20 cursor-zoom-in"
+                      className="block w-full aspect-video rounded-xl overflow-hidden bg-[#04110C] border border-emerald-500/25 cursor-zoom-in"
                     >
                       <img
                         src={resolveMediaUrl(sub.photoUrl)}
@@ -528,7 +529,7 @@ export const SchoolCaptainDashboardView: React.FC = () => {
                         setDailyRejectNoteMap(prev => ({ ...prev, [sub.id]: e.target.value }))
                       }
                       placeholder="Izoh yoki rad etish sababi (ixtiyoriy)..."
-                      className="w-full px-3 py-2.5 rounded-xl bg-white dark:bg-[#061812] border border-slate-200 dark:border-emerald-500/20 text-xs outline-none focus:border-emerald-500"
+                      className="eco-glass-input w-full px-3 py-2.5 rounded-xl text-xs outline-none"
                     />
                   </div>
 
@@ -584,14 +585,14 @@ export const SchoolCaptainDashboardView: React.FC = () => {
             schoolId={mySchool?.id || user.schoolId}
           />
           {/* Real District School Rating & Month-End TOP-3 Tracker */}
-          <div className="p-4 sm:p-5 rounded-2xl bg-white dark:bg-[#061812] border border-slate-200 dark:border-emerald-500/20 space-y-4">
+          <div className="p-4 sm:p-5 rounded-2xl eco-glass-card space-y-4">
         <div className="flex flex-col md:flex-row md:items-center justify-between gap-3">
           <div>
-            <h3 className="text-sm sm:text-base font-extrabold text-slate-900 dark:text-white flex items-center gap-2">
+            <h3 className="text-sm sm:text-base font-extrabold text-white flex items-center gap-2">
               <Trophy className="w-4 h-4 text-amber-500" />
               <span>Tuman Maktablari Haqiqiy Reytingi · Oy Oxiri TOP-3</span>
             </h3>
-            <p className="text-xs text-slate-500 dark:text-emerald-100/65">
+            <p className="text-xs text-emerald-100/75">
               Ball = EcoCoin + hal etilgan muammolar (×150) + tasdiqlangan media (×100) + daraxtlar (×15). Oy oxirida tumandagi eng faol 3 ta maktab mukofotlanadi.
             </p>
           </div>
@@ -611,9 +612,9 @@ export const SchoolCaptainDashboardView: React.FC = () => {
         </div>
 
         {detailsLoading && !districtDetails ? (
-          <div className="py-8 text-center text-xs text-slate-500">Haqiqiy reyting hisoblanmoqda...</div>
+          <div className="py-8 text-center text-xs text-emerald-100/75">Haqiqiy reyting hisoblanmoqda...</div>
         ) : !districtDetails || districtDetails.schoolRatings.length === 0 ? (
-          <div className="py-6 text-center text-xs text-slate-500">Tumanda maktablar reytingi shakllanmoqda.</div>
+          <div className="py-6 text-center text-xs text-emerald-100/75">Tumanda maktablar reytingi shakllanmoqda.</div>
         ) : (
           <div className="space-y-3.5">
             {/* Gold / Silver / Bronze TOP-3 Podium */}
@@ -623,22 +624,22 @@ export const SchoolCaptainDashboardView: React.FC = () => {
                   key={sr.id}
                   className={`p-3 rounded-2xl border text-xs space-y-1 ${
                     idx === 0
-                      ? 'bg-amber-500/10 border-amber-400/50'
+                      ? 'bg-amber-500/12 border-amber-400/50'
                       : idx === 1
-                      ? 'bg-slate-200/60 dark:bg-[#040D0A] border-slate-300 dark:border-emerald-500/20'
-                      : 'bg-orange-500/10 border-orange-500/30'
+                      ? 'bg-emerald-500/12 border-emerald-400/35'
+                      : 'bg-orange-500/12 border-orange-400/35'
                   }`}
                 >
                   <div className="flex items-center justify-between gap-2">
-                    <span className="font-mono font-black text-amber-500 inline-flex items-center gap-1">
+                    <span className="font-mono font-black text-amber-400 inline-flex items-center gap-1">
                       <Crown className="w-3.5 h-3.5" /> #{sr.rank}
                     </span>
-                    <span className="font-mono tabular-nums font-black text-emerald-500">
+                    <span className="font-mono tabular-nums font-black text-[#00F5A0]">
                       {sr.realScore.toLocaleString()} ball
                     </span>
                   </div>
-                  <div className="font-bold text-slate-900 dark:text-white truncate">{sr.name}</div>
-                  <div className="text-[11px] text-slate-500 dark:text-emerald-100/60 truncate">
+                  <div className="font-bold text-white truncate">{sr.name}</div>
+                  <div className="text-[11px] text-emerald-100/70 truncate">
                     {sr.captainName || sr.ambassadorName || 'Tayinlanmagan'}
                   </div>
                 </div>
@@ -654,44 +655,44 @@ export const SchoolCaptainDashboardView: React.FC = () => {
                     key={sr.id}
                     className={`p-3.5 rounded-2xl border text-xs space-y-2 ${
                       isMine
-                        ? 'bg-emerald-500/10 border-emerald-500/40'
+                        ? 'bg-emerald-500/12 border-emerald-400/45'
                         : sr.isTop3
-                        ? 'bg-amber-500/5 border-amber-500/30'
-                        : 'bg-slate-50 dark:bg-[#040D0A] border-slate-200 dark:border-emerald-500/20'
+                        ? 'bg-amber-500/8 border-amber-400/35'
+                        : 'eco-glass-subtle border-emerald-500/20'
                     }`}
                   >
                     <div className="flex items-start justify-between gap-2">
                       <div className="min-w-0">
-                        <div className="font-bold text-slate-900 dark:text-white truncate">
-                          <span className={`font-mono mr-1.5 ${sr.isTop3 ? 'text-amber-500' : 'text-slate-400'}`}>
+                        <div className="font-bold text-white truncate">
+                          <span className={`font-mono mr-1.5 ${sr.isTop3 ? 'text-amber-400' : 'text-emerald-100/70'}`}>
                             #{sr.rank}
                           </span>
                           {sr.name}
                         </div>
-                        <div className="text-[11px] text-slate-500 truncate">
+                        <div className="text-[11px] text-emerald-100/70 truncate">
                           {isMine ? 'Sizning maktabingiz' : `Elchi: ${sr.ambassadorName || 'Tayinlanmagan'}`}
                         </div>
                       </div>
-                      <div className="font-mono tabular-nums font-black text-emerald-500 shrink-0">
+                      <div className="font-mono tabular-nums font-black text-[#00F5A0] shrink-0">
                         {sr.realScore.toLocaleString()} ball
                       </div>
                     </div>
-                    <div className="grid grid-cols-4 gap-2 pt-2 border-t border-slate-200/70 dark:border-emerald-500/20 text-[11px] font-mono tabular-nums">
+                    <div className="grid grid-cols-4 gap-2 pt-2 border-t border-emerald-500/20 text-[11px] font-mono tabular-nums">
                       <div>
-                        <div className="text-slate-400 font-sans">EcoCoin</div>
-                        <div className="font-bold text-slate-800 dark:text-slate-200">{sr.totalCoins.toLocaleString()}</div>
+                        <div className="text-emerald-100/65 font-sans">EcoCoin</div>
+                        <div className="font-bold text-white">{sr.totalCoins.toLocaleString()}</div>
                       </div>
                       <div>
-                        <div className="text-slate-400 font-sans">Hal</div>
-                        <div className="font-bold text-slate-800 dark:text-slate-200">{sr.resolvedReportsCount}</div>
+                        <div className="text-emerald-100/65 font-sans">Hal</div>
+                        <div className="font-bold text-white">{sr.resolvedReportsCount}</div>
                       </div>
                       <div>
-                        <div className="text-slate-400 font-sans">Media</div>
-                        <div className="font-bold text-slate-800 dark:text-slate-200">{sr.approvedMediaCount}</div>
+                        <div className="text-emerald-100/65 font-sans">Media</div>
+                        <div className="font-bold text-white">{sr.approvedMediaCount}</div>
                       </div>
                       <div className="text-right">
-                        <div className="text-slate-400 font-sans">Daraxt</div>
-                        <div className="font-bold text-emerald-500">{sr.treesPlanted}</div>
+                        <div className="text-emerald-100/65 font-sans">Daraxt</div>
+                        <div className="font-bold text-[#00F5A0]">{sr.treesPlanted}</div>
                       </div>
                     </div>
                   </div>
@@ -700,20 +701,20 @@ export const SchoolCaptainDashboardView: React.FC = () => {
             </div>
 
             {/* Desktop Table */}
-            <div className="hidden md:block overflow-x-auto">
+            <div className="hidden md:block overflow-x-auto rounded-2xl border border-emerald-500/20">
               <table className="w-full text-left text-xs">
-                <thead className="border-b border-slate-200 dark:border-emerald-500/20 text-slate-500 dark:text-emerald-100/60">
+                <thead className="sticky top-0 z-10 bg-[#041B12]/95 backdrop-blur-md text-emerald-100/75 border-b border-emerald-500/20">
                   <tr>
-                    <th className="py-2.5 pr-3">O‘rin</th>
+                    <th className="py-2.5 pl-3 pr-3">O‘rin</th>
                     <th className="py-2.5 px-3">Maktab</th>
                     <th className="py-2.5 px-3 text-right">EcoCoin</th>
                     <th className="py-2.5 px-3 text-right">Hal etilgan</th>
                     <th className="py-2.5 px-3 text-right">Media</th>
                     <th className="py-2.5 px-3 text-right">Daraxt</th>
-                    <th className="py-2.5 pl-3 text-right">Real Ball</th>
+                    <th className="py-2.5 pl-3 pr-3 text-right">Real Ball</th>
                   </tr>
                 </thead>
-                <tbody className="divide-y divide-slate-100 dark:divide-emerald-500/15">
+                <tbody className="divide-y divide-emerald-500/15">
                   {districtDetails.schoolRatings.map(sr => {
                     const isMine = sr.isMySchool || sr.id === mySchool?.id;
                     return (
@@ -721,23 +722,23 @@ export const SchoolCaptainDashboardView: React.FC = () => {
                         key={sr.id}
                         className={isMine ? 'bg-emerald-500/10 font-semibold' : ''}
                       >
-                        <td className="py-2.5 pr-3 font-mono tabular-nums font-bold">
-                          <span className={sr.isTop3 ? 'text-amber-500' : 'text-slate-400'}>#{sr.rank}</span>
+                        <td className="py-2.5 pl-3 pr-3 font-mono tabular-nums font-bold">
+                          <span className={sr.isTop3 ? 'text-amber-400' : 'text-emerald-100/70'}>#{sr.rank}</span>
                         </td>
                         <td className="py-2.5 px-3 min-w-[180px]">
-                          <div className="font-bold text-slate-900 dark:text-white flex items-center gap-1.5">
+                          <div className="font-bold text-white flex items-center gap-1.5">
                             <span>{sr.name}</span>
-                            {isMine && <span className="text-[11px] text-emerald-400 font-bold">(Sizning maktabingiz)</span>}
+                            {isMine && <span className="text-[11px] text-[#00F5A0] font-bold">(Sizning maktabingiz)</span>}
                           </div>
-                          <div className="text-[11px] text-slate-500">
+                          <div className="text-[11px] text-emerald-100/70">
                             {sr.isTop3 ? 'Oy oxiri TOP-3 zonasi' : `Eko-Elchi: ${sr.ambassadorName}`}
                           </div>
                         </td>
-                        <td className="py-2.5 px-3 text-right font-mono tabular-nums">{sr.totalCoins.toLocaleString()}</td>
-                        <td className="py-2.5 px-3 text-right font-mono tabular-nums">{sr.resolvedReportsCount}</td>
-                        <td className="py-2.5 px-3 text-right font-mono tabular-nums">{sr.approvedMediaCount}</td>
-                        <td className="py-2.5 px-3 text-right font-mono tabular-nums text-emerald-500">{sr.treesPlanted}</td>
-                        <td className="py-2.5 pl-3 text-right font-mono tabular-nums font-black text-emerald-500">
+                        <td className="py-2.5 px-3 text-right font-mono tabular-nums text-white">{sr.totalCoins.toLocaleString()}</td>
+                        <td className="py-2.5 px-3 text-right font-mono tabular-nums text-white">{sr.resolvedReportsCount}</td>
+                        <td className="py-2.5 px-3 text-right font-mono tabular-nums text-white">{sr.approvedMediaCount}</td>
+                        <td className="py-2.5 px-3 text-right font-mono tabular-nums text-[#00F5A0]">{sr.treesPlanted}</td>
+                        <td className="py-2.5 pl-3 pr-3 text-right font-mono tabular-nums font-black text-[#00F5A0]">
                           {sr.realScore.toLocaleString()}
                         </td>
                       </tr>
@@ -750,10 +751,10 @@ export const SchoolCaptainDashboardView: React.FC = () => {
         )}
 
         {districtDetails && (
-          <div className="pt-3 border-t border-slate-100 dark:border-emerald-500/20 text-xs flex flex-wrap items-center justify-between gap-2 text-slate-500">
+          <div className="pt-3 border-t border-emerald-500/20 text-xs flex flex-wrap items-center justify-between gap-2 text-emerald-100/75">
             <span className="inline-flex items-center gap-1.5">
-              <Calendar className="w-3.5 h-3.5 text-amber-500" />
-              Oy oxiri mukofoti sanasi: <b className="font-mono text-slate-700 dark:text-slate-300">{districtDetails.lastDayDateLabel || 'Oy oxirgi kuni'}</b>
+              <Calendar className="w-3.5 h-3.5 text-amber-400" />
+              Oy oxiri mukofoti sanasi: <b className="font-mono text-white">{districtDetails.lastDayDateLabel || 'Oy oxirgi kuni'}</b>
             </span>
             {districtDetails.monthlyAwards.length > 0 && (
               <div className="flex flex-wrap gap-3 font-mono tabular-nums text-amber-500 font-bold">
@@ -786,69 +787,69 @@ export const SchoolCaptainDashboardView: React.FC = () => {
         <div className="space-y-4">
       {/* Add Eco-Ambassador Directly + Review Incoming Applications for This School */}
       <div className="grid grid-cols-1 lg:grid-cols-12 gap-4">
-        <div className="lg:col-span-5 p-4 sm:p-5 rounded-2xl bg-white dark:bg-[#061812] border border-slate-200 dark:border-emerald-500/20 space-y-3.5">
+        <div className="lg:col-span-5 p-4 sm:p-5 rounded-2xl eco-glass-card space-y-3.5">
           <div>
-            <h3 className="text-sm sm:text-base font-extrabold text-slate-900 dark:text-white flex items-center gap-2">
+            <h3 className="text-sm sm:text-base font-extrabold text-white flex items-center gap-2">
               <UserPlus className="w-4 h-4 text-emerald-500" />
               <span>Eko-Elchi Qo‘shish</span>
             </h3>
-            <p className="text-xs text-slate-500 dark:text-emerald-100/65">
+            <p className="text-xs text-emerald-100/75">
               Maktabingiz o‘quvchisi ma’lumotlarini kiriting va darhol Eko-Elchi sifatida biriktiring.
             </p>
           </div>
           <form onSubmit={handleDirectAddAmbassador} className="space-y-3">
             <div>
-              <label className="block text-[11px] font-semibold text-slate-600 dark:text-emerald-100/70 mb-1">To‘liq ism-familiya *</label>
+              <label className="block text-[11px] font-semibold text-emerald-100/75 mb-1">To‘liq ism-familiya *</label>
               <input
                 type="text"
                 required
                 value={ambFullName}
                 onChange={e => setAmbFullName(e.target.value)}
                 placeholder="Masalan: Dilshod Raximov"
-                className="w-full px-3 py-2.5 rounded-xl bg-slate-50 dark:bg-[#040D0A] border border-slate-200 dark:border-emerald-500/20 text-xs outline-none focus:border-emerald-500"
+                className="w-full px-3 py-2.5 rounded-xl eco-glass-input outline-none focus:border-[#00F5A0]"
               />
             </div>
             <div className="grid grid-cols-2 gap-2.5">
               <div>
-                <label className="block text-[11px] font-semibold text-slate-600 dark:text-emerald-100/70 mb-1">Telefon raqam</label>
+                <label className="block text-[11px] font-semibold text-emerald-100/75 mb-1">Telefon raqam</label>
                 <input
                   type="text"
                   value={ambPhone}
                   onChange={e => setAmbPhone(e.target.value)}
                   placeholder="+99890..."
-                  className="w-full px-3 py-2.5 rounded-xl bg-slate-50 dark:bg-[#040D0A] border border-slate-200 dark:border-emerald-500/20 text-xs font-mono outline-none focus:border-emerald-500"
+                  className="w-full px-3 py-2.5 rounded-xl eco-glass-input text-xs font-mono outline-none"
                 />
               </div>
               <div>
-                <label className="block text-[11px] font-semibold text-slate-600 dark:text-emerald-100/70 mb-1">Sinf</label>
+                <label className="block text-[11px] font-semibold text-emerald-100/75 mb-1">Sinf</label>
                 <input
                   type="text"
                   value={ambGrade}
                   onChange={e => setAmbGrade(e.target.value)}
                   placeholder="10-A"
-                  className="w-full px-3 py-2.5 rounded-xl bg-slate-50 dark:bg-[#040D0A] border border-slate-200 dark:border-emerald-500/20 text-xs outline-none focus:border-emerald-500"
+                  className="w-full px-3 py-2.5 rounded-xl eco-glass-input outline-none focus:border-[#00F5A0]"
                 />
               </div>
             </div>
             <div className="grid grid-cols-2 gap-2.5">
               <div>
-                <label className="block text-[11px] font-semibold text-slate-600 dark:text-emerald-100/70 mb-1">Telegram username</label>
+                <label className="block text-[11px] font-semibold text-emerald-100/75 mb-1">Telegram username</label>
                 <input
                   type="text"
                   value={ambTelegram}
                   onChange={e => setAmbTelegram(e.target.value)}
                   placeholder="@username"
-                  className="w-full px-3 py-2.5 rounded-xl bg-slate-50 dark:bg-[#040D0A] border border-slate-200 dark:border-emerald-500/20 text-xs font-mono outline-none focus:border-emerald-500"
+                  className="w-full px-3 py-2.5 rounded-xl eco-glass-input text-xs font-mono outline-none"
                 />
               </div>
               <div>
-                <label className="block text-[11px] font-semibold text-slate-600 dark:text-emerald-100/70 mb-1">Email (ixtiyoriy)</label>
+                <label className="block text-[11px] font-semibold text-emerald-100/75 mb-1">Email (ixtiyoriy)</label>
                 <input
                   type="email"
                   value={ambEmail}
                   onChange={e => setAmbEmail(e.target.value)}
                   placeholder="email@mail.uz"
-                  className="w-full px-3 py-2.5 rounded-xl bg-slate-50 dark:bg-[#040D0A] border border-slate-200 dark:border-emerald-500/20 text-xs outline-none focus:border-emerald-500"
+                  className="w-full px-3 py-2.5 rounded-xl eco-glass-input outline-none focus:border-[#00F5A0]"
                 />
               </div>
             </div>
@@ -862,14 +863,14 @@ export const SchoolCaptainDashboardView: React.FC = () => {
           </form>
         </div>
 
-        <div className="lg:col-span-7 p-4 sm:p-5 rounded-2xl bg-white dark:bg-[#061812] border border-slate-200 dark:border-emerald-500/20 space-y-3.5">
+        <div className="lg:col-span-7 p-4 sm:p-5 rounded-2xl eco-glass-card space-y-3.5">
           <div className="flex items-center justify-between">
             <div>
-              <h3 className="text-sm sm:text-base font-extrabold text-slate-900 dark:text-white flex items-center gap-2">
+              <h3 className="text-sm sm:text-base font-extrabold text-white flex items-center gap-2">
                 <Clock className="w-4 h-4 text-amber-500" />
                 <span>Eko-Elchi Bo‘lish Uchun Kelgan Arizalar</span>
               </h3>
-              <p className="text-xs text-slate-500 dark:text-emerald-100/65">
+              <p className="text-xs text-emerald-100/75">
                 Maktabingizni ko‘rsatib Eko-Elchi bo‘lishga ariza yuborgan o‘quvchilarni tasdiqlang yoki rad eting.
               </p>
             </div>
@@ -879,30 +880,30 @@ export const SchoolCaptainDashboardView: React.FC = () => {
           </div>
 
           {incomingAmbassadorApplications.length === 0 ? (
-            <div className="py-8 text-center text-xs text-slate-500 border-t border-slate-100 dark:border-emerald-500/15">
+            <div className="py-8 text-center text-xs text-emerald-100/70 border-t border-emerald-500/15">
               Hozircha maktabingizga yangi Eko-Elchi arizalari kelib tushmagan.
             </div>
           ) : (
-            <div className="divide-y divide-slate-100 dark:divide-emerald-500/15">
+            <div className="divide-y divide-emerald-500/15">
               {incomingAmbassadorApplications.map(app => (
                 <div key={app.id} className="py-3.5 space-y-2.5">
                   <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2">
                     <div>
-                      <div className="text-sm font-bold text-slate-900 dark:text-white">
+                      <div className="text-sm font-bold text-white">
                         {app.fullName}
                         {app.telegramUsername ? (
-                          <span className="text-xs font-mono text-sky-500 ml-2">{app.telegramUsername}</span>
+                          <span className="text-xs font-mono text-sky-400 ml-2">{app.telegramUsername}</span>
                         ) : null}
                       </div>
-                      <div className="text-[11px] text-slate-500 dark:text-emerald-100/60">
+                      <div className="text-[11px] text-emerald-100/70">
                         {app.officialSchoolName} · Aloqa: <span className="font-mono">{app.contactInfo}</span>
                       </div>
                     </div>
-                    <span className="text-[11px] font-bold uppercase text-amber-500 shrink-0">
+                    <span className="text-[11px] font-bold uppercase text-amber-400 shrink-0">
                       {app.status === 'needs_info' ? "Ma'lumot kutilmoqda" : 'Kutilmoqda'}
                     </span>
                   </div>
-                  <p className="text-xs text-slate-600 dark:text-emerald-100/80 bg-slate-50 dark:bg-[#040D0A] p-2.5 rounded-xl border border-slate-200 dark:border-emerald-500/15">
+                  <p className="text-xs text-emerald-100/80 eco-glass-subtle p-2.5 rounded-xl">
                     {app.verificationDetails}
                   </p>
                   <div className="flex flex-col sm:flex-row gap-2">
@@ -911,7 +912,7 @@ export const SchoolCaptainDashboardView: React.FC = () => {
                       placeholder="Izoh (ixtiyoriy)..."
                       value={appNotes[app.id] || ''}
                       onChange={e => setAppNotes(prev => ({ ...prev, [app.id]: e.target.value }))}
-                      className="flex-1 px-3 py-2 rounded-xl bg-slate-50 dark:bg-[#040D0A] border border-slate-200 dark:border-emerald-500/20 text-xs outline-none focus:border-emerald-500"
+                      className="flex-1 px-3 py-2 rounded-xl eco-glass-input outline-none focus:border-[#00F5A0]"
                     />
                     <div className="flex gap-2 shrink-0">
                       <button
@@ -946,24 +947,24 @@ export const SchoolCaptainDashboardView: React.FC = () => {
 
       {/* Assign Task to Eco Ambassadors + Track Tasks */}
       <div className="grid grid-cols-1 lg:grid-cols-12 gap-4">
-        <div className="lg:col-span-5 p-4 sm:p-5 rounded-2xl bg-white dark:bg-[#061812] border border-slate-200 dark:border-emerald-500/20 space-y-3.5">
-          <h3 className="text-sm sm:text-base font-extrabold text-slate-900 dark:text-white flex items-center gap-2">
+        <div className="lg:col-span-5 p-4 sm:p-5 rounded-2xl eco-glass-card space-y-3.5">
+          <h3 className="text-sm sm:text-base font-extrabold text-white flex items-center gap-2">
             <Plus className="w-4 h-4 text-emerald-500" />
             <span>Eko-Elchiga yangi vazifa biriktirish</span>
           </h3>
           <form onSubmit={handleCreateTask} className="space-y-3">
             <div>
-              <label className="block text-xs font-semibold text-slate-600 dark:text-emerald-100/75 mb-1">Maktab Eko-Elchisi</label>
+              <label className="block text-xs font-semibold text-emerald-100/75 mb-1">Maktab Eko-Elchisi</label>
               <select
                 value={selectedAmbUid || schoolAmbassadors[0]?.id || ''}
                 onChange={e => setSelectedAmbUid(e.target.value)}
-                className="w-full px-3 py-2.5 rounded-xl bg-slate-50 dark:bg-[#040D0A] border border-slate-200 dark:border-emerald-500/20 text-xs outline-none focus:border-emerald-500"
+                className="w-full min-h-[44px] px-3 py-2.5 rounded-xl eco-glass-input outline-none focus:border-[#00F5A0]"
               >
                 {schoolAmbassadors.length === 0 ? (
-                  <option value="">Tasdiqlangan Eko-Elchi yo‘q</option>
+                  <option value="" className="bg-[#041B12] text-white">Tasdiqlangan Eko-Elchi yo‘q</option>
                 ) : (
                   schoolAmbassadors.map(a => (
-                    <option key={a.id} value={a.id}>
+                    <option key={a.id} value={a.id} className="bg-[#041B12] text-white">
                       {a.fullName}
                     </option>
                   ))
@@ -971,49 +972,49 @@ export const SchoolCaptainDashboardView: React.FC = () => {
               </select>
             </div>
             <div>
-              <label className="block text-xs font-semibold text-slate-600 dark:text-emerald-100/75 mb-1">Vazifa nomi</label>
+              <label className="block text-xs font-semibold text-emerald-100/75 mb-1">Vazifa nomi</label>
               <input
                 type="text"
                 value={taskTitle}
                 onChange={e => setTaskTitle(e.target.value)}
                 placeholder="Masalan: Maktab bog‘idagi ko‘chatlarni sug‘orish"
-                className="w-full px-3 py-2.5 rounded-xl bg-slate-50 dark:bg-[#040D0A] border border-slate-200 dark:border-emerald-500/20 text-xs outline-none focus:border-emerald-500"
+                className="w-full px-3 py-2.5 rounded-xl eco-glass-input outline-none focus:border-[#00F5A0]"
               />
             </div>
             <div>
-              <label className="block text-xs font-semibold text-slate-600 dark:text-emerald-100/75 mb-1">Ko‘rsatmalar</label>
+              <label className="block text-xs font-semibold text-emerald-100/75 mb-1">Ko‘rsatmalar</label>
               <textarea
                 rows={3}
                 value={taskInstructions}
                 onChange={e => setTaskInstructions(e.target.value)}
                 placeholder="Bajarish tartibi va xavfsizlik talablari..."
-                className="w-full px-3 py-2.5 rounded-xl bg-slate-50 dark:bg-[#040D0A] border border-slate-200 dark:border-emerald-500/20 text-xs resize-none outline-none focus:border-emerald-500"
+                className="w-full px-3 py-2.5 rounded-xl eco-glass-input text-xs resize-none outline-none"
               />
             </div>
             <button
               type="submit"
               disabled={schoolAmbassadors.length === 0}
-              className="w-full min-h-[44px] py-2.5 rounded-xl bg-gradient-to-r from-[#00F5A0] to-[#10B981] hover:brightness-105 disabled:opacity-40 text-[#04110B] text-xs font-black border-b-[3px] border-emerald-700 active:translate-y-[1px] cursor-pointer"
+              className="eco-btn-neon w-full min-h-[44px] py-2.5 rounded-xl disabled:opacity-40 text-xs cursor-pointer"
             >
               Vazifani yuborish
             </button>
           </form>
         </div>
 
-        <div className="lg:col-span-7 p-4 sm:p-5 rounded-2xl bg-white dark:bg-[#061812] border border-slate-200 dark:border-emerald-500/20 space-y-3.5">
-          <h3 className="text-sm sm:text-base font-extrabold text-slate-900 dark:text-white flex items-center gap-2">
-            <ClipboardList className="w-4 h-4 text-emerald-500" />
+        <div className="lg:col-span-7 p-4 sm:p-5 rounded-2xl eco-glass-card space-y-3.5">
+          <h3 className="text-sm sm:text-base font-extrabold text-white flex items-center gap-2">
+            <ClipboardList className="w-4 h-4 text-[#00F5A0]" />
             <span>Maktab vazifalari nazorati ({schoolTasks.length})</span>
           </h3>
           {schoolTasks.length === 0 ? (
-            <p className="py-8 text-center text-xs text-slate-500">Hozircha vazifalar yaratilmagan.</p>
+            <p className="py-8 text-center text-xs text-emerald-100/70">Hozircha vazifalar yaratilmagan.</p>
           ) : (
-            <div className="divide-y divide-slate-100 dark:divide-emerald-500/15">
+            <div className="divide-y divide-emerald-500/15">
               {schoolTasks.map(t => (
                 <div key={t.id} className="py-3 flex items-center justify-between gap-4 text-xs">
                   <div className="min-w-0">
-                    <div className="font-bold text-slate-900 dark:text-white">{t.title}</div>
-                    <div className="text-[11px] text-slate-500 dark:text-emerald-100/60">
+                    <div className="font-bold text-white">{t.title}</div>
+                    <div className="text-[11px] text-emerald-100/70">
                       Ijrochi: {t.assigneeName} · Holat: <b>{t.status}</b>
                       {t.completionNote ? ` · Hisobot: ${t.completionNote}` : ''}
                     </div>
@@ -1021,16 +1022,16 @@ export const SchoolCaptainDashboardView: React.FC = () => {
                   {t.status === 'submitted' ? (
                     <button
                       onClick={() => updateEcoTask(t.id, { status: 'verified' })}
-                      className="min-h-[38px] px-3 py-1.5 rounded-lg bg-gradient-to-r from-[#00F5A0] to-[#10B981] text-[#04110B] font-black shrink-0 cursor-pointer"
+                      className="eco-btn-neon min-h-[40px] px-3 py-1.5 rounded-lg shrink-0 cursor-pointer"
                     >
                       Tasdiqlash (+{t.rewardCoins} ECO)
                     </button>
                   ) : t.status === 'verified' ? (
-                    <span className="text-emerald-500 font-bold flex items-center gap-1 shrink-0">
+                    <span className="text-[#00F5A0] font-bold flex items-center gap-1 shrink-0">
                       <CheckCircle2 className="w-4 h-4" /> Bajarildi
                     </span>
                   ) : (
-                    <span className="text-slate-400 shrink-0">{t.status}</span>
+                    <span className="text-emerald-100/70 shrink-0">{t.status}</span>
                   )}
                 </div>
               ))}
@@ -1044,16 +1045,16 @@ export const SchoolCaptainDashboardView: React.FC = () => {
       {sectionTab === 'reviews' && (
         <div className="space-y-4">
       <div
-        className={`p-4 sm:p-5 rounded-2xl bg-white dark:bg-[#061812] border space-y-4 ${
+        className={`p-4 sm:p-5 rounded-2xl eco-glass-card border space-y-4 ${
           finalReviewQueue.length > 0
             ? 'border-violet-500/50 shadow-lg shadow-violet-500/10'
-            : 'border-slate-200 dark:border-emerald-500/20'
+            : 'border-emerald-500/20'
         }`}
       >
         <div className="flex flex-wrap items-center justify-between gap-3">
           <div>
-            <h3 className="text-sm sm:text-base font-extrabold text-slate-900 dark:text-white flex items-center gap-2">
-              <CheckCircle2 className="w-4 h-4 text-violet-500" />
+            <h3 className="text-sm sm:text-base font-extrabold text-white flex items-center gap-2">
+              <CheckCircle2 className="w-4 h-4 text-violet-400" />
               <span>Yakuniy Tekshiruvda (Avval / Keyin Solishtirish)</span>
               {finalReviewQueue.length > 0 && (
                 <span className="px-2.5 py-0.5 rounded-full bg-violet-600 text-white text-[11px] font-black font-mono tabular-nums">
@@ -1061,14 +1062,14 @@ export const SchoolCaptainDashboardView: React.FC = () => {
                 </span>
               )}
             </h3>
-            <p className="text-xs text-slate-500 dark:text-emerald-100/65">
+            <p className="text-xs text-emerald-100/75">
               O‘quvchining original (o‘zgarmas) Avval surati bilan Eco-Elchi yuklagan Keyingi natijani solishtiring. Tasdiqlanganda o‘quvchiga +100 ECO va Eco-Elchiga +200 ECO beriladi.
             </p>
           </div>
         </div>
 
         {finalReviewQueue.length === 0 ? (
-          <div className="py-6 text-center text-xs text-slate-500 dark:text-emerald-100/60 border border-dashed border-slate-200 dark:border-emerald-500/20 rounded-2xl">
+          <div className="py-6 text-center text-xs text-emerald-100/70 border border-dashed border-emerald-500/25 rounded-2xl">
             Hozircha yakuniy Avval/Keyin tekshiruvini kutayotgan hisobotlar yo‘q.
           </div>
         ) : (
@@ -1083,19 +1084,19 @@ export const SchoolCaptainDashboardView: React.FC = () => {
               return (
                 <div
                   key={rep.id}
-                  className="p-4 rounded-2xl bg-slate-50 dark:bg-[#040D0A] border border-violet-500/35 space-y-3.5"
+                  className="p-4 rounded-2xl eco-glass-subtle border border-violet-500/35 space-y-3.5"
                 >
                   <div className="flex flex-wrap items-start justify-between gap-2">
                     <div className="space-y-1">
                       <div className="flex flex-wrap items-center gap-2 text-xs">
-                        <span className="font-extrabold text-slate-900 dark:text-white text-sm">{rep.title}</span>
-                        <span className="px-2 py-0.5 rounded-md bg-violet-500/15 text-violet-400 font-bold text-[11px]">
+                        <span className="font-extrabold text-white text-sm">{rep.title}</span>
+                        <span className="px-2 py-0.5 rounded-md bg-violet-500/15 text-violet-300 font-bold text-[11px]">
                           {getProblemCategoryLabel(rep.category)}
                         </span>
                       </div>
-                      <div className="text-[11px] text-slate-500 dark:text-slate-400 flex flex-wrap gap-x-3 gap-y-0.5">
-                        <span>O‘quvchi: <b>{rep.reporterName}</b></span>
-                        <span>Eco-Elchi: <b>{rep.assignedAmbassadorName || 'Biriktirilgan'}</b></span>
+                      <div className="text-[11px] text-emerald-100/70 flex flex-wrap gap-x-3 gap-y-0.5">
+                        <span>O‘quvchi: <b className="text-white">{rep.reporterName}</b></span>
+                        <span>Eco-Elchi: <b className="text-white">{rep.assignedAmbassadorName || 'Biriktirilgan'}</b></span>
                         <span>Manzil: {rep.address || `${rep.region}, ${rep.district}`}</span>
                         {rep.lat && rep.lng ? <span className="font-mono">GPS: {rep.lat.toFixed(4)}, {rep.lng.toFixed(4)}</span> : null}
                         <span>Yuborilgan: {new Date(rep.submittedForFinalReviewAt || rep.updatedAt || rep.createdAt).toLocaleString('uz-UZ')}</span>
@@ -1106,9 +1107,9 @@ export const SchoolCaptainDashboardView: React.FC = () => {
                   {/* Side-by-side BEFORE (Immutable) vs AFTER */}
                   <div className="grid grid-cols-1 md:grid-cols-2 gap-3">
                     <div className="space-y-1.5">
-                      <div className="flex items-center justify-between text-[11px] font-bold text-amber-600 dark:text-amber-400">
+                      <div className="flex items-center justify-between text-[11px] font-bold text-amber-300">
                         <span>1. AVVAL (O‘quvchi originali)</span>
-                        <span className="inline-flex items-center gap-1 text-[10px] text-slate-400">
+                        <span className="inline-flex items-center gap-1 text-[10px] text-emerald-100/65">
                           <Lock className="w-3 h-3" /> O‘zgarmas
                         </span>
                       </div>
@@ -1127,24 +1128,24 @@ export const SchoolCaptainDashboardView: React.FC = () => {
                           {beforeIsVideo ? (
                             <video src={beforeUrl} muted playsInline className="w-full h-full object-cover" />
                           ) : (
-                            <img src={beforeUrl} alt="Avval" className="w-full h-full object-cover group-hover:scale-105 transition-transform" />
+                            <img src={beforeUrl} alt="Avval" referrerPolicy="no-referrer" className="w-full h-full object-cover group-hover:scale-105 transition-transform" />
                           )}
                           <span className="absolute bottom-2 right-2 px-2 py-0.5 rounded-md bg-black/75 text-white text-[10px] font-bold inline-flex items-center gap-1">
                             <Eye className="w-3 h-3" /> Kattalashtirish
                           </span>
                         </button>
                       ) : (
-                        <div className="h-44 rounded-xl border border-dashed border-slate-300 dark:border-slate-700 flex items-center justify-center text-xs text-slate-400">
+                        <div className="h-44 rounded-xl border border-dashed border-emerald-500/25 flex items-center justify-center text-xs text-emerald-100/60">
                           Avvalgi media topilmadi
                         </div>
                       )}
                     </div>
 
                     <div className="space-y-1.5">
-                      <div className="flex items-center justify-between text-[11px] font-bold text-emerald-600 dark:text-emerald-400">
+                      <div className="flex items-center justify-between text-[11px] font-bold text-[#00F5A0]">
                         <span>2. KEYIN (Eco-Elchi natijasi)</span>
                         {rep.reuploadRequestCount ? (
-                          <span className="text-[10px] text-orange-400">Qayta yuklash #{rep.reuploadRequestCount}</span>
+                          <span className="text-[10px] text-orange-300">Qayta yuklash #{rep.reuploadRequestCount}</span>
                         ) : null}
                       </div>
                       {afterUrl ? (
@@ -1162,14 +1163,14 @@ export const SchoolCaptainDashboardView: React.FC = () => {
                           {afterIsVideo ? (
                             <video src={afterUrl} muted playsInline className="w-full h-full object-cover" />
                           ) : (
-                            <img src={afterUrl} alt="Keyin" className="w-full h-full object-cover group-hover:scale-105 transition-transform" />
+                            <img src={afterUrl} alt="Keyin" referrerPolicy="no-referrer" className="w-full h-full object-cover group-hover:scale-105 transition-transform" />
                           )}
                           <span className="absolute bottom-2 right-2 px-2 py-0.5 rounded-md bg-black/75 text-white text-[10px] font-bold inline-flex items-center gap-1">
                             <Eye className="w-3 h-3" /> Kattalashtirish
                           </span>
                         </button>
                       ) : (
-                        <div className="h-44 rounded-xl border border-dashed border-slate-300 dark:border-slate-700 flex items-center justify-center text-xs text-slate-400">
+                        <div className="h-44 rounded-xl border border-dashed border-emerald-500/25 flex items-center justify-center text-xs text-emerald-100/60">
                           Keyingi media yuklanmagan
                         </div>
                       )}
@@ -1177,13 +1178,13 @@ export const SchoolCaptainDashboardView: React.FC = () => {
                   </div>
 
                   <div className="grid grid-cols-1 md:grid-cols-2 gap-2.5 text-xs">
-                    <div className="p-2.5 rounded-xl bg-white dark:bg-[#061812] border border-slate-200 dark:border-emerald-500/20">
-                      <span className="font-bold text-slate-500">Muammo tavsifi: </span>
-                      <span className="text-slate-800 dark:text-slate-200">{rep.description}</span>
+                    <div className="p-2.5 rounded-xl eco-glass-card">
+                      <span className="font-bold text-emerald-100/70">Muammo tavsifi: </span>
+                      <span className="text-emerald-50">{rep.description}</span>
                     </div>
-                    <div className="p-2.5 rounded-xl bg-white dark:bg-[#061812] border border-slate-200 dark:border-emerald-500/20">
-                      <span className="font-bold text-emerald-500">Eco-Elchi izohi: </span>
-                      <span className="text-slate-800 dark:text-slate-200">{rep.resolutionDescription || rep.ambassadorSolutions || '—'}</span>
+                    <div className="p-2.5 rounded-xl eco-glass-card">
+                      <span className="font-bold text-[#00F5A0]">Eco-Elchi izohi: </span>
+                      <span className="text-emerald-50">{rep.resolutionDescription || rep.ambassadorSolutions || '—'}</span>
                     </div>
                   </div>
 
@@ -1198,7 +1199,7 @@ export const SchoolCaptainDashboardView: React.FC = () => {
                     value={finalReviewNoteMap[rep.id] || ''}
                     onChange={e => setFinalReviewNoteMap(prev => ({ ...prev, [rep.id]: e.target.value }))}
                     placeholder="Admin izohi (tasdiqlash, qayta yuklash sababi yoki rad etish izohi)..."
-                    className="w-full px-3 py-2.5 rounded-xl bg-white dark:bg-[#061812] border border-slate-200 dark:border-emerald-500/20 text-xs outline-none focus:border-emerald-500"
+                    className="w-full px-3 py-2.5 rounded-xl eco-glass-card text-xs outline-none focus:border-emerald-500"
                   />
 
                   <div className="flex flex-wrap gap-2">
@@ -1267,24 +1268,24 @@ export const SchoolCaptainDashboardView: React.FC = () => {
       </div>
 
       {/* Queue B: Incoming Reports & Ambassador Assignment */}
-      <div className="p-4 sm:p-5 rounded-2xl bg-white dark:bg-[#061812] border border-slate-200 dark:border-emerald-500/20 space-y-3.5">
+      <div className="p-4 sm:p-5 rounded-2xl eco-glass-card space-y-3.5">
         <div className="flex items-center justify-between gap-3">
           <div>
-            <h3 className="text-sm sm:text-base font-extrabold text-slate-900 dark:text-white">
+            <h3 className="text-sm sm:text-base font-extrabold text-white">
               Maktabga kelgan ekologik muammolar ({generalReportsQueue.length})
             </h3>
-            <p className="text-xs text-slate-500 dark:text-emerald-100/65">
+            <p className="text-xs text-emerald-100/75">
               Yangi murojaatlarni tekshiring: maktab Eco-Elchisiga biriktiring, o‘quvchi o‘zi hal qilgan bo‘lsa tasdiqlang yoki rad eting.
             </p>
           </div>
         </div>
 
         {generalReportsQueue.length === 0 ? (
-          <p className="py-8 text-center text-xs text-slate-500 border-t border-slate-100 dark:border-emerald-500/15">
+          <p className="py-8 text-center text-xs text-emerald-100/65 border-t border-emerald-500/15">
             Hozircha maktabingizga kelgan ekologik muammolar yo‘q.
           </p>
         ) : (
-          <div className="divide-y divide-slate-100 dark:divide-emerald-500/15">
+          <div className="divide-y divide-emerald-500/15">
             {generalReportsQueue.map(rep => {
               const badge = getReportStatusBadge(rep.status);
               const thumbUrl = resolveMediaUrl(rep.beforeImageUrl || rep.imageUrl || '');
@@ -1306,23 +1307,24 @@ export const SchoolCaptainDashboardView: React.FC = () => {
                         <img
                           src={thumbUrl}
                           alt={rep.title}
-                          className="w-20 h-20 rounded-xl object-cover border border-slate-200 dark:border-slate-700"
+                          referrerPolicy="no-referrer"
+                          className="w-20 h-20 rounded-xl object-cover border border-emerald-500/30"
                         />
                       </button>
                     )}
                     <div className="space-y-1.5 min-w-0 flex-1">
                       <div className="flex flex-wrap items-center gap-2 text-xs">
-                        <span className="font-bold text-slate-900 dark:text-white">{rep.title}</span>
+                        <span className="font-bold text-white">{rep.title}</span>
                         <span className={`px-2 py-0.5 rounded-md text-[10px] font-bold ${badge.badgeClass}`}>
                           {badge.label}
                         </span>
-                        <span className="text-slate-400">·</span>
-                        <span className="text-slate-500">{getProblemCategoryLabel(rep.category)}</span>
-                        <span className="text-slate-400">·</span>
-                        <span className="text-slate-500">{rep.reporterName}</span>
+                        <span className="text-emerald-100/50">·</span>
+                        <span className="text-emerald-100/75">{getProblemCategoryLabel(rep.category)}</span>
+                        <span className="text-emerald-100/50">·</span>
+                        <span className="text-emerald-100/75">{rep.reporterName}</span>
                       </div>
-                      <p className="text-xs text-slate-600 dark:text-slate-400">{rep.description}</p>
-                      <div className="text-[11px] text-slate-400 flex flex-wrap gap-2">
+                      <p className="text-xs text-emerald-100/80">{rep.description}</p>
+                      <div className="text-[11px] text-emerald-100/65 flex flex-wrap gap-2">
                         <span>{rep.address || `${rep.region}, ${rep.district}`}</span>
                         <span>· {new Date(rep.createdAt).toLocaleDateString('uz-UZ')}</span>
                       </div>
@@ -1354,7 +1356,7 @@ export const SchoolCaptainDashboardView: React.FC = () => {
                         value={assignNoteMap[rep.id] || ''}
                         onChange={e => setAssignNoteMap(prev => ({ ...prev, [rep.id]: e.target.value }))}
                         placeholder="Ko‘rsatma yoki rad etish izohi..."
-                        className="w-full px-3 py-2 rounded-xl bg-slate-50 dark:bg-[#040D0A] border border-slate-200 dark:border-emerald-500/20 text-xs outline-none focus:border-emerald-500"
+                        className="w-full px-3 py-2 rounded-xl eco-glass-input outline-none focus:border-[#00F5A0]"
                       />
                       <div className="flex flex-wrap gap-2">
                         <button
@@ -1402,10 +1404,10 @@ export const SchoolCaptainDashboardView: React.FC = () => {
                             <select
                               value={assignAmbMap[rep.id] || schoolAmbassadors[0]?.id || ''}
                               onChange={e => setAssignAmbMap(prev => ({ ...prev, [rep.id]: e.target.value }))}
-                              className="flex-1 px-3 py-2 rounded-xl bg-slate-50 dark:bg-[#040D0A] border border-slate-200 dark:border-emerald-500/20 text-xs outline-none focus:border-emerald-500"
+                              className="flex-1 min-h-[42px] px-3 py-2 rounded-xl eco-glass-input outline-none focus:border-[#00F5A0]"
                             >
                               {schoolAmbassadors.map(a => (
-                                <option key={a.id} value={a.id}>
+                                <option key={a.id} value={a.id} className="bg-[#041B12] text-white">
                                   {a.fullName}
                                 </option>
                               ))}
@@ -1437,18 +1439,18 @@ export const SchoolCaptainDashboardView: React.FC = () => {
       {evidenceLightbox && (
         <div
           onClick={() => setEvidenceLightbox(null)}
-          className="fixed inset-0 z-50 bg-slate-950/90 flex items-center justify-center p-4 cursor-zoom-out"
+          className="fixed inset-0 z-50 bg-black/90 backdrop-blur-sm flex items-center justify-center p-4 cursor-zoom-out"
         >
           <div
             onClick={e => e.stopPropagation()}
-            className="max-w-3xl w-full bg-[#061812] border border-emerald-500/30 rounded-2xl p-3 space-y-2"
+            className="max-w-3xl w-full eco-glass-panel rounded-2xl p-3 space-y-2"
           >
             <div className="flex items-center justify-between px-1">
-              <span className="text-xs font-bold text-slate-200">{evidenceLightbox.caption}</span>
+              <span className="text-xs font-bold text-white">{evidenceLightbox.caption}</span>
               <button
                 type="button"
                 onClick={() => setEvidenceLightbox(null)}
-                className="p-1.5 rounded-lg bg-[#040D0A] text-slate-300 hover:text-white cursor-pointer"
+                className="min-w-[36px] min-h-[36px] p-1.5 rounded-lg eco-glass-subtle text-emerald-100 hover:text-white cursor-pointer flex items-center justify-center"
               >
                 <X className="w-4 h-4" />
               </button>
@@ -1456,7 +1458,7 @@ export const SchoolCaptainDashboardView: React.FC = () => {
             {evidenceLightbox.type === 'video' ? (
               <video src={evidenceLightbox.url} controls autoPlay className="w-full max-h-[78vh] rounded-xl object-contain bg-black" />
             ) : (
-              <img src={evidenceLightbox.url} alt={evidenceLightbox.caption} className="w-full max-h-[78vh] rounded-xl object-contain bg-black" />
+              <img src={evidenceLightbox.url} alt={evidenceLightbox.caption} referrerPolicy="no-referrer" className="w-full max-h-[78vh] rounded-xl object-contain bg-black" />
             )}
           </div>
         </div>
@@ -1469,26 +1471,26 @@ export const SchoolCaptainDashboardView: React.FC = () => {
 
       {/* School Bot-Using Students & Ambassadors Roster (via @Ecoheros_bot) */}
       <div className="grid grid-cols-1 lg:grid-cols-12 gap-4">
-        <div className="lg:col-span-7 p-4 sm:p-5 rounded-2xl bg-white dark:bg-[#061812] border border-slate-200 dark:border-emerald-500/20 space-y-3.5">
+        <div className="lg:col-span-7 p-4 sm:p-5 rounded-2xl eco-glass-card space-y-3.5">
           <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
             <div>
-              <h3 className="text-sm sm:text-base font-extrabold text-slate-900 dark:text-white flex items-center gap-2">
+              <h3 className="text-sm sm:text-base font-extrabold text-white flex items-center gap-2">
                 <Users className="w-4 h-4 text-emerald-500" />
                 <span>Maktabimdan Botdan Foydalanayotgan O‘quvchilar ({filteredBotStudents.length})</span>
               </h3>
-              <p className="text-[11px] text-slate-500 dark:text-emerald-100/60">
+              <p className="text-[11px] text-emerald-100/70">
                 Telegram bot va ilova orqali ro‘yxatdan o‘tgan maktabingiz o‘quvchilari
               </p>
             </div>
             <div className="flex flex-wrap items-center gap-2 shrink-0">
-              <div className="flex items-center p-0.5 rounded-xl bg-slate-100 dark:bg-[#040D0A] border border-slate-200 dark:border-emerald-500/20 text-[11px] font-semibold">
+              <div className="flex items-center p-0.5 rounded-xl eco-glass-subtle text-[11px] font-semibold">
                 <button
                   type="button"
                   onClick={() => setStudentSourceFilter('all')}
-                  className={`px-2.5 py-1.5 rounded-lg cursor-pointer transition-colors ${
+                  className={`min-h-[36px] px-2.5 py-1.5 rounded-lg cursor-pointer transition-colors ${
                     studentSourceFilter === 'all'
-                      ? 'bg-white dark:bg-[#061812] text-slate-900 dark:text-white shadow-sm'
-                      : 'text-slate-500'
+                      ? 'eco-btn-neon'
+                      : 'text-emerald-100/75 hover:text-white'
                   }`}
                 >
                   Barchasi
@@ -1496,30 +1498,30 @@ export const SchoolCaptainDashboardView: React.FC = () => {
                 <button
                   type="button"
                   onClick={() => setStudentSourceFilter('bot')}
-                  className={`px-2.5 py-1.5 rounded-lg cursor-pointer transition-colors ${
+                  className={`min-h-[36px] px-2.5 py-1.5 rounded-lg cursor-pointer transition-colors ${
                     studentSourceFilter === 'bot'
-                      ? 'bg-emerald-600 text-white shadow-sm'
-                      : 'text-slate-500'
+                      ? 'eco-btn-neon'
+                      : 'text-emerald-100/75 hover:text-white'
                   }`}
                 >
                   Bot ulangan
                 </button>
               </div>
               <div className="relative w-full sm:w-48">
-                <Search className="w-3.5 h-3.5 text-slate-400 absolute left-3 top-1/2 -translate-y-1/2" />
+                <Search className="w-3.5 h-3.5 text-emerald-300/70 absolute left-3 top-1/2 -translate-y-1/2" />
                 <input
                   type="text"
                   value={studentSearch}
                   onChange={e => setStudentSearch(e.target.value)}
                   placeholder="Ism, sinf yoki @username..."
-                  className="w-full pl-8 pr-3 py-2 rounded-xl bg-slate-50 dark:bg-[#040D0A] border border-slate-200 dark:border-emerald-500/20 text-xs outline-none focus:border-emerald-500"
+                  className="w-full pl-8 pr-3 py-2 rounded-xl eco-glass-input outline-none"
                 />
               </div>
             </div>
           </div>
 
           {filteredBotStudents.length === 0 ? (
-            <p className="text-xs text-slate-500 py-8 text-center">Maktab o‘quvchilari topilmadi.</p>
+            <p className="text-xs text-emerald-100/65 py-8 text-center">Maktab o‘quvchilari topilmadi.</p>
           ) : (
             <>
               {/* Mobile Cards */}
@@ -1527,20 +1529,20 @@ export const SchoolCaptainDashboardView: React.FC = () => {
                 {filteredBotStudents.map(st => (
                   <div
                     key={st.uid}
-                    className="p-3 rounded-xl bg-slate-50 dark:bg-[#040D0A] border border-slate-200 dark:border-emerald-500/20 flex items-center justify-between gap-2.5 text-xs"
+                    className="p-3 rounded-xl eco-glass-subtle border-emerald-500/20 flex items-center justify-between gap-2.5 text-xs"
                   >
                     <div className="min-w-0">
-                      <div className="font-bold text-slate-900 dark:text-white truncate">{st.fullName}</div>
-                      <div className="text-[11px] text-slate-500 truncate">
+                      <div className="font-bold text-white truncate">{st.fullName}</div>
+                      <div className="text-[11px] text-emerald-100/65 truncate">
                         {st.grade || "O'quvchi"} ·{' '}
-                        <span className="font-mono text-sky-500">{st.telegramUsername || '—'}</span>
+                        <span className="font-mono text-sky-300">{st.telegramUsername || '—'}</span>
                       </div>
                     </div>
                     <div className="text-right shrink-0">
-                      <div className="font-mono tabular-nums font-bold text-emerald-500">
+                      <div className="font-mono tabular-nums font-bold text-[#00F5A0]">
                         {(st.ecoCoins || 0).toLocaleString()} ECO
                       </div>
-                      <div className={`text-[10px] font-semibold ${st.telegramLinked ? 'text-emerald-500' : 'text-slate-400'}`}>
+                      <div className={`text-[10px] font-semibold ${st.telegramLinked ? 'text-[#00F5A0]' : 'text-emerald-100/55'}`}>
                         {st.telegramLinked ? 'Bot ulangan' : 'Web'}
                       </div>
                     </div>
@@ -1551,7 +1553,7 @@ export const SchoolCaptainDashboardView: React.FC = () => {
               {/* Desktop Table */}
               <div className="hidden md:block overflow-x-auto max-h-[360px] overflow-y-auto">
                 <table className="w-full text-left text-xs">
-                  <thead className="border-b border-slate-200 dark:border-emerald-500/20 text-slate-500 sticky top-0 bg-white dark:bg-[#061812]">
+                  <thead className="border-b border-emerald-500/20 text-emerald-100/75 sticky top-0 bg-[#041B12]/95 backdrop-blur-md">
                     <tr>
                       <th className="py-2 pr-3">O‘quvchi</th>
                       <th className="py-2 px-3">Telegram / Aloqa</th>
@@ -1559,25 +1561,25 @@ export const SchoolCaptainDashboardView: React.FC = () => {
                       <th className="py-2 pl-3 text-right">EcoCoin</th>
                     </tr>
                   </thead>
-                  <tbody className="divide-y divide-slate-100 dark:divide-emerald-500/15">
+                  <tbody className="divide-y divide-emerald-500/15">
                     {filteredBotStudents.map(st => (
                       <tr key={st.uid}>
                         <td className="py-2.5 pr-3">
-                          <div className="font-bold text-slate-900 dark:text-white">{st.fullName}</div>
-                          <div className="text-[11px] text-slate-500">
+                          <div className="font-bold text-white">{st.fullName}</div>
+                          <div className="text-[11px] text-emerald-100/65">
                             {st.grade || "O'quvchi"} · {st.badge || 'Eko-Qahramon'}
                           </div>
                         </td>
                         <td className="py-2.5 px-3 text-[11px] font-mono">
-                          <div className="text-sky-500">{st.telegramUsername || '—'}</div>
-                          <div className="text-slate-400">{st.phoneNumber || ''}</div>
+                          <div className="text-sky-300">{st.telegramUsername || '—'}</div>
+                          <div className="text-emerald-100/60">{st.phoneNumber || ''}</div>
                         </td>
                         <td className="py-2.5 px-3 text-[11px] font-semibold">
-                          <span className={st.telegramLinked ? 'text-emerald-500' : 'text-slate-400'}>
+                          <span className={st.telegramLinked ? 'text-[#00F5A0]' : 'text-emerald-100/60'}>
                             {st.telegramLinked ? 'Bot ulangan' : 'Web hisob'}
                           </span>
                         </td>
-                        <td className="py-2.5 pl-3 text-right font-mono tabular-nums font-bold text-emerald-500">
+                        <td className="py-2.5 pl-3 text-right font-mono tabular-nums font-bold text-[#00F5A0]">
                           {(st.ecoCoins || 0).toLocaleString()} ECO
                         </td>
                       </tr>
@@ -1589,14 +1591,14 @@ export const SchoolCaptainDashboardView: React.FC = () => {
           )}
         </div>
 
-        <div className="lg:col-span-5 p-4 sm:p-5 rounded-2xl bg-white dark:bg-[#061812] border border-slate-200 dark:border-emerald-500/20 space-y-3.5">
+        <div className="lg:col-span-5 p-4 sm:p-5 rounded-2xl eco-glass-card space-y-3.5">
           <div className="flex flex-wrap items-center justify-between gap-2">
             <div>
-              <h3 className="text-sm sm:text-base font-extrabold text-slate-900 dark:text-white flex items-center gap-2">
-                <Award className="w-4 h-4 text-amber-500" />
+              <h3 className="text-sm sm:text-base font-extrabold text-white flex items-center gap-2">
+                <Award className="w-4 h-4 text-amber-300" />
                 <span>Maktab Eko-Elchilari ({rosterAmbassadors.length || schoolAmbassadors.length})</span>
               </h3>
-              <p className="text-[11px] text-slate-500 dark:text-emerald-100/60">
+              <p className="text-[11px] text-emerald-100/70">
                 Xabarlar @Ecoheros_bot nomidan Eko-Elchining Telegramiga boradi
               </p>
             </div>
@@ -1611,9 +1613,9 @@ export const SchoolCaptainDashboardView: React.FC = () => {
           </div>
 
           {(rosterAmbassadors.length === 0 && schoolAmbassadors.length === 0) ? (
-            <p className="text-xs text-slate-500 py-6 text-center">Maktabingizda tasdiqlangan Eko-Elchi hali yo‘q.</p>
+            <p className="text-xs text-emerald-100/65 py-6 text-center">Maktabingizda tasdiqlangan Eko-Elchi hali yo‘q.</p>
           ) : (
-            <div className="divide-y divide-slate-100 dark:divide-emerald-500/15 max-h-[360px] overflow-y-auto pr-1">
+            <div className="divide-y divide-emerald-500/15 max-h-[360px] overflow-y-auto pr-1">
               {(rosterAmbassadors.length > 0
                 ? rosterAmbassadors
                 : schoolAmbassadors.map(a => ({
@@ -1636,10 +1638,10 @@ export const SchoolCaptainDashboardView: React.FC = () => {
               ).map(amb => (
                 <div key={amb.uid || amb.id} className="py-3 flex items-center justify-between gap-3 text-xs">
                   <div className="min-w-0">
-                    <div className="font-bold text-slate-900 dark:text-white truncate">{amb.fullName}</div>
-                    <div className="text-[11px] text-slate-500 truncate">
+                    <div className="font-bold text-white truncate">{amb.fullName}</div>
+                    <div className="text-[11px] text-emerald-100/65 truncate">
                       {amb.grade ? `${amb.grade} · ` : ''}
-                      {amb.telegramUsername ? <span className="font-mono text-sky-500">{amb.telegramUsername}</span> : null}
+                      {amb.telegramUsername ? <span className="font-mono text-sky-300">{amb.telegramUsername}</span> : null}
                       {amb.phone ? ` · ${amb.phone}` : ''}
                     </div>
                     <div className="text-[11px] text-emerald-500 font-mono tabular-nums">

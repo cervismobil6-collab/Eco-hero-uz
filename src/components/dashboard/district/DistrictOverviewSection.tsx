@@ -108,13 +108,13 @@ export const DistrictOverviewSection: React.FC<DistrictOverviewSectionProps> = (
   return (
     <div className="space-y-4">
       {/* Compact Header Strip */}
-      <div className="p-4 sm:p-5 rounded-2xl bg-gradient-to-br from-[#072419] via-[#051811] to-[#040D0A] border border-emerald-500/30 text-white flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+      <div className="p-4 sm:p-5 rounded-2xl eco-glass-panel text-white flex flex-col sm:flex-row sm:items-center justify-between gap-3">
         <div className="space-y-1 min-w-0">
-          <div className="text-[11px] font-bold uppercase tracking-wider text-emerald-400">
+          <div className="text-[11px] font-bold uppercase tracking-wider text-[#00F5A0]">
             Tuman Boshqaruv Markazi · {region}
           </div>
-          <h2 className="text-lg sm:text-xl font-black tracking-tight truncate">{district}</h2>
-          <p className="text-xs text-slate-300">
+          <h2 className="text-lg sm:text-xl font-black tracking-tight text-white truncate">{district}</h2>
+          <p className="text-xs text-emerald-100/75">
             Maktablar, kadrlar, ekologik hisobotlar va reytinglar yagona tizimda.
           </p>
         </div>
@@ -124,7 +124,7 @@ export const DistrictOverviewSection: React.FC<DistrictOverviewSectionProps> = (
             <button
               type="button"
               onClick={() => onNavigate('district_ratings')}
-              className="px-3.5 py-2 min-h-[40px] rounded-xl bg-amber-500/15 border border-amber-500/35 text-amber-300 text-xs font-bold flex items-center gap-1.5 hover:bg-amber-500/25 transition-colors cursor-pointer tabular-nums"
+              className="px-3.5 py-2 min-h-[44px] rounded-xl bg-amber-500/15 border border-amber-500/35 text-amber-300 text-xs font-bold flex items-center gap-1.5 hover:bg-amber-500/25 transition-colors cursor-pointer tabular-nums"
             >
               <Trophy className="w-3.5 h-3.5 text-amber-400" />
               <span>Tumanlar reytingi: #{myGrowth.rank}</span>
@@ -133,7 +133,7 @@ export const DistrictOverviewSection: React.FC<DistrictOverviewSectionProps> = (
           <button
             type="button"
             onClick={() => onNavigate('district_announcements')}
-            className="px-4 py-2 min-h-[40px] rounded-xl bg-gradient-to-r from-[#00F5A0] to-[#10B981] text-[#04110B] border-b-[3px] border-emerald-700 text-xs font-black flex items-center gap-1.5 cursor-pointer"
+            className="px-4 py-2 min-h-[44px] rounded-xl eco-btn-neon text-xs flex items-center gap-1.5 cursor-pointer"
           >
             <Sparkles className="w-3.5 h-3.5" />
             <span>E'lon yuborish</span>
@@ -149,7 +149,7 @@ export const DistrictOverviewSection: React.FC<DistrictOverviewSectionProps> = (
               key={item.id}
               type="button"
               onClick={() => onNavigate(item.section)}
-              className={`p-3.5 rounded-2xl border text-left transition-all flex items-start justify-between gap-2.5 cursor-pointer ${
+              className={`p-3.5 rounded-2xl border text-left transition-all flex items-start justify-between gap-2.5 cursor-pointer min-h-[44px] ${
                 item.tone === 'rose'
                   ? 'bg-rose-500/10 border-rose-500/35 hover:bg-rose-500/15'
                   : item.tone === 'amber'
@@ -158,21 +158,21 @@ export const DistrictOverviewSection: React.FC<DistrictOverviewSectionProps> = (
               }`}
             >
               <div className="space-y-0.5 min-w-0">
-                <div className="flex items-center gap-1.5 text-xs font-black text-slate-900 dark:text-white">
+                <div className="flex items-center gap-1.5 text-xs font-black text-white">
                   <AlertTriangle
                     className={`w-3.5 h-3.5 shrink-0 ${
                       item.tone === 'rose'
-                        ? 'text-rose-500'
+                        ? 'text-rose-400'
                         : item.tone === 'amber'
-                        ? 'text-amber-500'
-                        : 'text-sky-500'
+                        ? 'text-amber-400'
+                        : 'text-sky-400'
                     }`}
                   />
                   <span className="truncate">{item.title}</span>
                 </div>
-                <p className="text-[11px] text-slate-600 dark:text-slate-300 line-clamp-2">{item.desc}</p>
+                <p className="text-[11px] text-emerald-100/80 line-clamp-2">{item.desc}</p>
               </div>
-              <ArrowRight className="w-4 h-4 text-slate-400 shrink-0 mt-0.5" />
+              <ArrowRight className="w-4 h-4 text-emerald-100/70 shrink-0 mt-0.5" />
             </button>
           ))}
         </div>
@@ -180,8 +180,8 @@ export const DistrictOverviewSection: React.FC<DistrictOverviewSectionProps> = (
 
       {/* Compact KPI Grid (4 primary cards + 4 quick-jump mini tiles) */}
       <div className="grid grid-cols-2 lg:grid-cols-4 gap-2.5">
-        <div className="p-3.5 rounded-2xl bg-white dark:bg-[#061812] border border-slate-200 dark:border-emerald-500/20 space-y-1">
-          <div className="flex items-center justify-between text-[11px] font-semibold text-slate-500 dark:text-slate-400">
+        <div className="p-3.5 rounded-2xl eco-glass-card space-y-1">
+          <div className="flex items-center justify-between text-[11px] font-semibold text-emerald-100/75">
             <span>Jami EcoCoin</span>
             <Trophy className="w-3.5 h-3.5 text-amber-400" />
           </div>
@@ -193,12 +193,12 @@ export const DistrictOverviewSection: React.FC<DistrictOverviewSectionProps> = (
           </div>
         </div>
 
-        <div className="p-3.5 rounded-2xl bg-white dark:bg-[#061812] border border-slate-200 dark:border-emerald-500/20 space-y-1">
-          <div className="flex items-center justify-between text-[11px] font-semibold text-slate-500 dark:text-slate-400">
+        <div className="p-3.5 rounded-2xl eco-glass-card space-y-1">
+          <div className="flex items-center justify-between text-[11px] font-semibold text-emerald-100/75">
             <span>Hal etilgan muammo</span>
             <CheckCircle2 className="w-3.5 h-3.5 text-emerald-500" />
           </div>
-          <div className="text-xl font-black font-mono tabular-nums text-slate-900 dark:text-white">
+          <div className="text-xl font-black font-mono tabular-nums text-white">
             {resolvedReports.length}{' '}
             <span className="text-xs font-semibold text-slate-400">/ {reports.length}</span>
           </div>
@@ -207,8 +207,8 @@ export const DistrictOverviewSection: React.FC<DistrictOverviewSectionProps> = (
           </div>
         </div>
 
-        <div className="p-3.5 rounded-2xl bg-white dark:bg-[#061812] border border-slate-200 dark:border-emerald-500/20 space-y-1">
-          <div className="flex items-center justify-between text-[11px] font-semibold text-slate-500 dark:text-slate-400">
+        <div className="p-3.5 rounded-2xl eco-glass-card space-y-1">
+          <div className="flex items-center justify-between text-[11px] font-semibold text-emerald-100/75">
             <span>Arizalar navbati</span>
             <Inbox className="w-3.5 h-3.5 text-amber-400" />
           </div>
@@ -220,12 +220,12 @@ export const DistrictOverviewSection: React.FC<DistrictOverviewSectionProps> = (
           </div>
         </div>
 
-        <div className="p-3.5 rounded-2xl bg-white dark:bg-[#061812] border border-slate-200 dark:border-emerald-500/20 space-y-1">
-          <div className="flex items-center justify-between text-[11px] font-semibold text-slate-500 dark:text-slate-400">
+        <div className="p-3.5 rounded-2xl eco-glass-card space-y-1">
+          <div className="flex items-center justify-between text-[11px] font-semibold text-emerald-100/75">
             <span>Oy yakunigacha</span>
             <Clock className="w-3.5 h-3.5 text-sky-400" />
           </div>
-          <div className="text-xl font-black font-mono tabular-nums text-slate-900 dark:text-white">
+          <div className="text-xl font-black font-mono tabular-nums text-white">
             {districtDetails?.daysRemainingInMonth ?? 0} kun
           </div>
           <div className="text-[10px] text-slate-400 truncate">
@@ -241,13 +241,13 @@ export const DistrictOverviewSection: React.FC<DistrictOverviewSectionProps> = (
             key={card.id}
             type="button"
             onClick={() => onNavigate(card.id)}
-            className="p-3.5 rounded-2xl bg-white dark:bg-[#061812] border border-slate-200 dark:border-emerald-500/20 hover:border-emerald-400/60 transition-all text-left flex items-center justify-between gap-2 cursor-pointer min-h-[64px]"
+            className="p-3.5 rounded-2xl eco-glass-card hover:border-emerald-400/60 transition-all text-left flex items-center justify-between gap-2 cursor-pointer min-h-[64px]"
           >
             <div>
-              <div className="text-[11px] font-bold text-slate-500 dark:text-slate-400">{card.label}</div>
-              <div className="text-lg font-black font-mono tabular-nums text-slate-900 dark:text-white">{card.count}</div>
+              <div className="text-[11px] font-bold text-emerald-100/75">{card.label}</div>
+              <div className="text-lg font-black font-mono tabular-nums text-white">{card.count}</div>
             </div>
-            <div className="w-9 h-9 rounded-xl bg-slate-100 dark:bg-[#040D0A] border border-slate-200 dark:border-emerald-500/20 flex items-center justify-center shrink-0">
+            <div className="w-9 h-9 rounded-xl eco-glass-subtle flex items-center justify-center shrink-0">
               <card.icon className={`w-4 h-4 ${card.accent}`} />
             </div>
           </button>
@@ -257,7 +257,7 @@ export const DistrictOverviewSection: React.FC<DistrictOverviewSectionProps> = (
       {/* Unread Notifications + Recent District Audit Activity */}
       <div className="grid grid-cols-1 lg:grid-cols-2 gap-4">
         {/* Notifications */}
-        <div className="p-4 rounded-2xl bg-white dark:bg-[#061812] border border-slate-200 dark:border-emerald-500/20 space-y-3">
+        <div className="p-4 rounded-2xl eco-glass-card space-y-3">
           <div className="flex items-center justify-between gap-2">
             <div className="flex items-center gap-2">
               <Bell className="w-4 h-4 text-emerald-400" />
@@ -288,17 +288,17 @@ export const DistrictOverviewSection: React.FC<DistrictOverviewSectionProps> = (
                   onClick={() => !n.read && onMarkNotificationRead(n.id)}
                   className={`p-3 rounded-xl border text-xs transition-colors cursor-pointer ${
                     n.read
-                      ? 'bg-slate-50 dark:bg-[#040D0A] border-slate-200/70 dark:border-emerald-500/10 opacity-75'
+                      ? 'eco-glass-subtle opacity-80'
                       : 'bg-emerald-500/10 border-emerald-500/35'
                   }`}
                 >
                   <div className="flex items-center justify-between gap-2">
-                    <span className="font-bold text-slate-900 dark:text-white truncate">{n.title}</span>
+                    <span className="font-bold text-white truncate">{n.title}</span>
                     <span className="text-[10px] text-slate-400 shrink-0 tabular-nums">
                       {new Date(n.createdAt).toLocaleDateString('uz-UZ')}
                     </span>
                   </div>
-                  <p className="text-[11px] text-slate-600 dark:text-slate-300 mt-0.5 line-clamp-2">{n.message}</p>
+                  <p className="text-[11px] text-emerald-100/80 mt-0.5 line-clamp-2">{n.message}</p>
                 </div>
               ))}
             </div>
@@ -306,7 +306,7 @@ export const DistrictOverviewSection: React.FC<DistrictOverviewSectionProps> = (
         </div>
 
         {/* Recent Activity Feed */}
-        <div className="p-4 rounded-2xl bg-white dark:bg-[#061812] border border-slate-200 dark:border-emerald-500/20 space-y-3">
+        <div className="p-4 rounded-2xl eco-glass-card space-y-3">
           <div className="flex items-center justify-between gap-2">
             <div className="flex items-center gap-2">
               <FileWarning className="w-4 h-4 text-sky-400" />
@@ -327,10 +327,10 @@ export const DistrictOverviewSection: React.FC<DistrictOverviewSectionProps> = (
               {auditLogs.slice(0, 6).map((log, idx) => (
                 <div
                   key={log.id || idx}
-                  className="p-2.5 rounded-xl bg-slate-50 dark:bg-[#040D0A] border border-slate-200/70 dark:border-emerald-500/15 flex items-center justify-between gap-2 text-xs"
+                  className="p-2.5 rounded-xl eco-glass-subtle flex items-center justify-between gap-2 text-xs"
                 >
                   <div className="min-w-0">
-                    <div className="font-bold text-slate-900 dark:text-white truncate">{log.action}</div>
+                    <div className="font-bold text-white truncate">{log.action}</div>
                     <div className="text-[11px] text-slate-500 truncate">
                       {log.actorName} · {log.targetCollection}
                     </div>

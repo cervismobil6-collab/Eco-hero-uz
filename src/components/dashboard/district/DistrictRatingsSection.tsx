@@ -34,7 +34,7 @@ export const DistrictRatingsSection: React.FC<DistrictRatingsSectionProps> = ({
   return (
     <div className="space-y-4">
       {/* Sub-view switcher inside unified ratings section */}
-      <div className="p-3 rounded-2xl bg-white dark:bg-[#061812] border border-slate-200 dark:border-emerald-500/20 flex flex-wrap gap-2">
+      <div className="p-3 rounded-2xl eco-glass-card flex flex-wrap gap-2">
         {[
           { id: 'championship', label: 'Chempionat & Sardor Taqdirlash', icon: Crown },
           { id: 'schools', label: 'Maktablar TOP-3 & Reyting', icon: SchoolIcon },
@@ -46,10 +46,10 @@ export const DistrictRatingsSection: React.FC<DistrictRatingsSectionProps> = ({
             key={t.id}
             type="button"
             onClick={() => setSubTab(t.id as any)}
-            className={`px-3.5 py-2 min-h-[40px] rounded-xl text-xs font-black flex items-center gap-1.5 cursor-pointer transition-all ${
+            className={`px-3.5 py-2 min-h-[44px] rounded-xl text-xs font-black flex items-center gap-1.5 cursor-pointer transition-all ${
               subTab === t.id
-                ? 'bg-gradient-to-r from-[#00F5A0] to-[#10B981] text-[#04110B] border-b-[3px] border-emerald-700'
-                : 'bg-slate-50 dark:bg-[#040D0A] border border-slate-200 dark:border-emerald-500/20 text-slate-600 dark:text-slate-300'
+                ? 'eco-btn-neon'
+                : 'eco-glass-subtle text-emerald-100/80 hover:text-white'
             }`}
           >
             <t.icon className="w-3.5 h-3.5" />
@@ -75,47 +75,47 @@ export const DistrictRatingsSection: React.FC<DistrictRatingsSectionProps> = ({
               {top3Schools.map((s, idx) => (
                 <div
                   key={s.id}
-                  className={`p-4 rounded-2xl border space-y-2 ${
+                  className={`p-4 rounded-2xl eco-glass-card space-y-2 ${
                     idx === 0
-                      ? 'bg-amber-500/10 border-amber-500/45'
+                      ? 'bg-amber-500/15 !border-amber-500/45'
                       : idx === 1
-                      ? 'bg-slate-100 dark:bg-slate-800/30 border-slate-300 dark:border-slate-600'
-                      : 'bg-orange-500/10 border-orange-500/35'
+                      ? 'bg-slate-400/10 !border-slate-300/35'
+                      : 'bg-orange-500/15 !border-orange-500/40'
                   }`}
                 >
                   <div className="flex items-center justify-between">
-                    <span className="px-2.5 py-0.5 rounded-lg bg-black/10 dark:bg-white/10 font-mono text-xs font-black">
+                    <span className="px-2.5 py-0.5 rounded-lg bg-white/10 font-mono text-xs font-black text-white tabular-nums">
                       #{s.rank} O‘RIN
                     </span>
-                    <Crown className={`w-4 h-4 ${idx === 0 ? 'text-amber-400' : idx === 1 ? 'text-slate-400' : 'text-orange-400'}`} />
+                    <Crown className={`w-4 h-4 ${idx === 0 ? 'text-amber-400' : idx === 1 ? 'text-slate-300' : 'text-orange-400'}`} />
                   </div>
-                  <div className="text-sm font-black text-slate-900 dark:text-white truncate">{s.name}</div>
-                  <div className="text-[11px] text-slate-500 truncate">
+                  <div className="text-sm font-black text-white truncate">{s.name}</div>
+                  <div className="text-[11px] text-emerald-100/70 truncate">
                     Sardor: {s.captainName || s.ambassadorName || '—'}
                   </div>
-                  <div className="flex items-center justify-between pt-2 border-t border-black/10 dark:border-white/10 text-xs font-mono tabular-nums">
+                  <div className="flex items-center justify-between pt-2 border-t border-white/10 text-xs font-mono tabular-nums text-emerald-100/85">
                     <span>{s.registeredStudentsCount} o‘quvchi</span>
-                    <span className="font-black text-emerald-500">{s.realScore.toLocaleString()} ball</span>
+                    <span className="font-black text-[#00F5A0]">{s.realScore.toLocaleString()} ball</span>
                   </div>
                 </div>
               ))}
             </div>
           )}
 
-          <div className="p-4 rounded-2xl bg-white dark:bg-[#061812] border border-slate-200 dark:border-emerald-500/20 space-y-3">
+          <div className="p-4 rounded-2xl eco-glass-card space-y-3">
             <div className="flex items-center justify-between">
-              <h3 className="text-sm font-black">Tumandagi barcha maktablar reytingi ({schoolRatings.length})</h3>
-              <span className="text-xs font-mono text-emerald-500 tabular-nums">{districtDetails?.periodLabel || ''}</span>
+              <h3 className="text-sm font-black text-white">Tumandagi barcha maktablar reytingi ({schoolRatings.length})</h3>
+              <span className="text-xs font-mono text-[#00F5A0] tabular-nums">{districtDetails?.periodLabel || ''}</span>
             </div>
 
             {detailsLoading && schoolRatings.length === 0 ? (
-              <div className="py-8 text-center text-xs text-slate-400">Reyting yuklanmoqda...</div>
+              <div className="py-8 text-center text-xs text-emerald-100/60">Reyting yuklanmoqda...</div>
             ) : schoolRatings.length === 0 ? (
-              <div className="py-8 text-center text-xs text-slate-400">Maktablar reytingi topilmadi.</div>
+              <div className="py-8 text-center text-xs text-emerald-100/60">Maktablar reytingi topilmadi.</div>
             ) : (
               <div className="overflow-x-auto">
-                <table className="w-full text-left text-xs">
-                  <thead className="bg-slate-50 dark:bg-[#040D0A] text-[10px] font-black uppercase text-slate-400">
+                <table className="w-full text-left text-xs text-emerald-100/85">
+                  <thead className="sticky top-0 bg-[#041B12]/95 backdrop-blur-md text-[10px] font-black uppercase text-emerald-100/75 border-b border-emerald-500/20">
                     <tr>
                       <th className="px-3 py-2.5">#</th>
                       <th className="px-3 py-2.5">Maktab</th>
@@ -125,18 +125,18 @@ export const DistrictRatingsSection: React.FC<DistrictRatingsSectionProps> = ({
                       <th className="px-3 py-2.5 text-right">Ball</th>
                     </tr>
                   </thead>
-                  <tbody className="divide-y divide-slate-100 dark:divide-emerald-500/15">
+                  <tbody className="divide-y divide-emerald-500/15">
                     {schoolRatings.map(s => (
                       <tr key={s.id} className={s.isTop3 ? 'bg-amber-500/5' : ''}>
-                        <td className="px-3 py-2.5 font-mono font-black tabular-nums">#{s.rank}</td>
+                        <td className="px-3 py-2.5 font-mono font-black tabular-nums text-white">#{s.rank}</td>
                         <td className="px-3 py-2.5">
-                          <div className="font-bold text-slate-900 dark:text-white">{s.name}</div>
-                          <div className="text-[11px] text-slate-400">Sardor: {s.captainName || '—'}</div>
+                          <div className="font-bold text-white">{s.name}</div>
+                          <div className="text-[11px] text-emerald-100/60">Sardor: {s.captainName || '—'}</div>
                         </td>
                         <td className="px-3 py-2.5 text-right font-mono tabular-nums">{s.registeredStudentsCount}</td>
                         <td className="px-3 py-2.5 text-right font-mono tabular-nums">{s.resolvedReportsCount}</td>
                         <td className="px-3 py-2.5 text-right font-mono tabular-nums">{s.totalCoins.toLocaleString()}</td>
-                        <td className="px-3 py-2.5 text-right font-mono font-black text-emerald-500 tabular-nums">
+                        <td className="px-3 py-2.5 text-right font-mono font-black text-[#00F5A0] tabular-nums">
                           {s.realScore.toLocaleString()}
                         </td>
                       </tr>
@@ -151,41 +151,41 @@ export const DistrictRatingsSection: React.FC<DistrictRatingsSectionProps> = ({
 
       {/* 2. Exclusive District Coordinators TOP-3 User-Growth Race */}
       {subTab === 'growth_race' && (
-        <div className="p-4 rounded-2xl bg-white dark:bg-[#061812] border border-amber-500/40 space-y-4 text-xs">
+        <div className="p-4 rounded-2xl eco-glass-card !border-amber-500/40 space-y-4 text-xs">
           <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
             <div className="space-y-1">
-              <div className="flex items-center gap-1.5 text-[11px] font-bold text-amber-500">
+              <div className="flex items-center gap-1.5 text-[11px] font-bold text-amber-400">
                 <Lock className="w-3.5 h-3.5" />
                 <span>Tuman Koordinatorlari maxsus musobaqasi</span>
               </div>
-              <h3 className="text-base font-black text-slate-900 dark:text-white">
+              <h3 className="text-base font-black text-white">
                 Eng ko‘p foydalanuvchi yig‘gan TOP-3 Tuman poygasi
               </h3>
-              <p className="text-slate-500 dark:text-slate-400">
+              <p className="text-emerald-100/70">
                 {userGrowth?.prizeNote || 'Platforma va Telegram botga eng ko‘p foydalanuvchi jalb qilgan TOP-3 tuman taqdirlanadi.'}
               </p>
             </div>
             {userGrowth?.myDistrictRank && (
-              <div className="px-4 py-2.5 rounded-xl bg-amber-500/10 border border-amber-500/35 shrink-0">
-                <div className="text-[11px] text-slate-400">Sizning o‘rningiz</div>
-                <div className="font-mono font-black text-lg text-amber-500 tabular-nums">
+              <div className="px-4 py-2.5 rounded-xl bg-amber-500/15 border border-amber-500/35 shrink-0">
+                <div className="text-[11px] text-emerald-100/70">Sizning o‘rningiz</div>
+                <div className="font-mono font-black text-lg text-amber-400 tabular-nums">
                   #{userGrowth.myDistrictRank.rank} / {userGrowth.totalDistricts} ·{' '}
-                  <span className="text-emerald-500">{userGrowth.myDistrictRank.totalJoinedUsers.toLocaleString()}</span>
+                  <span className="text-[#00F5A0]">{userGrowth.myDistrictRank.totalJoinedUsers.toLocaleString()}</span>
                 </div>
               </div>
             )}
           </div>
 
           {userGrowthForbidden ? (
-            <div className="p-4 rounded-xl bg-rose-500/10 border border-rose-500/25 text-rose-500">
+            <div className="p-4 rounded-xl bg-rose-500/15 border border-rose-500/30 text-rose-300">
               Ushbu reyting faqat Tuman Koordinatorlari va Super Admin uchun ko‘rinadi.
             </div>
           ) : !userGrowth || userGrowth.items.length === 0 ? (
-            <div className="py-8 text-center text-slate-400">Ma'lumotlar yuklanmoqda...</div>
+            <div className="py-8 text-center text-emerald-100/60">Ma'lumotlar yuklanmoqda...</div>
           ) : (
             <div className="overflow-x-auto">
-              <table className="w-full text-left">
-                <thead className="bg-slate-50 dark:bg-[#040D0A] text-[10px] font-black uppercase text-slate-400">
+              <table className="w-full text-left text-emerald-100/85">
+                <thead className="sticky top-0 bg-[#041B12]/95 backdrop-blur-md text-[10px] font-black uppercase text-emerald-100/75 border-b border-emerald-500/20">
                   <tr>
                     <th className="px-3 py-2.5">O‘rin</th>
                     <th className="px-3 py-2.5">Tuman / Koordinator</th>
@@ -195,25 +195,25 @@ export const DistrictRatingsSection: React.FC<DistrictRatingsSectionProps> = ({
                     <th className="px-3 py-2.5 text-right">Jami</th>
                   </tr>
                 </thead>
-                <tbody className="divide-y divide-slate-100 dark:divide-emerald-500/15">
+                <tbody className="divide-y divide-emerald-500/15">
                   {userGrowth.items.map(row => (
                     <tr
                       key={row.id}
-                      className={row.isMyDistrict ? 'bg-emerald-500/10 font-bold' : row.isTop3 ? 'bg-amber-500/5' : ''}
+                      className={row.isMyDistrict ? 'bg-emerald-500/15 font-bold' : row.isTop3 ? 'bg-amber-500/5' : ''}
                     >
                       <td className="px-3 py-2.5 font-mono font-black tabular-nums">
-                        <span className={row.isTop3 ? 'text-amber-500' : 'text-slate-400'}>#{row.rank}</span>
+                        <span className={row.isTop3 ? 'text-amber-400' : 'text-emerald-100/65'}>#{row.rank}</span>
                       </td>
                       <td className="px-3 py-2.5">
-                        <div className="font-bold text-slate-900 dark:text-white">
-                          {row.district} {row.isMyDistrict && <span className="text-emerald-500">(Sizning tuman)</span>}
+                        <div className="font-bold text-white">
+                          {row.district} {row.isMyDistrict && <span className="text-[#00F5A0]">(Sizning tuman)</span>}
                         </div>
-                        <div className="text-[11px] text-slate-400">{row.region} · {row.coordinatorName}</div>
+                        <div className="text-[11px] text-emerald-100/60">{row.region} · {row.coordinatorName}</div>
                       </td>
                       <td className="px-3 py-2.5 text-right font-mono tabular-nums">{row.schoolsCount}</td>
                       <td className="px-3 py-2.5 text-right font-mono tabular-nums">{row.totalSchoolStudents.toLocaleString()}</td>
-                      <td className="px-3 py-2.5 text-right font-mono tabular-nums text-sky-500">{row.botUsersCount.toLocaleString()}</td>
-                      <td className="px-3 py-2.5 text-right font-mono font-black text-emerald-500 tabular-nums">
+                      <td className="px-3 py-2.5 text-right font-mono tabular-nums text-sky-400">{row.botUsersCount.toLocaleString()}</td>
+                      <td className="px-3 py-2.5 text-right font-mono font-black text-[#00F5A0] tabular-nums">
                         {row.totalJoinedUsers.toLocaleString()}
                       </td>
                     </tr>
@@ -232,18 +232,18 @@ export const DistrictRatingsSection: React.FC<DistrictRatingsSectionProps> = ({
 
       {/* 4. District Coordinators Leaderboard */}
       {subTab === 'coordinators' && (
-        <div className="p-4 rounded-2xl bg-white dark:bg-[#061812] border border-slate-200 dark:border-emerald-500/20 space-y-3 text-xs">
-          <h3 className="text-sm font-black">Tuman Koordinatorlari reytingi</h3>
+        <div className="p-4 rounded-2xl eco-glass-card space-y-3 text-xs">
+          <h3 className="text-sm font-black text-white">Tuman Koordinatorlari reytingi</h3>
           {lbLoading && leaders.length === 0 ? (
-            <div className="py-8 text-center text-slate-400">Yuklanmoqda...</div>
+            <div className="py-8 text-center text-emerald-100/60">Yuklanmoqda...</div>
           ) : lbForbidden ? (
-            <div className="p-4 rounded-xl bg-rose-500/10 text-rose-500">Ruxsat cheklangan.</div>
+            <div className="p-4 rounded-xl bg-rose-500/15 border border-rose-500/30 text-rose-300">Ruxsat cheklangan.</div>
           ) : leaders.length === 0 ? (
-            <div className="py-8 text-center text-slate-400">Ma'lumotlar topilmadi.</div>
+            <div className="py-8 text-center text-emerald-100/60">Ma'lumotlar topilmadi.</div>
           ) : (
             <div className="overflow-x-auto">
-              <table className="w-full text-left">
-                <thead className="bg-slate-50 dark:bg-[#040D0A] text-[10px] font-black uppercase text-slate-400">
+              <table className="w-full text-left text-emerald-100/85">
+                <thead className="sticky top-0 bg-[#041B12]/95 backdrop-blur-md text-[10px] font-black uppercase text-emerald-100/75 border-b border-emerald-500/20">
                   <tr>
                     <th className="px-3 py-2.5">#</th>
                     <th className="px-3 py-2.5">Koordinator / Tuman</th>
@@ -251,16 +251,16 @@ export const DistrictRatingsSection: React.FC<DistrictRatingsSectionProps> = ({
                     <th className="px-3 py-2.5 text-right">Ball</th>
                   </tr>
                 </thead>
-                <tbody className="divide-y divide-slate-100 dark:divide-emerald-500/15">
+                <tbody className="divide-y divide-emerald-500/15">
                   {leaders.map((row: any, i: number) => (
                     <tr key={row.id || i}>
-                      <td className="px-3 py-2.5 font-mono font-black tabular-nums">#{row.rank || i + 1}</td>
+                      <td className="px-3 py-2.5 font-mono font-black tabular-nums text-white">#{row.rank || i + 1}</td>
                       <td className="px-3 py-2.5">
-                        <div className="font-bold text-slate-900 dark:text-white">{row.fullName || row.name}</div>
-                        <div className="text-[11px] text-slate-400">{row.region} · {row.district}</div>
+                        <div className="font-bold text-white">{row.fullName || row.name}</div>
+                        <div className="text-[11px] text-emerald-100/60">{row.region} · {row.district}</div>
                       </td>
                       <td className="px-3 py-2.5 text-right font-mono tabular-nums">{row.schoolsCount || 0}</td>
-                      <td className="px-3 py-2.5 text-right font-mono font-black text-emerald-500 tabular-nums">
+                      <td className="px-3 py-2.5 text-right font-mono font-black text-[#00F5A0] tabular-nums">
                         {(row.score || row.points || 0).toLocaleString()}
                       </td>
                     </tr>

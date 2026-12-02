@@ -90,61 +90,61 @@ export const DistrictSettingsSection: React.FC<DistrictSettingsSectionProps> = (
         {/* Profile Form */}
         <form
           onSubmit={handleSaveProfile}
-          className="p-4 rounded-2xl bg-white dark:bg-[#061812] border border-slate-200 dark:border-emerald-500/20 space-y-3"
+          className="p-4 rounded-2xl eco-glass-card space-y-3"
         >
           <div className="flex items-center justify-between">
             <div className="flex items-center gap-2">
-              <User className="w-4 h-4 text-emerald-400" />
-              <h3 className="text-sm font-black">Koordinator profili</h3>
+              <User className="w-4 h-4 text-[#00F5A0]" />
+              <h3 className="text-sm font-black text-white">Koordinator profili</h3>
             </div>
             <button
               type="button"
               onClick={toggleTheme}
-              className="px-3 py-1.5 min-h-[34px] rounded-xl bg-slate-100 dark:bg-[#040D0A] border border-slate-200 dark:border-emerald-500/20 flex items-center gap-1.5 font-bold cursor-pointer"
+              className="px-3 py-1.5 min-h-[38px] rounded-xl eco-glass-subtle flex items-center gap-1.5 font-bold text-white cursor-pointer"
             >
-              {theme === 'dark' ? <Sun className="w-3.5 h-3.5 text-amber-400" /> : <Moon className="w-3.5 h-3.5 text-slate-600" />}
+              {theme === 'dark' ? <Sun className="w-3.5 h-3.5 text-amber-400" /> : <Moon className="w-3.5 h-3.5 text-emerald-300" />}
               <span>{theme === 'dark' ? 'Yorug‘ rejim' : 'Tungi rejim'}</span>
             </button>
           </div>
 
-          <div className="grid grid-cols-2 gap-2 p-2.5 rounded-xl bg-slate-50 dark:bg-[#040D0A] border border-slate-200/70 dark:border-emerald-500/15">
+          <div className="grid grid-cols-2 gap-2 p-2.5 rounded-xl eco-glass-subtle">
             <div>
-              <div className="text-[10px] text-slate-400">Viloyat</div>
-              <div className="font-bold">{user.region}</div>
+              <div className="text-[10px] text-emerald-100/60">Viloyat</div>
+              <div className="font-bold text-white">{user.region}</div>
             </div>
             <div>
-              <div className="text-[10px] text-slate-400">Tuman</div>
-              <div className="font-bold text-emerald-500">{user.district}</div>
+              <div className="text-[10px] text-emerald-100/60">Tuman</div>
+              <div className="font-bold text-[#00F5A0]">{user.district}</div>
             </div>
           </div>
 
           <div>
-            <label className="block text-[11px] font-bold text-slate-500 mb-1">To‘liq ism</label>
+            <label className="block text-[11px] font-bold text-emerald-100/70 mb-1">To‘liq ism</label>
             <input
               type="text"
               required
               value={fullName}
               onChange={e => setFullName(e.target.value)}
-              className="w-full px-3.5 py-2.5 min-h-[42px] rounded-xl bg-slate-50 dark:bg-[#040D0A] border border-slate-200 dark:border-emerald-500/20 outline-none focus:border-emerald-400"
+              className="w-full px-3.5 py-2.5 min-h-[44px] rounded-xl eco-glass-input outline-none"
             />
           </div>
           <div className="grid grid-cols-1 sm:grid-cols-2 gap-2">
             <div>
-              <label className="block text-[11px] font-bold text-slate-500 mb-1">Telefon</label>
+              <label className="block text-[11px] font-bold text-emerald-100/70 mb-1">Telefon</label>
               <input
                 type="text"
                 value={phoneNumber}
                 onChange={e => setPhoneNumber(e.target.value)}
-                className="w-full px-3.5 py-2.5 min-h-[42px] rounded-xl bg-slate-50 dark:bg-[#040D0A] border border-slate-200 dark:border-emerald-500/20 outline-none"
+                className="w-full px-3.5 py-2.5 min-h-[44px] rounded-xl eco-glass-input outline-none"
               />
             </div>
             <div>
-              <label className="block text-[11px] font-bold text-slate-500 mb-1">Telegram @username</label>
+              <label className="block text-[11px] font-bold text-emerald-100/70 mb-1">Telegram @username</label>
               <input
                 type="text"
                 value={telegramUsername}
                 onChange={e => setTelegramUsername(e.target.value)}
-                className="w-full px-3.5 py-2.5 min-h-[42px] rounded-xl bg-slate-50 dark:bg-[#040D0A] border border-slate-200 dark:border-emerald-500/20 outline-none"
+                className="w-full px-3.5 py-2.5 min-h-[44px] rounded-xl eco-glass-input outline-none"
               />
             </div>
           </div>
@@ -152,7 +152,7 @@ export const DistrictSettingsSection: React.FC<DistrictSettingsSectionProps> = (
           <button
             type="submit"
             disabled={savingProfile}
-            className="w-full py-2.5 min-h-[42px] bg-gradient-to-r from-[#00F5A0] to-[#10B981] text-[#04110B] border-b-[3px] border-emerald-700 rounded-xl font-black flex items-center justify-center gap-1.5 cursor-pointer disabled:opacity-50"
+            className="w-full py-2.5 min-h-[44px] eco-btn-neon rounded-xl flex items-center justify-center gap-1.5 cursor-pointer disabled:opacity-50"
           >
             <CheckCircle2 className="w-4 h-4" />
             <span>{savingProfile ? 'Saqlanmoqda...' : 'Profilni saqlash'}</span>
@@ -163,18 +163,18 @@ export const DistrictSettingsSection: React.FC<DistrictSettingsSectionProps> = (
         <div className="space-y-4">
           <form
             onSubmit={handleChangePassword}
-            className="p-4 rounded-2xl bg-white dark:bg-[#061812] border border-slate-200 dark:border-emerald-500/20 space-y-3"
+            className="p-4 rounded-2xl eco-glass-card space-y-3"
           >
             <div className="flex items-center gap-2">
               <Lock className="w-4 h-4 text-amber-400" />
-              <h3 className="text-sm font-black">Xavfsizlik va parol</h3>
+              <h3 className="text-sm font-black text-white">Xavfsizlik va parol</h3>
             </div>
             <input
               type="password"
               value={currentPassword}
               onChange={e => setCurrentPassword(e.target.value)}
               placeholder="Joriy parol (agar o'rnatilgan bo'lsa)"
-              className="w-full px-3.5 py-2.5 min-h-[42px] rounded-xl bg-slate-50 dark:bg-[#040D0A] border border-slate-200 dark:border-emerald-500/20 outline-none"
+              className="w-full px-3.5 py-2.5 min-h-[44px] rounded-xl eco-glass-input outline-none"
             />
             <input
               type="password"
@@ -183,31 +183,31 @@ export const DistrictSettingsSection: React.FC<DistrictSettingsSectionProps> = (
               value={newPassword}
               onChange={e => setNewPassword(e.target.value)}
               placeholder="Yangi parol (kamida 6 belgi)"
-              className="w-full px-3.5 py-2.5 min-h-[42px] rounded-xl bg-slate-50 dark:bg-[#040D0A] border border-slate-200 dark:border-emerald-500/20 outline-none focus:border-emerald-400"
+              className="w-full px-3.5 py-2.5 min-h-[44px] rounded-xl eco-glass-input outline-none"
             />
             <button
               type="submit"
               disabled={savingPass}
-              className="w-full py-2.5 min-h-[42px] rounded-xl bg-slate-100 dark:bg-[#040D0A] border border-slate-200 dark:border-emerald-500/25 font-black hover:border-emerald-400 cursor-pointer disabled:opacity-50"
+              className="w-full py-2.5 min-h-[44px] rounded-xl eco-glass-subtle text-white font-black hover:border-emerald-400 cursor-pointer disabled:opacity-50"
             >
               {savingPass ? 'Yangilanmoqda...' : 'Parolni yangilash'}
             </button>
           </form>
 
-          <div className="p-4 rounded-2xl bg-white dark:bg-[#061812] border border-slate-200 dark:border-emerald-500/20 flex items-center justify-between gap-3">
+          <div className="p-4 rounded-2xl eco-glass-card flex items-center justify-between gap-3">
             <div>
-              <div className="font-black text-sm flex items-center gap-1.5">
-                <Settings className="w-4 h-4 text-emerald-400" />
+              <div className="font-black text-sm text-white flex items-center gap-1.5">
+                <Settings className="w-4 h-4 text-[#00F5A0]" />
                 <span>Oylik reyting chegarasi va sovrinlar</span>
               </div>
-              <p className="text-[11px] text-slate-500 mt-0.5">
+              <p className="text-[11px] text-emerald-100/70 mt-0.5">
                 O‘quvchilar reytingi chegarasi va sovg‘a nomlarini sozlash
               </p>
             </div>
             <button
               type="button"
               onClick={() => onNavigate('district_ratings')}
-              className="px-3.5 py-2 min-h-[38px] rounded-xl bg-emerald-500/15 text-emerald-500 font-black shrink-0 cursor-pointer"
+              className="px-3.5 py-2 min-h-[44px] rounded-xl bg-emerald-500/15 text-[#00F5A0] border border-emerald-500/30 font-black shrink-0 cursor-pointer"
             >
               Sozlash →
             </button>
@@ -216,31 +216,31 @@ export const DistrictSettingsSection: React.FC<DistrictSettingsSectionProps> = (
       </div>
 
       {/* District-Scoped Audit Log */}
-      <div className="p-4 rounded-2xl bg-white dark:bg-[#061812] border border-slate-200 dark:border-emerald-500/20 space-y-3 text-xs">
+      <div className="p-4 rounded-2xl eco-glass-card space-y-3 text-xs">
         <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2">
           <div className="flex items-center gap-2">
-            <History className="w-4 h-4 text-emerald-400" />
-            <h3 className="text-sm font-black">Tuman boshqaruv audit tarixi ({filteredLogs.length})</h3>
+            <History className="w-4 h-4 text-[#00F5A0]" />
+            <h3 className="text-sm font-black text-white">Tuman boshqaruv audit tarixi ({filteredLogs.length})</h3>
           </div>
           <div className="flex flex-wrap gap-2">
             <div className="relative">
-              <Search className="w-3.5 h-3.5 text-slate-400 absolute left-3 top-1/2 -translate-y-1/2" />
+              <Search className="w-3.5 h-3.5 text-emerald-200/60 absolute left-3 top-1/2 -translate-y-1/2" />
               <input
                 type="text"
                 value={logSearch}
                 onChange={e => setLogSearch(e.target.value)}
                 placeholder="Audit qidiruv..."
-                className="pl-8 pr-3 py-1.5 min-h-[38px] rounded-xl bg-slate-50 dark:bg-[#040D0A] border border-slate-200 dark:border-emerald-500/20 outline-none"
+                className="pl-8 pr-3 py-1.5 min-h-[44px] rounded-xl eco-glass-input outline-none"
               />
             </div>
             <select
               value={logActionFilter}
               onChange={e => setLogActionFilter(e.target.value)}
-              className="px-3 py-1.5 min-h-[38px] rounded-xl bg-slate-50 dark:bg-[#040D0A] border border-slate-200 dark:border-emerald-500/20 font-bold outline-none"
+              className="px-3 py-1.5 min-h-[44px] rounded-xl eco-glass-input font-bold outline-none"
             >
-              <option value="all">Harakat: Barchasi</option>
+              <option value="all" className="bg-[#041B12] text-white">Harakat: Barchasi</option>
               {uniqueActions.map(act => (
-                <option key={act} value={act}>
+                <option key={act} value={act} className="bg-[#041B12] text-white">
                   {act}
                 </option>
               ))}
@@ -249,11 +249,11 @@ export const DistrictSettingsSection: React.FC<DistrictSettingsSectionProps> = (
         </div>
 
         {filteredLogs.length === 0 ? (
-          <div className="py-6 text-center text-slate-400">Audit yozuvlari topilmadi.</div>
+          <div className="py-6 text-center text-emerald-100/60">Audit yozuvlari topilmadi.</div>
         ) : (
           <div className="overflow-x-auto max-h-80 overflow-y-auto">
-            <table className="w-full text-left">
-              <thead className="bg-slate-50 dark:bg-[#040D0A] text-[10px] font-black uppercase text-slate-400">
+            <table className="w-full text-left text-emerald-100/85">
+              <thead className="sticky top-0 bg-[#041B12]/95 backdrop-blur-md text-[10px] font-black uppercase text-emerald-100/75 border-b border-emerald-500/20">
                 <tr>
                   <th className="px-3 py-2.5">Vaqt</th>
                   <th className="px-3 py-2.5">Ijrochi</th>
@@ -261,19 +261,19 @@ export const DistrictSettingsSection: React.FC<DistrictSettingsSectionProps> = (
                   <th className="px-3 py-2.5">Tafsilotlar</th>
                 </tr>
               </thead>
-              <tbody className="divide-y divide-slate-100 dark:divide-emerald-500/15">
+              <tbody className="divide-y divide-emerald-500/15">
                 {filteredLogs.slice(0, 60).map((log, i) => (
                   <tr key={log.id || i}>
-                    <td className="px-3 py-2.5 font-mono text-slate-400 whitespace-nowrap tabular-nums">
+                    <td className="px-3 py-2.5 font-mono text-emerald-100/60 whitespace-nowrap tabular-nums">
                       {new Date(log.timestamp).toLocaleString('uz-UZ')}
                     </td>
-                    <td className="px-3 py-2.5 font-bold whitespace-nowrap">{log.actorName}</td>
+                    <td className="px-3 py-2.5 font-bold text-white whitespace-nowrap">{log.actorName}</td>
                     <td className="px-3 py-2.5">
-                      <span className="px-2 py-0.5 rounded-md bg-emerald-500/15 text-emerald-500 text-[10px] font-black">
+                      <span className="px-2 py-0.5 rounded-md bg-emerald-500/15 text-[#00F5A0] text-[10px] font-black">
                         {log.action}
                       </span>
                     </td>
-                    <td className="px-3 py-2.5 font-mono text-[11px] text-slate-500 max-w-sm truncate">
+                    <td className="px-3 py-2.5 font-mono text-[11px] text-emerald-100/65 max-w-sm truncate">
                       {JSON.stringify(log.details || {})}
                     </td>
                   </tr>

@@ -34,7 +34,6 @@ import { UZBEKISTAN_DISTRICTS, UZBEKISTAN_REGIONS } from '../data/mockData';
 import { openAdTargetUrl, parseApiJson, resolveMediaUrl } from '../utils/api';
 import { calculateLevelProgress } from '../utils/level';
 import realisticAvatarImg from '../assets/images/profile_avatar_realistic_1795605008121.jpg';
-import heroForestBackdropImg from '../assets/images/profile_hero_forest_1795605007665.jpg';
 import leafEmblemImg from '../assets/images/profile_leaf_emblem_1795605008107.jpg';
 
 type ActiveSheet =
@@ -195,8 +194,6 @@ export const EcoProfilePage: React.FC = () => {
   const isCartoonOrEmpty = !rawAvatar || rawAvatar.includes('dicebear.com');
   const defaultAvatarFallback =
     resolveMediaUrl(resolveSiteImage('defaultAvatarUrl', realisticAvatarImg)) || realisticAvatarImg;
-  const heroBackdropSrc =
-    resolveMediaUrl(resolveSiteImage('profileHeroBackdropUrl', heroForestBackdropImg)) || heroForestBackdropImg;
   const emblemImgSrc =
     resolveMediaUrl(resolveSiteImage('logoUrl', leafEmblemImg)) || leafEmblemImg;
   const displayAvatar = avatarFailed || isCartoonOrEmpty ? defaultAvatarFallback : resolveMediaUrl(rawAvatar);
@@ -460,7 +457,7 @@ export const EcoProfilePage: React.FC = () => {
   };
 
   return (
-    <div className="min-h-screen bg-[#F3F8F5] dark:bg-[#040D09] text-slate-900 dark:text-white pb-28 pt-3 sm:pt-5">
+    <div className="min-h-screen text-white pb-28 pt-3 sm:pt-5">
       <input
         ref={fileInputRef}
         type="file"
@@ -469,34 +466,27 @@ export const EcoProfilePage: React.FC = () => {
         onChange={handleAvatarSelected}
       />
 
-      <div className="max-w-xl mx-auto px-3.5 sm:px-4 space-y-3.5">
+      <div className="max-w-2xl mx-auto px-3.5 sm:px-4 space-y-4">
         {/* 1. PROFILE HERO CARD */}
         <section
           aria-label="Profil ma'lumotlari"
-          className="relative overflow-hidden rounded-[24px] bg-white dark:bg-[#061A12] border border-emerald-200 dark:border-emerald-500/25 shadow-[0_14px_40px_rgba(0,0,0,0.10)] dark:shadow-[0_18px_45px_rgba(0,0,0,0.48)] p-4 sm:p-5"
+          className="relative overflow-hidden rounded-[24px] eco-glass-card p-4 sm:p-5"
         >
-          {/* Realistic forest leaves background on right edge (dark mode) */}
-          <div aria-hidden="true" className="absolute inset-0 pointer-events-none hidden dark:block">
-            <img
-              src={heroBackdropSrc}
-              alt=""
-              onError={e => {
-                e.currentTarget.src = heroForestBackdropImg;
-              }}
-              className="w-full h-full object-cover object-right opacity-65"
-            />
-            <div className="absolute inset-0 bg-gradient-to-r from-[#051710] via-[#061A12]/85 to-transparent" />
-          </div>
+          <div
+            aria-hidden="true"
+            className="pointer-events-none absolute -top-12 -right-12 w-44 h-44 rounded-full bg-[#00F5A0]/12 blur-3xl"
+          />
 
           <div className="relative z-10 flex items-center gap-4 sm:gap-5">
-            {/* Avatar with emerald aura ring & realistic photo */}
+            {/* Avatar with emerald aura ring */}
             <div className="relative shrink-0">
-              <div className="w-[84px] h-[84px] sm:w-[96px] sm:h-[96px] rounded-full p-[3px] bg-gradient-to-tr from-[#10B981] via-[#34D399] to-[#22C55E] shadow-[0_0_24px_rgba(16,185,129,0.45)]">
-                <div className="w-full h-full rounded-full overflow-hidden bg-[#04120C]">
+              <div className="w-[84px] h-[84px] sm:w-[96px] sm:h-[96px] rounded-full p-[3px] bg-gradient-to-tr from-[#00F5A0] via-[#34D399] to-[#10B981] shadow-[0_0_24px_rgba(0,245,160,0.32)]">
+                <div className="w-full h-full rounded-full overflow-hidden bg-[#04170F]">
                   <img
                     src={displayAvatar}
                     alt={user.fullName || 'EcoHero foydalanuvchisi'}
                     onError={() => setAvatarFailed(true)}
+                    referrerPolicy="no-referrer"
                     className="w-full h-full object-cover"
                   />
                 </div>
@@ -507,12 +497,12 @@ export const EcoProfilePage: React.FC = () => {
                 onClick={() => fileInputRef.current?.click()}
                 disabled={uploadingAvatar}
                 aria-label="Profil rasmini o'zgartirish"
-                className="absolute -bottom-0.5 -right-0.5 w-8 h-8 rounded-full bg-[#092319] hover:bg-[#0D3123] border border-emerald-400/50 text-white flex items-center justify-center shadow-lg transition-transform active:scale-95 cursor-pointer disabled:opacity-60"
+                className="absolute -bottom-0.5 -right-0.5 w-9 h-9 rounded-full bg-[#062418] hover:bg-[#0A3524] border border-emerald-400/45 text-white flex items-center justify-center shadow-lg transition-transform active:scale-95 cursor-pointer disabled:opacity-60"
               >
                 {uploadingAvatar ? (
-                  <Loader2 className="w-3.5 h-3.5 animate-spin text-emerald-300" />
+                  <Loader2 className="w-4 h-4 animate-spin text-[#00F5A0]" />
                 ) : (
-                  <Camera className="w-3.5 h-3.5 text-white" />
+                  <Camera className="w-4 h-4 text-[#00F5A0]" />
                 )}
               </button>
             </div>
@@ -521,30 +511,30 @@ export const EcoProfilePage: React.FC = () => {
             <div className="flex-1 min-w-0 space-y-2">
               <div className="min-w-0">
                 <div className="flex items-center gap-1.5 min-w-0">
-                  <h1 className="text-lg sm:text-xl font-bold tracking-tight text-slate-900 dark:text-white truncate">
+                  <h1 className="text-lg sm:text-xl font-bold tracking-tight text-white truncate">
                     {user.fullName || 'EcoHero Foydalanuvchisi'}
                   </h1>
                   {(user.isVerified || user.isOnboarded) && (
                     <BadgeCheck
                       aria-label="Tasdiqlangan hisob"
-                      className="w-4 h-4 sm:w-[18px] sm:h-[18px] text-[#10B981] shrink-0"
+                      className="w-4 h-4 sm:w-[18px] sm:h-[18px] text-[#00F5A0] shrink-0"
                     />
                   )}
                 </div>
-                <p className="text-xs sm:text-sm text-slate-500 dark:text-emerald-100/65 truncate">
+                <p className="text-xs sm:text-sm text-emerald-100/70 truncate">
                   @{handleText}
                 </p>
               </div>
 
-              {/* Level Badge & XP Ratio */}
+              {/* Level & XP Ratio */}
               <div className="space-y-1.5">
                 <div className="flex items-center justify-between gap-2">
-                  <span className="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-xl bg-emerald-50 dark:bg-[#0A261B] border border-emerald-200 dark:border-emerald-500/35 text-xs font-bold text-emerald-800 dark:text-white shrink-0">
+                  <span className="inline-flex items-center gap-1.5 text-xs font-bold text-emerald-100 shrink-0">
                     <Crown className="w-3.5 h-3.5 text-amber-400 fill-amber-400" />
                     <span className="tabular-nums">Lv. {computedLevel}</span>
                   </span>
 
-                  <span className="text-[11px] sm:text-xs font-mono tabular-nums font-medium text-slate-600 dark:text-emerald-100/80 truncate">
+                  <span className="text-[11px] sm:text-xs font-mono tabular-nums font-medium text-emerald-100/80 truncate">
                     {xpIntoLevel.toLocaleString()} / {xpRequiredForNextLevel.toLocaleString()} XP
                   </span>
                 </div>
@@ -555,11 +545,11 @@ export const EcoProfilePage: React.FC = () => {
                   aria-valuenow={xpIntoLevel}
                   aria-valuemin={0}
                   aria-valuemax={xpRequiredForNextLevel}
-                  className="w-full h-2 rounded-full bg-slate-200 dark:bg-[#03100A] border border-slate-300/60 dark:border-emerald-500/15 overflow-hidden"
+                  className="w-full h-2 rounded-full bg-[#03130C] border border-emerald-400/20 overflow-hidden"
                 >
                   <div
                     style={{ width: `${xpProgressPct}%` }}
-                    className="h-full rounded-full bg-gradient-to-r from-[#22C55E] to-[#4ADE80] transition-all duration-500 shadow-[0_0_10px_rgba(34,197,94,0.55)]"
+                    className="h-full rounded-full bg-gradient-to-r from-[#00F5A0] to-[#22C55E] transition-all duration-500 shadow-[0_0_10px_rgba(0,245,160,0.5)]"
                   />
                 </div>
               </div>
@@ -570,72 +560,72 @@ export const EcoProfilePage: React.FC = () => {
         {/* 2. PROFILE SETTINGS MENU LIST */}
         <nav
           aria-label="Profil menyusi"
-          className="rounded-[24px] bg-white dark:bg-[#061A12]/90 border border-slate-200/90 dark:border-emerald-500/20 shadow-[0_10px_30px_rgba(0,0,0,0.06)] dark:shadow-[0_14px_35px_rgba(0,0,0,0.40)] divide-y divide-slate-100 dark:divide-emerald-500/10 overflow-hidden"
+          className="rounded-[24px] eco-glass-card divide-y divide-emerald-400/12 overflow-hidden"
         >
           {/* Row 1: Shaxsiy ma'lumotlar */}
           <button
             type="button"
             onClick={() => openModalSheet('personal')}
-            className="w-full px-4 py-3.5 sm:px-5 flex items-center justify-between gap-3 text-left hover:bg-emerald-50/70 dark:hover:bg-emerald-500/[0.06] active:bg-emerald-500/10 transition-colors cursor-pointer"
+            className="w-full px-4 py-3.5 sm:px-5 min-h-[56px] flex items-center justify-between gap-3 text-left hover:bg-emerald-400/[0.07] active:bg-emerald-400/12 transition-colors cursor-pointer"
           >
             <div className="flex items-center gap-3.5 min-w-0">
-              <div className="w-10 h-10 rounded-xl bg-emerald-500/12 border border-emerald-500/20 flex items-center justify-center shrink-0 text-emerald-600 dark:text-[#22C55E]">
+              <div className="w-10 h-10 rounded-xl bg-emerald-400/12 border border-emerald-400/25 flex items-center justify-center shrink-0 text-[#00F5A0]">
                 <User className="w-[18px] h-[18px]" />
               </div>
               <div className="min-w-0">
-                <div className="text-sm font-semibold text-slate-900 dark:text-white truncate">
+                <div className="text-sm font-semibold text-white truncate">
                   Shaxsiy ma&apos;lumotlar
                 </div>
-                <div className="text-xs text-slate-500 dark:text-slate-400 truncate">
+                <div className="text-xs text-emerald-100/65 truncate">
                   Profilingizni ko&lsquo;ring va tahrirlang
                 </div>
               </div>
             </div>
-            <ChevronRight className="w-4 h-4 text-slate-400 dark:text-slate-500 shrink-0" />
+            <ChevronRight className="w-4 h-4 text-emerald-200/50 shrink-0" />
           </button>
 
           {/* Row 2: Xavfsizlik va akkaunt */}
           <button
             type="button"
             onClick={() => openModalSheet('security')}
-            className="w-full px-4 py-3.5 sm:px-5 flex items-center justify-between gap-3 text-left hover:bg-emerald-50/70 dark:hover:bg-emerald-500/[0.06] active:bg-emerald-500/10 transition-colors cursor-pointer"
+            className="w-full px-4 py-3.5 sm:px-5 min-h-[56px] flex items-center justify-between gap-3 text-left hover:bg-emerald-400/[0.07] active:bg-emerald-400/12 transition-colors cursor-pointer"
           >
             <div className="flex items-center gap-3.5 min-w-0">
-              <div className="w-10 h-10 rounded-xl bg-emerald-500/12 border border-emerald-500/20 flex items-center justify-center shrink-0 text-emerald-600 dark:text-[#22C55E]">
+              <div className="w-10 h-10 rounded-xl bg-emerald-400/12 border border-emerald-400/25 flex items-center justify-center shrink-0 text-[#00F5A0]">
                 <ShieldCheck className="w-[18px] h-[18px]" />
               </div>
               <div className="min-w-0">
-                <div className="text-sm font-semibold text-slate-900 dark:text-white truncate">
+                <div className="text-sm font-semibold text-white truncate">
                   Xavfsizlik va akkaunt
                 </div>
-                <div className="text-xs text-slate-500 dark:text-slate-400 truncate">
+                <div className="text-xs text-emerald-100/65 truncate">
                   Parolni o&lsquo;zgartirish va xavfsizlik
                 </div>
               </div>
             </div>
-            <ChevronRight className="w-4 h-4 text-slate-400 dark:text-slate-500 shrink-0" />
+            <ChevronRight className="w-4 h-4 text-emerald-200/50 shrink-0" />
           </button>
 
           {/* Row 3: Maktab va ta'lim ma'lumotlari */}
           <button
             type="button"
             onClick={() => openModalSheet('school')}
-            className="w-full px-4 py-3.5 sm:px-5 flex items-center justify-between gap-3 text-left hover:bg-emerald-50/70 dark:hover:bg-emerald-500/[0.06] active:bg-emerald-500/10 transition-colors cursor-pointer"
+            className="w-full px-4 py-3.5 sm:px-5 min-h-[56px] flex items-center justify-between gap-3 text-left hover:bg-emerald-400/[0.07] active:bg-emerald-400/12 transition-colors cursor-pointer"
           >
             <div className="flex items-center gap-3.5 min-w-0">
-              <div className="w-10 h-10 rounded-xl bg-emerald-500/12 border border-emerald-500/20 flex items-center justify-center shrink-0 text-emerald-600 dark:text-[#22C55E]">
+              <div className="w-10 h-10 rounded-xl bg-emerald-400/12 border border-emerald-400/25 flex items-center justify-center shrink-0 text-[#00F5A0]">
                 <Building2 className="w-[18px] h-[18px]" />
               </div>
               <div className="min-w-0">
-                <div className="text-sm font-semibold text-slate-900 dark:text-white truncate">
+                <div className="text-sm font-semibold text-white truncate">
                   Maktab va ta&apos;lim ma&apos;lumotlari
                 </div>
-                <div className="text-xs text-slate-500 dark:text-slate-400 truncate">
+                <div className="text-xs text-emerald-100/65 truncate">
                   Maktab ma&apos;lumotlaringiz
                 </div>
               </div>
             </div>
-            <ChevronRight className="w-4 h-4 text-slate-400 dark:text-slate-500 shrink-0" />
+            <ChevronRight className="w-4 h-4 text-emerald-200/50 shrink-0" />
           </button>
 
           {/* Row 4: Bildirishnoma sozlamalari (live switch) */}
@@ -649,17 +639,17 @@ export const EcoProfilePage: React.FC = () => {
                 handleToggleNotifications();
               }
             }}
-            className="w-full px-4 py-3.5 sm:px-5 flex items-center justify-between gap-3 text-left hover:bg-emerald-50/70 dark:hover:bg-emerald-500/[0.06] transition-colors cursor-pointer"
+            className="w-full px-4 py-3.5 sm:px-5 min-h-[56px] flex items-center justify-between gap-3 text-left hover:bg-emerald-400/[0.07] transition-colors cursor-pointer"
           >
             <div className="flex items-center gap-3.5 min-w-0">
-              <div className="w-10 h-10 rounded-xl bg-emerald-500/12 border border-emerald-500/20 flex items-center justify-center shrink-0 text-emerald-600 dark:text-[#22C55E]">
+              <div className="w-10 h-10 rounded-xl bg-emerald-400/12 border border-emerald-400/25 flex items-center justify-center shrink-0 text-[#00F5A0]">
                 <Bell className="w-[18px] h-[18px]" />
               </div>
               <div className="min-w-0">
-                <div className="text-sm font-semibold text-slate-900 dark:text-white truncate">
+                <div className="text-sm font-semibold text-white truncate">
                   Bildirishnoma sozlamalari
                 </div>
-                <div className="text-xs text-slate-500 dark:text-slate-400 truncate">
+                <div className="text-xs text-emerald-100/65 truncate">
                   Xabarnomalarni boshqarish
                 </div>
               </div>
@@ -675,8 +665,8 @@ export const EcoProfilePage: React.FC = () => {
               }}
               className={`relative w-12 h-7 rounded-full transition-colors shrink-0 cursor-pointer ${
                 notificationsEnabled
-                  ? 'bg-[#22C55E]'
-                  : 'bg-slate-300 dark:bg-emerald-950/90 border border-emerald-500/20'
+                  ? 'bg-[#00F5A0]'
+                  : 'bg-[#03160E] border border-emerald-400/25'
               }`}
             >
               <span
@@ -691,43 +681,43 @@ export const EcoProfilePage: React.FC = () => {
           <button
             type="button"
             onClick={() => openModalSheet('appearance')}
-            className="w-full px-4 py-3.5 sm:px-5 flex items-center justify-between gap-3 text-left hover:bg-emerald-50/70 dark:hover:bg-emerald-500/[0.06] active:bg-emerald-500/10 transition-colors cursor-pointer"
+            className="w-full px-4 py-3.5 sm:px-5 min-h-[56px] flex items-center justify-between gap-3 text-left hover:bg-emerald-400/[0.07] active:bg-emerald-400/12 transition-colors cursor-pointer"
           >
             <div className="flex items-center gap-3.5 min-w-0">
-              <div className="w-10 h-10 rounded-xl bg-emerald-500/12 border border-emerald-500/20 flex items-center justify-center shrink-0 text-emerald-600 dark:text-[#22C55E]">
+              <div className="w-10 h-10 rounded-xl bg-emerald-400/12 border border-emerald-400/25 flex items-center justify-center shrink-0 text-[#00F5A0]">
                 <Palette className="w-[18px] h-[18px]" />
               </div>
               <div className="min-w-0">
-                <div className="text-sm font-semibold text-slate-900 dark:text-white truncate">
+                <div className="text-sm font-semibold text-white truncate">
                   Ilova ko&lsquo;rinishi
                 </div>
-                <div className="text-xs text-slate-500 dark:text-slate-400 truncate">
+                <div className="text-xs text-emerald-100/65 truncate">
                   Mavzu va interfeys sozlamalari
                 </div>
               </div>
             </div>
-            <ChevronRight className="w-4 h-4 text-slate-400 dark:text-slate-500 shrink-0" />
+            <ChevronRight className="w-4 h-4 text-emerald-200/50 shrink-0" />
           </button>
 
           {/* Row 6: Tilni tanlash */}
           <button
             type="button"
             onClick={() => openModalSheet('language')}
-            className="w-full px-4 py-3.5 sm:px-5 flex items-center justify-between gap-3 text-left hover:bg-emerald-50/70 dark:hover:bg-emerald-500/[0.06] active:bg-emerald-500/10 transition-colors cursor-pointer"
+            className="w-full px-4 py-3.5 sm:px-5 min-h-[56px] flex items-center justify-between gap-3 text-left hover:bg-emerald-400/[0.07] active:bg-emerald-400/12 transition-colors cursor-pointer"
           >
             <div className="flex items-center gap-3.5 min-w-0">
-              <div className="w-10 h-10 rounded-xl bg-emerald-500/12 border border-emerald-500/20 flex items-center justify-center shrink-0 text-emerald-600 dark:text-[#22C55E]">
+              <div className="w-10 h-10 rounded-xl bg-emerald-400/12 border border-emerald-400/25 flex items-center justify-center shrink-0 text-[#00F5A0]">
                 <Globe className="w-[18px] h-[18px]" />
               </div>
-              <div className="text-sm font-semibold text-slate-900 dark:text-white truncate">
+              <div className="text-sm font-semibold text-white truncate">
                 Tilni tanlash
               </div>
             </div>
             <div className="flex items-center gap-2 shrink-0">
-              <span className="text-xs sm:text-sm text-slate-500 dark:text-slate-300 font-medium">
+              <span className="text-xs sm:text-sm text-emerald-100/80 font-medium">
                 {activeLanguageLabel}
               </span>
-              <ChevronRight className="w-4 h-4 text-slate-400 dark:text-slate-500" />
+              <ChevronRight className="w-4 h-4 text-emerald-200/50" />
             </div>
           </button>
 
@@ -735,49 +725,49 @@ export const EcoProfilePage: React.FC = () => {
           <button
             type="button"
             onClick={() => openModalSheet('support')}
-            className="w-full px-4 py-3.5 sm:px-5 flex items-center justify-between gap-3 text-left hover:bg-emerald-50/70 dark:hover:bg-emerald-500/[0.06] active:bg-emerald-500/10 transition-colors cursor-pointer"
+            className="w-full px-4 py-3.5 sm:px-5 min-h-[56px] flex items-center justify-between gap-3 text-left hover:bg-emerald-400/[0.07] active:bg-emerald-400/12 transition-colors cursor-pointer"
           >
             <div className="flex items-center gap-3.5 min-w-0">
-              <div className="w-10 h-10 rounded-xl bg-emerald-500/12 border border-emerald-500/20 flex items-center justify-center shrink-0 text-emerald-600 dark:text-[#22C55E]">
+              <div className="w-10 h-10 rounded-xl bg-emerald-400/12 border border-emerald-400/25 flex items-center justify-center shrink-0 text-[#00F5A0]">
                 <Headphones className="w-[18px] h-[18px]" />
               </div>
               <div className="min-w-0">
-                <div className="text-sm font-semibold text-slate-900 dark:text-white truncate">
+                <div className="text-sm font-semibold text-white truncate">
                   Yordam va qo&lsquo;llab-quvvatlash
                 </div>
-                <div className="text-xs text-slate-500 dark:text-slate-400 truncate">
+                <div className="text-xs text-emerald-100/65 truncate">
                   Biz bilan bog&lsquo;laning
                 </div>
               </div>
             </div>
-            <ChevronRight className="w-4 h-4 text-slate-400 dark:text-slate-500 shrink-0" />
+            <ChevronRight className="w-4 h-4 text-emerald-200/50 shrink-0" />
           </button>
 
           {/* Row 8: Tizimdan chiqish */}
           <button
             type="button"
             onClick={() => openModalSheet('logout')}
-            className="w-full px-4 py-3.5 sm:px-5 flex items-center justify-between gap-3 text-left hover:bg-rose-50/70 dark:hover:bg-rose-500/[0.07] active:bg-rose-500/10 transition-colors cursor-pointer"
+            className="w-full px-4 py-3.5 sm:px-5 min-h-[56px] flex items-center justify-between gap-3 text-left hover:bg-rose-500/10 active:bg-rose-500/15 transition-colors cursor-pointer"
           >
             <div className="flex items-center gap-3.5 min-w-0">
-              <div className="w-10 h-10 rounded-xl bg-rose-500/12 border border-rose-500/20 flex items-center justify-center shrink-0 text-rose-500 dark:text-rose-400">
+              <div className="w-10 h-10 rounded-xl bg-rose-500/15 border border-rose-400/25 flex items-center justify-center shrink-0 text-rose-400">
                 <LogOut className="w-[18px] h-[18px]" />
               </div>
               <div className="min-w-0">
-                <div className="text-sm font-semibold text-rose-600 dark:text-rose-400 truncate">
+                <div className="text-sm font-semibold text-rose-300 truncate">
                   Tizimdan chiqish
                 </div>
-                <div className="text-xs text-slate-500 dark:text-slate-400 truncate">
+                <div className="text-xs text-emerald-100/60 truncate">
                   Hisobingizdan chiqish
                 </div>
               </div>
             </div>
-            <ChevronRight className="w-4 h-4 text-slate-400 dark:text-slate-500 shrink-0" />
+            <ChevronRight className="w-4 h-4 text-emerald-200/40 shrink-0" />
           </button>
         </nav>
 
         {/* 3. BOTTOM BRAND FOOTER CARD */}
-        <footer className="rounded-[20px] bg-white dark:bg-[#061A12]/85 border border-slate-200/90 dark:border-emerald-500/20 px-4 py-3 flex items-center justify-between gap-3 shadow-sm">
+        <footer className="rounded-[20px] eco-glass-card px-4 py-3 flex items-center justify-between gap-3">
           <div className="flex items-center gap-3 min-w-0">
             <img
               src={emblemImgSrc}
@@ -785,18 +775,19 @@ export const EcoProfilePage: React.FC = () => {
               onError={e => {
                 e.currentTarget.src = leafEmblemImg;
               }}
-              className="w-10 h-10 rounded-xl object-cover border border-emerald-500/25 shrink-0"
+              referrerPolicy="no-referrer"
+              className="w-10 h-10 rounded-xl object-cover border border-emerald-400/30 shrink-0"
             />
             <div className="min-w-0">
-              <div className="text-sm font-bold text-slate-900 dark:text-white truncate">
+              <div className="text-sm font-bold text-white truncate">
                 {siteSettings.brand?.appName || 'EcoHero'} {siteSettings.brand?.appSubtitle || ''}
               </div>
-              <div className="text-xs text-slate-500 dark:text-slate-400 truncate">
+              <div className="text-xs text-emerald-100/65 truncate">
                 {siteSettings.brand?.tagline?.[language] || t('brand.slogan')}
               </div>
             </div>
           </div>
-          <span className="px-3 py-1 rounded-full bg-slate-100 dark:bg-[#092319] border border-slate-200 dark:border-emerald-500/25 text-xs font-mono tabular-nums text-slate-600 dark:text-emerald-200/80 shrink-0">
+          <span className="text-xs font-mono tabular-nums text-emerald-200/75 shrink-0">
             v2.0.0
           </span>
         </footer>
@@ -807,19 +798,19 @@ export const EcoProfilePage: React.FC = () => {
       {/* 1. Shaxsiy ma'lumotlar modal */}
       {activeSheet === 'personal' && (
         <div
-          className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/70 backdrop-blur-sm overflow-y-auto"
+          className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-[#020B07]/80 backdrop-blur-md overflow-y-auto"
           onClick={() => setActiveSheet(null)}
         >
           <div
             onClick={e => e.stopPropagation()}
-            className="w-full max-w-md rounded-3xl bg-white dark:bg-[#061A12] border border-slate-200 dark:border-emerald-500/30 p-5 sm:p-6 shadow-2xl space-y-5"
+            className="w-full max-w-md rounded-3xl eco-glass-panel p-5 sm:p-6 space-y-5 text-white"
           >
             <div className="flex items-center justify-between">
               <div>
-                <h2 className="text-lg font-bold text-slate-900 dark:text-white">
+                <h2 className="text-lg font-bold text-white">
                   Shaxsiy ma&apos;lumotlar
                 </h2>
-                <p className="text-xs text-slate-500 dark:text-slate-400">
+                <p className="text-xs text-emerald-100/65">
                   Ism, aloqa va profil rasmini tahrirlash
                 </p>
               </div>
@@ -827,23 +818,24 @@ export const EcoProfilePage: React.FC = () => {
                 type="button"
                 onClick={() => setActiveSheet(null)}
                 aria-label="Yopish"
-                className="p-2 rounded-full bg-slate-100 dark:bg-[#0A261B] text-slate-500 dark:text-slate-300 hover:text-slate-900 dark:hover:text-white cursor-pointer"
+                className="w-10 h-10 rounded-full eco-glass-subtle text-emerald-100/80 hover:text-white flex items-center justify-center cursor-pointer"
               >
                 <X className="w-4 h-4" />
               </button>
             </div>
 
-            <div className="flex items-center gap-4 p-3.5 rounded-2xl bg-slate-50 dark:bg-[#04110B] border border-slate-200 dark:border-emerald-500/15">
+            <div className="flex items-center gap-4 p-3.5 rounded-2xl eco-glass-subtle">
               <img
                 src={displayAvatar}
                 alt={user.fullName}
-                className="w-14 h-14 rounded-full object-cover ring-2 ring-emerald-400/70 shrink-0"
+                referrerPolicy="no-referrer"
+                className="w-14 h-14 rounded-full object-cover ring-2 ring-[#00F5A0]/70 shrink-0"
               />
               <div className="min-w-0 flex-1">
-                <div className="text-xs font-semibold text-slate-700 dark:text-emerald-200 truncate">
+                <div className="text-xs font-semibold text-emerald-200 truncate">
                   Profil surati
                 </div>
-                <div className="text-[11px] text-slate-500 dark:text-slate-400 truncate">
+                <div className="text-[11px] text-emerald-100/65 truncate">
                   Haqiqiy surat yuklang (JPG, PNG)
                 </div>
               </div>
@@ -851,7 +843,7 @@ export const EcoProfilePage: React.FC = () => {
                 type="button"
                 onClick={() => fileInputRef.current?.click()}
                 disabled={uploadingAvatar}
-                className="px-3 py-2 rounded-xl bg-emerald-500/15 hover:bg-emerald-500/25 border border-emerald-500/30 text-xs font-semibold text-emerald-700 dark:text-emerald-300 cursor-pointer shrink-0"
+                className="px-3.5 py-2 min-h-[40px] rounded-xl bg-emerald-400/15 hover:bg-emerald-400/25 border border-emerald-400/35 text-xs font-semibold text-[#00F5A0] cursor-pointer shrink-0"
               >
                 {uploadingAvatar ? 'Yuklanmoqda...' : 'Rasm tanlash'}
               </button>
@@ -859,45 +851,45 @@ export const EcoProfilePage: React.FC = () => {
 
             <form onSubmit={handleSavePersonalInfo} className="space-y-3.5">
               <div>
-                <label className="block text-xs font-semibold text-slate-600 dark:text-slate-300 mb-1">
+                <label className="block text-xs font-semibold text-emerald-100/85 mb-1">
                   Ism va familiya
                 </label>
                 <div className="relative">
-                  <User className="w-4 h-4 absolute left-3 top-1/2 -translate-y-1/2 text-slate-400" />
+                  <User className="w-4 h-4 absolute left-3 top-1/2 -translate-y-1/2 text-emerald-300/60" />
                   <input
                     type="text"
                     required
                     value={fullNameInput}
                     onChange={e => setFullNameInput(e.target.value)}
                     placeholder="Masalan: Jasurbek Alisherov"
-                    className="w-full pl-9 pr-3 py-2.5 rounded-xl bg-slate-50 dark:bg-[#04110B] border border-slate-200 dark:border-emerald-500/25 text-sm text-slate-900 dark:text-white focus:outline-none focus:border-emerald-500"
+                    className="w-full pl-9 pr-3 py-2.5 min-h-[44px] rounded-xl eco-glass-input text-sm"
                   />
                 </div>
               </div>
 
               <div>
-                <label className="block text-xs font-semibold text-slate-600 dark:text-slate-300 mb-1">
+                <label className="block text-xs font-semibold text-emerald-100/85 mb-1">
                   Telefon raqami
                 </label>
                 <div className="relative">
-                  <Phone className="w-4 h-4 absolute left-3 top-1/2 -translate-y-1/2 text-slate-400" />
+                  <Phone className="w-4 h-4 absolute left-3 top-1/2 -translate-y-1/2 text-emerald-300/60" />
                   <input
                     type="tel"
                     value={phoneInput}
                     onChange={e => setPhoneInput(e.target.value)}
                     placeholder="+998 90 123 45 67"
-                    className="w-full pl-9 pr-3 py-2.5 rounded-xl bg-slate-50 dark:bg-[#04110B] border border-slate-200 dark:border-emerald-500/25 text-sm font-mono text-slate-900 dark:text-white focus:outline-none focus:border-emerald-500"
+                    className="w-full pl-9 pr-3 py-2.5 min-h-[44px] rounded-xl eco-glass-input text-sm font-mono tabular-nums"
                   />
                 </div>
               </div>
 
               {user.email && !user.email.endsWith('@ecohero.uz') && (
                 <div>
-                  <label className="block text-xs font-semibold text-slate-600 dark:text-slate-300 mb-1">
+                  <label className="block text-xs font-semibold text-emerald-100/85 mb-1">
                     Elektron pochta
                   </label>
-                  <div className="flex items-center gap-2 px-3 py-2.5 rounded-xl bg-slate-100/80 dark:bg-[#04110B]/60 border border-slate-200/80 dark:border-emerald-500/15 text-xs text-slate-600 dark:text-slate-300">
-                    <Mail className="w-4 h-4 text-slate-400 shrink-0" />
+                  <div className="flex items-center gap-2 px-3 py-2.5 min-h-[44px] rounded-xl eco-glass-subtle text-xs text-emerald-100/80">
+                    <Mail className="w-4 h-4 text-emerald-300/60 shrink-0" />
                     <span className="truncate">{user.email}</span>
                   </div>
                 </div>
@@ -907,14 +899,14 @@ export const EcoProfilePage: React.FC = () => {
                 <button
                   type="button"
                   onClick={() => setActiveSheet(null)}
-                  className="px-4 py-2.5 rounded-xl border border-slate-200 dark:border-emerald-500/20 text-xs font-semibold text-slate-600 dark:text-slate-300 cursor-pointer"
+                  className="px-4 py-2.5 min-h-[44px] rounded-xl eco-glass-subtle text-xs font-semibold text-emerald-100/85 hover:text-white cursor-pointer"
                 >
                   Bekor qilish
                 </button>
                 <button
                   type="submit"
                   disabled={savingPersonal}
-                  className="px-5 py-2.5 rounded-xl bg-[#22C55E] hover:bg-emerald-500 text-[#04110B] text-xs font-bold cursor-pointer disabled:opacity-50"
+                  className="px-5 py-2.5 min-h-[44px] rounded-xl eco-btn-neon text-xs cursor-pointer disabled:opacity-50"
                 >
                   {savingPersonal ? 'Saqlanmoqda...' : 'Saqlash'}
                 </button>
@@ -927,19 +919,19 @@ export const EcoProfilePage: React.FC = () => {
       {/* 2. Xavfsizlik va akkaunt modal */}
       {activeSheet === 'security' && (
         <div
-          className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/70 backdrop-blur-sm overflow-y-auto"
+          className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-[#020B07]/80 backdrop-blur-md overflow-y-auto"
           onClick={() => setActiveSheet(null)}
         >
           <div
             onClick={e => e.stopPropagation()}
-            className="w-full max-w-md rounded-3xl bg-white dark:bg-[#061A12] border border-slate-200 dark:border-emerald-500/30 p-5 sm:p-6 shadow-2xl space-y-5 my-6"
+            className="w-full max-w-md rounded-3xl eco-glass-panel p-5 sm:p-6 space-y-5 my-6 text-white"
           >
             <div className="flex items-center justify-between">
               <div>
-                <h2 className="text-lg font-bold text-slate-900 dark:text-white">
+                <h2 className="text-lg font-bold text-white">
                   Xavfsizlik va akkaunt
                 </h2>
-                <p className="text-xs text-slate-500 dark:text-slate-400">
+                <p className="text-xs text-emerald-100/65">
                   Parol, maxfiylik va Telegram ulanishi
                 </p>
               </div>
@@ -947,16 +939,16 @@ export const EcoProfilePage: React.FC = () => {
                 type="button"
                 onClick={() => setActiveSheet(null)}
                 aria-label="Yopish"
-                className="p-2 rounded-full bg-slate-100 dark:bg-[#0A261B] text-slate-500 dark:text-slate-300 cursor-pointer"
+                className="w-10 h-10 rounded-full eco-glass-subtle text-emerald-100/80 hover:text-white flex items-center justify-center cursor-pointer"
               >
                 <X className="w-4 h-4" />
               </button>
             </div>
 
             {/* Password update */}
-            <form onSubmit={handleChangePassword} className="space-y-3 p-3.5 rounded-2xl bg-slate-50 dark:bg-[#04110B] border border-slate-200 dark:border-emerald-500/15">
-              <div className="flex items-center gap-2 text-xs font-bold text-slate-800 dark:text-white">
-                <Lock className="w-4 h-4 text-emerald-500" />
+            <form onSubmit={handleChangePassword} className="space-y-3 p-3.5 rounded-2xl eco-glass-subtle">
+              <div className="flex items-center gap-2 text-xs font-bold text-white">
+                <Lock className="w-4 h-4 text-[#00F5A0]" />
                 <span>Parolni yangilash</span>
               </div>
 
@@ -965,7 +957,7 @@ export const EcoProfilePage: React.FC = () => {
                 value={currentPassword}
                 onChange={e => setCurrentPassword(e.target.value)}
                 placeholder="Joriy parol (yangi parol o'rnatishda bo'sh qolishi mumkin)"
-                className="w-full px-3 py-2 rounded-xl bg-white dark:bg-[#071D14] border border-slate-200 dark:border-emerald-500/20 text-xs text-slate-900 dark:text-white focus:outline-none focus:border-emerald-500"
+                className="w-full px-3 py-2.5 min-h-[42px] rounded-xl eco-glass-input text-xs"
               />
               <input
                 type="password"
@@ -974,7 +966,7 @@ export const EcoProfilePage: React.FC = () => {
                 value={newPassword}
                 onChange={e => setNewPassword(e.target.value)}
                 placeholder="Yangi parol (kamida 6 ta belgi)"
-                className="w-full px-3 py-2 rounded-xl bg-white dark:bg-[#071D14] border border-slate-200 dark:border-emerald-500/20 text-xs text-slate-900 dark:text-white focus:outline-none focus:border-emerald-500"
+                className="w-full px-3 py-2.5 min-h-[42px] rounded-xl eco-glass-input text-xs"
               />
               <input
                 type="password"
@@ -983,24 +975,24 @@ export const EcoProfilePage: React.FC = () => {
                 value={confirmPassword}
                 onChange={e => setConfirmPassword(e.target.value)}
                 placeholder="Yangi parolni tasdiqlang"
-                className="w-full px-3 py-2 rounded-xl bg-white dark:bg-[#071D14] border border-slate-200 dark:border-emerald-500/20 text-xs text-slate-900 dark:text-white focus:outline-none focus:border-emerald-500"
+                className="w-full px-3 py-2.5 min-h-[42px] rounded-xl eco-glass-input text-xs"
               />
               <button
                 type="submit"
                 disabled={savingPassword}
-                className="w-full py-2.5 rounded-xl bg-[#22C55E] hover:bg-emerald-500 text-[#04110B] text-xs font-bold cursor-pointer disabled:opacity-50"
+                className="w-full py-2.5 min-h-[44px] rounded-xl eco-btn-neon text-xs cursor-pointer disabled:opacity-50"
               >
                 {savingPassword ? 'Yangilanmoqda...' : 'Parolni saqlash'}
               </button>
             </form>
 
             {/* Student messages privacy toggle */}
-            <div className="flex items-center justify-between gap-3 p-3.5 rounded-2xl bg-slate-50 dark:bg-[#04110B] border border-slate-200 dark:border-emerald-500/15">
+            <div className="flex items-center justify-between gap-3 p-3.5 rounded-2xl eco-glass-subtle">
               <div className="min-w-0">
-                <div className="text-xs font-semibold text-slate-900 dark:text-white">
+                <div className="text-xs font-semibold text-white">
                   O&lsquo;quvchilardan xabar qabul qilish
                 </div>
-                <div className="text-[11px] text-slate-500 dark:text-slate-400">
+                <div className="text-[11px] text-emerald-100/65">
                   Maktab va sinfdoshlar bilan muloqot
                 </div>
               </div>
@@ -1010,7 +1002,7 @@ export const EcoProfilePage: React.FC = () => {
                 aria-checked={allowStudentMessages}
                 onClick={handleToggleStudentMessages}
                 className={`relative w-11 h-6 rounded-full transition-colors shrink-0 cursor-pointer ${
-                  allowStudentMessages ? 'bg-[#22C55E]' : 'bg-slate-300 dark:bg-emerald-950'
+                  allowStudentMessages ? 'bg-[#00F5A0]' : 'bg-[#03160E] border border-emerald-400/25'
                 }`}
               >
                 <span
@@ -1022,17 +1014,17 @@ export const EcoProfilePage: React.FC = () => {
             </div>
 
             {/* Telegram Link status */}
-            <div className="p-3.5 rounded-2xl bg-slate-50 dark:bg-[#04110B] border border-slate-200 dark:border-emerald-500/15 space-y-2.5">
+            <div className="p-3.5 rounded-2xl eco-glass-subtle space-y-2.5">
               <div className="flex items-center justify-between text-xs">
-                <span className="font-semibold text-slate-700 dark:text-slate-200">
+                <span className="font-semibold text-emerald-100">
                   Telegram Bot hisobi
                 </span>
                 {user.telegramId ? (
-                  <span className="font-semibold text-emerald-600 dark:text-emerald-400">
+                  <span className="font-semibold text-[#00F5A0]">
                     {user.telegramUsername || `Ulangan (${user.telegramId})`}
                   </span>
                 ) : (
-                  <span className="text-amber-500 font-semibold">Ulanmagan</span>
+                  <span className="text-amber-300 font-semibold">Ulanmagan</span>
                 )}
               </div>
 
@@ -1042,7 +1034,7 @@ export const EcoProfilePage: React.FC = () => {
                     type="button"
                     onClick={handleGenerateTelegramLink}
                     disabled={linkingTelegram}
-                    className="w-full py-2.5 px-3 rounded-xl bg-emerald-500/15 hover:bg-emerald-500/25 border border-emerald-500/30 text-xs font-semibold text-emerald-700 dark:text-emerald-300 flex items-center justify-center gap-2 cursor-pointer"
+                    className="w-full py-2.5 min-h-[44px] px-3 rounded-xl bg-emerald-400/15 hover:bg-emerald-400/25 border border-emerald-400/35 text-xs font-semibold text-[#00F5A0] flex items-center justify-center gap-2 cursor-pointer"
                   >
                     <Link2 className="w-4 h-4" />
                     <span>{linkingTelegram ? 'Kod yaratilmoqda...' : "Telegram bilan bog'lash"}</span>
@@ -1053,7 +1045,7 @@ export const EcoProfilePage: React.FC = () => {
                       <button
                         type="button"
                         onClick={() => handleCopyCommand(`/link ${telegramLinkInfo.code}`)}
-                        className="inline-flex items-center gap-1.5 px-2.5 py-1.5 rounded-lg bg-white dark:bg-[#071D14] border border-emerald-500/25 text-xs font-mono text-emerald-600 dark:text-emerald-400 cursor-pointer"
+                        className="inline-flex items-center gap-1.5 px-2.5 py-1.5 rounded-lg eco-glass-input text-xs font-mono text-[#00F5A0] cursor-pointer"
                       >
                         <Copy className="w-3.5 h-3.5" />
                         <span>/link {telegramLinkInfo.code}</span>
@@ -1062,7 +1054,7 @@ export const EcoProfilePage: React.FC = () => {
                         <button
                           type="button"
                           onClick={() => openAdTargetUrl(telegramLinkInfo.deepLink)}
-                          className="inline-flex items-center gap-1 px-3 py-1.5 rounded-lg bg-[#22C55E] text-[#04110B] text-xs font-bold cursor-pointer"
+                          className="inline-flex items-center gap-1 px-3 py-1.5 rounded-lg eco-btn-neon text-xs cursor-pointer"
                         >
                           <ExternalLink className="w-3.5 h-3.5" />
                           <span>Botda ochish</span>
@@ -1080,19 +1072,19 @@ export const EcoProfilePage: React.FC = () => {
       {/* 3. Maktab va ta'lim ma'lumotlari modal */}
       {activeSheet === 'school' && (
         <div
-          className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/70 backdrop-blur-sm overflow-y-auto"
+          className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-[#020B07]/80 backdrop-blur-md overflow-y-auto"
           onClick={() => setActiveSheet(null)}
         >
           <div
             onClick={e => e.stopPropagation()}
-            className="w-full max-w-md rounded-3xl bg-white dark:bg-[#061A12] border border-slate-200 dark:border-emerald-500/30 p-5 sm:p-6 shadow-2xl space-y-4 my-6"
+            className="w-full max-w-md rounded-3xl eco-glass-panel p-5 sm:p-6 space-y-4 my-6 text-white"
           >
             <div className="flex items-center justify-between">
               <div>
-                <h2 className="text-lg font-bold text-slate-900 dark:text-white">
+                <h2 className="text-lg font-bold text-white">
                   Maktab va ta&apos;lim ma&apos;lumotlari
                 </h2>
-                <p className="text-xs text-slate-500 dark:text-slate-400">
+                <p className="text-xs text-emerald-100/65">
                   Reyting va jamoaviy topshiriqlar uchun maktabingiz
                 </p>
               </div>
@@ -1100,18 +1092,18 @@ export const EcoProfilePage: React.FC = () => {
                 type="button"
                 onClick={() => setActiveSheet(null)}
                 aria-label="Yopish"
-                className="p-2 rounded-full bg-slate-100 dark:bg-[#0A261B] text-slate-500 dark:text-slate-300 cursor-pointer"
+                className="w-10 h-10 rounded-full eco-glass-subtle text-emerald-100/80 hover:text-white flex items-center justify-center cursor-pointer"
               >
                 <X className="w-4 h-4" />
               </button>
             </div>
 
             {schoolObj && (
-              <div className="p-3 rounded-2xl bg-emerald-50 dark:bg-[#04110B] border border-emerald-200 dark:border-emerald-500/20 flex items-center justify-between text-xs">
-                <span className="font-semibold text-emerald-800 dark:text-emerald-200 truncate">
+              <div className="p-3 rounded-2xl eco-glass-subtle flex items-center justify-between text-xs">
+                <span className="font-semibold text-emerald-200 truncate">
                   {schoolObj.name}
                 </span>
-                <span className="font-mono font-bold text-emerald-600 dark:text-emerald-400 shrink-0 ml-2">
+                <span className="font-mono tabular-nums font-bold text-[#00F5A0] shrink-0 ml-2">
                   Reyting #{schoolObj.ratingRank || 1}
                 </span>
               </div>
@@ -1119,11 +1111,11 @@ export const EcoProfilePage: React.FC = () => {
 
             <form onSubmit={handleSaveSchoolInfo} className="space-y-3.5">
               <div>
-                <label className="block text-xs font-semibold text-slate-600 dark:text-slate-300 mb-1">
+                <label className="block text-xs font-semibold text-emerald-100/85 mb-1">
                   Viloyat / Shahar
                 </label>
                 <div className="relative">
-                  <MapPin className="w-4 h-4 absolute left-3 top-1/2 -translate-y-1/2 text-slate-400" />
+                  <MapPin className="w-4 h-4 absolute left-3 top-1/2 -translate-y-1/2 text-emerald-300/60" />
                   <select
                     value={regionInput}
                     onChange={e => {
@@ -1132,10 +1124,10 @@ export const EcoProfilePage: React.FC = () => {
                       const list = UZBEKISTAN_DISTRICTS[nextReg] || [];
                       setDistrictInput(list[0] || '');
                     }}
-                    className="w-full pl-9 pr-3 py-2.5 rounded-xl bg-slate-50 dark:bg-[#04110B] border border-slate-200 dark:border-emerald-500/25 text-xs sm:text-sm text-slate-900 dark:text-white focus:outline-none focus:border-emerald-500"
+                    className="w-full pl-9 pr-3 py-2.5 min-h-[44px] rounded-xl eco-glass-input text-xs sm:text-sm"
                   >
                     {UZBEKISTAN_REGIONS.map(r => (
-                      <option key={r} value={r}>
+                      <option key={r} value={r} className="bg-[#041B12] text-white">
                         {r}
                       </option>
                     ))}
@@ -1144,16 +1136,16 @@ export const EcoProfilePage: React.FC = () => {
               </div>
 
               <div>
-                <label className="block text-xs font-semibold text-slate-600 dark:text-slate-300 mb-1">
+                <label className="block text-xs font-semibold text-emerald-100/85 mb-1">
                   Tuman / Shahar
                 </label>
                 <select
                   value={districtInput}
                   onChange={e => setDistrictInput(e.target.value)}
-                  className="w-full px-3 py-2.5 rounded-xl bg-slate-50 dark:bg-[#04110B] border border-slate-200 dark:border-emerald-500/25 text-xs sm:text-sm text-slate-900 dark:text-white focus:outline-none focus:border-emerald-500"
+                  className="w-full px-3 py-2.5 min-h-[44px] rounded-xl eco-glass-input text-xs sm:text-sm"
                 >
                   {(UZBEKISTAN_DISTRICTS[regionInput] || []).map(d => (
-                    <option key={d} value={d}>
+                    <option key={d} value={d} className="bg-[#041B12] text-white">
                       {d}
                     </option>
                   ))}
@@ -1161,40 +1153,40 @@ export const EcoProfilePage: React.FC = () => {
               </div>
 
               <div>
-                <label className="block text-xs font-semibold text-slate-600 dark:text-slate-300 mb-1">
+                <label className="block text-xs font-semibold text-emerald-100/85 mb-1">
                   Maktab nomi yoki raqami
                 </label>
                 <div className="relative">
-                  <SchoolIcon className="w-4 h-4 absolute left-3 top-1/2 -translate-y-1/2 text-slate-400" />
+                  <SchoolIcon className="w-4 h-4 absolute left-3 top-1/2 -translate-y-1/2 text-emerald-300/60" />
                   <input
                     type="text"
                     required
                     value={schoolNameInput}
                     onChange={e => setSchoolNameInput(e.target.value)}
                     placeholder="Masalan: 17-sonli maktab"
-                    className="w-full pl-9 pr-3 py-2.5 rounded-xl bg-slate-50 dark:bg-[#04110B] border border-slate-200 dark:border-emerald-500/25 text-xs sm:text-sm text-slate-900 dark:text-white focus:outline-none focus:border-emerald-500"
+                    className="w-full pl-9 pr-3 py-2.5 min-h-[44px] rounded-xl eco-glass-input text-xs sm:text-sm"
                   />
                 </div>
               </div>
 
               <div>
-                <label className="block text-xs font-semibold text-slate-600 dark:text-slate-300 mb-1">
+                <label className="block text-xs font-semibold text-emerald-100/85 mb-1">
                   Sinf / Bosqich
                 </label>
                 <select
                   value={gradeInput}
                   onChange={e => setGradeInput(e.target.value)}
-                  className="w-full px-3 py-2.5 rounded-xl bg-slate-50 dark:bg-[#04110B] border border-slate-200 dark:border-emerald-500/25 text-xs sm:text-sm text-slate-900 dark:text-white focus:outline-none focus:border-emerald-500"
+                  className="w-full px-3 py-2.5 min-h-[44px] rounded-xl eco-glass-input text-xs sm:text-sm"
                 >
-                  <option value="5-sinf">5-sinf</option>
-                  <option value="6-sinf">6-sinf</option>
-                  <option value="7-sinf">7-sinf</option>
-                  <option value="8-sinf">8-sinf</option>
-                  <option value="9-sinf">9-sinf</option>
-                  <option value="10-sinf">10-sinf</option>
-                  <option value="11-sinf">11-sinf</option>
-                  <option value="Akademik litsey / Kollej">Akademik litsey / Kollej</option>
-                  <option value="Talaba">Talaba</option>
+                  <option value="5-sinf" className="bg-[#041B12] text-white">5-sinf</option>
+                  <option value="6-sinf" className="bg-[#041B12] text-white">6-sinf</option>
+                  <option value="7-sinf" className="bg-[#041B12] text-white">7-sinf</option>
+                  <option value="8-sinf" className="bg-[#041B12] text-white">8-sinf</option>
+                  <option value="9-sinf" className="bg-[#041B12] text-white">9-sinf</option>
+                  <option value="10-sinf" className="bg-[#041B12] text-white">10-sinf</option>
+                  <option value="11-sinf" className="bg-[#041B12] text-white">11-sinf</option>
+                  <option value="Akademik litsey / Kollej" className="bg-[#041B12] text-white">Akademik litsey / Kollej</option>
+                  <option value="Talaba" className="bg-[#041B12] text-white">Talaba</option>
                 </select>
               </div>
 
@@ -1202,14 +1194,14 @@ export const EcoProfilePage: React.FC = () => {
                 <button
                   type="button"
                   onClick={() => setActiveSheet(null)}
-                  className="px-4 py-2.5 rounded-xl border border-slate-200 dark:border-emerald-500/20 text-xs font-semibold text-slate-600 dark:text-slate-300 cursor-pointer"
+                  className="px-4 py-2.5 min-h-[44px] rounded-xl eco-glass-subtle text-xs font-semibold text-emerald-100/85 hover:text-white cursor-pointer"
                 >
                   Bekor qilish
                 </button>
                 <button
                   type="submit"
                   disabled={savingSchool}
-                  className="px-5 py-2.5 rounded-xl bg-[#22C55E] hover:bg-emerald-500 text-[#04110B] text-xs font-bold cursor-pointer disabled:opacity-50"
+                  className="px-5 py-2.5 min-h-[44px] rounded-xl eco-btn-neon text-xs cursor-pointer disabled:opacity-50"
                 >
                   {savingSchool ? 'Saqlanmoqda...' : 'Saqlash'}
                 </button>
@@ -1222,19 +1214,19 @@ export const EcoProfilePage: React.FC = () => {
       {/* 4. Ilova ko‘rinishi modal */}
       {activeSheet === 'appearance' && (
         <div
-          className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/70 backdrop-blur-sm overflow-y-auto"
+          className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-[#020B07]/80 backdrop-blur-md overflow-y-auto"
           onClick={() => setActiveSheet(null)}
         >
           <div
             onClick={e => e.stopPropagation()}
-            className="w-full max-w-md max-h-[90vh] overflow-y-auto rounded-3xl bg-white dark:bg-[#061A12] border border-slate-200 dark:border-emerald-500/30 p-5 sm:p-6 shadow-2xl space-y-5 my-4"
+            className="w-full max-w-md max-h-[90vh] overflow-y-auto rounded-3xl eco-glass-panel p-5 sm:p-6 space-y-5 my-4 text-white"
           >
             <div className="flex items-center justify-between">
               <div>
-                <h2 className="text-lg font-bold text-slate-900 dark:text-white">
+                <h2 className="text-lg font-bold text-white">
                   {t('profile.appearanceTitle')}
                 </h2>
-                <p className="text-xs text-slate-500 dark:text-slate-400">
+                <p className="text-xs text-emerald-100/65">
                   {t('profile.appearanceHint')}
                 </p>
               </div>
@@ -1242,7 +1234,7 @@ export const EcoProfilePage: React.FC = () => {
                 type="button"
                 onClick={() => setActiveSheet(null)}
                 aria-label="Yopish"
-                className="p-2 rounded-full bg-slate-100 dark:bg-[#0A261B] text-slate-500 dark:text-slate-300 cursor-pointer"
+                className="w-10 h-10 rounded-full eco-glass-subtle text-emerald-100/80 hover:text-white flex items-center justify-center cursor-pointer"
               >
                 <X className="w-4 h-4" />
               </button>
@@ -1257,11 +1249,11 @@ export const EcoProfilePage: React.FC = () => {
                 }}
                 className={`p-4 rounded-2xl border text-left space-y-2 transition-all cursor-pointer ${
                   theme === 'dark'
-                    ? 'bg-emerald-500/15 border-emerald-400 text-slate-900 dark:text-white'
-                    : 'bg-slate-50 dark:bg-[#04110B] border-slate-200 dark:border-emerald-500/15 text-slate-600 dark:text-slate-300'
+                    ? 'bg-emerald-400/18 border-[#00F5A0]/70 text-white'
+                    : 'eco-glass-subtle text-emerald-100/75 hover:border-emerald-400/40'
                 }`}
               >
-                <Moon className="w-5 h-5 text-emerald-400" />
+                <Moon className="w-5 h-5 text-[#00F5A0]" />
                 <div className="text-sm font-bold">{t('profile.darkMode')}</div>
                 <div className="text-[11px] opacity-75">Kecha va kam yorug‘lik uchun</div>
               </button>
@@ -1274,11 +1266,11 @@ export const EcoProfilePage: React.FC = () => {
                 }}
                 className={`p-4 rounded-2xl border text-left space-y-2 transition-all cursor-pointer ${
                   theme === 'light'
-                    ? 'bg-emerald-500/15 border-emerald-500 text-slate-900 dark:text-white'
-                    : 'bg-slate-50 dark:bg-[#04110B] border-slate-200 dark:border-emerald-500/15 text-slate-600 dark:text-slate-300'
+                    ? 'bg-emerald-400/18 border-[#00F5A0]/70 text-white'
+                    : 'eco-glass-subtle text-emerald-100/75 hover:border-emerald-400/40'
                 }`}
               >
-                <Sun className="w-5 h-5 text-amber-500" />
+                <Sun className="w-5 h-5 text-amber-400" />
                 <div className="text-sm font-bold">{t('profile.lightMode')}</div>
                 <div className="text-[11px] opacity-75">Yorug‘ va tiniq ko‘rinish</div>
               </button>
@@ -1287,7 +1279,7 @@ export const EcoProfilePage: React.FC = () => {
             {/* 7 National Color Themes */}
             <div className="space-y-2.5">
               <div className="flex items-center justify-between gap-2">
-                <div className="text-xs font-bold text-slate-900 dark:text-white">
+                <div className="text-xs font-bold text-white">
                   {t('profile.themeSelectTitle')}
                 </div>
                 {userThemePresetId && siteSettings.theme?.allowUserThemeOverride !== false && (
@@ -1297,7 +1289,7 @@ export const EcoProfilePage: React.FC = () => {
                       setUserThemePresetId(null);
                       triggerHaptic('light');
                     }}
-                    className="text-[11px] font-semibold text-slate-500 hover:underline cursor-pointer"
+                    className="text-[11px] font-semibold text-emerald-300 hover:underline cursor-pointer"
                   >
                     Sayt mavzusi
                   </button>
@@ -1305,7 +1297,7 @@ export const EcoProfilePage: React.FC = () => {
               </div>
 
               {siteSettings.theme?.allowUserThemeOverride === false ? (
-                <p className="text-xs text-slate-500 dark:text-slate-400">
+                <p className="text-xs text-emerald-100/65">
                   Administrator tomonidan umumiy rang mavzusi belgilangan.
                 </p>
               ) : (
@@ -1333,17 +1325,17 @@ export const EcoProfilePage: React.FC = () => {
                               }
                             : undefined
                         }
-                        className={`w-full px-3.5 py-2.5 rounded-2xl border flex items-center justify-between gap-3 text-left transition-colors cursor-pointer ${
+                        className={`w-full px-3.5 py-2.5 min-h-[48px] rounded-2xl border flex items-center justify-between gap-3 text-left transition-colors cursor-pointer ${
                           selected
                             ? ''
-                            : 'bg-slate-50 dark:bg-[#04110B] border-slate-200 dark:border-emerald-500/15 hover:border-slate-300'
+                            : 'eco-glass-subtle hover:border-emerald-400/40'
                         }`}
                       >
                         <div className="min-w-0">
-                          <div className="text-xs font-bold text-slate-900 dark:text-white truncate">
+                          <div className="text-xs font-bold text-white truncate">
                             {preset.name[language] || preset.name.uz}
                           </div>
-                          <div className="text-[11px] text-slate-500 dark:text-slate-400 truncate">
+                          <div className="text-[11px] text-emerald-100/65 truncate">
                             {preset.description[language] || preset.description.uz}
                           </div>
                         </div>
@@ -1352,10 +1344,10 @@ export const EcoProfilePage: React.FC = () => {
                             <span
                               key={sIdx}
                               style={{ backgroundColor: hex }}
-                              className="w-4 h-4 rounded-full border border-black/15 dark:border-white/20"
+                              className="w-4 h-4 rounded-full border border-white/25"
                             />
                           ))}
-                          {selected && <Check className="w-4 h-4 ml-1" style={{ color: 'var(--eco-primary)' }} />}
+                          {selected && <Check className="w-4 h-4 ml-1 text-[#00F5A0]" />}
                         </div>
                       </button>
                     );
@@ -1364,12 +1356,12 @@ export const EcoProfilePage: React.FC = () => {
               )}
             </div>
 
-            <div className="flex items-center justify-between gap-3 p-3.5 rounded-2xl bg-slate-50 dark:bg-[#04110B] border border-slate-200 dark:border-emerald-500/15">
+            <div className="flex items-center justify-between gap-3 p-3.5 rounded-2xl eco-glass-subtle">
               <div>
-                <div className="text-xs font-semibold text-slate-900 dark:text-white">
+                <div className="text-xs font-semibold text-white">
                   Taktil tebranish (Haptic)
                 </div>
-                <div className="text-[11px] text-slate-500 dark:text-slate-400">
+                <div className="text-[11px] text-emerald-100/65">
                   Tugmalar bosilganda yumshoq javob
                 </div>
               </div>
@@ -1379,7 +1371,7 @@ export const EcoProfilePage: React.FC = () => {
                 aria-checked={hapticsEnabled}
                 onClick={handleToggleHaptics}
                 className={`relative w-11 h-6 rounded-full transition-colors shrink-0 cursor-pointer ${
-                  hapticsEnabled ? 'bg-[#22C55E]' : 'bg-slate-300 dark:bg-emerald-950'
+                  hapticsEnabled ? 'bg-[#00F5A0]' : 'bg-[#03160E] border border-emerald-400/25'
                 }`}
               >
                 <span
@@ -1396,20 +1388,20 @@ export const EcoProfilePage: React.FC = () => {
       {/* 5. Tilni tanlash modal */}
       {activeSheet === 'language' && (
         <div
-          className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/70 backdrop-blur-sm"
+          className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-[#020B07]/80 backdrop-blur-md"
           onClick={() => setActiveSheet(null)}
         >
           <div
             onClick={e => e.stopPropagation()}
-            className="w-full max-w-sm rounded-3xl bg-white dark:bg-[#061A12] border border-slate-200 dark:border-emerald-500/30 p-5 sm:p-6 shadow-2xl space-y-4"
+            className="w-full max-w-sm rounded-3xl eco-glass-panel p-5 sm:p-6 space-y-4 text-white"
           >
             <div className="flex items-center justify-between">
-              <h2 className="text-lg font-bold text-slate-900 dark:text-white">Tilni tanlash</h2>
+              <h2 className="text-lg font-bold text-white">Tilni tanlash</h2>
               <button
                 type="button"
                 onClick={() => setActiveSheet(null)}
                 aria-label="Yopish"
-                className="p-2 rounded-full bg-slate-100 dark:bg-[#0A261B] text-slate-500 dark:text-slate-300 cursor-pointer"
+                className="w-10 h-10 rounded-full eco-glass-subtle text-emerald-100/80 hover:text-white flex items-center justify-center cursor-pointer"
               >
                 <X className="w-4 h-4" />
               </button>
@@ -1423,19 +1415,19 @@ export const EcoProfilePage: React.FC = () => {
                     key={option.code}
                     type="button"
                     onClick={() => handleSelectLanguage(option.code)}
-                    className={`w-full px-4 py-3 rounded-2xl border flex items-center justify-between text-left transition-colors cursor-pointer ${
+                    className={`w-full px-4 py-3 min-h-[52px] rounded-2xl border flex items-center justify-between text-left transition-colors cursor-pointer ${
                       selected
-                        ? 'bg-emerald-500/15 border-emerald-400 text-slate-900 dark:text-white'
-                        : 'bg-slate-50 dark:bg-[#04110B] border-slate-200 dark:border-emerald-500/15 text-slate-700 dark:text-slate-200 hover:border-emerald-500/40'
+                        ? 'bg-emerald-400/18 border-[#00F5A0]/70 text-white'
+                        : 'eco-glass-subtle text-emerald-100 hover:border-emerald-400/40'
                     }`}
                   >
                     <div>
                       <div className="text-sm font-semibold">{option.label}</div>
-                      <div className="text-[11px] text-slate-500 dark:text-slate-400">
+                      <div className="text-[11px] text-emerald-100/65">
                         {option.native}
                       </div>
                     </div>
-                    {selected && <Check className="w-4 h-4 text-[#22C55E]" />}
+                    {selected && <Check className="w-4 h-4 text-[#00F5A0]" />}
                   </button>
                 );
               })}
@@ -1447,19 +1439,19 @@ export const EcoProfilePage: React.FC = () => {
       {/* 6. Yordam va qo‘llab-quvvatlash modal */}
       {activeSheet === 'support' && (
         <div
-          className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/70 backdrop-blur-sm overflow-y-auto"
+          className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-[#020B07]/80 backdrop-blur-md overflow-y-auto"
           onClick={() => setActiveSheet(null)}
         >
           <div
             onClick={e => e.stopPropagation()}
-            className="w-full max-w-md rounded-3xl bg-white dark:bg-[#061A12] border border-slate-200 dark:border-emerald-500/30 p-5 sm:p-6 shadow-2xl space-y-4 my-6"
+            className="w-full max-w-md rounded-3xl eco-glass-panel p-5 sm:p-6 space-y-4 my-6 text-white"
           >
             <div className="flex items-center justify-between">
               <div>
-                <h2 className="text-lg font-bold text-slate-900 dark:text-white">
+                <h2 className="text-lg font-bold text-white">
                   Yordam va qo&lsquo;llab-quvvatlash
                 </h2>
-                <p className="text-xs text-slate-500 dark:text-slate-400">
+                <p className="text-xs text-emerald-100/65">
                   EcoHero jamoasi bilan tezkor aloqa
                 </p>
               </div>
@@ -1467,26 +1459,26 @@ export const EcoProfilePage: React.FC = () => {
                 type="button"
                 onClick={() => setActiveSheet(null)}
                 aria-label="Yopish"
-                className="p-2 rounded-full bg-slate-100 dark:bg-[#0A261B] text-slate-500 dark:text-slate-300 cursor-pointer"
+                className="w-10 h-10 rounded-full eco-glass-subtle text-emerald-100/80 hover:text-white flex items-center justify-center cursor-pointer"
               >
                 <X className="w-4 h-4" />
               </button>
             </div>
 
             <div className="space-y-2.5 text-xs">
-              <div className="p-3.5 rounded-2xl bg-slate-50 dark:bg-[#04110B] border border-slate-200 dark:border-emerald-500/15 space-y-1">
-                <div className="font-bold text-slate-900 dark:text-white">
+              <div className="p-3.5 rounded-2xl eco-glass-subtle space-y-1">
+                <div className="font-bold text-white">
                   XP va daraja qanday oshadi?
                 </div>
-                <p className="text-slate-500 dark:text-slate-400 leading-relaxed">
+                <p className="text-emerald-100/70 leading-relaxed">
                   Topshiriqlarni bajarish, ekologik muammolar yuborish va testlardan o&lsquo;tish orqali XP yig&lsquo;asiz. Har bir keyingi daraja qiyinlashib boradi.
                 </p>
               </div>
-              <div className="p-3.5 rounded-2xl bg-slate-50 dark:bg-[#04110B] border border-slate-200 dark:border-emerald-500/15 space-y-1">
-                <div className="font-bold text-slate-900 dark:text-white">
+              <div className="p-3.5 rounded-2xl eco-glass-subtle space-y-1">
+                <div className="font-bold text-white">
                   EcoCoin sovg&lsquo;alari qanday olinadi?
                 </div>
-                <p className="text-slate-500 dark:text-slate-400 leading-relaxed">
+                <p className="text-emerald-100/70 leading-relaxed">
                   Eko-Bozor bo&lsquo;limida vaucherlar va sovg&lsquo;alarni xarid qiling, maktab koordinatori yoki hamkorlar orqali rasman qabul qiling.
                 </p>
               </div>
@@ -1495,7 +1487,7 @@ export const EcoProfilePage: React.FC = () => {
             <button
               type="button"
               onClick={() => openAdTargetUrl('https://t.me/Ecoheros_uz')}
-              className="w-full py-3 px-4 rounded-2xl bg-[#22C55E] hover:bg-emerald-500 text-[#04110B] text-xs font-bold flex items-center justify-center gap-2 cursor-pointer"
+              className="w-full py-3 min-h-[46px] px-4 rounded-2xl eco-btn-neon text-xs flex items-center justify-center gap-2 cursor-pointer"
             >
               <MessageCircle className="w-4 h-4" />
               <span>Telegram orqali bog&lsquo;lanish (@Ecoheros_uz)</span>
@@ -1507,21 +1499,21 @@ export const EcoProfilePage: React.FC = () => {
       {/* 7. Tizimdan chiqish confirmation modal */}
       {activeSheet === 'logout' && (
         <div
-          className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/70 backdrop-blur-sm"
+          className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-[#020B07]/80 backdrop-blur-md"
           onClick={() => setActiveSheet(null)}
         >
           <div
             onClick={e => e.stopPropagation()}
-            className="w-full max-w-sm rounded-3xl bg-white dark:bg-[#061A12] border border-slate-200 dark:border-rose-500/30 p-5 sm:p-6 shadow-2xl space-y-4 text-center"
+            className="w-full max-w-sm rounded-3xl eco-glass-panel border-rose-500/35 p-5 sm:p-6 space-y-4 text-center text-white"
           >
-            <div className="w-12 h-12 rounded-2xl bg-rose-500/15 border border-rose-500/25 text-rose-500 flex items-center justify-center mx-auto">
+            <div className="w-12 h-12 rounded-2xl bg-rose-500/15 border border-rose-400/30 text-rose-400 flex items-center justify-center mx-auto">
               <LogOut className="w-6 h-6" />
             </div>
             <div className="space-y-1">
-              <h2 className="text-lg font-bold text-slate-900 dark:text-white">
+              <h2 className="text-lg font-bold text-white">
                 Tizimdan chiqish
               </h2>
-              <p className="text-xs text-slate-500 dark:text-slate-400">
+              <p className="text-xs text-emerald-100/70">
                 Hisobingizdan chiqmoqchimisiz? Natijalaringiz bazada saqlanib qoladi.
               </p>
             </div>
@@ -1529,7 +1521,7 @@ export const EcoProfilePage: React.FC = () => {
               <button
                 type="button"
                 onClick={() => setActiveSheet(null)}
-                className="flex-1 py-2.5 rounded-xl border border-slate-200 dark:border-emerald-500/20 text-xs font-semibold text-slate-700 dark:text-slate-200 cursor-pointer"
+                className="flex-1 py-2.5 min-h-[44px] rounded-xl eco-glass-subtle text-xs font-semibold text-emerald-100 cursor-pointer"
               >
                 Bekor qilish
               </button>
@@ -1537,7 +1529,7 @@ export const EcoProfilePage: React.FC = () => {
                 type="button"
                 onClick={handleConfirmLogout}
                 disabled={loggingOut}
-                className="flex-1 py-2.5 rounded-xl bg-rose-500 hover:bg-rose-600 text-white text-xs font-bold cursor-pointer disabled:opacity-50"
+                className="flex-1 py-2.5 min-h-[44px] rounded-xl bg-rose-500 hover:bg-rose-600 text-white text-xs font-bold cursor-pointer disabled:opacity-50"
               >
                 {loggingOut ? 'Chiqilmoqda...' : 'Chiqish'}
               </button>

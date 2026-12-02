@@ -115,24 +115,24 @@ export const AuthModal: React.FC<AuthModalProps> = ({ isOpen, onClose }) => {
   };
 
   return (
-    <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/75 backdrop-blur-md overflow-y-auto">
-      <div className="w-full max-w-md rounded-3xl bg-white dark:bg-[#061812] border border-slate-200 dark:border-emerald-500/25 p-5 sm:p-6 space-y-5 shadow-2xl my-6 relative">
+    <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/80 backdrop-blur-md overflow-y-auto">
+      <div className="w-full max-w-md rounded-3xl eco-glass-panel border-[#00F5A0]/30 p-5 sm:p-6 space-y-5 my-6 relative text-white">
 
         {/* Close button */}
         <button
           onClick={onClose}
-          className="absolute top-4 right-4 p-1.5 rounded-xl text-slate-400 hover:text-slate-600 dark:hover:text-white bg-slate-100 dark:bg-[#040D0A] cursor-pointer"
+          className="absolute top-4 right-4 min-w-[44px] min-h-[44px] rounded-xl text-emerald-100/75 hover:text-white eco-glass-subtle flex items-center justify-center cursor-pointer"
           aria-label="Yopish"
         >
           <X className="w-4 h-4" />
         </button>
 
         {/* Modal Header */}
-        <div className="space-y-1">
-          <span className="text-[10px] font-black text-emerald-600 dark:text-[#00F5A0] uppercase tracking-wider">
+        <div className="space-y-1 pr-10">
+          <span className="text-[10px] font-black text-[#00F5A0] uppercase tracking-wider">
             ECO HERO YAGONA ACCOUNT TIZIMI
           </span>
-          <h2 className="text-xl font-black text-slate-900 dark:text-white">
+          <h2 className="text-xl font-black text-white">
             {mode === 'login'
               ? 'Tizimga Kirish'
               : mode === 'phone'
@@ -141,7 +141,7 @@ export const AuthModal: React.FC<AuthModalProps> = ({ isOpen, onClose }) => {
               ? 'Telegram Orqali Kirish'
               : "Eko-Qahramon Bo'lish"}
           </h2>
-          <p className="text-xs text-slate-500 dark:text-slate-400">
+          <p className="text-xs text-emerald-100/75">
             {mode === 'login'
               ? 'Email, telefon raqam yoki @username orqali yagona hisobingizga kiring'
               : mode === 'phone'
@@ -153,7 +153,7 @@ export const AuthModal: React.FC<AuthModalProps> = ({ isOpen, onClose }) => {
         </div>
 
         {/* Tab Switcher */}
-        <div className="grid grid-cols-4 rounded-xl bg-slate-100 dark:bg-[#040D0A] border border-slate-200 dark:border-emerald-500/15 p-1 text-[11px] font-bold gap-1">
+        <div className="grid grid-cols-4 rounded-xl eco-glass-subtle p-1 text-[11px] font-bold gap-1">
           {[
             { id: 'login' as const, label: 'Kirish' },
             { id: 'phone' as const, label: 'Telefon' },
@@ -169,10 +169,10 @@ export const AuthModal: React.FC<AuthModalProps> = ({ isOpen, onClose }) => {
                 setRecoveryMethods(null);
                 setOtpInfo(null);
               }}
-              className={`py-2 rounded-lg transition-colors cursor-pointer ${
+              className={`min-h-[40px] py-2 rounded-lg transition-colors cursor-pointer ${
                 mode === tab.id
-                  ? 'bg-white dark:bg-[#061812] text-emerald-600 dark:text-[#00F5A0] border border-emerald-500/20 shadow-xs'
-                  : 'text-slate-500 hover:text-slate-900 dark:hover:text-white'
+                  ? 'eco-btn-neon'
+                  : 'text-emerald-100/75 hover:text-white'
               }`}
             >
               {tab.label}
@@ -181,9 +181,9 @@ export const AuthModal: React.FC<AuthModalProps> = ({ isOpen, onClose }) => {
         </div>
 
         {error && (
-          <div className="p-3 rounded-xl bg-rose-50 dark:bg-rose-950/40 border border-rose-200 dark:border-rose-800 text-rose-700 dark:text-rose-300 text-xs space-y-2">
+          <div className="p-3 rounded-xl bg-rose-950/60 border border-rose-500/40 text-rose-200 text-xs space-y-2">
             <div className="flex items-start gap-2">
-              <AlertCircle className="w-4 h-4 shrink-0 mt-0.5" />
+              <AlertCircle className="w-4 h-4 shrink-0 mt-0.5 text-rose-400" />
               <span>{error}</span>
             </div>
             {recoveryMethods && recoveryMethods.length > 0 && (
@@ -192,7 +192,7 @@ export const AuthModal: React.FC<AuthModalProps> = ({ isOpen, onClose }) => {
                   <button
                     type="button"
                     onClick={handleGoogleSignIn}
-                    className="px-2.5 py-1 rounded-lg bg-emerald-500 text-[#04110B] font-extrabold text-[10px] cursor-pointer"
+                    className="min-h-[36px] px-2.5 py-1 rounded-lg eco-btn-neon text-[10px] cursor-pointer"
                   >
                     Google bilan kirish
                   </button>
@@ -205,7 +205,7 @@ export const AuthModal: React.FC<AuthModalProps> = ({ isOpen, onClose }) => {
                       setError(null);
                       setRecoveryMethods(null);
                     }}
-                    className="px-2.5 py-1 rounded-lg bg-white dark:bg-[#040D0A] border border-emerald-500/30 text-emerald-400 font-extrabold text-[10px] cursor-pointer"
+                    className="min-h-[36px] px-2.5 py-1 rounded-lg eco-glass-subtle border-[#00F5A0]/40 text-[#00F5A0] font-extrabold text-[10px] cursor-pointer"
                   >
                     Parol bilan kirish
                   </button>
@@ -218,7 +218,7 @@ export const AuthModal: React.FC<AuthModalProps> = ({ isOpen, onClose }) => {
                       setError(null);
                       setRecoveryMethods(null);
                     }}
-                    className="px-2.5 py-1 rounded-lg bg-sky-500/20 border border-sky-500/40 text-sky-400 font-extrabold text-[10px] cursor-pointer"
+                    className="min-h-[36px] px-2.5 py-1 rounded-lg bg-sky-500/20 border border-sky-400/40 text-sky-300 font-extrabold text-[10px] cursor-pointer"
                   >
                     Telegram /web kodi
                   </button>
@@ -229,8 +229,8 @@ export const AuthModal: React.FC<AuthModalProps> = ({ isOpen, onClose }) => {
         )}
 
         {otpInfo && (
-          <div className="p-3 rounded-xl bg-emerald-500/10 border border-emerald-500/30 text-emerald-700 dark:text-emerald-300 text-xs flex items-start gap-2">
-            <CheckCircle2 className="w-4 h-4 shrink-0 mt-0.5" />
+          <div className="p-3 rounded-xl bg-emerald-500/15 border border-[#00F5A0]/35 text-emerald-100 text-xs flex items-start gap-2">
+            <CheckCircle2 className="w-4 h-4 shrink-0 mt-0.5 text-[#00F5A0]" />
             <span>{otpInfo}</span>
           </div>
         )}
@@ -241,28 +241,28 @@ export const AuthModal: React.FC<AuthModalProps> = ({ isOpen, onClose }) => {
           {mode === 'register' && (
             <>
               <div>
-                <label className="text-xs font-bold text-slate-700 dark:text-slate-300 block mb-1">
+                <label className="text-xs font-bold text-emerald-100 block mb-1">
                   To'liq Ism va Familiya
                 </label>
                 <div className="relative">
-                  <User className="w-4 h-4 absolute left-3 top-1/2 -translate-y-1/2 text-slate-400" />
+                  <User className="w-4 h-4 absolute left-3 top-1/2 -translate-y-1/2 text-emerald-300/70" />
                   <input
                     type="text"
                     required
                     value={fullName}
                     onChange={e => setFullName(e.target.value)}
                     placeholder="Masalan: Sardor Aliyev"
-                    className="w-full pl-9 pr-3 py-2.5 rounded-xl bg-slate-50 dark:bg-[#040D0A] border border-slate-200 dark:border-emerald-500/20 text-xs text-slate-900 dark:text-white focus:outline-none focus:border-emerald-500"
+                    className="w-full min-h-[44px] pl-9 pr-3 py-2.5 rounded-xl eco-glass-input text-xs focus:outline-none focus:border-[#00F5A0]"
                   />
                 </div>
               </div>
 
-              <p className="text-[11px] text-emerald-700 dark:text-emerald-300 bg-emerald-500/10 border border-emerald-500/20 rounded-xl px-3 py-2">
+              <p className="text-[11px] text-emerald-100/85 bg-emerald-500/15 border border-emerald-500/25 rounded-xl px-3 py-2">
                 Yangi hisoblar &quot;O&apos;quvchi&quot; maqomida ochiladi. Agar email yoki raqam avval ro&apos;yxatdan o&apos;tgan bo&apos;lsa, yagona hisobingizga ulanadi.
               </p>
 
               <div>
-                <label className="text-xs font-bold text-slate-700 dark:text-slate-300 block mb-1">
+                <label className="text-xs font-bold text-emerald-100 block mb-1">
                   Telefon Raqami
                 </label>
                 <input
@@ -271,13 +271,13 @@ export const AuthModal: React.FC<AuthModalProps> = ({ isOpen, onClose }) => {
                   value={phoneNumber}
                   onChange={e => setPhoneNumber(e.target.value)}
                   placeholder="+998 90 123 45 67"
-                  className="w-full px-3 py-2.5 rounded-xl bg-slate-50 dark:bg-[#040D0A] border border-slate-200 dark:border-emerald-500/20 text-xs text-slate-900 dark:text-white focus:outline-none focus:border-emerald-500 font-mono"
+                  className="w-full min-h-[44px] px-3 py-2.5 rounded-xl eco-glass-input text-xs focus:outline-none focus:border-[#00F5A0] font-mono tabular-nums"
                 />
               </div>
 
               <div className="grid grid-cols-2 gap-3">
                 <div>
-                  <label className="text-xs font-bold text-slate-700 dark:text-slate-300 block mb-1">
+                  <label className="text-xs font-bold text-emerald-100 block mb-1">
                     Viloyat
                   </label>
                   <select
@@ -288,24 +288,24 @@ export const AuthModal: React.FC<AuthModalProps> = ({ isOpen, onClose }) => {
                       const list = UZBEKISTAN_DISTRICTS[nextReg] || [];
                       setDistrict(list[0] || '');
                     }}
-                    className="w-full px-3 py-2.5 rounded-xl bg-slate-50 dark:bg-[#040D0A] border border-slate-200 dark:border-emerald-500/20 text-xs text-slate-900 dark:text-white focus:outline-none focus:border-emerald-500"
+                    className="w-full min-h-[44px] px-3 py-2.5 rounded-xl eco-glass-input text-xs focus:outline-none focus:border-[#00F5A0]"
                   >
                     {UZBEKISTAN_REGIONS.map(reg => (
-                      <option key={reg} value={reg}>{reg}</option>
+                      <option key={reg} value={reg} className="bg-[#041B12] text-white">{reg}</option>
                     ))}
                   </select>
                 </div>
                 <div>
-                  <label className="text-xs font-bold text-slate-700 dark:text-slate-300 block mb-1">
+                  <label className="text-xs font-bold text-emerald-100 block mb-1">
                     Tuman / Shahar
                   </label>
                   <select
                     value={district}
                     onChange={e => setDistrict(e.target.value)}
-                    className="w-full px-3 py-2.5 rounded-xl bg-slate-50 dark:bg-[#040D0A] border border-slate-200 dark:border-emerald-500/20 text-xs text-slate-900 dark:text-white focus:outline-none focus:border-emerald-500"
+                    className="w-full min-h-[44px] px-3 py-2.5 rounded-xl eco-glass-input text-xs focus:outline-none focus:border-[#00F5A0]"
                   >
                     {(UZBEKISTAN_DISTRICTS[region] || []).map(dist => (
-                      <option key={dist} value={dist}>{dist}</option>
+                      <option key={dist} value={dist} className="bg-[#041B12] text-white">{dist}</option>
                     ))}
                   </select>
                 </div>
@@ -313,7 +313,7 @@ export const AuthModal: React.FC<AuthModalProps> = ({ isOpen, onClose }) => {
 
               <div className="grid grid-cols-2 gap-3">
                 <div>
-                  <label className="text-xs font-bold text-slate-700 dark:text-slate-300 block mb-1">
+                  <label className="text-xs font-bold text-emerald-100 block mb-1">
                     Maktab nomi / raqami
                   </label>
                   <input
@@ -322,11 +322,11 @@ export const AuthModal: React.FC<AuthModalProps> = ({ isOpen, onClose }) => {
                     value={schoolName}
                     onChange={e => setSchoolName(e.target.value)}
                     placeholder="17-maktab"
-                    className="w-full px-3 py-2.5 rounded-xl bg-slate-50 dark:bg-[#040D0A] border border-slate-200 dark:border-emerald-500/20 text-xs text-slate-900 dark:text-white focus:outline-none focus:border-emerald-500"
+                    className="w-full min-h-[44px] px-3 py-2.5 rounded-xl eco-glass-input text-xs focus:outline-none focus:border-[#00F5A0]"
                   />
                 </div>
                 <div>
-                  <label className="text-xs font-bold text-slate-700 dark:text-slate-300 block mb-1">
+                  <label className="text-xs font-bold text-emerald-100 block mb-1">
                     Sinf / Guruh
                   </label>
                   <input
@@ -334,7 +334,7 @@ export const AuthModal: React.FC<AuthModalProps> = ({ isOpen, onClose }) => {
                     value={grade}
                     onChange={e => setGrade(e.target.value)}
                     placeholder="9-'B'"
-                    className="w-full px-3 py-2.5 rounded-xl bg-slate-50 dark:bg-[#040D0A] border border-slate-200 dark:border-emerald-500/20 text-xs text-slate-900 dark:text-white focus:outline-none focus:border-emerald-500"
+                    className="w-full min-h-[44px] px-3 py-2.5 rounded-xl eco-glass-input text-xs focus:outline-none focus:border-[#00F5A0]"
                   />
                 </div>
               </div>
@@ -344,24 +344,24 @@ export const AuthModal: React.FC<AuthModalProps> = ({ isOpen, onClose }) => {
           {mode === 'phone' ? (
             <div className="space-y-3">
               <div>
-                <label className="text-xs font-bold text-slate-700 dark:text-slate-300 block mb-1">
+                <label className="text-xs font-bold text-emerald-100 block mb-1">
                   Telefon Raqami
                 </label>
                 <div className="relative">
-                  <Phone className="w-4 h-4 absolute left-3 top-1/2 -translate-y-1/2 text-slate-400" />
+                  <Phone className="w-4 h-4 absolute left-3 top-1/2 -translate-y-1/2 text-emerald-300/70" />
                   <input
                     type="tel"
                     required
                     value={otpPhone}
                     onChange={e => setOtpPhone(e.target.value)}
                     placeholder="+998 90 123 45 67"
-                    className="w-full pl-9 pr-3 py-2.5 rounded-xl bg-slate-50 dark:bg-[#040D0A] border border-slate-200 dark:border-emerald-500/20 text-xs font-mono text-slate-900 dark:text-white focus:outline-none focus:border-emerald-500"
+                    className="w-full min-h-[44px] pl-9 pr-3 py-2.5 rounded-xl eco-glass-input text-xs font-mono tabular-nums focus:outline-none focus:border-[#00F5A0]"
                   />
                 </div>
               </div>
               {otpStep === 'verify' && (
                 <div>
-                  <label className="text-xs font-bold text-slate-700 dark:text-slate-300 block mb-1">
+                  <label className="text-xs font-bold text-emerald-100 block mb-1">
                     6 Xonali Tasdiqlash Kodi
                   </label>
                   <input
@@ -371,36 +371,36 @@ export const AuthModal: React.FC<AuthModalProps> = ({ isOpen, onClose }) => {
                     value={otpCode}
                     onChange={e => setOtpCode(e.target.value)}
                     placeholder="123456"
-                    className="w-full px-3 py-2.5 rounded-xl bg-slate-50 dark:bg-[#040D0A] border border-emerald-500/30 text-xs font-mono tracking-widest text-slate-900 dark:text-white focus:outline-none focus:border-emerald-500"
+                    className="w-full min-h-[44px] px-3 py-2.5 rounded-xl eco-glass-input border-[#00F5A0]/40 text-xs font-mono tabular-nums tracking-widest focus:outline-none focus:border-[#00F5A0]"
                   />
                 </div>
               )}
             </div>
           ) : mode === 'telegram' ? (
             <div className="space-y-3">
-              <div className="p-3.5 rounded-2xl bg-emerald-500/10 border border-emerald-500/25 text-xs text-slate-700 dark:text-slate-200 space-y-1.5">
-                <p className="font-bold text-emerald-700 dark:text-[#00F5A0]">
+              <div className="p-3.5 rounded-2xl bg-emerald-500/15 border border-emerald-500/30 text-xs text-emerald-100 space-y-1.5">
+                <p className="font-bold text-[#00F5A0]">
                   Bot va Web / PWA yagona xotirasini ulash:
                 </p>
                 <p className="text-[11px] leading-relaxed">
-                  1. Telegram botga kirib <code className="font-mono font-bold">/web</code> buyrug&apos;ini yuboring.
+                  1. Telegram botga kirib <code className="font-mono font-bold text-white">/web</code> buyrug&apos;ini yuboring.
                   <br />
                   2. Bot bergan 6 belgili kodni pastga kiriting yoki tayyor havolani bosing.
                 </p>
               </div>
               <div>
-                <label className="text-xs font-bold text-slate-700 dark:text-slate-300 block mb-1">
+                <label className="text-xs font-bold text-emerald-100 block mb-1">
                   Telegram Bot Kirish Kodi
                 </label>
                 <div className="relative">
-                  <KeyRound className="w-4 h-4 absolute left-3 top-1/2 -translate-y-1/2 text-slate-400" />
+                  <KeyRound className="w-4 h-4 absolute left-3 top-1/2 -translate-y-1/2 text-emerald-300/70" />
                   <input
                     type="text"
                     required
                     value={tgCode}
                     onChange={e => setTgCode(e.target.value.toUpperCase())}
                     placeholder="Masalan: A3F9C2"
-                    className="w-full pl-9 pr-3 py-2.5 rounded-xl bg-slate-50 dark:bg-[#040D0A] border border-slate-200 dark:border-emerald-500/20 text-xs font-mono tracking-widest uppercase text-slate-900 dark:text-white focus:outline-none focus:border-emerald-500"
+                    className="w-full min-h-[44px] pl-9 pr-3 py-2.5 rounded-xl eco-glass-input text-xs font-mono tracking-widest uppercase focus:outline-none focus:border-[#00F5A0]"
                   />
                 </div>
               </div>
@@ -408,28 +408,28 @@ export const AuthModal: React.FC<AuthModalProps> = ({ isOpen, onClose }) => {
           ) : (
             <>
               <div>
-                <label className="text-xs font-bold text-slate-700 dark:text-slate-300 block mb-1">
+                <label className="text-xs font-bold text-emerald-100 block mb-1">
                   {mode === 'login' ? 'Email, Telefon yoki @username' : 'Elektron Pochta'}
                 </label>
                 <div className="relative">
-                  <AtSign className="w-4 h-4 absolute left-3 top-1/2 -translate-y-1/2 text-slate-400" />
+                  <AtSign className="w-4 h-4 absolute left-3 top-1/2 -translate-y-1/2 text-emerald-300/70" />
                   <input
                     type={mode === 'login' ? 'text' : 'email'}
                     required
                     value={email}
                     onChange={e => setEmail(e.target.value)}
                     placeholder={mode === 'login' ? 'email@gmail.com, +998901234567 yoki @username' : 'misol@maktab.uz'}
-                    className="w-full pl-9 pr-3 py-2.5 rounded-xl bg-slate-50 dark:bg-[#040D0A] border border-slate-200 dark:border-emerald-500/20 text-xs text-slate-900 dark:text-white focus:outline-none focus:border-emerald-500"
+                    className="w-full min-h-[44px] pl-9 pr-3 py-2.5 rounded-xl eco-glass-input text-xs focus:outline-none focus:border-[#00F5A0]"
                   />
                 </div>
               </div>
 
               <div>
-                <label className="text-xs font-bold text-slate-700 dark:text-slate-300 block mb-1">
+                <label className="text-xs font-bold text-emerald-100 block mb-1">
                   Maxfiy Parol
                 </label>
                 <div className="relative">
-                  <Lock className="w-4 h-4 absolute left-3 top-1/2 -translate-y-1/2 text-slate-400" />
+                  <Lock className="w-4 h-4 absolute left-3 top-1/2 -translate-y-1/2 text-emerald-300/70" />
                   <input
                     type="password"
                     required
@@ -437,7 +437,7 @@ export const AuthModal: React.FC<AuthModalProps> = ({ isOpen, onClose }) => {
                     value={password}
                     onChange={e => setPassword(e.target.value)}
                     placeholder="Kamida 6 ta belgi"
-                    className="w-full pl-9 pr-3 py-2.5 rounded-xl bg-slate-50 dark:bg-[#040D0A] border border-slate-200 dark:border-emerald-500/20 text-xs text-slate-900 dark:text-white focus:outline-none focus:border-emerald-500"
+                    className="w-full min-h-[44px] pl-9 pr-3 py-2.5 rounded-xl eco-glass-input text-xs focus:outline-none focus:border-[#00F5A0]"
                   />
                 </div>
               </div>
@@ -447,7 +447,7 @@ export const AuthModal: React.FC<AuthModalProps> = ({ isOpen, onClose }) => {
           <button
             type="submit"
             disabled={loading}
-            className="w-full py-3 bg-gradient-to-r from-[#00F5A0] to-[#10B981] hover:brightness-105 text-[#04110B] font-black text-xs uppercase tracking-wider rounded-xl border-b-[3px] border-emerald-700 active:translate-y-[1px] transition-all cursor-pointer disabled:opacity-50 min-h-[44px]"
+            className="w-full py-3 eco-btn-neon text-xs uppercase tracking-wider rounded-xl transition-all cursor-pointer disabled:opacity-50 min-h-[44px]"
           >
             {loading
               ? 'Bajarilmoqda...'
@@ -466,7 +466,7 @@ export const AuthModal: React.FC<AuthModalProps> = ({ isOpen, onClose }) => {
             type="button"
             disabled={loading}
             onClick={handleGoogleSignIn}
-            className="w-full py-2.5 bg-slate-100 dark:bg-[#040D0A] hover:bg-slate-200 dark:hover:bg-emerald-500/10 text-slate-900 dark:text-white border border-slate-200 dark:border-emerald-500/20 font-bold text-xs rounded-xl transition-all cursor-pointer disabled:opacity-50 min-h-[42px]"
+            className="w-full py-2.5 eco-glass-subtle hover:border-[#00F5A0]/50 text-white font-bold text-xs rounded-xl transition-all cursor-pointer disabled:opacity-50 min-h-[44px]"
           >
             Google akkaunt bilan kirish
           </button>

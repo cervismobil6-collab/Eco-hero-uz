@@ -169,11 +169,11 @@ export const RoleRequestModal: React.FC<RoleRequestModalProps> = ({
   };
 
   return (
-    <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/75 backdrop-blur-md overflow-y-auto">
-      <div className="w-full max-w-2xl rounded-3xl bg-white dark:bg-[#061812] border border-slate-200 dark:border-emerald-500/25 p-5 sm:p-6 space-y-4 shadow-2xl relative my-6">
+    <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/80 backdrop-blur-md overflow-y-auto">
+      <div className="w-full max-w-2xl rounded-3xl eco-glass-panel border-[#00F5A0]/30 p-5 sm:p-6 space-y-4 relative my-6 text-white">
         <button
           onClick={handleClose}
-          className="absolute top-4 right-4 p-2 rounded-xl text-slate-400 hover:text-slate-600 dark:hover:text-white bg-slate-100 dark:bg-[#040D0A] transition-colors cursor-pointer"
+          className="absolute top-4 right-4 min-w-[44px] min-h-[44px] p-2 rounded-xl text-emerald-100/75 hover:text-white eco-glass-subtle flex items-center justify-center transition-colors cursor-pointer"
           aria-label="Yopish"
         >
           <X className="w-4 h-4" />
@@ -181,44 +181,44 @@ export const RoleRequestModal: React.FC<RoleRequestModalProps> = ({
 
         {!submitted ? (
           <>
-            <div className="flex items-start gap-3.5 pr-8">
-              <div className="w-11 h-11 rounded-2xl bg-amber-500/15 border border-amber-500/30 text-amber-500 flex items-center justify-center shrink-0">
+            <div className="flex items-start gap-3.5 pr-12">
+              <div className="w-11 h-11 rounded-2xl bg-amber-500/15 border border-amber-400/35 text-amber-400 flex items-center justify-center shrink-0">
                 <Lock className="w-5 h-5" />
               </div>
               <div className="space-y-1">
-                <span className="text-[10px] font-black uppercase tracking-wider text-amber-500">
+                <span className="text-[10px] font-black uppercase tracking-wider text-amber-300">
                   Rasmiy Lavozim Arizasi · Ierarxik Tasdiqlash
                 </span>
-                <h3 className="text-lg font-black text-slate-900 dark:text-white leading-tight">
+                <h3 className="text-lg font-black text-white leading-tight">
                   {meta.title} Lavozimiga Ariza Topshirish
                 </h3>
-                <p className="text-xs text-slate-500 dark:text-slate-400">
+                <p className="text-xs text-emerald-100/75">
                   Eko-Elchi arizasi to‘g‘ridan-to‘g‘ri ko‘rsatilgan maktab sardoriga, Maktab Sardori tuman koordinatoriga, Tuman Koordinatori esa viloyat koordinatoriga (hamda Super Adminga) borib tushadi.
                 </p>
               </div>
             </div>
 
             {myApps.length > 0 && (
-              <div className="p-3 rounded-2xl bg-slate-50 dark:bg-[#040D0A] border border-slate-200 dark:border-emerald-500/20 space-y-2">
-                <div className="text-[10px] font-black uppercase tracking-wider text-slate-500 flex items-center gap-1.5">
-                  <Clock className="w-3.5 h-3.5" /> So‘nggi arizalaringiz holati
+              <div className="p-3 rounded-2xl eco-glass-subtle space-y-2">
+                <div className="text-[10px] font-black uppercase tracking-wider text-emerald-100/75 flex items-center gap-1.5">
+                  <Clock className="w-3.5 h-3.5 text-[#00F5A0]" /> So‘nggi arizalaringiz holati
                 </div>
                 {myApps.map(app => (
-                  <div key={app.id} className="flex items-center justify-between text-xs border-t border-slate-200 dark:border-emerald-500/15 pt-2">
+                  <div key={app.id} className="flex items-center justify-between text-xs border-t border-emerald-500/15 pt-2">
                     <div>
-                      <span className="font-bold text-slate-800 dark:text-slate-200">{app.requestedRoleName || app.requestedRole}</span>
-                      <span className="text-slate-500 dark:text-slate-400"> · {app.officialSchoolName}</span>
+                      <span className="font-bold text-white">{app.requestedRoleName || app.requestedRole}</span>
+                      <span className="text-emerald-100/75"> · {app.officialSchoolName}</span>
                       {app.adminNote && (
-                        <div className="text-[11px] text-amber-600 dark:text-amber-400 mt-0.5">Izoh: {app.adminNote}</div>
+                        <div className="text-[11px] text-amber-300 mt-0.5">Izoh: {app.adminNote}</div>
                       )}
                     </div>
                     <span
                       className={`text-[11px] font-bold uppercase ${
                         app.status === 'approved'
-                          ? 'text-emerald-500'
+                          ? 'text-[#00F5A0]'
                           : app.status === 'rejected'
-                          ? 'text-rose-500'
-                          : 'text-amber-500'
+                          ? 'text-rose-400'
+                          : 'text-amber-300'
                       }`}
                     >
                       {app.status === 'needs_info' ? "Qo'shimcha ma'lumot" : app.status}
@@ -228,29 +228,31 @@ export const RoleRequestModal: React.FC<RoleRequestModalProps> = ({
               </div>
             )}
 
-            <div className="p-3.5 rounded-2xl bg-slate-50 dark:bg-[#040D0A] border border-slate-200 dark:border-emerald-500/20 flex items-center gap-3">
-              <div className={`p-2.5 rounded-xl bg-slate-200 dark:bg-[#061812] border border-emerald-500/20 ${meta.color}`}>
-                <RoleIcon className="w-5 h-5" />
-              </div>
-              <div className="text-xs flex-1">
-                <div className="font-bold text-slate-900 dark:text-white">{meta.title}</div>
-                <div className="text-slate-500 dark:text-slate-400 text-[11px] leading-snug">{meta.desc}</div>
+            <div className="p-3.5 rounded-2xl eco-glass-subtle flex flex-col sm:flex-row sm:items-center gap-3">
+              <div className="flex items-center gap-3 flex-1 min-w-0">
+                <div className={`p-2.5 rounded-xl eco-glass-card ${meta.color} shrink-0`}>
+                  <RoleIcon className="w-5 h-5" />
+                </div>
+                <div className="text-xs min-w-0">
+                  <div className="font-bold text-white">{meta.title}</div>
+                  <div className="text-emerald-100/75 text-[11px] leading-snug">{meta.desc}</div>
+                </div>
               </div>
               <select
                 value={requestedRole}
                 onChange={e => setRequestedRole(e.target.value as UserRole)}
-                className="px-2.5 py-2 rounded-xl bg-white dark:bg-[#061812] border border-slate-200 dark:border-emerald-500/20 text-xs font-bold text-slate-800 dark:text-slate-200"
+                className="min-h-[44px] px-3 py-2 rounded-xl eco-glass-input text-xs font-bold focus:outline-none focus:border-[#00F5A0] shrink-0"
               >
-                <option value="ambassador">Maktab Eko-Elchisi</option>
-                <option value="school_admin">Maktab Sardori</option>
-                <option value="district_coordinator">Tuman Koordinatori</option>
-                <option value="regional_coordinator">Viloyat Koordinatori</option>
+                <option value="ambassador" className="bg-[#041B12] text-white">Maktab Eko-Elchisi</option>
+                <option value="school_admin" className="bg-[#041B12] text-white">Maktab Sardori</option>
+                <option value="district_coordinator" className="bg-[#041B12] text-white">Tuman Koordinatori</option>
+                <option value="regional_coordinator" className="bg-[#041B12] text-white">Viloyat Koordinatori</option>
               </select>
             </div>
 
             {errorMsg && (
-              <div className="p-3 rounded-xl bg-rose-500/10 border border-rose-500/30 text-rose-600 dark:text-rose-400 text-xs flex items-center gap-2">
-                <AlertCircle className="w-4 h-4 shrink-0" />
+              <div className="p-3 rounded-xl bg-rose-950/60 border border-rose-500/40 text-rose-200 text-xs flex items-center gap-2">
+                <AlertCircle className="w-4 h-4 shrink-0 text-rose-400" />
                 <span>{errorMsg}</span>
               </div>
             )}
@@ -258,8 +260,8 @@ export const RoleRequestModal: React.FC<RoleRequestModalProps> = ({
             <form onSubmit={handleSubmit} className="space-y-3">
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
                 <div>
-                  <label className="block text-xs font-semibold text-slate-700 dark:text-slate-300 mb-1">
-                    To‘liq ism-familiya <span className="text-rose-500">*</span>
+                  <label className="block text-xs font-semibold text-emerald-100 mb-1">
+                    To‘liq ism-familiya <span className="text-rose-400">*</span>
                   </label>
                   <input
                     type="text"
@@ -267,11 +269,11 @@ export const RoleRequestModal: React.FC<RoleRequestModalProps> = ({
                     value={fullName}
                     onChange={e => setFullName(e.target.value)}
                     placeholder="Masalan: Azizbek Karimov"
-                    className="w-full px-3 py-2.5 rounded-xl bg-slate-50 dark:bg-[#040D0A] border border-slate-200 dark:border-emerald-500/20 text-xs text-slate-900 dark:text-white focus:outline-none focus:border-emerald-500"
+                    className="w-full min-h-[44px] px-3 py-2.5 rounded-xl eco-glass-input text-xs focus:outline-none focus:border-[#00F5A0]"
                   />
                 </div>
                 <div>
-                  <label className="block text-xs font-semibold text-slate-700 dark:text-slate-300 mb-1">
+                  <label className="block text-xs font-semibold text-emerald-100 mb-1">
                     Telegram User ID
                   </label>
                   <input
@@ -279,37 +281,37 @@ export const RoleRequestModal: React.FC<RoleRequestModalProps> = ({
                     value={telegramId}
                     onChange={e => setTelegramId(e.target.value)}
                     placeholder="Masalan: 8832599080"
-                    className="w-full px-3 py-2.5 rounded-xl bg-slate-50 dark:bg-[#040D0A] border border-slate-200 dark:border-emerald-500/20 text-xs font-mono text-slate-900 dark:text-white focus:outline-none focus:border-emerald-500"
+                    className="w-full min-h-[44px] px-3 py-2.5 rounded-xl eco-glass-input text-xs font-mono tabular-nums focus:outline-none focus:border-[#00F5A0]"
                   />
                 </div>
               </div>
 
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
                 <div>
-                  <label className="block text-xs font-semibold text-slate-700 dark:text-slate-300 mb-1">
-                    Viloyat <span className="text-rose-500">*</span>
+                  <label className="block text-xs font-semibold text-emerald-100 mb-1">
+                    Viloyat <span className="text-rose-400">*</span>
                   </label>
                   <select
                     value={region}
                     onChange={e => handleRegionChange(e.target.value)}
-                    className="w-full px-3 py-2.5 rounded-xl bg-slate-50 dark:bg-[#040D0A] border border-slate-200 dark:border-emerald-500/20 text-xs text-slate-900 dark:text-white focus:outline-none focus:border-emerald-500"
+                    className="w-full min-h-[44px] px-3 py-2.5 rounded-xl eco-glass-input text-xs focus:outline-none focus:border-[#00F5A0]"
                   >
                     {UZBEKISTAN_REGIONS.map(r => (
-                      <option key={r} value={r}>{r}</option>
+                      <option key={r} value={r} className="bg-[#041B12] text-white">{r}</option>
                     ))}
                   </select>
                 </div>
                 <div>
-                  <label className="block text-xs font-semibold text-slate-700 dark:text-slate-300 mb-1">
-                    Tuman / Shahar <span className="text-rose-500">*</span>
+                  <label className="block text-xs font-semibold text-emerald-100 mb-1">
+                    Tuman / Shahar <span className="text-rose-400">*</span>
                   </label>
                   <select
                     value={district}
                     onChange={e => setDistrict(e.target.value)}
-                    className="w-full px-3 py-2.5 rounded-xl bg-slate-50 dark:bg-[#040D0A] border border-slate-200 dark:border-emerald-500/20 text-xs text-slate-900 dark:text-white focus:outline-none focus:border-emerald-500"
+                    className="w-full min-h-[44px] px-3 py-2.5 rounded-xl eco-glass-input text-xs focus:outline-none focus:border-[#00F5A0]"
                   >
                     {(UZBEKISTAN_DISTRICTS[region] || []).map(d => (
-                      <option key={d} value={d}>{d}</option>
+                      <option key={d} value={d} className="bg-[#041B12] text-white">{d}</option>
                     ))}
                   </select>
                 </div>
@@ -317,8 +319,8 @@ export const RoleRequestModal: React.FC<RoleRequestModalProps> = ({
 
               <div className="grid grid-cols-1 sm:grid-cols-3 gap-3">
                 <div>
-                  <label className="block text-xs font-semibold text-slate-700 dark:text-slate-300 mb-1">
-                    Maktab raqami <span className="text-rose-500">*</span>
+                  <label className="block text-xs font-semibold text-emerald-100 mb-1">
+                    Maktab raqami <span className="text-rose-400">*</span>
                   </label>
                   <input
                     type="text"
@@ -326,12 +328,12 @@ export const RoleRequestModal: React.FC<RoleRequestModalProps> = ({
                     value={schoolNumber}
                     onChange={e => setSchoolNumber(e.target.value)}
                     placeholder="Masalan: 17"
-                    className="w-full px-3 py-2.5 rounded-xl bg-slate-50 dark:bg-[#040D0A] border border-slate-200 dark:border-emerald-500/20 text-xs font-mono text-slate-900 dark:text-white focus:outline-none focus:border-emerald-500"
+                    className="w-full min-h-[44px] px-3 py-2.5 rounded-xl eco-glass-input text-xs font-mono tabular-nums focus:outline-none focus:border-[#00F5A0]"
                   />
                 </div>
                 <div className="sm:col-span-2">
-                  <label className="block text-xs font-semibold text-slate-700 dark:text-slate-300 mb-1">
-                    Rasmiy maktab nomi <span className="text-rose-500">*</span>
+                  <label className="block text-xs font-semibold text-emerald-100 mb-1">
+                    Rasmiy maktab nomi <span className="text-rose-400">*</span>
                   </label>
                   <input
                     type="text"
@@ -339,14 +341,14 @@ export const RoleRequestModal: React.FC<RoleRequestModalProps> = ({
                     value={officialSchoolName}
                     onChange={e => setOfficialSchoolName(e.target.value)}
                     placeholder="Masalan: Toshkent sh. 17-sonli umumta'lim maktabi"
-                    className="w-full px-3 py-2.5 rounded-xl bg-slate-50 dark:bg-[#040D0A] border border-slate-200 dark:border-emerald-500/20 text-xs text-slate-900 dark:text-white focus:outline-none focus:border-emerald-500"
+                    className="w-full min-h-[44px] px-3 py-2.5 rounded-xl eco-glass-input text-xs focus:outline-none focus:border-[#00F5A0]"
                   />
                 </div>
               </div>
 
               <div>
-                <label className="block text-xs font-semibold text-slate-700 dark:text-slate-300 mb-1">
-                  Aloqa ma'lumoti (Telefon / Email) <span className="text-rose-500">*</span>
+                <label className="block text-xs font-semibold text-emerald-100 mb-1">
+                  Aloqa ma'lumoti (Telefon / Email) <span className="text-rose-400">*</span>
                 </label>
                 <input
                   type="text"
@@ -354,13 +356,13 @@ export const RoleRequestModal: React.FC<RoleRequestModalProps> = ({
                   value={contactInfo}
                   onChange={e => setContactInfo(e.target.value)}
                   placeholder="+998 90 123 45 67"
-                  className="w-full px-3 py-2.5 rounded-xl bg-slate-50 dark:bg-[#040D0A] border border-slate-200 dark:border-emerald-500/20 text-xs font-mono text-slate-900 dark:text-white focus:outline-none focus:border-emerald-500"
+                  className="w-full min-h-[44px] px-3 py-2.5 rounded-xl eco-glass-input text-xs font-mono tabular-nums focus:outline-none focus:border-[#00F5A0]"
                 />
               </div>
 
               <div>
-                <label className="block text-xs font-semibold text-slate-700 dark:text-slate-300 mb-1">
-                  Qo'shimcha tasdiqlovchi ma'lumot (Lavozim asosi, tavsiya, sinf) <span className="text-rose-500">*</span>
+                <label className="block text-xs font-semibold text-emerald-100 mb-1">
+                  Qo'shimcha tasdiqlovchi ma'lumot (Lavozim asosi, tavsiya, sinf) <span className="text-rose-400">*</span>
                 </label>
                 <textarea
                   rows={3}
@@ -368,7 +370,7 @@ export const RoleRequestModal: React.FC<RoleRequestModalProps> = ({
                   value={verificationDetails}
                   onChange={e => setVerificationDetails(e.target.value)}
                   placeholder="Masalan: Maktab sardoriman, direktor o'rinbosari tavsiyasi va 10-A sinf eko-guruhi rahbariman..."
-                  className="w-full px-3.5 py-2.5 rounded-xl bg-slate-50 dark:bg-[#040D0A] border border-slate-200 dark:border-emerald-500/20 text-xs text-slate-900 dark:text-white resize-none focus:outline-none focus:border-emerald-500"
+                  className="w-full px-3.5 py-2.5 rounded-xl eco-glass-input text-xs resize-none focus:outline-none focus:border-[#00F5A0]"
                 />
               </div>
 
@@ -376,14 +378,14 @@ export const RoleRequestModal: React.FC<RoleRequestModalProps> = ({
                 <button
                   type="button"
                   onClick={handleClose}
-                  className="flex-1 py-2.5 rounded-xl border border-slate-200 dark:border-emerald-500/20 bg-slate-50 dark:bg-[#040D0A] text-xs font-bold text-slate-700 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-emerald-500/10 transition-colors cursor-pointer min-h-[44px]"
+                  className="flex-1 py-2.5 rounded-xl eco-glass-subtle text-xs font-bold text-emerald-100 hover:text-white transition-colors cursor-pointer min-h-[44px]"
                 >
                   Bekor qilish
                 </button>
                 <button
                   type="submit"
                   disabled={isSubmitting}
-                  className="flex-1 py-2.5 rounded-xl bg-gradient-to-r from-[#00F5A0] to-[#10B981] hover:brightness-105 disabled:opacity-50 text-[#04110B] text-xs font-black uppercase tracking-wider border-b-[3px] border-emerald-700 transition-all flex items-center justify-center gap-1.5 cursor-pointer min-h-[44px]"
+                  className="flex-1 py-2.5 rounded-xl eco-btn-neon disabled:opacity-50 text-xs uppercase tracking-wider transition-all flex items-center justify-center gap-1.5 cursor-pointer min-h-[44px]"
                 >
                   <Send className="w-3.5 h-3.5" />
                   <span>
@@ -403,14 +405,14 @@ export const RoleRequestModal: React.FC<RoleRequestModalProps> = ({
           </>
         ) : (
           <div className="text-center py-6 space-y-4">
-            <div className="w-14 h-14 rounded-2xl bg-emerald-500/15 border border-emerald-500/25 text-emerald-500 mx-auto flex items-center justify-center">
+            <div className="w-14 h-14 rounded-2xl bg-emerald-500/15 border border-[#00F5A0]/35 text-[#00F5A0] mx-auto flex items-center justify-center">
               <CheckCircle2 className="w-8 h-8" />
             </div>
             <div className="space-y-1">
-              <h3 className="text-lg font-black text-slate-900 dark:text-white">
+              <h3 className="text-lg font-black text-white">
                 Arizangiz Mas’ul Rahbarga Yuborildi!
               </h3>
-              <p className="text-xs text-slate-500 dark:text-slate-400 max-w-sm mx-auto leading-relaxed">
+              <p className="text-xs text-emerald-100/75 max-w-sm mx-auto leading-relaxed">
                 {requestedRole === 'ambassador'
                   ? 'Ko‘rsatilgan maktab sardori (va Super Admin) arizangizni tekshirib tasdiqlashi bilan kabinetingiz ochiladi.'
                   : requestedRole === 'school_admin'
@@ -420,7 +422,7 @@ export const RoleRequestModal: React.FC<RoleRequestModalProps> = ({
             </div>
             <button
               onClick={handleClose}
-              className="px-6 py-2.5 rounded-xl bg-gradient-to-r from-[#00F5A0] to-[#10B981] text-[#04110B] text-xs font-black uppercase tracking-wider border-b-[3px] border-emerald-700 min-h-[44px] cursor-pointer"
+              className="px-6 py-2.5 rounded-xl eco-btn-neon text-xs uppercase tracking-wider min-h-[44px] cursor-pointer"
             >
               Tushundim
             </button>

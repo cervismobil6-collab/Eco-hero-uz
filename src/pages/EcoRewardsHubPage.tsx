@@ -18,7 +18,6 @@ import {
 } from 'lucide-react';
 import { motion, Variants } from 'framer-motion';
 import { useEco } from '../context/EcoContext';
-import dailyQuestChestImg from '../assets/images/daily_quest_chest_1795179383259.jpg';
 
 export const EcoRewardsHubPage: React.FC = () => {
   const { user, setActiveTab, triggerHaptic, showNotification } = useEco();
@@ -172,39 +171,37 @@ export const EcoRewardsHubPage: React.FC = () => {
       {/* Compact Header */}
       <motion.section
         variants={itemVariants}
-        className="p-4 sm:p-6 rounded-3xl bg-gradient-to-br from-[#062118] via-[#04140F] to-[#020A07] border border-emerald-500/25 text-white shadow-lg"
+        className="p-4 sm:p-6 rounded-3xl eco-glass-panel text-white"
       >
         <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
           <div className="flex items-center gap-3.5 max-w-xl">
-            <img
-              src={dailyQuestChestImg}
-              alt="Mukofotlar markazi"
-              className="w-16 h-16 sm:w-20 sm:h-20 rounded-2xl object-cover border border-emerald-400/35 shadow-lg shrink-0"
-            />
+            <div className="w-14 h-14 sm:w-16 sm:h-16 rounded-2xl eco-glass-subtle border-emerald-400/35 text-[#00F5A0] flex items-center justify-center shrink-0">
+              <Gift className="w-7 h-7 sm:w-8 sm:h-8" />
+            </div>
             <div className="space-y-1 min-w-0">
-              <p className="text-xs font-semibold text-emerald-400">Mukofotlar markazi · EcoHero</p>
-              <h1 className="text-xl sm:text-3xl font-extrabold tracking-tight text-balance">
+              <p className="text-xs font-semibold text-[#00F5A0]">Mukofotlar markazi · EcoHero</p>
+              <h1 className="text-xl sm:text-3xl font-extrabold tracking-tight text-balance text-white">
                 Asrang, yig&apos;ing va sovrin yuting
               </h1>
-              <p className="text-xs sm:text-sm text-slate-300 leading-snug">
+              <p className="text-xs sm:text-sm text-emerald-100/80 leading-snug">
                 Ekologik vazifalarni bajarib EcoCoin to&apos;plang va maktabingizni chempionatda oldinga olib chiqing.
               </p>
             </div>
           </div>
 
           <div className="flex flex-wrap items-center gap-3">
-            <div className="px-4 py-2.5 rounded-2xl bg-black/40 border border-emerald-500/20 flex items-center gap-3">
+            <div className="px-4 py-2.5 rounded-2xl eco-glass-subtle flex items-center gap-3">
               <Coins className="w-6 h-6 text-amber-400 fill-amber-400 shrink-0" />
               <div>
-                <div className="text-[10px] text-emerald-400 font-semibold">Balans</div>
-                <div className="text-lg font-extrabold font-mono tabular-nums">
+                <div className="text-[10px] text-[#00F5A0] font-semibold">Balans</div>
+                <div className="text-lg font-extrabold font-mono tabular-nums text-white">
                   {user.ecoCoins.toLocaleString()} EC
                 </div>
               </div>
             </div>
             <button
               onClick={() => setActiveTab('shop')}
-              className="min-h-[44px] px-5 py-2.5 rounded-xl bg-emerald-500 hover:bg-emerald-400 text-slate-950 font-bold text-xs flex items-center gap-2 transition-all active:scale-[0.98] cursor-pointer"
+              className="min-h-[44px] px-5 py-2.5 rounded-xl eco-btn-neon text-xs flex items-center gap-2 cursor-pointer"
             >
               <Gift className="w-4 h-4" />
               <span>Eko-Bozor</span>
@@ -216,24 +213,24 @@ export const EcoRewardsHubPage: React.FC = () => {
       {/* Referral Quick Sharing */}
       <motion.section
         variants={itemVariants}
-        className="p-4 sm:p-5 rounded-2xl bg-white dark:bg-[#061812] border border-slate-200 dark:border-emerald-500/20 shadow-sm flex flex-col lg:flex-row lg:items-center justify-between gap-3"
+        className="p-4 sm:p-5 rounded-2xl eco-glass-card flex flex-col lg:flex-row lg:items-center justify-between gap-3 text-white"
       >
         <div className="flex items-center gap-3">
-          <div className="w-10 h-10 rounded-xl bg-emerald-500/15 flex items-center justify-center text-emerald-500 shrink-0">
+          <div className="w-10 h-10 rounded-xl bg-emerald-500/15 border border-emerald-400/25 flex items-center justify-center text-[#00F5A0] shrink-0">
             <Users className="w-5 h-5" />
           </div>
           <div>
-            <h3 className="text-sm font-bold text-slate-900 dark:text-white">Do'stingizni taklif qiling</h3>
-            <p className="text-xs text-slate-500 dark:text-slate-400">Har bir ro'yxatdan o'tgan do'st uchun +100 EcoCoin</p>
+            <h3 className="text-sm font-bold text-white">Do'stingizni taklif qiling</h3>
+            <p className="text-xs text-emerald-100/75">Har bir ro'yxatdan o'tgan do'st uchun +100 EcoCoin</p>
           </div>
         </div>
         <div className="flex flex-col sm:flex-row items-stretch sm:items-center gap-2 w-full lg:w-auto">
-          <div className="flex-1 lg:w-64 px-3.5 py-2.5 rounded-xl bg-slate-50 dark:bg-[#040D0A] border border-slate-200 dark:border-emerald-500/15 text-xs font-mono text-slate-500 truncate">
+          <div className="flex-1 lg:w-64 px-3.5 py-2.5 rounded-xl eco-glass-input text-xs font-mono text-emerald-100/80 truncate flex items-center">
             {referralLink}
           </div>
           <button
             onClick={handleCopyLink}
-            className="min-h-[44px] px-4 py-2.5 bg-emerald-500 hover:bg-emerald-400 text-slate-950 font-bold text-xs rounded-xl transition-all flex items-center justify-center gap-2 shrink-0 cursor-pointer"
+            className="min-h-[44px] px-4 py-2.5 eco-btn-neon text-xs rounded-xl flex items-center justify-center gap-2 shrink-0 cursor-pointer"
           >
             {copiedLink ? <Check className="w-4 h-4" /> : <Copy className="w-4 h-4" />}
             <span>{copiedLink ? 'Nusxalandi' : 'Havolani nusxalash'}</span>
@@ -244,8 +241,8 @@ export const EcoRewardsHubPage: React.FC = () => {
       {/* Compact 2-Column Mobile Grid of Reward Modules */}
       <section className="space-y-3">
         <div className="flex items-center justify-between">
-          <h2 className="text-lg sm:text-xl font-extrabold text-slate-900 dark:text-white">Mukofot yo'nalishlari</h2>
-          <span className="text-xs text-slate-500 dark:text-slate-400 tabular-nums">{rewardModules.length} ta modul</span>
+          <h2 className="text-lg sm:text-xl font-extrabold text-white">Mukofot yo'nalishlari</h2>
+          <span className="text-xs text-emerald-100/70 tabular-nums">{rewardModules.length} ta modul</span>
         </div>
 
         <div className="grid grid-cols-2 lg:grid-cols-3 gap-2.5 sm:gap-4">
@@ -257,30 +254,30 @@ export const EcoRewardsHubPage: React.FC = () => {
                 triggerHaptic('light');
                 setActiveTab(mod.tabKey as any);
               }}
-              className="group text-left p-3 sm:p-4 rounded-2xl bg-white dark:bg-[#061812] border border-slate-200 dark:border-emerald-500/20 hover:border-emerald-400/60 transition-all cursor-pointer flex flex-col justify-between gap-3 h-full shadow-sm"
+              className="group text-left p-3 sm:p-4 rounded-2xl eco-glass-card hover:border-[#00F5A0]/50 transition-all cursor-pointer flex flex-col justify-between gap-3 h-full min-h-[44px]"
             >
               <div className="space-y-2">
                 <div className="flex items-center justify-between gap-2">
-                  <div className={`w-9 h-9 rounded-xl flex items-center justify-center bg-slate-100 dark:bg-[#040D0A] border border-slate-200 dark:border-emerald-500/15 ${mod.color}`}>
+                  <div className={`w-9 h-9 rounded-xl flex items-center justify-center eco-glass-subtle ${mod.color}`}>
                     <mod.icon className="w-4.5 h-4.5" />
                   </div>
-                  <span className="text-[11px] font-bold font-mono tabular-nums text-amber-600 dark:text-amber-400">
+                  <span className="text-[11px] font-bold font-mono tabular-nums text-amber-400">
                     {mod.reward}
                   </span>
                 </div>
 
                 <div>
-                  <div className="text-[11px] text-slate-400 truncate">{mod.subtitle}</div>
-                  <h4 className="text-xs sm:text-sm font-bold text-slate-900 dark:text-white group-hover:text-emerald-400 transition-colors truncate">
+                  <div className="text-[11px] text-emerald-100/65 truncate">{mod.subtitle}</div>
+                  <h4 className="text-xs sm:text-sm font-bold text-white group-hover:text-[#00F5A0] transition-colors truncate">
                     {mod.title}
                   </h4>
-                  <p className="text-[11px] text-slate-500 dark:text-slate-400 line-clamp-2 mt-1 leading-snug">
+                  <p className="text-[11px] text-emerald-100/75 line-clamp-2 mt-1 leading-snug">
                     {mod.description}
                   </p>
                 </div>
               </div>
 
-              <div className="pt-2 border-t border-slate-100 dark:border-emerald-500/15 flex items-center justify-between text-xs font-bold text-emerald-600 dark:text-emerald-400">
+              <div className="pt-2 border-t border-emerald-500/15 flex items-center justify-between text-xs font-bold text-[#00F5A0]">
                 <span>{mod.actionText}</span>
                 <ChevronRight className="w-4 h-4 group-hover:translate-x-0.5 transition-transform" />
               </div>
@@ -292,20 +289,20 @@ export const EcoRewardsHubPage: React.FC = () => {
       {/* Championship Callout */}
       <motion.section
         variants={itemVariants}
-        className="p-5 sm:p-6 rounded-3xl bg-gradient-to-r from-emerald-950 via-[#06251A] to-teal-950 border border-emerald-500/30 text-white flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4"
+        className="p-5 sm:p-6 rounded-3xl eco-glass-panel text-white flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4"
       >
         <div className="flex items-center gap-4">
           <div className="w-12 h-12 rounded-2xl bg-emerald-500/20 border border-emerald-400/30 flex items-center justify-center shrink-0">
-            <Globe className="w-6 h-6 text-emerald-300" />
+            <Globe className="w-6 h-6 text-[#00F5A0]" />
           </div>
           <div>
-            <h4 className="text-base sm:text-lg font-extrabold">3 Bosqichli Liga</h4>
-            <p className="text-xs text-slate-300">Tuman, viloyat va respublika reytinglarida jonli natijalarni kuzating.</p>
+            <h4 className="text-base sm:text-lg font-extrabold text-white">3 Bosqichli Liga</h4>
+            <p className="text-xs text-emerald-100/75">Tuman, viloyat va respublika reytinglarida jonli natijalarni kuzating.</p>
           </div>
         </div>
         <button
           onClick={() => setActiveTab('championship')}
-          className="min-h-[44px] w-full sm:w-auto px-5 py-2.5 bg-emerald-500 hover:bg-emerald-400 text-slate-950 rounded-xl font-bold text-xs transition-all cursor-pointer"
+          className="min-h-[44px] w-full sm:w-auto px-5 py-2.5 eco-btn-neon rounded-xl text-xs cursor-pointer"
         >
           Chempionatga o'tish
         </button>

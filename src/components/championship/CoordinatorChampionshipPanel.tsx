@@ -275,8 +275,8 @@ export const CoordinatorChampionshipPanel: React.FC<CoordinatorChampionshipPanel
 
   return (
     <div className="space-y-4">
-      {/* Dark Green / Neon Header Banner */}
-      <div className="rounded-3xl bg-gradient-to-br from-[#072419] via-[#051811] to-[#040D0A] border border-emerald-500/30 p-4 sm:p-5 text-white shadow-xl space-y-4">
+      {/* Dark Emerald Glass Header Banner */}
+      <div className="rounded-3xl eco-glass-panel p-4 sm:p-5 text-white space-y-4">
         <div className="flex flex-col lg:flex-row lg:items-center justify-between gap-3">
           <div className="space-y-1">
             <div className="inline-flex items-center gap-1.5 text-[11px] font-black uppercase tracking-wider text-[#00F5A0]">
@@ -292,15 +292,15 @@ export const CoordinatorChampionshipPanel: React.FC<CoordinatorChampionshipPanel
                 ? `${effectiveDistrict || 'Tuman'} Maktablari Chempionati`
                 : `${mySchoolSummary?.name || user.schoolName || 'Maktabim'} Chempionat Natijalari`}
             </h2>
-            <p className="text-xs text-emerald-100/70">
+            <p className="text-xs text-emerald-100/75">
               Ballar dublikatsiyasiz haqiqiy faollik asosida hisoblanadi: kirgan o‘quvchilar, faol a’zolar, testlar, XP, missiyalar, hisobotlar va tadbirlar.
             </p>
           </div>
 
           <div className="flex flex-wrap items-center gap-2 shrink-0">
             {stageSchedule && (
-              <div className="px-3 py-2 rounded-xl bg-[#040D0A] border border-emerald-500/25 text-xs font-mono tabular-nums">
-                <div className="text-[10px] text-emerald-300/70 uppercase">{stageSchedule.cycleLabel}</div>
+              <div className="px-3 py-2 rounded-xl eco-glass-subtle text-xs font-mono tabular-nums">
+                <div className="text-[10px] text-emerald-100/75 uppercase">{stageSchedule.cycleLabel}</div>
                 <div className="font-black text-[#00F5A0]">
                   <Clock className="w-3.5 h-3.5 inline mr-1" />
                   {stageSchedule.daysRemaining} kun qoldi
@@ -310,7 +310,7 @@ export const CoordinatorChampionshipPanel: React.FC<CoordinatorChampionshipPanel
             <button
               type="button"
               onClick={() => loadData(false)}
-              className="min-h-[40px] px-3.5 py-2 rounded-xl bg-[#040D0A] border border-emerald-500/30 hover:border-[#00F5A0] text-xs font-bold text-[#00F5A0] inline-flex items-center gap-1.5 cursor-pointer"
+              className="min-h-[44px] px-3.5 py-2 rounded-xl eco-glass-subtle hover:border-[#00F5A0] text-xs font-bold text-[#00F5A0] inline-flex items-center gap-1.5 cursor-pointer"
             >
               <RefreshCw className={`w-3.5 h-3.5 ${loading ? 'animate-spin' : ''}`} />
               <span>Yangilash</span>
@@ -329,10 +329,10 @@ export const CoordinatorChampionshipPanel: React.FC<CoordinatorChampionshipPanel
                   key={st.id}
                   type="button"
                   onClick={() => setActiveLevel(st.id)}
-                  className={`px-3.5 py-2 min-h-[40px] rounded-xl text-xs font-black flex items-center gap-2 cursor-pointer transition-all ${
+                  className={`px-3.5 py-2 min-h-[44px] rounded-xl text-xs font-black flex items-center gap-2 cursor-pointer transition-all ${
                     active
-                      ? 'bg-gradient-to-r from-[#00F5A0] to-[#10B981] text-[#04110B] border-b-[3px] border-emerald-700'
-                      : 'bg-[#040D0A]/80 border border-emerald-500/20 text-emerald-100/80 hover:border-[#00F5A0]/50'
+                      ? 'eco-btn-neon'
+                      : 'eco-glass-subtle text-emerald-100/80 hover:border-[#00F5A0]/50 hover:text-white'
                   }`}
                 >
                   <Icon className="w-3.5 h-3.5" />
@@ -349,10 +349,10 @@ export const CoordinatorChampionshipPanel: React.FC<CoordinatorChampionshipPanel
             <button
               type="button"
               onClick={() => setSubTab('my_school')}
-              className={`px-3 py-1.5 min-h-[36px] rounded-xl text-xs font-bold cursor-pointer ${
+              className={`px-3.5 py-2 min-h-[44px] rounded-xl text-xs font-bold cursor-pointer ${
                 subTab === 'my_school'
-                  ? 'bg-[#00F5A0] text-[#040D0A] font-black'
-                  : 'bg-[#040D0A] text-emerald-200 border border-emerald-500/20'
+                  ? 'eco-btn-neon'
+                  : 'eco-glass-subtle text-emerald-100/80 hover:text-white'
               }`}
             >
               1-Bosqich: Maktabim
@@ -361,10 +361,10 @@ export const CoordinatorChampionshipPanel: React.FC<CoordinatorChampionshipPanel
           <button
             type="button"
             onClick={() => setSubTab('schools')}
-            className={`px-3 py-1.5 min-h-[36px] rounded-xl text-xs font-bold cursor-pointer ${
+            className={`px-3.5 py-2 min-h-[44px] rounded-xl text-xs font-bold cursor-pointer ${
               subTab === 'schools'
-                ? 'bg-[#00F5A0] text-[#040D0A] font-black'
-                : 'bg-[#040D0A] text-emerald-200 border border-emerald-500/20'
+                ? 'eco-btn-neon'
+                : 'eco-glass-subtle text-emerald-100/80 hover:text-white'
             }`}
           >
             {activeLevel === 'district' ? '2-Bosqich: Tuman Maktablari' : 'Maktablar Reytingi'}
@@ -373,10 +373,10 @@ export const CoordinatorChampionshipPanel: React.FC<CoordinatorChampionshipPanel
             <button
               type="button"
               onClick={() => setSubTab('districts')}
-              className={`px-3 py-1.5 min-h-[36px] rounded-xl text-xs font-bold cursor-pointer ${
+              className={`px-3.5 py-2 min-h-[44px] rounded-xl text-xs font-bold cursor-pointer ${
                 subTab === 'districts'
-                  ? 'bg-[#00F5A0] text-[#040D0A] font-black'
-                  : 'bg-[#040D0A] text-emerald-200 border border-emerald-500/20'
+                  ? 'eco-btn-neon'
+                  : 'eco-glass-subtle text-emerald-100/80 hover:text-white'
               }`}
             >
               3-Bosqich: Tumanlar Reytingi
@@ -385,16 +385,16 @@ export const CoordinatorChampionshipPanel: React.FC<CoordinatorChampionshipPanel
           <button
             type="button"
             onClick={() => setSubTab('awards')}
-            className={`px-3 py-1.5 min-h-[36px] rounded-xl text-xs font-bold inline-flex items-center gap-1.5 cursor-pointer ${
+            className={`px-3.5 py-2 min-h-[44px] rounded-xl text-xs font-bold inline-flex items-center gap-1.5 cursor-pointer ${
               subTab === 'awards'
-                ? 'bg-amber-400 text-[#040D0A] font-black'
-                : 'bg-[#040D0A] text-amber-300 border border-amber-400/30'
+                ? 'bg-amber-400 text-[#03150D] font-black'
+                : 'eco-glass-subtle text-amber-300 border-amber-400/30 hover:border-amber-400/60'
             }`}
           >
             <Award className="w-3.5 h-3.5" />
             <span>Maktab Sardorlarini Taqdirlash</span>
             {pendingCount > 0 && (
-              <span className="px-1.5 py-0.5 rounded-full bg-rose-500 text-white text-[10px] font-black">
+              <span className="px-1.5 py-0.5 rounded-full bg-rose-500 text-white text-[10px] font-black tabular-nums">
                 {pendingCount}
               </span>
             )}
@@ -418,9 +418,9 @@ export const CoordinatorChampionshipPanel: React.FC<CoordinatorChampionshipPanel
             ].map((m, idx) => (
               <div
                 key={idx}
-                className="p-3 rounded-2xl bg-[#061812] border border-emerald-500/25 text-white space-y-1"
+                className="p-3 rounded-2xl eco-glass-card text-white space-y-1"
               >
-                <div className="flex items-center gap-1.5 text-[10px] text-emerald-200/70 font-semibold truncate">
+                <div className="flex items-center gap-1.5 text-[10px] text-emerald-100/75 font-semibold truncate">
                   <m.icon className="w-3 h-3 text-[#00F5A0] shrink-0" />
                   <span className="truncate">{m.label}</span>
                 </div>
@@ -471,16 +471,16 @@ export const CoordinatorChampionshipPanel: React.FC<CoordinatorChampionshipPanel
                 return (
                   <div
                     key={s.id}
-                    className={`p-4 rounded-2xl bg-[#061812] border text-white space-y-2.5 ${
+                    className={`p-4 rounded-2xl eco-glass-card text-white space-y-2.5 ${
                       idx === 0
-                        ? 'border-amber-400/60 shadow-[0_0_24px_rgba(251,191,36,0.14)]'
+                        ? '!border-amber-400/60 shadow-[0_0_24px_rgba(251,191,36,0.14)]'
                         : idx === 1
-                        ? 'border-slate-300/40'
-                        : 'border-amber-600/40'
+                        ? '!border-emerald-300/45'
+                        : '!border-amber-600/45'
                     }`}
                   >
                     <div className="flex items-center justify-between gap-2">
-                      <span className="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-lg bg-amber-400/15 text-amber-300 font-mono text-xs font-black">
+                      <span className="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-lg bg-amber-400/15 text-amber-300 font-mono tabular-nums text-xs font-black">
                         <Crown className="w-3.5 h-3.5" /> #{s.rank} O‘RIN
                       </span>
                       <span className="font-mono font-black text-[#00F5A0] text-sm tabular-nums">
@@ -489,24 +489,24 @@ export const CoordinatorChampionshipPanel: React.FC<CoordinatorChampionshipPanel
                     </div>
                     <div>
                       <div className="font-black text-sm truncate">{s.name}</div>
-                      <div className="text-[11px] text-emerald-100/65 truncate">
+                      <div className="text-[11px] text-emerald-100/75 truncate">
                         {s.district} · Sardor: {s.captainName || 'Tayinlanmagan'}
                       </div>
                     </div>
                     <div className="grid grid-cols-3 gap-1.5 pt-2 border-t border-emerald-500/15 text-center text-[10px]">
-                      <div className="p-1.5 rounded-lg bg-[#040D0A]">
-                        <div className="text-emerald-200/60">Faol</div>
-                        <div className="font-mono font-bold text-white">{s.activeUsersCount ?? s.studentsCount ?? 0}</div>
+                      <div className="p-1.5 rounded-lg eco-glass-subtle">
+                        <div className="text-emerald-100/75">Faol</div>
+                        <div className="font-mono tabular-nums font-bold text-white">{s.activeUsersCount ?? s.studentsCount ?? 0}</div>
                       </div>
-                      <div className="p-1.5 rounded-lg bg-[#040D0A]">
-                        <div className="text-emerald-200/60">Test/Missiya</div>
-                        <div className="font-mono font-bold text-[#00F5A0]">
+                      <div className="p-1.5 rounded-lg eco-glass-subtle">
+                        <div className="text-emerald-100/75">Test/Missiya</div>
+                        <div className="font-mono tabular-nums font-bold text-[#00F5A0]">
                           {(s.completedTestsCount || 0) + (s.completedMissionsCount || 0)}
                         </div>
                       </div>
-                      <div className="p-1.5 rounded-lg bg-[#040D0A]">
-                        <div className="text-emerald-200/60">Hisobot</div>
-                        <div className="font-mono font-bold text-amber-300">
+                      <div className="p-1.5 rounded-lg eco-glass-subtle">
+                        <div className="text-emerald-100/75">Hisobot</div>
+                        <div className="font-mono tabular-nums font-bold text-amber-300">
                           {s.verifiedReportsCount ?? s.resolvedReports ?? 0}
                         </div>
                       </div>
@@ -515,11 +515,11 @@ export const CoordinatorChampionshipPanel: React.FC<CoordinatorChampionshipPanel
                     {roleScope !== 'school_admin' && (
                       <div className="pt-1">
                         {existingAward ? (
-                          <div className="px-3 py-1.5 rounded-xl bg-[#040D0A] border border-emerald-500/25 text-[11px] font-bold flex items-center justify-between">
+                          <div className="px-3 py-2 min-h-[44px] rounded-xl eco-glass-subtle text-[11px] font-bold flex items-center justify-between">
                             <span className={existingAward.status === 'approved' ? 'text-[#00F5A0]' : 'text-amber-300'}>
                               {existingAward.status === 'approved' ? 'Taqdirlangan ✓' : 'Super Admin kutilmoqda'}
                             </span>
-                            <span className="font-mono text-amber-300">+{existingAward.bonusCoins} ECO</span>
+                            <span className="font-mono tabular-nums text-amber-300">+{existingAward.bonusCoins} ECO</span>
                           </div>
                         ) : (
                           <button
@@ -530,7 +530,7 @@ export const CoordinatorChampionshipPanel: React.FC<CoordinatorChampionshipPanel
                               setBonusCoins(s.rank === 1 ? '1500' : s.rank === 2 ? '1000' : '700');
                               setBonusXp(s.rank === 1 ? '800' : s.rank === 2 ? '500' : '350');
                             }}
-                            className="w-full min-h-[38px] px-3 py-1.5 rounded-xl bg-gradient-to-r from-[#00F5A0] to-[#10B981] text-[#040D0A] text-xs font-black flex items-center justify-center gap-1.5 cursor-pointer"
+                            className="w-full min-h-[44px] px-3 py-2 rounded-xl eco-btn-neon text-xs flex items-center justify-center gap-1.5 cursor-pointer"
                           >
                             <Gift className="w-3.5 h-3.5" />
                             <span>Sardorni Taqdirlashga Taklif</span>
@@ -585,14 +585,14 @@ export const CoordinatorChampionshipPanel: React.FC<CoordinatorChampionshipPanel
       {/* SUBTAB 4: SCHOOL CAPTAIN AWARDS MANAGEMENT */}
       {subTab === 'awards' && (
         <div className="space-y-4">
-          <div className="p-4 sm:p-5 rounded-3xl bg-[#061812] border border-emerald-500/30 text-white space-y-3">
+          <div className="p-4 sm:p-5 rounded-3xl eco-glass-card text-white space-y-3">
             <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2">
               <div>
                 <h3 className="text-base font-black flex items-center gap-2">
                   <Crown className="w-4 h-4 text-amber-400" />
                   <span>G‘olib Maktab Sardorlarini Taqdirlash & Tasdiqlash</span>
                 </h3>
-                <p className="text-xs text-emerald-100/70">
+                <p className="text-xs text-emerald-100/75">
                   Koordinatorlar TOP-1/2/3 g‘olib maktab sardorlarini taqdirlashga taklif qiladi, yakuniy tasdiq va EcoCoin/XP berish faqat Super Admin tomonidan amalga oshiriladi.
                 </p>
               </div>
@@ -609,7 +609,7 @@ export const CoordinatorChampionshipPanel: React.FC<CoordinatorChampionshipPanel
                       showNotification('Barcha TOP-3 maktablar uchun taklif yuborilgan', 'info');
                     }
                   }}
-                  className="px-4 py-2 min-h-[40px] rounded-xl bg-gradient-to-r from-[#00F5A0] to-[#10B981] text-[#040D0A] text-xs font-black shrink-0 cursor-pointer"
+                  className="px-4 py-2 min-h-[44px] rounded-xl eco-btn-neon text-xs shrink-0 cursor-pointer"
                 >
                   + Yangi Taqdirlash Taklifi
                 </button>
@@ -617,7 +617,7 @@ export const CoordinatorChampionshipPanel: React.FC<CoordinatorChampionshipPanel
             </div>
 
             {awards.length === 0 ? (
-              <div className="py-10 text-center text-xs text-emerald-100/60 bg-[#040D0A] rounded-2xl border border-emerald-500/15">
+              <div className="py-10 text-center text-xs text-emerald-100/75 eco-glass-subtle rounded-2xl">
                 Hozircha maktab sardori taqdirlash yozuvlari mavjud emas.
               </div>
             ) : (
@@ -625,11 +625,11 @@ export const CoordinatorChampionshipPanel: React.FC<CoordinatorChampionshipPanel
                 {awards.map(aw => (
                   <div
                     key={aw.id}
-                    className="p-3.5 sm:p-4 rounded-2xl bg-[#040D0A] border border-emerald-500/20 flex flex-col lg:flex-row lg:items-center justify-between gap-3 text-xs"
+                    className="p-3.5 sm:p-4 rounded-2xl eco-glass-subtle flex flex-col lg:flex-row lg:items-center justify-between gap-3 text-xs"
                   >
                     <div className="space-y-1 min-w-0">
                       <div className="flex flex-wrap items-center gap-2">
-                        <span className="px-2 py-0.5 rounded-lg bg-amber-400/15 text-amber-300 font-mono font-black">
+                        <span className="px-2 py-0.5 rounded-lg bg-amber-400/15 text-amber-300 font-mono tabular-nums font-black">
                           #{aw.rank}
                         </span>
                         <span className="font-black text-white text-sm">{aw.schoolName}</span>
@@ -638,7 +638,7 @@ export const CoordinatorChampionshipPanel: React.FC<CoordinatorChampionshipPanel
                             aw.status === 'approved'
                               ? 'bg-[#00F5A0]/20 text-[#00F5A0]'
                               : aw.status === 'rejected'
-                              ? 'bg-rose-500/20 text-rose-400'
+                              ? 'bg-rose-500/20 text-rose-300'
                               : 'bg-amber-500/20 text-amber-300'
                           }`}
                         >
@@ -652,13 +652,13 @@ export const CoordinatorChampionshipPanel: React.FC<CoordinatorChampionshipPanel
                       <div className="text-emerald-100/80">
                         Maktab Sardori: <b>{aw.captainName}</b> · {aw.district}, {aw.region}
                       </div>
-                      <div className="text-emerald-100/65">
+                      <div className="text-emerald-100/75">
                         Mukofot: <b className="text-white">{aw.prizeTitle}</b> ·{' '}
-                        <span className="font-mono text-[#00F5A0] font-bold">+{aw.bonusCoins} ECO</span> ·{' '}
-                        <span className="font-mono text-amber-300 font-bold">+{aw.bonusXp} XP</span> · Nishon:{' '}
+                        <span className="font-mono tabular-nums text-[#00F5A0] font-bold">+{aw.bonusCoins} ECO</span> ·{' '}
+                        <span className="font-mono tabular-nums text-amber-300 font-bold">+{aw.bonusXp} XP</span> · Nishon:{' '}
                         <b>{aw.badgeTitle}</b>
                       </div>
-                      <div className="text-[11px] text-emerald-100/50 font-mono">
+                      <div className="text-[11px] text-emerald-100/65 font-mono">
                         Taklif qildi: {aw.proposedByName} · Kod: {aw.promoCode}
                         {aw.reviewedByName ? ` · Qaror: ${aw.reviewedByName}` : ''}
                       </div>
@@ -671,7 +671,7 @@ export const CoordinatorChampionshipPanel: React.FC<CoordinatorChampionshipPanel
                             type="button"
                             disabled={reviewingId === aw.id}
                             onClick={() => handleReview(aw.id, 'approve')}
-                            className="px-3.5 py-2 min-h-[38px] rounded-xl bg-[#00F5A0] hover:brightness-105 text-[#040D0A] font-black inline-flex items-center gap-1.5 cursor-pointer disabled:opacity-50"
+                            className="px-3.5 py-2 min-h-[44px] rounded-xl eco-btn-neon inline-flex items-center gap-1.5 cursor-pointer disabled:opacity-50"
                           >
                             <CheckCircle2 className="w-3.5 h-3.5" />
                             <span>{reviewingId === aw.id ? 'Saqlanmoqda...' : 'Tasdiqlash & Coin'}</span>
@@ -680,7 +680,7 @@ export const CoordinatorChampionshipPanel: React.FC<CoordinatorChampionshipPanel
                             type="button"
                             disabled={reviewingId === aw.id}
                             onClick={() => handleReview(aw.id, 'reject')}
-                            className="px-3 py-2 min-h-[38px] rounded-xl bg-rose-500/15 border border-rose-500/40 text-rose-300 hover:bg-rose-500 hover:text-white font-bold inline-flex items-center gap-1.5 cursor-pointer disabled:opacity-50"
+                            className="px-3 py-2 min-h-[44px] rounded-xl bg-rose-500/15 border border-rose-500/40 text-rose-300 hover:bg-rose-500 hover:text-white font-bold inline-flex items-center gap-1.5 cursor-pointer disabled:opacity-50"
                           >
                             <XCircle className="w-3.5 h-3.5" />
                             <span>Rad etish</span>
@@ -693,7 +693,7 @@ export const CoordinatorChampionshipPanel: React.FC<CoordinatorChampionshipPanel
                           type="button"
                           disabled={notifyingId === aw.id}
                           onClick={() => handleNotify(aw.id)}
-                          className="px-3.5 py-2 min-h-[38px] rounded-xl bg-[#09281D] border border-[#00F5A0]/40 text-[#00F5A0] hover:bg-[#00F5A0] hover:text-[#040D0A] font-bold inline-flex items-center gap-1.5 cursor-pointer disabled:opacity-50"
+                          className="px-3.5 py-2 min-h-[44px] rounded-xl eco-glass-subtle border-[#00F5A0]/40 text-[#00F5A0] hover:bg-[#00F5A0] hover:text-[#03150D] font-bold inline-flex items-center gap-1.5 cursor-pointer disabled:opacity-50"
                         >
                           <Send className="w-3.5 h-3.5" />
                           <span>{notifyingId === aw.id ? 'Yuborilmoqda...' : 'Sardorga tabrik yuborish'}</span>
@@ -713,9 +713,9 @@ export const CoordinatorChampionshipPanel: React.FC<CoordinatorChampionshipPanel
         <div className="fixed inset-0 z-50 bg-black/80 backdrop-blur-sm flex items-center justify-center p-4">
           <form
             onSubmit={handleProposeSubmit}
-            className="w-full max-w-md rounded-3xl bg-[#061812] border border-[#00F5A0]/40 p-5 sm:p-6 text-white space-y-4 shadow-2xl"
+            className="w-full max-w-md rounded-3xl eco-glass-panel border-[#00F5A0]/40 p-5 sm:p-6 text-white space-y-4"
           >
-            <div className="flex items-center justify-between">
+            <div className="flex items-center justify-between gap-2">
               <div className="flex items-center gap-2">
                 <Crown className="w-5 h-5 text-amber-400" />
                 <h3 className="text-base font-black">Maktab Sardorini Taqdirlashga Taklif</h3>
@@ -723,20 +723,20 @@ export const CoordinatorChampionshipPanel: React.FC<CoordinatorChampionshipPanel
               <button
                 type="button"
                 onClick={() => setProposeTarget(null)}
-                className="text-xs font-bold text-slate-400 hover:text-white cursor-pointer"
+                className="min-h-[44px] min-w-[44px] px-2.5 rounded-xl eco-glass-subtle text-xs font-bold text-emerald-100/75 hover:text-white cursor-pointer"
               >
                 Yopish
               </button>
             </div>
 
-            <div className="p-3.5 rounded-2xl bg-[#040D0A] border border-emerald-500/20 space-y-1 text-xs">
+            <div className="p-3.5 rounded-2xl eco-glass-subtle space-y-1 text-xs">
               <div className="font-black text-[#00F5A0]">
                 #{proposeTarget.rank}-o‘rin · {proposeTarget.name}
               </div>
               <div className="text-emerald-100/75">
                 Sardor: <b>{proposeTarget.captainName || 'Maktab Sardori'}</b> · {proposeTarget.district}
               </div>
-              <div className="text-amber-300 font-mono font-bold">
+              <div className="text-amber-300 font-mono tabular-nums font-bold">
                 Haqiqiy ball: {Number(proposeTarget.realScore ?? proposeTarget.points ?? 0).toLocaleString()}
               </div>
             </div>
@@ -749,7 +749,7 @@ export const CoordinatorChampionshipPanel: React.FC<CoordinatorChampionshipPanel
                   required
                   value={prizeTitle}
                   onChange={e => setPrizeTitle(e.target.value)}
-                  className="w-full px-3.5 py-2.5 min-h-[42px] rounded-xl bg-[#040D0A] border border-emerald-500/25 text-white focus:outline-none focus:border-[#00F5A0]"
+                  className="w-full px-3.5 py-2.5 min-h-[44px] rounded-xl eco-glass-input focus:outline-none focus:border-[#00F5A0]"
                 />
               </div>
 
@@ -763,7 +763,7 @@ export const CoordinatorChampionshipPanel: React.FC<CoordinatorChampionshipPanel
                     required
                     value={bonusCoins}
                     onChange={e => setBonusCoins(e.target.value)}
-                    className="w-full px-3 py-2.5 min-h-[42px] rounded-xl bg-[#040D0A] border border-emerald-500/25 font-mono font-bold text-[#00F5A0] focus:outline-none focus:border-[#00F5A0]"
+                    className="w-full px-3 py-2.5 min-h-[44px] rounded-xl eco-glass-input font-mono tabular-nums font-bold text-[#00F5A0] focus:outline-none focus:border-[#00F5A0]"
                   />
                 </div>
                 <div className="space-y-1">
@@ -775,7 +775,7 @@ export const CoordinatorChampionshipPanel: React.FC<CoordinatorChampionshipPanel
                     required
                     value={bonusXp}
                     onChange={e => setBonusXp(e.target.value)}
-                    className="w-full px-3 py-2.5 min-h-[42px] rounded-xl bg-[#040D0A] border border-emerald-500/25 font-mono font-bold text-amber-300 focus:outline-none focus:border-[#00F5A0]"
+                    className="w-full px-3 py-2.5 min-h-[44px] rounded-xl eco-glass-input font-mono tabular-nums font-bold text-amber-300 focus:outline-none focus:border-[#00F5A0]"
                   />
                 </div>
               </div>
@@ -787,7 +787,7 @@ export const CoordinatorChampionshipPanel: React.FC<CoordinatorChampionshipPanel
                   required
                   value={badgeTitle}
                   onChange={e => setBadgeTitle(e.target.value)}
-                  className="w-full px-3.5 py-2.5 min-h-[42px] rounded-xl bg-[#040D0A] border border-emerald-500/25 text-white focus:outline-none focus:border-[#00F5A0]"
+                  className="w-full px-3.5 py-2.5 min-h-[44px] rounded-xl eco-glass-input focus:outline-none focus:border-[#00F5A0]"
                 />
               </div>
 
@@ -798,7 +798,7 @@ export const CoordinatorChampionshipPanel: React.FC<CoordinatorChampionshipPanel
                   value={note}
                   onChange={e => setNote(e.target.value)}
                   placeholder="Super Admin ko‘rib chiqishi uchun izoh..."
-                  className="w-full px-3.5 py-2 rounded-xl bg-[#040D0A] border border-emerald-500/25 text-white resize-none focus:outline-none focus:border-[#00F5A0]"
+                  className="w-full px-3.5 py-2.5 rounded-xl eco-glass-input resize-none focus:outline-none focus:border-[#00F5A0]"
                 />
               </div>
             </div>
@@ -807,14 +807,14 @@ export const CoordinatorChampionshipPanel: React.FC<CoordinatorChampionshipPanel
               <button
                 type="button"
                 onClick={() => setProposeTarget(null)}
-                className="flex-1 py-2.5 min-h-[42px] rounded-xl bg-[#040D0A] border border-emerald-500/20 text-xs font-bold cursor-pointer"
+                className="flex-1 py-2.5 min-h-[44px] rounded-xl eco-glass-subtle text-emerald-100 hover:text-white text-xs font-bold cursor-pointer"
               >
                 Bekor
               </button>
               <button
                 type="submit"
                 disabled={proposing}
-                className="flex-1 py-2.5 min-h-[42px] rounded-xl bg-gradient-to-r from-[#00F5A0] to-[#10B981] text-[#040D0A] text-xs font-black cursor-pointer disabled:opacity-50"
+                className="flex-1 py-2.5 min-h-[44px] rounded-xl eco-btn-neon text-xs cursor-pointer disabled:opacity-50"
               >
                 {proposing ? 'Yuborilmoqda...' : 'Super Adminga Yuborish'}
               </button>

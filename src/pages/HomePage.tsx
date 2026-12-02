@@ -1073,8 +1073,7 @@ export const HomePage: React.FC = () => {
                                 openAdTargetUrl(targetUrl);
                               }
                             }}
-                            style={{ backgroundColor: 'var(--eco-button)', color: 'var(--eco-button-text)' }}
-                            className="w-full min-h-[40px] px-3 py-2 rounded-xl hover:brightness-105 font-bold text-xs sm:text-[13px] flex items-center justify-center gap-1.5 shadow-xs transition-all"
+                            className="w-full min-h-[40px] px-3 py-2 rounded-xl eco-btn-neon text-xs sm:text-[13px] flex items-center justify-center gap-1.5"
                           >
                             <span>{buttonLabel}</span>
                             <ChevronRight className="w-4 h-4 shrink-0" />
@@ -1399,8 +1398,7 @@ export const HomePage: React.FC = () => {
                             triggerHaptic('medium');
                             openMissionInTab(mission.id);
                           }}
-                          style={{ backgroundColor: 'var(--eco-button)', color: 'var(--eco-button-text)' }}
-                          className="min-h-[36px] px-3.5 py-1.5 rounded-xl hover:brightness-105 font-extrabold text-xs inline-flex items-center gap-1 cursor-pointer shadow-xs shrink-0"
+                          className="min-h-[36px] px-3.5 py-1.5 rounded-xl eco-btn-neon text-xs inline-flex items-center gap-1 cursor-pointer shrink-0"
                         >
                           <span>{isCompleted ? t('home.missionActionView') : t('home.missionActionDo')}</span>
                           <ArrowRight className="w-3.5 h-3.5" />
@@ -1449,7 +1447,7 @@ export const HomePage: React.FC = () => {
         >
           <div
             onClick={e => e.stopPropagation()}
-            className="w-full max-w-lg max-h-[90vh] overflow-y-auto rounded-[24px] bg-white dark:bg-[#071812] border border-slate-200 dark:border-emerald-400/30 text-slate-900 dark:text-white shadow-2xl overflow-hidden"
+            className="w-full max-w-lg max-h-[90vh] overflow-y-auto rounded-[24px] eco-glass-panel text-white shadow-2xl overflow-hidden"
           >
             <div className="relative bg-black">
               {openedPost.videoUrl ? (
@@ -1480,16 +1478,16 @@ export const HomePage: React.FC = () => {
                 type="button"
                 aria-label="Yopish"
                 onClick={() => setOpenedPost(null)}
-                className="absolute top-3 right-3 w-9 h-9 rounded-full bg-black/65 hover:bg-black/85 text-white flex items-center justify-center cursor-pointer transition-colors"
+                className="absolute top-3 right-3 w-9 h-9 rounded-full bg-black/65 hover:bg-black/85 border border-emerald-400/25 text-white flex items-center justify-center cursor-pointer transition-colors"
               >
                 <X className="w-4 h-4" />
               </button>
             </div>
 
             <div className="p-4 sm:p-5 space-y-3">
-              <div className="flex items-center justify-between gap-2 text-xs font-semibold text-slate-500 dark:text-emerald-200/75 tabular-nums">
+              <div className="flex items-center justify-between gap-2 text-xs font-semibold text-emerald-200/75 tabular-nums">
                 <span className="inline-flex items-center gap-1.5">
-                  <Calendar className="w-3.5 h-3.5 text-emerald-500 dark:text-emerald-400" />
+                  <Calendar className="w-3.5 h-3.5 text-[#00F5A0]" />
                   <span>{formatUzNewsDate(openedPost.createdAt)}</span>
                 </span>
                 <span className="truncate">
@@ -1497,11 +1495,11 @@ export const HomePage: React.FC = () => {
                 </span>
               </div>
 
-              <h3 className="font-display text-base sm:text-lg font-extrabold leading-snug">
+              <h3 className="font-display text-base sm:text-lg font-extrabold text-white leading-snug">
                 {openedPost.title}
               </h3>
 
-              <p className="text-xs sm:text-sm text-slate-700 dark:text-emerald-100/85 leading-relaxed whitespace-pre-line">
+              <p className="text-xs sm:text-sm text-emerald-100/85 leading-relaxed whitespace-pre-line">
                 {openedPost.content}
               </p>
 
@@ -1519,7 +1517,7 @@ export const HomePage: React.FC = () => {
                         openAdTargetUrl(targetUrl);
                       }
                     }}
-                    className="w-full min-h-[44px] px-4 py-2.5 rounded-xl bg-gradient-to-r from-[#10B981] to-[#059669] hover:brightness-110 text-white font-bold text-sm flex items-center justify-center gap-2 shadow-lg shadow-emerald-950/25 transition-all"
+                    className="w-full min-h-[44px] px-4 py-2.5 rounded-xl eco-btn-neon text-sm flex items-center justify-center gap-2"
                   >
                     <span>{buttonLabel}</span>
                     <ExternalLink className="w-4 h-4 shrink-0" />
@@ -1551,13 +1549,13 @@ export const HomePage: React.FC = () => {
               <select
                 value={postCategory}
                 onChange={e => setPostCategory(e.target.value as HomePostCategory)}
-                className="w-full px-3.5 py-2.5 rounded-xl bg-[#040D0A] border border-emerald-500/20 font-semibold outline-none"
+                className="eco-glass-input w-full px-3.5 py-2.5 rounded-xl font-semibold outline-none"
               >
-                <option value="news">Eko-yangilik</option>
-                <option value="bot_news">Bot yangiligi</option>
-                <option value="channel_ad">Telegram kanal</option>
-                <option value="school_event">Maktab tadbiri</option>
-                <option value="website">Foydali sayt</option>
+                <option value="news" className="bg-[#041B12] text-white">Eko-yangilik</option>
+                <option value="bot_news" className="bg-[#041B12] text-white">Bot yangiligi</option>
+                <option value="channel_ad" className="bg-[#041B12] text-white">Telegram kanal</option>
+                <option value="school_event" className="bg-[#041B12] text-white">Maktab tadbiri</option>
+                <option value="website" className="bg-[#041B12] text-white">Foydali sayt</option>
               </select>
               <input
                 type="text"
@@ -1565,7 +1563,7 @@ export const HomePage: React.FC = () => {
                 value={postTitle}
                 onChange={e => setPostTitle(e.target.value)}
                 placeholder="Post sarlavhasi"
-                className="w-full px-3.5 py-2.5 rounded-xl bg-[#040D0A] border border-emerald-500/20 font-semibold outline-none"
+                className="eco-glass-input w-full px-3.5 py-2.5 rounded-xl font-semibold outline-none"
               />
               <textarea
                 rows={3}
@@ -1573,10 +1571,10 @@ export const HomePage: React.FC = () => {
                 value={postContent}
                 onChange={e => setPostContent(e.target.value)}
                 placeholder="Post matni"
-                className="w-full px-3.5 py-2.5 rounded-xl bg-[#040D0A] border border-emerald-500/20 font-semibold outline-none resize-none"
+                className="eco-glass-input w-full px-3.5 py-2.5 rounded-xl font-semibold outline-none resize-none"
               />
               <div className="flex items-center gap-3">
-                <label className="flex-1 px-3.5 py-2.5 rounded-xl bg-sky-600/20 border border-sky-500/40 text-sky-300 font-bold flex items-center justify-center gap-2 cursor-pointer">
+                <label className="flex-1 min-h-[44px] px-3.5 py-2.5 rounded-xl bg-sky-600/20 border border-sky-500/40 text-sky-300 font-bold flex items-center justify-center gap-2 cursor-pointer">
                   <ImageIcon className="w-4 h-4" />
                   <span>{uploadingMedia ? 'Rasm yuklanmoqda...' : 'Post rasmini yuklash'}</span>
                   <input
@@ -1590,6 +1588,7 @@ export const HomePage: React.FC = () => {
                   <img
                     src={resolveMediaUrl(postImageUrl)}
                     alt="Post preview"
+                    referrerPolicy="no-referrer"
                     className="w-11 h-11 rounded-xl object-cover border border-sky-500/40 shrink-0"
                   />
                 )}

@@ -201,19 +201,19 @@ export const StudentRatingManagerCard: React.FC<StudentRatingManagerCardProps> =
     : 0;
 
   return (
-    <div className="p-4 sm:p-5 rounded-2xl bg-white dark:bg-[#061812] border border-slate-200 dark:border-emerald-500/20 space-y-4">
+    <div className="p-4 sm:p-5 rounded-2xl eco-glass-card space-y-4">
       {/* Header + Activation Toggle */}
       <div className="flex flex-col lg:flex-row lg:items-center justify-between gap-3">
         <div className="space-y-1">
-          <h3 className="text-base font-black text-slate-900 dark:text-white flex items-center gap-2">
-            <Trophy className="w-4 h-4 text-amber-500" />
+          <h3 className="text-base font-black text-white flex items-center gap-2">
+            <Trophy className="w-4 h-4 text-amber-400" />
             <span>
               {mode === 'school'
                 ? "Maktab O'quvchilari Reytingini Boshqarish (1-O'ringa Sovg'a)"
                 : "Tuman O'quvchilari Oylik Reytingi (TOP-3 Qimmatbaho Sovg'alar)"}
             </span>
           </h3>
-          <p className="text-xs text-slate-500 dark:text-emerald-200/70">
+          <p className="text-xs text-emerald-100/75">
             {mode === 'school'
               ? "Reyting avtomatik yoqilmaydi: kamida 50 ta o'quvchi qo'shilgach Maktab Sardori yoqadi va eng faol 1-o'quvchi taqdirlanadi."
               : "1 oy davomida tumandagi eng faol 3 ta o'quvchiga qimmatbaho sovg'alar beriladi. Kamida 500 ta ishtirokchi yig'ilgach yoqiladi."}
@@ -227,10 +227,10 @@ export const StudentRatingManagerCard: React.FC<StudentRatingManagerCardProps> =
             onClick={handleToggle}
             className={`min-h-[44px] px-4 py-2 rounded-xl text-xs font-bold inline-flex items-center gap-2 transition-colors cursor-pointer disabled:opacity-50 disabled:cursor-not-allowed ${
               payload?.isLiveActive
-                ? 'bg-emerald-600 hover:bg-emerald-500 text-white border-b-2 border-emerald-800'
+                ? 'bg-emerald-500/25 hover:bg-emerald-500/35 text-[#00F5A0] border border-[#00F5A0]/40'
                 : payload?.canActivate
-                ? 'bg-gradient-to-r from-[#00F5A0] to-[#10B981] text-[#04110B] font-black border-b-2 border-emerald-700'
-                : 'bg-slate-100 dark:bg-[#040D0A] text-slate-500 dark:text-slate-400 border border-slate-200 dark:border-emerald-500/20'
+                ? 'eco-btn-neon'
+                : 'eco-glass-subtle text-emerald-100/60'
             }`}
           >
             {payload?.isLiveActive ? (
@@ -240,7 +240,7 @@ export const StudentRatingManagerCard: React.FC<StudentRatingManagerCardProps> =
             ) : (
               <Lock className="w-4 h-4" />
             )}
-            <span>
+            <span className="tabular-nums">
               {toggling
                 ? 'Saqlanmoqda...'
                 : payload?.enabled
@@ -260,7 +260,7 @@ export const StudentRatingManagerCard: React.FC<StudentRatingManagerCardProps> =
               previewRows.length === 0
             }
             onClick={handleAwardClick}
-            className="min-h-[44px] px-4 py-2 rounded-xl bg-amber-500 hover:bg-amber-400 disabled:opacity-50 disabled:cursor-not-allowed text-slate-950 text-xs font-black border-b-2 border-amber-700 inline-flex items-center gap-1.5 cursor-pointer transition-colors"
+            className="min-h-[44px] px-4 py-2 rounded-xl bg-amber-400 hover:bg-amber-300 disabled:opacity-50 disabled:cursor-not-allowed text-[#03150D] text-xs font-black border-b-2 border-amber-600 inline-flex items-center gap-1.5 cursor-pointer transition-colors"
           >
             <Gift className="w-4 h-4" />
             <span>
@@ -278,23 +278,23 @@ export const StudentRatingManagerCard: React.FC<StudentRatingManagerCardProps> =
 
       {/* Early Award Inline Confirmation (No window.confirm) */}
       {confirmEarlyAward && payload && (
-        <div className="p-3.5 rounded-xl bg-amber-500/10 border border-amber-500/40 flex flex-col sm:flex-row sm:items-center justify-between gap-3 text-xs">
-          <div className="text-slate-800 dark:text-slate-200">
-            Oy yakuniga hali <b className="font-mono">{payload.daysRemainingInMonth}</b> kun qoldi ({payload.lastDayDateLabel}).{' '}
-            Hozirgi yetakchilarni <b>{payload.periodLabel}</b> oyi g‘oliblari sifatida tasdiqlaysizmi?
+        <div className="p-3.5 rounded-xl bg-amber-500/15 border border-amber-400/40 flex flex-col sm:flex-row sm:items-center justify-between gap-3 text-xs">
+          <div className="text-emerald-50">
+            Oy yakuniga hali <b className="font-mono tabular-nums text-amber-300">{payload.daysRemainingInMonth}</b> kun qoldi ({payload.lastDayDateLabel}).{' '}
+            Hozirgi yetakchilarni <b className="text-white">{payload.periodLabel}</b> oyi g‘oliblari sifatida tasdiqlaysizmi?
           </div>
           <div className="flex items-center gap-2 shrink-0">
             <button
               type="button"
               onClick={() => setConfirmEarlyAward(false)}
-              className="px-3 py-1.5 rounded-lg border border-slate-300 dark:border-emerald-500/25 font-semibold cursor-pointer"
+              className="min-h-[44px] px-3 py-1.5 rounded-lg eco-glass-subtle text-emerald-100 font-semibold cursor-pointer"
             >
               Bekor qilish
             </button>
             <button
               type="button"
               onClick={executeAward}
-              className="px-3.5 py-1.5 rounded-lg bg-amber-500 text-slate-950 font-black cursor-pointer"
+              className="min-h-[44px] px-3.5 py-1.5 rounded-lg bg-amber-400 hover:bg-amber-300 text-[#03150D] font-black cursor-pointer"
             >
               Ha, Taqdirlash
             </button>
@@ -303,38 +303,38 @@ export const StudentRatingManagerCard: React.FC<StudentRatingManagerCardProps> =
       )}
 
       {loading && !payload ? (
-        <div className="py-8 text-center text-xs text-slate-500">Ma’lumotlar yuklanmoqda...</div>
+        <div className="py-8 text-center text-xs text-emerald-100/70">Ma’lumotlar yuklanmoqda...</div>
       ) : payload ? (
         <>
           {/* Threshold Progress Strip */}
-          <div className="p-3.5 rounded-xl bg-slate-50 dark:bg-[#040D0A] border border-slate-200 dark:border-emerald-500/20 space-y-2">
+          <div className="p-3.5 rounded-xl eco-glass-subtle space-y-2">
             <div className="flex flex-wrap items-center justify-between gap-2 text-xs">
-              <span className="font-semibold text-slate-700 dark:text-slate-200 inline-flex items-center gap-1.5">
-                <Users className="w-4 h-4 text-emerald-500" />
+              <span className="font-semibold text-emerald-100 inline-flex items-center gap-1.5">
+                <Users className="w-4 h-4 text-[#00F5A0]" />
                 {mode === 'school'
                   ? `Maktab o‘quvchilari qamrovi (${payload.schoolName})`
                   : `${payload.district} ishtirokchilari qamrovi`}
               </span>
-              <span className="font-mono tabular-nums font-black text-slate-900 dark:text-white">
+              <span className="font-mono tabular-nums font-black text-white">
                 {payload.currentMembersCount} / {payload.minMembersThreshold} ({pct}%)
               </span>
             </div>
-            <div className="w-full h-2.5 rounded-full bg-slate-200 dark:bg-emerald-950 overflow-hidden">
+            <div className="w-full h-2.5 rounded-full bg-[#03150D] border border-emerald-500/20 overflow-hidden">
               <div
                 className={`h-full transition-all duration-300 ${
                   payload.isLiveActive
-                    ? 'bg-emerald-500'
+                    ? 'bg-[#00F5A0]'
                     : payload.canActivate
-                    ? 'bg-sky-500'
-                    : 'bg-amber-500'
+                    ? 'bg-sky-400'
+                    : 'bg-amber-400'
                 }`}
                 style={{ width: `${pct}%` }}
               />
             </div>
-            <div className="flex flex-wrap items-center justify-between gap-2 text-[11px] text-slate-500 dark:text-slate-400">
+            <div className="flex flex-wrap items-center justify-between gap-2 text-[11px] text-emerald-100/70">
               <span>
                 Holat:{' '}
-                <b className={payload.isLiveActive ? 'text-emerald-500' : 'text-amber-500'}>
+                <b className={payload.isLiveActive ? 'text-[#00F5A0]' : 'text-amber-300'}>
                   {payload.isLiveActive
                     ? "Jonli ishlamoqda (o'quvchilar kabinetida ko'rinadi)"
                     : payload.canActivate
@@ -351,26 +351,26 @@ export const StudentRatingManagerCard: React.FC<StudentRatingManagerCardProps> =
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-4">
             {/* Prize & Threshold Configuration Form */}
             <form onSubmit={handleSaveSettings} className="lg:col-span-5 space-y-3 text-xs">
-              <div className="font-bold text-slate-800 dark:text-slate-200">
+              <div className="font-bold text-white">
                 {mode === 'school' ? "Maktab sovg'asi va chegara sozlamalari" : "Tuman TOP-3 sovg'alari va chegara"}
               </div>
 
               {mode === 'school' ? (
                 <>
                   <div>
-                    <label className="block text-[11px] font-semibold text-slate-500 dark:text-slate-400 mb-1">
+                    <label className="block text-[11px] font-semibold text-emerald-100/80 mb-1">
                       1-o‘ringa beriladigan sovg‘a nomi
                     </label>
                     <input
                       type="text"
                       value={schoolPrizeTitle}
                       onChange={e => setSchoolPrizeTitle(e.target.value)}
-                      className="w-full min-h-[40px] px-3 py-2 rounded-xl bg-slate-50 dark:bg-[#040D0A] border border-slate-200 dark:border-emerald-500/20 outline-none focus:border-emerald-500"
+                      className="w-full min-h-[42px] px-3 py-2 rounded-xl eco-glass-input outline-none"
                     />
                   </div>
                   <div className="grid grid-cols-2 gap-2.5">
                     <div>
-                      <label className="block text-[11px] font-semibold text-slate-500 dark:text-slate-400 mb-1">
+                      <label className="block text-[11px] font-semibold text-emerald-100/80 mb-1">
                         Bonus EcoCoin
                       </label>
                       <input
@@ -378,11 +378,11 @@ export const StudentRatingManagerCard: React.FC<StudentRatingManagerCardProps> =
                         min={0}
                         value={schoolBonusCoins}
                         onChange={e => setSchoolBonusCoins(e.target.value)}
-                        className="w-full min-h-[40px] px-3 py-2 rounded-xl bg-slate-50 dark:bg-[#040D0A] border border-slate-200 dark:border-emerald-500/20 font-mono outline-none focus:border-emerald-500"
+                        className="w-full min-h-[42px] px-3 py-2 rounded-xl eco-glass-input font-mono tabular-nums outline-none"
                       />
                     </div>
                     <div>
-                      <label className="block text-[11px] font-semibold text-slate-500 dark:text-slate-400 mb-1">
+                      <label className="block text-[11px] font-semibold text-emerald-100/80 mb-1">
                         Ishga tushish chegarasi
                       </label>
                       <input
@@ -390,7 +390,7 @@ export const StudentRatingManagerCard: React.FC<StudentRatingManagerCardProps> =
                         min={user.role === 'super_admin' ? 1 : 10}
                         value={schoolThreshold}
                         onChange={e => setSchoolThreshold(e.target.value)}
-                        className="w-full min-h-[40px] px-3 py-2 rounded-xl bg-slate-50 dark:bg-[#040D0A] border border-slate-200 dark:border-emerald-500/20 font-mono outline-none focus:border-emerald-500"
+                        className="w-full min-h-[42px] px-3 py-2 rounded-xl eco-glass-input font-mono tabular-nums outline-none"
                       />
                     </div>
                   </div>
@@ -400,72 +400,72 @@ export const StudentRatingManagerCard: React.FC<StudentRatingManagerCardProps> =
                   <div className="space-y-2">
                     <div className="grid grid-cols-3 gap-2">
                       <div className="col-span-2">
-                        <label className="block text-[11px] font-semibold text-slate-500 dark:text-slate-400 mb-1">1-o‘rin sovg‘asi</label>
+                        <label className="block text-[11px] font-semibold text-emerald-100/80 mb-1">1-o‘rin sovg‘asi</label>
                         <input
                           type="text"
                           value={top1Prize}
                           onChange={e => setTop1Prize(e.target.value)}
-                          className="w-full min-h-[40px] px-3 py-2 rounded-xl bg-slate-50 dark:bg-[#040D0A] border border-slate-200 dark:border-emerald-500/20 outline-none focus:border-emerald-500"
+                          className="w-full min-h-[42px] px-3 py-2 rounded-xl eco-glass-input outline-none"
                         />
                       </div>
                       <div>
-                        <label className="block text-[11px] font-semibold text-slate-500 dark:text-slate-400 mb-1">Bonus ECO</label>
+                        <label className="block text-[11px] font-semibold text-emerald-100/80 mb-1">Bonus ECO</label>
                         <input
                           type="number"
                           min={0}
                           value={bonus1}
                           onChange={e => setBonus1(e.target.value)}
-                          className="w-full min-h-[40px] px-3 py-2 rounded-xl bg-slate-50 dark:bg-[#040D0A] border border-slate-200 dark:border-emerald-500/20 font-mono outline-none focus:border-emerald-500"
+                          className="w-full min-h-[42px] px-3 py-2 rounded-xl eco-glass-input font-mono tabular-nums outline-none"
                         />
                       </div>
                     </div>
 
                     <div className="grid grid-cols-3 gap-2">
                       <div className="col-span-2">
-                        <label className="block text-[11px] font-semibold text-slate-500 dark:text-slate-400 mb-1">2-o‘rin sovg‘asi</label>
+                        <label className="block text-[11px] font-semibold text-emerald-100/80 mb-1">2-o‘rin sovg‘asi</label>
                         <input
                           type="text"
                           value={top2Prize}
                           onChange={e => setTop2Prize(e.target.value)}
-                          className="w-full min-h-[40px] px-3 py-2 rounded-xl bg-slate-50 dark:bg-[#040D0A] border border-slate-200 dark:border-emerald-500/20 outline-none focus:border-emerald-500"
+                          className="w-full min-h-[42px] px-3 py-2 rounded-xl eco-glass-input outline-none"
                         />
                       </div>
                       <div>
-                        <label className="block text-[11px] font-semibold text-slate-500 dark:text-slate-400 mb-1">Bonus ECO</label>
+                        <label className="block text-[11px] font-semibold text-emerald-100/80 mb-1">Bonus ECO</label>
                         <input
                           type="number"
                           min={0}
                           value={bonus2}
                           onChange={e => setBonus2(e.target.value)}
-                          className="w-full min-h-[40px] px-3 py-2 rounded-xl bg-slate-50 dark:bg-[#040D0A] border border-slate-200 dark:border-emerald-500/20 font-mono outline-none focus:border-emerald-500"
+                          className="w-full min-h-[42px] px-3 py-2 rounded-xl eco-glass-input font-mono tabular-nums outline-none"
                         />
                       </div>
                     </div>
 
                     <div className="grid grid-cols-3 gap-2">
                       <div className="col-span-2">
-                        <label className="block text-[11px] font-semibold text-slate-500 dark:text-slate-400 mb-1">3-o‘rin sovg‘asi</label>
+                        <label className="block text-[11px] font-semibold text-emerald-100/80 mb-1">3-o‘rin sovg‘asi</label>
                         <input
                           type="text"
                           value={top3Prize}
                           onChange={e => setTop3Prize(e.target.value)}
-                          className="w-full min-h-[40px] px-3 py-2 rounded-xl bg-slate-50 dark:bg-[#040D0A] border border-slate-200 dark:border-emerald-500/20 outline-none focus:border-emerald-500"
+                          className="w-full min-h-[42px] px-3 py-2 rounded-xl eco-glass-input outline-none"
                         />
                       </div>
                       <div>
-                        <label className="block text-[11px] font-semibold text-slate-500 dark:text-slate-400 mb-1">Bonus ECO</label>
+                        <label className="block text-[11px] font-semibold text-emerald-100/80 mb-1">Bonus ECO</label>
                         <input
                           type="number"
                           min={0}
                           value={bonus3}
                           onChange={e => setBonus3(e.target.value)}
-                          className="w-full min-h-[40px] px-3 py-2 rounded-xl bg-slate-50 dark:bg-[#040D0A] border border-slate-200 dark:border-emerald-500/20 font-mono outline-none focus:border-emerald-500"
+                          className="w-full min-h-[42px] px-3 py-2 rounded-xl eco-glass-input font-mono tabular-nums outline-none"
                         />
                       </div>
                     </div>
 
                     <div>
-                      <label className="block text-[11px] font-semibold text-slate-500 dark:text-slate-400 mb-1">
+                      <label className="block text-[11px] font-semibold text-emerald-100/80 mb-1">
                         Ishga tushish chegarasi (default 500)
                       </label>
                       <input
@@ -473,7 +473,7 @@ export const StudentRatingManagerCard: React.FC<StudentRatingManagerCardProps> =
                         min={user.role === 'super_admin' ? 1 : 100}
                         value={distThreshold}
                         onChange={e => setDistThreshold(e.target.value)}
-                        className="w-full min-h-[40px] px-3 py-2 rounded-xl bg-slate-50 dark:bg-[#040D0A] border border-slate-200 dark:border-emerald-500/20 font-mono outline-none focus:border-emerald-500"
+                        className="w-full min-h-[42px] px-3 py-2 rounded-xl eco-glass-input font-mono tabular-nums outline-none"
                       />
                     </div>
                   </div>
@@ -483,7 +483,7 @@ export const StudentRatingManagerCard: React.FC<StudentRatingManagerCardProps> =
               <button
                 type="submit"
                 disabled={saving}
-                className="w-full min-h-[44px] py-2.5 rounded-xl bg-gradient-to-r from-[#00F5A0] to-[#10B981] text-[#04110B] font-black border-b-[3px] border-emerald-700 active:translate-y-[1px] text-xs inline-flex items-center justify-center gap-1.5 cursor-pointer disabled:opacity-50"
+                className="w-full min-h-[44px] py-2.5 rounded-xl eco-btn-neon active:translate-y-[1px] text-xs inline-flex items-center justify-center gap-1.5 cursor-pointer disabled:opacity-50"
               >
                 <Save className="w-3.5 h-3.5" />
                 <span>{saving ? 'Saqlanmoqda...' : 'Sozlamalarni Saqlash'}</span>
@@ -493,51 +493,51 @@ export const StudentRatingManagerCard: React.FC<StudentRatingManagerCardProps> =
             {/* Live Top 10 Preview */}
             <div className="lg:col-span-7 space-y-3">
               <div className="flex items-center justify-between text-xs">
-                <span className="font-bold text-slate-800 dark:text-slate-200 flex items-center gap-1.5">
-                  <Crown className="w-3.5 h-3.5 text-amber-500" />
+                <span className="font-bold text-white flex items-center gap-1.5">
+                  <Crown className="w-3.5 h-3.5 text-amber-400" />
                   <span>
                     {payload.isLiveActive ? 'Jonli TOP-10 O‘quvchilar' : 'Nomzod TOP-10 O‘quvchilar (Oldindan ko‘rish)'}
                   </span>
                 </span>
-                <span className="font-mono tabular-nums text-[11px] text-slate-500">
+                <span className="font-mono tabular-nums text-[11px] text-emerald-100/70">
                   Jami: {payload.totalParticipants} o‘quvchi
                 </span>
               </div>
 
               {previewRows.length === 0 ? (
-                <div className="py-10 text-center text-xs text-slate-500 border border-dashed border-slate-200 dark:border-emerald-500/20 rounded-xl">
+                <div className="py-10 text-center text-xs text-emerald-100/65 eco-glass-subtle border border-dashed border-emerald-500/25 rounded-xl">
                   Hozircha bu hududda ro‘yxatdan o‘tgan o‘quvchilar yo‘q.
                 </div>
               ) : (
-                <div className="border border-slate-200 dark:border-emerald-500/20 rounded-xl divide-y divide-slate-100 dark:divide-emerald-500/15 max-h-[340px] overflow-y-auto bg-white dark:bg-[#040D0A]">
+                <div className="eco-glass-subtle rounded-xl divide-y divide-emerald-500/15 max-h-[340px] overflow-y-auto">
                   {previewRows.map(st => {
                     const isWinnerZone = mode === 'school' ? st.rank === 1 : st.rank <= 3;
                     return (
                       <div
                         key={st.uid}
                         className={`py-2.5 px-3.5 flex items-center justify-between gap-3 text-xs ${
-                          isWinnerZone ? 'bg-amber-500/[0.06]' : ''
+                          isWinnerZone ? 'bg-amber-400/[0.08]' : ''
                         }`}
                       >
                         <div className="flex items-center gap-2.5 min-w-0">
                           <span
                             className={`w-7 font-mono tabular-nums font-black shrink-0 ${
-                              isWinnerZone ? 'text-amber-500' : 'text-slate-400'
+                              isWinnerZone ? 'text-amber-300' : 'text-emerald-100/55'
                             }`}
                           >
                             #{st.rank}
                           </span>
                           <div className="min-w-0">
-                            <div className="font-bold text-slate-900 dark:text-white truncate">{st.fullName}</div>
-                            <div className="text-[11px] text-slate-500 dark:text-slate-400 truncate">
+                            <div className="font-bold text-white truncate">{st.fullName}</div>
+                            <div className="text-[11px] text-emerald-100/70 truncate">
                               {mode === 'district' ? `${st.schoolName || 'Maktab'} · ` : ''}
                               {st.grade || "O'quvchi"} · {st.monthlyActivitiesCount} faollik
                             </div>
                           </div>
                         </div>
                         <div className="text-right font-mono tabular-nums shrink-0">
-                          <div className="font-black text-emerald-500">{st.monthlyScore.toLocaleString()} ball</div>
-                          <div className="text-[10px] text-slate-400">{st.totalCoins.toLocaleString()} ECO</div>
+                          <div className="font-black text-[#00F5A0]">{st.monthlyScore.toLocaleString()} ball</div>
+                          <div className="text-[10px] text-emerald-100/60">{st.totalCoins.toLocaleString()} ECO</div>
                         </div>
                       </div>
                     );
@@ -547,16 +547,16 @@ export const StudentRatingManagerCard: React.FC<StudentRatingManagerCardProps> =
 
               {/* Recent Winners History */}
               {payload.recentWinners && payload.recentWinners.length > 0 && (
-                <div className="p-3.5 rounded-xl bg-emerald-500/[0.06] border border-emerald-500/20 space-y-2 text-xs">
-                  <div className="font-bold text-emerald-600 dark:text-emerald-400 flex items-center gap-1.5">
+                <div className="p-3.5 rounded-xl bg-emerald-500/10 border border-emerald-500/25 space-y-2 text-xs">
+                  <div className="font-bold text-[#00F5A0] flex items-center gap-1.5">
                     <CheckCircle2 className="w-3.5 h-3.5" />
                     <span>Taqdirlangan g‘oliblar ({payload.recentWinners[0].periodLabel})</span>
                   </div>
                   <div className="space-y-1.5">
                     {payload.recentWinners[0].winners.map(w => (
                       <div key={`${w.uid}_${w.rank}`} className="flex flex-wrap items-center justify-between gap-2">
-                        <span className="font-medium text-slate-800 dark:text-slate-200">
-                          <b className="font-mono text-amber-500 mr-1.5">#{w.rank}</b>
+                        <span className="font-medium text-emerald-50">
+                          <b className="font-mono tabular-nums text-amber-300 mr-1.5">#{w.rank}</b>
                           {w.fullName}
                         </span>
                         <div className="flex items-center gap-2">
@@ -566,12 +566,12 @@ export const StudentRatingManagerCard: React.FC<StudentRatingManagerCardProps> =
                               navigator.clipboard?.writeText(w.promoCode).catch(() => {});
                               showNotification(`Promokod nusxalandi: ${w.promoCode}`, 'success');
                             }}
-                            className="px-2 py-0.5 rounded bg-amber-500/15 text-amber-600 dark:text-amber-400 font-mono text-[10px] font-bold inline-flex items-center gap-1 cursor-pointer"
+                            className="px-2 py-0.5 rounded bg-amber-400/15 border border-amber-400/30 text-amber-300 font-mono text-[10px] font-bold inline-flex items-center gap-1 cursor-pointer"
                           >
                             <span>{w.promoCode}</span>
                             <Copy className="w-2.5 h-2.5" />
                           </button>
-                          <span className="font-mono text-emerald-500 font-bold">+{w.bonusCoins} ECO</span>
+                          <span className="font-mono tabular-nums text-[#00F5A0] font-bold">+{w.bonusCoins} ECO</span>
                         </div>
                       </div>
                     ))}

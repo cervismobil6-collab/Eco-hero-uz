@@ -18,15 +18,15 @@ export const MobileNav: React.FC = () => {
     { id: 'shop', label: t('nav.shop'), icon: ShoppingBag },
   ];
 
-  const isHomeView = activeTab === 'home';
+  const isUnifiedEcoView = !['map', 'recycle'].includes(activeTab);
 
   return (
     <div className="fixed bottom-3 sm:bottom-5 left-3 right-3 sm:left-4 sm:right-4 max-w-md mx-auto z-50 xl:hidden">
       <nav
         aria-label="Mobil navigatsiya"
         className={`backdrop-blur-xl border shadow-lg rounded-[26px] px-2 py-1.5 ${
-          isHomeView
-            ? 'bg-[#051F14]/80 border-emerald-400/30 shadow-black/45'
+          isUnifiedEcoView
+            ? 'bg-[#041B12]/86 border-emerald-400/28 shadow-black/50'
             : 'bg-white/95 dark:bg-[#06150F]/95 border-[var(--eco-border)]'
         }`}
       >
@@ -48,20 +48,27 @@ export const MobileNav: React.FC = () => {
                 >
                   <motion.div
                     whileTap={{ scale: 0.92 }}
-                    style={{
-                      backgroundColor: 'var(--eco-button)',
-                      color: 'var(--eco-button-text)',
-                    }}
+                    style={
+                      isUnifiedEcoView
+                        ? {
+                            background: 'linear-gradient(135deg, #00F5A0 0%, #22C55E 100%)',
+                            color: '#03150D',
+                          }
+                        : {
+                            backgroundColor: 'var(--eco-button)',
+                            color: 'var(--eco-button-text)',
+                          }
+                    }
                     className={`w-13 h-13 rounded-2xl flex items-center justify-center border-2 transition-all duration-200 ${
-                      isHomeView
-                        ? 'border-[#062217] shadow-[0_0_22px_rgba(34,197,94,0.45)]'
+                      isUnifiedEcoView
+                        ? 'border-[#041B12] shadow-[0_0_24px_rgba(0,245,160,0.48)]'
                         : 'border-white dark:border-[#06150F] shadow-md'
                     }`}
                   >
                     <Icon className="w-6 h-6" />
                   </motion.div>
                   <span
-                    style={isHomeView ? { color: '#34D399' } : { color: 'var(--eco-primary)' }}
+                    style={isUnifiedEcoView ? { color: '#00F5A0' } : { color: 'var(--eco-primary)' }}
                     className="block text-[9px] font-black uppercase tracking-wider mt-1"
                   >
                     {item.label}
@@ -84,9 +91,9 @@ export const MobileNav: React.FC = () => {
                     <motion.div
                       layoutId="mobile-nav-active"
                       style={
-                        isHomeView
+                        isUnifiedEcoView
                           ? {
-                              backgroundColor: 'rgba(16, 185, 129, 0.16)',
+                              backgroundColor: 'rgba(0, 245, 160, 0.14)',
                               borderColor: 'rgba(52, 211, 153, 0.35)',
                             }
                           : {
@@ -103,13 +110,13 @@ export const MobileNav: React.FC = () => {
                 <Icon
                   style={
                     isActive
-                      ? { color: isHomeView ? '#34D399' : 'var(--eco-primary)' }
+                      ? { color: isUnifiedEcoView ? '#00F5A0' : 'var(--eco-primary)' }
                       : undefined
                   }
                   className={`w-5 h-5 relative z-10 transition-colors duration-200 ${
                     isActive
                       ? ''
-                      : isHomeView
+                      : isUnifiedEcoView
                       ? 'text-emerald-100/70'
                       : 'text-slate-400 dark:text-slate-500'
                   }`}
@@ -118,13 +125,13 @@ export const MobileNav: React.FC = () => {
                 <span
                   style={
                     isActive
-                      ? { color: isHomeView ? '#34D399' : 'var(--eco-primary)' }
+                      ? { color: isUnifiedEcoView ? '#00F5A0' : 'var(--eco-primary)' }
                       : undefined
                   }
                   className={`text-[9px] font-extrabold tracking-tight mt-0.5 relative z-10 transition-colors ${
                     isActive
                       ? ''
-                      : isHomeView
+                      : isUnifiedEcoView
                       ? 'text-emerald-100/70'
                       : 'text-slate-400 dark:text-slate-500'
                   }`}

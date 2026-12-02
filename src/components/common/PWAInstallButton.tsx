@@ -52,22 +52,22 @@ export const PWAInstallButton: React.FC<{ compact?: boolean }> = ({ compact = fa
 
         {showIOSGuide && (
           <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/75 backdrop-blur-sm p-4">
-            <div className="w-full max-w-sm rounded-2xl bg-slate-900 border border-emerald-500/30 p-6 shadow-2xl text-slate-200 space-y-4 relative">
+            <div className="w-full max-w-sm rounded-3xl eco-glass-panel p-6 shadow-2xl text-white space-y-4 relative">
               <button
                 onClick={() => setShowIOSGuide(false)}
-                className="absolute top-4 right-4 p-1.5 rounded-lg text-slate-400 hover:text-white hover:bg-slate-800"
+                className="absolute top-4 right-4 p-1.5 rounded-lg text-emerald-200/70 hover:text-white hover:bg-emerald-400/15 cursor-pointer"
               >
                 <X className="w-4 h-4" />
               </button>
 
-              <div className="flex items-center gap-2 text-emerald-400 font-bold text-sm">
+              <div className="flex items-center gap-2 text-[#00F5A0] font-bold text-sm">
                 <Download className="w-5 h-5" />
                 <span>iPhone / iPad da O'rnatish</span>
               </div>
 
-              <div className="space-y-3 text-xs text-slate-300 leading-relaxed">
-                <div className="flex items-start gap-2.5 p-2.5 rounded-xl bg-slate-950/60 border border-slate-800">
-                  <div className="p-1.5 rounded-lg bg-emerald-500/10 text-emerald-400">
+              <div className="space-y-3 text-xs text-emerald-100/85 leading-relaxed">
+                <div className="flex items-start gap-2.5 p-2.5 rounded-xl bg-[#03150D]/80 border border-emerald-400/22">
+                  <div className="p-1.5 rounded-lg bg-emerald-400/15 text-[#00F5A0]">
                     <Share2 className="w-4 h-4" />
                   </div>
                   <div>
@@ -75,8 +75,8 @@ export const PWAInstallButton: React.FC<{ compact?: boolean }> = ({ compact = fa
                   </div>
                 </div>
 
-                <div className="flex items-start gap-2.5 p-2.5 rounded-xl bg-slate-950/60 border border-slate-800">
-                  <div className="p-1.5 rounded-lg bg-emerald-500/10 text-emerald-400">
+                <div className="flex items-start gap-2.5 p-2.5 rounded-xl bg-[#03150D]/80 border border-emerald-400/22">
+                  <div className="p-1.5 rounded-lg bg-emerald-400/15 text-[#00F5A0]">
                     <PlusSquare className="w-4 h-4" />
                   </div>
                   <div>
@@ -87,7 +87,7 @@ export const PWAInstallButton: React.FC<{ compact?: boolean }> = ({ compact = fa
 
               <button
                 onClick={() => setShowIOSGuide(false)}
-                className="w-full py-2.5 rounded-xl bg-emerald-600 hover:bg-emerald-500 text-white font-bold text-xs transition-colors cursor-pointer"
+                className="w-full py-2.5 rounded-xl eco-btn-neon text-xs cursor-pointer"
               >
                 Tushundim
               </button>

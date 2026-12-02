@@ -4,20 +4,14 @@ import { useEco } from '../../context/EcoContext';
 import { resolveMediaUrl } from '../../utils/api';
 
 export const Footer: React.FC = () => {
-  const { activeTab, setActiveTab, siteSettings, t, resolveSiteImage } = useEco();
+  const { setActiveTab, siteSettings, t, resolveSiteImage } = useEco();
   const customLogoRaw = resolveSiteImage('logoUrl', '/icon-192.png');
   const hasCustomLogo = Boolean(customLogoRaw && customLogoRaw !== '/icon-192.png');
   const brandName = (siteSettings.brand?.appName || t('brand.name') || 'EcoHero').trim();
   const botHandle = `@${(siteSettings.brand?.botUsername || 'Ecoheros_bot').replace(/^@/, '')}`;
-  const isHomeView = activeTab === 'home';
-
   return (
     <footer
-      className={`relative z-10 w-full text-slate-300 border-t pt-12 pb-24 xl:pb-12 text-xs ${
-        isHomeView
-          ? 'bg-[#03150D]/78 backdrop-blur-md border-emerald-400/20'
-          : 'bg-[#06130E] dark:bg-[#030A07] text-slate-400 border-[var(--eco-border)]'
-      }`}
+      className="relative z-10 w-full text-emerald-100/80 border-t pt-12 pb-24 xl:pb-12 text-xs bg-[#03150D]/82 backdrop-blur-xl border-emerald-400/20"
     >
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <div className="grid grid-cols-1 md:grid-cols-4 gap-8 mb-8">

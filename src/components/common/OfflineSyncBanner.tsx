@@ -106,7 +106,7 @@ export const OfflineSyncBanner: React.FC = () => {
           )}
 
           {pendingCount > 0 && (
-            <span className="px-2 py-0.5 rounded-full bg-white/20 font-bold text-[10px]">
+            <span className="px-2 py-0.5 rounded-full bg-black/25 border border-white/20 font-bold text-[10px] tabular-nums">
               {pendingCount} ta kutmoqda
             </span>
           )}
@@ -116,7 +116,7 @@ export const OfflineSyncBanner: React.FC = () => {
           <button
             onClick={handleSync}
             disabled={isSyncing}
-            className="px-3 py-1 bg-white text-slate-900 rounded-lg font-bold hover:bg-white/90 active:scale-95 transition-all flex items-center gap-1.5 cursor-pointer shrink-0 shadow-sm"
+            className="min-h-[44px] px-3.5 py-2 eco-btn-neon rounded-xl text-xs transition-all flex items-center gap-1.5 cursor-pointer shrink-0"
           >
             <RefreshCw className={`w-3.5 h-3.5 ${isSyncing ? 'animate-spin' : ''}`} />
             <span>{isSyncing ? 'Sinxronlanmoqda...' : 'Hozir yuklash'}</span>

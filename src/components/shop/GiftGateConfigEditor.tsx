@@ -90,13 +90,13 @@ export const GiftGateConfigEditor: React.FC<GiftGateConfigEditorProps> = ({
   };
 
   return (
-    <div className="p-3.5 rounded-2xl bg-slate-50 dark:bg-[#040D0A] border border-slate-200 dark:border-emerald-500/20 space-y-3">
+    <div className="p-3.5 rounded-2xl eco-glass-subtle space-y-3 text-white">
       <div className="flex items-center justify-between gap-2">
-        <span className="text-[11px] font-bold text-slate-700 dark:text-slate-200 flex items-center gap-1.5">
-          <ShieldCheck className="w-3.5 h-3.5 text-emerald-500" />
+        <span className="text-[11px] font-bold text-emerald-100 flex items-center gap-1.5">
+          <ShieldCheck className="w-3.5 h-3.5 text-[#00F5A0]" />
           Sovg&apos;ani olish sharti
         </span>
-        <span className="text-[10px] text-slate-400">Admin tanlovi</span>
+        <span className="text-[10px] text-emerald-200/65">Admin tanlovi</span>
       </div>
 
       <div className="grid grid-cols-2 gap-1.5">
@@ -119,8 +119,8 @@ export const GiftGateConfigEditor: React.FC<GiftGateConfigEditorProps> = ({
             }
             className={`min-h-[38px] px-2.5 py-2 rounded-xl text-[10px] font-bold text-left transition-colors cursor-pointer border ${
               mode === opt.id
-                ? 'bg-emerald-600 text-white border-emerald-500 border-b-2 border-b-emerald-800'
-                : 'bg-white dark:bg-[#061812] text-slate-600 dark:text-slate-300 border-slate-200 dark:border-emerald-500/20 hover:border-emerald-500/40'
+                ? 'eco-btn-neon border-transparent'
+                : 'eco-glass-input text-emerald-100/80 hover:border-[#00F5A0]/45'
             }`}
           >
             {opt.label}
@@ -129,25 +129,25 @@ export const GiftGateConfigEditor: React.FC<GiftGateConfigEditorProps> = ({
       </div>
 
       {mode === 'none' && (
-        <p className="text-[11px] text-slate-500 dark:text-slate-400">
+        <p className="text-[11px] text-emerald-100/70">
           Foydalanuvchi sovg&apos;ani bosishi bilan reklamasiz va obunasiz to&apos;g&apos;ridan-to&apos;g&apos;ri promokodni oladi.
         </p>
       )}
 
       {showAdSelect && (
-        <div className="space-y-1.5 pt-1 border-t border-slate-200 dark:border-emerald-500/15">
-          <label className="text-[10px] font-bold text-slate-500 dark:text-slate-400 flex items-center gap-1.5">
-            <Tv className="w-3.5 h-3.5 text-amber-500" />
+        <div className="space-y-1.5 pt-1 border-t border-emerald-400/15">
+          <label className="text-[10px] font-bold text-emerald-200/75 flex items-center gap-1.5">
+            <Tv className="w-3.5 h-3.5 text-amber-300" />
             Qaysi reklama ko&apos;rsatilsin?
           </label>
           <select
             value={gate?.adId || 'auto'}
             onChange={e => onChange({ ...gate, adId: e.target.value })}
-            className="w-full px-3 py-2 rounded-xl bg-white dark:bg-[#061812] border border-slate-200 dark:border-emerald-500/20 text-xs font-semibold outline-none focus:border-emerald-500"
+            className="w-full px-3 py-2 rounded-xl eco-glass-input text-xs font-semibold outline-none"
           >
-            <option value="auto">Istalgan faol homiy reklamasi</option>
+            <option className="bg-[#041B12] text-white" value="auto">Istalgan faol homiy reklamasi</option>
             {ecoAds.map(ad => (
-              <option key={ad.id} value={ad.id}>
+              <option className="bg-[#041B12] text-white" key={ad.id} value={ad.id}>
                 {ad.title} ({ad.skipAfterSeconds || 15}s · {ad.status === 'active' ? 'Faol' : 'Nofaol'})
               </option>
             ))}
@@ -156,9 +156,9 @@ export const GiftGateConfigEditor: React.FC<GiftGateConfigEditorProps> = ({
       )}
 
       {showSubBuilder && (
-        <div className="space-y-2.5 pt-2 border-t border-slate-200 dark:border-emerald-500/15">
+        <div className="space-y-2.5 pt-2 border-t border-emerald-400/15">
           <div className="flex items-center justify-between">
-            <span className="text-[10px] font-bold text-slate-500 dark:text-slate-400">
+            <span className="text-[10px] font-bold text-emerald-200/75">
               Majburiy obuna manzillari ({subs.length} ta)
             </span>
           </div>
@@ -168,15 +168,15 @@ export const GiftGateConfigEditor: React.FC<GiftGateConfigEditorProps> = ({
               {subs.map(sub => (
                 <div
                   key={sub.id}
-                  className="flex items-center justify-between gap-2 px-3 py-2 rounded-xl bg-white dark:bg-[#061812] border border-slate-200 dark:border-emerald-500/20"
+                  className="flex items-center justify-between gap-2 px-3 py-2 rounded-xl eco-glass-input"
                 >
                   <div className="flex items-center gap-2 min-w-0">
                     {renderPlatformIcon(sub.platform)}
                     <div className="min-w-0">
-                      <div className="text-[11px] font-bold truncate text-slate-800 dark:text-slate-100">
+                      <div className="text-[11px] font-bold truncate text-white">
                         {sub.title}
                       </div>
-                      <div className="text-[10px] text-slate-400 truncate">
+                      <div className="text-[10px] text-emerald-200/65 truncate">
                         {PLATFORM_LABELS[sub.platform]} · {sub.url}
                       </div>
                     </div>
@@ -184,7 +184,7 @@ export const GiftGateConfigEditor: React.FC<GiftGateConfigEditorProps> = ({
                   <button
                     type="button"
                     onClick={() => handleRemoveTarget(sub.id)}
-                    className="p-1.5 text-rose-500 hover:bg-rose-500/10 rounded-lg cursor-pointer shrink-0"
+                    className="p-1.5 text-rose-400 hover:bg-rose-500/15 rounded-lg cursor-pointer shrink-0"
                     title="O'chirish"
                   >
                     <Trash2 className="w-3.5 h-3.5" />
@@ -198,19 +198,19 @@ export const GiftGateConfigEditor: React.FC<GiftGateConfigEditorProps> = ({
             <select
               value={subPlatform}
               onChange={e => setSubPlatform(e.target.value as ShopSubscriptionPlatform)}
-              className="px-3 py-2 rounded-xl bg-white dark:bg-[#061812] border border-slate-200 dark:border-emerald-500/20 text-xs font-semibold outline-none focus:border-emerald-500"
+              className="px-3 py-2 rounded-xl eco-glass-input text-xs font-semibold outline-none"
             >
-              <option value="telegram_channel">Telegram kanal</option>
-              <option value="telegram_bot">Telegram bot</option>
-              <option value="instagram">Instagram sahifa</option>
-              <option value="website">Veb-sayt</option>
+              <option className="bg-[#041B12] text-white" value="telegram_channel">Telegram kanal</option>
+              <option className="bg-[#041B12] text-white" value="telegram_bot">Telegram bot</option>
+              <option className="bg-[#041B12] text-white" value="instagram">Instagram sahifa</option>
+              <option className="bg-[#041B12] text-white" value="website">Veb-sayt</option>
             </select>
             <input
               type="text"
               placeholder="Nomi (masalan: EcoHero kanali)"
               value={subTitle}
               onChange={e => setSubTitle(e.target.value)}
-              className="px-3 py-2 rounded-xl bg-white dark:bg-[#061812] border border-slate-200 dark:border-emerald-500/20 text-xs font-semibold outline-none focus:border-emerald-500"
+              className="px-3 py-2 rounded-xl eco-glass-input text-xs font-semibold outline-none"
             />
           </div>
           <div className="flex gap-2">
@@ -225,12 +225,12 @@ export const GiftGateConfigEditor: React.FC<GiftGateConfigEditorProps> = ({
               }
               value={subUrl}
               onChange={e => setSubUrl(e.target.value)}
-              className="flex-1 px-3 py-2 rounded-xl bg-white dark:bg-[#061812] border border-slate-200 dark:border-emerald-500/20 text-xs font-semibold outline-none focus:border-emerald-500"
+              className="flex-1 px-3 py-2 rounded-xl eco-glass-input text-xs font-semibold outline-none"
             />
             <button
               type="button"
               onClick={handleAddTarget}
-              className="px-3 py-2 bg-gradient-to-r from-[#00F5A0] to-[#10B981] text-[#04110B] rounded-xl text-xs font-black border-b-2 border-emerald-700 flex items-center gap-1 hover:brightness-105 cursor-pointer shrink-0"
+              className="px-3 py-2 eco-btn-neon rounded-xl text-xs flex items-center gap-1 hover:brightness-105 cursor-pointer shrink-0"
             >
               <Plus className="w-3.5 h-3.5" />
               Qo&apos;shish

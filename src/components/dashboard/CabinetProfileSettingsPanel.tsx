@@ -381,20 +381,20 @@ export const CabinetProfileSettingsPanel: React.FC = () => {
 
   return (
     <AnimatePresence>
-      <div className="fixed inset-0 z-[130] flex items-end sm:items-center justify-center sm:p-4 bg-black/75 backdrop-blur-md">
+      <div className="fixed inset-0 z-[130] flex items-end sm:items-center justify-center sm:p-4 bg-[#020B07]/80 backdrop-blur-md">
         <motion.div
           initial={{ opacity: 0, y: 24, scale: 0.98 }}
           animate={{ opacity: 1, y: 0, scale: 1 }}
           exit={{ opacity: 0, y: 24, scale: 0.98 }}
-          className="w-full max-w-2xl max-h-[92vh] flex flex-col rounded-t-3xl sm:rounded-3xl bg-white dark:bg-[#061812] border border-slate-200 dark:border-emerald-500/25 shadow-2xl overflow-hidden"
+          className="w-full max-w-2xl max-h-[92vh] flex flex-col rounded-t-3xl sm:rounded-3xl eco-glass-panel text-white overflow-hidden"
         >
           {/* Header */}
-          <div className="p-4 sm:p-5 border-b border-slate-100 dark:border-emerald-500/15 flex items-center justify-between gap-3 shrink-0">
+          <div className="p-4 sm:p-5 border-b border-emerald-400/15 flex items-center justify-between gap-3 shrink-0">
             <div>
-              <span className="text-[10px] font-black uppercase tracking-widest text-emerald-600 dark:text-[#00F5A0]">
+              <span className="text-[10px] font-black uppercase tracking-widest text-[#00F5A0]">
                 Yagona Profil va Xavfsizlik
               </span>
-              <h2 className="text-lg font-black text-slate-900 dark:text-white leading-tight">
+              <h2 className="text-lg font-black text-white leading-tight">
                 Profilni tahrirlash va Akkaunt
               </h2>
             </div>
@@ -402,14 +402,14 @@ export const CabinetProfileSettingsPanel: React.FC = () => {
               type="button"
               onClick={closeProfileSettings}
               aria-label="Yopish"
-              className="p-2 rounded-xl bg-slate-100 dark:bg-[#040D0A] text-slate-500 hover:text-slate-900 dark:hover:text-white cursor-pointer min-h-[40px] min-w-[40px] flex items-center justify-center"
+              className="p-2 rounded-xl eco-glass-subtle text-emerald-100/80 hover:text-white cursor-pointer min-h-[44px] min-w-[44px] flex items-center justify-center"
             >
               <X className="w-4 h-4" />
             </button>
           </div>
 
           {/* Section Switcher */}
-          <div className="px-4 sm:px-5 pt-3 pb-2 border-b border-slate-100 dark:border-emerald-500/10 flex gap-1.5 overflow-x-auto shrink-0">
+          <div className="px-4 sm:px-5 pt-3 pb-2 border-b border-emerald-400/12 flex gap-1.5 overflow-x-auto scrollbar-hide shrink-0">
             {[
               { id: 'personal' as const, label: 'Shaxsiy ma’lumotlar', icon: User },
               { id: 'security' as const, label: 'Xavfsizlik va akkaunt', icon: ShieldCheck },
@@ -422,10 +422,10 @@ export const CabinetProfileSettingsPanel: React.FC = () => {
                   key={tab.id}
                   type="button"
                   onClick={() => setActiveTab(tab.id)}
-                  className={`flex items-center gap-1.5 px-3.5 py-2 rounded-xl text-xs font-extrabold whitespace-nowrap cursor-pointer min-h-[40px] transition-all ${
+                  className={`flex items-center gap-1.5 px-3.5 py-2 rounded-xl text-xs font-extrabold whitespace-nowrap cursor-pointer min-h-[42px] transition-all ${
                     active
-                      ? 'bg-gradient-to-r from-[#00F5A0] to-[#10B981] text-[#04110B] shadow-sm'
-                      : 'bg-slate-100 dark:bg-[#040D0A] text-slate-600 dark:text-slate-300 hover:text-emerald-400'
+                      ? 'eco-btn-neon'
+                      : 'eco-glass-subtle text-emerald-100/80 hover:text-white'
                   }`}
                 >
                   <Icon className="w-3.5 h-3.5" />
@@ -440,19 +440,20 @@ export const CabinetProfileSettingsPanel: React.FC = () => {
             {activeTab === 'personal' && (
               <form onSubmit={handleSavePersonal} className="space-y-4">
                 {/* Avatar Upload */}
-                <div className="flex items-center gap-4 p-3.5 rounded-2xl bg-slate-50 dark:bg-[#040D0A] border border-slate-200 dark:border-emerald-500/15">
+                <div className="flex items-center gap-4 p-3.5 rounded-2xl eco-glass-subtle">
                   <div className="relative shrink-0">
                     <img
                       src={!avatarFailed && avatarCandidate ? avatarCandidate : defaultAvatarFallback}
                       alt={user.fullName}
                       onError={() => setAvatarFailed(true)}
+                      referrerPolicy="no-referrer"
                       className="w-16 h-16 rounded-2xl object-cover border-2 border-emerald-400/50"
                     />
                     <button
                       type="button"
                       disabled={uploadingAvatar}
                       onClick={() => avatarInputRef.current?.click()}
-                      className="absolute -bottom-1.5 -right-1.5 w-7 h-7 rounded-full bg-emerald-500 text-[#04110B] flex items-center justify-center shadow-md cursor-pointer"
+                      className="absolute -bottom-1.5 -right-1.5 w-7 h-7 rounded-full bg-[#00F5A0] text-[#03150D] flex items-center justify-center shadow-md cursor-pointer"
                       aria-label="Profil rasmini yuklash"
                     >
                       {uploadingAvatar ? (
@@ -470,17 +471,17 @@ export const CabinetProfileSettingsPanel: React.FC = () => {
                     />
                   </div>
                   <div className="min-w-0">
-                    <div className="text-sm font-black text-slate-900 dark:text-white truncate">
+                    <div className="text-sm font-black text-white truncate">
                       {user.fullName}
                     </div>
-                    <div className="text-xs text-slate-500 dark:text-emerald-300/70">
+                    <div className="text-xs text-emerald-200/75">
                       Profil rasmini galereyadan yuklang (JPG/PNG)
                     </div>
                   </div>
                 </div>
 
                 {personalError && (
-                  <div className="p-3 rounded-xl bg-rose-500/10 border border-rose-500/30 text-rose-500 dark:text-rose-300 text-xs flex items-center gap-2">
+                  <div className="p-3 rounded-xl bg-rose-500/15 border border-rose-400/35 text-rose-200 text-xs flex items-center gap-2">
                     <AlertCircle className="w-4 h-4 shrink-0" />
                     <span>{personalError}</span>
                   </div>
@@ -488,80 +489,80 @@ export const CabinetProfileSettingsPanel: React.FC = () => {
 
                 <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
                   <div>
-                    <label className="block text-[11px] font-bold text-slate-600 dark:text-slate-300 mb-1">
+                    <label className="block text-[11px] font-bold text-emerald-100/80 mb-1">
                       Ism va familiya
                     </label>
                     <div className="relative">
-                      <User className="w-4 h-4 absolute left-3 top-1/2 -translate-y-1/2 text-slate-400" />
+                      <User className="w-4 h-4 absolute left-3 top-1/2 -translate-y-1/2 text-emerald-300/60" />
                       <input
                         type="text"
                         required
                         value={fullName}
                         onChange={(e) => setFullName(e.target.value)}
-                        className="w-full pl-9 pr-3 py-2.5 min-h-[44px] rounded-xl bg-slate-50 dark:bg-[#040D0A] border border-slate-200 dark:border-emerald-500/20 text-xs text-slate-900 dark:text-white outline-none focus:border-emerald-400"
+                        className="w-full pl-9 pr-3 py-2.5 min-h-[44px] rounded-xl eco-glass-input text-xs"
                       />
                     </div>
                   </div>
 
                   <div>
-                    <label className="block text-[11px] font-bold text-slate-600 dark:text-slate-300 mb-1">
+                    <label className="block text-[11px] font-bold text-emerald-100/80 mb-1">
                       Username
                     </label>
                     <div className="relative">
-                      <AtSign className="w-4 h-4 absolute left-3 top-1/2 -translate-y-1/2 text-slate-400" />
+                      <AtSign className="w-4 h-4 absolute left-3 top-1/2 -translate-y-1/2 text-emerald-300/60" />
                       <input
                         type="text"
                         value={username}
                         onChange={(e) => setUsername(e.target.value)}
                         placeholder="@eco_hero"
-                        className="w-full pl-9 pr-3 py-2.5 min-h-[44px] rounded-xl bg-slate-50 dark:bg-[#040D0A] border border-slate-200 dark:border-emerald-500/20 text-xs text-slate-900 dark:text-white font-mono outline-none focus:border-emerald-400"
+                        className="w-full pl-9 pr-3 py-2.5 min-h-[44px] rounded-xl eco-glass-input text-xs font-mono"
                       />
                     </div>
                   </div>
 
                   <div>
-                    <label className="block text-[11px] font-bold text-slate-600 dark:text-slate-300 mb-1">
+                    <label className="block text-[11px] font-bold text-emerald-100/80 mb-1">
                       Telefon raqami
                     </label>
                     <div className="relative">
-                      <Phone className="w-4 h-4 absolute left-3 top-1/2 -translate-y-1/2 text-slate-400" />
+                      <Phone className="w-4 h-4 absolute left-3 top-1/2 -translate-y-1/2 text-emerald-300/60" />
                       <input
                         type="tel"
                         value={phoneNumber}
                         onChange={(e) => setPhoneNumber(e.target.value)}
                         placeholder="+998 90 123 45 67"
-                        className="w-full pl-9 pr-3 py-2.5 min-h-[44px] rounded-xl bg-slate-50 dark:bg-[#040D0A] border border-slate-200 dark:border-emerald-500/20 text-xs text-slate-900 dark:text-white font-mono outline-none focus:border-emerald-400"
+                        className="w-full pl-9 pr-3 py-2.5 min-h-[44px] rounded-xl eco-glass-input text-xs font-mono tabular-nums"
                       />
                     </div>
                   </div>
 
                   <div>
-                    <label className="block text-[11px] font-bold text-slate-600 dark:text-slate-300 mb-1">
+                    <label className="block text-[11px] font-bold text-emerald-100/80 mb-1">
                       Email manzili
                     </label>
                     <div className="relative">
-                      <Mail className="w-4 h-4 absolute left-3 top-1/2 -translate-y-1/2 text-slate-400" />
+                      <Mail className="w-4 h-4 absolute left-3 top-1/2 -translate-y-1/2 text-emerald-300/60" />
                       <input
                         type="email"
                         value={email}
                         onChange={(e) => setEmail(e.target.value)}
                         placeholder="misol@gmail.com"
-                        className="w-full pl-9 pr-3 py-2.5 min-h-[44px] rounded-xl bg-slate-50 dark:bg-[#040D0A] border border-slate-200 dark:border-emerald-500/20 text-xs text-slate-900 dark:text-white outline-none focus:border-emerald-400"
+                        className="w-full pl-9 pr-3 py-2.5 min-h-[44px] rounded-xl eco-glass-input text-xs"
                       />
                     </div>
                   </div>
                 </div>
 
                 {/* School Info */}
-                <div className="p-3.5 rounded-2xl bg-slate-50 dark:bg-[#040D0A] border border-slate-200 dark:border-emerald-500/15 space-y-3">
-                  <div className="flex items-center gap-2 text-xs font-black text-emerald-600 dark:text-[#00F5A0]">
+                <div className="p-3.5 rounded-2xl eco-glass-subtle space-y-3">
+                  <div className="flex items-center gap-2 text-xs font-black text-[#00F5A0]">
                     <SchoolIcon className="w-4 h-4" />
                     <span>Maktab ma’lumotlari</span>
                   </div>
 
                   <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
                     <div>
-                      <label className="block text-[11px] font-bold text-slate-600 dark:text-slate-300 mb-1">
+                      <label className="block text-[11px] font-bold text-emerald-100/80 mb-1">
                         Viloyat
                       </label>
                       <select
@@ -572,10 +573,10 @@ export const CabinetProfileSettingsPanel: React.FC = () => {
                           const list = UZBEKISTAN_DISTRICTS[next] || [];
                           setDistrict(list[0] || '');
                         }}
-                        className="w-full px-3 py-2.5 min-h-[44px] rounded-xl bg-white dark:bg-[#061812] border border-slate-200 dark:border-emerald-500/20 text-xs text-slate-900 dark:text-white outline-none focus:border-emerald-400"
+                        className="w-full px-3 py-2.5 min-h-[44px] rounded-xl eco-glass-input text-xs"
                       >
                         {UZBEKISTAN_REGIONS.map((reg) => (
-                          <option key={reg} value={reg}>
+                          <option key={reg} value={reg} className="bg-[#041B12] text-white">
                             {reg}
                           </option>
                         ))}
@@ -583,16 +584,16 @@ export const CabinetProfileSettingsPanel: React.FC = () => {
                     </div>
 
                     <div>
-                      <label className="block text-[11px] font-bold text-slate-600 dark:text-slate-300 mb-1">
+                      <label className="block text-[11px] font-bold text-emerald-100/80 mb-1">
                         Tuman / Shahar
                       </label>
                       <select
                         value={district}
                         onChange={(e) => setDistrict(e.target.value)}
-                        className="w-full px-3 py-2.5 min-h-[44px] rounded-xl bg-white dark:bg-[#061812] border border-slate-200 dark:border-emerald-500/20 text-xs text-slate-900 dark:text-white outline-none focus:border-emerald-400"
+                        className="w-full px-3 py-2.5 min-h-[44px] rounded-xl eco-glass-input text-xs"
                       >
                         {districtOptions.map((dist) => (
-                          <option key={dist} value={dist}>
+                          <option key={dist} value={dist} className="bg-[#041B12] text-white">
                             {dist}
                           </option>
                         ))}
@@ -600,7 +601,7 @@ export const CabinetProfileSettingsPanel: React.FC = () => {
                     </div>
 
                     <div>
-                      <label className="block text-[11px] font-bold text-slate-600 dark:text-slate-300 mb-1">
+                      <label className="block text-[11px] font-bold text-emerald-100/80 mb-1">
                         Maktab nomi / raqami
                       </label>
                       <input
@@ -609,7 +610,7 @@ export const CabinetProfileSettingsPanel: React.FC = () => {
                         value={schoolName}
                         onChange={(e) => setSchoolName(e.target.value)}
                         placeholder="Masalan: 17-maktab"
-                        className="w-full px-3 py-2.5 min-h-[44px] rounded-xl bg-white dark:bg-[#061812] border border-slate-200 dark:border-emerald-500/20 text-xs text-slate-900 dark:text-white outline-none focus:border-emerald-400"
+                        className="w-full px-3 py-2.5 min-h-[44px] rounded-xl eco-glass-input text-xs"
                       />
                       <datalist id="cabinet-school-suggestions">
                         {schoolSuggestions.map((s) => (
@@ -619,7 +620,7 @@ export const CabinetProfileSettingsPanel: React.FC = () => {
                     </div>
 
                     <div>
-                      <label className="block text-[11px] font-bold text-slate-600 dark:text-slate-300 mb-1">
+                      <label className="block text-[11px] font-bold text-emerald-100/80 mb-1">
                         Sinf / Guruh
                       </label>
                       <input
@@ -627,7 +628,7 @@ export const CabinetProfileSettingsPanel: React.FC = () => {
                         value={grade}
                         onChange={(e) => setGrade(e.target.value)}
                         placeholder="9-'A'"
-                        className="w-full px-3 py-2.5 min-h-[44px] rounded-xl bg-white dark:bg-[#061812] border border-slate-200 dark:border-emerald-500/20 text-xs text-slate-900 dark:text-white outline-none focus:border-emerald-400"
+                        className="w-full px-3 py-2.5 min-h-[44px] rounded-xl eco-glass-input text-xs"
                       />
                     </div>
                   </div>
@@ -636,7 +637,7 @@ export const CabinetProfileSettingsPanel: React.FC = () => {
                 <button
                   type="submit"
                   disabled={savingPersonal}
-                  className="w-full py-3 min-h-[46px] rounded-2xl bg-gradient-to-r from-[#00F5A0] to-[#10B981] text-[#04110B] font-black text-xs uppercase tracking-wider border-b-[3px] border-emerald-700 cursor-pointer disabled:opacity-50"
+                  className="w-full py-3 min-h-[46px] rounded-2xl eco-btn-neon text-xs uppercase tracking-wider cursor-pointer disabled:opacity-50"
                 >
                   {savingPersonal ? 'Saqlanmoqda...' : 'Shaxsiy ma’lumotlarni saqlash'}
                 </button>
@@ -646,24 +647,24 @@ export const CabinetProfileSettingsPanel: React.FC = () => {
             {activeTab === 'security' && (
               <div className="space-y-4">
                 {/* Connected Login Methods (Google + Telegram + Phone) */}
-                <div className="p-4 rounded-2xl bg-slate-50 dark:bg-[#040D0A] border border-slate-200 dark:border-emerald-500/15 space-y-3">
-                  <div className="flex items-center gap-2 text-xs font-black text-slate-900 dark:text-white">
-                    <Link2 className="w-4 h-4 text-emerald-500" />
+                <div className="p-4 rounded-2xl eco-glass-subtle space-y-3">
+                  <div className="flex items-center gap-2 text-xs font-black text-white">
+                    <Link2 className="w-4 h-4 text-[#00F5A0]" />
                     <span>Yagona Akkauntga Ulangan Usullar</span>
                   </div>
 
                   {/* Google Link Card */}
-                  <div className="p-3 rounded-xl bg-white dark:bg-[#061812] border border-slate-200 dark:border-emerald-500/15 flex items-center justify-between gap-3">
+                  <div className="p-3 rounded-xl bg-[#03170F]/80 border border-emerald-400/20 flex items-center justify-between gap-3">
                     <div className="min-w-0">
-                      <div className="text-xs font-extrabold text-slate-900 dark:text-white flex items-center gap-1.5">
+                      <div className="text-xs font-extrabold text-white flex items-center gap-1.5">
                         <span>Google hisobi</span>
                         {isGoogleLinked && (
-                          <span className="px-1.5 py-0.5 rounded bg-emerald-500/15 text-emerald-500 text-[9px] font-black">
+                          <span className="px-1.5 py-0.5 rounded bg-emerald-400/15 text-[#00F5A0] text-[9px] font-black">
                             ULANGAN
                           </span>
                         )}
                       </div>
-                      <div className="text-[11px] text-slate-500 dark:text-slate-400 truncate">
+                      <div className="text-[11px] text-emerald-100/65 truncate">
                         {isGoogleLinked
                           ? user.email
                           : 'Google akkauntingizni shu profilga biriktiring'}
@@ -673,7 +674,7 @@ export const CabinetProfileSettingsPanel: React.FC = () => {
                       type="button"
                       disabled={linkingGoogle}
                       onClick={handleLinkGoogle}
-                      className="px-3 py-2 rounded-xl bg-emerald-500/15 hover:bg-emerald-500/25 border border-emerald-500/30 text-emerald-600 dark:text-[#00F5A0] text-[11px] font-extrabold whitespace-nowrap cursor-pointer min-h-[40px]"
+                      className="px-3 py-2 rounded-xl bg-emerald-400/15 hover:bg-emerald-400/25 border border-emerald-400/35 text-[#00F5A0] text-[11px] font-extrabold whitespace-nowrap cursor-pointer min-h-[40px]"
                     >
                       {linkingGoogle
                         ? 'Ulanmoqda...'
@@ -684,19 +685,19 @@ export const CabinetProfileSettingsPanel: React.FC = () => {
                   </div>
 
                   {/* Telegram Link Card */}
-                  <div className="p-3 rounded-xl bg-white dark:bg-[#061812] border border-slate-200 dark:border-emerald-500/15 space-y-2.5">
+                  <div className="p-3 rounded-xl bg-[#03170F]/80 border border-emerald-400/20 space-y-2.5">
                     <div className="flex items-center justify-between gap-3">
                       <div className="min-w-0">
-                        <div className="text-xs font-extrabold text-slate-900 dark:text-white flex items-center gap-1.5">
+                        <div className="text-xs font-extrabold text-white flex items-center gap-1.5">
                           <Bot className="w-3.5 h-3.5 text-sky-400" />
                           <span>Telegram hisobi</span>
                           {isTelegramLinked && (
-                            <span className="px-1.5 py-0.5 rounded bg-sky-500/15 text-sky-400 text-[9px] font-black">
+                            <span className="px-1.5 py-0.5 rounded bg-sky-500/15 text-sky-300 text-[9px] font-black">
                               ULANGAN
                             </span>
                           )}
                         </div>
-                        <div className="text-[11px] text-slate-500 dark:text-slate-400 truncate">
+                        <div className="text-[11px] text-emerald-100/65 truncate">
                           {isTelegramLinked
                             ? `${user.telegramUsername || ''} (ID: ${user.telegramId || user.telegramChatId})`
                             : 'Telegram bot va Mini App orqali bitta balansga ulaning'}
@@ -708,7 +709,7 @@ export const CabinetProfileSettingsPanel: React.FC = () => {
                             type="button"
                             disabled={linkingTgMiniApp}
                             onClick={handleLinkMiniApp}
-                            className="px-2.5 py-2 rounded-xl bg-sky-500/15 border border-sky-500/30 text-sky-400 text-[11px] font-extrabold cursor-pointer min-h-[40px]"
+                            className="px-2.5 py-2 rounded-xl bg-sky-500/15 border border-sky-400/35 text-sky-300 text-[11px] font-extrabold cursor-pointer min-h-[40px]"
                           >
                             {linkingTgMiniApp ? '...' : 'Mini App ulash'}
                           </button>
@@ -717,7 +718,7 @@ export const CabinetProfileSettingsPanel: React.FC = () => {
                           type="button"
                           disabled={tgLinkLoading}
                           onClick={handleGenerateTelegramCode}
-                          className="px-3 py-2 rounded-xl bg-sky-500/15 hover:bg-sky-500/25 border border-sky-500/30 text-sky-500 dark:text-sky-300 text-[11px] font-extrabold whitespace-nowrap cursor-pointer min-h-[40px]"
+                          className="px-3 py-2 rounded-xl bg-sky-500/15 hover:bg-sky-500/25 border border-sky-400/35 text-sky-300 text-[11px] font-extrabold whitespace-nowrap cursor-pointer min-h-[40px]"
                         >
                           {tgLinkLoading
                             ? 'Yaratilmoqda...'
@@ -729,10 +730,10 @@ export const CabinetProfileSettingsPanel: React.FC = () => {
                     </div>
 
                     {tgLinkCode && (
-                      <div className="p-2.5 rounded-xl bg-sky-500/10 border border-sky-500/25 flex flex-wrap items-center justify-between gap-2 text-xs">
+                      <div className="p-2.5 rounded-xl bg-sky-500/10 border border-sky-400/25 flex flex-wrap items-center justify-between gap-2 text-xs">
                         <div>
-                          <span className="text-slate-500 dark:text-slate-300">Botga yuborish kodi: </span>
-                          <code className="font-mono font-black text-sky-400">{tgLinkCode}</code>
+                          <span className="text-emerald-100/75">Botga yuborish kodi: </span>
+                          <code className="font-mono font-black text-sky-300">{tgLinkCode}</code>
                         </div>
                         <div className="flex items-center gap-1.5">
                           <button
@@ -742,9 +743,9 @@ export const CabinetProfileSettingsPanel: React.FC = () => {
                               setCopiedCode(true);
                               setTimeout(() => setCopiedCode(false), 2000);
                             }}
-                            className="px-2.5 py-1.5 rounded-lg bg-white dark:bg-[#040D0A] border border-sky-500/30 text-[11px] font-bold inline-flex items-center gap-1 cursor-pointer"
+                            className="px-2.5 py-1.5 rounded-lg eco-glass-input text-[11px] font-bold inline-flex items-center gap-1 cursor-pointer"
                           >
-                            {copiedCode ? <Check className="w-3 h-3 text-emerald-400" /> : <Copy className="w-3 h-3" />}
+                            {copiedCode ? <Check className="w-3 h-3 text-[#00F5A0]" /> : <Copy className="w-3 h-3" />}
                             Nusxa
                           </button>
                           {tgLinkUrl && (
@@ -763,9 +764,9 @@ export const CabinetProfileSettingsPanel: React.FC = () => {
                   </div>
 
                   {/* Phone Link / OTP */}
-                  <div className="p-3 rounded-xl bg-white dark:bg-[#061812] border border-slate-200 dark:border-emerald-500/15 space-y-2">
-                    <div className="text-xs font-extrabold text-slate-900 dark:text-white flex items-center gap-1.5">
-                      <Phone className="w-3.5 h-3.5 text-emerald-400" />
+                  <div className="p-3 rounded-xl bg-[#03170F]/80 border border-emerald-400/20 space-y-2">
+                    <div className="text-xs font-extrabold text-white flex items-center gap-1.5">
+                      <Phone className="w-3.5 h-3.5 text-[#00F5A0]" />
                       <span>Telefon raqamini biriktirish / tasdiqlash</span>
                     </div>
                     <div className="flex gap-2">
@@ -774,13 +775,13 @@ export const CabinetProfileSettingsPanel: React.FC = () => {
                         value={phoneToLink}
                         onChange={(e) => setPhoneToLink(e.target.value)}
                         placeholder="+998 90 123 45 67"
-                        className="flex-1 px-3 py-2 min-h-[40px] rounded-xl bg-slate-50 dark:bg-[#040D0A] border border-slate-200 dark:border-emerald-500/20 text-xs font-mono text-slate-900 dark:text-white outline-none"
+                        className="flex-1 px-3 py-2 min-h-[42px] rounded-xl eco-glass-input text-xs font-mono tabular-nums"
                       />
                       <button
                         type="button"
                         disabled={phoneBusy}
                         onClick={handleRequestPhoneOtp}
-                        className="px-3 py-2 min-h-[40px] rounded-xl bg-emerald-500/15 border border-emerald-500/30 text-emerald-500 text-[11px] font-extrabold whitespace-nowrap cursor-pointer"
+                        className="px-3 py-2 min-h-[42px] rounded-xl bg-emerald-400/15 border border-emerald-400/35 text-[#00F5A0] text-[11px] font-extrabold whitespace-nowrap cursor-pointer"
                       >
                         {phoneBusy ? '...' : 'Kod olish'}
                       </button>
@@ -793,20 +794,20 @@ export const CabinetProfileSettingsPanel: React.FC = () => {
                           onChange={(e) => setOtpCode(e.target.value)}
                           placeholder="6 xonali kod"
                           maxLength={6}
-                          className="flex-1 px-3 py-2 min-h-[40px] rounded-xl bg-slate-50 dark:bg-[#040D0A] border border-emerald-500/30 text-xs font-mono tracking-widest text-slate-900 dark:text-white outline-none"
+                          className="flex-1 px-3 py-2 min-h-[42px] rounded-xl eco-glass-input text-xs font-mono tracking-widest"
                         />
                         <button
                           type="button"
                           disabled={phoneBusy}
                           onClick={handleVerifyPhoneOtp}
-                          className="px-3 py-2 min-h-[40px] rounded-xl bg-emerald-500 text-[#04110B] text-[11px] font-black cursor-pointer"
+                          className="px-3 py-2 min-h-[42px] rounded-xl eco-btn-neon text-[11px] cursor-pointer"
                         >
                           Tasdiqlash
                         </button>
                       </div>
                     )}
                     {otpDeliveryNote && (
-                      <p className="text-[11px] text-emerald-600 dark:text-emerald-300">{otpDeliveryNote}</p>
+                      <p className="text-[11px] text-emerald-300">{otpDeliveryNote}</p>
                     )}
                   </div>
                 </div>
@@ -814,9 +815,9 @@ export const CabinetProfileSettingsPanel: React.FC = () => {
                 {/* Change Password */}
                 <form
                   onSubmit={handlePasswordChange}
-                  className="p-4 rounded-2xl bg-slate-50 dark:bg-[#040D0A] border border-slate-200 dark:border-emerald-500/15 space-y-3"
+                  className="p-4 rounded-2xl eco-glass-subtle space-y-3"
                 >
-                  <div className="flex items-center gap-2 text-xs font-black text-slate-900 dark:text-white">
+                  <div className="flex items-center gap-2 text-xs font-black text-white">
                     <KeyRound className="w-4 h-4 text-amber-400" />
                     <span>Parolni o‘zgartirish</span>
                   </div>
@@ -825,8 +826,8 @@ export const CabinetProfileSettingsPanel: React.FC = () => {
                     <div
                       className={`p-2.5 rounded-xl text-xs flex items-center gap-2 border ${
                         passwordFeedback.ok
-                          ? 'bg-emerald-500/10 border-emerald-500/30 text-emerald-400'
-                          : 'bg-rose-500/10 border-rose-500/30 text-rose-400'
+                          ? 'bg-emerald-500/15 border-emerald-400/35 text-emerald-300'
+                          : 'bg-rose-500/15 border-rose-400/35 text-rose-300'
                       }`}
                     >
                       {passwordFeedback.ok ? (
@@ -844,7 +845,7 @@ export const CabinetProfileSettingsPanel: React.FC = () => {
                       value={currentPassword}
                       onChange={(e) => setCurrentPassword(e.target.value)}
                       placeholder="Joriy parol (bo'lsa)"
-                      className="px-3 py-2.5 min-h-[42px] rounded-xl bg-white dark:bg-[#061812] border border-slate-200 dark:border-emerald-500/20 text-xs text-slate-900 dark:text-white outline-none"
+                      className="px-3 py-2.5 min-h-[42px] rounded-xl eco-glass-input text-xs"
                     />
                     <input
                       type="password"
@@ -853,7 +854,7 @@ export const CabinetProfileSettingsPanel: React.FC = () => {
                       value={newPassword}
                       onChange={(e) => setNewPassword(e.target.value)}
                       placeholder="Yangi parol (6+ belgi)"
-                      className="px-3 py-2.5 min-h-[42px] rounded-xl bg-white dark:bg-[#061812] border border-slate-200 dark:border-emerald-500/20 text-xs text-slate-900 dark:text-white outline-none"
+                      className="px-3 py-2.5 min-h-[42px] rounded-xl eco-glass-input text-xs"
                     />
                     <input
                       type="password"
@@ -862,31 +863,31 @@ export const CabinetProfileSettingsPanel: React.FC = () => {
                       value={confirmPassword}
                       onChange={(e) => setConfirmPassword(e.target.value)}
                       placeholder="Yangi parolni tasdiqlang"
-                      className="px-3 py-2.5 min-h-[42px] rounded-xl bg-white dark:bg-[#061812] border border-slate-200 dark:border-emerald-500/20 text-xs text-slate-900 dark:text-white outline-none"
+                      className="px-3 py-2.5 min-h-[42px] rounded-xl eco-glass-input text-xs"
                     />
                   </div>
                   <button
                     type="submit"
                     disabled={savingPassword}
-                    className="px-4 py-2.5 min-h-[42px] rounded-xl bg-amber-400 text-[#04110B] text-xs font-black uppercase tracking-wider cursor-pointer disabled:opacity-50"
+                    className="px-4 py-2.5 min-h-[42px] rounded-xl bg-amber-400 hover:bg-amber-300 text-[#03150D] text-xs font-black uppercase tracking-wider cursor-pointer disabled:opacity-50"
                   >
                     {savingPassword ? 'Yangilanmoqda...' : 'Parolni saqlash'}
                   </button>
                 </form>
 
                 {/* Active Device Sessions */}
-                <div className="p-4 rounded-2xl bg-slate-50 dark:bg-[#040D0A] border border-slate-200 dark:border-emerald-500/15 space-y-3">
+                <div className="p-4 rounded-2xl eco-glass-subtle space-y-3">
                   <div className="flex items-center justify-between gap-2">
-                    <div className="flex items-center gap-2 text-xs font-black text-slate-900 dark:text-white">
-                      <MonitorSmartphone className="w-4 h-4 text-emerald-400" />
-                      <span>Boshqa qurilmalardagi faol seanslar ({activeSessions.length})</span>
+                    <div className="flex items-center gap-2 text-xs font-black text-white">
+                      <MonitorSmartphone className="w-4 h-4 text-[#00F5A0]" />
+                      <span className="tabular-nums">Boshqa qurilmalardagi faol seanslar ({activeSessions.length})</span>
                     </div>
                     {activeSessions.length > 1 && (
                       <button
                         type="button"
                         disabled={revokingId === 'others'}
                         onClick={() => handleRevokeSession('others')}
-                        className="px-2.5 py-1.5 rounded-lg bg-rose-500/15 text-rose-400 text-[10px] font-black uppercase tracking-wider hover:bg-rose-500 hover:text-white transition-colors cursor-pointer"
+                        className="px-2.5 py-1.5 rounded-lg bg-rose-500/15 text-rose-300 text-[10px] font-black uppercase tracking-wider hover:bg-rose-500 hover:text-white transition-colors cursor-pointer"
                       >
                         Barchasini yopish
                       </button>
@@ -894,12 +895,12 @@ export const CabinetProfileSettingsPanel: React.FC = () => {
                   </div>
 
                   {loadingSessions ? (
-                    <div className="py-4 flex items-center justify-center text-xs text-slate-400 gap-2">
-                      <Loader2 className="w-4 h-4 animate-spin text-emerald-400" />
+                    <div className="py-4 flex items-center justify-center text-xs text-emerald-100/70 gap-2">
+                      <Loader2 className="w-4 h-4 animate-spin text-[#00F5A0]" />
                       <span>Seanslar yuklanmoqda...</span>
                     </div>
                   ) : activeSessions.length === 0 ? (
-                    <p className="text-xs text-slate-500 dark:text-slate-400">
+                    <p className="text-xs text-emerald-100/65">
                       Faqat joriy qurilmangizda seans mavjud.
                     </p>
                   ) : (
@@ -909,22 +910,22 @@ export const CabinetProfileSettingsPanel: React.FC = () => {
                         return (
                           <div
                             key={sess.id}
-                            className="p-3 rounded-xl bg-white dark:bg-[#061812] border border-slate-200 dark:border-emerald-500/15 flex items-center justify-between gap-3"
+                            className="p-3 rounded-xl bg-[#03170F]/80 border border-emerald-400/20 flex items-center justify-between gap-3"
                           >
                             <div className="flex items-center gap-2.5 min-w-0">
-                              <div className="w-9 h-9 rounded-xl bg-emerald-500/10 text-emerald-400 flex items-center justify-center shrink-0">
+                              <div className="w-9 h-9 rounded-xl bg-emerald-400/15 text-[#00F5A0] flex items-center justify-center shrink-0">
                                 {isMobile ? <Smartphone className="w-4 h-4" /> : <Laptop className="w-4 h-4" />}
                               </div>
                               <div className="min-w-0">
-                                <div className="text-xs font-extrabold text-slate-900 dark:text-white flex items-center gap-1.5 truncate">
+                                <div className="text-xs font-extrabold text-white flex items-center gap-1.5 truncate">
                                   <span className="truncate">{sess.deviceName}</span>
                                   {sess.isCurrent && (
-                                    <span className="px-1.5 py-0.5 rounded bg-emerald-500/15 text-emerald-400 text-[9px] font-black">
+                                    <span className="px-1.5 py-0.5 rounded bg-emerald-400/15 text-[#00F5A0] text-[9px] font-black">
                                       JORIY
                                     </span>
                                   )}
                                 </div>
-                                <div className="text-[10px] text-slate-500 dark:text-slate-400 truncate">
+                                <div className="text-[10px] text-emerald-100/65 truncate">
                                   {sess.platform.toUpperCase()} · {sess.loginMethod}
                                   {sess.ipMasked ? ` · ${sess.ipMasked}` : ''}
                                 </div>
@@ -935,7 +936,7 @@ export const CabinetProfileSettingsPanel: React.FC = () => {
                                 type="button"
                                 disabled={revokingId === sess.id}
                                 onClick={() => handleRevokeSession(sess.id)}
-                                className="p-2 rounded-lg bg-rose-500/10 text-rose-400 hover:bg-rose-500 hover:text-white transition-colors cursor-pointer shrink-0"
+                                className="p-2 rounded-lg bg-rose-500/15 text-rose-300 hover:bg-rose-500 hover:text-white transition-colors cursor-pointer shrink-0"
                                 title="Seansni yopish"
                               >
                                 {revokingId === sess.id ? (
@@ -960,7 +961,7 @@ export const CabinetProfileSettingsPanel: React.FC = () => {
                     await logoutUser();
                     setGlobalTab('home');
                   }}
-                  className="w-full py-3 min-h-[44px] rounded-2xl bg-rose-500/15 hover:bg-rose-500 text-rose-500 hover:text-white font-black text-xs uppercase tracking-wider flex items-center justify-center gap-2 transition-colors cursor-pointer"
+                  className="w-full py-3 min-h-[44px] rounded-2xl bg-rose-500/15 hover:bg-rose-500 border border-rose-400/30 text-rose-300 hover:text-white font-black text-xs uppercase tracking-wider flex items-center justify-center gap-2 transition-colors cursor-pointer"
                 >
                   <LogOut className="w-4 h-4" />
                   Hisobdan chiqish
@@ -971,18 +972,18 @@ export const CabinetProfileSettingsPanel: React.FC = () => {
             {activeTab === 'preferences' && (
               <div className="space-y-3.5">
                 {/* Light / Dark Mode */}
-                <div className="p-3.5 rounded-2xl bg-slate-50 dark:bg-[#040D0A] border border-slate-200 dark:border-emerald-500/15 flex items-center justify-between gap-3">
+                <div className="p-3.5 rounded-2xl eco-glass-subtle flex items-center justify-between gap-3">
                   <div className="flex items-center gap-3">
                     {theme === 'dark' ? (
-                      <Moon className="w-5 h-5 text-emerald-400" />
+                      <Moon className="w-5 h-5 text-[#00F5A0]" />
                     ) : (
-                      <Sun className="w-5 h-5 text-amber-500" />
+                      <Sun className="w-5 h-5 text-amber-400" />
                     )}
                     <div>
-                      <div className="text-xs font-black text-slate-900 dark:text-white">
+                      <div className="text-xs font-black text-white">
                         {t('profile.appearanceTitle')}
                       </div>
-                      <div className="text-[11px] text-slate-500 dark:text-slate-400">
+                      <div className="text-[11px] text-emerald-100/65">
                         {theme === 'dark' ? t('profile.darkMode') : t('profile.lightMode')}
                       </div>
                     </div>
@@ -1002,10 +1003,10 @@ export const CabinetProfileSettingsPanel: React.FC = () => {
                 </div>
 
                 {/* 7 National Color Themes */}
-                <div className="p-3.5 rounded-2xl bg-slate-50 dark:bg-[#040D0A] border border-slate-200 dark:border-emerald-500/15 space-y-2.5">
+                <div className="p-3.5 rounded-2xl eco-glass-subtle space-y-2.5">
                   <div className="flex items-center justify-between gap-2">
-                    <div className="flex items-center gap-2 text-xs font-black text-slate-900 dark:text-white">
-                      <Palette className="w-4 h-4" style={{ color: 'var(--eco-primary)' }} />
+                    <div className="flex items-center gap-2 text-xs font-black text-white">
+                      <Palette className="w-4 h-4 text-[#00F5A0]" />
                       <span>{t('profile.themeSelectTitle')}</span>
                     </div>
                     {userThemePresetId && siteSettings.theme?.allowUserThemeOverride !== false && (
@@ -1015,7 +1016,7 @@ export const CabinetProfileSettingsPanel: React.FC = () => {
                           setUserThemePresetId(null);
                           showNotification('Umumiy sayt mavzusi tiklandi', 'info');
                         }}
-                        className="text-[10px] font-bold text-slate-500 hover:text-slate-900 dark:hover:text-white underline cursor-pointer"
+                        className="text-[10px] font-bold text-emerald-300 hover:text-white underline cursor-pointer"
                       >
                         Sayt mavzusiga qaytish
                       </button>
@@ -1023,7 +1024,7 @@ export const CabinetProfileSettingsPanel: React.FC = () => {
                   </div>
 
                   {siteSettings.theme?.allowUserThemeOverride === false ? (
-                    <p className="text-[11px] text-slate-500 dark:text-slate-400">
+                    <p className="text-[11px] text-emerald-100/65">
                       Hozirda administrator tomonidan barcha uchun yagona rang mavzusi belgilangan.
                     </p>
                   ) : (
@@ -1050,17 +1051,17 @@ export const CabinetProfileSettingsPanel: React.FC = () => {
                                   }
                                 : undefined
                             }
-                            className={`p-2.5 rounded-xl border text-left transition-all cursor-pointer flex items-center justify-between gap-2.5 ${
+                            className={`p-2.5 rounded-xl border text-left transition-all cursor-pointer flex items-center justify-between gap-2.5 min-h-[48px] ${
                               isSelected
-                                ? 'shadow-xs'
-                                : 'bg-white dark:bg-[#061812] border-slate-200 dark:border-emerald-500/15 hover:border-slate-300'
+                                ? ''
+                                : 'bg-[#03170F]/80 border-emerald-400/20 hover:border-emerald-400/45'
                             }`}
                           >
                             <div className="min-w-0">
-                              <div className="text-xs font-extrabold text-slate-900 dark:text-white truncate">
+                              <div className="text-xs font-extrabold text-white truncate">
                                 {preset.name[language] || preset.name.uz}
                               </div>
-                              <div className="text-[10px] text-slate-500 dark:text-slate-400 truncate">
+                              <div className="text-[10px] text-emerald-100/65 truncate">
                                 {preset.description[language] || preset.description.uz}
                               </div>
                             </div>
@@ -1069,7 +1070,7 @@ export const CabinetProfileSettingsPanel: React.FC = () => {
                                 <span
                                   key={sIdx}
                                   style={{ backgroundColor: hex }}
-                                  className="w-3.5 h-3.5 rounded-full border border-black/15 dark:border-white/20"
+                                  className="w-3.5 h-3.5 rounded-full border border-white/25"
                                 />
                               ))}
                             </div>
@@ -1080,14 +1081,14 @@ export const CabinetProfileSettingsPanel: React.FC = () => {
                   )}
                 </div>
 
-                <label className="p-3.5 rounded-2xl bg-slate-50 dark:bg-[#040D0A] border border-slate-200 dark:border-emerald-500/15 flex items-center justify-between gap-3 cursor-pointer">
+                <label className="p-3.5 rounded-2xl eco-glass-subtle flex items-center justify-between gap-3 cursor-pointer">
                   <div className="flex items-center gap-3">
-                    <Bell className="w-5 h-5 text-emerald-500" />
+                    <Bell className="w-5 h-5 text-[#00F5A0]" />
                     <div>
-                      <div className="text-xs font-black text-slate-900 dark:text-white">
+                      <div className="text-xs font-black text-white">
                         Bildirishnomalar
                       </div>
-                      <div className="text-[11px] text-slate-500 dark:text-slate-400">
+                      <div className="text-[11px] text-emerald-100/65">
                         Missiyalar, mukofotlar va e’lonlar xabarlari
                       </div>
                     </div>
@@ -1096,18 +1097,18 @@ export const CabinetProfileSettingsPanel: React.FC = () => {
                     type="checkbox"
                     checked={notifsEnabled}
                     onChange={(e) => setNotifsEnabled(e.target.checked)}
-                    className="w-5 h-5 accent-emerald-500 cursor-pointer"
+                    className="w-5 h-5 accent-emerald-400 cursor-pointer"
                   />
                 </label>
 
-                <label className="p-3.5 rounded-2xl bg-slate-50 dark:bg-[#040D0A] border border-slate-200 dark:border-emerald-500/15 flex items-center justify-between gap-3 cursor-pointer">
+                <label className="p-3.5 rounded-2xl eco-glass-subtle flex items-center justify-between gap-3 cursor-pointer">
                   <div className="flex items-center gap-3">
-                    <MessageSquare className="w-5 h-5 text-emerald-500" />
+                    <MessageSquare className="w-5 h-5 text-[#00F5A0]" />
                     <div>
-                      <div className="text-xs font-black text-slate-900 dark:text-white">
+                      <div className="text-xs font-black text-white">
                         O‘quvchilararo chat ruxsati
                       </div>
-                      <div className="text-[11px] text-slate-500 dark:text-slate-400">
+                      <div className="text-[11px] text-emerald-100/65">
                         Boshqa o‘quvchilardan shaxsiy chat so‘rovlarini qabul qilish
                       </div>
                     </div>
@@ -1116,13 +1117,13 @@ export const CabinetProfileSettingsPanel: React.FC = () => {
                     type="checkbox"
                     checked={allowMessages}
                     onChange={(e) => setAllowMessages(e.target.checked)}
-                    className="w-5 h-5 accent-emerald-500 cursor-pointer"
+                    className="w-5 h-5 accent-emerald-400 cursor-pointer"
                   />
                 </label>
 
-                <div className="p-3.5 rounded-2xl bg-slate-50 dark:bg-[#040D0A] border border-slate-200 dark:border-emerald-500/15 space-y-2">
-                  <div className="flex items-center gap-2 text-xs font-black text-slate-900 dark:text-white">
-                    <Globe className="w-4 h-4 text-emerald-500" />
+                <div className="p-3.5 rounded-2xl eco-glass-subtle space-y-2">
+                  <div className="flex items-center gap-2 text-xs font-black text-white">
+                    <Globe className="w-4 h-4 text-[#00F5A0]" />
                     <span>{t('profile.languageTitle')}</span>
                   </div>
                   <div className="grid grid-cols-3 gap-2">
@@ -1134,19 +1135,10 @@ export const CabinetProfileSettingsPanel: React.FC = () => {
                           setPreferredLang(opt.code);
                           setLanguage(opt.code);
                         }}
-                        style={
+                        className={`py-2 px-2 rounded-xl text-[11px] font-bold border cursor-pointer min-h-[42px] transition-colors ${
                           preferredLang === opt.code
-                            ? {
-                                backgroundColor: 'var(--eco-accent-soft)',
-                                borderColor: 'var(--eco-primary)',
-                                color: 'var(--eco-primary)',
-                              }
-                            : undefined
-                        }
-                        className={`py-2 px-2 rounded-xl text-[11px] font-bold border cursor-pointer min-h-[40px] ${
-                          preferredLang === opt.code
-                            ? ''
-                            : 'bg-white dark:bg-[#061812] border-slate-200 dark:border-emerald-500/15 text-slate-500'
+                            ? 'bg-emerald-400/20 border-[#00F5A0]/70 text-[#00F5A0]'
+                            : 'bg-[#03170F]/80 border-emerald-400/20 text-emerald-100/75 hover:text-white'
                         }`}
                       >
                         {opt.label}
@@ -1158,8 +1150,7 @@ export const CabinetProfileSettingsPanel: React.FC = () => {
                 <button
                   type="button"
                   onClick={handleSavePreferences}
-                  style={{ backgroundColor: 'var(--eco-button)', color: 'var(--eco-button-text)' }}
-                  className="w-full py-3 min-h-[44px] rounded-2xl font-black text-xs uppercase tracking-wider cursor-pointer"
+                  className="w-full py-3 min-h-[46px] rounded-2xl eco-btn-neon text-xs uppercase tracking-wider cursor-pointer"
                 >
                   {t('profile.saveBtn')}
                 </button>

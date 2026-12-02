@@ -231,24 +231,24 @@ export const TelegramBotCatalogHub: React.FC<TelegramBotCatalogHubProps> = ({
   return (
     <div className="space-y-5">
       {/* SECTION A: @BOTFATHER PROFILE & AUTO SYNC */}
-      <div className="p-4 sm:p-5 bg-white dark:bg-[#061812] rounded-2xl border border-slate-200 dark:border-emerald-500/25 space-y-4">
+      <div className="p-4 sm:p-5 eco-glass-card rounded-2xl space-y-4">
         <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
           <div className="flex items-center gap-3">
-            <div className="w-10 h-10 rounded-xl bg-emerald-500/15 text-emerald-500 flex items-center justify-center shrink-0">
+            <div className="w-10 h-10 rounded-xl bg-[#00F5A0]/15 border border-[#00F5A0]/30 text-[#00F5A0] flex items-center justify-center shrink-0">
               <Sparkles className="w-5 h-5" />
             </div>
             <div>
-              <h3 className="text-sm font-black tracking-tight">
+              <h3 className="text-sm font-black tracking-tight text-white">
                 @BotFather Profili va Qidiruv Kataloglari To‘plami
               </h3>
-              <p className="text-xs text-slate-500 dark:text-slate-400">
+              <p className="text-xs text-emerald-100/75">
                 Bot nomi, /setabouttext, /setdescription, /setcommands va rasmlar — 1 klik bilan sinxronlash
               </p>
             </div>
           </div>
           <div className="flex flex-wrap items-center gap-2">
             {lastSyncedAt && (
-              <span className="px-2.5 py-1 rounded-lg bg-emerald-500/10 border border-emerald-500/25 text-emerald-600 dark:text-emerald-300 text-[11px] font-bold">
+              <span className="px-2.5 py-1 rounded-lg bg-emerald-500/15 border border-emerald-500/30 text-emerald-300 text-[11px] font-bold">
                 Oxirgi sinxron: {new Date(lastSyncedAt).toLocaleString('uz-UZ')}
               </span>
             )}
@@ -256,9 +256,9 @@ export const TelegramBotCatalogHub: React.FC<TelegramBotCatalogHubProps> = ({
               type="button"
               onClick={loadCatalogPack}
               disabled={loadingPack}
-              className="px-3 py-1.5 min-h-[36px] rounded-xl bg-slate-100 dark:bg-[#040D0A] border border-slate-200 dark:border-emerald-500/20 text-xs font-bold flex items-center gap-1.5 cursor-pointer disabled:opacity-50"
+              className="px-3 py-1.5 min-h-[40px] rounded-xl eco-glass-subtle text-white text-xs font-bold flex items-center gap-1.5 cursor-pointer disabled:opacity-50"
             >
-              <RefreshCw className={`w-3.5 h-3.5 ${loadingPack ? 'animate-spin' : ''}`} />
+              <RefreshCw className={`w-3.5 h-3.5 text-[#00F5A0] ${loadingPack ? 'animate-spin' : ''}`} />
               <span>Yangilash</span>
             </button>
           </div>
@@ -266,8 +266,8 @@ export const TelegramBotCatalogHub: React.FC<TelegramBotCatalogHubProps> = ({
 
         {/* Visual Assets for /setuserpic & Banner */}
         <div className="grid grid-cols-1 md:grid-cols-2 gap-3">
-          <div className="p-3.5 rounded-2xl bg-slate-50 dark:bg-[#040D0A] border border-slate-200 dark:border-emerald-500/20 flex items-center gap-3.5">
-            <div className="w-16 h-16 rounded-2xl overflow-hidden bg-emerald-950 border border-emerald-500/30 shrink-0 flex items-center justify-center">
+          <div className="p-3.5 rounded-2xl eco-glass-subtle flex items-center gap-3.5">
+            <div className="w-16 h-16 rounded-2xl overflow-hidden bg-[#03150D] border border-emerald-500/30 shrink-0 flex items-center justify-center">
               {!avatarImgError ? (
                 <img
                   src={BOT_PROFILE_SEO_PACK.avatarPath}
@@ -277,18 +277,18 @@ export const TelegramBotCatalogHub: React.FC<TelegramBotCatalogHubProps> = ({
                   className="w-full h-full object-cover"
                 />
               ) : (
-                <Bot className="w-7 h-7 text-emerald-400" />
+                <Bot className="w-7 h-7 text-[#00F5A0]" />
               )}
             </div>
             <div className="min-w-0 flex-1 space-y-1.5">
-              <div className="text-xs font-black">Bot Profil Rasmi (512×512 PNG)</div>
-              <p className="text-[11px] text-slate-500 dark:text-slate-400">
+              <div className="text-xs font-black text-white">Bot Profil Rasmi (512×512 PNG)</div>
+              <p className="text-[11px] text-emerald-100/70">
                 Telegram API rasmni o‘zgartirishga ruxsat bermaydi — @BotFather → <code>/setuserpic</code> ga yuklang.
               </p>
               <a
                 href={BOT_PROFILE_SEO_PACK.avatarPath}
                 download="ecohero-bot-avatar-512.png"
-                className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-emerald-600 hover:bg-emerald-500 text-white text-[11px] font-bold"
+                className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg eco-btn-neon text-[11px]"
               >
                 <Download className="w-3.5 h-3.5" />
                 <span>Yuklab olish (/setuserpic)</span>
@@ -296,8 +296,8 @@ export const TelegramBotCatalogHub: React.FC<TelegramBotCatalogHubProps> = ({
             </div>
           </div>
 
-          <div className="p-3.5 rounded-2xl bg-slate-50 dark:bg-[#040D0A] border border-slate-200 dark:border-emerald-500/20 flex items-center gap-3.5">
-            <div className="w-24 h-16 rounded-xl overflow-hidden bg-emerald-950 border border-emerald-500/30 shrink-0 flex items-center justify-center">
+          <div className="p-3.5 rounded-2xl eco-glass-subtle flex items-center gap-3.5">
+            <div className="w-24 h-16 rounded-xl overflow-hidden bg-[#03150D] border border-emerald-500/30 shrink-0 flex items-center justify-center">
               {!coverImgError ? (
                 <img
                   src={BOT_PROFILE_SEO_PACK.coverPath}
@@ -307,20 +307,20 @@ export const TelegramBotCatalogHub: React.FC<TelegramBotCatalogHubProps> = ({
                   className="w-full h-full object-cover"
                 />
               ) : (
-                <ImageIcon className="w-6 h-6 text-emerald-400" />
+                <ImageIcon className="w-6 h-6 text-[#00F5A0]" />
               )}
             </div>
             <div className="min-w-0 flex-1 space-y-1.5">
-              <div className="text-xs font-black">Katalog &amp; Social Cover (16:9 JPG)</div>
-              <p className="text-[11px] text-slate-500 dark:text-slate-400">
+              <div className="text-xs font-black text-white">Katalog &amp; Social Cover (16:9 JPG)</div>
+              <p className="text-[11px] text-emerald-100/70">
                 Mini App, Telegram Apps Center, Product Hunt va OpenGraph muqova rasmi.
               </p>
               <a
                 href={BOT_PROFILE_SEO_PACK.coverPath}
                 download="ecohero-cover-banner.jpg"
-                className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-slate-800 hover:bg-slate-700 text-white text-[11px] font-bold border border-emerald-500/25"
+                className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg eco-glass-input hover:border-[#00F5A0]/50 text-white text-[11px] font-bold"
               >
-                <Download className="w-3.5 h-3.5" />
+                <Download className="w-3.5 h-3.5 text-[#00F5A0]" />
                 <span>Muqovani yuklash</span>
               </a>
             </div>
@@ -333,7 +333,7 @@ export const TelegramBotCatalogHub: React.FC<TelegramBotCatalogHubProps> = ({
             type="button"
             onClick={handleSyncBotFatherProfile}
             disabled={syncingBotFather}
-            className="w-full py-3 px-4 min-h-[46px] bg-gradient-to-r from-[#00F5A0] to-[#10B981] hover:brightness-105 text-[#04110B] border-b-[3px] border-emerald-700 active:translate-y-[1px] rounded-xl font-black text-xs flex items-center justify-center gap-2 cursor-pointer disabled:opacity-50"
+            className="w-full py-3 px-4 min-h-[46px] eco-btn-neon active:translate-y-[1px] rounded-xl text-xs flex items-center justify-center gap-2 cursor-pointer disabled:opacity-50"
           >
             <RefreshCw className={`w-4 h-4 ${syncingBotFather ? 'animate-spin' : ''}`} />
             <span>
@@ -361,10 +361,10 @@ export const TelegramBotCatalogHub: React.FC<TelegramBotCatalogHubProps> = ({
                     title={st?.description || ''}
                     className={`px-2.5 py-2 rounded-xl border text-[11px] font-bold flex items-center gap-1.5 ${
                       isOk
-                        ? 'bg-emerald-500/15 border-emerald-500/35 text-emerald-600 dark:text-emerald-300'
+                        ? 'bg-emerald-500/15 border-emerald-500/35 text-emerald-300'
                         : isSkipped
-                        ? 'bg-amber-500/10 border-amber-500/30 text-amber-600 dark:text-amber-300'
-                        : 'bg-rose-500/10 border-rose-500/30 text-rose-600 dark:text-rose-300'
+                        ? 'bg-amber-500/15 border-amber-500/30 text-amber-300'
+                        : 'bg-rose-500/15 border-rose-500/30 text-rose-300'
                     }`}
                   >
                     {isOk ? (
@@ -380,14 +380,14 @@ export const TelegramBotCatalogHub: React.FC<TelegramBotCatalogHubProps> = ({
           )}
 
           {indexNowLastPingAt && indexNowResults && (
-            <div className="p-2.5 rounded-xl bg-slate-50 dark:bg-[#040D0A] border border-slate-200 dark:border-emerald-500/20 text-[11px] flex flex-wrap items-center gap-2">
-              <span className="font-bold text-slate-500">Avto Qidiruv Ping:</span>
+            <div className="p-2.5 rounded-xl eco-glass-subtle text-[11px] flex flex-wrap items-center gap-2">
+              <span className="font-bold text-emerald-100/75">Avto Qidiruv Ping:</span>
               {(indexNowResults.indexnow_global || indexNowResults.bing_webmaster) && (
                 <span
                   className={`px-2 py-0.5 rounded-md font-bold ${
                     (indexNowResults.indexnow_global || indexNowResults.bing_webmaster).ok
-                      ? 'bg-emerald-500/15 text-emerald-500'
-                      : 'bg-amber-500/15 text-amber-500'
+                      ? 'bg-emerald-500/15 text-[#00F5A0]'
+                      : 'bg-amber-500/15 text-amber-300'
                   }`}
                 >
                   IndexNow / Bing {(indexNowResults.indexnow_global || indexNowResults.bing_webmaster).ok ? `OK (${(indexNowResults.indexnow_global || indexNowResults.bing_webmaster).status})` : 'Kutilmoqda'}
@@ -397,8 +397,8 @@ export const TelegramBotCatalogHub: React.FC<TelegramBotCatalogHubProps> = ({
                 <span
                   className={`px-2 py-0.5 rounded-md font-bold ${
                     indexNowResults.yandex_webmaster.ok
-                      ? 'bg-emerald-500/15 text-emerald-500'
-                      : 'bg-amber-500/15 text-amber-500'
+                      ? 'bg-emerald-500/15 text-[#00F5A0]'
+                      : 'bg-amber-500/15 text-amber-300'
                   }`}
                 >
                   Yandex {indexNowResults.yandex_webmaster.ok ? `OK (${indexNowResults.yandex_webmaster.status})` : 'Kutilmoqda'}
@@ -408,8 +408,8 @@ export const TelegramBotCatalogHub: React.FC<TelegramBotCatalogHubProps> = ({
                 <span
                   className={`px-2 py-0.5 rounded-md font-bold ${
                     indexNowResults.google_websub.ok
-                      ? 'bg-emerald-500/15 text-emerald-500'
-                      : 'bg-amber-500/15 text-amber-500'
+                      ? 'bg-emerald-500/15 text-[#00F5A0]'
+                      : 'bg-amber-500/15 text-amber-300'
                   }`}
                 >
                   Google WebSub {indexNowResults.google_websub.ok ? `OK (${indexNowResults.google_websub.status})` : 'Kutilmoqda'}
@@ -422,11 +422,11 @@ export const TelegramBotCatalogHub: React.FC<TelegramBotCatalogHubProps> = ({
         {/* Ready-to-copy @BotFather texts */}
         <div className="grid grid-cols-1 lg:grid-cols-2 gap-3">
           {/* Short Description (/setabouttext) */}
-          <div className="p-3.5 rounded-xl bg-slate-50 dark:bg-[#040D0A] border border-slate-200 dark:border-emerald-500/20 space-y-2">
+          <div className="p-3.5 rounded-xl eco-glass-subtle space-y-2">
             <div className="flex items-center justify-between gap-2">
               <div className="flex items-center gap-2">
-                <span className="text-xs font-black">Qisqa matn (/setabouttext)</span>
-                <span className="px-2 py-0.5 rounded-md bg-emerald-500/15 text-emerald-500 text-[10px] font-mono font-bold tabular-nums">
+                <span className="text-xs font-black text-white">Qisqa matn (/setabouttext)</span>
+                <span className="px-2 py-0.5 rounded-md bg-emerald-500/15 text-[#00F5A0] text-[10px] font-mono font-bold tabular-nums">
                   {BOT_PROFILE_SEO_PACK.shortDescription.uz.length}/120
                 </span>
               </div>
@@ -435,39 +435,39 @@ export const TelegramBotCatalogHub: React.FC<TelegramBotCatalogHubProps> = ({
                 onClick={() =>
                   copyText('about', BOT_PROFILE_SEO_PACK.shortDescription.uz, '/setabouttext')
                 }
-                className="px-2.5 py-1 rounded-lg bg-white dark:bg-[#071D15] border border-slate-200 dark:border-emerald-500/25 text-[11px] font-bold flex items-center gap-1 cursor-pointer"
+                className="px-2.5 py-1 rounded-lg eco-glass-input text-white text-[11px] font-bold flex items-center gap-1 cursor-pointer"
               >
                 {copiedKey === 'about' ? (
-                  <Check className="w-3.5 h-3.5 text-emerald-400" />
+                  <Check className="w-3.5 h-3.5 text-[#00F5A0]" />
                 ) : (
                   <Copy className="w-3.5 h-3.5" />
                 )}
                 <span>Nusxalash</span>
               </button>
             </div>
-            <p className="text-xs text-slate-700 dark:text-slate-200 leading-relaxed select-all">
+            <p className="text-xs text-emerald-100/85 leading-relaxed select-all">
               {BOT_PROFILE_SEO_PACK.shortDescription.uz}
             </p>
           </div>
 
           {/* Bot Name + Public Links */}
-          <div className="p-3.5 rounded-xl bg-slate-50 dark:bg-[#040D0A] border border-slate-200 dark:border-emerald-500/20 space-y-2">
+          <div className="p-3.5 rounded-xl eco-glass-subtle space-y-2">
             <div className="flex items-center justify-between gap-2">
-              <span className="text-xs font-black">Bot Nomi (/setname) &amp; Katalog JSON</span>
+              <span className="text-xs font-black text-white">Bot Nomi (/setname) &amp; Katalog JSON</span>
               <button
                 type="button"
                 onClick={() => copyText('name', BOT_PROFILE_SEO_PACK.name.uz, 'Bot nomi')}
-                className="px-2.5 py-1 rounded-lg bg-white dark:bg-[#071D15] border border-slate-200 dark:border-emerald-500/25 text-[11px] font-bold flex items-center gap-1 cursor-pointer"
+                className="px-2.5 py-1 rounded-lg eco-glass-input text-white text-[11px] font-bold flex items-center gap-1 cursor-pointer"
               >
                 {copiedKey === 'name' ? (
-                  <Check className="w-3.5 h-3.5 text-emerald-400" />
+                  <Check className="w-3.5 h-3.5 text-[#00F5A0]" />
                 ) : (
                   <Copy className="w-3.5 h-3.5" />
                 )}
                 <span>Nusxalash</span>
               </button>
             </div>
-            <div className="text-xs font-bold text-emerald-600 dark:text-emerald-300 select-all">
+            <div className="text-xs font-bold text-[#00F5A0] select-all">
               {BOT_PROFILE_SEO_PACK.name.uz} · @{botUsername}
             </div>
             <div className="flex flex-wrap gap-1.5 pt-1 text-[10px] font-mono">
@@ -477,7 +477,7 @@ export const TelegramBotCatalogHub: React.FC<TelegramBotCatalogHubProps> = ({
                     href={`${cleanOrigin}/bot`}
                     target="_blank"
                     rel="noreferrer"
-                    className="px-2 py-1 rounded-md bg-emerald-500/10 text-emerald-600 dark:text-emerald-300 border border-emerald-500/20 hover:underline"
+                    className="px-2 py-1 rounded-md bg-emerald-500/15 text-emerald-300 border border-emerald-500/25 hover:underline"
                   >
                     /bot
                   </a>
@@ -485,7 +485,7 @@ export const TelegramBotCatalogHub: React.FC<TelegramBotCatalogHubProps> = ({
                     href={`${cleanOrigin}/feed.xml`}
                     target="_blank"
                     rel="noreferrer"
-                    className="px-2 py-1 rounded-md bg-emerald-500/10 text-emerald-600 dark:text-emerald-300 border border-emerald-500/20 hover:underline"
+                    className="px-2 py-1 rounded-md bg-emerald-500/15 text-emerald-300 border border-emerald-500/25 hover:underline"
                   >
                     /feed.xml
                   </a>
@@ -493,7 +493,7 @@ export const TelegramBotCatalogHub: React.FC<TelegramBotCatalogHubProps> = ({
                     href={`${cleanOrigin}/sitemap.xml`}
                     target="_blank"
                     rel="noreferrer"
-                    className="px-2 py-1 rounded-md bg-emerald-500/10 text-emerald-600 dark:text-emerald-300 border border-emerald-500/20 hover:underline"
+                    className="px-2 py-1 rounded-md bg-emerald-500/15 text-emerald-300 border border-emerald-500/25 hover:underline"
                   >
                     /sitemap.xml
                   </a>
@@ -501,7 +501,7 @@ export const TelegramBotCatalogHub: React.FC<TelegramBotCatalogHubProps> = ({
                     href={`${cleanOrigin}/robots.txt`}
                     target="_blank"
                     rel="noreferrer"
-                    className="px-2 py-1 rounded-md bg-emerald-500/10 text-emerald-600 dark:text-emerald-300 border border-emerald-500/20 hover:underline"
+                    className="px-2 py-1 rounded-md bg-emerald-500/15 text-emerald-300 border border-emerald-500/25 hover:underline"
                   >
                     /robots.txt
                   </a>
@@ -509,7 +509,7 @@ export const TelegramBotCatalogHub: React.FC<TelegramBotCatalogHubProps> = ({
                     href={`${cleanOrigin}/opensearch.xml`}
                     target="_blank"
                     rel="noreferrer"
-                    className="px-2 py-1 rounded-md bg-emerald-500/10 text-emerald-600 dark:text-emerald-300 border border-emerald-500/20 hover:underline"
+                    className="px-2 py-1 rounded-md bg-emerald-500/15 text-emerald-300 border border-emerald-500/25 hover:underline"
                   >
                     /opensearch.xml
                   </a>
@@ -517,7 +517,7 @@ export const TelegramBotCatalogHub: React.FC<TelegramBotCatalogHubProps> = ({
                     href={`${cleanOrigin}/.well-known/telegram-bot.json`}
                     target="_blank"
                     rel="noreferrer"
-                    className="px-2 py-1 rounded-md bg-emerald-500/10 text-emerald-600 dark:text-emerald-300 border border-emerald-500/20 hover:underline"
+                    className="px-2 py-1 rounded-md bg-emerald-500/15 text-emerald-300 border border-emerald-500/25 hover:underline"
                   >
                     /.well-known/telegram-bot.json
                   </a>
@@ -525,7 +525,7 @@ export const TelegramBotCatalogHub: React.FC<TelegramBotCatalogHubProps> = ({
                     href={`${cleanOrigin}/api/bot/catalog-metadata`}
                     target="_blank"
                     rel="noreferrer"
-                    className="px-2 py-1 rounded-md bg-emerald-500/10 text-emerald-600 dark:text-emerald-300 border border-emerald-500/20 hover:underline"
+                    className="px-2 py-1 rounded-md bg-emerald-500/15 text-emerald-300 border border-emerald-500/25 hover:underline"
                   >
                     /api/bot/catalog-metadata
                   </a>
@@ -535,11 +535,11 @@ export const TelegramBotCatalogHub: React.FC<TelegramBotCatalogHubProps> = ({
           </div>
 
           {/* Full Description (/setdescription) */}
-          <div className="p-3.5 rounded-xl bg-slate-50 dark:bg-[#040D0A] border border-slate-200 dark:border-emerald-500/20 space-y-2">
+          <div className="p-3.5 rounded-xl eco-glass-subtle space-y-2">
             <div className="flex items-center justify-between gap-2">
               <div className="flex items-center gap-2">
-                <span className="text-xs font-black">Bot Tavsifi (/setdescription)</span>
-                <span className="px-2 py-0.5 rounded-md bg-emerald-500/15 text-emerald-500 text-[10px] font-mono font-bold tabular-nums">
+                <span className="text-xs font-black text-white">Bot Tavsifi (/setdescription)</span>
+                <span className="px-2 py-0.5 rounded-md bg-emerald-500/15 text-[#00F5A0] text-[10px] font-mono font-bold tabular-nums">
                   {BOT_PROFILE_SEO_PACK.description.uz.length}/512
                 </span>
               </div>
@@ -548,45 +548,45 @@ export const TelegramBotCatalogHub: React.FC<TelegramBotCatalogHubProps> = ({
                 onClick={() =>
                   copyText('desc', BOT_PROFILE_SEO_PACK.description.uz, '/setdescription')
                 }
-                className="px-2.5 py-1 rounded-lg bg-white dark:bg-[#071D15] border border-slate-200 dark:border-emerald-500/25 text-[11px] font-bold flex items-center gap-1 cursor-pointer"
+                className="px-2.5 py-1 rounded-lg eco-glass-input text-white text-[11px] font-bold flex items-center gap-1 cursor-pointer"
               >
                 {copiedKey === 'desc' ? (
-                  <Check className="w-3.5 h-3.5 text-emerald-400" />
+                  <Check className="w-3.5 h-3.5 text-[#00F5A0]" />
                 ) : (
                   <Copy className="w-3.5 h-3.5" />
                 )}
                 <span>Nusxalash</span>
               </button>
             </div>
-            <pre className="text-[11px] text-slate-700 dark:text-slate-200 whitespace-pre-wrap font-sans leading-relaxed max-h-44 overflow-y-auto select-all">
+            <pre className="text-[11px] text-emerald-100/85 whitespace-pre-wrap font-sans leading-relaxed max-h-44 overflow-y-auto select-all">
               {BOT_PROFILE_SEO_PACK.description.uz}
             </pre>
           </div>
 
           {/* Commands (/setcommands) */}
-          <div className="p-3.5 rounded-xl bg-slate-50 dark:bg-[#040D0A] border border-slate-200 dark:border-emerald-500/20 space-y-2">
+          <div className="p-3.5 rounded-xl eco-glass-subtle space-y-2">
             <div className="flex items-center justify-between gap-2">
               <div className="flex items-center gap-2">
-                <Terminal className="w-3.5 h-3.5 text-emerald-500" />
-                <span className="text-xs font-black">Buyruqlar Ro‘yxati (/setcommands)</span>
-                <span className="px-2 py-0.5 rounded-md bg-emerald-500/15 text-emerald-500 text-[10px] font-mono font-bold tabular-nums">
+                <Terminal className="w-3.5 h-3.5 text-[#00F5A0]" />
+                <span className="text-xs font-black text-white">Buyruqlar Ro‘yxati (/setcommands)</span>
+                <span className="px-2 py-0.5 rounded-md bg-emerald-500/15 text-[#00F5A0] text-[10px] font-mono font-bold tabular-nums">
                   {BOT_PROFILE_SEO_PACK.commands.length} ta
                 </span>
               </div>
               <button
                 type="button"
                 onClick={() => copyText('cmds', commandsText, '/setcommands')}
-                className="px-2.5 py-1 rounded-lg bg-white dark:bg-[#071D15] border border-slate-200 dark:border-emerald-500/25 text-[11px] font-bold flex items-center gap-1 cursor-pointer"
+                className="px-2.5 py-1 rounded-lg eco-glass-input text-white text-[11px] font-bold flex items-center gap-1 cursor-pointer"
               >
                 {copiedKey === 'cmds' ? (
-                  <Check className="w-3.5 h-3.5 text-emerald-400" />
+                  <Check className="w-3.5 h-3.5 text-[#00F5A0]" />
                 ) : (
                   <Copy className="w-3.5 h-3.5" />
                 )}
                 <span>Nusxalash</span>
               </button>
             </div>
-            <pre className="text-[11px] font-mono text-emerald-700 dark:text-emerald-300 whitespace-pre-wrap leading-relaxed max-h-44 overflow-y-auto select-all">
+            <pre className="text-[11px] font-mono text-emerald-300 whitespace-pre-wrap leading-relaxed max-h-44 overflow-y-auto select-all">
               {commandsText}
             </pre>
           </div>
@@ -594,15 +594,15 @@ export const TelegramBotCatalogHub: React.FC<TelegramBotCatalogHubProps> = ({
       </div>
 
       {/* SECTION B: SEARCH & CATALOG DISCOVERY VERIFIER */}
-      <div className="p-4 sm:p-5 bg-white dark:bg-[#061812] rounded-2xl border border-slate-200 dark:border-emerald-500/25 space-y-3.5">
+      <div className="p-4 sm:p-5 eco-glass-card rounded-2xl space-y-3.5">
         <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
           <div className="flex items-center gap-3">
-            <div className="w-10 h-10 rounded-xl bg-sky-500/15 text-sky-400 flex items-center justify-center shrink-0">
+            <div className="w-10 h-10 rounded-xl bg-sky-500/15 border border-sky-400/30 text-sky-300 flex items-center justify-center shrink-0">
               <Globe className="w-5 h-5" />
             </div>
             <div>
-              <h3 className="text-sm font-black tracking-tight">Qidiruv &amp; Katalog SEO Tekshiruvi</h3>
-              <p className="text-xs text-slate-500 dark:text-slate-400">
+              <h3 className="text-sm font-black tracking-tight text-white">Qidiruv &amp; Katalog SEO Tekshiruvi</h3>
+              <p className="text-xs text-emerald-100/75">
                 Google, Yandex, Bing va Telegram kataloglari uchun barcha texnik fayllar va jonli bot holatini tekshirish
               </p>
             </div>
@@ -611,7 +611,7 @@ export const TelegramBotCatalogHub: React.FC<TelegramBotCatalogHubProps> = ({
             type="button"
             onClick={handleVerifySeoDiscovery}
             disabled={verifyingSeo}
-            className="px-4 py-2.5 min-h-[42px] rounded-xl bg-sky-600 hover:bg-sky-500 text-white text-xs font-black flex items-center justify-center gap-2 cursor-pointer disabled:opacity-50 shrink-0"
+            className="px-4 py-2.5 min-h-[44px] rounded-xl bg-sky-500 hover:bg-sky-400 text-[#03150D] text-xs font-black flex items-center justify-center gap-2 cursor-pointer disabled:opacity-50 shrink-0"
           >
             <Search className={`w-4 h-4 ${verifyingSeo ? 'animate-pulse' : ''}`} />
             <span>{verifyingSeo ? 'Tekshirilmoqda...' : 'Qidiruv & Katalog Tayyorligini Tekshirish'}</span>
@@ -632,8 +632,8 @@ export const TelegramBotCatalogHub: React.FC<TelegramBotCatalogHubProps> = ({
                   key={item.label}
                   className={`px-3 py-2 rounded-xl border text-xs font-bold flex items-center gap-2 ${
                     item.ok
-                      ? 'bg-emerald-500/10 border-emerald-500/30 text-emerald-600 dark:text-emerald-300'
-                      : 'bg-rose-500/10 border-rose-500/30 text-rose-500'
+                      ? 'bg-emerald-500/15 border-emerald-500/30 text-emerald-300'
+                      : 'bg-rose-500/15 border-rose-500/30 text-rose-300'
                   }`}
                 >
                   {item.ok ? (
@@ -648,16 +648,16 @@ export const TelegramBotCatalogHub: React.FC<TelegramBotCatalogHubProps> = ({
 
             {seoChecks.telegramLiveProfile && (
               <div className="p-3.5 rounded-xl bg-emerald-500/10 border border-emerald-500/25 text-xs space-y-1">
-                <div className="font-black text-emerald-700 dark:text-emerald-300">
+                <div className="font-black text-[#00F5A0]">
                   Telegram Bot Jonli Profil Holati (@{botUsername}):
                 </div>
-                <div className="text-slate-700 dark:text-slate-200 flex flex-wrap gap-x-4 gap-y-1">
-                  <span>Nomi: <b>{seoChecks.telegramLiveProfile.name || 'Kiritilmagan'}</b></span>
-                  <span>Buyruqlar: <b>{seoChecks.telegramLiveProfile.commandsCount} ta</b></span>
-                  <span>Tavsif uzunligi: <b>{seoChecks.telegramLiveProfile.descriptionLength} belgi</b></span>
+                <div className="text-emerald-100/85 flex flex-wrap gap-x-4 gap-y-1">
+                  <span>Nomi: <b className="text-white">{seoChecks.telegramLiveProfile.name || 'Kiritilmagan'}</b></span>
+                  <span>Buyruqlar: <b className="text-white tabular-nums">{seoChecks.telegramLiveProfile.commandsCount} ta</b></span>
+                  <span>Tavsif uzunligi: <b className="text-white tabular-nums">{seoChecks.telegramLiveProfile.descriptionLength} belgi</b></span>
                 </div>
                 {seoChecks.telegramLiveProfile.shortDescription && (
-                  <div className="text-[11px] text-slate-600 dark:text-slate-300">
+                  <div className="text-[11px] text-emerald-100/75">
                     Qisqa matn: {seoChecks.telegramLiveProfile.shortDescription}
                   </div>
                 )}
@@ -668,23 +668,23 @@ export const TelegramBotCatalogHub: React.FC<TelegramBotCatalogHubProps> = ({
       </div>
 
       {/* SECTION C: TOP 30 CATALOGS & SEARCH DIRECTORIES */}
-      <div className="p-4 sm:p-5 bg-white dark:bg-[#061812] rounded-2xl border border-slate-200 dark:border-emerald-500/25 space-y-4">
+      <div className="p-4 sm:p-5 eco-glass-card rounded-2xl space-y-4">
         <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
           <div>
-            <h3 className="text-sm font-black tracking-tight">
+            <h3 className="text-sm font-black tracking-tight text-white">
               30 ta Tekshirilgan Haqiqiy Katalog va Qidiruv Tizimlari
             </h3>
-            <p className="text-xs text-slate-500 dark:text-slate-400">
+            <p className="text-xs text-emerald-100/75">
               Barcha 30 ta manzil jonli tekshirilgan (404 yo‘q): «Avto API» lar server orqali ulanadi, Telegram bot va veb kataloglar esa tayyor to‘plam bilan ochiladi
             </p>
           </div>
-          <div className="px-3 py-1.5 rounded-xl bg-emerald-500/15 border border-emerald-500/30 text-emerald-600 dark:text-emerald-300 text-xs font-black tabular-nums self-start sm:self-auto">
+          <div className="px-3 py-1.5 rounded-xl bg-emerald-500/15 border border-emerald-500/30 text-[#00F5A0] text-xs font-black tabular-nums self-start sm:self-auto">
             {connectedCount} / {TOP_30_BOT_CATALOGS.length} ulandi
           </div>
         </div>
 
         {/* Progress Bar */}
-        <div className="w-full h-2.5 rounded-full bg-slate-100 dark:bg-[#040D0A] overflow-hidden border border-slate-200/70 dark:border-emerald-500/20">
+        <div className="w-full h-2.5 rounded-full bg-[#03150D] overflow-hidden border border-emerald-500/20">
           <div
             className="h-full bg-gradient-to-r from-[#00F5A0] to-[#10B981] transition-all duration-300"
             style={{ width: `${Math.round((connectedCount / TOP_30_BOT_CATALOGS.length) * 100)}%` }}
@@ -713,10 +713,10 @@ export const TelegramBotCatalogHub: React.FC<TelegramBotCatalogHubProps> = ({
                 key={tab.id}
                 type="button"
                 onClick={() => setCatalogFilter(tab.id as any)}
-                className={`px-3 py-1.5 min-h-[36px] rounded-xl text-xs font-bold border transition-colors cursor-pointer ${
+                className={`px-3 py-1.5 min-h-[40px] rounded-xl text-xs font-bold transition-colors cursor-pointer ${
                   catalogFilter === tab.id
-                    ? 'bg-emerald-600 border-emerald-500 text-white'
-                    : 'bg-slate-50 dark:bg-[#040D0A] border-slate-200 dark:border-emerald-500/20 text-slate-600 dark:text-slate-300 hover:border-emerald-500/40'
+                    ? 'eco-btn-neon'
+                    : 'eco-glass-subtle text-emerald-100/80 hover:text-white'
                 }`}
               >
                 {tab.label}
@@ -725,13 +725,13 @@ export const TelegramBotCatalogHub: React.FC<TelegramBotCatalogHubProps> = ({
           </div>
 
           <div className="relative flex-1">
-            <Search className="w-4 h-4 text-slate-400 absolute left-3 top-1/2 -translate-y-1/2" />
+            <Search className="w-4 h-4 text-emerald-200/60 absolute left-3 top-1/2 -translate-y-1/2" />
             <input
               type="text"
               value={catalogSearch}
               onChange={e => setCatalogSearch(e.target.value)}
               placeholder="Katalog nomi bo'yicha qidirish..."
-              className="w-full pl-9 pr-3 py-2 min-h-[38px] rounded-xl bg-slate-50 dark:bg-[#040D0A] border border-slate-200 dark:border-emerald-500/20 text-xs outline-none focus:border-emerald-400"
+              className="w-full pl-9 pr-3 py-2 min-h-[42px] rounded-xl eco-glass-input text-xs outline-none"
             />
           </div>
         </div>
@@ -747,49 +747,49 @@ export const TelegramBotCatalogHub: React.FC<TelegramBotCatalogHubProps> = ({
             return (
               <div
                 key={catalog.id}
-                className={`p-3.5 rounded-2xl border transition-colors space-y-2.5 ${
+                className={`p-3.5 rounded-2xl transition-colors space-y-2.5 ${
                   isConnected
-                    ? 'bg-emerald-500/5 border-emerald-500/40'
-                    : 'bg-slate-50 dark:bg-[#040D0A] border-slate-200 dark:border-emerald-500/20'
+                    ? 'eco-glass-subtle border border-[#00F5A0]/40'
+                    : 'eco-glass-subtle'
                 }`}
               >
                 <div className="flex items-start justify-between gap-2">
                   <div className="min-w-0">
                     <div className="flex items-center gap-2 flex-wrap">
-                      <span className="px-2 py-0.5 rounded-md bg-emerald-500/15 text-emerald-600 dark:text-emerald-300 text-[10px] font-black tabular-nums">
+                      <span className="px-2 py-0.5 rounded-md bg-emerald-500/15 text-[#00F5A0] text-[10px] font-black tabular-nums">
                         #{catalog.rank}
                       </span>
-                      <h4 className="text-sm font-black truncate">{catalog.name}</h4>
+                      <h4 className="text-sm font-black text-white truncate">{catalog.name}</h4>
                       <span
                         className={`px-2 py-0.5 rounded-md text-[10px] font-bold ${
                           catalog.supportsAutoPing
-                            ? 'bg-emerald-500/20 text-emerald-400 border border-emerald-500/30'
+                            ? 'bg-emerald-500/20 text-[#00F5A0] border border-emerald-500/30'
                             : catalog.isTelegramBotLink
-                            ? 'bg-sky-500/20 text-sky-400 border border-sky-500/30'
-                            : 'bg-slate-200/70 dark:bg-white/10'
+                            ? 'bg-sky-500/20 text-sky-300 border border-sky-400/30'
+                            : 'bg-white/10 text-emerald-100/80'
                         }`}
                       >
                         {catalog.badge}
                       </span>
                     </div>
-                    <p className="text-xs text-slate-600 dark:text-slate-300 mt-1 leading-snug">
+                    <p className="text-xs text-emerald-100/80 mt-1 leading-snug">
                       {catalog.descriptionUz}
                     </p>
                   </div>
                 </div>
 
-                <p className="text-[11px] text-slate-500 dark:text-slate-400 bg-white/60 dark:bg-[#071D15]/70 p-2 rounded-xl border border-slate-200/60 dark:border-emerald-500/15">
-                  <b className="text-emerald-600 dark:text-emerald-400">Yo‘riqnoma:</b> {catalog.howToConnectUz}
+                <p className="text-[11px] text-emerald-100/70 bg-[#03150D]/70 p-2.5 rounded-xl border border-emerald-500/15">
+                  <b className="text-[#00F5A0]">Yo‘riqnoma:</b> {catalog.howToConnectUz}
                 </p>
 
                 <div className="flex flex-wrap items-center gap-2 pt-0.5">
                   <button
                     type="button"
                     onClick={() => copyText(`cat_${catalog.id}`, packText, `${catalog.name} to'plami`)}
-                    className="px-2.5 py-1.5 min-h-[34px] rounded-xl bg-white dark:bg-[#071D15] border border-slate-200 dark:border-emerald-500/25 text-[11px] font-bold flex items-center gap-1.5 cursor-pointer hover:border-emerald-400"
+                    className="px-2.5 py-1.5 min-h-[38px] rounded-xl eco-glass-input text-white text-[11px] font-bold flex items-center gap-1.5 cursor-pointer hover:border-[#00F5A0]/50"
                   >
                     {copiedKey === `cat_${catalog.id}` ? (
-                      <Check className="w-3.5 h-3.5 text-emerald-400" />
+                      <Check className="w-3.5 h-3.5 text-[#00F5A0]" />
                     ) : (
                       <Copy className="w-3.5 h-3.5" />
                     )}
@@ -800,7 +800,7 @@ export const TelegramBotCatalogHub: React.FC<TelegramBotCatalogHubProps> = ({
                     href={catalog.submitUrl}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="px-2.5 py-1.5 min-h-[34px] rounded-xl bg-sky-600/15 hover:bg-sky-600/25 border border-sky-500/30 text-sky-600 dark:text-sky-300 text-[11px] font-bold inline-flex items-center gap-1.5"
+                    className="px-2.5 py-1.5 min-h-[38px] rounded-xl bg-sky-500/15 hover:bg-sky-500/25 border border-sky-400/30 text-sky-300 text-[11px] font-bold inline-flex items-center gap-1.5"
                   >
                     <ExternalLink className="w-3.5 h-3.5" />
                     <span>{catalog.isTelegramBotLink ? 'Botni ochish' : 'Katalogga o‘tish'}</span>
@@ -810,10 +810,10 @@ export const TelegramBotCatalogHub: React.FC<TelegramBotCatalogHubProps> = ({
                     type="button"
                     disabled={isToggling}
                     onClick={() => handleToggleCatalogConnected(catalog)}
-                    className={`ml-auto px-3 py-1.5 min-h-[34px] rounded-xl text-[11px] font-black flex items-center gap-1.5 cursor-pointer disabled:opacity-50 ${
+                    className={`ml-auto px-3 py-1.5 min-h-[38px] rounded-xl text-[11px] font-black flex items-center gap-1.5 cursor-pointer disabled:opacity-50 ${
                       isConnected
-                        ? 'bg-emerald-600 text-white'
-                        : 'bg-slate-200 dark:bg-white/10 text-slate-700 dark:text-slate-200 hover:bg-emerald-600/20'
+                        ? 'eco-btn-neon'
+                        : 'bg-white/10 text-emerald-100 hover:bg-emerald-500/20'
                     }`}
                   >
                     <CheckCircle2 className="w-3.5 h-3.5" />

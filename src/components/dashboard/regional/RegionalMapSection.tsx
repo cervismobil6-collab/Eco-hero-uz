@@ -23,7 +23,6 @@ import {
 } from '../../../types/eco';
 import { EcoMapLibre2D, FlyToTarget } from '../../map/EcoMapLibre2D';
 import { getDistrictApproxCoords, REGION_COORDINATES } from './regionalTypes';
-import regionalMapOverviewImg from '../../../assets/images/regional_map_overview_1795859012323.jpg';
 import realisticAvatarImg from '../../../assets/images/profile_avatar_realistic_1795605008121.jpg';
 
 const DEFAULT_OSM_PROVIDER: MapImageryProvider = {
@@ -185,53 +184,45 @@ export const RegionalMapSection: React.FC<RegionalMapSectionProps> = ({
 
   return (
     <div className="space-y-4">
-      {/* Header Banner */}
-      <div className="relative overflow-hidden rounded-2xl border border-emerald-500/25 bg-[#051811] text-white">
-        <img
-          src={regionalMapOverviewImg}
-          alt={region}
-          className="absolute inset-0 w-full h-full object-cover opacity-30"
-        />
-        <div className="absolute inset-0 bg-gradient-to-r from-[#04110B]/95 via-[#051811]/85 to-[#061812]/70" />
-        <div className="relative p-4 sm:p-5 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
-          <div className="space-y-0.5">
-            <div className="text-[11px] font-black uppercase tracking-wider text-[#00F5A0]">
-              Hududiy Ekologik Xarita · {region}
-            </div>
-            <h3 className="text-base sm:text-lg font-extrabold">
-              Tuman va shaharlar faolligi hamda ekologik muammolar xaritasi
-            </h3>
-            <p className="text-xs text-emerald-100/75">
-              Istalgan tumanni bosing — maktablar, muammolar soni va koordinator statistikasi darhol ochiladi.
-            </p>
+      {/* Glassmorphism Header Banner (No background photo) */}
+      <div className="rounded-2xl eco-glass-panel text-white p-4 sm:p-5 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+        <div className="space-y-0.5">
+          <div className="text-[11px] font-black uppercase tracking-wider text-[#00F5A0]">
+            Hududiy Ekologik Xarita · {region}
           </div>
+          <h3 className="text-base sm:text-lg font-extrabold text-white">
+            Tuman va shaharlar faolligi hamda ekologik muammolar xaritasi
+          </h3>
+          <p className="text-xs text-emerald-100/75">
+            Istalgan tumanni bosing — maktablar, muammolar soni va koordinator statistikasi darhol ochiladi.
+          </p>
+        </div>
 
-          <div className="flex items-center gap-1.5 bg-[#040D0A]/85 p-1 rounded-xl border border-emerald-500/25 shrink-0">
-            <button
-              type="button"
-              onClick={() => setMapMode('interactive_grid')}
-              className={`min-h-[38px] px-3 py-1.5 rounded-lg text-xs font-extrabold inline-flex items-center gap-1.5 cursor-pointer ${
-                mapMode === 'interactive_grid'
-                  ? 'bg-gradient-to-r from-[#00F5A0] to-[#10B981] text-[#04110B]'
-                  : 'text-slate-300 hover:text-white'
-              }`}
-            >
-              <Layers className="w-3.5 h-3.5" />
-              <span>Hududiy sxema</span>
-            </button>
-            <button
-              type="button"
-              onClick={() => setMapMode('geo_map')}
-              className={`min-h-[38px] px-3 py-1.5 rounded-lg text-xs font-extrabold inline-flex items-center gap-1.5 cursor-pointer ${
-                mapMode === 'geo_map'
-                  ? 'bg-gradient-to-r from-[#00F5A0] to-[#10B981] text-[#04110B]'
-                  : 'text-slate-300 hover:text-white'
-              }`}
-            >
-              <MapIcon className="w-3.5 h-3.5" />
-              <span>Jonli 2D Xarita</span>
-            </button>
-          </div>
+        <div className="flex items-center gap-1.5 eco-glass-subtle p-1 rounded-xl shrink-0">
+          <button
+            type="button"
+            onClick={() => setMapMode('interactive_grid')}
+            className={`min-h-[44px] px-3 py-2 rounded-lg text-xs font-extrabold inline-flex items-center gap-1.5 cursor-pointer ${
+              mapMode === 'interactive_grid'
+                ? 'eco-btn-neon'
+                : 'text-emerald-100/75 hover:text-white'
+            }`}
+          >
+            <Layers className="w-3.5 h-3.5" />
+            <span>Hududiy sxema</span>
+          </button>
+          <button
+            type="button"
+            onClick={() => setMapMode('geo_map')}
+            className={`min-h-[44px] px-3 py-2 rounded-lg text-xs font-extrabold inline-flex items-center gap-1.5 cursor-pointer ${
+              mapMode === 'geo_map'
+                ? 'eco-btn-neon'
+                : 'text-emerald-100/75 hover:text-white'
+            }`}
+          >
+            <MapIcon className="w-3.5 h-3.5" />
+            <span>Jonli 2D Xarita</span>
+          </button>
         </div>
       </div>
 
@@ -248,10 +239,10 @@ export const RegionalMapSection: React.FC<RegionalMapSectionProps> = ({
             key={f.id}
             type="button"
             onClick={() => setActivityFilter(f.id)}
-            className={`min-h-[38px] px-3 py-1.5 rounded-xl text-xs font-bold border transition-all cursor-pointer ${
+            className={`min-h-[44px] px-3 py-2 rounded-xl text-xs font-bold border transition-all cursor-pointer ${
               activityFilter === f.id
-                ? 'bg-emerald-500/15 border-emerald-500 text-emerald-500'
-                : 'bg-white dark:bg-[#061812] border-slate-200 dark:border-emerald-500/20 text-slate-600 dark:text-slate-300'
+                ? 'bg-emerald-500/20 border-[#00F5A0]/50 text-[#00F5A0]'
+                : 'eco-glass-subtle text-emerald-100/75 hover:text-white'
             }`}
           >
             {f.label}
@@ -261,17 +252,12 @@ export const RegionalMapSection: React.FC<RegionalMapSectionProps> = ({
 
       {/* Main Split: Interactive Map Canvas + District Telemetry Drawer */}
       <div className="grid grid-cols-1 lg:grid-cols-12 gap-4">
-        <div className="lg:col-span-7 rounded-2xl bg-white dark:bg-[#061812] border border-slate-200 dark:border-emerald-500/20 overflow-hidden">
+        <div className="lg:col-span-7 rounded-2xl eco-glass-card overflow-hidden">
           {mapMode === 'interactive_grid' ? (
             <div className="p-4 space-y-4">
-              {/* Interactive Spatial Hub Graph */}
-              <div className="relative h-[320px] sm:h-[380px] rounded-2xl bg-[#040D0A] border border-emerald-500/25 overflow-hidden">
-                <img
-                  src={regionalMapOverviewImg}
-                  alt="Regional Spatial Canvas"
-                  className="absolute inset-0 w-full h-full object-cover opacity-20"
-                />
-                <div className="absolute inset-0 bg-[radial-gradient(circle_at_center,rgba(0,245,160,0.12)_0%,rgba(4,13,10,0.92)_72%)]" />
+              {/* Interactive Spatial Hub Graph (Pure abstract dark emerald backdrop) */}
+              <div className="relative h-[320px] sm:h-[380px] rounded-2xl bg-[#03140D] border border-emerald-500/25 overflow-hidden">
+                <div className="absolute inset-0 bg-[radial-gradient(circle_at_center,rgba(0,245,160,0.14)_0%,rgba(3,20,13,0.94)_72%)]" />
 
                 <svg viewBox="0 0 100 100" className="relative w-full h-full select-none">
                   {/* Radial lines from regional core to each district */}
@@ -398,10 +384,10 @@ export const RegionalMapSection: React.FC<RegionalMapSectionProps> = ({
                         if (node) handleSelectNode(node);
                         else setSelectedDistrictName(d.district);
                       }}
-                      className={`p-2.5 rounded-xl border text-left transition-all cursor-pointer ${
+                      className={`p-2.5 min-h-[44px] rounded-xl border text-left transition-all cursor-pointer ${
                         active
-                          ? 'bg-emerald-500/15 border-emerald-500 text-slate-900 dark:text-white'
-                          : 'bg-slate-50 dark:bg-[#040D0A] border-slate-200 dark:border-emerald-500/20 hover:border-emerald-400/50'
+                          ? 'bg-emerald-500/20 border-[#00F5A0]/50 text-white'
+                          : 'eco-glass-subtle hover:border-[#00F5A0]/40 text-emerald-100/85'
                       }`}
                     >
                       <div className="flex items-center justify-between gap-1 text-xs font-bold truncate">
@@ -409,14 +395,14 @@ export const RegionalMapSection: React.FC<RegionalMapSectionProps> = ({
                         <span
                           className={`w-2 h-2 rounded-full shrink-0 ${
                             d.activityLevel === 'high'
-                              ? 'bg-emerald-500'
+                              ? 'bg-[#00F5A0]'
                               : d.activityLevel === 'medium'
                               ? 'bg-sky-400'
                               : 'bg-amber-400'
                           }`}
                         />
                       </div>
-                      <div className="text-[10px] font-mono tabular-nums text-slate-500 mt-0.5">
+                      <div className="text-[10px] font-mono tabular-nums text-emerald-100/65 mt-0.5">
                         {d.schoolsCount} maktab · {d.pendingReports} faol muammo
                       </div>
                     </button>
@@ -461,31 +447,31 @@ export const RegionalMapSection: React.FC<RegionalMapSectionProps> = ({
         </div>
 
         {/* District Detail Telemetry Drawer */}
-        <div className="lg:col-span-5 p-4 sm:p-5 rounded-2xl bg-white dark:bg-[#061812] border border-slate-200 dark:border-emerald-500/20 space-y-4">
+        <div className="lg:col-span-5 p-4 sm:p-5 rounded-2xl eco-glass-card space-y-4">
           {!selectedDistrict ? (
-            <div className="py-12 text-center text-xs text-slate-500">
+            <div className="py-12 text-center text-xs text-emerald-100/65">
               Xaritadan tuman yoki shaharni tanlang.
             </div>
           ) : (
             <>
-              <div className="flex items-start justify-between gap-2 pb-3 border-b border-slate-200 dark:border-emerald-500/15">
+              <div className="flex items-start justify-between gap-2 pb-3 border-b border-emerald-500/15">
                 <div className="space-y-0.5 min-w-0">
-                  <div className="text-[11px] font-bold uppercase tracking-wider text-emerald-500 flex items-center gap-1">
+                  <div className="text-[11px] font-bold uppercase tracking-wider text-[#00F5A0] flex items-center gap-1">
                     <MapPin className="w-3.5 h-3.5" />
                     <span>Tanlangan hudud</span>
                   </div>
-                  <h4 className="text-lg font-black text-slate-900 dark:text-white truncate">
+                  <h4 className="text-lg font-black text-white truncate">
                     {selectedDistrict.district}
                   </h4>
-                  <p className="text-xs text-slate-500">
+                  <p className="text-xs text-emerald-100/70">
                     Faollik darajasi:{' '}
                     <b
                       className={
                         selectedDistrict.activityLevel === 'high'
-                          ? 'text-emerald-500'
+                          ? 'text-[#00F5A0]'
                           : selectedDistrict.activityLevel === 'medium'
-                          ? 'text-sky-500'
-                          : 'text-amber-500'
+                          ? 'text-sky-300'
+                          : 'text-amber-300'
                       }
                     >
                       {selectedDistrict.activityLevel === 'high'
@@ -499,23 +485,24 @@ export const RegionalMapSection: React.FC<RegionalMapSectionProps> = ({
               </div>
 
               {/* Coordinator Info */}
-              <div className="p-3 rounded-xl bg-slate-50 dark:bg-[#040D0A] border border-slate-200 dark:border-emerald-500/20 flex items-center gap-3">
+              <div className="p-3 rounded-xl eco-glass-subtle flex items-center gap-3">
                 <img
                   src={selectedDistrict.coordinator?.avatarUrl || realisticAvatarImg}
                   alt={selectedDistrict.coordinator?.fullName || selectedDistrict.district}
+                  referrerPolicy="no-referrer"
                   className="w-10 h-10 rounded-full object-cover border border-emerald-500/40 shrink-0"
                 />
                 <div className="min-w-0">
-                  <div className="text-[10px] font-bold uppercase tracking-wider text-slate-500">
+                  <div className="text-[10px] font-bold uppercase tracking-wider text-emerald-100/60">
                     Tuman Koordinatori
                   </div>
-                  <div className="text-xs font-extrabold text-slate-900 dark:text-white truncate">
+                  <div className="text-xs font-extrabold text-white truncate">
                     {selectedDistrict.coordinator
                       ? selectedDistrict.coordinator.fullName
                       : 'Hali tayinlanmagan'}
                   </div>
                   {selectedDistrict.coordinator && (
-                    <div className="text-[11px] text-slate-500 truncate">
+                    <div className="text-[11px] text-emerald-100/65 truncate">
                       {selectedDistrict.coordinator.telegramUsername ||
                         selectedDistrict.coordinator.phoneNumber ||
                         'Aloqa'}
@@ -526,57 +513,57 @@ export const RegionalMapSection: React.FC<RegionalMapSectionProps> = ({
 
               {/* Metrics Grid */}
               <div className="grid grid-cols-2 gap-2.5 text-xs">
-                <div className="p-3 rounded-xl bg-slate-50 dark:bg-[#040D0A] border border-slate-200 dark:border-emerald-500/15 space-y-0.5">
-                  <div className="text-[11px] text-slate-500 flex items-center gap-1">
-                    <Building2 className="w-3.5 h-3.5 text-emerald-500" />
+                <div className="p-3 rounded-xl eco-glass-subtle space-y-0.5">
+                  <div className="text-[11px] text-emerald-100/70 flex items-center gap-1">
+                    <Building2 className="w-3.5 h-3.5 text-[#00F5A0]" />
                     <span>Maktablar</span>
                   </div>
-                  <div className="text-lg font-black font-mono tabular-nums">
+                  <div className="text-lg font-black font-mono tabular-nums text-white">
                     {selectedDistrict.schoolsCount}
                   </div>
                 </div>
-                <div className="p-3 rounded-xl bg-slate-50 dark:bg-[#040D0A] border border-slate-200 dark:border-emerald-500/15 space-y-0.5">
-                  <div className="text-[11px] text-slate-500 flex items-center gap-1">
-                    <GraduationCap className="w-3.5 h-3.5 text-sky-500" />
+                <div className="p-3 rounded-xl eco-glass-subtle space-y-0.5">
+                  <div className="text-[11px] text-emerald-100/70 flex items-center gap-1">
+                    <GraduationCap className="w-3.5 h-3.5 text-sky-300" />
                     <span>O‘quvchilar</span>
                   </div>
-                  <div className="text-lg font-black font-mono tabular-nums">
+                  <div className="text-lg font-black font-mono tabular-nums text-white">
                     {selectedDistrict.studentsCount.toLocaleString()}
                   </div>
                 </div>
-                <div className="p-3 rounded-xl bg-slate-50 dark:bg-[#040D0A] border border-slate-200 dark:border-emerald-500/15 space-y-0.5">
-                  <div className="text-[11px] text-slate-500 flex items-center gap-1">
-                    <CheckCircle2 className="w-3.5 h-3.5 text-emerald-400" />
+                <div className="p-3 rounded-xl eco-glass-subtle space-y-0.5">
+                  <div className="text-[11px] text-emerald-100/70 flex items-center gap-1">
+                    <CheckCircle2 className="w-3.5 h-3.5 text-[#00F5A0]" />
                     <span>Hal etilgan / Jami</span>
                   </div>
-                  <div className="text-lg font-black font-mono tabular-nums text-emerald-500">
+                  <div className="text-lg font-black font-mono tabular-nums text-[#00F5A0]">
                     {selectedDistrict.resolvedReports} / {selectedDistrict.totalReports}
                   </div>
                 </div>
-                <div className="p-3 rounded-xl bg-slate-50 dark:bg-[#040D0A] border border-slate-200 dark:border-emerald-500/15 space-y-0.5">
-                  <div className="text-[11px] text-slate-500 flex items-center gap-1">
-                    <AlertTriangle className="w-3.5 h-3.5 text-rose-500" />
+                <div className="p-3 rounded-xl eco-glass-subtle space-y-0.5">
+                  <div className="text-[11px] text-emerald-100/70 flex items-center gap-1">
+                    <AlertTriangle className="w-3.5 h-3.5 text-rose-400" />
                     <span>Kutilayotgan muammo</span>
                   </div>
-                  <div className="text-lg font-black font-mono tabular-nums text-amber-500">
+                  <div className="text-lg font-black font-mono tabular-nums text-amber-300">
                     {selectedDistrict.pendingReports}
                   </div>
                 </div>
-                <div className="p-3 rounded-xl bg-slate-50 dark:bg-[#040D0A] border border-slate-200 dark:border-emerald-500/15 space-y-0.5">
-                  <div className="text-[11px] text-slate-500 flex items-center gap-1">
-                    <Coins className="w-3.5 h-3.5 text-amber-500" />
+                <div className="p-3 rounded-xl eco-glass-subtle space-y-0.5">
+                  <div className="text-[11px] text-emerald-100/70 flex items-center gap-1">
+                    <Coins className="w-3.5 h-3.5 text-amber-300" />
                     <span>Jami EcoCoin</span>
                   </div>
-                  <div className="text-lg font-black font-mono tabular-nums text-amber-500">
+                  <div className="text-lg font-black font-mono tabular-nums text-amber-300">
                     {selectedDistrict.totalCoins.toLocaleString()}
                   </div>
                 </div>
-                <div className="p-3 rounded-xl bg-slate-50 dark:bg-[#040D0A] border border-slate-200 dark:border-emerald-500/15 space-y-0.5">
-                  <div className="text-[11px] text-slate-500 flex items-center gap-1">
-                    <TreePine className="w-3.5 h-3.5 text-emerald-500" />
+                <div className="p-3 rounded-xl eco-glass-subtle space-y-0.5">
+                  <div className="text-[11px] text-emerald-100/70 flex items-center gap-1">
+                    <TreePine className="w-3.5 h-3.5 text-[#00F5A0]" />
                     <span>Ko‘chatlar · Elchilar</span>
                   </div>
-                  <div className="text-lg font-black font-mono tabular-nums">
+                  <div className="text-lg font-black font-mono tabular-nums text-white">
                     {selectedDistrict.treesPlanted} · {selectedDistrict.ambassadorsCount}
                   </div>
                 </div>
@@ -584,20 +571,20 @@ export const RegionalMapSection: React.FC<RegionalMapSectionProps> = ({
 
               {/* Top Schools & Recent Reports Preview */}
               <div className="space-y-2">
-                <div className="text-xs font-extrabold text-slate-700 dark:text-slate-200">
+                <div className="text-xs font-extrabold text-emerald-100/90">
                   Tumandagi faol maktablar ({selectedDistrictSchools.length})
                 </div>
                 {selectedDistrictSchools.length === 0 ? (
-                  <p className="text-[11px] text-slate-500">Hozircha ro‘yxatga olingan maktab yo‘q.</p>
+                  <p className="text-[11px] text-emerald-100/60">Hozircha ro‘yxatga olingan maktab yo‘q.</p>
                 ) : (
                   <div className="space-y-1.5 max-h-32 overflow-y-auto pr-1">
                     {selectedDistrictSchools.slice(0, 4).map(s => (
                       <div
                         key={s.id}
-                        className="px-3 py-2 rounded-xl bg-slate-50 dark:bg-[#040D0A] border border-slate-200/70 dark:border-emerald-500/15 flex items-center justify-between text-xs"
+                        className="px-3 py-2 rounded-xl eco-glass-subtle flex items-center justify-between text-xs"
                       >
-                        <span className="font-semibold truncate">{s.name}</span>
-                        <span className="font-mono tabular-nums font-bold text-amber-500 shrink-0">
+                        <span className="font-semibold text-white truncate">{s.name}</span>
+                        <span className="font-mono tabular-nums font-bold text-amber-300 shrink-0">
                           {(s.totalCoins || 0).toLocaleString()} ECO
                         </span>
                       </div>
@@ -610,7 +597,7 @@ export const RegionalMapSection: React.FC<RegionalMapSectionProps> = ({
                 <button
                   type="button"
                   onClick={() => onInspectDistrictReports(selectedDistrict.district)}
-                  className="flex-1 min-h-[42px] px-3 py-2 rounded-xl bg-gradient-to-r from-[#00F5A0] to-[#10B981] text-[#04110B] text-xs font-black border-b-[3px] border-emerald-700 inline-flex items-center justify-center gap-1.5 cursor-pointer"
+                  className="flex-1 min-h-[44px] px-3 py-2 rounded-xl eco-btn-neon text-xs font-black inline-flex items-center justify-center gap-1.5 cursor-pointer"
                 >
                   <span>Muammolarni ko‘rish ({selectedDistrictReports.length})</span>
                   <ArrowRight className="w-3.5 h-3.5" />
@@ -618,16 +605,16 @@ export const RegionalMapSection: React.FC<RegionalMapSectionProps> = ({
                 <button
                   type="button"
                   onClick={() => onInspectDistrictSchools(selectedDistrict.district)}
-                  className="min-h-[42px] px-3 py-2 rounded-xl bg-slate-100 dark:bg-[#040D0A] border border-slate-200 dark:border-emerald-500/20 text-xs font-bold inline-flex items-center gap-1.5 cursor-pointer"
+                  className="min-h-[44px] px-3 py-2 rounded-xl eco-glass-subtle text-xs font-bold text-white inline-flex items-center gap-1.5 cursor-pointer"
                 >
-                  <Users className="w-3.5 h-3.5 text-emerald-500" />
+                  <Users className="w-3.5 h-3.5 text-[#00F5A0]" />
                   <span>Maktablar</span>
                 </button>
                 {!selectedDistrict.coordinator && (
                   <button
                     type="button"
                     onClick={() => onNavigateSection('regional_coordinators')}
-                    className="w-full min-h-[40px] px-3 py-2 rounded-xl bg-amber-500/15 text-amber-500 text-xs font-bold cursor-pointer"
+                    className="w-full min-h-[44px] px-3 py-2 rounded-xl bg-amber-500/15 border border-amber-500/30 text-amber-300 text-xs font-bold cursor-pointer"
                   >
                     Ushbu tumanga koordinator tayinlash
                   </button>

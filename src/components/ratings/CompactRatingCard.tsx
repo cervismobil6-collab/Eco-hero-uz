@@ -83,20 +83,20 @@ export const CompactRatingCard: React.FC<CompactRatingCardProps> = ({
     }
     if (rank === 2) {
       return (
-        <span className="w-7 h-7 rounded-xl bg-gradient-to-br from-slate-100 to-slate-300 text-[#040D0A] font-mono font-black text-xs flex items-center justify-center shadow-sm shrink-0">
+        <span className="w-7 h-7 rounded-xl bg-gradient-to-br from-emerald-100 to-teal-300 text-[#03150D] font-mono tabular-nums font-black text-xs flex items-center justify-center shadow-sm shrink-0">
           2
         </span>
       );
     }
     if (rank === 3) {
       return (
-        <span className="w-7 h-7 rounded-xl bg-gradient-to-br from-amber-600 to-orange-700 text-white font-mono font-black text-xs flex items-center justify-center shadow-sm shrink-0">
+        <span className="w-7 h-7 rounded-xl bg-gradient-to-br from-amber-600 to-orange-700 text-white font-mono tabular-nums font-black text-xs flex items-center justify-center shadow-sm shrink-0">
           3
         </span>
       );
     }
     return (
-      <span className="w-7 h-7 rounded-xl bg-[#0B261C] border border-emerald-500/25 text-emerald-300 font-mono font-bold text-xs flex items-center justify-center shrink-0">
+      <span className="w-7 h-7 rounded-xl eco-glass-subtle text-emerald-200 font-mono tabular-nums font-bold text-xs flex items-center justify-center shrink-0">
         {rank}
       </span>
     );
@@ -109,10 +109,10 @@ export const CompactRatingCard: React.FC<CompactRatingCardProps> = ({
         key={`${entry.id}_${entry.rank}`}
         className={`p-2.5 sm:p-3 rounded-2xl border transition-colors ${
           entry.isMe
-            ? 'bg-[#0A2E20] border-[#00F5A0]/70 shadow-[0_0_18px_rgba(0,245,160,0.12)]'
+            ? 'bg-[#0A2E20]/85 border-[#00F5A0]/70 shadow-[0_0_18px_rgba(0,245,160,0.12)]'
             : entry.rank <= 3
-            ? 'bg-[#040D0A]/90 border-emerald-500/25'
-            : 'bg-[#040D0A]/65 border-emerald-500/15'
+            ? 'eco-glass-subtle border-emerald-500/30'
+            : 'eco-glass-subtle'
         }`}
       >
         <div className="flex items-center justify-between gap-2.5">
@@ -129,7 +129,7 @@ export const CompactRatingCard: React.FC<CompactRatingCardProps> = ({
                   </span>
                 )}
               </div>
-              <div className="text-[11px] text-emerald-100/60 truncate">
+              <div className="text-[11px] text-emerald-100/75 truncate">
                 {entry.subtitle || 'EcoHero'}
                 {typeof entry.activitiesCount === 'number' && ` · ${entry.activitiesCount} faollik`}
               </div>
@@ -151,7 +151,7 @@ export const CompactRatingCard: React.FC<CompactRatingCardProps> = ({
               <button
                 type="button"
                 onClick={() => onActionClick(entry)}
-                className="px-2 py-1 rounded-lg bg-emerald-500/15 border border-emerald-400/35 text-[#00F5A0] text-[10px] font-bold hover:bg-[#00F5A0] hover:text-[#040D0A] cursor-pointer"
+                className="min-h-[36px] px-2.5 py-1 rounded-lg bg-emerald-500/15 border border-emerald-400/35 text-[#00F5A0] text-[10px] font-bold hover:bg-[#00F5A0] hover:text-[#03150D] cursor-pointer"
               >
                 {actionLabel}
               </button>
@@ -176,7 +176,7 @@ export const CompactRatingCard: React.FC<CompactRatingCardProps> = ({
 
   return (
     <>
-      <section className="rounded-3xl bg-[#061812] border border-emerald-500/30 p-4 sm:p-5 text-white shadow-xl space-y-3.5 relative overflow-hidden">
+      <section className="rounded-3xl eco-glass-card p-4 sm:p-5 text-white space-y-3.5 relative overflow-hidden">
         <div className="pointer-events-none absolute -top-12 -right-12 w-36 h-36 rounded-full bg-[#00F5A0]/10 blur-2xl" />
 
         {/* Header */}
@@ -192,20 +192,20 @@ export const CompactRatingCard: React.FC<CompactRatingCardProps> = ({
               {title}
             </h3>
             {subtitle && (
-              <p className="text-[11px] text-emerald-100/65 leading-snug">{subtitle}</p>
+              <p className="text-[11px] text-emerald-100/75 leading-snug">{subtitle}</p>
             )}
           </div>
 
           {myEntry ? (
-            <div className="px-2.5 py-1.5 rounded-xl bg-[#040D0A] border border-[#00F5A0]/45 text-right shrink-0">
-              <div className="text-[9px] font-bold uppercase text-emerald-200/70">O&apos;rningiz</div>
+            <div className="px-2.5 py-1.5 rounded-xl eco-glass-subtle border-[#00F5A0]/45 text-right shrink-0">
+              <div className="text-[9px] font-bold uppercase text-emerald-100/75">O&apos;rningiz</div>
               <div className="text-sm font-black font-mono tabular-nums text-[#00F5A0]">
                 #{myEntry.rank}
               </div>
             </div>
           ) : (
-            <div className="px-2.5 py-1.5 rounded-xl bg-[#040D0A] border border-emerald-500/20 text-right shrink-0">
-              <div className="text-[9px] font-bold uppercase text-emerald-200/70">Jami</div>
+            <div className="px-2.5 py-1.5 rounded-xl eco-glass-subtle text-right shrink-0">
+              <div className="text-[9px] font-bold uppercase text-emerald-100/75">Jami</div>
               <div className="text-sm font-black font-mono tabular-nums text-white">
                 {(totalCount ?? entries.length).toLocaleString()}
               </div>
@@ -216,11 +216,11 @@ export const CompactRatingCard: React.FC<CompactRatingCardProps> = ({
         {/* Preview List */}
         <div className="space-y-2 relative z-10">
           {loading && entries.length === 0 ? (
-            <div className="py-8 text-center text-xs text-emerald-100/60 font-semibold">
+            <div className="py-8 text-center text-xs text-emerald-100/75 font-semibold">
               Reyting yuklanmoqda...
             </div>
           ) : previewItems.length === 0 ? (
-            <div className="py-6 text-center text-xs text-emerald-100/60 bg-[#040D0A]/60 rounded-2xl border border-emerald-500/15">
+            <div className="py-6 text-center text-xs text-emerald-100/75 eco-glass-subtle rounded-2xl">
               {emptyText}
             </div>
           ) : (
@@ -228,7 +228,7 @@ export const CompactRatingCard: React.FC<CompactRatingCardProps> = ({
               {previewItems.map(entry => renderRow(entry, true))}
               {showPinnedMyEntry && myEntry && (
                 <div className="pt-1 space-y-1.5">
-                  <div className="text-center text-[10px] font-mono tracking-[0.35em] text-emerald-400/70">
+                  <div className="text-center text-[10px] font-mono tracking-[0.35em] text-emerald-300/75">
                     ···
                   </div>
                   {renderRow(myEntry, true)}
@@ -243,7 +243,7 @@ export const CompactRatingCard: React.FC<CompactRatingCardProps> = ({
           <button
             type="button"
             onClick={() => setModalOpen(true)}
-            className="w-full min-h-[42px] px-4 py-2 rounded-xl bg-[#040D0A] hover:bg-[#0A2B1F] border border-[#00F5A0]/35 hover:border-[#00F5A0] text-[#00F5A0] text-xs font-black flex items-center justify-between transition-colors cursor-pointer relative z-10"
+            className="w-full min-h-[44px] px-4 py-2 rounded-xl eco-glass-subtle hover:border-[#00F5A0] text-[#00F5A0] text-xs font-black flex items-center justify-between transition-colors cursor-pointer relative z-10"
           >
             <span className="inline-flex items-center gap-1.5">
               <Medal className="w-3.5 h-3.5" />
@@ -262,9 +262,9 @@ export const CompactRatingCard: React.FC<CompactRatingCardProps> = ({
               initial={{ opacity: 0, scale: 0.96, y: 8 }}
               animate={{ opacity: 1, scale: 1, y: 0 }}
               exit={{ opacity: 0, scale: 0.96, y: 8 }}
-              className="w-full max-w-2xl rounded-3xl bg-[#061812] border border-[#00F5A0]/35 text-white shadow-2xl overflow-hidden flex flex-col max-h-[88vh]"
+              className="w-full max-w-2xl rounded-3xl eco-glass-panel border-[#00F5A0]/35 text-white overflow-hidden flex flex-col max-h-[88vh]"
             >
-              <div className="p-4 sm:p-5 border-b border-emerald-500/20 flex items-center justify-between gap-3 bg-[#040D0A]">
+              <div className="p-4 sm:p-5 border-b border-emerald-500/20 flex items-center justify-between gap-3">
                 <div className="min-w-0">
                   <div className="flex items-center gap-1.5 text-[10px] font-black uppercase tracking-wider text-[#00F5A0]">
                     <Award className="w-3.5 h-3.5" />
@@ -277,28 +277,29 @@ export const CompactRatingCard: React.FC<CompactRatingCardProps> = ({
                 <button
                   type="button"
                   onClick={() => setModalOpen(false)}
-                  className="w-9 h-9 rounded-xl bg-[#09241B] border border-emerald-500/25 text-emerald-200 hover:text-white flex items-center justify-center cursor-pointer shrink-0"
+                  className="min-w-[44px] min-h-[44px] rounded-xl eco-glass-subtle text-emerald-100/80 hover:text-white flex items-center justify-center cursor-pointer shrink-0"
+                  aria-label="Yopish"
                 >
                   <X className="w-4 h-4" />
                 </button>
               </div>
 
-              <div className="p-3 sm:p-4 border-b border-emerald-500/15 bg-[#05140E]">
+              <div className="p-3 sm:p-4 border-b border-emerald-500/15">
                 <div className="relative">
-                  <Search className="w-4 h-4 text-emerald-400/70 absolute left-3 top-1/2 -translate-y-1/2" />
+                  <Search className="w-4 h-4 text-emerald-300/75 absolute left-3 top-1/2 -translate-y-1/2" />
                   <input
                     type="text"
                     value={searchQuery}
                     onChange={e => setSearchQuery(e.target.value)}
                     placeholder="Ism, maktab yoki hudud bo'yicha qidirish..."
-                    className="w-full pl-9 pr-3 py-2.5 min-h-[42px] rounded-xl bg-[#040D0A] border border-emerald-500/25 text-xs text-white placeholder:text-emerald-100/40 focus:outline-none focus:border-[#00F5A0]"
+                    className="w-full pl-9 pr-3 py-2.5 min-h-[44px] rounded-xl eco-glass-input text-xs focus:outline-none focus:border-[#00F5A0]"
                   />
                 </div>
               </div>
 
               <div className="flex-1 overflow-y-auto p-3 sm:p-4 space-y-2">
                 {filteredModalItems.length === 0 ? (
-                  <div className="py-10 text-center text-xs text-emerald-100/60">
+                  <div className="py-10 text-center text-xs text-emerald-100/75">
                     Qidiruv bo&apos;yicha natija topilmadi
                   </div>
                 ) : (
@@ -306,14 +307,14 @@ export const CompactRatingCard: React.FC<CompactRatingCardProps> = ({
                 )}
               </div>
 
-              <div className="p-3 sm:p-4 border-t border-emerald-500/20 bg-[#040D0A] flex items-center justify-between gap-2 text-xs">
-                <span className="text-emerald-100/70 font-mono tabular-nums">
+              <div className="p-3 sm:p-4 border-t border-emerald-500/20 flex items-center justify-between gap-2 text-xs">
+                <span className="text-emerald-100/75 font-mono tabular-nums">
                   Ko&apos;rsatilmoqda: {filteredModalItems.length} / {entries.length}
                 </span>
                 <button
                   type="button"
                   onClick={() => setModalOpen(false)}
-                  className="px-4 py-2 min-h-[38px] rounded-xl bg-gradient-to-r from-[#00F5A0] to-[#10B981] text-[#040D0A] font-black cursor-pointer"
+                  className="px-4 py-2 min-h-[44px] rounded-xl eco-btn-neon cursor-pointer"
                 >
                   Yopish
                 </button>

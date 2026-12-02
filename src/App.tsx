@@ -33,10 +33,8 @@ const VoucherPublicPage = lazy(() => import('./pages/VoucherPublicPage').then(m 
 import { GlobalErrorBoundary } from './components/common/GlobalErrorBoundary';
 import { OfflineSyncBanner } from './components/common/OfflineSyncBanner';
 import { DailyStreakModal } from './components/common/DailyStreakModal';
-import { NationalPatternBg } from './components/common/NationalPatternBg';
+import { EcoGlobalBackdrop } from './components/common/EcoGlobalBackdrop';
 import { CheckCircle2, AlertTriangle, X, Loader2, Sparkles, WifiOff, RotateCw } from 'lucide-react';
-import ecoHomeBgPortrait from './assets/images/eco_home_bg_portrait_1796203405411.jpg';
-import ecoHomeBgLandscape from './assets/images/eco_home_bg_landscape_1796203405636.jpg';
 
 function getVoucherCodeFromLocation(): string | null {
   try {
@@ -51,41 +49,41 @@ function getVoucherCodeFromLocation(): string | null {
   return null;
 }
 
-// Ultra-Smooth Forest-Obsidian Shimmer Skeleton
+// Ultra-Smooth Dark Emerald Glass Shimmer Skeleton
 const PageSkeletonLoader: React.FC = () => {
   return (
     <div className="max-w-7xl mx-auto px-4 py-8 space-y-6">
-      <div className="h-36 rounded-3xl eco-surface p-6 flex items-center justify-between">
+      <div className="h-36 rounded-3xl eco-glass-card p-6 flex items-center justify-between">
         <div className="space-y-3 w-2/3">
           <div className="h-3.5 w-36 eco-skeleton rounded-full" />
           <div className="h-8 w-64 eco-skeleton rounded-2xl" />
           <div className="h-3 w-48 eco-skeleton rounded-full" />
         </div>
-        <div className="w-12 h-12 rounded-2xl bg-emerald-500/10 border border-emerald-500/20 flex items-center justify-center">
-          <Loader2 className="w-6 h-6 text-emerald-400 animate-spin" />
+        <div className="w-12 h-12 rounded-2xl bg-emerald-500/15 border border-emerald-400/25 flex items-center justify-center">
+          <Loader2 className="w-6 h-6 text-[#00F5A0] animate-spin" />
         </div>
       </div>
 
       <div className="grid grid-cols-1 md:grid-cols-3 gap-5">
-        <div className="h-44 rounded-3xl eco-surface p-5 space-y-3">
+        <div className="h-44 rounded-3xl eco-glass-card p-5 space-y-3">
           <div className="h-5 w-1/3 eco-skeleton rounded-xl" />
           <div className="h-10 w-1/2 eco-skeleton rounded-2xl" />
           <div className="h-3 w-3/4 eco-skeleton rounded-full" />
         </div>
-        <div className="h-44 rounded-3xl eco-surface p-5 space-y-3">
+        <div className="h-44 rounded-3xl eco-glass-card p-5 space-y-3">
           <div className="h-5 w-1/3 eco-skeleton rounded-xl" />
           <div className="h-10 w-1/2 eco-skeleton rounded-2xl" />
           <div className="h-3 w-3/4 eco-skeleton rounded-full" />
         </div>
-        <div className="h-44 rounded-3xl eco-surface p-5 space-y-3">
+        <div className="h-44 rounded-3xl eco-glass-card p-5 space-y-3">
           <div className="h-5 w-1/3 eco-skeleton rounded-xl" />
           <div className="h-10 w-1/2 eco-skeleton rounded-2xl" />
           <div className="h-3 w-3/4 eco-skeleton rounded-full" />
         </div>
       </div>
 
-      <div className="h-72 rounded-3xl eco-surface p-8 flex flex-col items-center justify-center text-center space-y-3">
-        <div className="w-12 h-12 rounded-2xl bg-emerald-500/15 border border-emerald-500/25 flex items-center justify-center text-emerald-400">
+      <div className="h-72 rounded-3xl eco-glass-card p-8 flex flex-col items-center justify-center text-center space-y-3">
+        <div className="w-12 h-12 rounded-2xl bg-emerald-500/15 border border-emerald-400/25 flex items-center justify-center text-[#00F5A0]">
           <Sparkles className="w-6 h-6" />
         </div>
         <div className="h-4 w-44 eco-skeleton rounded-full" />
@@ -314,54 +312,38 @@ const AppContent: React.FC = () => {
 
   if (publicVoucherCode) {
     return (
-      <Suspense fallback={<PageSkeletonLoader />}>
-        <VoucherPublicPage
-          voucherCode={publicVoucherCode}
-          onGoHome={() => exitPublicVoucherView('home')}
-          onGoShop={() => exitPublicVoucherView('shop')}
+      <div className="min-h-screen w-full relative isolate bg-[#02120C] text-white">
+        <EcoGlobalBackdrop
+          pattern={siteSettings.theme?.nationalPattern || 'atlas'}
+          patternOpacity={siteSettings.theme?.patternOpacity ?? 0.032}
         />
-      </Suspense>
+        <div className="relative z-10">
+          <Suspense fallback={<PageSkeletonLoader />}>
+            <VoucherPublicPage
+              voucherCode={publicVoucherCode}
+              onGoHome={() => exitPublicVoucherView('home')}
+              onGoShop={() => exitPublicVoucherView('shop')}
+            />
+          </Suspense>
+        </div>
+      </div>
     );
   }
 
-  const isHomeView = activeTab === 'home';
+  const isMapTab = ['map', 'recycle'].includes(activeTab);
 
   return (
     <div
-      className={`min-h-screen w-full max-w-full overflow-x-clip relative isolate flex flex-col transition-colors selection:bg-emerald-500/20 ${
-        isHomeView
-          ? 'bg-[#03140D] text-white'
+      className={`min-h-screen w-full max-w-full overflow-x-clip relative isolate flex flex-col transition-colors selection:bg-emerald-400/25 ${
+        !isMapTab
+          ? 'bg-[#02120C] text-white'
           : 'bg-[var(--eco-void)] text-[var(--eco-text)]'
       }`}
     >
-      {isHomeView ? (
-        <div
-          aria-hidden="true"
-          className="fixed inset-0 z-0 pointer-events-none select-none overflow-hidden bg-[#03140D]"
-          style={{ transform: 'translateZ(0)' }}
-        >
-          <picture className="block w-full h-full">
-            <source
-              media="(orientation: landscape) and (min-width: 768px)"
-              srcSet={ecoHomeBgLandscape}
-            />
-            <img
-              src={ecoHomeBgPortrait}
-              alt=""
-              decoding="async"
-              fetchPriority="high"
-              className="w-full h-full object-cover object-center"
-            />
-          </picture>
-          {/* 65-75% dark emerald overlay for strong readability while preserving rich forest & Earth depth */}
-          <div className="absolute inset-0 bg-gradient-to-b from-[#02160D]/72 via-[#041C12]/66 to-[#02120B]/76" />
-          <div className="absolute inset-0 bg-[radial-gradient(circle_at_50%_18%,rgba(16,185,129,0.10),transparent_58%)]" />
-        </div>
-      ) : (
-        <NationalPatternBg
+      {!isMapTab && (
+        <EcoGlobalBackdrop
           pattern={siteSettings.theme?.nationalPattern || 'atlas'}
-          opacity={siteSettings.theme?.patternOpacity ?? 0.045}
-          className="fixed inset-0 -z-10"
+          patternOpacity={siteSettings.theme?.patternOpacity ?? 0.032}
         />
       )}
       {gmpQuotaExceeded && (

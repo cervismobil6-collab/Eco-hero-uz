@@ -708,26 +708,26 @@ export const EcoAiPage: React.FC = () => {
   ];
 
   return (
-    <div className="h-[calc(100dvh-4rem)] sm:h-[calc(100dvh-4.5rem)] w-full flex overflow-hidden bg-[#f2f7f4] dark:bg-[#040D0A] text-slate-900 dark:text-slate-100 relative">
+    <div className="h-[calc(100dvh-4rem)] sm:h-[calc(100dvh-4.5rem)] w-full flex overflow-hidden bg-transparent text-white relative">
       {/* Mobile Sidebar Backdrop */}
       {sidebarOpen && (
         <div
           onClick={() => setSidebarOpen(false)}
-          className="fixed inset-0 bg-black/60 z-40 lg:hidden"
+          className="fixed inset-0 bg-black/65 backdrop-blur-xs z-40 lg:hidden"
         />
       )}
 
       {/* Left Sidebar (Desktop static, Mobile drawer) */}
       <aside
-        className={`fixed lg:static inset-y-0 left-0 z-50 w-72 shrink-0 bg-white dark:bg-[#061812] border-r border-slate-200 dark:border-emerald-500/20 flex flex-col transition-transform duration-200 ease-out ${
+        className={`fixed lg:static inset-y-0 left-0 z-50 w-72 shrink-0 bg-[#041911]/88 backdrop-blur-2xl border-r border-emerald-400/22 flex flex-col transition-transform duration-200 ease-out ${
           sidebarOpen ? 'translate-x-0' : '-translate-x-full lg:translate-x-0'
         }`}
       >
-        <div className="p-3 border-b border-slate-200 dark:border-emerald-500/20 flex items-center justify-between gap-2">
+        <div className="p-3 border-b border-emerald-400/20 flex items-center justify-between gap-2">
           <button
             type="button"
             onClick={handleNewChat}
-            className="flex-1 h-11 px-3.5 rounded-xl bg-gradient-to-r from-[#00F5A0] to-[#10B981] hover:brightness-105 text-[#04110B] text-xs font-black uppercase tracking-wider border-b-[3px] border-emerald-700 active:translate-y-[1px] flex items-center justify-center gap-2 transition-all cursor-pointer whitespace-nowrap"
+            className="flex-1 h-11 px-3.5 rounded-xl eco-btn-neon text-xs uppercase tracking-wider flex items-center justify-center gap-2 cursor-pointer whitespace-nowrap"
           >
             <Plus className="w-4 h-4 shrink-0" />
             <span>Yangi suhbat</span>
@@ -735,7 +735,7 @@ export const EcoAiPage: React.FC = () => {
           <button
             type="button"
             onClick={() => setSidebarOpen(false)}
-            className="lg:hidden min-h-[44px] min-w-[44px] flex items-center justify-center rounded-xl text-slate-500 hover:bg-slate-100 dark:hover:bg-[#040D0A] cursor-pointer"
+            className="lg:hidden min-h-[44px] min-w-[44px] flex items-center justify-center rounded-xl text-emerald-200/80 hover:bg-emerald-400/12 cursor-pointer"
             aria-label="Yon panelni yopish"
           >
             <X className="w-5 h-5" />
@@ -743,8 +743,8 @@ export const EcoAiPage: React.FC = () => {
         </div>
 
         {/* Workspace Modes inside Sidebar */}
-        <div className="p-3 border-b border-slate-200 dark:border-emerald-500/20 space-y-1">
-          <div className="px-2 pb-1 text-[10px] font-black uppercase tracking-wider text-slate-500 dark:text-slate-400">
+        <div className="p-3 border-b border-emerald-400/20 space-y-1">
+          <div className="px-2 pb-1 text-[10px] font-black uppercase tracking-wider text-emerald-200/60">
             Bo‘limlar
           </div>
           {modeTabs.map((t) => (
@@ -757,8 +757,8 @@ export const EcoAiPage: React.FC = () => {
               }}
               className={`w-full min-h-[42px] px-3 rounded-xl text-left text-xs font-bold flex items-center gap-2.5 transition-colors cursor-pointer whitespace-nowrap ${
                 mode === t.id
-                  ? 'bg-emerald-500/15 border border-emerald-500/30 text-emerald-700 dark:text-[#00F5A0] font-black'
-                  : 'text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-[#040D0A]'
+                  ? 'bg-emerald-400/16 border border-emerald-400/32 text-[#00F5A0] font-black shadow-sm'
+                  : 'text-emerald-100/80 hover:bg-emerald-400/10'
               }`}
             >
               {t.id === 'chat' && <MessageSquare className="w-4 h-4 shrink-0" />}
@@ -772,7 +772,7 @@ export const EcoAiPage: React.FC = () => {
 
         {/* Chat History List */}
         <div className="flex-1 overflow-y-auto p-3 space-y-1">
-          <div className="px-2 pb-1 text-[10px] font-black uppercase tracking-wider text-slate-500 dark:text-slate-400">
+          <div className="px-2 pb-1 text-[10px] font-black uppercase tracking-wider text-emerald-200/60">
             Suhbatlar tarixi
           </div>
           {sessions.map((sess) => {
@@ -787,15 +787,15 @@ export const EcoAiPage: React.FC = () => {
                 }}
                 className={`group flex items-center justify-between gap-2 px-3 min-h-[42px] rounded-xl text-xs cursor-pointer transition-colors ${
                   isSelected
-                    ? 'bg-slate-50 dark:bg-[#040D0A] text-slate-900 dark:text-white border border-slate-200 dark:border-emerald-500/30 font-bold'
-                    : 'text-slate-600 dark:text-slate-400 hover:bg-slate-100 dark:hover:bg-[#040D0A]/60'
+                    ? 'bg-[#062418]/90 text-white border border-emerald-400/30 font-bold'
+                    : 'text-emerald-100/70 hover:bg-emerald-400/10 hover:text-white'
                 }`}
               >
                 <span className="truncate flex-1">{sess.title}</span>
                 <button
                   type="button"
                   onClick={(e) => handleDeleteSession(sess.id, e)}
-                  className="opacity-70 lg:opacity-0 lg:group-hover:opacity-100 p-1.5 rounded-lg hover:bg-rose-500/15 hover:text-rose-500 transition-opacity cursor-pointer"
+                  className="opacity-70 lg:opacity-0 lg:group-hover:opacity-100 p-1.5 rounded-lg hover:bg-rose-500/18 hover:text-rose-400 transition-opacity cursor-pointer"
                   aria-label="Suhbatni o'chirish"
                 >
                   <Trash2 className="w-3.5 h-3.5" />
@@ -827,20 +827,20 @@ export const EcoAiPage: React.FC = () => {
       >
         {/* Drag-and-drop overlay */}
         {isDragging && (
-          <div className="absolute inset-0 z-40 bg-emerald-600/10 backdrop-blur-sm border-2 border-dashed border-emerald-500 m-3 rounded-2xl flex items-center justify-center pointer-events-none">
-            <div className="bg-white dark:bg-[#061812] px-6 py-4 rounded-2xl border border-emerald-500/40 text-sm font-bold text-emerald-700 dark:text-[#00F5A0] shadow-lg">
+          <div className="absolute inset-0 z-40 bg-[#00F5A0]/10 backdrop-blur-sm border-2 border-dashed border-[#00F5A0] m-3 rounded-2xl flex items-center justify-center pointer-events-none">
+            <div className="eco-glass-panel px-6 py-4 rounded-2xl text-sm font-bold text-[#00F5A0] shadow-lg">
               Rasm, PDF yoki hujjatni shu yerga tashlang
             </div>
           </div>
         )}
 
         {/* Compact Top Workspace Header */}
-        <header className="h-14 shrink-0 px-3 sm:px-6 border-b border-slate-200 dark:border-emerald-500/20 flex items-center justify-between gap-3 bg-white dark:bg-[#061812]">
+        <header className="h-14 shrink-0 px-3 sm:px-6 border-b border-emerald-400/20 flex items-center justify-between gap-3 bg-[#041B12]/72 backdrop-blur-xl">
           <div className="flex items-center gap-2 min-w-0">
             <button
               type="button"
               onClick={() => setGlobalTab('home')}
-              className="xl:hidden min-h-[40px] min-w-[40px] flex items-center justify-center rounded-xl text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-[#040D0A] cursor-pointer"
+              className="xl:hidden min-h-[40px] min-w-[40px] flex items-center justify-center rounded-xl text-emerald-100/85 hover:bg-emerald-400/12 cursor-pointer"
               aria-label="Bosh sahifaga qaytish"
             >
               <ArrowLeft className="w-5 h-5" />
@@ -848,7 +848,7 @@ export const EcoAiPage: React.FC = () => {
             <button
               type="button"
               onClick={() => setSidebarOpen(true)}
-              className="lg:hidden min-h-[40px] min-w-[40px] flex items-center justify-center rounded-xl text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-[#040D0A] cursor-pointer"
+              className="lg:hidden min-h-[40px] min-w-[40px] flex items-center justify-center rounded-xl text-emerald-100/85 hover:bg-emerald-400/12 cursor-pointer"
               aria-label="Suhbatlar tarixini ochish"
             >
               <Menu className="w-5 h-5" />
@@ -857,19 +857,19 @@ export const EcoAiPage: React.FC = () => {
               <img
                 src={duoEcoMascotImg}
                 alt="EcoHero AI"
-                className="w-8 h-8 rounded-xl object-cover border border-emerald-500/30 shrink-0"
+                className="w-8 h-8 rounded-xl object-cover border border-emerald-400/35 shrink-0"
               />
-              <span className="font-black text-sm sm:text-base text-slate-900 dark:text-white whitespace-nowrap">
+              <span className="font-display font-black text-sm sm:text-base text-white whitespace-nowrap">
                 EcoHero AI
               </span>
-              <span className="hidden sm:inline text-xs font-medium text-emerald-600 dark:text-emerald-400 whitespace-nowrap">
+              <span className="hidden sm:inline text-xs font-semibold text-[#00F5A0] whitespace-nowrap">
                 · Universal yordamchi
               </span>
             </div>
           </div>
 
           <div className="flex items-center gap-1.5 shrink-0">
-            <div className="hidden md:flex items-center gap-1 p-1 bg-slate-100 dark:bg-[#040D0A] rounded-xl border border-slate-200 dark:border-emerald-500/20">
+            <div className="hidden md:flex items-center gap-1 p-1 bg-[#03140D]/80 rounded-xl border border-emerald-400/22">
               {modeTabs.map((t) => (
                 <button
                   key={t.id}
@@ -877,8 +877,8 @@ export const EcoAiPage: React.FC = () => {
                   onClick={() => setMode(t.id)}
                   className={`px-3 py-1.5 rounded-lg text-xs font-bold transition-colors whitespace-nowrap shrink-0 cursor-pointer ${
                     mode === t.id
-                      ? 'bg-white dark:bg-[#061812] text-emerald-700 dark:text-[#00F5A0] border border-emerald-500/25 shadow-xs'
-                      : 'text-slate-600 dark:text-slate-400 hover:text-slate-900 dark:hover:text-white'
+                      ? 'bg-gradient-to-r from-[#00F5A0] to-emerald-500 text-[#03150D] shadow-xs font-black'
+                      : 'text-emerald-100/75 hover:text-white'
                   }`}
                 >
                   {t.label}
@@ -890,9 +890,9 @@ export const EcoAiPage: React.FC = () => {
               <button
                 type="button"
                 onClick={handleNewChat}
-                className="min-h-[40px] px-3 rounded-xl border border-slate-200 dark:border-emerald-500/20 hover:bg-slate-100 dark:hover:bg-[#040D0A] text-xs font-bold text-slate-700 dark:text-slate-200 flex items-center gap-1.5 whitespace-nowrap shrink-0 cursor-pointer"
+                className="min-h-[40px] px-3 rounded-xl bg-[#052116]/80 border border-emerald-400/25 hover:border-emerald-300/50 text-xs font-bold text-white flex items-center gap-1.5 whitespace-nowrap shrink-0 cursor-pointer"
               >
-                <Plus className="w-4 h-4 text-emerald-500" />
+                <Plus className="w-4 h-4 text-[#00F5A0]" />
                 <span className="hidden sm:inline">Yangi</span>
               </button>
             )}
@@ -906,20 +906,20 @@ export const EcoAiPage: React.FC = () => {
               <div className="max-w-3xl mx-auto w-full">
                 {(!activeSession || activeSession.messages.length === 0) ? (
                   <div className="py-6 sm:py-10 flex flex-col items-center text-center space-y-5">
-                    <div className="relative overflow-hidden w-full rounded-3xl bg-gradient-to-br from-[#072419] via-[#051811] to-[#040D0A] border border-emerald-500/30 p-5 sm:p-6 text-white shadow-lg flex flex-col sm:flex-row items-center gap-4 text-center sm:text-left">
+                    <div className="relative overflow-hidden w-full rounded-3xl eco-glass-card p-5 sm:p-6 text-white shadow-lg flex flex-col sm:flex-row items-center gap-4 text-center sm:text-left">
                       <img
                         src={duoEcoMascotImg}
                         alt="EcoHero AI Mascot"
-                        className="w-16 h-16 rounded-2xl object-cover border-2 border-[#00F5A0]/40 shrink-0"
+                        className="w-16 h-16 rounded-2xl object-cover border-2 border-[#00F5A0]/50 shrink-0 shadow-[0_0_18px_rgba(0,245,160,0.22)]"
                       />
                       <div className="space-y-1">
                         <div className="text-[10px] font-black uppercase tracking-wider text-[#00F5A0]">
                           Shaxsiy Eko-Yordamchi
                         </div>
-                        <h1 className="text-xl sm:text-2xl font-black tracking-tight text-white text-balance">
+                        <h1 className="font-display text-xl sm:text-2xl font-black tracking-tight text-white text-balance">
                           Salom, {firstName}! Qanday yordam bera olaman?
                         </h1>
-                        <p className="text-xs sm:text-sm text-emerald-100/75 leading-relaxed">
+                        <p className="text-xs sm:text-sm text-emerald-100/80 leading-relaxed">
                           Savol bering, darslar yoki dasturlash bo‘yicha so‘rang, rasm, PDF yoxud Word hujjat yuklab aniq tahlil oling.
                         </p>
                       </div>
@@ -931,12 +931,12 @@ export const EcoAiPage: React.FC = () => {
                           key={item.title}
                           type="button"
                           onClick={() => handleSendMessage(item.prompt)}
-                          className="p-4 rounded-2xl border border-slate-200 dark:border-emerald-500/20 bg-white dark:bg-[#061812] hover:border-emerald-500/50 transition-colors cursor-pointer space-y-1 shadow-xs"
+                          className="p-4 rounded-2xl eco-glass-card hover:border-[#00F5A0]/50 transition-all cursor-pointer space-y-1.5"
                         >
-                          <div className="text-xs font-black text-emerald-600 dark:text-[#00F5A0]">
+                          <div className="text-xs font-black text-[#00F5A0]">
                             {item.title}
                           </div>
-                          <div className="text-xs sm:text-sm text-slate-700 dark:text-slate-300 line-clamp-2 leading-snug">
+                          <div className="text-xs sm:text-sm text-emerald-100/85 line-clamp-2 leading-snug">
                             {item.prompt}
                           </div>
                         </button>
@@ -944,7 +944,7 @@ export const EcoAiPage: React.FC = () => {
                     </div>
                   </div>
                 ) : (
-                  <div className="space-y-6 pb-4">
+                  <div className="space-y-5 pb-4">
                     {activeSession.messages.map((msg, idx) => {
                       const isUser = msg.role === 'user';
                       const isLastModel =
@@ -962,7 +962,7 @@ export const EcoAiPage: React.FC = () => {
                                         key={att.id}
                                         type="button"
                                         onClick={() => setLightboxImage(att.previewUrl || null)}
-                                        className="rounded-xl overflow-hidden border border-slate-200 dark:border-slate-800 max-w-[200px] cursor-pointer"
+                                        className="rounded-xl overflow-hidden border border-emerald-400/35 max-w-[200px] cursor-pointer shadow-md"
                                       >
                                         <img
                                           src={att.previewUrl}
@@ -973,13 +973,13 @@ export const EcoAiPage: React.FC = () => {
                                     ) : (
                                       <div
                                         key={att.id}
-                                        className="flex items-center gap-2 px-3 py-2 rounded-xl bg-slate-100 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 text-xs"
+                                        className="flex items-center gap-2 px-3 py-2 rounded-xl eco-glass-subtle text-xs text-white"
                                       >
                                         {renderFileIcon(att.mimeType, att.name)}
                                         <span className="truncate max-w-[160px] font-medium">
                                           {att.name}
                                         </span>
-                                        <span className="text-slate-400 tabular-nums">
+                                        <span className="text-emerald-200/65 tabular-nums">
                                           {formatBytes(att.size)}
                                         </span>
                                       </div>
@@ -988,7 +988,7 @@ export const EcoAiPage: React.FC = () => {
                                 </div>
                               )}
                               {msg.text && (
-                                <div className="px-4 py-3 rounded-2xl rounded-tr-sm bg-slate-900 dark:bg-emerald-600 text-white text-[15px] leading-relaxed whitespace-pre-wrap break-words">
+                                <div className="px-4 py-3 rounded-2xl rounded-tr-sm bg-gradient-to-br from-[#00F5A0] to-emerald-500 text-[#03150D] font-medium text-[15px] leading-relaxed whitespace-pre-wrap break-words shadow-lg shadow-emerald-950/35">
                                   {msg.text}
                                 </div>
                               )}
@@ -998,19 +998,19 @@ export const EcoAiPage: React.FC = () => {
                       }
 
                       return (
-                        <div key={msg.id} className="flex items-start gap-3 sm:gap-4">
+                        <div key={msg.id} className="flex items-start gap-2.5 sm:gap-3.5">
                           <img
                             src={duoEcoMascotImg}
                             alt="AI"
-                            className="w-8 h-8 rounded-xl object-cover border border-emerald-500/30 shrink-0 mt-0.5"
+                            className="w-8 h-8 rounded-xl object-cover border border-emerald-400/35 shrink-0 mt-0.5 shadow-sm"
                           />
                           <div className="flex-1 min-w-0 space-y-2">
                             {msg.text ? (
                               <div
                                 className={
                                   msg.isError
-                                    ? 'p-3.5 rounded-xl bg-rose-500/10 border border-rose-500/30 text-rose-700 dark:text-rose-300 text-sm'
-                                    : ''
+                                    ? 'p-3.5 rounded-2xl bg-rose-500/15 border border-rose-400/35 text-rose-200 text-sm backdrop-blur-md'
+                                    : 'p-4 rounded-2xl rounded-tl-sm eco-glass-card'
                                 }
                               >
                                 {msg.isError ? (
@@ -1019,31 +1019,31 @@ export const EcoAiPage: React.FC = () => {
                                   <>
                                     <AiMarkdownContent content={msg.text} />
                                     {isStreaming && isLastModel && (
-                                      <span className="inline-block w-2 h-4 ml-1 align-middle bg-emerald-500 rounded-xs" />
+                                      <span className="inline-block w-2 h-4 ml-1 align-middle bg-[#00F5A0] rounded-xs" />
                                     )}
                                   </>
                                 )}
                               </div>
                             ) : (
-                              <div className="flex items-center gap-2.5 text-xs text-slate-500 dark:text-slate-400 py-1.5">
+                              <div className="inline-flex items-center gap-2.5 px-4 py-2.5 rounded-2xl eco-glass-subtle text-xs text-emerald-100/80">
                                 <span className="inline-flex items-center gap-1">
-                                  <span className="w-1.5 h-1.5 rounded-full bg-emerald-500 animate-bounce [animation-delay:0ms]" />
-                                  <span className="w-1.5 h-1.5 rounded-full bg-emerald-500 animate-bounce [animation-delay:150ms]" />
-                                  <span className="w-1.5 h-1.5 rounded-full bg-emerald-500 animate-bounce [animation-delay:300ms]" />
+                                  <span className="w-1.5 h-1.5 rounded-full bg-[#00F5A0] animate-bounce [animation-delay:0ms]" />
+                                  <span className="w-1.5 h-1.5 rounded-full bg-[#00F5A0] animate-bounce [animation-delay:150ms]" />
+                                  <span className="w-1.5 h-1.5 rounded-full bg-[#00F5A0] animate-bounce [animation-delay:300ms]" />
                                 </span>
                                 <span>Fikrlamoqda...</span>
                               </div>
                             )}
 
                             {msg.text && !(isStreaming && isLastModel) && (
-                              <div className="flex items-center gap-2 pt-1">
+                              <div className="flex items-center gap-2 pt-0.5">
                                 <button
                                   type="button"
                                   onClick={() => handleCopyMessage(msg.id, msg.text)}
-                                  className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-lg text-xs text-slate-500 dark:text-slate-400 hover:bg-slate-100 dark:hover:bg-slate-800 hover:text-slate-900 dark:hover:text-white transition-colors cursor-pointer"
+                                  className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-lg text-xs text-emerald-200/75 hover:bg-emerald-400/15 hover:text-white transition-colors cursor-pointer"
                                 >
                                   {copiedMsgId === msg.id ? (
-                                    <Check className="w-3.5 h-3.5 text-emerald-500" />
+                                    <Check className="w-3.5 h-3.5 text-[#00F5A0]" />
                                   ) : (
                                     <Copy className="w-3.5 h-3.5" />
                                   )}
@@ -1053,7 +1053,7 @@ export const EcoAiPage: React.FC = () => {
                                   <button
                                     type="button"
                                     onClick={handleRegenerateLast}
-                                    className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-lg text-xs text-slate-500 dark:text-slate-400 hover:bg-slate-100 dark:hover:bg-slate-800 hover:text-slate-900 dark:hover:text-white transition-colors cursor-pointer"
+                                    className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-lg text-xs text-emerald-200/75 hover:bg-emerald-400/15 hover:text-white transition-colors cursor-pointer"
                                   >
                                     <RotateCcw className="w-3.5 h-3.5" />
                                     <span>Qayta javob</span>
@@ -1072,10 +1072,10 @@ export const EcoAiPage: React.FC = () => {
             </div>
 
             {/* Bottom Composer Dock */}
-            <div className="shrink-0 border-t border-slate-200 dark:border-emerald-500/20 bg-white dark:bg-[#061812] px-3 sm:px-6 pt-2.5 sm:pt-3 pb-[calc(4.75rem+env(safe-area-inset-bottom))] xl:pb-3">
+            <div className="shrink-0 border-t border-emerald-400/20 bg-[#041911]/78 backdrop-blur-xl px-3 sm:px-6 pt-2.5 sm:pt-3 pb-[calc(4.75rem+env(safe-area-inset-bottom))] xl:pb-3">
               <div className="max-w-3xl mx-auto w-full space-y-2">
                 {attachmentError && (
-                  <div className="px-3 py-2 rounded-xl bg-rose-500/10 border border-rose-500/25 text-rose-600 dark:text-rose-300 text-xs flex items-center justify-between gap-2">
+                  <div className="px-3 py-2 rounded-xl bg-rose-500/15 border border-rose-400/35 text-rose-200 text-xs flex items-center justify-between gap-2">
                     <span>{attachmentError}</span>
                     <button
                       type="button"
@@ -1092,7 +1092,7 @@ export const EcoAiPage: React.FC = () => {
                     {pendingAttachments.map((att) => (
                       <div
                         key={att.id}
-                        className="flex items-center gap-2 pl-2 pr-1.5 py-1.5 rounded-xl bg-slate-100 dark:bg-[#040D0A] border border-slate-200 dark:border-emerald-500/20 text-xs"
+                        className="flex items-center gap-2 pl-2 pr-1.5 py-1.5 rounded-xl bg-[#03140D]/85 border border-emerald-400/25 text-xs"
                       >
                         {att.previewUrl ? (
                           <img
@@ -1104,10 +1104,10 @@ export const EcoAiPage: React.FC = () => {
                           renderFileIcon(att.mimeType, att.name)
                         )}
                         <div className="min-w-0 max-w-[140px]">
-                          <div className="truncate font-medium text-slate-800 dark:text-slate-200">
+                          <div className="truncate font-medium text-white">
                             {att.name}
                           </div>
-                          <div className="text-[10px] text-slate-500 tabular-nums">
+                          <div className="text-[10px] text-emerald-200/60 tabular-nums">
                             {formatBytes(att.size)}
                           </div>
                         </div>
@@ -1116,7 +1116,7 @@ export const EcoAiPage: React.FC = () => {
                           onClick={() =>
                             setPendingAttachments((prev) => prev.filter((p) => p.id !== att.id))
                           }
-                          className="p-1 rounded-lg text-slate-400 hover:text-rose-500 hover:bg-slate-200/70 dark:hover:bg-[#061812] cursor-pointer"
+                          className="p-1 rounded-lg text-emerald-200/60 hover:text-rose-400 hover:bg-emerald-400/10 cursor-pointer"
                           aria-label="Faylni olib tashlash"
                         >
                           <X className="w-3.5 h-3.5" />
@@ -1159,13 +1159,13 @@ export const EcoAiPage: React.FC = () => {
                     e.preventDefault();
                     handleSendMessage();
                   }}
-                  className="flex items-end gap-1.5 sm:gap-2 p-2 rounded-2xl border border-slate-200 dark:border-emerald-500/20 bg-slate-50 dark:bg-[#040D0A] focus-within:border-emerald-500 transition-colors"
+                  className="flex items-end gap-1.5 sm:gap-2 p-2 rounded-2xl border border-emerald-400/26 bg-[#03140D]/82 focus-within:border-[#00F5A0]/60 transition-colors shadow-lg shadow-black/25"
                 >
                   <button
                     type="button"
                     onClick={() => fileInputRef.current?.click()}
                     title="PDF, Word, matn yoki kod fayl biriktirish"
-                    className="min-h-[44px] min-w-[44px] flex items-center justify-center rounded-xl text-slate-500 dark:text-slate-400 hover:bg-slate-200/70 dark:hover:bg-[#061812] hover:text-slate-900 dark:hover:text-white transition-colors cursor-pointer shrink-0"
+                    className="min-h-[44px] min-w-[44px] flex items-center justify-center rounded-xl text-emerald-200/75 hover:bg-emerald-400/12 hover:text-[#00F5A0] transition-colors cursor-pointer shrink-0"
                     aria-label="Fayl biriktirish"
                   >
                     <Paperclip className="w-5 h-5" />
@@ -1175,7 +1175,7 @@ export const EcoAiPage: React.FC = () => {
                     type="button"
                     onClick={() => imageInputRef.current?.click()}
                     title="Rasm yuklash"
-                    className="hidden sm:flex min-h-[44px] min-w-[44px] items-center justify-center rounded-xl text-slate-500 dark:text-slate-400 hover:bg-slate-200/70 dark:hover:bg-[#061812] hover:text-slate-900 dark:hover:text-white transition-colors cursor-pointer shrink-0"
+                    className="hidden sm:flex min-h-[44px] min-w-[44px] items-center justify-center rounded-xl text-emerald-200/75 hover:bg-emerald-400/12 hover:text-[#00F5A0] transition-colors cursor-pointer shrink-0"
                     aria-label="Rasm yuklash"
                   >
                     <ImagePlus className="w-5 h-5" />
@@ -1194,14 +1194,14 @@ export const EcoAiPage: React.FC = () => {
                       }
                     }}
                     placeholder="Istalgan savol yozing, rasm yoki PDF fayl yuklang..."
-                    className="flex-1 bg-transparent resize-none py-2.5 px-1 text-sm sm:text-[15px] text-slate-900 dark:text-white placeholder:text-slate-400 outline-none max-h-40 leading-relaxed"
+                    className="flex-1 bg-transparent resize-none py-2.5 px-1 text-sm sm:text-[15px] text-white placeholder:text-emerald-200/45 outline-none max-h-40 leading-relaxed"
                   />
 
                   {isStreaming ? (
                     <button
                       type="button"
                       onClick={handleStopStreaming}
-                      className="min-h-[44px] min-w-[44px] flex items-center justify-center rounded-xl bg-rose-600 hover:bg-rose-500 text-white border-b-[3px] border-rose-800 transition-colors cursor-pointer shrink-0"
+                      className="min-h-[44px] min-w-[44px] flex items-center justify-center rounded-xl bg-rose-600 hover:bg-rose-500 text-white transition-colors cursor-pointer shrink-0"
                       aria-label="To'xtatish"
                     >
                       <Square className="w-4 h-4 fill-current" />
@@ -1210,7 +1210,7 @@ export const EcoAiPage: React.FC = () => {
                     <button
                       type="submit"
                       disabled={!inputMessage.trim() && pendingAttachments.length === 0}
-                      className="min-h-[44px] min-w-[44px] flex items-center justify-center rounded-xl bg-gradient-to-r from-[#00F5A0] to-[#10B981] hover:brightness-105 disabled:bg-none disabled:bg-slate-300 dark:disabled:bg-[#061812] disabled:border-transparent disabled:text-slate-500 text-[#04110B] border-b-[3px] border-emerald-700 transition-all cursor-pointer shrink-0"
+                      className="min-h-[44px] min-w-[44px] flex items-center justify-center rounded-xl eco-btn-neon disabled:opacity-35 disabled:shadow-none cursor-pointer shrink-0"
                       aria-label="Yuborish"
                     >
                       <ArrowUp className="w-5 h-5" />
@@ -1218,7 +1218,7 @@ export const EcoAiPage: React.FC = () => {
                   )}
                 </form>
 
-                <div className="text-[11px] text-center text-slate-400">
+                <div className="text-[11px] text-center text-emerald-200/55">
                   Rasm, PDF, Word (.docx), jadval (CSV) va dastur kodlarini qo‘llab-quvvatlaydi
                 </div>
               </div>
@@ -1230,12 +1230,12 @@ export const EcoAiPage: React.FC = () => {
         {mode === 'scanner' && (
           <div className="flex-1 overflow-y-auto p-3 sm:p-6">
             <div className="max-w-5xl mx-auto grid grid-cols-1 lg:grid-cols-12 gap-5">
-              <div className="lg:col-span-6 bg-white dark:bg-[#061812] rounded-2xl p-5 border border-slate-200 dark:border-emerald-500/20 space-y-4">
+              <div className="lg:col-span-6 eco-glass-card rounded-2xl p-5 space-y-4">
                 <div className="space-y-1">
-                  <h2 className="text-lg font-black text-slate-900 dark:text-white">
+                  <h2 className="font-display text-lg font-black text-white">
                     Ekologik rasm tahlili
                   </h2>
-                  <p className="text-xs text-slate-500 dark:text-slate-400">
+                  <p className="text-xs text-emerald-100/75">
                     Hududdagi chiqindi, qurigan daraxt yoki suv holati rasmini yuklang.
                   </p>
                 </div>
@@ -1245,10 +1245,10 @@ export const EcoAiPage: React.FC = () => {
                   value={scanTitle}
                   onChange={(e) => setScanTitle(e.target.value)}
                   placeholder="Holat sarlavhasi..."
-                  className="w-full px-3.5 py-2.5 rounded-xl bg-slate-50 dark:bg-[#040D0A] border border-slate-200 dark:border-emerald-500/20 text-sm outline-none focus:border-emerald-500"
+                  className="w-full px-3.5 py-2.5 rounded-xl eco-glass-input text-sm"
                 />
 
-                <div className="relative rounded-2xl overflow-hidden aspect-video border border-slate-200 dark:border-emerald-500/20 bg-slate-100 dark:bg-[#040D0A] flex items-center justify-center">
+                <div className="relative rounded-2xl overflow-hidden aspect-video border border-emerald-400/24 bg-[#03140D]/90 flex items-center justify-center">
                   {scanImage ? (
                     <img src={scanImage} className="w-full h-full object-cover" alt="Tanlangan rasm" />
                   ) : (
@@ -1258,7 +1258,7 @@ export const EcoAiPage: React.FC = () => {
                         className="absolute inset-0 w-full h-full object-cover opacity-35"
                         alt="Eko skaner namuna"
                       />
-                      <div className="relative z-10 text-center space-y-2 text-white bg-black/50 backdrop-blur-xs px-4 py-3 rounded-xl border border-emerald-500/30">
+                      <div className="relative z-10 text-center space-y-2 text-white bg-[#041B12]/75 backdrop-blur-md px-4 py-3 rounded-xl border border-emerald-400/35">
                         <Camera className="w-7 h-7 mx-auto text-[#00F5A0]" />
                         <p className="text-xs font-bold">Rasm tanlash uchun quyidagi tugmani bosing</p>
                       </div>
@@ -1284,7 +1284,7 @@ export const EcoAiPage: React.FC = () => {
                   <button
                     type="button"
                     onClick={() => document.getElementById('scanner-upload')?.click()}
-                    className="absolute bottom-3 right-3 px-3.5 py-2 rounded-xl bg-[#040D0A]/85 hover:bg-[#040D0A] border border-emerald-500/30 text-white text-xs font-bold flex items-center gap-2 cursor-pointer"
+                    className="absolute bottom-3 right-3 px-3.5 py-2 rounded-xl bg-[#041B12]/90 hover:bg-[#06281A] border border-emerald-400/35 text-white text-xs font-bold flex items-center gap-2 cursor-pointer"
                   >
                     <Camera className="w-4 h-4 text-[#00F5A0]" />
                     <span>{scanImage ? 'Rasmni almashtirish' : 'Rasm tanlash'}</span>
@@ -1295,7 +1295,7 @@ export const EcoAiPage: React.FC = () => {
                   type="button"
                   onClick={handleRunScan}
                   disabled={isScanning || !scanImage}
-                  className="w-full py-3 bg-gradient-to-r from-[#00F5A0] to-[#10B981] hover:brightness-105 disabled:opacity-50 text-[#04110B] rounded-xl font-black text-xs uppercase tracking-wider border-b-[3px] border-emerald-700 active:translate-y-[1px] flex items-center justify-center gap-2 cursor-pointer min-h-[44px]"
+                  className="w-full py-3 eco-btn-neon disabled:opacity-45 rounded-xl text-xs uppercase tracking-wider flex items-center justify-center gap-2 cursor-pointer min-h-[44px]"
                 >
                   {isScanning ? <Loader2 className="w-4 h-4 animate-spin" /> : <Sparkles className="w-4 h-4" />}
                   <span>{isScanning ? 'Tahlil qilinmoqda...' : 'Tahlilni boshlash'}</span>
@@ -1304,29 +1304,29 @@ export const EcoAiPage: React.FC = () => {
 
               <div className="lg:col-span-6">
                 {scanResult ? (
-                  <div className="bg-white dark:bg-[#061812] rounded-2xl p-5 border border-slate-200 dark:border-emerald-500/20 space-y-4">
-                    <div className="flex items-start justify-between gap-4 border-b border-slate-200 dark:border-emerald-500/20 pb-3.5">
+                  <div className="eco-glass-card rounded-2xl p-5 space-y-4">
+                    <div className="flex items-start justify-between gap-4 border-b border-emerald-400/20 pb-3.5">
                       <div>
-                        <div className="text-[10px] text-emerald-600 dark:text-[#00F5A0] font-black uppercase tracking-wider">
+                        <div className="text-[10px] text-[#00F5A0] font-black uppercase tracking-wider">
                           Tahlil natijasi
                         </div>
-                        <h3 className="text-lg font-black text-slate-900 dark:text-white mt-0.5">
+                        <h3 className="font-display text-lg font-black text-white mt-0.5">
                           {scanResult.categoryNameUz}
                         </h3>
                       </div>
                       <div className="text-right shrink-0">
-                        <div className="text-[10px] font-bold text-slate-500 uppercase">Xavf darajasi</div>
-                        <div className="text-2xl font-black text-amber-400 tabular-nums">
+                        <div className="text-[10px] font-bold text-emerald-200/65 uppercase">Xavf darajasi</div>
+                        <div className="text-2xl font-black text-amber-300 tabular-nums">
                           {scanResult.severityScore}/10
                         </div>
                       </div>
                     </div>
 
-                    <div className="p-4 rounded-xl bg-slate-50 dark:bg-[#040D0A] border border-slate-200 dark:border-emerald-500/20 space-y-1.5">
-                      <div className="text-xs font-bold text-slate-700 dark:text-emerald-300">
+                    <div className="p-4 rounded-xl bg-[#03140D]/80 border border-emerald-400/20 space-y-1.5">
+                      <div className="text-xs font-bold text-[#00F5A0]">
                         Tavsiya etilgan harakat rejasi
                       </div>
-                      <p className="text-sm text-slate-600 dark:text-slate-300 leading-relaxed">
+                      <p className="text-sm text-emerald-100/85 leading-relaxed">
                         {scanResult.recommendedAction}
                       </p>
                     </div>
@@ -1334,14 +1334,14 @@ export const EcoAiPage: React.FC = () => {
                     <button
                       type="button"
                       onClick={() => setGlobalTab('report')}
-                      className="w-full py-3 bg-gradient-to-r from-[#00F5A0] to-[#10B981] text-[#04110B] rounded-xl font-black text-xs uppercase tracking-wider border-b-[3px] border-emerald-700 min-h-[44px] cursor-pointer"
+                      className="w-full py-3 eco-btn-neon rounded-xl text-xs uppercase tracking-wider min-h-[44px] cursor-pointer"
                     >
                       Ushbu tahlilni hisobotga aylantirish
                     </button>
                   </div>
                 ) : (
-                  <div className="h-full min-h-[260px] flex flex-col items-center justify-center p-6 border border-dashed border-slate-300 dark:border-emerald-500/25 bg-white/50 dark:bg-[#061812]/60 rounded-2xl text-slate-400 space-y-2 text-center">
-                    <History className="w-8 h-8 text-emerald-500/50" />
+                  <div className="h-full min-h-[260px] flex flex-col items-center justify-center p-6 border border-dashed border-emerald-400/30 eco-glass-subtle rounded-2xl text-emerald-100/65 space-y-2 text-center">
+                    <History className="w-8 h-8 text-[#00F5A0]/60" />
                     <p className="text-sm font-semibold">Rasm yuklang va tahlil tugmasini bosing</p>
                   </div>
                 )}
@@ -1353,52 +1353,52 @@ export const EcoAiPage: React.FC = () => {
         {/* MODE 3: YASHIL MAKON TREE PLANNER */}
         {mode === 'trees' && (
           <div className="flex-1 overflow-y-auto p-3 sm:p-6">
-            <div className="max-w-3xl mx-auto bg-white dark:bg-[#061812] rounded-2xl p-5 sm:p-6 border border-slate-200 dark:border-emerald-500/20 space-y-5">
+            <div className="max-w-3xl mx-auto eco-glass-card rounded-2xl p-5 sm:p-6 space-y-5">
               <div>
-                <h2 className="text-lg sm:text-xl font-black text-slate-900 dark:text-white">
+                <h2 className="font-display text-lg sm:text-xl font-black text-white">
                   Yashil Makon: Ko‘chat ekish rejasi
                 </h2>
-                <p className="text-xs sm:text-sm text-slate-500 dark:text-slate-400 mt-1">
+                <p className="text-xs sm:text-sm text-emerald-100/75 mt-1">
                   Hududingiz iqlimi, tuprog‘i va suv ta’minotiga mos daraxtlar ro‘yxatini oling.
                 </p>
               </div>
 
               <div className="grid grid-cols-1 sm:grid-cols-3 gap-3.5">
                 <div className="space-y-1.5">
-                  <label className="text-[11px] font-black uppercase tracking-wider text-slate-500 dark:text-slate-400">Viloyat</label>
+                  <label className="text-[11px] font-black uppercase tracking-wider text-emerald-200/70">Viloyat</label>
                   <select
                     value={selectedRegion}
                     onChange={(e) => setSelectedRegion(e.target.value)}
-                    className="w-full px-3 py-2.5 bg-slate-50 dark:bg-[#040D0A] rounded-xl text-sm border border-slate-200 dark:border-emerald-500/20 outline-none focus:border-emerald-500"
+                    className="w-full px-3 py-2.5 eco-glass-input rounded-xl text-sm"
                   >
                     {UZBEKISTAN_REGIONS.map((r) => (
-                      <option key={r} value={r}>
+                      <option key={r} value={r} className="bg-[#041B12] text-white">
                         {r}
                       </option>
                     ))}
                   </select>
                 </div>
                 <div className="space-y-1.5">
-                  <label className="text-[11px] font-black uppercase tracking-wider text-slate-500 dark:text-slate-400">Tuproq</label>
+                  <label className="text-[11px] font-black uppercase tracking-wider text-emerald-200/70">Tuproq</label>
                   <select
                     value={soilType}
                     onChange={(e) => setSoilType(e.target.value)}
-                    className="w-full px-3 py-2.5 bg-slate-50 dark:bg-[#040D0A] rounded-xl text-sm border border-slate-200 dark:border-emerald-500/20 outline-none focus:border-emerald-500"
+                    className="w-full px-3 py-2.5 eco-glass-input rounded-xl text-sm"
                   >
-                    <option value="Unumdor">Bog‘ tuprog‘i</option>
-                    <option value="Sho'rlangan">Sho‘rlangan</option>
-                    <option value="Qumli">Cho‘l tuprog‘i</option>
+                    <option value="Unumdor" className="bg-[#041B12] text-white">Bog‘ tuprog‘i</option>
+                    <option value="Sho'rlangan" className="bg-[#041B12] text-white">Sho‘rlangan</option>
+                    <option value="Qumli" className="bg-[#041B12] text-white">Cho‘l tuprog‘i</option>
                   </select>
                 </div>
                 <div className="space-y-1.5">
-                  <label className="text-[11px] font-black uppercase tracking-wider text-slate-500 dark:text-slate-400">Suv</label>
+                  <label className="text-[11px] font-black uppercase tracking-wider text-emerald-200/70">Suv</label>
                   <select
                     value={waterAccess}
                     onChange={(e) => setWaterAccess(e.target.value)}
-                    className="w-full px-3 py-2.5 bg-slate-50 dark:bg-[#040D0A] rounded-xl text-sm border border-slate-200 dark:border-emerald-500/20 outline-none focus:border-emerald-500"
+                    className="w-full px-3 py-2.5 eco-glass-input rounded-xl text-sm"
                   >
-                    <option value="Ariq">Ariq suvi bor</option>
-                    <option value="Kam">Suv tanqisligi bor</option>
+                    <option value="Ariq" className="bg-[#041B12] text-white">Ariq suvi bor</option>
+                    <option value="Kam" className="bg-[#041B12] text-white">Suv tanqisligi bor</option>
                   </select>
                 </div>
               </div>
@@ -1407,14 +1407,14 @@ export const EcoAiPage: React.FC = () => {
                 type="button"
                 onClick={handleGetTreePlan}
                 disabled={isTreeLoading}
-                className="w-full py-3 bg-gradient-to-r from-[#00F5A0] to-[#10B981] hover:brightness-105 disabled:opacity-50 text-[#04110B] rounded-xl font-black text-xs uppercase tracking-wider border-b-[3px] border-emerald-700 active:translate-y-[1px] flex items-center justify-center gap-2 cursor-pointer min-h-[44px]"
+                className="w-full py-3 eco-btn-neon disabled:opacity-50 rounded-xl text-xs uppercase tracking-wider flex items-center justify-center gap-2 cursor-pointer min-h-[44px]"
               >
                 {isTreeLoading ? <Loader2 className="w-4 h-4 animate-spin" /> : <TreePine className="w-4 h-4" />}
                 <span>{isTreeLoading ? 'Reja tuzilmoqda...' : 'Daraxtlar rejasini tuzish'}</span>
               </button>
 
               {treePlanResult && (
-                <div className="p-4 sm:p-5 bg-slate-50 dark:bg-[#040D0A] rounded-2xl border border-slate-200 dark:border-emerald-500/20">
+                <div className="p-4 sm:p-5 bg-[#03140D]/80 rounded-2xl border border-emerald-400/22">
                   <AiMarkdownContent content={treePlanResult} />
                 </div>
               )}
@@ -1425,21 +1425,21 @@ export const EcoAiPage: React.FC = () => {
         {/* MODE 4: DAILY ECO QUIZ */}
         {mode === 'quizzes' && (
           <div className="flex-1 overflow-y-auto p-3 sm:p-6">
-            <div className="max-w-3xl mx-auto bg-white dark:bg-[#061812] text-slate-900 dark:text-white rounded-3xl p-4 sm:p-6 border border-slate-200 dark:border-emerald-500/25 space-y-5 shadow-lg">
+            <div className="max-w-3xl mx-auto eco-glass-card text-white rounded-3xl p-4 sm:p-6 space-y-5 shadow-lg">
               <div className="space-y-1">
-                <div className="text-[11px] font-black uppercase tracking-wider text-emerald-600 dark:text-[#00F5A0]">Kunlik viktorina · +30 EcoCoin</div>
-                <h2 className="text-xl sm:text-2xl font-black">Eko-Bilimdon: 5 ta savol</h2>
-                <p className="text-xs sm:text-sm text-slate-600 dark:text-slate-400">
+                <div className="text-[11px] font-black uppercase tracking-wider text-[#00F5A0]">Kunlik viktorina · +30 EcoCoin</div>
+                <h2 className="font-display text-xl sm:text-2xl font-black text-white">Eko-Bilimdon: 5 ta savol</h2>
+                <p className="text-xs sm:text-sm text-emerald-100/75">
                   Barcha 5 savolga to‘g‘ri javob bering va 30 EcoCoin yutib oling.
                 </p>
               </div>
 
               {quizFinished ? (
-                <div className="p-5 bg-slate-50 dark:bg-[#040D0A] rounded-2xl border border-slate-200 dark:border-emerald-500/25 space-y-4">
-                  <div className="text-xl font-black tabular-nums">
+                <div className="p-5 bg-[#03140D]/80 rounded-2xl border border-emerald-400/24 space-y-4">
+                  <div className="text-xl font-black tabular-nums text-white">
                     Natija: {quizScore} / {dailyQuizzes.length} to‘g‘ri
                   </div>
-                  <p className="text-sm text-slate-600 dark:text-slate-300">
+                  <p className="text-sm text-emerald-100/85">
                     {quizScore === dailyQuizzes.length
                       ? 'Ajoyib! +30 EcoCoin balansingizga qo‘shildi.'
                       : '30 EcoCoin olish uchun barcha savollarga to‘g‘ri javob berishingiz kerak.'}
@@ -1453,14 +1453,14 @@ export const EcoAiPage: React.FC = () => {
                       setIsAnswerRevealed(false);
                       setQuizFinished(false);
                     }}
-                    className="px-6 py-2.5 bg-gradient-to-r from-[#00F5A0] to-[#10B981] text-[#04110B] rounded-xl font-black text-xs uppercase tracking-wider border-b-[3px] border-emerald-700 min-h-[44px] cursor-pointer"
+                    className="px-6 py-2.5 eco-btn-neon rounded-xl text-xs uppercase tracking-wider min-h-[44px] cursor-pointer"
                   >
                     Qaytadan urinish
                   </button>
                 </div>
               ) : (
                 <div
-                  className="relative bg-[#040D0A] text-white rounded-2xl p-4 sm:p-5 border border-emerald-500/25 space-y-4 overflow-hidden select-none"
+                  className="relative bg-[#03140D]/88 text-white rounded-2xl p-4 sm:p-5 border border-emerald-400/24 space-y-4 overflow-hidden select-none"
                   style={{ userSelect: 'none', WebkitUserSelect: 'none' }}
                   onCopy={e => e.preventDefault()}
                   onCut={e => e.preventDefault()}
@@ -1490,7 +1490,7 @@ export const EcoAiPage: React.FC = () => {
                     ))}
                   </div>
 
-                  <div className="relative z-20 flex items-center justify-between text-xs text-slate-300 tabular-nums">
+                  <div className="relative z-20 flex items-center justify-between text-xs text-emerald-100/80 tabular-nums">
                     <span className="font-black text-[#00F5A0]">
                       Savol {currentQuizIdx + 1} / {dailyQuizzes.length}
                     </span>
@@ -1533,10 +1533,10 @@ export const EcoAiPage: React.FC = () => {
                                 ? 'bg-emerald-600 border-emerald-400 text-white'
                                 : isSelected
                                 ? 'bg-rose-600 border-rose-400 text-white'
-                                : 'bg-[#061812] border-emerald-500/20 text-slate-400'
+                                : 'bg-[#052015] border-emerald-400/20 text-emerald-200/60'
                               : isSelected
-                              ? 'bg-emerald-600 border-emerald-400 text-white'
-                              : 'bg-[#061812] border-emerald-500/20 hover:border-emerald-400 text-slate-200'
+                              ? 'bg-emerald-500/25 border-[#00F5A0] text-white'
+                              : 'bg-[#052015] border-emerald-400/22 hover:border-emerald-300/60 text-emerald-100'
                           }`}
                         >
                           {opt}
@@ -1546,7 +1546,7 @@ export const EcoAiPage: React.FC = () => {
                   </div>
 
                   {isAnswerRevealed ? (
-                    <div className="relative z-20 space-y-3 pt-3 border-t border-emerald-500/20">
+                    <div className="relative z-20 space-y-3 pt-3 border-t border-emerald-400/20">
                       <p className="text-xs text-emerald-100/85">{currentQuiz?.explanation}</p>
                       <button
                         type="button"
@@ -1563,7 +1563,7 @@ export const EcoAiPage: React.FC = () => {
                             }
                           }
                         }}
-                        className="px-5 py-2.5 bg-gradient-to-r from-[#00F5A0] to-[#10B981] text-[#04110B] rounded-xl font-black text-xs uppercase tracking-wider border-b-[3px] border-emerald-700 inline-flex items-center gap-2 min-h-[44px] cursor-pointer"
+                        className="px-5 py-2.5 eco-btn-neon rounded-xl text-xs uppercase tracking-wider inline-flex items-center gap-2 min-h-[44px] cursor-pointer"
                       >
                         <span>
                           {currentQuizIdx < dailyQuizzes.length - 1 ? 'Keyingi savol' : "Natijani ko'rish"}
@@ -1584,7 +1584,7 @@ export const EcoAiPage: React.FC = () => {
                           triggerHaptic('warning');
                         }
                       }}
-                      className="relative z-20 px-5 py-2.5 bg-gradient-to-r from-[#00F5A0] to-[#10B981] hover:brightness-105 disabled:opacity-40 text-[#04110B] rounded-xl font-black text-xs uppercase tracking-wider border-b-[3px] border-emerald-700 min-h-[44px] cursor-pointer"
+                      className="relative z-20 px-5 py-2.5 eco-btn-neon disabled:opacity-40 rounded-xl text-xs uppercase tracking-wider min-h-[44px] cursor-pointer"
                     >
                       Javobni tasdiqlash
                     </button>
@@ -1600,12 +1600,12 @@ export const EcoAiPage: React.FC = () => {
       {lightboxImage && (
         <div
           onClick={() => setLightboxImage(null)}
-          className="fixed inset-0 z-50 bg-black/80 backdrop-blur-sm flex items-center justify-center p-4"
+          className="fixed inset-0 z-50 bg-black/82 backdrop-blur-sm flex items-center justify-center p-4"
         >
           <button
             type="button"
             onClick={() => setLightboxImage(null)}
-            className="absolute top-4 right-4 p-2 rounded-full bg-white/10 text-white hover:bg-white/20 cursor-pointer"
+            className="absolute top-4 right-4 p-2 rounded-full bg-emerald-400/15 border border-emerald-400/30 text-white hover:bg-emerald-400/25 cursor-pointer"
           >
             <X className="w-6 h-6" />
           </button>

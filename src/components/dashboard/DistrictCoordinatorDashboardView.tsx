@@ -271,16 +271,16 @@ export const DistrictCoordinatorDashboardView: React.FC<DistrictCoordinatorDashb
     <div className="space-y-4">
       {/* Compact fallback section switcher only when viewed by Super Admin / Regional Coordinator inside 'district_dashboard' */}
       {isSuperOrRegionalViewer && !onNavigateSection && (
-        <div className="p-2 rounded-2xl bg-white dark:bg-[#061812] border border-slate-200 dark:border-emerald-500/20 flex items-center gap-1.5 overflow-x-auto scrollbar-hide">
+        <div className="p-2 rounded-2xl eco-glass-card flex items-center gap-1.5 overflow-x-auto scrollbar-hide">
           {DISTRICT_MENU_ITEMS.map(item => (
             <button
               key={item.id}
               type="button"
               onClick={() => navigate(item.id)}
-              className={`px-3 py-2 min-h-[38px] rounded-xl text-[11px] font-black whitespace-nowrap flex items-center gap-1.5 cursor-pointer transition-all ${
+              className={`px-3 py-2 min-h-[44px] rounded-xl text-[11px] font-black whitespace-nowrap flex items-center gap-1.5 cursor-pointer transition-all ${
                 currentSection === item.id
-                  ? 'bg-gradient-to-r from-[#00F5A0] to-[#10B981] text-[#04110B]'
-                  : 'text-slate-500 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-emerald-500/10'
+                  ? 'eco-btn-neon'
+                  : 'text-emerald-100/80 hover:bg-emerald-500/10 hover:text-white'
               }`}
             >
               <item.icon className="w-3.5 h-3.5 shrink-0" />

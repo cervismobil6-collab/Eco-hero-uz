@@ -133,43 +133,43 @@ export const DistrictReportsSection: React.FC<DistrictReportsSectionProps> = ({
 
   return (
     <div className="space-y-4">
-      <div className="p-4 rounded-2xl bg-white dark:bg-[#061812] border border-slate-200 dark:border-emerald-500/20 space-y-3">
+      <div className="p-4 rounded-2xl eco-glass-card space-y-3">
         <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
           <div>
-            <h2 className="text-base font-black">Ekologik hisobotlar va Media</h2>
-            <p className="text-xs text-slate-500 dark:text-slate-400">
+            <h2 className="text-base font-black text-white">Ekologik hisobotlar va Media</h2>
+            <p className="text-xs text-emerald-100/70">
               Muammolarni tasdiqlash, maktab sardoriga yo‘naltirish, eskalatsiya va eko-media ko‘rigi
             </p>
           </div>
-          <div className="flex items-center gap-1.5 bg-slate-100 dark:bg-[#040D0A] p-1 rounded-xl border border-slate-200 dark:border-emerald-500/20 self-start">
+          <div className="flex items-center gap-1.5 eco-glass-subtle p-1 rounded-xl self-start">
             <button
               type="button"
               onClick={() => setViewMode('reports')}
-              className={`px-3 py-1.5 min-h-[36px] rounded-lg text-xs font-black flex items-center gap-1.5 cursor-pointer transition-all ${
+              className={`px-3 py-1.5 min-h-[40px] rounded-lg text-xs font-black flex items-center gap-1.5 cursor-pointer transition-all ${
                 viewMode === 'reports'
-                  ? 'bg-gradient-to-r from-[#00F5A0] to-[#10B981] text-[#04110B]'
-                  : 'text-slate-500 dark:text-slate-300'
+                  ? 'eco-btn-neon'
+                  : 'text-emerald-100/75 hover:text-white'
               }`}
             >
               <FileWarning className="w-3.5 h-3.5" />
               <span>Hisobotlar ({reports.length})</span>
               {pendingReportsCount > 0 && (
-                <span className="px-1.5 py-0.2 rounded bg-black/20 text-[10px] tabular-nums">{pendingReportsCount}</span>
+                <span className="px-1.5 py-0.2 rounded bg-black/25 text-[10px] tabular-nums">{pendingReportsCount}</span>
               )}
             </button>
             <button
               type="button"
               onClick={() => setViewMode('media')}
-              className={`px-3 py-1.5 min-h-[36px] rounded-lg text-xs font-black flex items-center gap-1.5 cursor-pointer transition-all ${
+              className={`px-3 py-1.5 min-h-[40px] rounded-lg text-xs font-black flex items-center gap-1.5 cursor-pointer transition-all ${
                 viewMode === 'media'
-                  ? 'bg-gradient-to-r from-[#00F5A0] to-[#10B981] text-[#04110B]'
-                  : 'text-slate-500 dark:text-slate-300'
+                  ? 'eco-btn-neon'
+                  : 'text-emerald-100/75 hover:text-white'
               }`}
             >
               <Camera className="w-3.5 h-3.5" />
               <span>Eko-Media ({mediaSubmissions.length})</span>
               {pendingMediaCount > 0 && (
-                <span className="px-1.5 py-0.2 rounded bg-black/20 text-[10px] tabular-nums">{pendingMediaCount}</span>
+                <span className="px-1.5 py-0.2 rounded bg-black/25 text-[10px] tabular-nums">{pendingMediaCount}</span>
               )}
             </button>
           </div>
@@ -177,36 +177,36 @@ export const DistrictReportsSection: React.FC<DistrictReportsSectionProps> = ({
 
         <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-2">
           <div className="relative">
-            <Search className="w-4 h-4 text-slate-400 absolute left-3 top-1/2 -translate-y-1/2" />
+            <Search className="w-4 h-4 text-emerald-200/60 absolute left-3 top-1/2 -translate-y-1/2" />
             <input
               type="text"
               value={search}
               onChange={e => setSearch(e.target.value)}
               placeholder="Muammo, manzil yoki maktab..."
-              className="w-full pl-9 pr-3 py-2 min-h-[42px] rounded-xl bg-slate-50 dark:bg-[#040D0A] border border-slate-200 dark:border-emerald-500/20 text-xs outline-none focus:border-emerald-400"
+              className="w-full pl-9 pr-3 py-2 min-h-[44px] rounded-xl eco-glass-input text-xs outline-none"
             />
           </div>
 
           <select
             value={statusFilter}
             onChange={e => setStatusFilter(e.target.value)}
-            className="px-3 py-2 min-h-[42px] rounded-xl bg-slate-50 dark:bg-[#040D0A] border border-slate-200 dark:border-emerald-500/20 text-xs font-bold outline-none"
+            className="px-3 py-2 min-h-[44px] rounded-xl eco-glass-input text-xs font-bold outline-none"
           >
-            <option value="all">Holat: Barchasi</option>
-            <option value="pending">Kutilayotganlar</option>
-            {viewMode === 'reports' && <option value="active">Jarayonda / Eskalatsiya</option>}
-            <option value="resolved">Hal etilgan / Tasdiqlangan</option>
-            <option value="rejected">Rad etilgan</option>
+            <option value="all" className="bg-[#041B12] text-white">Holat: Barchasi</option>
+            <option value="pending" className="bg-[#041B12] text-white">Kutilayotganlar</option>
+            {viewMode === 'reports' && <option value="active" className="bg-[#041B12] text-white">Jarayonda / Eskalatsiya</option>}
+            <option value="resolved" className="bg-[#041B12] text-white">Hal etilgan / Tasdiqlangan</option>
+            <option value="rejected" className="bg-[#041B12] text-white">Rad etilgan</option>
           </select>
 
           <select
             value={schoolFilter}
             onChange={e => setSchoolFilter(e.target.value)}
-            className="px-3 py-2 min-h-[42px] rounded-xl bg-slate-50 dark:bg-[#040D0A] border border-slate-200 dark:border-emerald-500/20 text-xs font-bold outline-none"
+            className="px-3 py-2 min-h-[44px] rounded-xl eco-glass-input text-xs font-bold outline-none"
           >
-            <option value="all">Maktab: Barchasi</option>
+            <option value="all" className="bg-[#041B12] text-white">Maktab: Barchasi</option>
             {schools.map(s => (
-              <option key={s.id} value={s.id}>
+              <option key={s.id} value={s.id} className="bg-[#041B12] text-white">
                 {s.name}
               </option>
             ))}
@@ -216,21 +216,21 @@ export const DistrictReportsSection: React.FC<DistrictReportsSectionProps> = ({
             <select
               value={sortBy}
               onChange={e => setSortBy(e.target.value as any)}
-              className="px-3 py-2 min-h-[42px] rounded-xl bg-slate-50 dark:bg-[#040D0A] border border-slate-200 dark:border-emerald-500/20 text-xs font-bold outline-none"
+              className="px-3 py-2 min-h-[44px] rounded-xl eco-glass-input text-xs font-bold outline-none"
             >
-              <option value="newest">Saralash: Eng yangi</option>
-              <option value="hazard">Xavfli holatlar birinchi</option>
-              <option value="upvotes">Ovozlar soni bo‘yicha</option>
+              <option value="newest" className="bg-[#041B12] text-white">Saralash: Eng yangi</option>
+              <option value="hazard" className="bg-[#041B12] text-white">Xavfli holatlar birinchi</option>
+              <option value="upvotes" className="bg-[#041B12] text-white">Ovozlar soni bo‘yicha</option>
             </select>
           ) : (
             <select
               value={categoryFilter}
               onChange={e => setCategoryFilter(e.target.value)}
-              className="px-3 py-2 min-h-[42px] rounded-xl bg-slate-50 dark:bg-[#040D0A] border border-slate-200 dark:border-emerald-500/20 text-xs font-bold outline-none"
+              className="px-3 py-2 min-h-[44px] rounded-xl eco-glass-input text-xs font-bold outline-none"
             >
-              <option value="all">Toifa: Barchasi</option>
+              <option value="all" className="bg-[#041B12] text-white">Toifa: Barchasi</option>
               {Object.entries(REPORT_CATEGORY_LABELS).map(([k, lbl]) => (
-                <option key={k} value={k}>
+                <option key={k} value={k} className="bg-[#041B12] text-white">
                   {lbl}
                 </option>
               ))}
@@ -241,7 +241,7 @@ export const DistrictReportsSection: React.FC<DistrictReportsSectionProps> = ({
 
       {viewMode === 'reports' ? (
         filteredReports.length === 0 ? (
-          <div className="p-10 rounded-2xl bg-white dark:bg-[#061812] border border-slate-200 dark:border-emerald-500/20 text-center text-xs text-slate-400">
+          <div className="p-10 rounded-2xl eco-glass-card text-center text-xs text-emerald-100/65">
             Tumanda ekologik hisobotlar topilmadi.
           </div>
         ) : (
@@ -252,15 +252,15 @@ export const DistrictReportsSection: React.FC<DistrictReportsSectionProps> = ({
               return (
                 <div
                   key={rep.id}
-                  className="rounded-2xl bg-white dark:bg-[#061812] border border-slate-200 dark:border-emerald-500/20 overflow-hidden flex flex-col text-xs"
+                  className="rounded-2xl eco-glass-card overflow-hidden flex flex-col text-xs"
                 >
-                  <div className="relative aspect-video bg-slate-100 dark:bg-[#040D0A]">
+                  <div className="relative aspect-video bg-[#03130C]">
                     {rep.videoUrl ? (
                       <video src={resolveMediaUrl(rep.videoUrl)} controls className="w-full h-full object-cover" />
                     ) : (
-                      <img src={resolveMediaUrl(rep.imageUrl)} alt={rep.title} className="w-full h-full object-cover" />
+                      <img src={resolveMediaUrl(rep.imageUrl)} alt={rep.title} referrerPolicy="no-referrer" className="w-full h-full object-cover" />
                     )}
-                    <span className="absolute top-2.5 left-2.5 px-2 py-0.5 rounded-md bg-black/70 text-white text-[10px] font-bold">
+                    <span className="absolute top-2.5 left-2.5 px-2 py-0.5 rounded-md bg-black/75 text-white text-[10px] font-bold">
                       {REPORT_CATEGORY_LABELS[rep.category] || rep.category}
                     </span>
                     <span className={`absolute top-2.5 right-2.5 px-2 py-0.5 rounded-md border text-[10px] font-black ${badge.cls}`}>
@@ -270,19 +270,19 @@ export const DistrictReportsSection: React.FC<DistrictReportsSectionProps> = ({
 
                   <div className="p-4 space-y-2.5 flex-1 flex flex-col">
                     {rep.isHazardous && (
-                      <div className="p-2 rounded-xl bg-rose-500/10 border border-rose-500/30 text-rose-500 text-[11px] font-bold flex items-center gap-1.5">
+                      <div className="p-2 rounded-xl bg-rose-500/15 border border-rose-500/30 text-rose-300 text-[11px] font-bold flex items-center gap-1.5">
                         <AlertTriangle className="w-3.5 h-3.5 shrink-0" />
                         <span>Xavfli holat: mutasaddilar nazorati zarur</span>
                       </div>
                     )}
                     <div>
-                      <h3 className="text-sm font-black line-clamp-1 text-slate-900 dark:text-white">{rep.title}</h3>
-                      <p className="text-[11px] text-slate-500 dark:text-slate-300 line-clamp-2 mt-0.5">
+                      <h3 className="text-sm font-black line-clamp-1 text-white">{rep.title}</h3>
+                      <p className="text-[11px] text-emerald-100/70 line-clamp-2 mt-0.5">
                         {rep.description}
                       </p>
                     </div>
-                    <div className="text-[11px] text-slate-400 space-y-0.5 mt-auto pt-2 border-t border-slate-100 dark:border-emerald-500/15">
-                      <div className="font-semibold text-slate-600 dark:text-slate-300 truncate">
+                    <div className="text-[11px] text-emerald-100/60 space-y-0.5 mt-auto pt-2 border-t border-emerald-500/15">
+                      <div className="font-semibold text-emerald-100/80 truncate">
                         {rep.schoolName || 'Maktab ko‘rsatilmagan'} · {rep.reporterName}
                       </div>
                       {rep.address && (
@@ -299,10 +299,10 @@ export const DistrictReportsSection: React.FC<DistrictReportsSectionProps> = ({
                         setSelectedReport(rep);
                         setActionNote('');
                       }}
-                      className={`w-full py-2.5 min-h-[40px] rounded-xl font-black cursor-pointer transition-all ${
+                      className={`w-full py-2.5 min-h-[44px] rounded-xl font-black cursor-pointer transition-all ${
                         isFinal
-                          ? 'bg-slate-100 dark:bg-[#040D0A] border border-slate-200 dark:border-emerald-500/20 text-slate-600 dark:text-slate-300'
-                          : 'bg-gradient-to-r from-[#00F5A0] to-[#10B981] text-[#04110B] border-b-[3px] border-emerald-700'
+                          ? 'eco-glass-subtle text-emerald-100/80 hover:text-white'
+                          : 'eco-btn-neon'
                       }`}
                     >
                       {isFinal ? 'Tafsilotlar' : 'Ko‘rib chiqish va chora'}
@@ -314,7 +314,7 @@ export const DistrictReportsSection: React.FC<DistrictReportsSectionProps> = ({
           </div>
         )
       ) : filteredMedia.length === 0 ? (
-        <div className="p-10 rounded-2xl bg-white dark:bg-[#061812] border border-slate-200 dark:border-emerald-500/20 text-center text-xs text-slate-400">
+        <div className="p-10 rounded-2xl eco-glass-card text-center text-xs text-emerald-100/65">
           Tumanda eko-media loyihalar topilmadi.
         </div>
       ) : (
@@ -324,18 +324,18 @@ export const DistrictReportsSection: React.FC<DistrictReportsSectionProps> = ({
             return (
               <div
                 key={sub.id}
-                className="rounded-2xl bg-white dark:bg-[#061812] border border-slate-200 dark:border-emerald-500/20 overflow-hidden flex flex-col text-xs"
+                className="rounded-2xl eco-glass-card overflow-hidden flex flex-col text-xs"
               >
-                <div className="relative aspect-video bg-slate-100 dark:bg-[#040D0A]">
+                <div className="relative aspect-video bg-[#03130C]">
                   {sub.mediaType === 'video' ? (
                     <video src={resolveMediaUrl(sub.mediaUrl)} controls className="w-full h-full object-cover" />
                   ) : (
-                    <img src={resolveMediaUrl(sub.mediaUrl)} alt={sub.description} className="w-full h-full object-cover" />
+                    <img src={resolveMediaUrl(sub.mediaUrl)} alt={sub.description} referrerPolicy="no-referrer" className="w-full h-full object-cover" />
                   )}
                   <span
                     className={`absolute top-2.5 right-2.5 px-2.5 py-0.5 rounded-md text-[10px] font-black ${
                       sub.status === 'APPROVED'
-                        ? 'bg-emerald-500 text-white'
+                        ? 'bg-emerald-500 text-[#03150D]'
                         : sub.status === 'REJECTED'
                         ? 'bg-rose-500 text-white'
                         : 'bg-amber-500 text-[#04110B]'
@@ -346,26 +346,26 @@ export const DistrictReportsSection: React.FC<DistrictReportsSectionProps> = ({
                 </div>
                 <div className="p-4 space-y-3 flex-1 flex flex-col">
                   <div>
-                    <div className="font-black text-sm text-slate-900 dark:text-white">{sub.userName}</div>
-                    <div className="text-[11px] text-slate-500">{sub.schoolName} · {sub.activityCategory}</div>
+                    <div className="font-black text-sm text-white">{sub.userName}</div>
+                    <div className="text-[11px] text-emerald-100/65">{sub.schoolName} · {sub.activityCategory}</div>
                   </div>
-                  <p className="text-slate-600 dark:text-slate-300 line-clamp-2">{sub.description}</p>
+                  <p className="text-emerald-100/80 line-clamp-2">{sub.description}</p>
                   {isPending && (
-                    <div className="space-y-2 mt-auto pt-2 border-t border-slate-100 dark:border-emerald-500/15">
+                    <div className="space-y-2 mt-auto pt-2 border-t border-emerald-500/15">
                       <div className="grid grid-cols-3 gap-2">
                         <input
                           type="text"
                           value={mediaNotes[sub.id] || ''}
                           onChange={e => setMediaNotes(prev => ({ ...prev, [sub.id]: e.target.value }))}
                           placeholder="Izoh..."
-                          className="col-span-2 px-3 py-2 min-h-[38px] rounded-xl bg-slate-50 dark:bg-[#040D0A] border border-slate-200 dark:border-emerald-500/20 outline-none"
+                          className="col-span-2 px-3 py-2 min-h-[44px] rounded-xl eco-glass-input outline-none"
                         />
                         <input
                           type="number"
                           value={mediaCoins[sub.id] || ''}
                           onChange={e => setMediaCoins(prev => ({ ...prev, [sub.id]: e.target.value }))}
                           placeholder="EcoCoin"
-                          className="px-2.5 py-2 min-h-[38px] rounded-xl bg-slate-50 dark:bg-[#040D0A] border border-slate-200 dark:border-emerald-500/20 outline-none font-mono"
+                          className="px-2.5 py-2 min-h-[44px] rounded-xl eco-glass-input outline-none font-mono tabular-nums"
                         />
                       </div>
                       <div className="flex gap-2">
@@ -373,7 +373,7 @@ export const DistrictReportsSection: React.FC<DistrictReportsSectionProps> = ({
                           type="button"
                           disabled={busyMediaId === sub.id}
                           onClick={() => handleMediaAction(sub, 'APPROVED')}
-                          className="flex-1 py-2 min-h-[38px] bg-gradient-to-r from-[#00F5A0] to-[#10B981] text-[#04110B] border-b-[3px] border-emerald-700 rounded-xl font-black cursor-pointer disabled:opacity-50"
+                          className="flex-1 py-2 min-h-[44px] eco-btn-neon rounded-xl cursor-pointer disabled:opacity-50"
                         >
                           Tasdiqlash
                         </button>
@@ -381,7 +381,7 @@ export const DistrictReportsSection: React.FC<DistrictReportsSectionProps> = ({
                           type="button"
                           disabled={busyMediaId === sub.id}
                           onClick={() => handleMediaAction(sub, 'NEEDS_REVISION')}
-                          className="px-3 py-2 min-h-[38px] bg-amber-500/15 text-amber-500 rounded-xl font-bold cursor-pointer disabled:opacity-50"
+                          className="px-3 py-2 min-h-[44px] bg-amber-500/15 text-amber-300 border border-amber-500/30 rounded-xl font-bold cursor-pointer disabled:opacity-50"
                         >
                           Qayta
                         </button>
@@ -389,7 +389,7 @@ export const DistrictReportsSection: React.FC<DistrictReportsSectionProps> = ({
                           type="button"
                           disabled={busyMediaId === sub.id}
                           onClick={() => handleMediaAction(sub, 'REJECTED')}
-                          className="px-3 py-2 min-h-[38px] bg-rose-500/15 text-rose-500 rounded-xl font-bold cursor-pointer disabled:opacity-50"
+                          className="px-3 py-2 min-h-[44px] bg-rose-500/15 text-rose-300 border border-rose-500/30 rounded-xl font-bold cursor-pointer disabled:opacity-50"
                         >
                           Rad
                         </button>
@@ -405,41 +405,41 @@ export const DistrictReportsSection: React.FC<DistrictReportsSectionProps> = ({
 
       {/* Report Coordinator Action Modal */}
       {selectedReport && (
-        <div className="fixed inset-0 z-50 bg-black/75 backdrop-blur-sm flex items-center justify-center p-4 overflow-y-auto">
-          <div className="w-full max-w-lg rounded-3xl bg-white dark:bg-[#061812] border border-slate-200 dark:border-emerald-500/30 p-5 space-y-4 text-xs my-4">
+        <div className="fixed inset-0 z-50 bg-black/80 backdrop-blur-sm flex items-center justify-center p-4 overflow-y-auto">
+          <div className="w-full max-w-lg rounded-3xl eco-glass-panel p-5 space-y-4 text-xs my-4">
             <div className="flex items-start justify-between gap-2">
               <div>
-                <h3 className="text-base font-black text-slate-900 dark:text-white">{selectedReport.title}</h3>
-                <p className="text-[11px] text-slate-500">
+                <h3 className="text-base font-black text-white">{selectedReport.title}</h3>
+                <p className="text-[11px] text-emerald-100/65">
                   {selectedReport.schoolName} · {selectedReport.reporterName}
                 </p>
               </div>
               <button
                 type="button"
                 onClick={() => setSelectedReport(null)}
-                className="p-2 rounded-xl text-slate-400 hover:bg-slate-100 dark:hover:bg-emerald-500/10 cursor-pointer"
+                className="min-w-[44px] min-h-[44px] flex items-center justify-center rounded-xl text-emerald-100/70 hover:bg-emerald-500/15 cursor-pointer"
               >
                 <X className="w-4 h-4" />
               </button>
             </div>
 
-            <div className="aspect-video rounded-2xl overflow-hidden bg-slate-100 dark:bg-[#040D0A]">
+            <div className="aspect-video rounded-2xl overflow-hidden bg-[#03130C]">
               {selectedReport.videoUrl ? (
                 <video src={resolveMediaUrl(selectedReport.videoUrl)} controls className="w-full h-full object-cover" />
               ) : (
-                <img src={resolveMediaUrl(selectedReport.imageUrl)} alt={selectedReport.title} className="w-full h-full object-cover" />
+                <img src={resolveMediaUrl(selectedReport.imageUrl)} alt={selectedReport.title} referrerPolicy="no-referrer" className="w-full h-full object-cover" />
               )}
             </div>
 
-            <p className="text-slate-600 dark:text-slate-300 leading-relaxed">{selectedReport.description}</p>
+            <p className="text-emerald-100/80 leading-relaxed">{selectedReport.description}</p>
 
             {selectedReport.statusHistory && selectedReport.statusHistory.length > 0 && (
-              <div className="p-3 rounded-xl bg-slate-50 dark:bg-[#040D0A] border border-slate-200/70 dark:border-emerald-500/15 space-y-1 max-h-32 overflow-y-auto">
-                <div className="text-[10px] font-black uppercase text-slate-400">Jarayon tarixi</div>
+              <div className="p-3 rounded-xl eco-glass-subtle space-y-1 max-h-32 overflow-y-auto">
+                <div className="text-[10px] font-black uppercase text-emerald-200/60">Jarayon tarixi</div>
                 {selectedReport.statusHistory.map((h, i) => (
                   <div key={i} className="text-[11px] flex justify-between gap-2">
-                    <span className="font-bold text-emerald-500">{h.status} · {h.actorName}</span>
-                    <span className="text-slate-400 tabular-nums">
+                    <span className="font-bold text-[#00F5A0]">{h.status} · {h.actorName}</span>
+                    <span className="text-emerald-100/55 tabular-nums">
                       {new Date(h.timestamp).toLocaleDateString('uz-UZ')}
                     </span>
                   </div>
@@ -447,23 +447,23 @@ export const DistrictReportsSection: React.FC<DistrictReportsSectionProps> = ({
               </div>
             )}
 
-            <div className="space-y-2.5 pt-2 border-t border-slate-100 dark:border-emerald-500/15">
+            <div className="space-y-2.5 pt-2 border-t border-emerald-500/15">
               <textarea
                 rows={2}
                 value={actionNote}
                 onChange={e => setActionNote(e.target.value)}
                 placeholder="Ko‘rsatma yoki qaror izohi (sardorga topshiriq / rad etish sababi)..."
-                className="w-full px-3 py-2 rounded-xl bg-slate-50 dark:bg-[#040D0A] border border-slate-200 dark:border-emerald-500/20 outline-none focus:border-emerald-400"
+                className="w-full px-3 py-2 rounded-xl eco-glass-input outline-none"
               />
               <div>
-                <label className="block text-[10px] font-bold uppercase text-slate-400 mb-1">
+                <label className="block text-[10px] font-bold uppercase text-emerald-200/65 mb-1">
                   Eskalatsiya manzili (zarur bo‘lganda)
                 </label>
                 <input
                   type="text"
                   value={escalationTarget}
                   onChange={e => setEscalationTarget(e.target.value)}
-                  className="w-full px-3 py-2 min-h-[38px] rounded-xl bg-slate-50 dark:bg-[#040D0A] border border-slate-200 dark:border-emerald-500/20 outline-none"
+                  className="w-full px-3 py-2 min-h-[44px] rounded-xl eco-glass-input outline-none"
                 />
               </div>
 
@@ -472,7 +472,7 @@ export const DistrictReportsSection: React.FC<DistrictReportsSectionProps> = ({
                   type="button"
                   disabled={busyReportId === selectedReport.id}
                   onClick={() => handleReportAction(selectedReport, 'verify')}
-                  className="py-2.5 min-h-[40px] rounded-xl bg-sky-500/15 text-sky-500 border border-sky-500/30 font-bold flex items-center justify-center gap-1 cursor-pointer disabled:opacity-50"
+                  className="py-2.5 min-h-[44px] rounded-xl bg-sky-500/15 text-sky-300 border border-sky-500/30 font-bold flex items-center justify-center gap-1 cursor-pointer disabled:opacity-50"
                 >
                   <CheckCircle2 className="w-3.5 h-3.5" />
                   <span>Tasdiqlash</span>
@@ -481,7 +481,7 @@ export const DistrictReportsSection: React.FC<DistrictReportsSectionProps> = ({
                   type="button"
                   disabled={busyReportId === selectedReport.id}
                   onClick={() => handleReportAction(selectedReport, 'assign_captain')}
-                  className="py-2.5 min-h-[40px] rounded-xl bg-indigo-500/15 text-indigo-400 border border-indigo-500/30 font-bold flex items-center justify-center gap-1 cursor-pointer disabled:opacity-50"
+                  className="py-2.5 min-h-[44px] rounded-xl bg-indigo-500/15 text-indigo-300 border border-indigo-500/30 font-bold flex items-center justify-center gap-1 cursor-pointer disabled:opacity-50"
                 >
                   <Send className="w-3.5 h-3.5" />
                   <span>Sardorga</span>
@@ -490,7 +490,7 @@ export const DistrictReportsSection: React.FC<DistrictReportsSectionProps> = ({
                   type="button"
                   disabled={busyReportId === selectedReport.id}
                   onClick={() => handleReportAction(selectedReport, 'resolve')}
-                  className="py-2.5 min-h-[40px] rounded-xl bg-gradient-to-r from-[#00F5A0] to-[#10B981] text-[#04110B] border-b-[3px] border-emerald-700 font-black flex items-center justify-center gap-1 cursor-pointer disabled:opacity-50"
+                  className="py-2.5 min-h-[44px] rounded-xl eco-btn-neon flex items-center justify-center gap-1 cursor-pointer disabled:opacity-50"
                 >
                   <CheckCircle2 className="w-3.5 h-3.5" />
                   <span>Hal etildi</span>
@@ -499,7 +499,7 @@ export const DistrictReportsSection: React.FC<DistrictReportsSectionProps> = ({
                   type="button"
                   disabled={busyReportId === selectedReport.id}
                   onClick={() => handleReportAction(selectedReport, 'escalate')}
-                  className="py-2.5 min-h-[40px] rounded-xl bg-rose-500/15 text-rose-500 border border-rose-500/30 font-bold flex items-center justify-center gap-1 cursor-pointer disabled:opacity-50"
+                  className="py-2.5 min-h-[44px] rounded-xl bg-rose-500/15 text-rose-300 border border-rose-500/30 font-bold flex items-center justify-center gap-1 cursor-pointer disabled:opacity-50"
                 >
                   <AlertTriangle className="w-3.5 h-3.5" />
                   <span>Eskalatsiya</span>
@@ -508,7 +508,7 @@ export const DistrictReportsSection: React.FC<DistrictReportsSectionProps> = ({
                   type="button"
                   disabled={busyReportId === selectedReport.id}
                   onClick={() => handleReportAction(selectedReport, 'request_info')}
-                  className="py-2.5 min-h-[40px] rounded-xl bg-amber-500/15 text-amber-500 border border-amber-500/30 font-bold flex items-center justify-center gap-1 cursor-pointer disabled:opacity-50"
+                  className="py-2.5 min-h-[44px] rounded-xl bg-amber-500/15 text-amber-300 border border-amber-500/30 font-bold flex items-center justify-center gap-1 cursor-pointer disabled:opacity-50"
                 >
                   <MessageSquareWarning className="w-3.5 h-3.5" />
                   <span>Aniqlash</span>
@@ -517,7 +517,7 @@ export const DistrictReportsSection: React.FC<DistrictReportsSectionProps> = ({
                   type="button"
                   disabled={busyReportId === selectedReport.id}
                   onClick={() => handleReportAction(selectedReport, 'reject')}
-                  className="py-2.5 min-h-[40px] rounded-xl bg-slate-200 dark:bg-[#040D0A] text-rose-500 border border-slate-300 dark:border-rose-500/25 font-bold flex items-center justify-center gap-1 cursor-pointer disabled:opacity-50"
+                  className="py-2.5 min-h-[44px] rounded-xl eco-glass-subtle text-rose-300 border-rose-500/30 font-bold flex items-center justify-center gap-1 cursor-pointer disabled:opacity-50"
                 >
                   <XCircle className="w-3.5 h-3.5" />
                   <span>Rad etish</span>

@@ -308,19 +308,19 @@ export const RegionalCoordinatorDashboardView: React.FC<RegionalCoordinatorDashb
     <div className="space-y-4">
       {/* Super Admin Region Filter & Section Switcher (only shown when Admin views regional_dashboard directly) */}
       {!onNavigateSection && (
-        <div className="p-3 rounded-2xl bg-white dark:bg-[#061812] border border-slate-200 dark:border-emerald-500/20 space-y-2.5">
+        <div className="p-3 rounded-2xl eco-glass-card space-y-2.5">
           {isSuperAdminViewer && (
-            <div className="flex flex-wrap items-center justify-between gap-2 pb-2 border-b border-slate-200 dark:border-emerald-500/15">
-              <span className="text-xs font-black text-emerald-500 uppercase tracking-wider">
+            <div className="flex flex-wrap items-center justify-between gap-2 pb-2 border-b border-emerald-500/15">
+              <span className="text-xs font-black text-[#00F5A0] uppercase tracking-wider">
                 Regional Command Center (Super Admin Ko‘rinishi)
               </span>
               <select
                 value={superAdminRegionFilter}
                 onChange={e => setSuperAdminRegionFilter(e.target.value)}
-                className="px-3 py-2 min-h-[40px] rounded-xl bg-slate-50 dark:bg-[#040D0A] border border-slate-200 dark:border-emerald-500/20 text-xs font-bold outline-none"
+                className="px-3 py-2 min-h-[44px] rounded-xl eco-glass-input text-xs font-bold outline-none"
               >
                 {UZBEKISTAN_REGIONS.map(reg => (
-                  <option key={reg} value={reg}>
+                  <option key={reg} value={reg} className="bg-[#041B12] text-white">
                     {reg}
                   </option>
                 ))}
@@ -335,10 +335,10 @@ export const RegionalCoordinatorDashboardView: React.FC<RegionalCoordinatorDashb
                   key={item.id}
                   type="button"
                   onClick={() => navigate(item.id)}
-                  className={`px-3 py-2 min-h-[40px] rounded-xl text-[11px] font-extrabold inline-flex items-center gap-1.5 transition-all cursor-pointer ${
+                  className={`px-3 py-2 min-h-[44px] rounded-xl text-[11px] font-extrabold inline-flex items-center gap-1.5 transition-all cursor-pointer ${
                     active
-                      ? 'bg-gradient-to-r from-[#00F5A0] to-[#10B981] text-[#04110B] border-b-[3px] border-emerald-700'
-                      : 'bg-slate-50 dark:bg-[#040D0A] text-slate-600 dark:text-emerald-100/75 border border-slate-200 dark:border-emerald-500/15'
+                      ? 'eco-btn-neon'
+                      : 'eco-glass-subtle text-emerald-100/80 hover:text-white'
                   }`}
                 >
                   <item.icon className="w-3.5 h-3.5 shrink-0" />
