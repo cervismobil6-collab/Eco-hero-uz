@@ -1,7 +1,6 @@
 import React, { useCallback, useEffect, useRef, useState } from 'react';
 import { createPortal } from 'react-dom';
 import {
-  Clock,
   Coins,
   ExternalLink,
   Gift,
@@ -22,6 +21,7 @@ import {
   Maximize2,
   ArrowUpRight,
   Layers,
+  RefreshCw,
 } from 'lucide-react';
 import { motion } from 'framer-motion';
 import { EcoAd } from '../types/eco';
@@ -29,6 +29,7 @@ import { useEco } from '../context/EcoContext';
 import { openAdTargetUrl, resolveMediaUrl } from '../utils/api';
 import {
   enterAndroidImmersiveFullscreen,
+  extractAdTelegramChannelHandle,
   isAndroidDevice,
   markInterstitialDismissed,
 } from '../utils/adInterstitialController';
@@ -41,13 +42,6 @@ interface AdPlayerModalProps {
   onClose?: () => void;
 }
 
-function formatTimer(sec: number): string {
-  if (sec < 60) return `${sec}s`;
-  const m = Math.floor(sec / 60);
-  const s = sec % 60;
-  return `${m}:${String(s).padStart(2, '0')}`;
-}
-
 function isLogoImage(val?: string): boolean {
   if (!val) return false;
   const s = val.trim();
@@ -55,9 +49,17 @@ function isLogoImage(val?: string): boolean {
 }
 
 export const AdPlayerModal: React.FC<AdPlayerModalProps> = ({ ad, mode, onComplete, onClose }) => {
-  const { startAdWatch, claimAdWatchReward, recordAdClick, recordAdImpression, resolveSiteImage } = useEco();
-  const totalSeconds = Math.max(5, Math.min(300, Number(ad.skipAfterSeconds || (mode === 'interstitial' ? 10 : 15))));
-  const [secondsLeft, setSecondsLeft] = useState<number>(totalSeconds);
+  const {
+    startAdWatch,
+    claimAdWatchReward,
+    verifyAdSubscription,
+    recordAdClick,
+    recordAdImpression,
+    resolveSiteImage,
+  } = useEco();
+
+  const requiredDurationSec = Math.max(5, Math.min(300, Number(ad.skipAfterSeconds || 15)));
+  const [earnReady, setEarnReady] = useState(false);
   const [watchSessionId, setWatchSessionId] = useState<string | null>(null);
   const [claiming, setClaiming] = useState(false);
   const [claimedCoins, setClaimedCoins] = useState<number | null>(null);
@@ -70,12 +72,21 @@ export const AdPlayerModal: React.FC<AdPlayerModalProps> = ({ ad, mode, onComple
   const [posterFailed, setPosterFailed] = useState(false);
   const [logoFailed, setLogoFailed] = useState(false);
   const [interactiveStep, setInteractiveStep] = useState<0 | 1 | 2>(0);
+
+  // Telegram channel real verification state
+  const [channelClicked, setChannelClicked] = useState(false);
+  const [verifyingSub, setVerifyingSub] = useState(false);
+  const [subVerified, setSubVerified] = useState(false);
+  const [subFeedback, setSubFeedback] = useState<string | null>(null);
+
   const autoClaimTriggeredRef = useRef(false);
+  const awaitingChannelReturnRef = useRef(false);
   const videoRef = useRef<HTMLVideoElement | null>(null);
 
   const isPassiveInterstitial = mode === 'interstitial';
   const isInteractiveAd = ad.type === 'interactive' || ad.type === 'card';
   const androidDevice = isAndroidDevice();
+  const telegramChannelHandle = extractAdTelegramChannelHandle(ad);
 
   const handleCloseInterstitial = useCallback(() => {
     if (isPassiveInterstitial) {
@@ -96,7 +107,7 @@ export const AdPlayerModal: React.FC<AdPlayerModalProps> = ({ ad, mode, onComple
     };
   }, []);
 
-  // Escape key dismissal (works cleanly for interstitial / closeable modes without touching history)
+  // Escape key dismissal
   useEffect(() => {
     const onKeyDown = (e: KeyboardEvent) => {
       if (e.key === 'Escape' && (isPassiveInterstitial || onClose)) {
@@ -108,7 +119,7 @@ export const AdPlayerModal: React.FC<AdPlayerModalProps> = ({ ad, mode, onComple
   }, [isPassiveInterstitial, onClose, handleCloseInterstitial]);
 
   useEffect(() => {
-    setSecondsLeft(totalSeconds);
+    setEarnReady(false);
     setWatchSessionId(null);
     setClaimedCoins(null);
     setClaimError(null);
@@ -119,17 +130,27 @@ export const AdPlayerModal: React.FC<AdPlayerModalProps> = ({ ad, mode, onComple
     setPosterFailed(false);
     setLogoFailed(false);
     setInteractiveStep(0);
+    setChannelClicked(false);
+    setVerifyingSub(false);
+    setSubVerified(false);
+    setSubFeedback(null);
     autoClaimTriggeredRef.current = false;
+    awaitingChannelReturnRef.current = false;
 
     recordAdImpression(ad.id);
 
     if (mode === 'earn_coins') {
       let active = true;
+      let readyTimer: number | null = null;
       startAdWatch(ad.id)
         .then(res => {
           if (!active) return;
           if (res.success && res.watchSessionId) {
             setWatchSessionId(res.watchSessionId);
+            const silentMs = Math.max(4000, Number(res.requiredSeconds || requiredDurationSec) * 1000);
+            readyTimer = window.setTimeout(() => {
+              if (active) setEarnReady(true);
+            }, silentMs);
           } else if (res.error) {
             setClaimError(res.error);
             if (res.cooldownActive) {
@@ -138,30 +159,21 @@ export const AdPlayerModal: React.FC<AdPlayerModalProps> = ({ ad, mode, onComple
           }
         })
         .catch(() => {
-          // Silent failure safety: never crash user session on ad network failure
           if (active && onClose) onClose();
         });
       return () => {
         active = false;
+        if (readyTimer !== null) window.clearTimeout(readyTimer);
       };
     }
-  }, [ad.id, mode, totalSeconds]);
+  }, [ad.id, mode, requiredDurationSec]);
 
-  // Single stable 1s interval
-  useEffect(() => {
-    if (cooldownBlocked) return;
-    const timer = window.setInterval(() => {
-      setSecondsLeft(prev => (prev <= 1 ? 0 : prev - 1));
-    }, 1000);
-    return () => window.clearInterval(timer);
-  }, [ad.id, mode, cooldownBlocked]);
-
-  // Auto-claim EcoCoins as soon as countdown hits 0 in earn_coins mode
+  // Silent backend reward claim once earnReady becomes true (no visible timer UI)
   useEffect(() => {
     if (
       mode !== 'earn_coins' ||
       cooldownBlocked ||
-      secondsLeft > 0 ||
+      !earnReady ||
       autoClaimTriggeredRef.current ||
       !watchSessionId
     ) {
@@ -178,7 +190,7 @@ export const AdPlayerModal: React.FC<AdPlayerModalProps> = ({ ad, mode, onComple
         }
       })
       .finally(() => setClaiming(false));
-  }, [mode, cooldownBlocked, secondsLeft, watchSessionId, ad.id, ad.rewardCoins]);
+  }, [mode, cooldownBlocked, earnReady, watchSessionId, ad.id, ad.rewardCoins, claimAdWatchReward]);
 
   // Silent fallback: if passive interstitial fails to render valid visual & copy, dismiss silently
   useEffect(() => {
@@ -188,7 +200,51 @@ export const AdPlayerModal: React.FC<AdPlayerModalProps> = ({ ad, mode, onComple
     }
   }, [isPassiveInterstitial, posterFailed, videoFailed, ad.videoUrl, ad.headline, handleCloseInterstitial]);
 
-  const progressPercent = Math.min(100, Math.round(((totalSeconds - secondsLeft) / totalSeconds) * 100));
+  const handleVerifyChannelSubscription = useCallback(
+    async (silentIfNotMember = false) => {
+      if (!telegramChannelHandle || verifyingSub || subVerified) return;
+      setVerifyingSub(true);
+      setSubFeedback(null);
+      try {
+        const res = await verifyAdSubscription(ad.id);
+        if (res.subscribed) {
+          setSubVerified(true);
+          setSubFeedback("Kanalga obuna tasdiqlandi! Endi bu reklama sizga qayta chiqmaydi.");
+          window.setTimeout(() => {
+            if (isPassiveInterstitial) {
+              if (onClose) onClose();
+              else onComplete();
+            }
+          }, 1100);
+        } else if (!silentIfNotMember) {
+          setSubFeedback(res.error || "Obuna hali tasdiqlanmadi. Avval kanalga qo'shiling va qayta tekshiring.");
+        }
+      } finally {
+        setVerifyingSub(false);
+      }
+    },
+    [telegramChannelHandle, verifyingSub, subVerified, verifyAdSubscription, ad.id, isPassiveInterstitial, onClose, onComplete]
+  );
+
+  // Re-verify automatically when the user returns from Telegram to EcoHero
+  useEffect(() => {
+    if (!telegramChannelHandle) return;
+    const onReturnCheck = () => {
+      if (document.visibilityState && document.visibilityState !== 'visible') return;
+      if (!awaitingChannelReturnRef.current) return;
+      awaitingChannelReturnRef.current = false;
+      window.setTimeout(() => {
+        handleVerifyChannelSubscription(false);
+      }, 650);
+    };
+    window.addEventListener('focus', onReturnCheck);
+    document.addEventListener('visibilitychange', onReturnCheck);
+    return () => {
+      window.removeEventListener('focus', onReturnCheck);
+      document.removeEventListener('visibilitychange', onReturnCheck);
+    };
+  }, [telegramChannelHandle, handleVerifyChannelSubscription]);
+
   const rewardAmount = Number(ad.rewardCoins) > 0 ? Number(ad.rewardCoins) : 100;
 
   const ctaKind =
@@ -200,18 +256,33 @@ export const AdPlayerModal: React.FC<AdPlayerModalProps> = ({ ad, mode, onComple
       : 'website');
 
   const CtaIcon = ctaKind === 'telegram_bot' ? Bot : ctaKind === 'telegram_channel' ? Send : Globe;
-  const defaultCtaLabel =
-    ctaKind === 'telegram_bot'
-      ? "Botga o'tish"
-      : ctaKind === 'telegram_channel'
-      ? "Kanalga o'tish"
-      : "O'rnatish / Batafsil";
+  const resolvedCtaLabel = (() => {
+    const raw = String(ad.ctaText || '').trim();
+    if (telegramChannelHandle) {
+      if (!raw || /^(kanalga o['’`]tish|batafsil ma['’`]lumot|batafsil ko['’`]rish)$/i.test(raw)) {
+        return "QO'SHILISH";
+      }
+      return raw;
+    }
+    if (raw) return raw;
+    return ctaKind === 'telegram_bot' ? "Botga o'tish" : "QO'SHILISH";
+  })();
+
+  const resolvedCtaUrl =
+    ad.ctaUrl ||
+    (telegramChannelHandle
+      ? `https://t.me/${telegramChannelHandle.replace(/^@/, '')}`
+      : '');
 
   const handleOpenDestination = (e?: React.MouseEvent) => {
     if (e) e.stopPropagation();
     recordAdClick(ad.id);
-    if (ad.ctaUrl) {
-      openAdTargetUrl(ad.ctaUrl);
+    if (telegramChannelHandle) {
+      setChannelClicked(true);
+      awaitingChannelReturnRef.current = true;
+    }
+    if (resolvedCtaUrl) {
+      openAdTargetUrl(resolvedCtaUrl);
     }
   };
 
@@ -244,7 +315,8 @@ export const AdPlayerModal: React.FC<AdPlayerModalProps> = ({ ad, mode, onComple
 
   const hasSponsorAvatar = isLogoImage(ad.sponsorLogo) && !logoFailed;
   const rawPosterUrl = resolveMediaUrl(ad.imageUrl);
-  const defaultAdPoster = resolveMediaUrl(resolveSiteImage('adDefaultBannerUrl', heroEcoForestImg)) || heroEcoForestImg;
+  const defaultAdPoster =
+    resolveMediaUrl(resolveSiteImage('adDefaultBannerUrl', heroEcoForestImg)) || heroEcoForestImg;
   const posterUrl = !posterFailed && rawPosterUrl ? rawPosterUrl : defaultAdPoster;
   const videoUrl = ad.videoUrl ? resolveMediaUrl(ad.videoUrl) : '';
 
@@ -261,18 +333,12 @@ export const AdPlayerModal: React.FC<AdPlayerModalProps> = ({ ad, mode, onComple
     },
     {
       badge: 'Harakat',
-      title: ad.ctaText || defaultCtaLabel,
-      detail: ad.ctaUrl
+      title: resolvedCtaLabel,
+      detail: resolvedCtaUrl
         ? `Havolaga o'tish uchun pastdagi tugmani bosing (${ctaKind === 'website' ? 'Rasmiy sahifa' : 'Telegram'}).`
         : 'ECO HERO hamkorlik tarmog‘i',
     },
   ];
-
-  const canDismissNow =
-    isPassiveInterstitial ||
-    cooldownBlocked ||
-    mode === 'earn_coins' ||
-    (mode === 'post_purchase' && secondsLeft <= 0);
 
   const modalContent = (
     <div
@@ -286,15 +352,15 @@ export const AdPlayerModal: React.FC<AdPlayerModalProps> = ({ ad, mode, onComple
         animate={{ opacity: 1, scale: 1 }}
         transition={{ duration: 0.2, ease: 'easeOut' }}
         onClick={() => {
-          if (!videoUrl && !isInteractiveAd && ad.clickOpensLink !== false && ad.ctaUrl) {
+          if (!videoUrl && !isInteractiveAd && ad.clickOpensLink !== false && resolvedCtaUrl) {
             handleOpenDestination();
           }
         }}
         className={`relative w-full h-[100dvh] sm:h-[94dvh] sm:max-w-[520px] md:max-w-[720px] rounded-none sm:rounded-[28px] bg-[#030B08] sm:border sm:border-emerald-500/30 text-white shadow-2xl overflow-hidden flex flex-col justify-between ${
-          !videoUrl && !isInteractiveAd && ad.clickOpensLink !== false && ad.ctaUrl ? 'cursor-pointer' : ''
+          !videoUrl && !isInteractiveAd && ad.clickOpensLink !== false && resolvedCtaUrl ? 'cursor-pointer' : ''
         }`}
       >
-        {/* FULL-BLEED BACKGROUND VISUAL STAGE (occupies ~100% phone screen) */}
+        {/* FULL-BLEED BACKGROUND VISUAL STAGE */}
         <div className="absolute inset-0 z-0 bg-[#030B08] overflow-hidden">
           {posterUrl && (
             <img
@@ -357,26 +423,17 @@ export const AdPlayerModal: React.FC<AdPlayerModalProps> = ({ ad, mode, onComple
             />
           )}
 
-          {/* Edge-to-edge contrast scrims for crisp readability */}
           <div className="absolute inset-x-0 top-0 h-32 bg-gradient-to-b from-black/85 via-black/45 to-transparent pointer-events-none z-[3]" />
           <div className="absolute inset-x-0 bottom-0 h-[58%] bg-gradient-to-t from-[#020907] via-[#020907]/90 to-transparent pointer-events-none z-[3]" />
         </div>
 
-        {/* TOP SAFE-AREA PROGRESS BAR + CONTROLS */}
+        {/* TOP SAFE-AREA CONTROLS (Zero timers / countdowns) */}
         <div
           className="relative z-20 shrink-0"
           style={{ paddingTop: 'max(0px, env(safe-area-inset-top))' }}
         >
-          {/* Thin top progress strip */}
-          <div className="h-1 w-full bg-white/15">
-            <div
-              className="h-full bg-gradient-to-r from-[#00F5A0] via-emerald-400 to-amber-400 transition-[width] duration-700 ease-linear"
-              style={{ width: `${progressPercent}%` }}
-            />
-          </div>
-
-          <div className="px-3.5 sm:px-5 pt-3 pb-2 flex items-center justify-between gap-2">
-            {/* Left status / format indicator */}
+          <div className="px-3.5 sm:px-5 pt-3.5 pb-2 flex items-center justify-between gap-2">
+            {/* Left format controls */}
             <div className="flex items-center gap-2 min-w-0">
               <span className="px-2.5 py-1 rounded-full bg-black/70 border border-white/15 text-[10px] font-black uppercase tracking-wider text-amber-300 shrink-0">
                 Reklama
@@ -431,54 +488,21 @@ export const AdPlayerModal: React.FC<AdPlayerModalProps> = ({ ad, mode, onComple
               )}
             </div>
 
-            {/* Right Timer + Ergonomic Close Button */}
+            {/* Right Close X Button */}
             <div className="flex items-center gap-2 shrink-0" onClick={e => e.stopPropagation()}>
-              {cooldownBlocked ? (
-                <div className="flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-amber-500/25 border border-amber-400/40 text-amber-300 text-[11px] font-black">
-                  <Lock className="w-3.5 h-3.5" />
-                  <span>5 soat tanaffus</span>
-                </div>
-              ) : secondsLeft > 0 ? (
-                <div className="flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-black/75 border border-white/15 text-xs font-black font-mono tabular-nums">
-                  <Clock className="w-3.5 h-3.5 text-amber-400 animate-pulse" />
-                  <span>{formatTimer(secondsLeft)}</span>
-                </div>
-              ) : mode === 'post_purchase' ? (
-                <button
-                  type="button"
-                  onClick={() => onComplete()}
-                  className="min-h-[40px] flex items-center gap-1.5 px-3.5 py-1.5 rounded-full bg-emerald-500 hover:bg-emerald-400 text-slate-950 font-black text-xs uppercase tracking-wider shadow-lg cursor-pointer"
-                >
-                  <span>O&apos;tkazib yuborish</span>
-                  <SkipForward className="w-3.5 h-3.5" />
-                </button>
-              ) : mode === 'earn_coins' ? (
-                <div className="flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-emerald-500 text-slate-950 text-xs font-black">
-                  <CheckCircle2 className="w-3.5 h-3.5" />
-                  <span>Tayyor!</span>
-                </div>
-              ) : null}
-
-              {canDismissNow && (
-                <button
-                  type="button"
-                  onClick={
-                    mode === 'post_purchase'
-                      ? () => onComplete()
-                      : handleCloseInterstitial
-                  }
-                  aria-label="Reklamani yopish"
-                  className="min-h-[44px] px-3.5 rounded-full bg-black/80 hover:bg-white/20 border border-white/25 text-white text-xs font-black flex items-center gap-1.5 shadow-lg cursor-pointer transition-colors"
-                >
-                  <X className="w-4 h-4" />
-                  <span className="hidden sm:inline">Yopish</span>
-                </button>
-              )}
+              <button
+                type="button"
+                onClick={mode === 'post_purchase' ? () => onComplete() : handleCloseInterstitial}
+                aria-label="Reklamani yopish"
+                className="w-11 h-11 rounded-full bg-black/80 hover:bg-white/20 border border-white/25 text-white flex items-center justify-center shadow-lg cursor-pointer transition-colors"
+              >
+                <X className="w-5 h-5" />
+              </button>
             </div>
           </div>
         </div>
 
-        {/* CENTER INTERACTIVE STAGE (Only for interactive/card ads so user can engage directly) */}
+        {/* CENTER INTERACTIVE STAGE */}
         {isInteractiveAd && (
           <div
             onClick={e => e.stopPropagation()}
@@ -524,7 +548,7 @@ export const AdPlayerModal: React.FC<AdPlayerModalProps> = ({ ad, mode, onComple
                 >
                   Keyingi ma&apos;lumot →
                 </button>
-                {ad.ctaUrl && (
+                {resolvedCtaUrl && (
                   <button
                     type="button"
                     onClick={handleOpenDestination}
@@ -580,7 +604,7 @@ export const AdPlayerModal: React.FC<AdPlayerModalProps> = ({ ad, mode, onComple
                   ) : mode === 'earn_coins' ? (
                     <>
                       <Coins className="w-3.5 h-3.5 text-amber-400 shrink-0" />
-                      <span>+{rewardAmount} EcoCoin · {formatTimer(totalSeconds)}</span>
+                      <span>+{rewardAmount} EcoCoin</span>
                     </>
                   ) : (
                     <>
@@ -619,108 +643,111 @@ export const AdPlayerModal: React.FC<AdPlayerModalProps> = ({ ad, mode, onComple
             </div>
           )}
 
-          {/* Action CTA & Reward / Navigation Controls */}
+          {subFeedback && (
+            <div
+              className={`p-3 rounded-2xl border text-xs font-semibold flex items-center gap-2 ${
+                subVerified
+                  ? 'bg-emerald-500/20 border-emerald-400/40 text-emerald-200'
+                  : 'bg-amber-500/15 border-amber-500/35 text-amber-200'
+              }`}
+            >
+              {subVerified ? (
+                <CheckCircle2 className="w-4 h-4 text-emerald-400 shrink-0" />
+              ) : (
+                <Send className="w-4 h-4 text-amber-400 shrink-0" />
+              )}
+              <span>{subFeedback}</span>
+            </div>
+          )}
+
+          {/* Action CTA (QO'SHILISH preserved; Yopish va qaytish removed) */}
           <div className="flex flex-col sm:flex-row items-stretch sm:items-center gap-2.5 pt-1">
-            {ad.ctaUrl && (
+            {resolvedCtaUrl && (
               <button
                 type="button"
                 onClick={handleOpenDestination}
                 className="flex-1 min-h-[48px] px-5 py-3 rounded-2xl bg-gradient-to-r from-[#00F5A0] to-[#10B981] hover:brightness-105 text-[#04110B] font-black text-xs sm:text-sm uppercase tracking-wider flex items-center justify-center gap-2 shadow-xl shadow-emerald-500/25 cursor-pointer active:scale-[0.98] transition-all"
               >
                 <CtaIcon className="w-4 h-4 shrink-0" />
-                <span>{ad.ctaText || defaultCtaLabel}</span>
+                <span>{resolvedCtaLabel}</span>
                 <ExternalLink className="w-4 h-4 shrink-0" />
               </button>
             )}
 
-            {mode === 'post_purchase' ? (
+            {telegramChannelHandle && channelClicked && !subVerified && (
               <button
                 type="button"
-                disabled={secondsLeft > 0}
+                disabled={verifyingSub}
+                onClick={() => handleVerifyChannelSubscription(false)}
+                className="sm:w-auto min-h-[48px] px-4 py-3 rounded-2xl bg-white/12 hover:bg-white/20 border border-emerald-400/35 text-emerald-200 font-bold text-xs uppercase tracking-wider flex items-center justify-center gap-2 cursor-pointer disabled:opacity-60"
+              >
+                {verifyingSub ? (
+                  <Loader2 className="w-4 h-4 animate-spin" />
+                ) : (
+                  <RefreshCw className="w-4 h-4" />
+                )}
+                <span>Obunani tekshirish</span>
+              </button>
+            )}
+
+            {mode === 'post_purchase' && (
+              <button
+                type="button"
                 onClick={() => onComplete()}
+                className="sm:w-auto min-h-[48px] px-5 py-3 rounded-2xl font-black text-xs uppercase tracking-wider flex items-center justify-center gap-2 bg-white text-[#04110B] hover:bg-emerald-100 cursor-pointer transition-all"
+              >
+                <SkipForward className="w-4 h-4" />
+                <span>Vaucherni ko&apos;rish</span>
+              </button>
+            )}
+
+            {mode === 'earn_coins' && (
+              <button
+                type="button"
+                disabled={!earnReady || claiming || cooldownBlocked}
+                onClick={() => {
+                  if (claimedCoins !== null) {
+                    onComplete({ awardedCoins: claimedCoins });
+                  } else if (watchSessionId && earnReady && !claiming) {
+                    setClaiming(true);
+                    claimAdWatchReward(ad.id, watchSessionId)
+                      .then(res => {
+                        if (res.success) {
+                          const coins = res.awardedCoins || rewardAmount;
+                          setClaimedCoins(coins);
+                          onComplete({ awardedCoins: coins });
+                        }
+                      })
+                      .finally(() => setClaiming(false));
+                  }
+                }}
                 className={`sm:w-auto min-h-[48px] px-5 py-3 rounded-2xl font-black text-xs uppercase tracking-wider flex items-center justify-center gap-2 transition-all ${
-                  secondsLeft > 0
+                  !earnReady || claiming || cooldownBlocked
                     ? 'bg-white/10 text-slate-300 cursor-not-allowed'
-                    : 'bg-white text-[#04110B] hover:bg-emerald-100 cursor-pointer'
+                    : 'bg-amber-400 hover:bg-amber-300 text-[#04110B] shadow-lg cursor-pointer'
                 }`}
               >
-                {secondsLeft > 0 ? (
+                {claiming ? (
                   <>
-                    <Clock className="w-4 h-4" />
-                    <span>Vaucherga {formatTimer(secondsLeft)}</span>
+                    <Loader2 className="w-4 h-4 animate-spin" />
+                    <span>+{rewardAmount} EcoCoin...</span>
+                  </>
+                ) : claimedCoins !== null ? (
+                  <>
+                    <CheckCircle2 className="w-4 h-4" />
+                    <span>Davom etish (+{claimedCoins})</span>
+                  </>
+                ) : earnReady ? (
+                  <>
+                    <Coins className="w-4 h-4" />
+                    <span>+{rewardAmount} EcoCoin olish</span>
                   </>
                 ) : (
                   <>
-                    <SkipForward className="w-4 h-4" />
-                    <span>Vaucherni ko&apos;rish</span>
+                    <Loader2 className="w-4 h-4 animate-spin" />
+                    <span>+{rewardAmount} EcoCoin</span>
                   </>
                 )}
-              </button>
-            ) : mode === 'earn_coins' ? (
-              cooldownBlocked ? (
-                <button
-                  type="button"
-                  onClick={handleCloseInterstitial}
-                  className="sm:w-auto min-h-[48px] px-5 py-3 rounded-2xl bg-white/15 hover:bg-white/25 text-white font-black text-xs uppercase tracking-wider cursor-pointer"
-                >
-                  Yopish
-                </button>
-              ) : (
-                <button
-                  type="button"
-                  disabled={secondsLeft > 0 || claiming}
-                  onClick={() => {
-                    if (claimedCoins !== null) {
-                      onComplete({ awardedCoins: claimedCoins });
-                    } else if (watchSessionId && !claiming) {
-                      setClaiming(true);
-                      claimAdWatchReward(ad.id, watchSessionId)
-                        .then(res => {
-                          if (res.success) {
-                            const coins = res.awardedCoins || rewardAmount;
-                            setClaimedCoins(coins);
-                            onComplete({ awardedCoins: coins });
-                          }
-                        })
-                        .finally(() => setClaiming(false));
-                    }
-                  }}
-                  className={`sm:w-auto min-h-[48px] px-5 py-3 rounded-2xl font-black text-xs uppercase tracking-wider flex items-center justify-center gap-2 transition-all ${
-                    secondsLeft > 0 || claiming
-                      ? 'bg-white/10 text-slate-300 cursor-not-allowed'
-                      : 'bg-amber-400 hover:bg-amber-300 text-[#04110B] shadow-lg cursor-pointer'
-                  }`}
-                >
-                  {claiming ? (
-                    <>
-                      <Loader2 className="w-4 h-4 animate-spin" />
-                      <span>+{rewardAmount} EcoCoin...</span>
-                    </>
-                  ) : secondsLeft > 0 ? (
-                    <>
-                      <Clock className="w-4 h-4" />
-                      <span>+{rewardAmount} EcoCoin ({formatTimer(secondsLeft)})</span>
-                    </>
-                  ) : claimedCoins !== null ? (
-                    <>
-                      <CheckCircle2 className="w-4 h-4" />
-                      <span>Davom etish (+{claimedCoins})</span>
-                    </>
-                  ) : (
-                    <>
-                      <Coins className="w-4 h-4" />
-                      <span>+{rewardAmount} EcoCoin olish</span>
-                    </>
-                  )}
-                </button>
-              )
-            ) : (
-              <button
-                type="button"
-                onClick={handleCloseInterstitial}
-                className="sm:w-auto min-h-[48px] px-5 py-3 rounded-2xl bg-white/10 hover:bg-white/20 border border-white/15 text-white font-bold text-xs uppercase tracking-wider cursor-pointer transition-colors"
-              >
-                Yopish va qaytish
               </button>
             )}
           </div>

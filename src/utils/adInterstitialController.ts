@@ -4,12 +4,45 @@ import { resolveMediaUrl } from './api';
 const STORAGE_KEY = 'ecohero_interstitial_cap_v1';
 const SESSION_COUNT_KEY = 'ecohero_interstitial_session_count_v1';
 const SESSION_LAST_AD_KEY = 'ecohero_interstitial_last_ad_v1';
+const GUEST_AD_KEY = 'ecohero_guest_ad_key_v1';
 
 // Frequency capping rules to avoid repetitive or intrusive ads
 export const INTERSTITIAL_GLOBAL_COOLDOWN_MS = 4 * 60 * 1000; // 4 minutes between auto interstitials
 export const INTERSTITIAL_PER_AD_COOLDOWN_MS = 30 * 60 * 1000; // 30 minutes before repeating the same ad
 export const INTERSTITIAL_DISMISS_COOLDOWN_MS = 45 * 60 * 1000; // 45 minutes if user closed that specific ad
 export const INTERSTITIAL_MAX_PER_SESSION = 5;
+
+export function getOrCreateGuestAdKey(): string {
+  if (typeof window === 'undefined') return '';
+  try {
+    const existing = String(window.localStorage.getItem(GUEST_AD_KEY) || '').trim();
+    if (/^[a-zA-Z0-9_-]{8,64}$/.test(existing)) return existing;
+    const generated = `g_${Date.now().toString(36)}_${Math.random().toString(36).slice(2, 10)}`;
+    window.localStorage.setItem(GUEST_AD_KEY, generated);
+    return generated;
+  } catch {
+    return '';
+  }
+}
+
+export function extractAdTelegramChannelHandle(ad?: EcoAd | null): string {
+  if (!ad) return '';
+  const explicit = String(ad.channelUsername || '').trim();
+  if (explicit) {
+    if (/^-?\d+$/.test(explicit)) return explicit;
+    const m = explicit.match(/(?:https?:\/\/)?(?:t\.me|telegram\.me)\/([A-Za-z0-9_]+)/i);
+    const handle = m && m[1] ? `@${m[1]}` : explicit.startsWith('@') ? explicit : `@${explicit}`;
+    if (!handle.toLowerCase().endsWith('bot')) return handle;
+  }
+  const ctaUrl = String(ad.ctaUrl || '').trim();
+  if (!ctaUrl || ad.ctaType === 'telegram_bot') return '';
+  const m = ctaUrl.match(/(?:https?:\/\/)?(?:t\.me|telegram\.me)\/([A-Za-z0-9_]+)/i);
+  if (m && m[1] && !m[1].startsWith('+') && m[1].toLowerCase() !== 'joinchat') {
+    const handle = `@${m[1]}`;
+    if (!handle.toLowerCase().endsWith('bot')) return handle;
+  }
+  return '';
+}
 
 interface InterstitialCapState {
   lastShownAt: number;

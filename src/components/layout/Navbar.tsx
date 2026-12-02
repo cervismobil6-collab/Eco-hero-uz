@@ -121,11 +121,15 @@ export const Navbar: React.FC = () => {
     sponsor: { label: 'Homiy', color: 'text-purple-400', bg: 'bg-purple-400/10' },
   };
 
+  const isHomeView = activeTab === 'home';
+
   return (
     <header
       className={`sticky top-0 z-50 w-full transition-all duration-300 ${
         scrolled
-          ? 'bg-white/92 dark:bg-[#040D0A]/90 backdrop-blur-xl border-b border-[var(--eco-border)] shadow-sm'
+          ? isHomeView
+            ? 'bg-[#041B12]/80 backdrop-blur-xl border-b border-emerald-400/25 shadow-lg shadow-black/25'
+            : 'bg-white/92 dark:bg-[#040D0A]/90 backdrop-blur-xl border-b border-[var(--eco-border)] shadow-sm'
           : 'bg-transparent border-b border-transparent'
       }`}
     >
@@ -159,18 +163,24 @@ export const Navbar: React.FC = () => {
                 </div>
               </div>
               <div className="flex flex-col min-w-0 text-left">
-                <span className="font-display font-extrabold text-lg sm:text-xl tracking-tight text-slate-900 dark:text-white leading-none whitespace-nowrap">
+                <span
+                  className={`font-display font-extrabold text-lg sm:text-xl tracking-tight leading-none whitespace-nowrap ${
+                    isHomeView
+                      ? 'text-white drop-shadow-[0_1px_6px_rgba(0,0,0,0.45)]'
+                      : 'text-slate-900 dark:text-white'
+                  }`}
+                >
                   {brandName.toLowerCase() === 'ecohero' ? (
                     <>
-                      Eco<span style={{ color: 'var(--eco-primary)' }}>Hero</span>
+                      Eco<span style={isHomeView ? { color: '#34D399' } : { color: 'var(--eco-primary)' }}>Hero</span>
                     </>
                   ) : (
                     brandName
                   )}
                 </span>
                 <span
-                  style={{ color: 'var(--eco-primary)' }}
-                  className="text-[9px] sm:text-[10px] font-bold uppercase tracking-widest mt-0.5 whitespace-nowrap opacity-85"
+                  style={isHomeView ? { color: '#A7F3D0' } : { color: 'var(--eco-primary)' }}
+                  className="text-[9px] sm:text-[10px] font-bold uppercase tracking-widest mt-0.5 whitespace-nowrap opacity-90"
                 >
                   {brandSubtitle}
                 </span>
@@ -179,7 +189,13 @@ export const Navbar: React.FC = () => {
           </div>
 
           {/* Desktop Nav */}
-          <nav className="hidden xl:flex items-center bg-white/85 dark:bg-[#071812]/85 rounded-full p-1 border border-[var(--eco-border)] backdrop-blur-md shadow-xs">
+          <nav
+            className={`hidden xl:flex items-center rounded-full p-1 border backdrop-blur-md shadow-xs ${
+              isHomeView
+                ? 'bg-[#052116]/72 border-emerald-400/28'
+                : 'bg-white/85 dark:bg-[#071812]/85 border-[var(--eco-border)]'
+            }`}
+          >
             {navLinks.slice(0, 8).map(link => {
               const Icon = link.icon;
               const isActive =
@@ -194,6 +210,8 @@ export const Navbar: React.FC = () => {
                   className={`relative flex items-center gap-1.5 px-3.5 py-2 text-xs font-bold rounded-full transition-colors whitespace-nowrap shrink-0 cursor-pointer ${
                     isActive
                       ? ''
+                      : isHomeView
+                      ? 'text-emerald-100/85 hover:text-white'
                       : 'text-slate-600 dark:text-slate-300 hover:text-slate-900 dark:hover:text-white'
                   }`}
                 >
@@ -222,7 +240,11 @@ export const Navbar: React.FC = () => {
               whileHover={{ y: -1 }}
               whileTap={{ scale: 0.98 }}
               onClick={() => setActiveTab('coins')}
-              className="hidden sm:flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-amber-400/10 border border-amber-400/25 text-amber-600 dark:text-amber-300 text-xs font-extrabold shadow-sm cursor-pointer hover:bg-amber-400/15 transition-colors"
+              className={`hidden sm:flex items-center gap-2 px-3.5 py-1.5 rounded-full border text-xs font-extrabold shadow-sm cursor-pointer transition-colors ${
+                isHomeView
+                  ? 'bg-[#062418]/75 backdrop-blur-md border-amber-400/35 text-amber-300 hover:bg-[#082E1F]/85'
+                  : 'bg-amber-400/10 border-amber-400/25 text-amber-600 dark:text-amber-300 hover:bg-amber-400/15'
+              }`}
             >
               <Coins className="w-4 h-4 fill-amber-500/20" />
               <span className="font-mono tabular-nums">{user.ecoCoins.toLocaleString()}</span>
@@ -233,7 +255,11 @@ export const Navbar: React.FC = () => {
               <button
                 onClick={() => setNotifDropdownOpen(!notifDropdownOpen)}
                 aria-label="Bildirishnomalar"
-                className="p-2 sm:p-2.5 rounded-full bg-white/80 dark:bg-[#081C15]/80 border border-slate-200/70 dark:border-emerald-500/15 text-slate-600 dark:text-slate-300 hover:border-emerald-500/40 transition-colors relative cursor-pointer"
+                className={`p-2 sm:p-2.5 rounded-full border transition-colors relative cursor-pointer ${
+                  isHomeView
+                    ? 'bg-[#062418]/72 backdrop-blur-md border-emerald-400/28 text-emerald-100 hover:border-emerald-300/55'
+                    : 'bg-white/80 dark:bg-[#081C15]/80 border-slate-200/70 dark:border-emerald-500/15 text-slate-600 dark:text-slate-300 hover:border-emerald-500/40'
+                }`}
               >
                 <Bell className="w-4 h-4 sm:w-5 sm:h-5" />
                 <AnimatePresence>
@@ -291,9 +317,11 @@ export const Navbar: React.FC = () => {
               <motion.button
                 whileTap={{ scale: 0.95 }}
                 onClick={() => setRoleMenuOpen(!roleMenuOpen)}
-                className={`flex items-center gap-1 sm:gap-2 pl-1 pr-2 sm:pr-3 py-1 rounded-full border border-emerald-500/20 transition-all cursor-pointer ${
-                  roleLabels[user.role]?.bg || 'bg-slate-100 dark:bg-white/5'
-                } ${roleLabels[user.role]?.color || 'text-slate-600 dark:text-slate-300'}`}
+                className={`flex items-center gap-1 sm:gap-2 pl-1 pr-2 sm:pr-3 py-1 rounded-full border transition-all cursor-pointer ${
+                  isHomeView
+                    ? 'bg-[#062418]/72 backdrop-blur-md border-emerald-400/30 text-emerald-200 hover:border-emerald-300/55'
+                    : `border-emerald-500/20 ${roleLabels[user.role]?.bg || 'bg-slate-100 dark:bg-white/5'} ${roleLabels[user.role]?.color || 'text-slate-600 dark:text-slate-300'}`
+                }`}
               >
                 <div className="w-7 h-7 sm:w-8 sm:h-8 rounded-full overflow-hidden border-2 border-[var(--eco-border)] bg-[#040D0A]">
                   <img
@@ -448,9 +476,13 @@ export const Navbar: React.FC = () => {
             <button
               onClick={toggleTheme}
               aria-label="Mavzuni o'zgartirish"
-              className="p-2 sm:p-2.5 rounded-full bg-white/80 dark:bg-[#081C15]/80 border border-slate-200/70 dark:border-emerald-500/15 text-slate-600 dark:text-slate-300 hover:border-emerald-500/40 transition-colors cursor-pointer"
+              className={`p-2 sm:p-2.5 rounded-full border transition-colors cursor-pointer ${
+                isHomeView
+                  ? 'bg-[#062418]/72 backdrop-blur-md border-emerald-400/28 text-emerald-100 hover:border-emerald-300/55'
+                  : 'bg-white/80 dark:bg-[#081C15]/80 border-slate-200/70 dark:border-emerald-500/15 text-slate-600 dark:text-slate-300 hover:border-emerald-500/40'
+              }`}
             >
-              {theme === 'dark' ? <Sun className="w-4 h-4 sm:w-5 sm:h-5 text-amber-400" /> : <Moon className="w-4 h-4 sm:w-5 sm:h-5" />}
+              {theme === 'dark' ? <Sun className="w-4 h-4 sm:w-5 sm:h-5 text-amber-400" /> : <Moon className={`w-4 h-4 sm:w-5 sm:h-5 ${isHomeView ? 'text-amber-300' : ''}`} />}
             </button>
 
             {/* Mobile Menu Btn */}
@@ -472,7 +504,11 @@ export const Navbar: React.FC = () => {
             onClick={openDailyStreakModal}
             aria-label="Kunlik Eko-Streak kalendarini ochish"
             className={`group inline-flex max-w-full items-center gap-1.5 px-3 py-1 rounded-full border text-[11px] font-bold transition-all cursor-pointer whitespace-nowrap ${
-              streakState.claimedToday
+              isHomeView
+                ? streakState.claimedToday
+                  ? 'bg-[#062418]/72 backdrop-blur-md border-emerald-400/32 text-emerald-50 hover:border-emerald-300/60 shadow-sm shadow-black/25'
+                  : 'bg-[#08281B]/78 backdrop-blur-md border-amber-400/55 text-amber-100 hover:border-amber-300 shadow-sm shadow-black/25'
+                : streakState.claimedToday
                 ? 'bg-emerald-500/10 dark:bg-[#071D15]/90 border-emerald-500/30 text-slate-700 dark:text-emerald-200 hover:border-emerald-400/60'
                 : 'bg-amber-500/15 dark:bg-amber-500/15 border-amber-400/50 text-amber-700 dark:text-amber-200 hover:border-amber-300 shadow-sm shadow-amber-500/10'
             }`}

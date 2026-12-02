@@ -167,7 +167,7 @@ const ALLOWED_CATALOG_FIELDS: Record<string, string[]> = {
   eco_ads: [
     'id', 'title', 'sponsorId', 'sponsorName', 'sponsorLogo', 'type', 'placement',
     'headline', 'subheadline', 'imageUrl', 'videoUrl', 'ctaText', 'ctaUrl',
-    'ctaType', 'clickOpensLink', 'rewardCoins', 'skipAfterSeconds',
+    'ctaType', 'channelUsername', 'clickOpensLink', 'rewardCoins', 'skipAfterSeconds',
     'isVerifiedSponsor', 'startDate', 'endDate', 'status',
     'impressionsCount', 'clicksCount', 'complianceNote', 'createdAt', 'updatedAt',
   ],
@@ -527,5 +527,69 @@ export async function fetchLiveMetricsFromFirestoreRest(): Promise<Record<string
   const cfg = getFirebaseConfig();
   if (!cfg) return null;
   return getSingleFirestoreDoc('live_metrics', 'global');
+}
+
+export async function syncUserAdStateToFirestoreRest(
+  userId: string,
+  state: Record<string, any>,
+  firebaseIdToken?: string | null
+): Promise<boolean> {
+  const cfg = getFirebaseConfig();
+  const baseUrl = getFirestoreBaseUrl();
+  if (!cfg || !baseUrl || !firebaseIdToken || !isValidDocId(userId) || !state) return false;
+
+  const payload = stripUndefinedDeep({
+    userId,
+    lastShownAdId: state.lastShownAdId ? String(state.lastShownAdId).slice(0, 128) : null,
+    lastShownAt: state.lastShownAt ? String(state.lastShownAt).slice(0, 64) : null,
+    nextAdId: state.nextAdId ? String(state.nextAdId).slice(0, 128) : null,
+    totalShownCount: Math.max(0, Number(state.totalShownCount) || 0),
+    impressionHistory: Array.isArray(state.impressionHistory) ? state.impressionHistory.slice(0, 50) : [],
+    perAdStats: state.perAdStats && typeof state.perAdStats === 'object' ? state.perAdStats : {},
+    subscriptions: state.subscriptions && typeof state.subscriptions === 'object' ? state.subscriptions : {},
+    updatedAt: String(state.updatedAt || new Date().toISOString()).slice(0, 64),
+  });
+
+  try {
+    const resp = await fetch(
+      `${baseUrl}/user_ad_states/${encodeURIComponent(userId)}?key=${encodeURIComponent(cfg.apiKey)}`,
+      {
+        method: 'PATCH',
+        headers: {
+          'Content-Type': 'application/json',
+          Authorization: `Bearer ${firebaseIdToken}`,
+        },
+        signal: AbortSignal.timeout(5000),
+        body: JSON.stringify({ fields: toFirestoreFields(payload) }),
+      }
+    );
+    return resp.ok;
+  } catch {
+    return false;
+  }
+}
+
+export async function fetchUserAdStateFromFirestoreRest(
+  userId: string,
+  firebaseIdToken?: string | null
+): Promise<Record<string, any> | null> {
+  const cfg = getFirebaseConfig();
+  const baseUrl = getFirestoreBaseUrl();
+  if (!cfg || !baseUrl || !firebaseIdToken || !isValidDocId(userId)) return null;
+
+  try {
+    const resp = await fetch(
+      `${baseUrl}/user_ad_states/${encodeURIComponent(userId)}?key=${encodeURIComponent(cfg.apiKey)}`,
+      {
+        headers: { Authorization: `Bearer ${firebaseIdToken}` },
+        signal: AbortSignal.timeout(5000),
+      }
+    );
+    if (!resp.ok) return null;
+    const raw = await resp.json();
+    return fromFirestoreDoc(raw);
+  } catch {
+    return null;
+  }
 }
 

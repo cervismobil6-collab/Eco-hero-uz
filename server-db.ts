@@ -89,6 +89,38 @@ export interface SchoolCaptainAwardRecord {
   lastNotifiedAt?: string;
 }
 
+export interface UserAdSubscriptionEntry {
+  adId: string;
+  channelHandle: string;
+  isSubscribed: boolean;
+  memberStatus?: string;
+  subscribedAt?: string;
+  unsubscribedAt?: string;
+  lastCheckedAt: string;
+}
+
+export interface UserAdImpressionEntry {
+  adId: string;
+  shownAt: string;
+}
+
+export interface UserAdPerAdStat {
+  shownCount: number;
+  lastShownAt: string;
+}
+
+export interface UserAdStateRecord {
+  userId: string;
+  lastShownAdId: string | null;
+  lastShownAt: string | null;
+  nextAdId: string | null;
+  totalShownCount: number;
+  impressionHistory: UserAdImpressionEntry[];
+  perAdStats: Record<string, UserAdPerAdStat>;
+  subscriptions: Record<string, UserAdSubscriptionEntry>;
+  updatedAt: string;
+}
+
 export interface UnifiedDatabase {
   users: Record<string, any>;
   schools: any[];
@@ -123,6 +155,7 @@ export interface UnifiedDatabase {
   chatMessages: any[];
   chatPermissions: any[];
   adRewardClaims: { id: string; userId: string; adId: string; amount: number; claimedAt: string }[];
+  userAdStates: Record<string, UserAdStateRecord>;
   ecoMissions: any[];
   missionSubmissions: any[];
   missionCompletions: Record<string, string[]>;
@@ -1366,6 +1399,7 @@ function createDefaultDatabase(): UnifiedDatabase {
     chatMessages: [...SEED_CHAT_MESSAGES],
     chatPermissions: [],
     adRewardClaims: [],
+    userAdStates: {},
     ecoMissions: [...SEED_ECO_MISSIONS],
     missionSubmissions: [],
     missionCompletions: {},
@@ -1884,6 +1918,8 @@ function loadUnifiedDatabase(): { db: UnifiedDatabase; needsSave: boolean } {
         chatMessages: Array.isArray(parsed.chatMessages) ? parsed.chatMessages : [],
         chatPermissions: Array.isArray(parsed.chatPermissions) ? parsed.chatPermissions : [],
         adRewardClaims: Array.isArray(parsed.adRewardClaims) ? parsed.adRewardClaims : [],
+        userAdStates:
+          parsed.userAdStates && typeof parsed.userAdStates === 'object' ? parsed.userAdStates : {},
         ecoMissions: (() => {
           const hasMissionsArray = Array.isArray(parsed.ecoMissions);
           const existingMissions = hasMissionsArray
@@ -3058,6 +3094,7 @@ export function exportCompactBackupSnapshot() {
       monthlyAwards: centralDb.monthlyAwards || [],
       schoolCaptainAwards: centralDb.schoolCaptainAwards || [],
       adRewardClaims: centralDb.adRewardClaims || [],
+      userAdStates: centralDb.userAdStates || {},
     }),
   };
 }
@@ -3098,6 +3135,7 @@ export function mergeDatabaseSnapshotNonDestructive(rawSnapshot: any): {
       schoolCaptainAwards: rawSnapshot.schoolCaptainAwards,
       studentMonthlyAwards: rawSnapshot.studentMonthlyAwards,
       adRewardClaims: rawSnapshot.adRewardClaims,
+      userAdStates: rawSnapshot.userAdStates,
       uidAliases: rawSnapshot.uidAliases,
       dailyQuizClaims: rawSnapshot.dailyQuizClaims,
       missionCompletions: rawSnapshot.missionCompletions,
@@ -3253,6 +3291,29 @@ export function mergeDatabaseSnapshotNonDestructive(rawSnapshot: any): {
     if (Array.isArray(extra.schoolCaptainAwards)) mergeArrayById('schoolCaptainAwards', extra.schoolCaptainAwards);
     if (Array.isArray(extra.studentMonthlyAwards)) mergeArrayById('studentMonthlyAwards', extra.studentMonthlyAwards);
     if (Array.isArray(extra.adRewardClaims)) mergeArrayById('adRewardClaims', extra.adRewardClaims);
+    if (extra.userAdStates && typeof extra.userAdStates === 'object') {
+      if (!centralDb.userAdStates) centralDb.userAdStates = {};
+      for (const [uid, st] of Object.entries(extra.userAdStates) as [string, any][]) {
+        if (!uid || !st || typeof st !== 'object') continue;
+        const existing = centralDb.userAdStates[uid];
+        if (!existing) {
+          centralDb.userAdStates[uid] = st;
+          changed = true;
+        } else {
+          const existingTs = Date.parse(String(existing.updatedAt || existing.lastShownAt || '')) || 0;
+          const incomingTs = Date.parse(String(st.updatedAt || st.lastShownAt || '')) || 0;
+          if (incomingTs > existingTs) {
+            centralDb.userAdStates[uid] = {
+              ...existing,
+              ...st,
+              subscriptions: { ...(existing.subscriptions || {}), ...(st.subscriptions || {}) },
+              perAdStats: { ...(existing.perAdStats || {}), ...(st.perAdStats || {}) },
+            };
+            changed = true;
+          }
+        }
+      }
+    }
 
     if (extra.uidAliases && typeof extra.uidAliases === 'object') {
       centralDb.uidAliases = { ...extra.uidAliases, ...(centralDb.uidAliases || {}) };
@@ -4042,6 +4103,53 @@ export function mergeUserAccounts(
   }
   for (const adClaim of centralDb.adRewardClaims || []) {
     if (adClaim.userId === secondaryUid) adClaim.userId = primaryUid;
+  }
+  if (centralDb.userAdStates && centralDb.userAdStates[secondaryUid]) {
+    const secAdState = centralDb.userAdStates[secondaryUid];
+    const priAdState = centralDb.userAdStates[primaryUid];
+    if (!priAdState) {
+      centralDb.userAdStates[primaryUid] = { ...secAdState, userId: primaryUid };
+    } else {
+      const priLastTs = Date.parse(String(priAdState.lastShownAt || '')) || 0;
+      const secLastTs = Date.parse(String(secAdState.lastShownAt || '')) || 0;
+      const mergedPerAd: Record<string, UserAdPerAdStat> = { ...(priAdState.perAdStats || {}) };
+      for (const [adId, st] of Object.entries(secAdState.perAdStats || {})) {
+        const prev = mergedPerAd[adId];
+        if (!prev) {
+          mergedPerAd[adId] = st;
+        } else {
+          mergedPerAd[adId] = {
+            shownCount: Number(prev.shownCount || 0) + Number(st.shownCount || 0),
+            lastShownAt:
+              (Date.parse(String(st.lastShownAt || '')) || 0) > (Date.parse(String(prev.lastShownAt || '')) || 0)
+                ? st.lastShownAt
+                : prev.lastShownAt,
+          };
+        }
+      }
+      const mergedSubs: Record<string, UserAdSubscriptionEntry> = { ...(priAdState.subscriptions || {}) };
+      for (const [adId, sub] of Object.entries(secAdState.subscriptions || {})) {
+        const prev = mergedSubs[adId];
+        if (!prev || (Date.parse(String(sub.lastCheckedAt || '')) || 0) > (Date.parse(String(prev.lastCheckedAt || '')) || 0)) {
+          mergedSubs[adId] = sub;
+        }
+      }
+      const mergedHistory = [...(priAdState.impressionHistory || []), ...(secAdState.impressionHistory || [])]
+        .sort((a, b) => (Date.parse(String(b.shownAt || '')) || 0) - (Date.parse(String(a.shownAt || '')) || 0))
+        .slice(0, 50);
+      centralDb.userAdStates[primaryUid] = {
+        userId: primaryUid,
+        lastShownAdId: secLastTs > priLastTs ? secAdState.lastShownAdId : priAdState.lastShownAdId,
+        lastShownAt: secLastTs > priLastTs ? secAdState.lastShownAt : priAdState.lastShownAt,
+        nextAdId: secLastTs > priLastTs ? secAdState.nextAdId : priAdState.nextAdId,
+        totalShownCount: Number(priAdState.totalShownCount || 0) + Number(secAdState.totalShownCount || 0),
+        impressionHistory: mergedHistory,
+        perAdStats: mergedPerAd,
+        subscriptions: mergedSubs,
+        updatedAt: new Date().toISOString(),
+      };
+    }
+    delete centralDb.userAdStates[secondaryUid];
   }
   for (const scan of centralDb.qrEcoScans || []) {
     if (scan.studentUid === secondaryUid) scan.studentUid = primaryUid;

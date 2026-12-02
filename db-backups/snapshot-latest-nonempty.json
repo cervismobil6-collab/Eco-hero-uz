@@ -108,6 +108,113 @@
     "updatedAt": "2026-11-01T08:00:00Z",
     "updatedBy": "super_admin_system"
   },
+  "siteSettings": {
+    "id": "global",
+    "version": 1,
+    "brand": {
+      "appName": "EcoHero",
+      "appSubtitle": "O'zbekiston",
+      "tagline": {
+        "uz": "Plastik yig' — ona tabiatga mehr ko'rsat",
+        "ru": "Собирай пластик — береги родную природу",
+        "en": "Collect plastic — care for our living nature"
+      },
+      "botUsername": "Ecoheros_bot",
+      "supportUrl": "https://t.me/Ecoheros_uz",
+      "newsChannelUrl": "https://t.me/EcoHerouz"
+    },
+    "images": {
+      "logoUrl": "/icon-192.png",
+      "faviconUrl": "/favicon.png",
+      "ogCoverUrl": "/og-cover.jpg",
+      "botAvatarUrl": "/icon-512.png",
+      "botWelcomeBannerUrl": "",
+      "homeHeroBannerUrl": "/assets/eco/eco_forest.jpg",
+      "newsEmblemUrl": "/assets/eco/mission_earth.jpg",
+      "defaultPostImageUrl": "/assets/schools/eco_courtyard.jpg",
+      "quickRatingPhotoUrl": "/assets/eco/ecocoin_vault.jpg",
+      "quickBilimPhotoUrl": "/assets/eco/mission_books.jpg",
+      "quickGiftLeavesUrl": "/assets/eco/gift_leaves.jpg",
+      "quickChampionshipCupUrl": "/assets/eco/trophy_crest.jpg",
+      "quickMissionTargetUrl": "/assets/eco/quest_chest.jpg",
+      "quickInviteGiftUrl": "/assets/eco/gift_leaves.jpg",
+      "missionDefaultPhotoUrl": "/assets/eco/mission_ecology.jpg",
+      "missionPlantingPhotoUrl": "/assets/eco/mission_planting.jpg",
+      "missionCleanupPhotoUrl": "/assets/eco/clean_nature.jpg",
+      "missionEarthPhotoUrl": "/assets/eco/mission_earth.jpg",
+      "missionBooksPhotoUrl": "/assets/eco/mission_books.jpg",
+      "shopDefaultItemUrl": "/assets/eco/gift_leaves.jpg",
+      "shopBannerUrl": "/assets/eco/ecocoin_vault.jpg",
+      "adDefaultBannerUrl": "/assets/eco/eco_forest.jpg",
+      "defaultAvatarUrl": "/assets/eco/avatar_default.jpg",
+      "profileHeroBackdropUrl": "/assets/eco/eco_forest.jpg",
+      "kabinetEarthSproutUrl": "/assets/eco/mission_planting.jpg",
+      "profileEmblemUrl": "/assets/eco/trophy_crest.jpg",
+      "schoolDefaultLogoUrl": "/assets/schools/tashkent_campus.jpg",
+      "mediaCameraUrl": "/assets/eco/eco_camera.jpg"
+    },
+    "homeCards": [
+      {
+        "id": "card_rating",
+        "title": {
+          "uz": "Musobaqalar",
+          "ru": "Соревнования",
+          "en": "Competitions"
+        },
+        "subtitle": {
+          "uz": "Faol bo'ling va maktabingizni yuqoriga olib chiqing",
+          "ru": "Участвуйте и поднимайтесь в рейтинге",
+          "en": "Stay active and climb the leaderboard"
+        },
+        "actionLabel": {
+          "uz": "Reyting",
+          "ru": "Рейтинг",
+          "en": "Rankings"
+        },
+        "imageUrl": "/assets/eco/ecocoin_vault.jpg",
+        "targetTab": "rating",
+        "visible": true,
+        "order": 0
+      },
+      {
+        "id": "card_eco_bilim",
+        "title": {
+          "uz": "Eco Bilim",
+          "ru": "Эко-Знания",
+          "en": "Eco Learning"
+        },
+        "subtitle": {
+          "uz": "Tabiat va ekologiya fanidan qiziqarli testlar",
+          "ru": "Экологические тесты и викторины",
+          "en": "Environmental quizzes & learning"
+        },
+        "actionLabel": {
+          "uz": "Testlar",
+          "ru": "Тесты",
+          "en": "Quizzes"
+        },
+        "imageUrl": "/assets/eco/mission_books.jpg",
+        "targetTab": "eco_bilim",
+        "visible": true,
+        "order": 1
+      }
+    ],
+    "theme": {
+      "activePresetId": "default",
+      "allowUserThemeOverride": true,
+      "nationalPattern": "atlas",
+      "patternOpacity": 0.045,
+      "customColors": {}
+    },
+    "texts": {
+      "uz": {},
+      "ru": {},
+      "en": {}
+    },
+    "updatedAt": "2026-12-02T09:19:09.317Z",
+    "updatedByUid": "system",
+    "updatedByName": "System"
+  },
   "shopItems": [
     {
       "id": "shop_phone_01",
@@ -540,7 +647,7 @@
       "startDate": "2026-11-03",
       "endDate": "2026-12-20",
       "status": "active",
-      "impressionsCount": 2890,
+      "impressionsCount": 2891,
       "clicksCount": 245,
       "complianceNote": "Ta'limiy stipendiya va bepul o'quv dasturlari haqidagi ijtimoiy reklama."
     },
@@ -736,6 +843,7 @@
     }
   ],
   "monthlyAwards": [],
+  "schoolCaptainAwards": [],
   "ratingConfigs": {
     "schoolRatings": {},
     "districtStudentRatings": {}
@@ -744,6 +852,29 @@
   "chatMessages": [],
   "chatPermissions": [],
   "adRewardClaims": [],
+  "userAdStates": {
+    "guest_guest_verify_smoke_001": {
+      "userId": "guest_guest_verify_smoke_001",
+      "lastShownAdId": "ad_02",
+      "lastShownAt": "2026-12-02T09:19:14.160Z",
+      "nextAdId": "ad_03",
+      "totalShownCount": 1,
+      "impressionHistory": [
+        {
+          "adId": "ad_02",
+          "shownAt": "2026-12-02T09:19:14.160Z"
+        }
+      ],
+      "perAdStats": {
+        "ad_02": {
+          "shownCount": 1,
+          "lastShownAt": "2026-12-02T09:19:14.160Z"
+        }
+      },
+      "subscriptions": {},
+      "updatedAt": "2026-12-02T09:19:14.160Z"
+    }
+  },
   "ecoMissions": [
     {
       "id": "mission_1795338698998_3ert",
@@ -2549,7 +2680,7 @@
   "telegramLoginTokens": {},
   "meta": {
     "version": 2,
-    "updatedAt": "2026-11-30T10:22:18.571Z",
+    "updatedAt": "2026-12-02T09:19:14.174Z",
     "purgedDemoDataV2": true,
     "botProfileLastSyncedAt": "2026-11-30T10:04:19.140Z",
     "botProfileLastResults": {

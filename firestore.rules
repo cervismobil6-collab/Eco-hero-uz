@@ -395,7 +395,7 @@ service cloud.firestore {
         data.keys().hasOnly([
           'id', 'title', 'sponsorId', 'sponsorName', 'sponsorLogo', 'type', 'placement',
           'headline', 'subheadline', 'imageUrl', 'videoUrl', 'ctaText', 'ctaUrl',
-          'ctaType', 'clickOpensLink',
+          'ctaType', 'channelUsername', 'clickOpensLink',
           'rewardCoins', 'skipAfterSeconds', 'isVerifiedSponsor', 'startDate', 'endDate',
           'status', 'impressionsCount', 'clicksCount', 'complianceNote', 'createdAt', 'updatedAt'
         ]) &&
@@ -404,7 +404,7 @@ service cloud.firestore {
         (!('sponsorId' in data) || (data.sponsorId is string && data.sponsorId.size() <= 128)) &&
         (!('sponsorName' in data) || (data.sponsorName is string && data.sponsorName.size() <= 150)) &&
         (!('sponsorLogo' in data) || (data.sponsorLogo is string && data.sponsorLogo.size() <= 1024)) &&
-        (!('type' in data) || data.type in ['banner', 'video', 'card']) &&
+        (!('type' in data) || data.type in ['banner', 'video', 'card', 'interactive']) &&
         data.placement in ['home_top', 'home_middle', 'shop_top', 'map_banner', 'media_sidebar', 'post_purchase', 'earn_coins'] &&
         data.headline is string && data.headline.size() <= 300 &&
         (!('subheadline' in data) || (data.subheadline is string && data.subheadline.size() <= 500)) &&
@@ -413,6 +413,7 @@ service cloud.firestore {
         (!('ctaText' in data) || (data.ctaText is string && data.ctaText.size() <= 80)) &&
         (!('ctaUrl' in data) || (data.ctaUrl is string && data.ctaUrl.size() <= 1024)) &&
         (!('ctaType' in data) || data.ctaType in ['website', 'telegram_bot', 'telegram_channel']) &&
+        (!('channelUsername' in data) || (data.channelUsername is string && data.channelUsername.size() <= 120)) &&
         (!('clickOpensLink' in data) || data.clickOpensLink is bool) &&
         (!('isVerifiedSponsor' in data) || data.isVerifiedSponsor is bool) &&
         (!('startDate' in data) || (data.startDate is string && data.startDate.size() <= 64)) &&
@@ -423,6 +424,23 @@ service cloud.firestore {
         (!('createdAt' in data) || data.createdAt is timestamp || (data.createdAt is string && data.createdAt.size() <= 64)) &&
         (!('updatedAt' in data) || data.updatedAt is timestamp || (data.updatedAt is string && data.updatedAt.size() <= 64)) &&
         data.status in ['active', 'paused', 'pending', 'expired'];
+    }
+
+    function isValidUserAdState(data) {
+      return data.keys().hasAll(['userId', 'totalShownCount', 'updatedAt']) &&
+        data.keys().hasOnly([
+          'userId', 'lastShownAdId', 'lastShownAt', 'nextAdId',
+          'totalShownCount', 'impressionHistory', 'perAdStats', 'subscriptions', 'updatedAt'
+        ]) &&
+        isValidId(data.userId) &&
+        (!('lastShownAdId' in data) || data.lastShownAdId == null || (data.lastShownAdId is string && data.lastShownAdId.size() <= 128)) &&
+        (!('lastShownAt' in data) || data.lastShownAt == null || (data.lastShownAt is string && data.lastShownAt.size() <= 64)) &&
+        (!('nextAdId' in data) || data.nextAdId == null || (data.nextAdId is string && data.nextAdId.size() <= 128)) &&
+        data.totalShownCount is number && data.totalShownCount >= 0 &&
+        (!('impressionHistory' in data) || (data.impressionHistory is list && data.impressionHistory.size() <= 50)) &&
+        (!('perAdStats' in data) || data.perAdStats is map) &&
+        (!('subscriptions' in data) || data.subscriptions is map) &&
+        (data.updatedAt is timestamp || (data.updatedAt is string && data.updatedAt.size() <= 64));
     }
 
     function isValidAdRewardClaim(data) {
@@ -1607,6 +1625,18 @@ service cloud.firestore {
       allow list: if isBootstrappedAdmin();
       allow create, update: if isValidId(settingId) && settingId == 'global' && isSuperAdmin() && isValidSiteSettings(incoming());
       allow delete: if false;
+    }
+
+    // 29. Per-User Smart Advertisement Queue, 2-Hour Interval & Telegram Subscription State
+    match /user_ad_states/{userId} {
+      allow get: if isValidId(userId) && isSignedIn() && (isOwner(userId) || isSuperAdmin());
+      allow list: if isBootstrappedAdmin();
+      allow create, update: if isValidId(userId) &&
+        isSignedIn() &&
+        (isOwner(userId) || isSuperAdmin()) &&
+        isValidUserAdState(incoming()) &&
+        incoming().userId == userId;
+      allow delete: if isValidId(userId) && isSuperAdmin();
     }
   }
 }

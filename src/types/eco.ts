@@ -594,6 +594,7 @@ export interface EcoAd {
   ctaText: string;
   ctaUrl: string;
   ctaType?: 'website' | 'telegram_bot' | 'telegram_channel';
+  channelUsername?: string;
   clickOpensLink?: boolean;
   rewardCoins?: number;
   skipAfterSeconds?: number;
@@ -615,6 +616,14 @@ export interface AdWatchState {
   nextAvailableAt: string | null;
   remainingSeconds: number;
   perAdLastClaimedAt: Record<string, string>;
+}
+
+export interface UserAdState {
+  userId: string;
+  lastShownAdId: string | null;
+  nextAdId: string | null;
+  totalShownCount: number;
+  subscribedAdIds: string[];
 }
 
 export interface ShopOrder {

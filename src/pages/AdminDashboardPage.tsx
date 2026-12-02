@@ -230,9 +230,10 @@ export const AdminDashboardPage: React.FC = () => {
   const [newAdSponsorLogo, setNewAdSponsorLogo] = useState('');
   const [newAdHeadline, setNewAdHeadline] = useState('');
   const [newAdSubheadline, setNewAdSubheadline] = useState('');
-  const [newAdCtaText, setNewAdCtaText] = useState("Batafsil ko'rish");
+  const [newAdCtaText, setNewAdCtaText] = useState("QO'SHILISH");
   const [newAdUrl, setNewAdUrl] = useState('https://t.me/Ecoheros_bot');
   const [newAdCtaType, setNewAdCtaType] = useState<'website' | 'telegram_bot' | 'telegram_channel'>('telegram_bot');
+  const [newAdChannelUsername, setNewAdChannelUsername] = useState('');
   const [newAdClickOpensLink, setNewAdClickOpensLink] = useState(true);
   const [newAdPlacement, setNewAdPlacement] = useState<'home_top' | 'shop_top' | 'post_purchase' | 'earn_coins'>('post_purchase');
   const [newAdType, setNewAdType] = useState<'banner' | 'video' | 'interactive'>('banner');
@@ -287,9 +288,10 @@ export const AdminDashboardPage: React.FC = () => {
     setNewAdSponsorLogo('');
     setNewAdHeadline('');
     setNewAdSubheadline('');
-    setNewAdCtaText("Batafsil ko'rish");
+    setNewAdCtaText("QO'SHILISH");
     setNewAdUrl('https://t.me/Ecoheros_bot');
     setNewAdCtaType('telegram_bot');
+    setNewAdChannelUsername('');
     setNewAdClickOpensLink(true);
     setNewAdPlacement('earn_coins');
     setNewAdType('banner');
@@ -307,7 +309,7 @@ export const AdminDashboardPage: React.FC = () => {
     setNewAdSponsorLogo(ad.sponsorLogo || '');
     setNewAdHeadline(ad.headline || '');
     setNewAdSubheadline(ad.subheadline || '');
-    setNewAdCtaText(ad.ctaText || "Batafsil ko'rish");
+    setNewAdCtaText(ad.ctaText || "QO'SHILISH");
     setNewAdUrl(ad.ctaUrl || 'https://t.me/Ecoheros_bot');
     setNewAdCtaType(
       ad.ctaType ||
@@ -317,6 +319,7 @@ export const AdminDashboardPage: React.FC = () => {
             : 'telegram_channel'
           : 'website')
     );
+    setNewAdChannelUsername(ad.channelUsername || '');
     setNewAdClickOpensLink(ad.clickOpensLink !== false);
     setNewAdPlacement((['home_top', 'shop_top', 'post_purchase', 'earn_coins'].includes(ad.placement) ? ad.placement : 'earn_coins') as any);
     setNewAdType(
@@ -2739,7 +2742,7 @@ export const AdminDashboardPage: React.FC = () => {
               <div className="grid grid-cols-2 gap-3">
                 <input
                   type="text"
-                  placeholder="Tugma matni (Batafsil)"
+                  placeholder="Tugma matni (QO'SHILISH)"
                   value={newAdCtaText}
                   onChange={e => setNewAdCtaText(e.target.value)}
                   className="w-full px-4 py-2.5 rounded-xl bg-slate-50 dark:bg-[#040D0A] border border-slate-200 dark:border-emerald-500/20 text-xs font-bold outline-none"
@@ -2752,6 +2755,13 @@ export const AdminDashboardPage: React.FC = () => {
                   className="w-full px-4 py-2.5 rounded-xl bg-slate-50 dark:bg-[#040D0A] border border-slate-200 dark:border-emerald-500/20 text-xs font-bold outline-none"
                 />
               </div>
+              <input
+                type="text"
+                placeholder="Telegram kanal @username (ixtiyoriy, masalan: @EcoHeroUZ)"
+                value={newAdChannelUsername}
+                onChange={e => setNewAdChannelUsername(e.target.value)}
+                className="w-full px-4 py-2.5 rounded-xl bg-slate-50 dark:bg-[#040D0A] border border-slate-200 dark:border-emerald-500/20 text-xs font-bold outline-none"
+              />
               {newAdPlacement === 'earn_coins' && (
                 <input
                   type="number"
@@ -2781,6 +2791,7 @@ export const AdminDashboardPage: React.FC = () => {
                   const cleanReward = Math.max(10, Number(newAdRewardCoins) || 100);
                   const cleanLogo = newAdSponsorLogo.trim() || '🌿';
                   const resolvedType = newAdVideoUrl.trim() ? 'video' : newAdType;
+                  const cleanChannel = newAdChannelUsername.trim();
                   if (editingAdItem) {
                     const res = await updateEcoAd(editingAdItem.id, {
                       title: newAdTitle.trim(),
@@ -2792,9 +2803,10 @@ export const AdminDashboardPage: React.FC = () => {
                       subheadline: newAdSubheadline.trim(),
                       imageUrl: newAdImageUrl.trim() || '/assets/schools/eco_courtyard.jpg',
                       videoUrl: newAdVideoUrl.trim() || undefined,
-                      ctaText: newAdCtaText.trim() || "Batafsil ko'rish",
+                      ctaText: newAdCtaText.trim() || "QO'SHILISH",
                       ctaUrl: newAdUrl.trim() || 'https://t.me/Ecoheros_bot',
                       ctaType: newAdCtaType,
+                      channelUsername: cleanChannel,
                       clickOpensLink: newAdClickOpensLink,
                       rewardCoins: newAdPlacement === 'earn_coins' ? cleanReward : 0,
                       skipAfterSeconds: cleanSkip,
@@ -2812,13 +2824,14 @@ export const AdminDashboardPage: React.FC = () => {
                       subheadline:
                         newAdSubheadline.trim() ||
                         (newAdPlacement === 'earn_coins'
-                          ? `${cleanSkip} soniya reklama ko‘rib +${cleanReward} EcoCoin oling!`
+                          ? `Reklama ko‘rib +${cleanReward} EcoCoin oling!`
                           : 'Ekologik hamkorlik dasturi'),
                       imageUrl: newAdImageUrl.trim() || '/assets/schools/eco_courtyard.jpg',
                       videoUrl: newAdVideoUrl.trim() ? newAdVideoUrl.trim() : undefined,
-                      ctaText: newAdCtaText.trim() || "Batafsil ko'rish",
+                      ctaText: newAdCtaText.trim() || "QO'SHILISH",
                       ctaUrl: newAdUrl.trim() || 'https://t.me/Ecoheros_bot',
                       ctaType: newAdCtaType,
+                      ...(cleanChannel ? { channelUsername: cleanChannel } : {}),
                       clickOpensLink: newAdClickOpensLink,
                       isVerifiedSponsor: true,
                       startDate: new Date().toISOString().split('T')[0],
@@ -2826,8 +2839,8 @@ export const AdminDashboardPage: React.FC = () => {
                       status: 'active',
                       complianceNote:
                         newAdPlacement === 'earn_coins'
-                          ? `+${cleanReward} EcoCoin mukofot (${cleanSkip}s)`
-                          : `${cleanSkip} soniyadan keyin o‘tkazib yuborish`,
+                          ? `+${cleanReward} EcoCoin mukofoti`
+                          : 'Tasdiqlangan hamkorlik',
                       rewardCoins: newAdPlacement === 'earn_coins' ? cleanReward : 0,
                       skipAfterSeconds: cleanSkip,
                     });
@@ -2840,6 +2853,7 @@ export const AdminDashboardPage: React.FC = () => {
                   setNewAdHeadline('');
                   setNewAdSubheadline('');
                   setNewAdVideoUrl('');
+                  setNewAdChannelUsername('');
                 } finally {
                   setSavingAdItem(false);
                 }

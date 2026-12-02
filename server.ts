@@ -77,7 +77,20 @@ import {
   deleteCatalogDocFromFirestoreRest,
   mergeCatalogListWithFirestore,
   fetchSchoolsFromFirestoreRest,
+  syncUserAdStateToFirestoreRest,
+  fetchUserAdStateFromFirestoreRest,
 } from './server-firestore';
+import {
+  SMART_AD_INTERVAL_HOURS,
+  SMART_AD_INTERVAL_MS,
+  withUserAdLock,
+  getOrCreateUserAdState,
+  evaluateSmartShopAdForUser,
+  verifyAdChannelSubscriptionForUser,
+  refreshUserAdSubscriptionsViaTelegram,
+  sanitizePublicUserAdState,
+  extractAdTelegramChannel,
+} from './server-ads';
 import {
   attachAuthUser,
   requireAuth,
@@ -1003,6 +1016,7 @@ app.get('/api/bootstrap', (req: AuthenticatedRequest, res) => {
       sponsorshipProposals: isSuperAdmin || hasAnyRole(caller, ['sponsor']) ? centralDb.sponsorshipProposals : [],
       ecoAds: centralDb.ecoAds.filter((a) => a.status === 'active' || isSuperAdmin),
       adWatchState: caller ? buildUserAdWatchState(caller.uid) : null,
+      userAdState: caller ? sanitizePublicUserAdState(getOrCreateUserAdState(centralDb, caller.uid)) : null,
       referrals: !caller ? [] : isSuperAdmin ? centralDb.referrals : centralDb.referrals.filter((r) => r.referrerUid === caller.uid),
       broadcasts:
         isSuperAdmin || isModerator
@@ -14931,18 +14945,16 @@ const activeAdWatchSessions = new Map<
   { userId: string; adId: string; startedAt: number; requiredSeconds: number }
 >();
 
-const AD_REWARD_COOLDOWN_HOURS = 5;
-const AD_REWARD_COOLDOWN_MS = AD_REWARD_COOLDOWN_HOURS * 60 * 60 * 1000;
+const AD_REWARD_COOLDOWN_HOURS = SMART_AD_INTERVAL_HOURS;
+const AD_REWARD_COOLDOWN_MS = SMART_AD_INTERVAL_MS;
 
-function formatAdCooldownUz(remainingSeconds: number): string {
-  const sec = Math.max(1, Math.ceil(remainingSeconds));
-  const h = Math.floor(sec / 3600);
-  const m = Math.floor((sec % 3600) / 60);
-  const s = sec % 60;
-  if (h > 0 && m > 0) return `${h} soat ${m} daqiqa`;
-  if (h > 0) return `${h} soat`;
-  if (m > 0) return `${m} daqiqa`;
-  return `${s} soniya`;
+function resolveCallerTelegramId(caller: any): string {
+  if (!caller) return '';
+  const direct = String(caller.telegramId || caller.telegramChatId || caller.chatId || '').trim();
+  if (direct) return direct;
+  const uid = String(caller.uid || '');
+  const tgMatch = uid.match(/^user_tg_(\d+)$/);
+  return tgMatch ? tgMatch[1] : '';
 }
 
 function buildUserAdWatchState(userId: string) {
@@ -14991,6 +15003,163 @@ app.get('/api/ads/watch-status', requireAuth, (req: AuthenticatedRequest, res) =
   });
 });
 
+app.get('/api/ads/my-state', requireAuth, (req: AuthenticatedRequest, res) => {
+  const state = getOrCreateUserAdState(centralDb, req.authUser.uid);
+  res.json({
+    success: true,
+    userAdState: sanitizePublicUserAdState(state),
+    adWatchState: buildUserAdWatchState(req.authUser.uid),
+  });
+});
+
+// Smart Advertisement System check upon entering Eco Bozor:
+// - Evaluates per-user 2-hour interval strictly in backend/database
+// - Re-checks existing Telegram channel subscriptions via Bot API getChatMember
+// - Selects next sequential unsubscribed ad (1 -> 2 -> 3 -> 1) with no consecutive repeat
+app.post('/api/ads/smart-check', async (req: AuthenticatedRequest, res) => {
+  try {
+    const authUid = req.authUser?.uid ? String(req.authUser.uid) : '';
+    const rawGuestKey = String(req.body?.guestKey || req.headers['x-guest-ad-key'] || '').trim();
+    const safeGuestKey = /^[a-zA-Z0-9_-]{6,64}$/.test(rawGuestKey) ? `guest_${rawGuestKey}` : '';
+    const actorId = authUid || safeGuestKey;
+
+    if (!actorId) {
+      return res.json({ success: true, shouldShow: false, ad: null, userAdState: null });
+    }
+
+    const fbToken = authUid ? getFirebaseTokenFromReq(req) : null;
+    const forceRecheck = Boolean(req.body?.forceRecheck);
+
+    const outcome = await withUserAdLock(actorId, async () => {
+      if (authUid && fbToken && !centralDb.userAdStates?.[authUid]) {
+        const remoteState = await fetchUserAdStateFromFirestoreRest(authUid, fbToken).catch(() => null);
+        if (remoteState && typeof remoteState === 'object') {
+          centralDb.userAdStates[authUid] = {
+            userId: authUid,
+            lastShownAdId: remoteState.lastShownAdId ? String(remoteState.lastShownAdId) : null,
+            lastShownAt: remoteState.lastShownAt ? String(remoteState.lastShownAt) : null,
+            nextAdId: remoteState.nextAdId ? String(remoteState.nextAdId) : null,
+            totalShownCount: Math.max(0, Number(remoteState.totalShownCount) || 0),
+            impressionHistory: Array.isArray(remoteState.impressionHistory) ? remoteState.impressionHistory : [],
+            perAdStats: remoteState.perAdStats && typeof remoteState.perAdStats === 'object' ? remoteState.perAdStats : {},
+            subscriptions: remoteState.subscriptions && typeof remoteState.subscriptions === 'object' ? remoteState.subscriptions : {},
+            updatedAt: String(remoteState.updatedAt || new Date().toISOString()),
+          };
+        }
+      }
+
+      const evalRes = await evaluateSmartShopAdForUser({
+        db: centralDb,
+        userId: actorId,
+        userTelegramId: resolveCallerTelegramId(req.authUser),
+        botToken: activeBotToken,
+        forceSubscriptionRecheck: forceRecheck,
+      });
+
+      if (evalRes.mutated) {
+        saveCentralDb();
+        if (authUid && fbToken) {
+          syncUserAdStateToFirestoreRest(authUid, evalRes.state, fbToken).catch(() => {});
+        }
+      }
+
+      return evalRes;
+    });
+
+    return res.json({
+      success: true,
+      shouldShow: outcome.shouldShow,
+      ad: outcome.shouldShow ? outcome.ad : null,
+      userAdState: sanitizePublicUserAdState(outcome.state),
+    });
+  } catch (err: any) {
+    console.warn('[SmartAdCheck error]', err?.message || err);
+    return res.json({ success: true, shouldShow: false, ad: null });
+  }
+});
+
+// Verify Telegram channel membership via real Telegram Bot API getChatMember
+app.post('/api/ads/verify-subscription', async (req: AuthenticatedRequest, res) => {
+  try {
+    const user = req.authUser;
+    const adId = String(req.body?.adId || '').trim();
+    if (!adId) {
+      return res.status(400).json({ success: false, subscribed: false, error: 'Reklama ID ko‘rsatilmagan' });
+    }
+    if (!user?.uid) {
+      return res.json({
+        success: false,
+        subscribed: false,
+        requiresAuth: true,
+        error: 'Obunani tekshirish uchun hisobingizga kiring.',
+      });
+    }
+
+    const fbToken = getFirebaseTokenFromReq(req);
+    const result = await withUserAdLock(user.uid, async () => {
+      const verifyRes = await verifyAdChannelSubscriptionForUser({
+        db: centralDb,
+        userId: user.uid,
+        adId,
+        userTelegramId: resolveCallerTelegramId(user),
+        botToken: activeBotToken,
+      });
+
+      if (verifyRes.mutated) {
+        saveCentralDb();
+        if (fbToken) {
+          syncUserAdStateToFirestoreRest(user.uid, verifyRes.state, fbToken).catch(() => {});
+        }
+      }
+
+      return verifyRes;
+    });
+
+    return res.json({
+      success: result.success,
+      subscribed: result.subscribed,
+      channelHandle: result.channelHandle,
+      memberStatus: result.memberStatus,
+      error: result.error,
+      userAdState: sanitizePublicUserAdState(result.state),
+    });
+  } catch (err: any) {
+    return res.status(500).json({ success: false, subscribed: false, error: err?.message || 'Server xatoligi' });
+  }
+});
+
+// Regularly re-verify all active ad channel subscriptions for the signed-in user
+app.post('/api/ads/recheck-subscriptions', requireAuth, async (req: AuthenticatedRequest, res) => {
+  try {
+    const user = req.authUser;
+    const fbToken = getFirebaseTokenFromReq(req);
+    const updatedState = await withUserAdLock(user.uid, async () => {
+      const changed = await refreshUserAdSubscriptionsViaTelegram({
+        db: centralDb,
+        userId: user.uid,
+        userTelegramId: resolveCallerTelegramId(user),
+        botToken: activeBotToken,
+        forceAll: true,
+      });
+      const st = getOrCreateUserAdState(centralDb, user.uid);
+      if (changed) {
+        saveCentralDb();
+        if (fbToken) {
+          syncUserAdStateToFirestoreRest(user.uid, st, fbToken).catch(() => {});
+        }
+      }
+      return st;
+    });
+
+    return res.json({
+      success: true,
+      userAdState: sanitizePublicUserAdState(updatedState),
+    });
+  } catch (err: any) {
+    return res.status(500).json({ success: false, error: err?.message || 'Server xatoligi' });
+  }
+});
+
 const recentAdImpressions = new Map<string, number>();
 const recentAdClicks = new Map<string, number>();
 
@@ -15036,7 +15205,7 @@ app.post('/api/ads/click/:id', (req: AuthenticatedRequest, res) => {
   return res.json({ success: true, deduplicated: true, clicksCount: ad.clicksCount || 0 });
 });
 
-// Start a timed ad watch session (5s to 300s configurable per ad, 5-hour cooldown enforced)
+// Start a timed ad watch session (2-hour cooldown enforced silently in backend)
 app.post('/api/ads/watch-start', requireAuth, (req: AuthenticatedRequest, res) => {
   try {
     const { adId } = req.body || {};
@@ -15048,10 +15217,8 @@ app.post('/api/ads/watch-start', requireAuth, (req: AuthenticatedRequest, res) =
     const watchState = buildUserAdWatchState(req.authUser.uid);
     if (watchState.remainingSeconds > 0) {
       return res.status(429).json({
-        error: `Har 5 soatda 1 ta reklama ko'rib EcoCoin olish mumkin. Keyingi reklama ${formatAdCooldownUz(watchState.remainingSeconds)} dan so'ng ochiladi.`,
+        error: "Hozircha yangi reklama mavjud emas. Birozdan so'ng qayta urinib ko'ring.",
         cooldownActive: true,
-        remainingSeconds: watchState.remainingSeconds,
-        nextAvailableAt: watchState.nextAvailableAt,
         adWatchState: watchState,
       });
     }
@@ -15074,7 +15241,7 @@ app.post('/api/ads/watch-start', requireAuth, (req: AuthenticatedRequest, res) =
   }
 });
 
-// Claim EcoCoins automatically once ad watch finishes (strict 5-hour anti-farming lock)
+// Claim EcoCoins automatically once ad watch finishes (strict 2-hour anti-farming lock)
 app.post('/api/ads/watch-reward', requireAuth, (req: AuthenticatedRequest, res) => {
   try {
     const user = req.authUser;
@@ -15087,10 +15254,8 @@ app.post('/api/ads/watch-reward', requireAuth, (req: AuthenticatedRequest, res) 
     const watchState = buildUserAdWatchState(user.uid);
     if (watchState.remainingSeconds > 0) {
       return res.status(429).json({
-        error: `Har 5 soatda faqat 1 marta reklama ko'rib coin olish mumkin. Qolgan vaqt: ${formatAdCooldownUz(watchState.remainingSeconds)}.`,
+        error: "Hozircha reklama mukofoti yopiq. Birozdan so'ng qayta urinib ko'ring.",
         cooldownActive: true,
-        remainingSeconds: watchState.remainingSeconds,
-        nextAvailableAt: watchState.nextAvailableAt,
         adWatchState: watchState,
       });
     }
@@ -15103,9 +15268,8 @@ app.post('/api/ads/watch-reward', requireAuth, (req: AuthenticatedRequest, res) 
 
     const elapsedMs = Date.now() - session.startedAt;
     if (elapsedMs < Math.max(4000, (requiredSec - 2) * 1000)) {
-      const remaining = Math.ceil((requiredSec * 1000 - elapsedMs) / 1000);
       return res.status(400).json({
-        error: `Iltimos, reklama tugashini kuting (yana ${Math.max(1, remaining)} soniya)`,
+        error: 'Iltimos, reklama tugashini kuting.',
       });
     }
 
@@ -15175,7 +15339,7 @@ app.post('/api/ads/watch-reward', requireAuth, (req: AuthenticatedRequest, res) 
       newBalance: user.ecoCoins,
       user: sanitizeSelfUser(user),
       adWatchState: nextWatchState,
-      message: `Tabriklaymiz! +${rewardAmount} EcoCoin balansingizga qo'shildi! Keyingi reklama 5 soatdan so'ng ochiladi.`,
+      message: `Tabriklaymiz! +${rewardAmount} EcoCoin balansingizga qo'shildi!`,
     });
   } catch (err: any) {
     res.status(500).json({ error: err.message });
@@ -15201,6 +15365,7 @@ app.post('/api/admin/ads', requireRoles('super_admin', 'sponsor'), (req, res) =>
       ctaText,
       ctaUrl,
       ctaType,
+      channelUsername,
       clickOpensLink,
       rewardCoins,
       skipAfterSeconds,
@@ -15220,6 +15385,12 @@ app.post('/api/admin/ads', requireRoles('super_admin', 'sponsor'), (req, res) =>
           : 'telegram_channel'
         : 'website';
 
+    const resolvedChannelHandle = extractAdTelegramChannel({
+      channelUsername,
+      ctaUrl,
+      ctaType: inferredCtaType,
+    });
+
     const cleanSponsorLogo =
       typeof sponsorLogo === 'string' && sponsorLogo.trim()
         ? sponsorLogo.trim().slice(0, 1024)
@@ -15232,15 +15403,16 @@ app.post('/api/admin/ads', requireRoles('super_admin', 'sponsor'), (req, res) =>
       sponsorId: 'part_sponsor',
       sponsorName: sponsorName || 'ECO HERO Hamkori',
       sponsorLogo: cleanSponsorLogo,
-      type: type || (videoUrl ? 'video' : 'banner'),
+      type: type && ['banner', 'video', 'card', 'interactive'].includes(type) ? type : (videoUrl ? 'video' : 'banner'),
       placement: resolvedPlacement,
       headline,
       subheadline: subheadline || '',
       imageUrl: imageUrl || 'https://images.unsplash.com/photo-1542601906990-b4d3fb778b09?auto=format&fit=crop&w=1200&q=80',
       ...(videoUrl ? { videoUrl } : {}),
-      ctaText: ctaText || "Batafsil ma'lumot",
+      ctaText: ctaText || (resolvedChannelHandle ? "QO'SHILISH" : "Batafsil ma'lumot"),
       ctaUrl,
       ctaType: inferredCtaType,
+      ...(resolvedChannelHandle ? { channelUsername: resolvedChannelHandle } : {}),
       clickOpensLink: clickOpensLink !== false,
       rewardCoins:
         resolvedPlacement === 'earn_coins'
@@ -15298,6 +15470,7 @@ app.patch('/api/admin/ads/:id', requireRoles('super_admin', 'sponsor'), (req: Au
       ctaText,
       ctaUrl,
       ctaType,
+      channelUsername,
       clickOpensLink,
       rewardCoins,
       skipAfterSeconds,
@@ -15308,7 +15481,7 @@ app.patch('/api/admin/ads/:id', requireRoles('super_admin', 'sponsor'), (req: Au
     if (title !== undefined) ad.title = String(title).trim();
     if (sponsorName !== undefined) ad.sponsorName = String(sponsorName).trim();
     if (sponsorLogo !== undefined) ad.sponsorLogo = String(sponsorLogo).trim().slice(0, 1024);
-    if (type !== undefined) ad.type = type;
+    if (type !== undefined && ['banner', 'video', 'card', 'interactive'].includes(type)) ad.type = type;
     if (placement !== undefined) ad.placement = placement;
     if (headline !== undefined) ad.headline = String(headline).trim();
     if (subheadline !== undefined) ad.subheadline = String(subheadline).trim();
@@ -15321,6 +15494,17 @@ app.patch('/api/admin/ads/:id', requireRoles('super_admin', 'sponsor'), (req: Au
     if (ctaUrl !== undefined) ad.ctaUrl = String(ctaUrl).trim();
     if (ctaType !== undefined && ['website', 'telegram_bot', 'telegram_channel'].includes(ctaType)) {
       ad.ctaType = ctaType;
+    }
+    if (channelUsername !== undefined) {
+      const cleaned = resolveTelegramChannelHandle(String(channelUsername || '').trim());
+      if (cleaned) {
+        (ad as any).channelUsername = cleaned;
+      } else {
+        delete (ad as any).channelUsername;
+      }
+    } else if ((ctaUrl !== undefined || ctaType !== undefined) && ad.ctaType === 'telegram_channel') {
+      const inferred = extractAdTelegramChannel(ad);
+      if (inferred) (ad as any).channelUsername = inferred;
     }
     if (clickOpensLink !== undefined) ad.clickOpensLink = Boolean(clickOpensLink);
     if (rewardCoins !== undefined) ad.rewardCoins = Math.max(0, Number(rewardCoins) || 0);

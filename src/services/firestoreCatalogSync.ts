@@ -70,7 +70,7 @@ const ALLOWED_FIELDS: Record<CatalogCollectionName | 'reward_settings' | 'catalo
   eco_ads: [
     'id', 'title', 'sponsorId', 'sponsorName', 'sponsorLogo', 'type', 'placement',
     'headline', 'subheadline', 'imageUrl', 'videoUrl', 'ctaText', 'ctaUrl',
-    'ctaType', 'clickOpensLink', 'rewardCoins', 'skipAfterSeconds',
+    'ctaType', 'channelUsername', 'clickOpensLink', 'rewardCoins', 'skipAfterSeconds',
     'isVerifiedSponsor', 'startDate', 'endDate', 'status',
     'impressionsCount', 'clicksCount', 'complianceNote', 'createdAt', 'updatedAt',
   ],

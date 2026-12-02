@@ -386,7 +386,7 @@
         "title": { "type": "string", "minLength": 2, "maxLength": 200 },
         "sponsorName": { "type": "string", "maxLength": 150 },
         "sponsorLogo": { "type": "string", "maxLength": 1024 },
-        "type": { "type": "string", "enum": ["banner", "video", "card"] },
+        "type": { "type": "string", "enum": ["banner", "video", "card", "interactive"] },
         "placement": { "type": "string", "enum": ["home_top", "home_middle", "shop_top", "map_banner", "media_sidebar", "post_purchase", "earn_coins"] },
         "headline": { "type": "string", "maxLength": 300 },
         "subheadline": { "type": "string", "maxLength": 500 },
@@ -395,6 +395,7 @@
         "ctaText": { "type": "string", "maxLength": 80 },
         "ctaUrl": { "type": "string", "maxLength": 1024 },
         "ctaType": { "type": "string", "enum": ["website", "telegram_bot", "telegram_channel"] },
+        "channelUsername": { "type": "string", "maxLength": 120 },
         "clickOpensLink": { "type": "boolean" },
         "rewardCoins": { "type": "number" },
         "skipAfterSeconds": { "type": "number" },
@@ -405,6 +406,23 @@
         "updatedAt": { "type": "string", "format": "date-time" }
       },
       "required": ["id", "title", "placement", "headline", "status"]
+    },
+    "UserAdState": {
+      "title": "UserAdState",
+      "description": "Har bir foydalanuvchi uchun reklama navbati, 2 soatlik oraliq va Telegram kanal obunasi holati",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "lastShownAdId": { "type": ["string", "null"], "maxLength": 128 },
+        "lastShownAt": { "type": ["string", "null"], "maxLength": 64 },
+        "nextAdId": { "type": ["string", "null"], "maxLength": 128 },
+        "totalShownCount": { "type": "number" },
+        "impressionHistory": { "type": "array" },
+        "perAdStats": { "type": "object" },
+        "subscriptions": { "type": "object" },
+        "updatedAt": { "type": "string", "maxLength": 64 }
+      },
+      "required": ["userId", "totalShownCount", "updatedAt"]
     },
     "AdRewardClaim": {
       "title": "AdRewardClaim",
@@ -1044,6 +1062,10 @@
     "/site_settings/{settingId}": {
       "schema": "SiteSettings",
       "description": "Global dizayn, rasmlar, rang mavzulari, bosh sahifa kartalari va i18n kontent sozlamalari"
+    },
+    "/user_ad_states/{userId}": {
+      "schema": "UserAdState",
+      "description": "Har bir foydalanuvchi uchun aqlli reklama navbati, 2 soatlik vaqt oralig'i va Telegram obuna holati"
     }
   }
 }

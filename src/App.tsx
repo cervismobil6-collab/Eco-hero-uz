@@ -35,6 +35,8 @@ import { OfflineSyncBanner } from './components/common/OfflineSyncBanner';
 import { DailyStreakModal } from './components/common/DailyStreakModal';
 import { NationalPatternBg } from './components/common/NationalPatternBg';
 import { CheckCircle2, AlertTriangle, X, Loader2, Sparkles, WifiOff, RotateCw } from 'lucide-react';
+import ecoHomeBgPortrait from './assets/images/eco_home_bg_portrait_1796203405411.jpg';
+import ecoHomeBgLandscape from './assets/images/eco_home_bg_landscape_1796203405636.jpg';
 
 function getVoucherCodeFromLocation(): string | null {
   try {
@@ -322,13 +324,46 @@ const AppContent: React.FC = () => {
     );
   }
 
+  const isHomeView = activeTab === 'home';
+
   return (
-    <div className="min-h-screen w-full max-w-full overflow-x-clip bg-[var(--eco-void)] text-[var(--eco-text)] relative isolate flex flex-col transition-colors selection:bg-emerald-500/20">
-      <NationalPatternBg
-        pattern={siteSettings.theme?.nationalPattern || 'atlas'}
-        opacity={siteSettings.theme?.patternOpacity ?? 0.045}
-        className="fixed inset-0 -z-10"
-      />
+    <div
+      className={`min-h-screen w-full max-w-full overflow-x-clip relative isolate flex flex-col transition-colors selection:bg-emerald-500/20 ${
+        isHomeView
+          ? 'bg-[#03140D] text-white'
+          : 'bg-[var(--eco-void)] text-[var(--eco-text)]'
+      }`}
+    >
+      {isHomeView ? (
+        <div
+          aria-hidden="true"
+          className="fixed inset-0 z-0 pointer-events-none select-none overflow-hidden bg-[#03140D]"
+          style={{ transform: 'translateZ(0)' }}
+        >
+          <picture className="block w-full h-full">
+            <source
+              media="(orientation: landscape) and (min-width: 768px)"
+              srcSet={ecoHomeBgLandscape}
+            />
+            <img
+              src={ecoHomeBgPortrait}
+              alt=""
+              decoding="async"
+              fetchPriority="high"
+              className="w-full h-full object-cover object-center"
+            />
+          </picture>
+          {/* 65-75% dark emerald overlay for strong readability while preserving rich forest & Earth depth */}
+          <div className="absolute inset-0 bg-gradient-to-b from-[#02160D]/72 via-[#041C12]/66 to-[#02120B]/76" />
+          <div className="absolute inset-0 bg-[radial-gradient(circle_at_50%_18%,rgba(16,185,129,0.10),transparent_58%)]" />
+        </div>
+      ) : (
+        <NationalPatternBg
+          pattern={siteSettings.theme?.nationalPattern || 'atlas'}
+          opacity={siteSettings.theme?.patternOpacity ?? 0.045}
+          className="fixed inset-0 -z-10"
+        />
+      )}
       {gmpQuotaExceeded && (
         <div className="bg-amber-50 border-b border-amber-200 text-amber-900 px-4 py-2.5 text-xs md:text-sm text-center sticky top-0 z-50 shadow-sm">
           <span>
@@ -389,7 +424,7 @@ const AppContent: React.FC = () => {
       <Navbar />
 
       {/* Main Viewport Content */}
-      <main className="relative flex-1 w-full max-w-full min-w-0 pb-28 xl:pb-8">
+      <main className="relative z-10 flex-1 w-full max-w-full min-w-0 pb-28 xl:pb-8">
         {renderActivePage()}
       </main>
 

@@ -19,12 +19,17 @@ interface EcoAdBannerProps {
 
 /**
  * Full-Screen Interstitial Placement Controller
- * Replaces inline banner cards with frequency-capped Full-Screen Immersive Interstitial Ads.
- * Uses the existing EcoHero ecoAds / Firestore / native Android SDK pipeline without showing errors on load failure.
+ * - On Eco Bozor entry (`placement === 'shop_top'`), queries the backend Smart Ad System
+ *   (`POST /api/ads/smart-check`) which enforces the strict 2-hour per-user cooldown,
+ *   re-verifies Telegram channel subscriptions via getChatMember, and serves the next
+ *   sequential unsubscribed ad (`1 -> 2 -> 3 -> 1`).
+ * - Shows zero timers or countdowns and fails silently if no ad is ready.
  */
 export const EcoAdBanner: React.FC<EcoAdBannerProps> = ({ placement, ad: customAd }) => {
   const {
     ecoAds,
+    userAdState,
+    checkSmartShopAd,
     recordAdImpression,
     authModalOpen,
     onboardingModalOpen,
@@ -43,16 +48,47 @@ export const EcoAdBanner: React.FC<EcoAdBannerProps> = ({ placement, ad: customA
       return;
     }
 
+    let cancelled = false;
+
+    if (placement === 'shop_top' && !customAd) {
+      triggeredForMountRef.current = true;
+      const timer = window.setTimeout(async () => {
+        if (cancelled) return;
+        try {
+          const smartRes = await checkSmartShopAd({ forceRecheck: true });
+          if (cancelled || !smartRes.shouldShow || !smartRes.ad) return;
+
+          const mediaReady = await verifyPassiveAdReady(smartRes.ad);
+          if (cancelled || !mediaReady) return;
+
+          const nativeRes = await tryShowNativeInterstitialAd(smartRes.ad);
+          if (cancelled) return;
+          if (nativeRes.handled) return;
+
+          setActiveInterstitialAd(smartRes.ad);
+        } catch {
+          // Silent fallback: never block or show errors to user
+        }
+      }, 350);
+
+      return () => {
+        cancelled = true;
+        window.clearTimeout(timer);
+      };
+    }
+
+    const subscribedSet = new Set(userAdState?.subscribedAdIds || []);
+    const unsubscribedAds = ecoAds.filter(a => a && !subscribedSet.has(a.id));
+
     const candidate =
-      customAd && customAd.status === 'active' && canShowAutoInterstitial(customAd.id)
+      customAd && customAd.status === 'active' && !subscribedSet.has(customAd.id) && canShowAutoInterstitial(customAd.id)
         ? customAd
-        : pickEligibleInterstitialAd(ecoAds, placement);
+        : pickEligibleInterstitialAd(unsubscribedAds, placement);
 
     if (!candidate) {
       return;
     }
 
-    let cancelled = false;
     const timer = window.setTimeout(async () => {
       if (cancelled || triggeredForMountRef.current) return;
       if (!canShowAutoInterstitial(candidate.id)) return;
@@ -61,11 +97,9 @@ export const EcoAdBanner: React.FC<EcoAdBannerProps> = ({ placement, ad: customA
         const mediaReady = await verifyPassiveAdReady(candidate);
         if (cancelled || !mediaReady) return;
 
-        // Re-check cap after async preload
         if (!canShowAutoInterstitial(candidate.id)) return;
         triggeredForMountRef.current = true;
 
-        // 1. Prefer real native / AdMob Interstitial SDK if present in Android wrapper
         const nativeRes = await tryShowNativeInterstitialAd(candidate);
         if (cancelled) return;
 
@@ -75,7 +109,6 @@ export const EcoAdBanner: React.FC<EcoAdBannerProps> = ({ placement, ad: customA
           return;
         }
 
-        // 2. Otherwise present Full-Screen Immersive Interstitial overlay via EcoHero AdPlayerModal
         markInterstitialShown(candidate.id);
         setActiveInterstitialAd(candidate);
       } catch {
@@ -87,14 +120,25 @@ export const EcoAdBanner: React.FC<EcoAdBannerProps> = ({ placement, ad: customA
       cancelled = true;
       window.clearTimeout(timer);
     };
-  }, [ecoAds, customAd, placement, hasBlockingModal, activeInterstitialAd, recordAdImpression]);
+  }, [
+    ecoAds,
+    userAdState?.subscribedAdIds,
+    customAd,
+    placement,
+    hasBlockingModal,
+    activeInterstitialAd,
+    checkSmartShopAd,
+    recordAdImpression,
+  ]);
 
   if (!activeInterstitialAd) {
     return null;
   }
 
   const handleClose = () => {
-    markInterstitialDismissed(activeInterstitialAd.id);
+    if (placement !== 'shop_top') {
+      markInterstitialDismissed(activeInterstitialAd.id);
+    }
     setActiveInterstitialAd(null);
   };
 

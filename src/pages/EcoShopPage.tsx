@@ -50,14 +50,6 @@ function isAdLogoImage(val?: string): boolean {
   return /^(https?:\/\/|\/uploads\/|\/assets\/|data:image\/)/i.test(val.trim());
 }
 
-function formatCooldownHms(totalSec: number): string {
-  const s = Math.max(0, Math.floor(totalSec));
-  const h = Math.floor(s / 3600);
-  const m = Math.floor((s % 3600) / 60);
-  const rem = s % 60;
-  return `${String(h).padStart(2, '0')}:${String(m).padStart(2, '0')}:${String(rem).padStart(2, '0')}`;
-}
-
 export const EcoShopPage: React.FC = () => {
   const {
     user,
@@ -70,6 +62,7 @@ export const EcoShopPage: React.FC = () => {
     deleteShopItem,
     ecoAds,
     adWatchState,
+    userAdState,
     createEcoAd,
     updateEcoAd,
     updateEcoAdStatus,
@@ -135,9 +128,10 @@ export const EcoShopPage: React.FC = () => {
   const [adSubheadlineInput, setAdSubheadlineInput] = useState('');
   const [adImageInput, setAdImageInput] = useState('/assets/schools/eco_courtyard.jpg');
   const [adVideoInput, setAdVideoInput] = useState('');
-  const [adCtaTextInput, setAdCtaTextInput] = useState("Batafsil ko'rish");
+  const [adCtaTextInput, setAdCtaTextInput] = useState("QO'SHILISH");
   const [adCtaInput, setAdCtaInput] = useState('https://t.me/Ecoheros_bot');
   const [adCtaType, setAdCtaType] = useState<'website' | 'telegram_bot' | 'telegram_channel'>('telegram_bot');
+  const [adChannelInput, setAdChannelInput] = useState('');
   const [adClickOpensLink, setAdClickOpensLink] = useState(true);
   const [adSkipSecondsInput, setAdSkipSecondsInput] = useState('15');
   const [adRewardInput, setAdRewardInput] = useState('100');
@@ -146,32 +140,10 @@ export const EcoShopPage: React.FC = () => {
   const [uploadingAdLogo, setUploadingAdLogo] = useState(false);
   const [uploadingAdVideo, setUploadingAdVideo] = useState(false);
   const [adFormatType, setAdFormatType] = useState<'banner' | 'video' | 'interactive'>('banner');
-  const [cooldownTickMs, setCooldownTickMs] = useState(() => Date.now());
 
-  useEffect(() => {
-    const nextIso = adWatchState?.nextAvailableAt;
-    if (!nextIso) return;
-    const targetMs = new Date(nextIso).getTime();
-    if (!Number.isFinite(targetMs) || targetMs <= Date.now()) return;
-    setCooldownTickMs(Date.now());
-    const id = window.setInterval(() => {
-      const now = Date.now();
-      setCooldownTickMs(now);
-      if (now >= targetMs) {
-        window.clearInterval(id);
-      }
-    }, 1000);
-    return () => window.clearInterval(id);
-  }, [adWatchState?.nextAvailableAt]);
-
-  const cooldownRemainingSec = useMemo(() => {
-    if (!adWatchState?.nextAvailableAt) {
-      return Math.max(0, Number(adWatchState?.remainingSeconds || 0));
-    }
-    const targetMs = new Date(adWatchState.nextAvailableAt).getTime();
-    if (!Number.isFinite(targetMs)) return 0;
-    return Math.max(0, Math.ceil((targetMs - cooldownTickMs) / 1000));
-  }, [adWatchState?.nextAvailableAt, adWatchState?.remainingSeconds, cooldownTickMs]);
+  const isAdCooldownBlocked = Boolean(
+    adWatchState?.remainingSeconds && adWatchState.remainingSeconds > 0
+  );
 
   const handleShopMediaUpload = async (
     e: React.ChangeEvent<HTMLInputElement>,
@@ -211,9 +183,15 @@ export const EcoShopPage: React.FC = () => {
   const myOrders = shopOrders.filter(o => o.userId === user.uid);
   const lastWatchedAdId = adWatchState?.lastWatchedAdId || null;
   const perAdLastClaimedAt = adWatchState?.perAdLastClaimedAt || {};
+  const subscribedAdIdsSet = useMemo(
+    () => new Set(userAdState?.subscribedAdIds || []),
+    [userAdState?.subscribedAdIds]
+  );
   const earnCoinAds = useMemo(() => {
     const list = ecoAds.filter(
-      a => a.placement === 'earn_coins' && (a.status === 'active' || user.role === 'super_admin')
+      a =>
+        a.placement === 'earn_coins' &&
+        (user.role === 'super_admin' || (a.status === 'active' && !subscribedAdIdsSet.has(a.id)))
     );
     return [...list].sort((a, b) => {
       if (a.status === 'active' && b.status !== 'active') return -1;
@@ -225,7 +203,7 @@ export const EcoShopPage: React.FC = () => {
       const bTime = perAdLastClaimedAt[b.id] ? new Date(perAdLastClaimedAt[b.id]).getTime() : 0;
       return aTime - bTime;
     });
-  }, [ecoAds, user.role, lastWatchedAdId, perAdLastClaimedAt]);
+  }, [ecoAds, user.role, lastWatchedAdId, perAdLastClaimedAt, subscribedAdIdsSet]);
   const activePostPurchaseAds = ecoAds.filter(a => a.placement === 'post_purchase' && a.status === 'active');
 
   const categories = [
@@ -357,9 +335,10 @@ export const EcoShopPage: React.FC = () => {
     setAdSubheadlineInput('');
     setAdImageInput('/assets/schools/eco_courtyard.jpg');
     setAdVideoInput('');
-    setAdCtaTextInput("Batafsil ko'rish");
+    setAdCtaTextInput("QO'SHILISH");
     setAdCtaInput('https://t.me/Ecoheros_bot');
     setAdCtaType('telegram_bot');
+    setAdChannelInput('');
     setAdClickOpensLink(true);
     setAdSkipSecondsInput('15');
     setAdRewardInput('100');
@@ -377,7 +356,7 @@ export const EcoShopPage: React.FC = () => {
     setAdSubheadlineInput(ad.subheadline || '');
     setAdImageInput(ad.imageUrl || '');
     setAdVideoInput(ad.videoUrl || '');
-    setAdCtaTextInput(ad.ctaText || "Batafsil ko'rish");
+    setAdCtaTextInput(ad.ctaText || "QO'SHILISH");
     setAdCtaInput(ad.ctaUrl || 'https://t.me/Ecoheros_bot');
     setAdCtaType(
       ad.ctaType ||
@@ -387,6 +366,7 @@ export const EcoShopPage: React.FC = () => {
             : 'telegram_channel'
           : 'website')
     );
+    setAdChannelInput(ad.channelUsername || '');
     setAdClickOpensLink(ad.clickOpensLink !== false);
     setAdSkipSecondsInput(String(ad.skipAfterSeconds || 15));
     setAdRewardInput(String(ad.rewardCoins || 100));
@@ -407,6 +387,7 @@ export const EcoShopPage: React.FC = () => {
     const cleanReward = Math.max(10, Number(adRewardInput) || 100);
     const cleanLogo = adSponsorLogoInput.trim() || '🌿';
     const resolvedFormat = adVideoInput.trim() ? 'video' : adFormatType;
+    const cleanChannel = adChannelInput.trim();
     if (editingAd) {
       const res = await updateEcoAd(editingAd.id, {
         title: adTitleInput.trim(),
@@ -418,9 +399,10 @@ export const EcoShopPage: React.FC = () => {
         subheadline: adSubheadlineInput.trim(),
         imageUrl: adImageInput.trim() || '/assets/schools/eco_courtyard.jpg',
         videoUrl: adVideoInput.trim() || undefined,
-        ctaText: adCtaTextInput.trim() || "Batafsil ko'rish",
+        ctaText: adCtaTextInput.trim() || "QO'SHILISH",
         ctaUrl: adCtaInput.trim() || 'https://t.me/Ecoheros_bot',
         ctaType: adCtaType,
+        channelUsername: cleanChannel,
         clickOpensLink: adClickOpensLink,
         skipAfterSeconds: cleanSkip,
         rewardCoins: adPlacementChoice === 'earn_coins' ? cleanReward : 0,
@@ -443,13 +425,14 @@ export const EcoShopPage: React.FC = () => {
       subheadline:
         adSubheadlineInput.trim() ||
         (adPlacementChoice === 'earn_coins'
-          ? `${cleanSkip} soniya reklama ko‘rib avtomatik +${cleanReward} EcoCoin oling!`
-          : 'Sovg‘a vaucheringiz tayyorlanmoqda'),
+          ? `Reklama ko‘rib +${cleanReward} EcoCoin oling!`
+          : 'Rasmiy hamkor taklifi'),
       imageUrl: adImageInput.trim() || '/assets/schools/eco_courtyard.jpg',
       videoUrl: adVideoInput.trim() || undefined,
-      ctaText: adCtaTextInput.trim() || "Batafsil ko'rish",
+      ctaText: adCtaTextInput.trim() || "QO'SHILISH",
       ctaUrl: adCtaInput.trim() || 'https://t.me/Ecoheros_bot',
       ctaType: adCtaType,
+      ...(cleanChannel ? { channelUsername: cleanChannel } : {}),
       clickOpensLink: adClickOpensLink,
       isVerifiedSponsor: true,
       startDate: new Date().toISOString().split('T')[0],
@@ -457,8 +440,8 @@ export const EcoShopPage: React.FC = () => {
       status: 'active',
       complianceNote:
         adPlacementChoice === 'earn_coins'
-          ? `+${cleanReward} EcoCoin avtomatik mukofot (${cleanSkip}s)`
-          : `${cleanSkip} soniyadan keyin o‘tkazib yuborish mumkin`,
+          ? `+${cleanReward} EcoCoin mukofoti`
+          : 'Tasdiqlangan hamkorlik dasturi',
       rewardCoins: adPlacementChoice === 'earn_coins' ? cleanReward : 0,
       skipAfterSeconds: cleanSkip,
     });
@@ -469,6 +452,7 @@ export const EcoShopPage: React.FC = () => {
     setAdHeadlineInput('');
     setAdSubheadlineInput('');
     setAdVideoInput('');
+    setAdChannelInput('');
   };
 
   const executeRedeemWithGate = async (item: ShopItem, confirmedSubscriptionIds: string[]) => {
@@ -687,15 +671,10 @@ export const EcoShopPage: React.FC = () => {
                     <span className="inline-flex items-center gap-1 text-[10px] font-black uppercase tracking-wider text-amber-500">
                       <Sparkles className="w-3 h-3" /> Reklama Xizmati
                     </span>
-                    {cooldownRemainingSec > 0 ? (
-                      <span className="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-lg bg-rose-500/15 border border-rose-500/30 text-rose-400 text-[10px] font-mono font-bold tabular-nums">
-                        <Lock className="w-3 h-3" />
-                        <span>5 soatlik tanaffus: {formatCooldownHms(cooldownRemainingSec)}</span>
-                      </span>
-                    ) : (
+                    {!isAdCooldownBlocked && (
                       <span className="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-lg bg-emerald-500/15 border border-emerald-500/30 text-emerald-500 dark:text-[#00F5A0] text-[10px] font-bold">
                         <CheckCircle2 className="w-3 h-3" />
-                        <span>Har {adWatchState?.cooldownHours || 5} soatda 1 ta reklama · Tayyor</span>
+                        <span>Faol</span>
                       </span>
                     )}
                   </div>
@@ -703,7 +682,7 @@ export const EcoShopPage: React.FC = () => {
                     Reklama ko&lsquo;rib EcoCoin ishlab oling
                   </h2>
                   <p className="text-xs text-slate-500 dark:text-slate-400">
-                    Har {adWatchState?.cooldownHours || 5} soatda 1 ta reklamani to&lsquo;liq tomosha qiling — yakunida avtomatik EcoCoin tushadi.
+                    Hamkor reklamalarini tomosha qiling va qo&lsquo;shimcha EcoCoin oling.
                   </p>
                 </div>
               </div>
@@ -720,15 +699,13 @@ export const EcoShopPage: React.FC = () => {
 
             {earnCoinAds.length === 0 ? (
               <p className="text-xs text-slate-500 font-semibold">
-                Hozircha faol mukofotli reklamalar mavjud emas. Super Admin reklama qo&lsquo;shishi mumkin.
+                Hozircha faol mukofotli reklamalar mavjud emas.
               </p>
             ) : (
               <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-3.5">
                 {earnCoinAds.map(ad => {
-                  const adSec = ad.skipAfterSeconds || 15;
-                  const adDurationLabel = adSec >= 60 && adSec % 60 === 0 ? `${adSec / 60} min` : `${adSec}s`;
                   const isLastWatched = Boolean(lastWatchedAdId && ad.id === lastWatchedAdId);
-                  const isCooldownLocked = cooldownRemainingSec > 0;
+                  const isCooldownLocked = isAdCooldownBlocked;
                   const ctaKind =
                     ad.ctaType ||
                     (/t\.me\/|telegram\.me\//i.test(String(ad.ctaUrl || ''))
@@ -774,9 +751,11 @@ export const EcoShopPage: React.FC = () => {
                             </span>
                           )}
                         </div>
-                        <div className="absolute top-3 right-3 px-2.5 py-1 rounded-full bg-black/75 text-white text-[10px] font-mono font-bold">
-                          {ad.videoUrl ? 'VIDEO · ' : ''}{adDurationLabel}
-                        </div>
+                        {ad.videoUrl && (
+                          <div className="absolute top-3 right-3 px-2.5 py-1 rounded-full bg-black/75 text-white text-[10px] font-bold">
+                            VIDEO
+                          </div>
+                        )}
                         <div className="absolute bottom-3 left-3 right-3 flex items-center gap-2.5 text-white">
                           <div className="w-9 h-9 rounded-full overflow-hidden bg-emerald-500/20 border border-white/25 flex items-center justify-center shrink-0">
                             {isAdLogoImage(ad.sponsorLogo) ? (
@@ -813,12 +792,12 @@ export const EcoShopPage: React.FC = () => {
                           {isCooldownLocked ? (
                             <>
                               <Lock className="w-3.5 h-3.5 shrink-0" />
-                              <span className="font-mono tabular-nums">{formatCooldownHms(cooldownRemainingSec)}</span>
+                              <span>Keyinroq ochiladi</span>
                             </>
                           ) : (
                             <>
                               <PlayCircle className="w-4 h-4 shrink-0" />
-                              <span>{adDurationLabel} (+{ad.rewardCoins || 100})</span>
+                              <span>Ko&lsquo;rish (+{ad.rewardCoins || 100})</span>
                             </>
                           )}
                         </button>
@@ -1991,6 +1970,13 @@ export const EcoShopPage: React.FC = () => {
                     className="w-full px-3 py-2 rounded-xl bg-white dark:bg-[#061812] border border-slate-200 dark:border-emerald-500/20 text-xs font-bold outline-none"
                   />
                 </div>
+                <input
+                  type="text"
+                  placeholder="Telegram kanal @username (ixtiyoriy, masalan: @EcoHeroUZ)"
+                  value={adChannelInput}
+                  onChange={e => setAdChannelInput(e.target.value)}
+                  className="w-full px-3 py-2 rounded-xl bg-white dark:bg-[#061812] border border-slate-200 dark:border-emerald-500/20 text-xs font-bold outline-none"
+                />
                 <label className="flex items-center gap-2 text-[11px] font-semibold text-slate-600 dark:text-slate-300 cursor-pointer">
                   <input
                     type="checkbox"

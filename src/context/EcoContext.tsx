@@ -19,6 +19,7 @@ import {
   SponsorshipProject,
   EcoAd,
   AdWatchState,
+  UserAdState,
   ShopOrder,
   RoleRequest,
   CompetitionLevel,
@@ -313,6 +314,20 @@ interface EcoContextType {
   createSponsorshipProject: (data: Omit<SponsorshipProject, 'id' | 'raisedAmountUZS'>) => Promise<boolean>;
   ecoAds: EcoAd[];
   adWatchState: AdWatchState | null;
+  userAdState: UserAdState | null;
+  checkSmartShopAd: (options?: { forceRecheck?: boolean }) => Promise<{
+    shouldShow: boolean;
+    ad: EcoAd | null;
+    userAdState?: UserAdState | null;
+  }>;
+  verifyAdSubscription: (adId: string) => Promise<{
+    success: boolean;
+    subscribed: boolean;
+    requiresAuth?: boolean;
+    error?: string;
+    userAdState?: UserAdState | null;
+  }>;
+  recheckAdSubscriptions: () => Promise<UserAdState | null>;
   createEcoAd: (data: Omit<EcoAd, 'id' | 'impressionsCount' | 'clicksCount'>) => Promise<boolean>;
   updateEcoAdStatus: (id: string, status: 'active' | 'paused' | 'expired') => void;
   recordAdImpression: (id: string) => void;
@@ -1195,6 +1210,7 @@ export const EcoProvider: React.FC<{ children: React.ReactNode }> = ({ children 
   });
   const [analytics, setAnalytics] = useState<AnalyticsResponse | null>(null);
   const [adWatchState, setAdWatchState] = useState<AdWatchState | null>(null);
+  const [userAdState, setUserAdState] = useState<UserAdState | null>(null);
   const [homePosts, setHomePosts] = useState<HomePost[]>(() => {
     try {
       const saved = localStorage.getItem('ecohero_home_posts');
@@ -1726,6 +1742,9 @@ export const EcoProvider: React.FC<{ children: React.ReactNode }> = ({ children 
         }
         if ('adWatchState' in data) {
           setAdWatchState(data.adWatchState || null);
+        }
+        if ('userAdState' in data) {
+          setUserAdState(data.userAdState || null);
         }
 
         if (Array.isArray(data.referrals)) setReferrals(data.referrals);
@@ -3772,6 +3791,94 @@ export const EcoProvider: React.FC<{ children: React.ReactNode }> = ({ children 
       return { success: false, error: err?.message || 'Tarmoq xatoligi' };
     }
   };
+
+  const checkSmartShopAd: EcoContextType['checkSmartShopAd'] = useCallback(
+    async (options) => {
+      try {
+        let guestKey = '';
+        if (typeof window !== 'undefined') {
+          try {
+            guestKey = String(window.localStorage.getItem('ecohero_guest_ad_key_v1') || '').trim();
+            if (!/^[a-zA-Z0-9_-]{8,64}$/.test(guestKey)) {
+              guestKey = `g_${Date.now().toString(36)}_${Math.random().toString(36).slice(2, 10)}`;
+              window.localStorage.setItem('ecohero_guest_ad_key_v1', guestKey);
+            }
+          } catch {}
+        }
+        const res = await apiFetch('/api/ads/smart-check', {
+          method: 'POST',
+          body: JSON.stringify({
+            guestKey,
+            forceRecheck: Boolean(options?.forceRecheck),
+          }),
+        });
+        const data = await parseApiJson<any>(res);
+        if (data?.userAdState) {
+          setUserAdState(data.userAdState);
+        }
+        if (res.ok && data?.success && data?.shouldShow && data?.ad) {
+          return {
+            shouldShow: true,
+            ad: data.ad as EcoAd,
+            userAdState: data.userAdState || null,
+          };
+        }
+        return {
+          shouldShow: false,
+          ad: null,
+          userAdState: data?.userAdState || null,
+        };
+      } catch {
+        return { shouldShow: false, ad: null };
+      }
+    },
+    [apiFetch]
+  );
+
+  const verifyAdSubscription: EcoContextType['verifyAdSubscription'] = useCallback(
+    async (adId) => {
+      try {
+        const res = await apiFetch('/api/ads/verify-subscription', {
+          method: 'POST',
+          body: JSON.stringify({ adId }),
+        });
+        const data = await parseApiJson<any>(res);
+        if (data?.userAdState) {
+          setUserAdState(data.userAdState);
+        }
+        return {
+          success: Boolean(data?.success),
+          subscribed: Boolean(data?.subscribed),
+          requiresAuth: Boolean(data?.requiresAuth),
+          error: data?.error,
+          userAdState: data?.userAdState || null,
+        };
+      } catch (err: any) {
+        return {
+          success: false,
+          subscribed: false,
+          error: err?.message || 'Tarmoq xatoligi',
+        };
+      }
+    },
+    [apiFetch]
+  );
+
+  const recheckAdSubscriptions: EcoContextType['recheckAdSubscriptions'] = useCallback(async () => {
+    try {
+      const res = await apiFetch('/api/ads/recheck-subscriptions', {
+        method: 'POST',
+      });
+      const data = await parseApiJson<any>(res);
+      if (res.ok && data?.userAdState) {
+        setUserAdState(data.userAdState);
+        return data.userAdState as UserAdState;
+      }
+      return null;
+    } catch {
+      return null;
+    }
+  }, [apiFetch]);
 
   const submitSponsorshipProposal = async (
     data: Omit<SponsorshipProposal, 'id' | 'status' | 'submittedAt'>
@@ -6222,6 +6329,10 @@ export const EcoProvider: React.FC<{ children: React.ReactNode }> = ({ children 
         createSponsorshipProject,
         ecoAds,
         adWatchState,
+        userAdState,
+        checkSmartShopAd,
+        verifyAdSubscription,
+        recheckAdSubscriptions,
         createEcoAd,
         updateEcoAdStatus,
         recordAdImpression,
