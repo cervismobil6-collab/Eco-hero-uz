@@ -35,6 +35,7 @@ COPY --from=builder /app/public/.well-known ./public/.well-known
 COPY --from=builder /app/src ./src
 COPY --from=builder /app/server.ts ./
 COPY --from=builder /app/server-db.ts ./
+COPY --from=builder /app/server-ads.ts ./
 COPY --from=builder /app/server-security.ts ./
 COPY --from=builder /app/server-firestore.ts ./
 COPY --from=builder /app/tsconfig.json ./
