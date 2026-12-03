@@ -98,6 +98,7 @@ export const EcoShopPage: React.FC = () => {
   const [orderQrMap, setOrderQrMap] = useState<Record<string, string>>({});
   const [copied, setCopied] = useState(false);
   const [searchQuery, setSearchQuery] = useState('');
+  const [sortBy, setSortBy] = useState<'popular' | 'price_asc' | 'price_desc' | 'stock_desc'>('popular');
 
   // Super Admin gift create/edit states
   const [editingItem, setEditingItem] = useState<ShopItem | null>(null);
@@ -210,18 +211,45 @@ export const EcoShopPage: React.FC = () => {
 
   const categories = [
     { id: 'all', label: 'Barcha sovg\'alar' },
+    { id: 'telegram_digital', label: 'Telegram Premium & Raqamli' },
     { id: 'education', label: 'Smartfon & Ta\'lim' },
     { id: 'accessories', label: 'Sport & Aksessuarlar' },
     { id: 'stationery', label: 'O\'quv qurollari' },
     { id: 'eco_home', label: 'Uy & Ko\'chatlar' },
   ];
 
-  const filteredItems = shopItems.filter(item => {
-    const matchesCategory = selectedCategory === 'all' || item.category === selectedCategory;
-    const matchesSearch = item.title.toLowerCase().includes(searchQuery.toLowerCase()) || 
-                         item.sponsorName?.toLowerCase().includes(searchQuery.toLowerCase());
-    return matchesCategory && matchesSearch;
-  });
+  const filteredItems = useMemo(() => {
+    const q = searchQuery.trim().toLowerCase();
+    const list = shopItems.filter(item => {
+      const hay = `${item.title} ${item.description || ''} ${item.sponsorName || ''}`.toLowerCase();
+      const isDigitalOrTelegram =
+        String(item.category) === 'digital' ||
+        /telegram|premium|star|yulduz|raqamli|vaucher|voucher/i.test(hay);
+      const matchesCategory =
+        selectedCategory === 'all'
+          ? true
+          : selectedCategory === 'telegram_digital'
+          ? isDigitalOrTelegram
+          : item.category === selectedCategory;
+      const matchesSearch =
+        !q ||
+        item.title.toLowerCase().includes(q) ||
+        (item.sponsorName || '').toLowerCase().includes(q) ||
+        (item.description || '').toLowerCase().includes(q);
+      return matchesCategory && matchesSearch;
+    });
+
+    if (sortBy === 'price_asc') {
+      return [...list].sort((a, b) => Number(a.priceCoins || 0) - Number(b.priceCoins || 0));
+    }
+    if (sortBy === 'price_desc') {
+      return [...list].sort((a, b) => Number(b.priceCoins || 0) - Number(a.priceCoins || 0));
+    }
+    if (sortBy === 'stock_desc') {
+      return [...list].sort((a, b) => Number(b.stock || 0) - Number(a.stock || 0));
+    }
+    return list;
+  }, [shopItems, selectedCategory, searchQuery, sortBy]);
 
   const featuredItems = shopItems.slice(0, 3);
 
@@ -551,8 +579,8 @@ export const EcoShopPage: React.FC = () => {
   };
 
   return (
-    <div className="min-h-screen text-white pb-24">
-      <div className="max-w-7xl mx-auto px-3 sm:px-4 pt-4 sm:pt-6 space-y-5">
+    <div className="min-h-screen text-white pb-6">
+      <div className="max-w-7xl mx-auto px-3 sm:px-4 pt-3 sm:pt-5 space-y-4">
         {/* Hero Header */}
         <div className="relative overflow-hidden rounded-3xl eco-glass-vivid p-4 sm:p-6 text-white">
           <img
@@ -640,15 +668,34 @@ export const EcoShopPage: React.FC = () => {
             </button>
           </div>
 
-          <div className="flex-1 md:max-w-sm relative">
-            <Search className="absolute left-3.5 top-1/2 -translate-y-1/2 w-4 h-4 text-emerald-300/60" />
-            <input
-              type="text"
-              placeholder="Sovg'alarni qidirish..."
-              value={searchQuery}
-              onChange={(e) => setSearchQuery(e.target.value)}
-              className="w-full min-h-[40px] pl-10 pr-3.5 py-2 eco-glass-input rounded-xl text-xs font-semibold outline-none"
-            />
+          <div className="flex flex-col sm:flex-row flex-1 items-stretch sm:items-center gap-2.5 md:max-w-lg">
+            <div className="flex-1 relative">
+              <Search className="absolute left-3.5 top-1/2 -translate-y-1/2 w-4 h-4 text-emerald-300/70" />
+              <input
+                type="text"
+                placeholder="Sovg'alar, homiy yoki Telegram Premium..."
+                value={searchQuery}
+                onChange={(e) => setSearchQuery(e.target.value)}
+                className="w-full min-h-[40px] pl-10 pr-3.5 py-2 eco-glass-input rounded-xl text-xs font-semibold outline-none"
+              />
+            </div>
+
+            {activeTabMode === 'catalog' && (
+              <div className="relative shrink-0">
+                <Filter className="pointer-events-none absolute left-3 top-1/2 -translate-y-1/2 w-3.5 h-3.5 text-[#00F5A0]" />
+                <select
+                  aria-label="Saralash"
+                  value={sortBy}
+                  onChange={(e) => setSortBy(e.target.value as any)}
+                  className="min-h-[40px] w-full sm:w-auto pl-8 pr-7 py-2 eco-glass-input rounded-xl text-xs font-bold outline-none cursor-pointer"
+                >
+                  <option value="popular" className="bg-[#041B12] text-white">Saralash: Ommabop</option>
+                  <option value="price_asc" className="bg-[#041B12] text-white">Narxi: Arzonidan</option>
+                  <option value="price_desc" className="bg-[#041B12] text-white">Narxi: Qimmatidan</option>
+                  <option value="stock_desc" className="bg-[#041B12] text-white">Zaxira: Ko&apos;pidan</option>
+                </select>
+              </div>
+            )}
           </div>
 
           {user.role === 'super_admin' && (
@@ -875,10 +922,10 @@ export const EcoShopPage: React.FC = () => {
           {activeTabMode === 'catalog' ? (
             <motion.div 
               key="catalog"
-              initial={{ opacity: 0, y: 20 }}
+              initial={{ opacity: 0, y: 16 }}
               animate={{ opacity: 1, y: 0 }}
-              exit={{ opacity: 0, y: -20 }}
-              className="space-y-12"
+              exit={{ opacity: 0, y: -16 }}
+              className="space-y-6"
             >
               {/* Category Filter */}
               <div className="flex items-center gap-2 overflow-x-auto pb-2 scrollbar-hide">
@@ -1001,11 +1048,11 @@ export const EcoShopPage: React.FC = () => {
                                 disabled={isOutOfStock || !canAfford}
                                 className={`w-full min-h-[40px] sm:min-h-[44px] px-2.5 py-2 rounded-xl text-[11px] transition-all ${
                                   isOutOfStock || !canAfford
-                                    ? 'bg-emerald-950/65 border border-emerald-400/15 text-emerald-100/45 font-bold cursor-not-allowed'
+                                    ? 'bg-emerald-950/75 border border-emerald-400/20 text-emerald-100/55 font-bold cursor-not-allowed'
                                     : 'eco-btn-neon active:scale-[0.98] cursor-pointer'
                                 }`}
                               >
-                                {isOutOfStock ? 'Tugagan' : !canAfford ? 'Yetarli emas' : 'Almashtirish'}
+                                {isOutOfStock ? 'Tugagan' : !canAfford ? 'Yetarli emas' : "Sovg'ani olish"}
                               </button>
                             </div>
                           </div>
@@ -1131,11 +1178,11 @@ export const EcoShopPage: React.FC = () => {
                                 onClick={() => setActiveModalItem(item)}
                                 className={`w-full min-h-[40px] sm:min-h-[44px] px-2.5 py-2 rounded-xl text-[11px] transition-all ${
                                   isOutOfStock || !canAfford
-                                    ? 'bg-emerald-950/65 border border-emerald-400/15 text-emerald-100/45 font-bold cursor-not-allowed'
+                                    ? 'bg-emerald-950/75 border border-emerald-400/20 text-emerald-100/55 font-bold cursor-not-allowed'
                                     : 'eco-btn-neon active:scale-[0.98] cursor-pointer'
                                 }`}
                               >
-                                {isOutOfStock ? 'Tugagan' : !canAfford ? 'Yetarli emas' : 'Almashtirish'}
+                                {isOutOfStock ? 'Tugagan' : !canAfford ? 'Yetarli emas' : "Sovg'ani olish"}
                               </button>
                             </div>
                           </div>

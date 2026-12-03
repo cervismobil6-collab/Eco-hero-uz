@@ -193,7 +193,13 @@ export let APP_URL = PERMANENT_PRODUCTION_URL || 'http://localhost:3000';
 const app = express();
 app.set('trust proxy', 1);
 const httpServer = http.createServer(app);
-const port = Number(process.env.PORT || process.env.SERVER_PORT) || 3000;
+const envPort = Number(process.env.PORT || process.env.SERVER_PORT);
+const nginxPort = Number(process.env.NGINX_PORT || 0);
+const defaultAppPort = Number(process.env.DEFAULT_APP_PORT || 3000);
+const port =
+  envPort && (!nginxPort || envPort !== nginxPort)
+    ? envPort
+    : defaultAppPort || 3000;
 
 interface ConnectedWsClient {
   ws: WebSocket;
@@ -22141,7 +22147,12 @@ async function startServer() {
     await ensureNode21StyleTextCompat();
     const { createServer: createViteServer } = await import('vite');
     const vite = await createViteServer({
-      server: { middlewareMode: true, allowedHosts: true },
+      server: {
+        middlewareMode: true,
+        allowedHosts: true,
+        hmr: process.env.DISABLE_HMR === 'true' ? false : { server: httpServer },
+        watch: process.env.DISABLE_HMR === 'true' ? null : {},
+      },
       appType: 'spa',
     });
 

@@ -133,33 +133,29 @@ export const Navbar: React.FC = () => {
     sponsor: { label: 'Homiy', color: 'text-purple-400', bg: 'bg-purple-400/10' },
   };
 
-  const isUnifiedEcoView = !['map', 'recycle'].includes(activeTab);
-
   return (
     <header
       className={`sticky top-0 z-50 w-full transition-all duration-300 ${
         scrolled
-          ? isUnifiedEcoView
-            ? 'bg-[#031910]/88 backdrop-blur-xl border-b border-[#00F5A0]/28 shadow-[0_10px_32px_-10px_rgba(0,0,0,0.6)]'
-            : 'bg-white/92 dark:bg-[#040D0A]/90 backdrop-blur-xl border-b border-[var(--eco-border)] shadow-sm'
-          : 'bg-transparent border-b border-transparent'
+          ? 'bg-[#031910]/94 backdrop-blur-xl border-b border-[#00F5A0]/28 shadow-[0_10px_32px_-10px_rgba(0,0,0,0.68)]'
+          : 'bg-[#02140D]/72 backdrop-blur-md border-b border-emerald-400/12'
       }`}
     >
       <div className="max-w-7xl mx-auto px-3 sm:px-6 lg:px-8">
-        <div className="flex items-center justify-between h-16 sm:h-18 gap-2 sm:gap-4">
+        <div className="flex items-center justify-between h-14 sm:h-16 gap-2 sm:gap-3">
 
           {/* Logo Section */}
           <div className="flex items-center min-w-0 shrink">
             <button
               onClick={() => setActiveTab('home')}
-              className="flex items-center gap-2.5 sm:gap-3 group transition-transform active:scale-95 min-w-0 cursor-pointer"
+              className="flex items-center gap-2.5 group transition-transform active:scale-95 min-w-0 cursor-pointer"
             >
               <div className="relative shrink-0">
                 <div
                   style={{
-                    backgroundColor: hasCustomLogo ? 'rgba(5, 32, 21, 0.85)' : '#00F5A0',
+                    backgroundColor: hasCustomLogo ? 'rgba(5, 32, 21, 0.90)' : '#00F5A0',
                     color: '#03150D',
-                    borderColor: isUnifiedEcoView ? 'rgba(52, 211, 153, 0.35)' : 'var(--eco-border)',
+                    borderColor: 'rgba(52, 211, 153, 0.35)',
                   }}
                   className="w-9 h-9 sm:w-10 sm:h-10 rounded-xl sm:rounded-2xl border flex items-center justify-center overflow-hidden shadow-[0_0_16px_rgba(0,245,160,0.22)] group-hover:scale-105 transition-transform"
                 >
@@ -170,28 +166,22 @@ export const Navbar: React.FC = () => {
                       className="w-full h-full object-cover"
                     />
                   ) : (
-                    <Leaf className="w-5 h-5 sm:w-5.5 sm:h-5.5 stroke-[2.4]" />
+                    <Leaf className="w-5 h-5 stroke-[2.4]" />
                   )}
                 </div>
               </div>
               <div className="flex flex-col min-w-0 text-left">
-                <span
-                  className={`font-display font-extrabold text-lg sm:text-xl tracking-tight leading-none whitespace-nowrap ${
-                    isUnifiedEcoView
-                      ? 'text-white drop-shadow-[0_1px_6px_rgba(0,0,0,0.45)]'
-                      : 'text-slate-900 dark:text-white'
-                  }`}
-                >
+                <span className="font-display font-extrabold text-base sm:text-lg tracking-tight leading-none whitespace-nowrap text-white drop-shadow-[0_1px_6px_rgba(0,0,0,0.45)]">
                   {brandName.toLowerCase() === 'ecohero' ? (
                     <>
-                      Eco<span style={isUnifiedEcoView ? { color: '#00F5A0' } : { color: 'var(--eco-primary)' }}>Hero</span>
+                      Eco<span style={{ color: '#00F5A0' }}>Hero</span>
                     </>
                   ) : (
                     brandName
                   )}
                 </span>
                 <span
-                  style={isUnifiedEcoView ? { color: '#A7F3D0' } : { color: 'var(--eco-primary)' }}
+                  style={{ color: '#A7F3D0' }}
                   className="text-[9px] sm:text-[10px] font-bold uppercase tracking-widest mt-0.5 whitespace-nowrap opacity-90"
                 >
                   {brandSubtitle}
@@ -201,13 +191,7 @@ export const Navbar: React.FC = () => {
           </div>
 
           {/* Desktop Nav */}
-          <nav
-            className={`hidden xl:flex items-center rounded-full p-1 border backdrop-blur-md shadow-xs ${
-              isUnifiedEcoView
-                ? 'bg-[#052116]/75 border-emerald-400/26 shadow-lg shadow-black/25'
-                : 'bg-white/85 dark:bg-[#071812]/85 border-[var(--eco-border)]'
-            }`}
-          >
+          <nav className="hidden xl:flex items-center rounded-full p-1 border backdrop-blur-md bg-[#041E14]/88 border-emerald-400/28 shadow-lg shadow-black/30">
             {navLinks.slice(0, 8).map(link => {
               const Icon = link.icon;
               const isActive =
@@ -218,22 +202,18 @@ export const Navbar: React.FC = () => {
                 <button
                   key={link.id}
                   onClick={() => setActiveTab(link.id)}
-                  style={isActive ? { color: isUnifiedEcoView ? '#03150D' : 'var(--eco-button-text)' } : undefined}
-                  className={`relative flex items-center gap-1.5 px-3.5 py-2 text-xs font-bold rounded-full transition-colors whitespace-nowrap shrink-0 cursor-pointer ${
+                  style={isActive ? { color: '#03150D' } : undefined}
+                  className={`relative flex items-center gap-1.5 px-3 py-1.5 text-xs font-bold rounded-full transition-colors whitespace-nowrap shrink-0 cursor-pointer ${
                     isActive
                       ? ''
-                      : isUnifiedEcoView
-                      ? 'text-emerald-100/85 hover:text-white'
-                      : 'text-slate-600 dark:text-slate-300 hover:text-slate-900 dark:hover:text-white'
+                      : 'text-emerald-100/85 hover:text-white'
                   }`}
                 >
                   {isActive && (
                     <motion.div
                       layoutId="nav-pill"
                       style={{
-                        background: isUnifiedEcoView
-                          ? 'linear-gradient(135deg, #00F5A0 0%, #22C55E 100%)'
-                          : 'var(--eco-button)',
+                        background: 'linear-gradient(135deg, #00F5A0 0%, #22C55E 100%)',
                       }}
                       className="absolute inset-0 rounded-full shadow-xs"
                       transition={{ type: 'spring', duration: 0.45 }}
@@ -249,19 +229,34 @@ export const Navbar: React.FC = () => {
           </nav>
 
           {/* Right Controls */}
-          <div className="flex items-center gap-1.5 sm:gap-2.5 shrink-0">
+          <div className="flex items-center gap-1.5 sm:gap-2 shrink-0">
+
+            {/* Desktop Inline Streak Pill (keeps desktop header single-row) */}
+            <button
+              type="button"
+              onClick={openDailyStreakModal}
+              aria-label="Kunlik Eko-Streak kalendarini ochish"
+              className={`hidden xl:inline-flex items-center gap-1.5 px-2.5 py-1.5 rounded-full border text-[11px] font-bold transition-all cursor-pointer whitespace-nowrap ${
+                streakState.claimedToday
+                  ? 'bg-[#062418]/88 border-emerald-400/30 text-emerald-100 hover:border-emerald-300/60'
+                  : 'bg-[#08281B]/92 border-amber-400/55 text-amber-200 hover:border-amber-300 shadow-[0_0_14px_rgba(251,191,36,0.18)]'
+              }`}
+            >
+              <Flame className="w-3.5 h-3.5 text-amber-400 fill-amber-400 shrink-0" />
+              <span className="font-mono tabular-nums">
+                {streakState.claimedToday
+                  ? `${streakState.currentStreakDays} kun`
+                  : `+${streakState.todayReward}`}
+              </span>
+            </button>
 
             {/* Wallet Pill with 3D EcoCoin Emblem & Increment Pulse */}
             <motion.button
               whileHover={{ y: -1 }}
               whileTap={{ scale: 0.96 }}
               onClick={() => setActiveTab('coins')}
-              className={`hidden sm:flex items-center gap-2 pl-1.5 pr-3.5 py-1 rounded-full border text-xs font-extrabold shadow-sm cursor-pointer transition-colors ${
+              className={`hidden sm:flex items-center gap-2 pl-1.5 pr-3 py-1 rounded-full border text-xs font-extrabold cursor-pointer transition-colors bg-[#062418]/88 backdrop-blur-md border-amber-400/45 text-amber-300 hover:bg-[#082E1F]/95 shadow-[0_0_16px_rgba(251,191,36,0.16)] ${
                 coinPopping ? 'eco-coin-pop' : ''
-              } ${
-                isUnifiedEcoView
-                  ? 'bg-[#062418]/82 backdrop-blur-md border-amber-400/45 text-amber-300 hover:bg-[#082E1F]/92 shadow-[0_0_16px_rgba(251,191,36,0.16)]'
-                  : 'bg-amber-400/10 border-amber-400/25 text-amber-600 dark:text-amber-300 hover:bg-amber-400/15'
               }`}
             >
               <img
@@ -277,20 +272,16 @@ export const Navbar: React.FC = () => {
               <button
                 onClick={() => setNotifDropdownOpen(!notifDropdownOpen)}
                 aria-label="Bildirishnomalar"
-                className={`p-2 sm:p-2.5 rounded-full border transition-colors relative cursor-pointer ${
-                  isUnifiedEcoView
-                    ? 'bg-[#062418]/75 backdrop-blur-md border-emerald-400/26 text-emerald-100 hover:border-emerald-300/55'
-                    : 'bg-white/80 dark:bg-[#081C15]/80 border-slate-200/70 dark:border-emerald-500/15 text-slate-600 dark:text-slate-300 hover:border-emerald-500/40'
-                }`}
+                className="p-2 rounded-full border transition-colors relative cursor-pointer bg-[#062418]/85 backdrop-blur-md border-emerald-400/28 text-emerald-100 hover:border-[#00F5A0]/55"
               >
-                <Bell className="w-4 h-4 sm:w-5 sm:h-5" />
+                <Bell className="w-4 h-4 sm:w-4.5 sm:h-4.5" />
                 <AnimatePresence>
                   {unreadNotifs > 0 && (
                     <motion.span
                       initial={{ scale: 0 }}
                       animate={{ scale: 1 }}
                       exit={{ scale: 0 }}
-                      className="absolute top-1.5 right-1.5 sm:top-2 sm:right-2 w-2 h-2 sm:w-2.5 sm:h-2.5 rounded-full bg-rose-500 border-2 border-[#031910]"
+                      className="absolute top-1.5 right-1.5 w-2 h-2 rounded-full bg-rose-500 border-2 border-[#031910]"
                     />
                   )}
                 </AnimatePresence>
@@ -302,24 +293,10 @@ export const Navbar: React.FC = () => {
                     initial={{ opacity: 0, y: 10, scale: 0.95 }}
                     animate={{ opacity: 1, y: 0, scale: 1 }}
                     exit={{ opacity: 0, y: 10, scale: 0.95 }}
-                    className={`fixed sm:absolute right-3 sm:right-0 left-3 sm:left-auto mt-3 sm:mt-4 sm:w-80 backdrop-blur-xl rounded-3xl shadow-2xl overflow-hidden z-50 ${
-                      isUnifiedEcoView
-                        ? 'bg-[#041B12]/95 border border-emerald-400/28 text-white'
-                        : 'bg-white/95 dark:bg-[#071912]/95 border border-slate-200 dark:border-emerald-500/20'
-                    }`}
+                    className="fixed sm:absolute right-3 sm:right-0 left-3 sm:left-auto mt-3 sm:mt-4 sm:w-80 backdrop-blur-xl rounded-3xl shadow-2xl overflow-hidden z-50 bg-[#041B12]/96 border border-emerald-400/32 text-white"
                   >
-                    <div
-                      className={`p-4 border-b flex items-center justify-between ${
-                        isUnifiedEcoView
-                          ? 'border-emerald-400/20'
-                          : 'border-slate-100 dark:border-emerald-500/15'
-                      }`}
-                    >
-                      <h3
-                        className={`font-black uppercase tracking-wider text-xs ${
-                          isUnifiedEcoView ? 'text-white' : 'text-slate-900 dark:text-white'
-                        }`}
-                      >
+                    <div className="p-4 border-b border-emerald-400/20 flex items-center justify-between">
+                      <h3 className="font-black uppercase tracking-wider text-xs text-white">
                         Notifikatsiyalar
                       </h3>
                       <span className="px-2 py-0.5 bg-emerald-400/18 text-[#00F5A0] border border-emerald-400/25 rounded-full text-[10px] font-black tabular-nums">
@@ -334,31 +311,21 @@ export const Navbar: React.FC = () => {
                             onClick={() => markNotificationRead(notif.id)}
                             className={`w-full p-3 rounded-2xl text-left transition-colors cursor-pointer ${
                               notif.read
-                                ? 'opacity-50'
-                                : isUnifiedEcoView
-                                ? 'bg-emerald-500/10 hover:bg-emerald-500/18'
-                                : 'bg-emerald-500/5 hover:bg-emerald-500/10'
+                                ? 'opacity-55'
+                                : 'bg-emerald-500/12 hover:bg-emerald-500/20'
                             }`}
                           >
-                            <div
-                              className={`font-bold text-xs ${
-                                isUnifiedEcoView ? 'text-white' : 'text-slate-900 dark:text-white'
-                              }`}
-                            >
+                            <div className="font-bold text-xs text-white">
                               {notif.title}
                             </div>
-                            <div
-                              className={`text-[11px] mt-1 line-clamp-2 ${
-                                isUnifiedEcoView ? 'text-emerald-100/75' : 'text-slate-500 dark:text-slate-400'
-                              }`}
-                            >
+                            <div className="text-[11px] mt-1 line-clamp-2 text-emerald-100/80">
                               {notif.message}
                             </div>
-                            <div className="text-[9px] text-emerald-200/50 mt-2 font-medium">Hozirgina</div>
+                            <div className="text-[9px] text-emerald-200/55 mt-2 font-medium">Hozirgina</div>
                           </button>
                         ))
                       ) : (
-                        <div className="p-8 text-center text-emerald-200/55 text-xs italic">Xabarlar mavjud emas</div>
+                        <div className="p-8 text-center text-emerald-200/60 text-xs italic">Xabarlar mavjud emas</div>
                       )}
                     </div>
                   </motion.div>
@@ -371,13 +338,9 @@ export const Navbar: React.FC = () => {
               <motion.button
                 whileTap={{ scale: 0.95 }}
                 onClick={() => setRoleMenuOpen(!roleMenuOpen)}
-                className={`flex items-center gap-1 sm:gap-2 pl-1 pr-2 sm:pr-3 py-1 rounded-full border transition-all cursor-pointer ${
-                  isUnifiedEcoView
-                    ? 'bg-[#062418]/75 backdrop-blur-md border-emerald-400/28 text-emerald-100 hover:border-emerald-300/55'
-                    : `border-emerald-500/20 ${roleLabels[user.role]?.bg || 'bg-slate-100 dark:bg-white/5'} ${roleLabels[user.role]?.color || 'text-slate-600 dark:text-slate-300'}`
-                }`}
+                className="flex items-center gap-1 sm:gap-2 pl-1 pr-2 sm:pr-3 py-1 rounded-full border transition-all cursor-pointer bg-[#062418]/85 backdrop-blur-md border-emerald-400/30 text-emerald-100 hover:border-[#00F5A0]/55"
               >
-                <div className="w-7 h-7 sm:w-8 sm:h-8 rounded-full overflow-hidden border-2 border-emerald-400/35 bg-[#040D0A]">
+                <div className="w-7 h-7 sm:w-8 sm:h-8 rounded-full overflow-hidden border-2 border-emerald-400/40 bg-[#040D0A]">
                   <img
                     src={
                       user.avatarUrl && !user.avatarUrl.includes('dicebear.com')
@@ -391,7 +354,7 @@ export const Navbar: React.FC = () => {
                     className="w-full h-full object-cover"
                   />
                 </div>
-                <span className="hidden md:block text-xs font-black uppercase tracking-wide">
+                <span className="hidden md:block text-xs font-black uppercase tracking-wide text-white">
                   {roleLabels[user.role]?.label || user.role}
                 </span>
                 <ChevronDown className={`w-3.5 h-3.5 sm:w-4 sm:h-4 transition-transform ${roleMenuOpen ? 'rotate-180' : ''}`} />
@@ -403,23 +366,13 @@ export const Navbar: React.FC = () => {
                     initial={{ opacity: 0, y: 10, scale: 0.95 }}
                     animate={{ opacity: 1, y: 0, scale: 1 }}
                     exit={{ opacity: 0, y: 10, scale: 0.95 }}
-                    className={`absolute right-0 mt-4 w-64 backdrop-blur-xl rounded-3xl shadow-2xl overflow-hidden z-50 p-2 ${
-                      isUnifiedEcoView
-                        ? 'bg-[#041B12]/95 border border-emerald-400/28 text-white'
-                        : 'bg-white/95 dark:bg-[#071912]/95 border border-slate-200 dark:border-emerald-500/20'
-                    }`}
+                    className="absolute right-0 mt-4 w-64 backdrop-blur-xl rounded-3xl shadow-2xl overflow-hidden z-50 p-2 bg-[#041B12]/96 border border-emerald-400/32 text-white"
                   >
-                    <div
-                      className={`p-3 mb-2 border rounded-2xl ${
-                        isUnifiedEcoView
-                          ? 'bg-[#062519]/90 border-emerald-400/22'
-                          : 'bg-slate-50 dark:bg-emerald-950/60 border-slate-100 dark:border-emerald-500/15'
-                      }`}
-                    >
-                      <div className={`font-black text-xs truncate ${isUnifiedEcoView ? 'text-white' : 'text-slate-900 dark:text-white'}`}>
+                    <div className="p-3 mb-2 border rounded-2xl bg-[#062519]/92 border-emerald-400/24">
+                      <div className="font-black text-xs truncate text-white">
                         {user.fullName}
                       </div>
-                      <div className={`text-[10px] truncate ${isUnifiedEcoView ? 'text-emerald-200/70' : 'text-slate-500 dark:text-emerald-300/70'}`}>
+                      <div className="text-[10px] truncate text-emerald-200/75">
                         {user.email || '@username'}
                       </div>
                     </div>
@@ -431,22 +384,14 @@ export const Navbar: React.FC = () => {
                           openProfileSettings('personal');
                           setRoleMenuOpen(false);
                         }}
-                        className={`w-full p-2.5 flex items-center gap-3 text-xs font-bold rounded-xl transition-colors cursor-pointer ${
-                          isUnifiedEcoView
-                            ? 'text-emerald-100/85 hover:bg-emerald-400/15 hover:text-[#00F5A0]'
-                            : 'text-slate-600 dark:text-slate-300 hover:bg-emerald-500/10 hover:text-emerald-500'
-                        }`}
+                        className="w-full p-2.5 flex items-center gap-3 text-xs font-bold rounded-xl transition-colors cursor-pointer text-emerald-100/90 hover:bg-emerald-400/15 hover:text-[#00F5A0]"
                       >
                         <UserCheck className="w-4 h-4" />
                         Profilni Tahrirlash
                       </button>
                       <button
                         onClick={() => { setActiveTab('admin'); setRoleMenuOpen(false); }}
-                        className={`w-full p-2.5 flex items-center gap-3 text-xs font-bold rounded-xl transition-colors cursor-pointer ${
-                          isUnifiedEcoView
-                            ? 'text-emerald-100/85 hover:bg-emerald-400/15 hover:text-[#00F5A0]'
-                            : 'text-slate-600 dark:text-slate-300 hover:bg-emerald-500/10 hover:text-emerald-500'
-                        }`}
+                        className="w-full p-2.5 flex items-center gap-3 text-xs font-bold rounded-xl transition-colors cursor-pointer text-emerald-100/90 hover:bg-emerald-400/15 hover:text-[#00F5A0]"
                       >
                         <ShieldAlert className="w-4 h-4" />
                         Kabinet
@@ -457,19 +402,15 @@ export const Navbar: React.FC = () => {
                           openProfileSettings('security');
                           setRoleMenuOpen(false);
                         }}
-                        className={`w-full p-2.5 flex items-center gap-3 text-xs font-bold rounded-xl transition-colors cursor-pointer ${
-                          isUnifiedEcoView
-                            ? 'text-emerald-100/85 hover:bg-emerald-400/15 hover:text-[#00F5A0]'
-                            : 'text-slate-600 dark:text-slate-300 hover:bg-emerald-500/10 hover:text-emerald-500'
-                        }`}
+                        className="w-full p-2.5 flex items-center gap-3 text-xs font-bold rounded-xl transition-colors cursor-pointer text-emerald-100/90 hover:bg-emerald-400/15 hover:text-[#00F5A0]"
                       >
                         <Radio className="w-4 h-4" />
                         Xavfsizlik va Sozlamalar
                       </button>
 
-                      <div className={`h-px my-2 mx-2 ${isUnifiedEcoView ? 'bg-emerald-400/20' : 'bg-slate-100 dark:bg-emerald-500/15'}`} />
+                      <div className="h-px my-2 mx-2 bg-emerald-400/20" />
 
-                      <div className="px-3 py-1 text-[9px] font-black text-emerald-200/60 uppercase tracking-widest flex items-center justify-between">
+                      <div className="px-3 py-1 text-[9px] font-black text-emerald-200/65 uppercase tracking-widest flex items-center justify-between">
                         <span>Mavjud Rollarim</span>
                         <button
                           type="button"
@@ -511,9 +452,7 @@ export const Navbar: React.FC = () => {
                               className={`w-full p-2.5 flex items-center justify-between rounded-xl transition-all cursor-pointer ${
                                 isCurrentRole
                                   ? 'bg-gradient-to-r from-[#00F5A0] to-emerald-500 text-[#03150D] shadow-md shadow-emerald-900/40'
-                                  : isUnifiedEcoView
-                                  ? 'text-emerald-100/85 hover:bg-emerald-400/12'
-                                  : 'text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-white/5'
+                                  : 'text-emerald-100/90 hover:bg-emerald-400/12'
                               }`}
                             >
                               <div className="flex items-center gap-2">
@@ -524,7 +463,7 @@ export const Navbar: React.FC = () => {
                                   className={`text-[9px] font-bold px-1.5 py-0.2 rounded ${
                                     isCurrentRole
                                       ? 'bg-black/15 text-[#03150D]'
-                                      : 'bg-emerald-500/15 text-[#00F5A0]'
+                                      : 'bg-emerald-500/18 text-[#00F5A0]'
                                   }`}
                                 >
                                   ✓
@@ -541,7 +480,7 @@ export const Navbar: React.FC = () => {
                           setRoleMenuOpen(false);
                           openRoleRequestModal('ambassador');
                         }}
-                        className="w-full mt-1 p-2.5 rounded-xl bg-amber-400/12 hover:bg-amber-400/22 border border-amber-400/30 text-amber-300 text-[10px] font-black uppercase tracking-wider text-center cursor-pointer"
+                        className="w-full mt-1 p-2.5 rounded-xl bg-amber-400/14 hover:bg-amber-400/24 border border-amber-400/35 text-amber-300 text-[10px] font-black uppercase tracking-wider text-center cursor-pointer"
                       >
                         Yangi rolga ariza topshirish
                       </button>
@@ -558,45 +497,33 @@ export const Navbar: React.FC = () => {
             <button
               onClick={toggleTheme}
               aria-label="Mavzuni o'zgartirish"
-              className={`p-2 sm:p-2.5 rounded-full border transition-colors cursor-pointer ${
-                isUnifiedEcoView
-                  ? 'bg-[#062418]/75 backdrop-blur-md border-emerald-400/26 text-emerald-100 hover:border-emerald-300/55'
-                  : 'bg-white/80 dark:bg-[#081C15]/80 border-slate-200/70 dark:border-emerald-500/15 text-slate-600 dark:text-slate-300 hover:border-emerald-500/40'
-              }`}
+              className="p-2 rounded-full border transition-colors cursor-pointer bg-[#062418]/85 backdrop-blur-md border-emerald-400/28 text-emerald-100 hover:border-[#00F5A0]/55"
             >
-              {theme === 'dark' ? <Sun className="w-4 h-4 sm:w-5 sm:h-5 text-amber-400" /> : <Moon className={`w-4 h-4 sm:w-5 sm:h-5 ${isUnifiedEcoView ? 'text-amber-300' : ''}`} />}
+              {theme === 'dark' ? <Sun className="w-4 h-4 sm:w-4.5 sm:h-4.5 text-amber-400" /> : <Moon className="w-4 h-4 sm:w-4.5 sm:h-4.5 text-amber-300" />}
             </button>
 
             {/* Mobile Menu Btn */}
             <button
               onClick={() => setMobileMenuOpen(!mobileMenuOpen)}
               aria-label="Menyu"
-              style={
-                isUnifiedEcoView
-                  ? { background: 'linear-gradient(135deg, #00F5A0 0%, #22C55E 100%)', color: '#03150D' }
-                  : { backgroundColor: 'var(--eco-button)', color: 'var(--eco-button-text)' }
-              }
-              className="xl:hidden p-2 sm:p-2.5 rounded-full shadow-sm active:scale-90 transition-transform cursor-pointer"
+              style={{ background: 'linear-gradient(135deg, #00F5A0 0%, #22C55E 100%)', color: '#03150D' }}
+              className="xl:hidden p-2 rounded-full shadow-sm active:scale-90 transition-transform cursor-pointer"
             >
               {mobileMenuOpen ? <X className="w-4 h-4 sm:w-5 sm:h-5" /> : <Menu className="w-4 h-4 sm:w-5 sm:h-5" />}
             </button>
           </div>
         </div>
 
-        {/* Compact Top Navigation Streak Indicator */}
-        <div className="pb-2 pt-0.5 flex items-center justify-center sm:justify-end">
+        {/* Compact Mobile/Tablet Streak Strip (hidden on xl+ where it lives inline) */}
+        <div className="xl:hidden pb-1.5 pt-0.5 flex items-center justify-center sm:justify-end">
           <button
             type="button"
             onClick={openDailyStreakModal}
             aria-label="Kunlik Eko-Streak kalendarini ochish"
-            className={`group inline-flex max-w-full items-center gap-1.5 px-3 py-1 rounded-full border text-[11px] font-bold transition-all cursor-pointer whitespace-nowrap ${
-              isUnifiedEcoView
-                ? streakState.claimedToday
-                  ? 'bg-[#062418]/75 backdrop-blur-md border-emerald-400/30 text-emerald-50 hover:border-emerald-300/60 shadow-sm shadow-black/25'
-                  : 'bg-[#08281B]/80 backdrop-blur-md border-amber-400/55 text-amber-100 hover:border-amber-300 shadow-sm shadow-black/25'
-                : streakState.claimedToday
-                ? 'bg-emerald-500/10 dark:bg-[#071D15]/90 border-emerald-500/30 text-slate-700 dark:text-emerald-200 hover:border-emerald-400/60'
-                : 'bg-amber-500/15 dark:bg-amber-500/15 border-amber-400/50 text-amber-700 dark:text-amber-200 hover:border-amber-300 shadow-sm shadow-amber-500/10'
+            className={`group inline-flex max-w-full items-center gap-1.5 px-3 py-0.5 rounded-full border text-[11px] font-bold transition-all cursor-pointer whitespace-nowrap ${
+              streakState.claimedToday
+                ? 'bg-[#062418]/88 backdrop-blur-md border-emerald-400/30 text-emerald-50 hover:border-emerald-300/60 shadow-sm shadow-black/25'
+                : 'bg-[#08281B]/92 backdrop-blur-md border-amber-400/55 text-amber-100 hover:border-amber-300 shadow-sm shadow-black/25'
             }`}
           >
             <Flame className="w-3.5 h-3.5 text-amber-400 fill-amber-400 shrink-0" />
@@ -615,7 +542,7 @@ export const Navbar: React.FC = () => {
                 </>
               )}
             </span>
-            <ChevronRight className="w-3 h-3 opacity-70 group-hover:translate-x-0.5 transition-transform shrink-0" />
+            <ChevronRight className="w-3 h-3 opacity-75 group-hover:translate-x-0.5 transition-transform shrink-0" />
           </button>
         </div>
 

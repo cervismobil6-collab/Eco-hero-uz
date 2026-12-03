@@ -708,18 +708,18 @@ export const EcoAiPage: React.FC = () => {
   ];
 
   return (
-    <div className="h-[calc(100dvh-4rem)] sm:h-[calc(100dvh-4.5rem)] w-full flex overflow-hidden bg-transparent text-white relative">
+    <div className="h-[calc(100dvh-5.75rem)] xl:h-[calc(100dvh-4rem)] w-full flex overflow-hidden bg-transparent text-white relative">
       {/* Mobile Sidebar Backdrop */}
       {sidebarOpen && (
         <div
           onClick={() => setSidebarOpen(false)}
-          className="fixed inset-0 bg-black/65 backdrop-blur-xs z-40 lg:hidden"
+          className="fixed inset-0 bg-black/70 backdrop-blur-xs z-[55] lg:hidden"
         />
       )}
 
       {/* Left Sidebar (Desktop static, Mobile drawer) */}
       <aside
-        className={`fixed lg:static inset-y-0 left-0 z-50 w-72 shrink-0 bg-[#03160E]/90 backdrop-blur-2xl border-r border-[#00F5A0]/22 flex flex-col transition-transform duration-200 ease-out shadow-2xl shadow-black/40 ${
+        className={`fixed lg:static inset-y-0 left-0 z-[60] lg:z-30 w-72 shrink-0 bg-[#03160E]/95 backdrop-blur-2xl border-r border-[#00F5A0]/24 flex flex-col transition-transform duration-200 ease-out shadow-2xl shadow-black/45 ${
           sidebarOpen ? 'translate-x-0' : '-translate-x-full lg:translate-x-0'
         }`}
       >
@@ -1090,7 +1090,7 @@ export const EcoAiPage: React.FC = () => {
             </div>
 
             {/* Bottom Composer Dock */}
-            <div className="shrink-0 border-t border-emerald-400/20 bg-[#041911]/78 backdrop-blur-xl px-3 sm:px-6 pt-2.5 sm:pt-3 pb-[calc(4.75rem+env(safe-area-inset-bottom))] xl:pb-3">
+            <div className="shrink-0 border-t border-[#00F5A0]/22 bg-[#03160E]/88 backdrop-blur-xl px-3 sm:px-6 pt-2.5 sm:pt-3 pb-[calc(5.75rem+env(safe-area-inset-bottom))] xl:pb-3">
               <div className="max-w-3xl mx-auto w-full space-y-2">
                 {attachmentError && (
                   <div className="px-3 py-2 rounded-xl bg-rose-500/15 border border-rose-400/35 text-rose-200 text-xs flex items-center justify-between gap-2">
@@ -1212,7 +1212,7 @@ export const EcoAiPage: React.FC = () => {
                       }
                     }}
                     placeholder="Istalgan savol yozing, rasm yoki PDF fayl yuklang..."
-                    className="flex-1 bg-transparent resize-none py-2.5 px-1 text-sm sm:text-[15px] text-white placeholder:text-emerald-200/45 outline-none max-h-40 leading-relaxed"
+                    className="flex-1 bg-transparent resize-none py-2.5 px-1 text-sm sm:text-[15px] text-white placeholder:text-emerald-100/55 outline-none max-h-40 leading-relaxed"
                   />
 
                   {isStreaming ? (
@@ -1236,7 +1236,7 @@ export const EcoAiPage: React.FC = () => {
                   )}
                 </form>
 
-                <div className="text-[11px] text-center text-emerald-200/55">
+                <div className="text-[11px] text-center text-emerald-100/72">
                   Rasm, PDF, Word (.docx), jadval (CSV) va dastur kodlarini qo‘llab-quvvatlaydi
                 </div>
               </div>
@@ -1246,7 +1246,7 @@ export const EcoAiPage: React.FC = () => {
 
         {/* MODE 2: VISION PHOTO SCANNER */}
         {mode === 'scanner' && (
-          <div className="flex-1 overflow-y-auto p-3 sm:p-6">
+          <div className="flex-1 overflow-y-auto p-3 sm:p-6 pb-24 xl:pb-6">
             <div className="max-w-5xl mx-auto grid grid-cols-1 lg:grid-cols-12 gap-5">
               <div className="lg:col-span-6 eco-glass-vivid rounded-2xl p-5 space-y-4">
                 <div className="space-y-1">
@@ -1374,20 +1374,20 @@ export const EcoAiPage: React.FC = () => {
 
         {/* MODE 3: YASHIL MAKON TREE PLANNER */}
         {mode === 'trees' && (
-          <div className="flex-1 overflow-y-auto p-3 sm:p-6">
+          <div className="flex-1 overflow-y-auto p-3 sm:p-6 pb-24 xl:pb-6">
             <div className="max-w-3xl mx-auto eco-glass-vivid rounded-2xl p-5 sm:p-6 space-y-5">
               <div>
                 <h2 className="font-display text-lg sm:text-xl font-black text-white">
                   Yashil Makon: Ko‘chat ekish rejasi
                 </h2>
-                <p className="text-xs sm:text-sm text-emerald-100/75 mt-1">
+                <p className="text-xs sm:text-sm text-emerald-100/80 mt-1">
                   Hududingiz iqlimi, tuprog‘i va suv ta’minotiga mos daraxtlar ro‘yxatini oling.
                 </p>
               </div>
 
               <div className="grid grid-cols-1 sm:grid-cols-3 gap-3.5">
                 <div className="space-y-1.5">
-                  <label className="text-[11px] font-black uppercase tracking-wider text-emerald-200/70">Viloyat</label>
+                  <label className="text-[11px] font-black uppercase tracking-wider text-emerald-100/80">Viloyat</label>
                   <select
                     value={selectedRegion}
                     onChange={(e) => setSelectedRegion(e.target.value)}
@@ -1401,7 +1401,7 @@ export const EcoAiPage: React.FC = () => {
                   </select>
                 </div>
                 <div className="space-y-1.5">
-                  <label className="text-[11px] font-black uppercase tracking-wider text-emerald-200/70">Tuproq</label>
+                  <label className="text-[11px] font-black uppercase tracking-wider text-emerald-100/80">Tuproq</label>
                   <select
                     value={soilType}
                     onChange={(e) => setSoilType(e.target.value)}
@@ -1413,7 +1413,7 @@ export const EcoAiPage: React.FC = () => {
                   </select>
                 </div>
                 <div className="space-y-1.5">
-                  <label className="text-[11px] font-black uppercase tracking-wider text-emerald-200/70">Suv</label>
+                  <label className="text-[11px] font-black uppercase tracking-wider text-emerald-100/80">Suv</label>
                   <select
                     value={waterAccess}
                     onChange={(e) => setWaterAccess(e.target.value)}
@@ -1436,7 +1436,7 @@ export const EcoAiPage: React.FC = () => {
               </button>
 
               {treePlanResult && (
-                <div className="p-4 sm:p-5 bg-[#03140D]/80 rounded-2xl border border-emerald-400/22">
+                <div className="p-4 sm:p-5 bg-[#03140D]/85 rounded-2xl border border-emerald-400/24">
                   <AiMarkdownContent content={treePlanResult} />
                 </div>
               )}
@@ -1446,12 +1446,12 @@ export const EcoAiPage: React.FC = () => {
 
         {/* MODE 4: DAILY ECO QUIZ */}
         {mode === 'quizzes' && (
-          <div className="flex-1 overflow-y-auto p-3 sm:p-6">
+          <div className="flex-1 overflow-y-auto p-3 sm:p-6 pb-24 xl:pb-6">
             <div className="max-w-3xl mx-auto eco-glass-vivid text-white rounded-3xl p-4 sm:p-6 space-y-5">
               <div className="space-y-1">
                 <div className="text-[11px] font-black uppercase tracking-wider text-[#00F5A0]">Kunlik viktorina · +30 EcoCoin</div>
                 <h2 className="font-display text-xl sm:text-2xl font-black text-white">Eko-Bilimdon: 5 ta savol</h2>
-                <p className="text-xs sm:text-sm text-emerald-100/75">
+                <p className="text-xs sm:text-sm text-emerald-100/80">
                   Barcha 5 savolga to‘g‘ri javob bering va 30 EcoCoin yutib oling.
                 </p>
               </div>

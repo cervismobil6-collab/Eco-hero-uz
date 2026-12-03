@@ -331,31 +331,28 @@ const AppContent: React.FC = () => {
   }
 
   const isMapTab = ['map', 'recycle'].includes(activeTab);
+  const isFullViewportTab = ['map', 'recycle', 'ai', 'quiz', 'knowledge', 'innovation'].includes(activeTab);
 
   return (
     <div
-      className={`min-h-screen w-full max-w-full overflow-x-clip relative isolate flex flex-col transition-colors selection:bg-emerald-400/25 ${
-        !isMapTab
-          ? 'bg-[#02120C] text-white'
-          : 'bg-[var(--eco-void)] text-[var(--eco-text)]'
-      }`}
+      className="min-h-screen w-full max-w-full overflow-x-clip relative isolate flex flex-col transition-colors selection:bg-emerald-400/25 bg-[#02120C] text-white"
     >
       {!isMapTab && (
         <EcoGlobalBackdrop
           activeTab={activeTab}
           pattern={siteSettings.theme?.nationalPattern || 'atlas'}
-          patternOpacity={siteSettings.theme?.patternOpacity ?? 0.032}
+          patternOpacity={siteSettings.theme?.patternOpacity ?? 0.028}
         />
       )}
       {gmpQuotaExceeded && (
-        <div className="bg-amber-50 border-b border-amber-200 text-amber-900 px-4 py-2.5 text-xs md:text-sm text-center sticky top-0 z-50 shadow-sm">
+        <div className="bg-amber-950/95 border-b border-amber-400/40 text-amber-100 px-4 py-2.5 text-xs md:text-sm text-center sticky top-0 z-50 shadow-sm">
           <span>
             Google Maps Platform quota reached. If you are the app owner, visit{' '}
             <a
               href="https://developers.google.com/maps/ai/ai-studio?utm_campaign=gmp_mcp_codeassist_v1_aistudio#quota_exceeded_errors"
               target="_blank"
               rel="noopener noreferrer"
-              className="underline font-semibold text-amber-950 hover:text-amber-800"
+              className="underline font-semibold text-[#00F5A0] hover:text-emerald-200"
             >
               maps developer site
             </a>{' '}
@@ -369,22 +366,22 @@ const AppContent: React.FC = () => {
         <div
           role="alert"
           aria-live="polite"
-          className="fixed top-[116px] sm:top-[112px] left-1/2 -translate-x-1/2 sm:left-auto sm:translate-x-0 sm:right-5 z-[220] w-[calc(100%-1.5rem)] max-w-md pointer-events-none"
+          className="fixed top-[88px] sm:top-[76px] left-1/2 -translate-x-1/2 sm:left-auto sm:translate-x-0 sm:right-5 z-[220] w-[calc(100%-1.5rem)] max-w-md pointer-events-none"
         >
           <div
-            className={`pointer-events-auto px-3.5 py-3 rounded-2xl shadow-2xl border backdrop-blur-md flex items-start justify-between gap-2.5 text-xs sm:text-[13px] font-semibold leading-snug ${
+            className={`pointer-events-auto px-3.5 py-3 rounded-2xl shadow-2xl border backdrop-blur-xl flex items-start justify-between gap-2.5 text-xs sm:text-[13px] font-semibold leading-snug ${
               notification.type === 'success'
-                ? 'bg-emerald-600/95 border-emerald-300/40 text-white shadow-emerald-950/40'
+                ? 'bg-[#04281A]/95 border-[#00F5A0]/45 text-white shadow-black/60'
                 : notification.type === 'warning'
-                ? 'bg-amber-600/95 border-amber-300/45 text-white shadow-amber-950/40'
-                : 'bg-slate-800/95 border-slate-600/60 text-white shadow-black/40'
+                ? 'bg-amber-950/95 border-amber-400/50 text-amber-50 shadow-black/60'
+                : 'bg-[#031A11]/95 border-emerald-400/35 text-white shadow-black/60'
             }`}
           >
             <div className="flex items-start gap-2.5 min-w-0">
               {notification.type === 'success' ? (
-                <CheckCircle2 className="w-4 h-4 sm:w-5 sm:h-5 shrink-0 mt-0.5" />
+                <CheckCircle2 className="w-4 h-4 sm:w-5 sm:h-5 shrink-0 mt-0.5 text-[#00F5A0]" />
               ) : (
-                <AlertTriangle className="w-4 h-4 sm:w-5 sm:h-5 shrink-0 mt-0.5" />
+                <AlertTriangle className="w-4 h-4 sm:w-5 sm:h-5 shrink-0 mt-0.5 text-amber-400" />
               )}
               <span className="break-words">{notification.message}</span>
             </div>
@@ -392,7 +389,7 @@ const AppContent: React.FC = () => {
               type="button"
               aria-label="Xabarni yopish"
               onClick={clearNotification}
-              className="p-1 hover:bg-white/20 rounded-lg cursor-pointer shrink-0 -mr-0.5"
+              className="p-1 hover:bg-white/15 rounded-lg cursor-pointer shrink-0 -mr-0.5"
             >
               <X className="w-4 h-4" />
             </button>
@@ -407,12 +404,12 @@ const AppContent: React.FC = () => {
       <Navbar />
 
       {/* Main Viewport Content */}
-      <main className="relative z-10 flex-1 w-full max-w-full min-w-0 pb-28 xl:pb-8">
+      <main className={`relative z-10 flex-1 w-full max-w-full min-w-0 ${isFullViewportTab ? '' : 'pb-24 xl:pb-8'}`}>
         {renderActivePage()}
       </main>
 
       {/* Footer (hidden on map and AI chat for full-screen experience) */}
-      {!['map', 'recycle', 'ai', 'quiz', 'knowledge', 'innovation'].includes(activeTab) && <Footer />}
+      {!isFullViewportTab && <Footer />}
 
       {/* Floating Bottom Nav for Mobile & Telegram Mini App */}
       <MobileNav />

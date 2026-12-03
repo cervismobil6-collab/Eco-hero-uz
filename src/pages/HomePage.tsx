@@ -14,11 +14,16 @@ import {
   Leaf,
   Play,
   Plus,
+  School,
   Send,
+  ShieldCheck,
   Sparkles,
   Sprout,
   Target,
   Trash2,
+  TreeDeciduous,
+  Trophy,
+  Users,
   Video,
   X,
   Zap,
@@ -89,6 +94,10 @@ export const HomePage: React.FC = () => {
     language,
     t,
     resolveSiteImage,
+    studentsLeaderboard,
+    schools,
+    liveMetrics,
+    partners,
   } = useEco();
 
   const newsScrollRef = useRef<HTMLDivElement | null>(null);
@@ -771,12 +780,28 @@ export const HomePage: React.FC = () => {
     });
   }, [siteSettings.homeCards, language, resolveSiteImage, triggerHaptic, setActiveTab]);
 
+  const topSchools = useMemo(
+    () =>
+      [...schools]
+        .sort((a, b) => Number(b.totalCoins || 0) - Number(a.totalCoins || 0))
+        .slice(0, 3),
+    [schools]
+  );
+
+  const topStudents = useMemo(
+    () =>
+      [...studentsLeaderboard]
+        .sort((a, b) => Number(b.ecoCoins || 0) - Number(a.ecoCoins || 0))
+        .slice(0, 3),
+    [studentsLeaderboard]
+  );
+
   return (
     <motion.div
       initial="hidden"
       animate="visible"
       variants={containerVariants}
-      className="relative w-full max-w-full overflow-x-clip pb-28 pt-1 sm:pt-2 space-y-4 sm:space-y-6"
+      className="relative w-full max-w-full overflow-x-clip pb-4 sm:pb-6 pt-1.5 sm:pt-2 space-y-4"
     >
       {/* MILLIY SALOMLASHUV VA SHIOR KARTASI */}
       <motion.section
@@ -1507,8 +1532,233 @@ export const HomePage: React.FC = () => {
         </motion.section>
       )}
 
-      {/* SECTION 4: PARTNER FULL-SCREEN INTERSTITIAL AD PLACEMENT */}
+      {/* SECTION 4: REYTINGLAR PREVIEW (Yagona dizayn tizimida) */}
+      {(topSchools.length > 0 || topStudents.length > 0) && (
+        <motion.section
+          variants={itemVariants}
+          className="max-w-6xl mx-auto px-3 sm:px-6 lg:px-8 space-y-2.5"
+        >
+          <div className="flex items-center justify-between gap-2.5">
+            <div className="flex items-center gap-2.5 min-w-0">
+              <div className="w-8 h-8 sm:w-9 sm:h-9 rounded-xl border border-amber-400/45 bg-[#062418]/85 text-amber-300 flex items-center justify-center shrink-0 shadow-[0_0_14px_rgba(251,191,36,0.18)]">
+                <Trophy className="w-4 h-4 sm:w-5 sm:h-5" />
+              </div>
+              <div className="min-w-0">
+                <h2 className="font-display text-base sm:text-xl font-extrabold text-white tracking-tight truncate">
+                  Top Reytinglar
+                </h2>
+                <p className="text-[11px] font-medium text-emerald-100/80 truncate">
+                  Eng faol maktablar va EcoHero yetakchilari
+                </p>
+              </div>
+            </div>
+
+            <button
+              type="button"
+              onClick={() => {
+                triggerHaptic('light');
+                setActiveTab('rating');
+              }}
+              className="min-h-[36px] px-3.5 py-1.5 rounded-full eco-glass-subtle hover:border-[#00F5A0]/55 text-white text-xs font-bold inline-flex items-center gap-1.5 cursor-pointer transition-all whitespace-nowrap shrink-0"
+            >
+              <span>To&apos;liq reyting</span>
+              <ArrowRight className="w-3.5 h-3.5 text-[#00F5A0]" />
+            </button>
+          </div>
+
+          <div className="grid grid-cols-1 md:grid-cols-2 gap-3">
+            {/* Top Schools Card */}
+            <div className="rounded-[20px] eco-glass-card p-3.5 sm:p-4 space-y-2.5">
+              <div className="flex items-center justify-between">
+                <span className="inline-flex items-center gap-1.5 text-xs font-extrabold uppercase tracking-wider text-[#00F5A0]">
+                  <School className="w-3.5 h-3.5" />
+                  <span>Top Maktablar</span>
+                </span>
+                <span className="text-[10.5px] font-semibold text-emerald-100/70">EcoCoin bo&apos;yicha</span>
+              </div>
+              <div className="space-y-1.5">
+                {topSchools.length > 0 ? (
+                  topSchools.map((sc, idx) => (
+                    <button
+                      key={sc.id}
+                      type="button"
+                      onClick={() => {
+                        triggerHaptic('light');
+                        setActiveTab('rating');
+                      }}
+                      className="w-full flex items-center justify-between gap-2.5 px-3 py-2 rounded-xl eco-glass-subtle hover:border-[#00F5A0]/45 transition-colors text-left cursor-pointer"
+                    >
+                      <div className="flex items-center gap-2.5 min-w-0">
+                        <span
+                          className={`w-6 h-6 rounded-lg flex items-center justify-center text-[11px] font-black shrink-0 ${
+                            idx === 0
+                              ? 'bg-amber-400/20 text-amber-300 border border-amber-400/45'
+                              : idx === 1
+                              ? 'bg-slate-200/15 text-slate-200 border border-slate-300/30'
+                              : 'bg-orange-400/15 text-orange-300 border border-orange-400/35'
+                          }`}
+                        >
+                          {idx + 1}
+                        </span>
+                        <div className="min-w-0">
+                          <div className="text-xs font-bold text-white truncate">{sc.name}</div>
+                          <div className="text-[10px] text-emerald-100/70 truncate">
+                            {sc.district || sc.region}
+                          </div>
+                        </div>
+                      </div>
+                      <span className="text-xs font-mono font-extrabold text-amber-300 tabular-nums shrink-0">
+                        {Number(sc.totalCoins || 0).toLocaleString()} EC
+                      </span>
+                    </button>
+                  ))
+                ) : (
+                  <div className="text-xs text-emerald-100/70 py-3 text-center">Maktablar ma&apos;lumoti yuklanmoqda</div>
+                )}
+              </div>
+            </div>
+
+            {/* Top Students Card */}
+            <div className="rounded-[20px] eco-glass-card p-3.5 sm:p-4 space-y-2.5">
+              <div className="flex items-center justify-between">
+                <span className="inline-flex items-center gap-1.5 text-xs font-extrabold uppercase tracking-wider text-amber-300">
+                  <Users className="w-3.5 h-3.5" />
+                  <span>Top EcoQahramonlar</span>
+                </span>
+                <span className="text-[10.5px] font-semibold text-emerald-100/70">Faol ball</span>
+              </div>
+              <div className="space-y-1.5">
+                {topStudents.length > 0 ? (
+                  topStudents.map((st, idx) => (
+                    <button
+                      key={st.uid}
+                      type="button"
+                      onClick={() => {
+                        triggerHaptic('light');
+                        setActiveTab('rating');
+                      }}
+                      className="w-full flex items-center justify-between gap-2.5 px-3 py-2 rounded-xl eco-glass-subtle hover:border-[#00F5A0]/45 transition-colors text-left cursor-pointer"
+                    >
+                      <div className="flex items-center gap-2.5 min-w-0">
+                        <span
+                          className={`w-6 h-6 rounded-lg flex items-center justify-center text-[11px] font-black shrink-0 ${
+                            idx === 0
+                              ? 'bg-amber-400/20 text-amber-300 border border-amber-400/45'
+                              : idx === 1
+                              ? 'bg-slate-200/15 text-slate-200 border border-slate-300/30'
+                              : 'bg-orange-400/15 text-orange-300 border border-orange-400/35'
+                          }`}
+                        >
+                          {idx + 1}
+                        </span>
+                        <div className="min-w-0">
+                          <div className="text-xs font-bold text-white truncate">{st.fullName}</div>
+                          <div className="text-[10px] text-emerald-100/70 truncate">
+                            {st.schoolName || st.district || "O'quvchi"}
+                          </div>
+                        </div>
+                      </div>
+                      <span className="text-xs font-mono font-extrabold text-[#00F5A0] tabular-nums shrink-0">
+                        {Number(st.ecoCoins || 0).toLocaleString()} EC
+                      </span>
+                    </button>
+                  ))
+                ) : (
+                  <div className="text-xs text-emerald-100/70 py-3 text-center">Yetakchilar ro&apos;yxati shakllanmoqda</div>
+                )}
+              </div>
+            </div>
+          </div>
+        </motion.section>
+      )}
+
+      {/* SECTION 5: PARTNER AD PLACEMENT */}
       <EcoAdBanner placement="home_top" />
+
+      {/* SECTION 6: PLATFORMA HAQIDA UMUMIY MA'LUMOT (Faqat Bosh sahifa pastki qismida) */}
+      <motion.section
+        variants={itemVariants}
+        className="max-w-6xl mx-auto px-3 sm:px-6 lg:px-8"
+      >
+        <div className="rounded-[22px] eco-glass-panel p-4 sm:p-5 space-y-4">
+          <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+            <div className="space-y-1 min-w-0">
+              <div className="inline-flex items-center gap-1.5 text-[11px] font-extrabold uppercase tracking-wider text-[#00F5A0]">
+                <ShieldCheck className="w-3.5 h-3.5" />
+                <span>EcoHero O&apos;zbekiston Platformasi</span>
+              </div>
+              <h2 className="font-display text-base sm:text-lg font-extrabold text-white tracking-tight">
+                Tabiatni birgalikda asraymiz!
+              </h2>
+              <p className="text-xs text-emerald-100/80 leading-relaxed max-w-2xl">
+                Har bir kichik ekologik harakat katta o&apos;zgarish keltiradi. Maktablar, eko-elchilar va hamkorlar bir tizimda real natija yaratmoqda.
+              </p>
+            </div>
+            <div className="flex items-center gap-2 shrink-0">
+              <button
+                type="button"
+                onClick={() => {
+                  triggerHaptic('light');
+                  setActiveTab('impact');
+                }}
+                className="min-h-[38px] px-3.5 py-2 rounded-xl eco-glass-subtle hover:border-[#00F5A0]/55 text-xs font-bold text-white cursor-pointer transition-colors"
+              >
+                Analitika
+              </button>
+              <button
+                type="button"
+                onClick={() => {
+                  triggerHaptic('light');
+                  setActiveTab('partners');
+                }}
+                className="min-h-[38px] px-3.5 py-2 rounded-xl eco-btn-neon text-xs inline-flex items-center gap-1.5 cursor-pointer"
+              >
+                <span>Hamkorlar ({partners.length})</span>
+                <ArrowRight className="w-3.5 h-3.5" />
+              </button>
+            </div>
+          </div>
+
+          <div className="grid grid-cols-2 sm:grid-cols-4 gap-2.5">
+            <div className="rounded-xl eco-glass-subtle p-3">
+              <div className="flex items-center gap-1.5 text-[10.5px] font-semibold text-emerald-100/75">
+                <Users className="w-3.5 h-3.5 text-[#00F5A0]" />
+                <span>Ishtirokchilar</span>
+              </div>
+              <div className="font-mono text-base sm:text-lg font-black text-white tabular-nums mt-1">
+                {Number(liveMetrics?.totalUsers || studentsLeaderboard.length || 0).toLocaleString()}
+              </div>
+            </div>
+            <div className="rounded-xl eco-glass-subtle p-3">
+              <div className="flex items-center gap-1.5 text-[10.5px] font-semibold text-emerald-100/75">
+                <School className="w-3.5 h-3.5 text-sky-400" />
+                <span>Maktablar</span>
+              </div>
+              <div className="font-mono text-base sm:text-lg font-black text-white tabular-nums mt-1">
+                {Number(liveMetrics?.totalSchools || schools.length || 0).toLocaleString()}
+              </div>
+            </div>
+            <div className="rounded-xl eco-glass-subtle p-3">
+              <div className="flex items-center gap-1.5 text-[10.5px] font-semibold text-emerald-100/75">
+                <TreeDeciduous className="w-3.5 h-3.5 text-emerald-400" />
+                <span>Ekilgan daraxtlar</span>
+              </div>
+              <div className="font-mono text-base sm:text-lg font-black text-[#00F5A0] tabular-nums mt-1">
+                {Number(liveMetrics?.treesPlanted || 0).toLocaleString()}
+              </div>
+            </div>
+            <div className="rounded-xl eco-glass-subtle p-3">
+              <div className="flex items-center gap-1.5 text-[10.5px] font-semibold text-emerald-100/75">
+                <CheckCircle2 className="w-3.5 h-3.5 text-amber-300" />
+                <span>Hal qilingan holatlar</span>
+              </div>
+              <div className="font-mono text-base sm:text-lg font-black text-amber-300 tabular-nums mt-1">
+                {Number(liveMetrics?.resolvedReports || 0).toLocaleString()}
+              </div>
+            </div>
+          </div>
+        </div>
+      </motion.section>
 
       {/* Post Reader & Video Viewer Modal (pauses auto-rotation while open) */}
       {openedPost && (
@@ -1611,7 +1861,7 @@ export const HomePage: React.FC = () => {
               <button
                 type="button"
                 onClick={() => setPostModalOpen(false)}
-                className="p-1.5 text-slate-400 hover:text-white cursor-pointer"
+                className="p-1.5 text-emerald-100/75 hover:text-white cursor-pointer"
               >
                 <X className="w-5 h-5" />
               </button>
@@ -1645,7 +1895,7 @@ export const HomePage: React.FC = () => {
                 className="eco-glass-input w-full px-3.5 py-2.5 rounded-xl font-semibold outline-none resize-none"
               />
               <div className="flex items-center gap-3">
-                <label className="flex-1 min-h-[44px] px-3.5 py-2.5 rounded-xl bg-sky-600/20 border border-sky-500/40 text-sky-300 font-bold flex items-center justify-center gap-2 cursor-pointer">
+                <label className="flex-1 min-h-[44px] px-3.5 py-2.5 rounded-xl bg-sky-600/20 border border-sky-400/45 text-sky-200 font-bold flex items-center justify-center gap-2 cursor-pointer">
                   <ImageIcon className="w-4 h-4" />
                   <span>{uploadingMedia ? 'Rasm yuklanmoqda...' : 'Post rasmini yuklash'}</span>
                   <input
@@ -1660,13 +1910,13 @@ export const HomePage: React.FC = () => {
                     src={resolveMediaUrl(postImageUrl)}
                     alt="Post preview"
                     referrerPolicy="no-referrer"
-                    className="w-11 h-11 rounded-xl object-cover border border-sky-500/40 shrink-0"
+                    className="w-11 h-11 rounded-xl object-cover border border-sky-400/45 shrink-0"
                   />
                 )}
               </div>
-              <div className="space-y-2 p-3 rounded-xl bg-[#040D0A] border border-purple-500/25">
+              <div className="space-y-2 p-3 rounded-xl eco-glass-subtle border-purple-400/30">
                 <div className="flex items-center justify-between gap-2">
-                  <label className="flex-1 px-3 py-2 rounded-xl bg-purple-600/20 border border-purple-500/40 text-purple-300 font-bold flex items-center justify-center gap-2 cursor-pointer">
+                  <label className="flex-1 px-3 py-2 rounded-xl bg-purple-600/20 border border-purple-400/45 text-purple-200 font-bold flex items-center justify-center gap-2 cursor-pointer">
                     <Video className="w-4 h-4" />
                     <span>{uploadingVideo ? 'Video yuklanmoqda...' : 'Video yuklash (80 MB gacha)'}</span>
                     <input
@@ -1681,7 +1931,7 @@ export const HomePage: React.FC = () => {
                       type="button"
                       onClick={() => setPostVideoUrl('')}
                       title="Videoni olib tashlash"
-                      className="p-2 rounded-xl border border-rose-500/40 text-rose-400 hover:bg-rose-500/15 cursor-pointer shrink-0"
+                      className="p-2 rounded-xl border border-rose-400/45 text-rose-300 hover:bg-rose-500/15 cursor-pointer shrink-0"
                     >
                       <X className="w-4 h-4" />
                     </button>
@@ -1692,7 +1942,7 @@ export const HomePage: React.FC = () => {
                   value={postVideoUrl}
                   onChange={e => setPostVideoUrl(e.target.value)}
                   placeholder="Yoki video havolasini kiriting (https://...)"
-                  className="w-full px-3 py-2 rounded-lg bg-[#071812] border border-purple-500/20 font-mono text-[11px] outline-none"
+                  className="eco-glass-input w-full px-3 py-2 rounded-lg font-mono text-[11px] outline-none"
                 />
                 {postVideoUrl && (
                   <video
@@ -1704,28 +1954,28 @@ export const HomePage: React.FC = () => {
                   />
                 )}
               </div>
-              <div className="space-y-1.5 p-3 rounded-xl bg-[#040D0A] border border-emerald-500/20">
-                <div className="flex items-center justify-between text-[11px] font-bold text-emerald-400">
+              <div className="space-y-1.5 p-3 rounded-xl eco-glass-subtle">
+                <div className="flex items-center justify-between text-[11px] font-bold text-[#00F5A0]">
                   <span>Telegram post ({ECOHERO_NEWS_CHANNEL_USERNAME})</span>
-                  <span className="text-[10px] font-normal text-slate-400">ixtiyoriy</span>
+                  <span className="text-[10px] font-normal text-emerald-100/70">ixtiyoriy</span>
                 </div>
                 <input
                   type="text"
                   value={postTelegramInput}
                   onChange={e => setPostTelegramInput(e.target.value)}
                   placeholder={`Post ID (125) yoki ${ECOHERO_NEWS_CHANNEL_URL}/125`}
-                  className="w-full px-3 py-2 rounded-lg bg-[#071812] border border-emerald-500/20 font-mono text-xs outline-none"
+                  className="eco-glass-input w-full px-3 py-2 rounded-lg font-mono text-xs outline-none"
                 />
                 {postTelegramInput.trim() ? (
                   inlineTgValidation.valid && inlineTgValidation.normalized ? (
-                    <p className="text-[10px] text-emerald-400 font-mono truncate">
+                    <p className="text-[10px] text-[#00F5A0] font-mono truncate">
                       «Batafsil o‘qish» → {inlineTgValidation.normalized.postUrl}
                     </p>
                   ) : (
-                    <p className="text-[10px] text-rose-400">{inlineTgValidation.error}</p>
+                    <p className="text-[10px] text-rose-300">{inlineTgValidation.error}</p>
                   )
                 ) : (
-                  <p className="text-[10px] text-slate-400">
+                  <p className="text-[10px] text-emerald-100/70">
                     Bo‘sh qolsa tugma ko‘rinmaydi.
                   </p>
                 )}
@@ -1736,29 +1986,29 @@ export const HomePage: React.FC = () => {
                   value={postCtaText}
                   onChange={e => setPostCtaText(e.target.value)}
                   placeholder="Tugma matni (ixtiyoriy)"
-                  className="w-full px-3.5 py-2.5 rounded-xl bg-[#040D0A] border border-emerald-500/20 font-semibold outline-none"
+                  className="eco-glass-input w-full px-3.5 py-2.5 rounded-xl font-semibold outline-none"
                 />
                 <input
                   type="text"
                   value={postCtaUrl}
                   onChange={e => setPostCtaUrl(e.target.value)}
                   placeholder="Qo‘shimcha havola (ixtiyoriy)"
-                  className="w-full px-3.5 py-2.5 rounded-xl bg-[#040D0A] border border-emerald-500/20 font-semibold outline-none"
+                  className="eco-glass-input w-full px-3.5 py-2.5 rounded-xl font-semibold outline-none"
                 />
               </div>
-              <label className="flex items-center gap-2 text-slate-300 font-semibold cursor-pointer">
+              <label className="flex items-center gap-2 text-emerald-100 font-semibold cursor-pointer">
                 <input
                   type="checkbox"
                   checked={postPinned}
                   onChange={e => setPostPinned(e.target.checked)}
-                  className="rounded"
+                  className="rounded accent-[#00F5A0]"
                 />
                 <span>Yuqoriga mahkamlash (Muhim)</span>
               </label>
               <button
                 type="submit"
                 disabled={savingPost || uploadingMedia || uploadingVideo}
-                className="w-full py-3 rounded-xl bg-emerald-500 hover:bg-emerald-400 text-[#040D0A] font-black uppercase tracking-wider cursor-pointer disabled:opacity-50"
+                className="w-full py-3 rounded-xl eco-btn-neon uppercase tracking-wider cursor-pointer disabled:opacity-50"
               >
                 {savingPost ? 'Saqlanmoqda...' : 'Saqlash'}
               </button>

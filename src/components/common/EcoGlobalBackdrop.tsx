@@ -63,44 +63,44 @@ const SCENE_CONFIG: Record<
     desktopSrc: homeWorldLandscapeImg,
     mobileSrc: homeWorldPortraitImg,
     scrimGradient:
-      'linear-gradient(180deg, rgba(2, 18, 12, 0.60) 0%, rgba(2, 22, 15, 0.56) 44%, rgba(2, 16, 11, 0.72) 100%)',
-    topGlowColor: 'rgba(0, 245, 160, 0.16)',
+      'linear-gradient(180deg, rgba(2, 16, 11, 0.74) 0%, rgba(2, 18, 12, 0.72) 46%, rgba(1, 12, 8, 0.86) 100%)',
+    topGlowColor: 'rgba(0, 245, 160, 0.11)',
   },
   ai: {
     desktopSrc: futuristicCityBgImg,
     scrimGradient:
-      'linear-gradient(180deg, rgba(2, 18, 12, 0.72) 0%, rgba(2, 22, 15, 0.68) 46%, rgba(1, 13, 9, 0.80) 100%)',
-    topGlowColor: 'rgba(0, 245, 160, 0.22)',
+      'linear-gradient(180deg, rgba(2, 16, 11, 0.78) 0%, rgba(2, 19, 13, 0.76) 46%, rgba(1, 11, 8, 0.88) 100%)',
+    topGlowColor: 'rgba(0, 245, 160, 0.14)',
   },
   shop: {
     desktopSrc: heroForestBgImg,
     scrimGradient:
-      'linear-gradient(180deg, rgba(2, 18, 12, 0.64) 0%, rgba(3, 23, 15, 0.60) 48%, rgba(2, 15, 10, 0.76) 100%)',
-    topGlowColor: 'rgba(251, 191, 36, 0.12)',
+      'linear-gradient(180deg, rgba(2, 16, 11, 0.76) 0%, rgba(2, 19, 12, 0.74) 48%, rgba(1, 12, 8, 0.88) 100%)',
+    topGlowColor: 'rgba(251, 191, 36, 0.08)',
   },
   valley: {
     desktopSrc: valleyRiverBgImg,
     scrimGradient:
-      'linear-gradient(180deg, rgba(2, 18, 12, 0.66) 0%, rgba(2, 21, 14, 0.62) 48%, rgba(1, 14, 9, 0.78) 100%)',
-    topGlowColor: 'rgba(16, 185, 129, 0.16)',
+      'linear-gradient(180deg, rgba(2, 16, 11, 0.76) 0%, rgba(2, 19, 12, 0.74) 48%, rgba(1, 12, 8, 0.88) 100%)',
+    topGlowColor: 'rgba(16, 185, 129, 0.11)',
   },
   cabinet: {
     desktopSrc: kabinetEarthBgImg,
     scrimGradient:
-      'linear-gradient(180deg, rgba(2, 18, 12, 0.68) 0%, rgba(2, 20, 14, 0.65) 50%, rgba(1, 13, 9, 0.80) 100%)',
-    topGlowColor: 'rgba(0, 245, 160, 0.18)',
+      'linear-gradient(180deg, rgba(2, 16, 11, 0.78) 0%, rgba(2, 18, 12, 0.76) 50%, rgba(1, 11, 8, 0.88) 100%)',
+    topGlowColor: 'rgba(0, 245, 160, 0.12)',
   },
 };
 
 /**
  * Futuristic Green World Fixed Panoramic Backdrop
  * - Fixed viewport background across all non-map views (desktop & Telegram Mini App)
- * - Cohesive section-specific eco landscapes layered with sunbeams, edge foliage, and emerald glass contrast scrim
+ * - Cohesive section-specific eco landscapes layered with crisp dark emerald scrim and clean contrast
  */
 export const EcoGlobalBackdrop: React.FC<EcoGlobalBackdropProps> = ({
   activeTab = 'home',
   pattern = 'atlas',
-  patternOpacity = 0.032,
+  patternOpacity = 0.028,
 }) => {
   const variant = resolveSceneVariant(activeTab);
   const scene = SCENE_CONFIG[variant];
@@ -128,14 +128,14 @@ export const EcoGlobalBackdrop: React.FC<EcoGlobalBackdropProps> = ({
             alt=""
             loading="eager"
             decoding="async"
-            className="sm:hidden absolute inset-0 w-full h-full object-cover object-center scale-[1.02] transition-opacity duration-500"
+            className="sm:hidden absolute inset-0 w-full h-full object-cover object-center scale-[1.02] brightness-90 contrast-105 transition-opacity duration-500"
           />
           <img
             src={scene.desktopSrc}
             alt=""
             loading="eager"
             decoding="async"
-            className="hidden sm:block absolute inset-0 w-full h-full object-cover object-center scale-[1.02] transition-opacity duration-500"
+            className="hidden sm:block absolute inset-0 w-full h-full object-cover object-center scale-[1.02] brightness-90 contrast-105 transition-opacity duration-500"
           />
         </>
       ) : (
@@ -144,34 +144,27 @@ export const EcoGlobalBackdrop: React.FC<EcoGlobalBackdropProps> = ({
           alt=""
           loading="eager"
           decoding="async"
-          className="absolute inset-0 w-full h-full object-cover object-center scale-[1.02] transition-opacity duration-500"
+          className="absolute inset-0 w-full h-full object-cover object-center scale-[1.02] brightness-90 contrast-105 transition-opacity duration-500"
         />
       )}
 
-      {/* Controlled 60-72% Dark Emerald Overlay for Guaranteed Text & Card Contrast */}
+      {/* Controlled 74-88% Dark Emerald Overlay for Crisp Text & Card Contrast */}
       <div
         className="absolute inset-0 transition-all duration-500"
         style={{ background: scene.scrimGradient }}
       />
 
-      {/* Luminous Sunlight & Emerald Horizon Mist */}
+      {/* Subtle Crisp Top Emerald Horizon Glow */}
       <div
-        className="eco-sunbeam absolute -top-28 left-1/2 -translate-x-1/2 w-[125vw] max-w-[1200px] h-[520px] rounded-full blur-3xl"
+        className="eco-sunbeam absolute -top-32 left-1/2 -translate-x-1/2 w-[110vw] max-w-[1080px] h-[380px] rounded-full blur-3xl opacity-75"
         style={{
-          background: `radial-gradient(ellipse at center, ${scene.topGlowColor} 0%, rgba(16, 185, 129, 0.08) 45%, transparent 74%)`,
-        }}
-      />
-      <div
-        className="hidden sm:block absolute -top-16 right-[8%] w-[520px] h-[560px] rotate-[-24deg] opacity-40 blur-2xl"
-        style={{
-          background:
-            'linear-gradient(180deg, rgba(167, 243, 208, 0.16) 0%, rgba(0, 245, 160, 0.05) 55%, transparent 100%)',
+          background: `radial-gradient(ellipse at center, ${scene.topGlowColor} 0%, rgba(16, 185, 129, 0.04) 48%, transparent 74%)`,
         }}
       />
 
-      {/* Subtle Edge Botanical Leaf Accents & Holographic Orbital Arcs */}
+      {/* Refined Edge Botanical Leaf Hairlines & Holographic Orbital Arc */}
       <svg
-        className="absolute inset-0 w-full h-full opacity-75"
+        className="absolute inset-0 w-full h-full opacity-30"
         viewBox="0 0 1440 960"
         preserveAspectRatio="xMidYMid slice"
         xmlns="http://www.w3.org/2000/svg"
@@ -179,12 +172,12 @@ export const EcoGlobalBackdrop: React.FC<EcoGlobalBackdropProps> = ({
         <defs>
           <linearGradient id="ecoHorizonRing" x1="0%" y1="0%" x2="100%" y2="0%">
             <stop offset="0%" stopColor="#00F5A0" stopOpacity="0" />
-            <stop offset="50%" stopColor="#00F5A0" stopOpacity="0.24" />
+            <stop offset="50%" stopColor="#00F5A0" stopOpacity="0.22" />
             <stop offset="100%" stopColor="#00F5A0" stopOpacity="0" />
           </linearGradient>
           <linearGradient id="ecoEdgeLeafGrad" x1="0%" y1="0%" x2="100%" y2="100%">
-            <stop offset="0%" stopColor="#00F5A0" stopOpacity="0.16" />
-            <stop offset="100%" stopColor="#065F46" stopOpacity="0.04" />
+            <stop offset="0%" stopColor="#00F5A0" stopOpacity="0.12" />
+            <stop offset="100%" stopColor="#065F46" stopOpacity="0.03" />
           </linearGradient>
         </defs>
 
@@ -194,43 +187,43 @@ export const EcoGlobalBackdrop: React.FC<EcoGlobalBackdropProps> = ({
           r="980"
           fill="none"
           stroke="url(#ecoHorizonRing)"
-          strokeWidth="1.2"
+          strokeWidth="1"
         />
 
         {/* Delicate Corner Botanical Leaves */}
-        <g transform="translate(-22, -14) rotate(-14)" opacity="0.68">
+        <g transform="translate(-26, -18) rotate(-14)" opacity="0.55">
           <path
             d="M40 220 C 50 110, 145 45, 255 38 C 240 148, 155 215, 40 220 Z"
             fill="url(#ecoEdgeLeafGrad)"
             stroke="#34D399"
-            strokeOpacity="0.16"
+            strokeOpacity="0.12"
             strokeWidth="1"
           />
           <path
             d="M40 220 Q 140 130, 245 44"
             fill="none"
             stroke="#34D399"
-            strokeOpacity="0.18"
+            strokeOpacity="0.14"
             strokeWidth="1"
           />
         </g>
 
-        <g transform="translate(1228, 36) rotate(22)" opacity="0.58">
+        <g transform="translate(1240, 36) rotate(22)" opacity="0.48">
           <path
             d="M180 180 C 170 85, 95 25, 10 18 C 22 108, 92 168, 180 180 Z"
             fill="url(#ecoEdgeLeafGrad)"
             stroke="#00F5A0"
-            strokeOpacity="0.14"
+            strokeOpacity="0.12"
             strokeWidth="1"
           />
         </g>
 
-        <g transform="translate(1165, 700) rotate(-18)" opacity="0.55">
+        <g transform="translate(1175, 710) rotate(-18)" opacity="0.45">
           <path
             d="M220 240 C 210 120, 120 45, 18 32 C 32 145, 118 220, 220 240 Z"
             fill="url(#ecoEdgeLeafGrad)"
             stroke="#34D399"
-            strokeOpacity="0.14"
+            strokeOpacity="0.12"
             strokeWidth="1"
           />
         </g>
@@ -239,7 +232,7 @@ export const EcoGlobalBackdrop: React.FC<EcoGlobalBackdropProps> = ({
       {/* Subtle National Ornament Overlay */}
       <NationalPatternBg
         pattern={pattern}
-        opacity={Math.min(0.032, Math.max(0.015, patternOpacity * 0.65))}
+        opacity={Math.min(0.025, Math.max(0.012, patternOpacity * 0.55))}
         className="absolute inset-0"
       />
 
@@ -248,7 +241,7 @@ export const EcoGlobalBackdrop: React.FC<EcoGlobalBackdropProps> = ({
         className="absolute inset-0"
         style={{
           background:
-            'radial-gradient(circle at 50% 38%, transparent 32%, rgba(1, 10, 6, 0.56) 100%)',
+            'radial-gradient(circle at 50% 38%, transparent 28%, rgba(1, 10, 6, 0.68) 100%)',
         }}
       />
     </div>

@@ -211,7 +211,7 @@
       "ru": {},
       "en": {}
     },
-    "updatedAt": "2026-12-02T09:19:09.317Z",
+    "updatedAt": "2026-12-03T15:02:37.822Z",
     "updatedByUid": "system",
     "updatedByName": "System"
   },
@@ -2680,7 +2680,7 @@
   "telegramLoginTokens": {},
   "meta": {
     "version": 2,
-    "updatedAt": "2026-12-02T09:19:14.174Z",
+    "updatedAt": "2026-12-03T15:02:39.374Z",
     "purgedDemoDataV2": true,
     "botProfileLastSyncedAt": "2026-11-30T10:04:19.140Z",
     "botProfileLastResults": {

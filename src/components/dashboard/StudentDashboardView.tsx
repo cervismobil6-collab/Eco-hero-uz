@@ -884,37 +884,6 @@ export const StudentDashboardView: React.FC<{ hideHeroCard?: boolean }> = ({ hid
         </div>
       </div>
 
-      {/* 6. BOTTOM BRAND MOTTO BANNER */}
-      <div className="relative rounded-[24px] eco-glass-panel overflow-hidden p-4">
-        <div className="flex items-center justify-between gap-3">
-          <div className="flex items-center gap-3.5 min-w-0">
-            <div className="w-14 h-14 rounded-2xl p-0.5 bg-gradient-to-br from-[#00F5A0] to-emerald-600 shadow-[0_0_20px_rgba(0,245,160,0.3)] shrink-0 overflow-hidden">
-              <img
-                src={resolveMediaUrl(resolveSiteImage('profileEmblemUrl', leafEmblemImg))}
-                alt="Tabiatni birgalikda asraymiz"
-                referrerPolicy="no-referrer"
-                onError={(e) => {
-                  if (!e.currentTarget.dataset.fallbackUsed) {
-                    e.currentTarget.dataset.fallbackUsed = '1';
-                    e.currentTarget.src = leafEmblemImg;
-                  }
-                }}
-                className="w-full h-full object-cover rounded-[14px]"
-              />
-            </div>
-            <div className="min-w-0 space-y-1">
-              <h4 className="text-sm sm:text-base font-extrabold text-white leading-snug">
-                Tabiatni birgalikda asraymiz!
-              </h4>
-              <p className="text-[11px] sm:text-xs text-emerald-100/75 leading-relaxed">
-                Har bir kichik harakat katta o‘zgarish keltiradi
-              </p>
-            </div>
-          </div>
-          <Sparkles className="w-5 h-5 text-[#00F5A0] shrink-0 hidden sm:block" />
-        </div>
-      </div>
-
       {/* Quick Link Strip to Full Logs & Chat */}
       <div className="flex flex-wrap items-center justify-center gap-2 pt-1">
         {[

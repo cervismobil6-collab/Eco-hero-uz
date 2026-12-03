@@ -809,7 +809,7 @@ export const AdminDashboardPage: React.FC = () => {
             : '-translate-x-full pointer-events-none lg:pointer-events-auto'
         }`}
       >
-        <div className="h-full flex flex-col p-4 lg:pt-28 space-y-4 overflow-y-auto scrollbar-hide">
+        <div className="h-full flex flex-col p-4 lg:pt-20 space-y-4 overflow-y-auto scrollbar-hide">
           <div className="flex items-center justify-between px-1">
             <div className="flex items-center gap-2.5">
               <div className="w-10 h-10 rounded-xl eco-btn-neon flex items-center justify-center shrink-0">
@@ -919,7 +919,7 @@ export const AdminDashboardPage: React.FC = () => {
       </aside>
 
       {/* Content Area */}
-      <main className="flex-1 lg:ml-68 min-h-screen p-4 pb-24 md:p-6 lg:pb-8 space-y-5 max-w-full overflow-x-hidden">
+      <main className="flex-1 lg:ml-68 min-h-screen p-4 pb-6 md:p-6 lg:pb-8 space-y-4 max-w-full overflow-x-hidden">
         <div className="flex flex-col md:flex-row items-start md:items-center justify-between gap-3">
           <div className="flex items-center gap-3">
             <button
@@ -1096,73 +1096,73 @@ export const AdminDashboardPage: React.FC = () => {
             className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 gap-2.5"
           >
             <div className="p-3.5 rounded-2xl eco-glass-card space-y-0.5">
-              <div className="text-[11px] font-semibold text-emerald-100/70">
+              <div className="text-[11px] font-semibold text-emerald-100/80">
                 Bot foydalanuvchilari
               </div>
               <div className="text-xl font-black font-mono tabular-nums text-[#00F5A0]">
                 {liveMetrics.botUsersCount.toLocaleString()}
               </div>
-              <div className="text-[10px] text-emerald-100/60 tabular-nums">
+              <div className="text-[10px] text-emerald-100/75 tabular-nums">
                 Jami: {liveMetrics.totalUsers}
               </div>
             </div>
 
             <div className="p-3.5 rounded-2xl eco-glass-card space-y-0.5">
-              <div className="text-[11px] font-semibold text-emerald-100/70">
+              <div className="text-[11px] font-semibold text-emerald-100/80">
                 Maktablar
               </div>
               <div className="text-xl font-black font-mono tabular-nums text-white">
                 {(liveMetrics.totalSchools || schools.length).toLocaleString()}
               </div>
-              <div className="text-[10px] text-emerald-100/60 tabular-nums">
+              <div className="text-[10px] text-emerald-100/75 tabular-nums">
                 Sardorlar: {liveMetrics.schoolCaptainsCount}
               </div>
             </div>
 
             <div className="p-3.5 rounded-2xl eco-glass-card space-y-0.5">
-              <div className="text-[11px] font-semibold text-emerald-100/70">
+              <div className="text-[11px] font-semibold text-emerald-100/80">
                 Tumanlar
               </div>
               <div className="text-xl font-black font-mono tabular-nums text-white">
                 {liveMetrics.totalDistricts.toLocaleString()}
               </div>
-              <div className="text-[10px] text-emerald-100/60 tabular-nums">
+              <div className="text-[10px] text-emerald-100/75 tabular-nums">
                 Viloyatlar: {liveMetrics.totalRegions}
               </div>
             </div>
 
             <div className="p-3.5 rounded-2xl eco-glass-card space-y-0.5">
-              <div className="text-[11px] font-semibold text-emerald-100/70">
+              <div className="text-[11px] font-semibold text-emerald-100/80">
                 Eko-Elchilar
               </div>
               <div className="text-xl font-black font-mono tabular-nums text-white">
                 {liveMetrics.activeAmbassadors.toLocaleString()}
               </div>
-              <div className="text-[10px] text-emerald-100/60 tabular-nums">
+              <div className="text-[10px] text-emerald-100/75 tabular-nums">
                 Ko&apos;chatlar: {liveMetrics.treesPlanted}
               </div>
             </div>
 
             <div className="p-3.5 rounded-2xl eco-glass-card space-y-0.5">
-              <div className="text-[11px] font-semibold text-emerald-100/70">
+              <div className="text-[11px] font-semibold text-emerald-100/80">
                 Ekologik holatlar
               </div>
               <div className="text-xl font-black font-mono tabular-nums text-white">
                 {liveMetrics.totalReports.toLocaleString()}
               </div>
-              <div className="text-[10px] text-emerald-100/60 tabular-nums">
+              <div className="text-[10px] text-emerald-100/75 tabular-nums">
                 Hal etilgan: {liveMetrics.resolvedReports}
               </div>
             </div>
 
             <div className="p-3.5 rounded-2xl eco-glass-card space-y-0.5">
-              <div className="text-[11px] font-semibold text-emerald-100/70">
+              <div className="text-[11px] font-semibold text-emerald-100/80">
                 Buyurtmalar
               </div>
               <div className="text-xl font-black font-mono tabular-nums text-amber-300">
                 {(liveMetrics.shopOrdersCount || shopOrders.length).toLocaleString()}
               </div>
-              <div className="text-[10px] text-emerald-100/60 tabular-nums">
+              <div className="text-[10px] text-emerald-100/75 tabular-nums">
                 Arizalar: {liveMetrics.pendingApplicationsCount}
               </div>
             </div>
