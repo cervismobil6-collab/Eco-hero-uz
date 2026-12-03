@@ -470,7 +470,7 @@ export const EcoProfilePage: React.FC = () => {
         {/* 1. PROFILE HERO CARD */}
         <section
           aria-label="Profil ma'lumotlari"
-          className="relative overflow-hidden rounded-[24px] eco-glass-card p-4 sm:p-5"
+          className="relative overflow-hidden rounded-[24px] eco-glass-vivid p-4 sm:p-5"
         >
           <div
             aria-hidden="true"
@@ -549,7 +549,7 @@ export const EcoProfilePage: React.FC = () => {
                 >
                   <div
                     style={{ width: `${xpProgressPct}%` }}
-                    className="h-full rounded-full bg-gradient-to-r from-[#00F5A0] to-[#22C55E] transition-all duration-500 shadow-[0_0_10px_rgba(0,245,160,0.5)]"
+                    className="relative overflow-hidden eco-progress-sheen h-full rounded-full bg-gradient-to-r from-[#00F5A0] to-[#22C55E] transition-all duration-500 shadow-[0_0_10px_rgba(0,245,160,0.5)]"
                   />
                 </div>
               </div>

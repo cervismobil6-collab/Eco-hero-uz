@@ -58,8 +58,9 @@
           if (tg) {
             if (typeof tg.ready === 'function') tg.ready();
             if (typeof tg.expand === 'function') tg.expand();
-            if (typeof tg.setHeaderColor === 'function') tg.setHeaderColor('#040D0A');
-            if (typeof tg.setBackgroundColor === 'function') tg.setBackgroundColor('#040D0A');
+            var canColors = typeof tg.isVersionAtLeast === 'function' && tg.isVersionAtLeast('6.1');
+            if (canColors && typeof tg.setHeaderColor === 'function') tg.setHeaderColor('#040D0A');
+            if (canColors && typeof tg.setBackgroundColor === 'function') tg.setBackgroundColor('#040D0A');
           }
         } catch (e) {}
       })();

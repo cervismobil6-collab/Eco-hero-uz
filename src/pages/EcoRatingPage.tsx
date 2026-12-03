@@ -27,6 +27,7 @@ import {
 } from '../types/eco';
 import { StudentCabinetRatingsPanel } from '../components/ratings/StudentCabinetRatingsPanel';
 import { CompactRatingCard, CompactRatingEntry } from '../components/ratings/CompactRatingCard';
+import ecoMedalPodiumImg from '../assets/images/eco_medal_podium_3d_1796305334451.jpg';
 
 export const EcoRatingPage: React.FC = () => {
   const {
@@ -383,12 +384,16 @@ export const EcoRatingPage: React.FC = () => {
   return (
     <div className="max-w-7xl mx-auto px-3 sm:px-6 lg:px-8 py-4 sm:py-6 space-y-5 pb-24">
       {/* Page Header */}
-      <div className="relative overflow-hidden rounded-3xl p-4 sm:p-6 eco-glass-panel">
-        <div className="pointer-events-none absolute -right-16 -top-16 w-64 h-64 rounded-full bg-[#00F5A0]/10 blur-3xl" />
+      <div className="relative overflow-hidden rounded-3xl p-4 sm:p-6 eco-glass-vivid">
+        <div className="pointer-events-none absolute -right-16 -top-16 w-64 h-64 rounded-full bg-[#00F5A0]/14 blur-3xl" />
         <div className="relative z-10 flex flex-col md:flex-row md:items-center justify-between gap-4">
           <div className="flex items-start gap-3.5 max-w-2xl">
-            <div className="w-14 h-14 sm:w-16 sm:h-16 rounded-2xl eco-glass-subtle border-amber-400/35 text-amber-400 flex items-center justify-center shrink-0">
-              <Trophy className="w-7 h-7 sm:w-8 sm:h-8" />
+            <div className="w-14 h-14 sm:w-16 sm:h-16 rounded-2xl overflow-hidden border border-amber-400/45 shadow-[0_0_24px_rgba(245,158,11,0.28)] shrink-0 bg-[#041B12]">
+              <img
+                src={ecoMedalPodiumImg}
+                alt="EcoHero Reyting"
+                className="w-full h-full object-cover"
+              />
             </div>
             <div className="space-y-1 min-w-0">
               <div className="flex items-center gap-2 text-[#00F5A0] font-mono text-[11px] font-bold tracking-wider uppercase">
@@ -600,8 +605,8 @@ export const EcoRatingPage: React.FC = () => {
 
           {/* Illuminated Top 3 Podium */}
           {top3.length >= 1 && (
-            <div className="relative rounded-3xl p-4 sm:p-6 eco-glass-panel overflow-hidden">
-              <div className="pointer-events-none absolute inset-x-0 top-0 h-40 bg-[radial-gradient(ellipse_at_top,rgba(0,245,160,0.16),transparent_70%)]" />
+            <div className="relative rounded-3xl p-4 sm:p-6 eco-glass-vivid overflow-hidden">
+              <div className="pointer-events-none absolute inset-x-0 top-0 h-40 bg-[radial-gradient(ellipse_at_top,rgba(0,245,160,0.18),transparent_70%)]" />
 
               <div className="grid grid-cols-1 md:grid-cols-3 gap-4 items-end pt-3 relative z-10">
                 {top3[1] && (() => {
@@ -611,7 +616,7 @@ export const EcoRatingPage: React.FC = () => {
                     <motion.div
                       initial={{ opacity: 0, y: 16 }}
                       animate={{ opacity: 1, y: 0 }}
-                      className="order-2 md:order-1 relative rounded-2xl eco-glass-card border-emerald-400/30 p-5 text-center space-y-2.5"
+                      className="order-2 md:order-1 relative rounded-2xl eco-glass-vivid eco-pressable border-emerald-400/35 p-5 text-center space-y-2.5"
                     >
                       <div className="relative mx-auto w-16 h-16">
                         {avatar2 ? (
@@ -651,7 +656,7 @@ export const EcoRatingPage: React.FC = () => {
                     <motion.div
                       initial={{ opacity: 0, y: 12 }}
                       animate={{ opacity: 1, y: 0 }}
-                      className="order-1 md:order-2 relative rounded-3xl eco-glass-panel border-2 border-amber-400/75 p-7 text-center space-y-3.5 md:-translate-y-4 shadow-[0_18px_45px_-12px_rgba(245,158,11,0.35)]"
+                      className="order-1 md:order-2 relative rounded-3xl eco-glass-vivid border-2 border-amber-400/75 p-7 text-center space-y-3.5 md:-translate-y-4 shadow-[0_18px_45px_-12px_rgba(245,158,11,0.38)]"
                     >
                       <div className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-amber-400/20 border border-amber-400/40 text-amber-300 text-[10px] font-black uppercase tracking-wider">
                         <Crown className="w-3.5 h-3.5 text-amber-300" />

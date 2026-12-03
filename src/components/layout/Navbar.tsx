@@ -35,6 +35,7 @@ import { PWAInstallButton } from '../common/PWAInstallButton';
 import { computeUserStreakState } from '../../utils/streak';
 import { resolveMediaUrl } from '../../utils/api';
 import realisticAvatarImg from '../../assets/images/profile_avatar_realistic_1795605008121.jpg';
+import ecoCoin3dImg from '../../assets/images/eco_coin_3d_badge_1796305334814.jpg';
 
 export const Navbar: React.FC = () => {
   const {
@@ -65,12 +66,23 @@ export const Navbar: React.FC = () => {
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
   const [notifDropdownOpen, setNotifDropdownOpen] = useState(false);
   const [scrolled, setScrolled] = useState(false);
+  const [coinPopping, setCoinPopping] = useState(false);
+  const prevCoinsRef = React.useRef(user.ecoCoins);
 
   useEffect(() => {
     const handleScroll = () => setScrolled(window.scrollY > 20);
     window.addEventListener('scroll', handleScroll);
     return () => window.removeEventListener('scroll', handleScroll);
   }, []);
+
+  useEffect(() => {
+    if (user.ecoCoins !== prevCoinsRef.current) {
+      prevCoinsRef.current = user.ecoCoins;
+      setCoinPopping(true);
+      const timer = window.setTimeout(() => setCoinPopping(false), 650);
+      return () => window.clearTimeout(timer);
+    }
+  }, [user.ecoCoins]);
 
   const unreadNotifs = notifications.filter(n => !n.read).length;
   const streakState = computeUserStreakState(
@@ -128,7 +140,7 @@ export const Navbar: React.FC = () => {
       className={`sticky top-0 z-50 w-full transition-all duration-300 ${
         scrolled
           ? isUnifiedEcoView
-            ? 'bg-[#031910]/85 backdrop-blur-xl border-b border-emerald-400/24 shadow-lg shadow-black/30'
+            ? 'bg-[#031910]/88 backdrop-blur-xl border-b border-[#00F5A0]/28 shadow-[0_10px_32px_-10px_rgba(0,0,0,0.6)]'
             : 'bg-white/92 dark:bg-[#040D0A]/90 backdrop-blur-xl border-b border-[var(--eco-border)] shadow-sm'
           : 'bg-transparent border-b border-transparent'
       }`}
@@ -239,18 +251,24 @@ export const Navbar: React.FC = () => {
           {/* Right Controls */}
           <div className="flex items-center gap-1.5 sm:gap-2.5 shrink-0">
 
-            {/* Wallet Pill */}
+            {/* Wallet Pill with 3D EcoCoin Emblem & Increment Pulse */}
             <motion.button
               whileHover={{ y: -1 }}
-              whileTap={{ scale: 0.98 }}
+              whileTap={{ scale: 0.96 }}
               onClick={() => setActiveTab('coins')}
-              className={`hidden sm:flex items-center gap-2 px-3.5 py-1.5 rounded-full border text-xs font-extrabold shadow-sm cursor-pointer transition-colors ${
+              className={`hidden sm:flex items-center gap-2 pl-1.5 pr-3.5 py-1 rounded-full border text-xs font-extrabold shadow-sm cursor-pointer transition-colors ${
+                coinPopping ? 'eco-coin-pop' : ''
+              } ${
                 isUnifiedEcoView
-                  ? 'bg-[#062418]/78 backdrop-blur-md border-amber-400/35 text-amber-300 hover:bg-[#082E1F]/88'
+                  ? 'bg-[#062418]/82 backdrop-blur-md border-amber-400/45 text-amber-300 hover:bg-[#082E1F]/92 shadow-[0_0_16px_rgba(251,191,36,0.16)]'
                   : 'bg-amber-400/10 border-amber-400/25 text-amber-600 dark:text-amber-300 hover:bg-amber-400/15'
               }`}
             >
-              <Coins className="w-4 h-4 fill-amber-500/20" />
+              <img
+                src={ecoCoin3dImg}
+                alt="EcoCoin"
+                className="w-6 h-6 rounded-full object-cover border border-amber-400/60 shadow-xs shrink-0"
+              />
               <span className="font-mono tabular-nums">{user.ecoCoins.toLocaleString()}</span>
             </motion.button>
 

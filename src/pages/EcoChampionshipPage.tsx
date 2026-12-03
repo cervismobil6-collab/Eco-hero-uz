@@ -28,6 +28,8 @@ import {
 } from '../types/eco';
 import { resolveMediaUrl } from '../utils/api';
 import { useLiveCountdown } from '../utils/countdown';
+import homeChampionshipCupImg from '../assets/images/home_championship_cup_1795602397115.jpg';
+import ecoMedalPodiumImg from '../assets/images/eco_medal_podium_3d_1796305334451.jpg';
 
 const getInitials = (name: string) =>
   String(name || 'E')
@@ -187,12 +189,20 @@ export const EcoChampionshipPage: React.FC = () => {
 
   return (
     <div className="max-w-7xl mx-auto px-3 sm:px-6 lg:px-8 py-4 sm:py-8 space-y-5 sm:space-y-7 pb-24">
-      {/* 1. Compact Vivid Emerald Arena Header */}
-      <section className="relative rounded-3xl overflow-hidden eco-glass-panel p-4 sm:p-6 text-white">
-        <div className="flex flex-col lg:flex-row lg:items-center justify-between gap-4">
+      {/* 1. Futuristic Vivid Emerald Arena Header */}
+      <section className="relative rounded-3xl overflow-hidden eco-glass-vivid p-4 sm:p-6 text-white">
+        <div
+          aria-hidden="true"
+          className="pointer-events-none absolute -top-16 -right-12 w-60 h-60 rounded-full bg-[#00F5A0]/15 blur-3xl"
+        />
+        <div className="relative z-10 flex flex-col lg:flex-row lg:items-center justify-between gap-4">
           <div className="flex items-center gap-3.5 max-w-2xl">
-            <div className="w-14 h-14 sm:w-16 sm:h-16 rounded-2xl eco-glass-subtle border-amber-400/40 flex items-center justify-center text-amber-400 shrink-0">
-              <Trophy className="w-7 h-7 sm:w-8 sm:h-8" />
+            <div className="w-14 h-14 sm:w-16 sm:h-16 rounded-2xl overflow-hidden border border-amber-400/45 shadow-[0_0_24px_rgba(245,158,11,0.28)] shrink-0 bg-[#041B12]">
+              <img
+                src={homeChampionshipCupImg}
+                alt="Chempionat Kubogi"
+                className="w-full h-full object-cover"
+              />
             </div>
             <div className="space-y-1 min-w-0">
               <div className="flex items-center gap-1.5 text-xs font-semibold text-[#00F5A0]">
@@ -368,10 +378,14 @@ export const EcoChampionshipPage: React.FC = () => {
           </div>
 
           {/* Real Past Winners Archive Callout */}
-          <div className="p-4 sm:p-5 rounded-2xl eco-glass-card border-amber-400/35 space-y-3">
+          <div className="p-4 sm:p-5 rounded-2xl eco-glass-vivid border-amber-400/35 space-y-3">
             <div className="flex items-center gap-3">
-              <div className="w-10 h-10 rounded-xl bg-amber-400 text-[#03150D] flex items-center justify-center shrink-0">
-                <Award className="w-5 h-5" />
+              <div className="w-11 h-11 rounded-xl overflow-hidden border border-amber-400/50 shadow-md shrink-0 bg-[#041B12]">
+                <img
+                  src={ecoMedalPodiumImg}
+                  alt="G'oliblar arxivi"
+                  className="w-full h-full object-cover"
+                />
               </div>
               <div>
                 <h3 className="text-sm font-extrabold text-white">G'oliblar arxivi</h3>

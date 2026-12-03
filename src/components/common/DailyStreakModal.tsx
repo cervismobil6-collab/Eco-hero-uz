@@ -4,6 +4,7 @@ import { Check, CheckCircle2, Flame, Gift, Lock, Sparkles, X } from 'lucide-reac
 import { useEco } from '../../context/EcoContext';
 import { computeUserStreakState, DAILY_STREAK_REWARDS } from '../../utils/streak';
 import dailyQuestChestImg from '../../assets/images/daily_quest_chest_1795179383259.jpg';
+import ecoCoinBadgeImg from '../../assets/images/eco_coin_3d_badge_1796305334814.jpg';
 
 interface DailyStreakModalProps {
   isOpen: boolean;
@@ -81,7 +82,7 @@ export const DailyStreakModal: React.FC<DailyStreakModalProps> = ({ isOpen, onCl
             exit={{ opacity: 0, y: 24, scale: 0.96 }}
             transition={{ type: 'spring', stiffness: 320, damping: 28 }}
             onClick={(e) => e.stopPropagation()}
-            className="relative w-full sm:max-w-md max-h-[92dvh] overflow-y-auto rounded-t-[28px] sm:rounded-[28px] bg-[#061812]/95 border border-emerald-400/35 shadow-[0_24px_80px_rgba(16,185,129,0.24)] text-white p-5 sm:p-6 space-y-4"
+            className="relative w-full sm:max-w-md max-h-[92dvh] overflow-y-auto rounded-t-[28px] sm:rounded-[28px] eco-glass-vivid border border-[#00F5A0]/40 shadow-[0_24px_80px_rgba(16,185,129,0.28)] text-white p-5 sm:p-6 space-y-4"
           >
             {/* Ambient radial glow */}
             <div className="pointer-events-none absolute -top-20 right-0 w-48 h-48 rounded-full bg-teal-400/15 blur-3xl" />
@@ -190,7 +191,7 @@ export const DailyStreakModal: React.FC<DailyStreakModalProps> = ({ isOpen, onCl
                       </div>
 
                       <div
-                        className={`font-mono tabular-nums text-sm font-black mt-1 ${
+                        className={`inline-flex items-center gap-1 font-mono tabular-nums text-sm font-black mt-1 ${
                           isToday
                             ? 'text-white'
                             : isDone
@@ -198,7 +199,13 @@ export const DailyStreakModal: React.FC<DailyStreakModalProps> = ({ isOpen, onCl
                             : 'text-slate-300'
                         }`}
                       >
-                        +{coins}
+                        <img
+                          src={ecoCoinBadgeImg}
+                          alt=""
+                          aria-hidden="true"
+                          className={`w-3.5 h-3.5 rounded-full object-cover shrink-0 ${!isToday && !isDone ? 'opacity-65' : ''}`}
+                        />
+                        <span>+{coins}</span>
                       </div>
 
                       <div className="text-[10px] font-semibold mt-0.5">

@@ -1,195 +1,254 @@
 import React from 'react';
 import { NationalPatternId } from '../../types/eco';
 import { NationalPatternBg } from './NationalPatternBg';
+import homeWorldLandscapeImg from '../../assets/images/eco_home_bg_landscape_1796203405636.jpg';
+import homeWorldPortraitImg from '../../assets/images/eco_home_bg_portrait_1796203405411.jpg';
+import futuristicCityBgImg from '../../assets/images/futuristic_eco_city_bg_1796305332736.jpg';
+import valleyRiverBgImg from '../../assets/images/futuristic_valley_river_bg_1796305333000.jpg';
+import heroForestBgImg from '../../assets/images/hero_eco_forest_1795179384249.jpg';
+import kabinetEarthBgImg from '../../assets/images/kabinet_earth_sprout_1795606728116.jpg';
 
 interface EcoGlobalBackdropProps {
+  activeTab?: string;
   pattern?: NationalPatternId;
   patternOpacity?: number;
 }
 
+type SceneVariant = 'home' | 'ai' | 'shop' | 'valley' | 'cabinet';
+
+function resolveSceneVariant(activeTab?: string): SceneVariant {
+  const tab = String(activeTab || 'home').toLowerCase();
+  if (['ai', 'quiz', 'knowledge', 'innovation'].includes(tab)) return 'ai';
+  if (['shop', 'coins', 'coin', 'rewards', 'eco_rewards', 'partners'].includes(tab)) return 'shop';
+  if (
+    [
+      'missions',
+      'tasks',
+      'eco_bilim',
+      'bilim',
+      'eco_tests',
+      'championship',
+      'battle',
+      'school_battle',
+      'rating',
+      'leaderboard',
+      'school',
+      'ambassador',
+      'impact',
+      'analytics',
+      'media',
+      'creator',
+      'report',
+      'referral',
+      'referrals',
+      'invite',
+    ].includes(tab)
+  ) {
+    return 'valley';
+  }
+  if (['admin', 'profile', 'user'].includes(tab)) return 'cabinet';
+  return 'home';
+}
+
+const SCENE_CONFIG: Record<
+  SceneVariant,
+  {
+    desktopSrc: string;
+    mobileSrc?: string;
+    scrimGradient: string;
+    topGlowColor: string;
+  }
+> = {
+  home: {
+    desktopSrc: homeWorldLandscapeImg,
+    mobileSrc: homeWorldPortraitImg,
+    scrimGradient:
+      'linear-gradient(180deg, rgba(2, 18, 12, 0.60) 0%, rgba(2, 22, 15, 0.56) 44%, rgba(2, 16, 11, 0.72) 100%)',
+    topGlowColor: 'rgba(0, 245, 160, 0.16)',
+  },
+  ai: {
+    desktopSrc: futuristicCityBgImg,
+    scrimGradient:
+      'linear-gradient(180deg, rgba(2, 18, 12, 0.72) 0%, rgba(2, 22, 15, 0.68) 46%, rgba(1, 13, 9, 0.80) 100%)',
+    topGlowColor: 'rgba(0, 245, 160, 0.22)',
+  },
+  shop: {
+    desktopSrc: heroForestBgImg,
+    scrimGradient:
+      'linear-gradient(180deg, rgba(2, 18, 12, 0.64) 0%, rgba(3, 23, 15, 0.60) 48%, rgba(2, 15, 10, 0.76) 100%)',
+    topGlowColor: 'rgba(251, 191, 36, 0.12)',
+  },
+  valley: {
+    desktopSrc: valleyRiverBgImg,
+    scrimGradient:
+      'linear-gradient(180deg, rgba(2, 18, 12, 0.66) 0%, rgba(2, 21, 14, 0.62) 48%, rgba(1, 14, 9, 0.78) 100%)',
+    topGlowColor: 'rgba(16, 185, 129, 0.16)',
+  },
+  cabinet: {
+    desktopSrc: kabinetEarthBgImg,
+    scrimGradient:
+      'linear-gradient(180deg, rgba(2, 18, 12, 0.68) 0%, rgba(2, 20, 14, 0.65) 50%, rgba(1, 13, 9, 0.80) 100%)',
+    topGlowColor: 'rgba(0, 245, 160, 0.18)',
+  },
+};
+
 /**
- * Unified Global Dark Emerald EcoTech Backdrop
- * - Pure CSS atmospheric gradients + ultra-light inline vector SVG
- * - Zero large raster photos for instant paint, calm readability, and consistent depth across all pages
+ * Futuristic Green World Fixed Panoramic Backdrop
+ * - Fixed viewport background across all non-map views (desktop & Telegram Mini App)
+ * - Cohesive section-specific eco landscapes layered with sunbeams, edge foliage, and emerald glass contrast scrim
  */
 export const EcoGlobalBackdrop: React.FC<EcoGlobalBackdropProps> = ({
+  activeTab = 'home',
   pattern = 'atlas',
   patternOpacity = 0.032,
 }) => {
+  const variant = resolveSceneVariant(activeTab);
+  const scene = SCENE_CONFIG[variant];
+
   return (
     <div
       aria-hidden="true"
       className="fixed inset-0 z-0 pointer-events-none select-none overflow-hidden bg-[#02120C]"
       style={{ transform: 'translateZ(0)' }}
     >
-      {/* Core multi-stop dark emerald base */}
+      {/* Fallback deep emerald atmospheric gradient (instant 0ms paint before image decode) */}
       <div
         className="absolute inset-0"
         style={{
           background:
-            'linear-gradient(155deg, #02110B 0%, #041E14 45%, #03170F 78%, #010D08 100%)',
+            'linear-gradient(155deg, #02140D 0%, #052619 46%, #031A11 78%, #010D08 100%)',
         }}
       />
 
-      {/* Ambient luminous radial depth blooms */}
+      {/* Panoramic Futuristic Green World Background Image */}
+      {scene.mobileSrc ? (
+        <>
+          <img
+            src={scene.mobileSrc}
+            alt=""
+            loading="eager"
+            decoding="async"
+            className="sm:hidden absolute inset-0 w-full h-full object-cover object-center scale-[1.02] transition-opacity duration-500"
+          />
+          <img
+            src={scene.desktopSrc}
+            alt=""
+            loading="eager"
+            decoding="async"
+            className="hidden sm:block absolute inset-0 w-full h-full object-cover object-center scale-[1.02] transition-opacity duration-500"
+          />
+        </>
+      ) : (
+        <img
+          src={scene.desktopSrc}
+          alt=""
+          loading="eager"
+          decoding="async"
+          className="absolute inset-0 w-full h-full object-cover object-center scale-[1.02] transition-opacity duration-500"
+        />
+      )}
+
+      {/* Controlled 60-72% Dark Emerald Overlay for Guaranteed Text & Card Contrast */}
       <div
-        className="absolute -top-32 left-1/2 -translate-x-1/2 w-[120vw] max-w-[1100px] h-[540px] rounded-full blur-3xl opacity-75"
+        className="absolute inset-0 transition-all duration-500"
+        style={{ background: scene.scrimGradient }}
+      />
+
+      {/* Luminous Sunlight & Emerald Horizon Mist */}
+      <div
+        className="eco-sunbeam absolute -top-28 left-1/2 -translate-x-1/2 w-[125vw] max-w-[1200px] h-[520px] rounded-full blur-3xl"
         style={{
-          background:
-            'radial-gradient(ellipse at center, rgba(0, 245, 160, 0.10) 0%, rgba(16, 185, 129, 0.06) 42%, transparent 72%)',
+          background: `radial-gradient(ellipse at center, ${scene.topGlowColor} 0%, rgba(16, 185, 129, 0.08) 45%, transparent 74%)`,
         }}
       />
       <div
-        className="absolute bottom-[-18%] -left-24 w-[620px] h-[520px] rounded-full blur-3xl opacity-60"
+        className="hidden sm:block absolute -top-16 right-[8%] w-[520px] h-[560px] rotate-[-24deg] opacity-40 blur-2xl"
         style={{
           background:
-            'radial-gradient(circle at center, rgba(16, 185, 129, 0.11) 0%, rgba(5, 150, 105, 0.04) 48%, transparent 75%)',
-        }}
-      />
-      <div
-        className="absolute top-[38%] -right-28 w-[520px] h-[520px] rounded-full blur-3xl opacity-50"
-        style={{
-          background:
-            'radial-gradient(circle at center, rgba(20, 184, 166, 0.09) 0%, rgba(16, 185, 129, 0.03) 50%, transparent 75%)',
+            'linear-gradient(180deg, rgba(167, 243, 208, 0.16) 0%, rgba(0, 245, 160, 0.05) 55%, transparent 100%)',
         }}
       />
 
-      {/* Ultra-light futuristic abstract Earth horizon + botanical silhouettes (Vector SVG) */}
+      {/* Subtle Edge Botanical Leaf Accents & Holographic Orbital Arcs */}
       <svg
-        className="absolute inset-0 w-full h-full opacity-90"
+        className="absolute inset-0 w-full h-full opacity-75"
         viewBox="0 0 1440 960"
         preserveAspectRatio="xMidYMid slice"
         xmlns="http://www.w3.org/2000/svg"
       >
         <defs>
-          <linearGradient id="ecoArcGrad" x1="0%" y1="0%" x2="100%" y2="0%">
+          <linearGradient id="ecoHorizonRing" x1="0%" y1="0%" x2="100%" y2="0%">
             <stop offset="0%" stopColor="#00F5A0" stopOpacity="0" />
-            <stop offset="50%" stopColor="#34D399" stopOpacity="0.22" />
+            <stop offset="50%" stopColor="#00F5A0" stopOpacity="0.24" />
             <stop offset="100%" stopColor="#00F5A0" stopOpacity="0" />
           </linearGradient>
-          <linearGradient id="ecoWaveGrad" x1="0%" y1="0%" x2="100%" y2="100%">
-            <stop offset="0%" stopColor="#10B981" stopOpacity="0.14" />
-            <stop offset="100%" stopColor="#047857" stopOpacity="0.02" />
-          </linearGradient>
-          <linearGradient id="ecoLeafGlow" x1="0%" y1="0%" x2="100%" y2="100%">
-            <stop offset="0%" stopColor="#00F5A0" stopOpacity="0.12" />
-            <stop offset="100%" stopColor="#10B981" stopOpacity="0.02" />
+          <linearGradient id="ecoEdgeLeafGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+            <stop offset="0%" stopColor="#00F5A0" stopOpacity="0.16" />
+            <stop offset="100%" stopColor="#065F46" stopOpacity="0.04" />
           </linearGradient>
         </defs>
 
-        {/* Subtle Earth planetary horizon rings */}
         <circle
           cx="720"
           cy="1180"
           r="980"
           fill="none"
-          stroke="url(#ecoArcGrad)"
+          stroke="url(#ecoHorizonRing)"
           strokeWidth="1.2"
         />
-        <circle
-          cx="720"
-          cy="1220"
-          r="900"
-          fill="none"
-          stroke="url(#ecoArcGrad)"
-          strokeWidth="0.75"
-          strokeDasharray="6 10"
-        />
 
-        {/* Soft topographic ecological flow waves (river & mountain contour harmony) */}
-        <path
-          d="M-80 650 Q 260 570, 580 645 T 1180 620 T 1560 660"
-          fill="none"
-          stroke="url(#ecoWaveGrad)"
-          strokeWidth="1.2"
-        />
-        <path
-          d="M-80 710 Q 320 635, 640 705 T 1220 680 T 1560 725"
-          fill="none"
-          stroke="url(#ecoWaveGrad)"
-          strokeWidth="0.9"
-        />
-        <path
-          d="M-80 230 Q 340 165, 720 220 T 1520 185"
-          fill="none"
-          stroke="url(#ecoWaveGrad)"
-          strokeWidth="0.85"
-        />
-
-        {/* Top-left delicate botanical leaf silhouette */}
-        <g transform="translate(-18, -10) rotate(-14)" opacity="0.65">
+        {/* Delicate Corner Botanical Leaves */}
+        <g transform="translate(-22, -14) rotate(-14)" opacity="0.68">
           <path
             d="M40 220 C 50 110, 145 45, 255 38 C 240 148, 155 215, 40 220 Z"
-            fill="url(#ecoLeafGlow)"
+            fill="url(#ecoEdgeLeafGrad)"
             stroke="#34D399"
-            strokeOpacity="0.12"
+            strokeOpacity="0.16"
             strokeWidth="1"
           />
           <path
             d="M40 220 Q 140 130, 245 44"
             fill="none"
             stroke="#34D399"
+            strokeOpacity="0.18"
+            strokeWidth="1"
+          />
+        </g>
+
+        <g transform="translate(1228, 36) rotate(22)" opacity="0.58">
+          <path
+            d="M180 180 C 170 85, 95 25, 10 18 C 22 108, 92 168, 180 180 Z"
+            fill="url(#ecoEdgeLeafGrad)"
+            stroke="#00F5A0"
             strokeOpacity="0.14"
             strokeWidth="1"
           />
         </g>
 
-        {/* Top-right subtle leaf geometry */}
-        <g transform="translate(1210, 48) rotate(22)" opacity="0.55">
-          <path
-            d="M180 180 C 170 85, 95 25, 10 18 C 22 108, 92 168, 180 180 Z"
-            fill="url(#ecoLeafGlow)"
-            stroke="#00F5A0"
-            strokeOpacity="0.1"
-            strokeWidth="1"
-          />
-          <path
-            d="M180 180 Q 98 102, 16 24"
-            fill="none"
-            stroke="#00F5A0"
-            strokeOpacity="0.12"
-            strokeWidth="0.9"
-          />
-        </g>
-
-        {/* Bottom-right subtle layered fern/leaf motif */}
-        <g transform="translate(1150, 680) rotate(-18)" opacity="0.55">
+        <g transform="translate(1165, 700) rotate(-18)" opacity="0.55">
           <path
             d="M220 240 C 210 120, 120 45, 18 32 C 32 145, 118 220, 220 240 Z"
-            fill="url(#ecoLeafGlow)"
+            fill="url(#ecoEdgeLeafGrad)"
             stroke="#34D399"
-            strokeOpacity="0.12"
+            strokeOpacity="0.14"
             strokeWidth="1"
           />
-          <path
-            d="M220 240 Q 122 138, 24 38"
-            fill="none"
-            stroke="#34D399"
-            strokeOpacity="0.12"
-            strokeWidth="0.9"
-          />
         </g>
-
-        {/* Subtle micro ambient nodes */}
-        <circle cx="230" cy="210" r="1.8" fill="#00F5A0" fillOpacity="0.28" />
-        <circle cx="1180" cy="310" r="2" fill="#34D399" fillOpacity="0.24" />
-        <circle cx="340" cy="790" r="1.6" fill="#00F5A0" fillOpacity="0.22" />
-        <circle cx="1060" cy="820" r="2.2" fill="#34D399" fillOpacity="0.2" />
       </svg>
 
-      {/* Ultra-light national ornament texture blended unobtrusively */}
+      {/* Subtle National Ornament Overlay */}
       <NationalPatternBg
         pattern={pattern}
-        opacity={Math.min(0.035, Math.max(0.015, patternOpacity * 0.7))}
+        opacity={Math.min(0.032, Math.max(0.015, patternOpacity * 0.65))}
         className="absolute inset-0"
       />
 
-      {/* Subtle vignette for center focus & strong card contrast */}
+      {/* Deep Edge Vignette for Elevated Center Content Focus */}
       <div
         className="absolute inset-0"
         style={{
           background:
-            'radial-gradient(circle at 50% 35%, transparent 35%, rgba(1, 10, 6, 0.42) 100%)',
+            'radial-gradient(circle at 50% 38%, transparent 32%, rgba(1, 10, 6, 0.56) 100%)',
         }}
       />
     </div>

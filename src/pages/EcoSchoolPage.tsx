@@ -108,7 +108,7 @@ export const EcoSchoolPage: React.FC = () => {
     <div className="pb-24 text-white">
       <div className="max-w-7xl mx-auto px-3 sm:px-4 py-4 sm:py-6 space-y-5">
         {/* Compact Duolingo Header */}
-        <div className="relative overflow-hidden rounded-3xl eco-glass-panel p-4 sm:p-6 text-white">
+        <div className="relative overflow-hidden rounded-3xl eco-glass-vivid p-4 sm:p-6 text-white">
           <div className="flex flex-col lg:flex-row lg:items-center justify-between gap-4">
             <div className="flex items-center gap-3.5 min-w-0">
               <div className="w-14 h-14 sm:w-16 sm:h-16 rounded-2xl eco-glass-subtle border-emerald-400/35 text-[#00F5A0] flex items-center justify-center shrink-0">

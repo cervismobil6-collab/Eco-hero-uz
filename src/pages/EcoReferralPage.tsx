@@ -138,7 +138,7 @@ export const EcoReferralPage: React.FC = () => {
       {/* 1. Compact Referral Hero */}
       <motion.section
         variants={itemVariants}
-        className="relative overflow-hidden rounded-3xl p-4 sm:p-6 eco-glass-panel"
+        className="relative overflow-hidden rounded-3xl p-4 sm:p-6 eco-glass-vivid"
       >
         <div className="relative z-10 grid grid-cols-1 lg:grid-cols-12 gap-5 items-center">
           <div className="lg:col-span-7 flex items-start gap-4">
@@ -179,7 +179,7 @@ export const EcoReferralPage: React.FC = () => {
                   <motion.div
                     initial={{ width: 0 }}
                     animate={{ width: `${progressPercent}%` }}
-                    className="h-full bg-gradient-to-r from-[#00F5A0] to-[#10B981] rounded-full"
+                    className="relative overflow-hidden eco-progress-sheen h-full bg-gradient-to-r from-[#00F5A0] to-[#10B981] rounded-full"
                   />
                 </div>
                 <div className="flex justify-between text-[10px] font-black text-emerald-100/70 font-mono tabular-nums">

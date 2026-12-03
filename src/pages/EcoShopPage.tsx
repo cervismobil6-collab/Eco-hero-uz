@@ -44,6 +44,8 @@ import { GiftGateConfigEditor } from '../components/shop/GiftGateConfigEditor';
 import { isInsideTelegramWebApp, normalizeAdTargetUrl, resolveMediaUrl, openAdTargetUrl } from '../utils/api';
 import heroEcoForestImg from '../assets/images/hero_eco_forest_1795179384249.jpg';
 import homeGiftLeavesImg from '../assets/images/home_gift_leaves_1795602395449.jpg';
+import ecoCoinBadgeImg from '../assets/images/eco_coin_3d_badge_1796305334814.jpg';
+import dailyQuestChestImg from '../assets/images/daily_quest_chest_1795179383259.jpg';
 
 function isAdLogoImage(val?: string): boolean {
   if (!val) return false;
@@ -552,7 +554,7 @@ export const EcoShopPage: React.FC = () => {
     <div className="min-h-screen text-white pb-24">
       <div className="max-w-7xl mx-auto px-3 sm:px-4 pt-4 sm:pt-6 space-y-5">
         {/* Hero Header */}
-        <div className="relative overflow-hidden rounded-3xl eco-glass-card p-4 sm:p-6 text-white">
+        <div className="relative overflow-hidden rounded-3xl eco-glass-vivid p-4 sm:p-6 text-white">
           <img
             src={resolveMediaUrl(resolveSiteImage('shopBannerUrl', heroEcoForestImg))}
             alt={t('shop.title')}
@@ -562,21 +564,28 @@ export const EcoShopPage: React.FC = () => {
                 e.currentTarget.src = heroEcoForestImg;
               }
             }}
-            className="absolute inset-0 w-full h-full object-cover opacity-15 pointer-events-none"
+            className="absolute inset-0 w-full h-full object-cover opacity-18 pointer-events-none"
+          />
+          <div
+            aria-hidden="true"
+            className="pointer-events-none absolute -top-12 -right-12 w-52 h-52 rounded-full bg-radial from-[#00F5A0]/18 via-amber-400/5 to-transparent blur-2xl"
           />
           <div className="relative z-10 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
             <div className="flex items-center gap-3.5 min-w-0">
-              <img
-                src={resolveMediaUrl(resolveSiteImage('quickGiftLeavesUrl', homeGiftLeavesImg))}
-                alt="Eko-Bozor sovg'alari"
-                onError={(e) => {
-                  if (!e.currentTarget.dataset.fallbackUsed) {
-                    e.currentTarget.dataset.fallbackUsed = '1';
-                    e.currentTarget.src = homeGiftLeavesImg;
-                  }
-                }}
-                className="w-16 h-16 sm:w-20 sm:h-20 rounded-2xl object-cover border border-emerald-400/40 shrink-0 shadow-md"
-              />
+              <div className="relative w-16 h-16 sm:w-20 sm:h-20 rounded-2xl p-[1.5px] bg-gradient-to-tr from-[#00F5A0] to-amber-300 shadow-[0_0_24px_rgba(0,245,160,0.3)] shrink-0">
+                <img
+                  src={resolveMediaUrl(resolveSiteImage('quickGiftLeavesUrl', dailyQuestChestImg))}
+                  alt="Eko-Bozor sovg'alari"
+                  referrerPolicy="no-referrer"
+                  onError={(e) => {
+                    if (!e.currentTarget.dataset.fallbackUsed) {
+                      e.currentTarget.dataset.fallbackUsed = '1';
+                      e.currentTarget.src = homeGiftLeavesImg;
+                    }
+                  }}
+                  className="w-full h-full rounded-[14px] object-cover"
+                />
+              </div>
               <div className="min-w-0">
                 <span className="inline-flex items-center gap-1 text-[11px] font-bold text-[#00F5A0] uppercase tracking-wider">
                   <Sparkles className="w-3.5 h-3.5" /> Eksklyuziv Eko-Bozor
@@ -584,20 +593,22 @@ export const EcoShopPage: React.FC = () => {
                 <h1 className="text-2xl sm:text-3xl font-black tracking-tight leading-tight text-white">
                   {t('shop.title')}
                 </h1>
-                <p className="text-xs text-emerald-100/75 mt-0.5 max-w-xl">
+                <p className="text-xs text-emerald-100/80 mt-0.5 max-w-xl">
                   {t('shop.subtitle')}
                 </p>
               </div>
             </div>
 
-            <div className="flex items-center gap-3 px-4 py-2.5 rounded-2xl eco-glass-subtle shrink-0">
-              <div className="w-9 h-9 rounded-xl bg-amber-400/15 border border-amber-400/30 text-amber-300 flex items-center justify-center shrink-0">
-                <Coins className="w-5 h-5 fill-amber-400" />
-              </div>
+            <div className="flex items-center gap-3 px-4 py-2.5 rounded-2xl eco-glass-subtle border-amber-400/35 shrink-0 shadow-[0_8px_20px_-10px_rgba(251,191,36,0.35)]">
+              <img
+                src={ecoCoinBadgeImg}
+                alt="EcoCoin"
+                className="w-10 h-10 rounded-full object-cover border border-amber-300/60 shadow-[0_0_12px_rgba(251,191,36,0.4)] shrink-0"
+              />
               <div>
-                <div className="text-[10px] text-emerald-200/70 font-bold uppercase tracking-wider">Balansingiz</div>
+                <div className="text-[10px] text-emerald-200/75 font-bold uppercase tracking-wider">Balansingiz</div>
                 <div className="text-lg font-black text-amber-300 font-mono tabular-nums leading-none">
-                  {user.ecoCoins.toLocaleString()} <span className="text-[11px] font-bold text-emerald-200/70">ECO</span>
+                  {user.ecoCoins.toLocaleString()} <span className="text-[11px] font-bold text-emerald-200/75">ECO</span>
                 </div>
               </div>
             </div>
@@ -905,11 +916,12 @@ export const EcoShopPage: React.FC = () => {
                       return (
                         <div
                           key={item.id}
-                          className="group flex flex-col h-full rounded-2xl overflow-hidden eco-glass-card hover:border-[#00F5A0]/50 transition-all"
+                          className="group flex flex-col h-full rounded-2xl overflow-hidden eco-glass-vivid eco-pressable hover:border-[#00F5A0]/65 transition-all"
                         >
                           <div className="relative h-28 sm:h-36 w-full overflow-hidden bg-[#02120C] shrink-0">
                             <img
                               src={resolveMediaUrl(item.imageUrl || resolveSiteImage('shopDefaultItemUrl', homeGiftLeavesImg))}
+                              loading="lazy"
                               referrerPolicy="no-referrer"
                               onError={e => {
                                 if (!e.currentTarget.dataset.fallbackUsed) {
@@ -920,9 +932,12 @@ export const EcoShopPage: React.FC = () => {
                               className={`w-full h-full object-cover transition-transform duration-500 group-hover:scale-105 ${isOutOfStock ? 'grayscale opacity-50' : ''}`}
                               alt={item.title}
                             />
-                            <div className="absolute inset-0 bg-gradient-to-t from-black/75 via-transparent to-transparent" />
+                            <div className="absolute inset-0 bg-gradient-to-t from-black/80 via-transparent to-transparent" />
+                            <span className="absolute top-2 left-2 px-2 py-0.5 rounded-full bg-[#03150D]/85 border border-[#00F5A0]/45 text-[9.5px] font-black uppercase tracking-wider text-[#00F5A0]">
+                              Top tanlov
+                            </span>
                             <div className="absolute bottom-2 left-2.5 right-2.5 flex items-center justify-between gap-1 text-[10px] font-semibold text-white/95">
-                              <span className="truncate">Top · {item.sponsorName}</span>
+                              <span className="truncate">{item.sponsorName}</span>
                               <span className="font-mono tabular-nums shrink-0">{item.stock} ta</span>
                             </div>
                             {user.role === 'super_admin' && (
@@ -959,7 +974,7 @@ export const EcoShopPage: React.FC = () => {
                                 {item.title}
                               </h3>
                               {item.redemptionGate?.mode && item.redemptionGate.mode !== 'none' && (
-                                <p className="text-[10px] font-medium text-amber-300 truncate">
+                                <p className="text-[10px] font-semibold text-amber-300 truncate">
                                   {item.redemptionGate.mode === 'ad'
                                     ? 'Reklama sharti'
                                     : item.redemptionGate.mode === 'subscription'
@@ -969,13 +984,17 @@ export const EcoShopPage: React.FC = () => {
                               )}
                             </div>
 
-                            <div className="pt-2 border-t border-emerald-400/15 space-y-2">
+                            <div className="pt-2 border-t border-emerald-400/18 space-y-2">
                               <div className="flex items-center justify-between gap-1">
-                                <div className="flex items-center gap-1 text-amber-300 font-bold font-mono tabular-nums text-xs sm:text-sm">
-                                  <Coins className="w-3.5 h-3.5 fill-current shrink-0" />
+                                <div className="flex items-center gap-1.5 text-amber-300 font-bold font-mono tabular-nums text-xs sm:text-sm">
+                                  <img
+                                    src={ecoCoinBadgeImg}
+                                    alt="EC"
+                                    className="w-4 h-4 rounded-full object-cover shrink-0"
+                                  />
                                   <span>{item.priceCoins.toLocaleString()}</span>
                                 </div>
-                                <span className="text-[10px] text-emerald-200/65 truncate">EcoCoin</span>
+                                <span className="text-[10px] text-emerald-200/70 truncate">EcoCoin</span>
                               </div>
                               <button
                                 onClick={() => setActiveModalItem(item)}
@@ -1023,11 +1042,12 @@ export const EcoShopPage: React.FC = () => {
                         <motion.div
                           layout
                           key={item.id}
-                          className="group flex flex-col h-full eco-glass-card rounded-2xl overflow-hidden hover:border-[#00F5A0]/50 transition-all duration-200"
+                          className="group flex flex-col h-full eco-glass-vivid eco-pressable rounded-2xl overflow-hidden hover:border-[#00F5A0]/65 transition-all duration-200"
                         >
                           <div className="relative h-28 sm:h-36 w-full overflow-hidden bg-[#02120C] shrink-0">
                             <img
                               src={resolveMediaUrl(item.imageUrl || resolveSiteImage('shopDefaultItemUrl', homeGiftLeavesImg))}
+                              loading="lazy"
                               referrerPolicy="no-referrer"
                               onError={e => {
                                 if (!e.currentTarget.dataset.fallbackUsed) {
@@ -1038,7 +1058,7 @@ export const EcoShopPage: React.FC = () => {
                               className={`w-full h-full object-cover transition-transform duration-500 group-hover:scale-105 ${isOutOfStock ? 'grayscale opacity-50' : ''}`}
                               alt={item.title}
                             />
-                            <div className="absolute inset-0 bg-gradient-to-t from-black/75 via-transparent to-transparent" />
+                            <div className="absolute inset-0 bg-gradient-to-t from-black/80 via-transparent to-transparent" />
                             <div className="absolute bottom-2 left-2.5 right-2.5 flex items-center justify-between gap-1 text-[10px] font-semibold text-white/95">
                               <span className="truncate">{item.sponsorName}</span>
                               <span className="font-mono tabular-nums shrink-0">
@@ -1082,7 +1102,7 @@ export const EcoShopPage: React.FC = () => {
                                 {item.description}
                               </p>
                               {item.redemptionGate?.mode && item.redemptionGate.mode !== 'none' && (
-                                <p className="text-[10px] font-medium text-amber-300 truncate">
+                                <p className="text-[10px] font-semibold text-amber-300 truncate">
                                   {item.redemptionGate.mode === 'ad'
                                     ? 'Reklama sharti'
                                     : item.redemptionGate.mode === 'subscription'
@@ -1092,13 +1112,17 @@ export const EcoShopPage: React.FC = () => {
                               )}
                             </div>
 
-                            <div className="pt-2 border-t border-emerald-400/15 space-y-2">
+                            <div className="pt-2 border-t border-emerald-400/18 space-y-2">
                               <div className="flex items-center justify-between gap-1">
-                                <div className="flex items-center gap-1 text-amber-300 font-bold font-mono tabular-nums text-xs sm:text-sm">
-                                  <Coins className="w-3.5 h-3.5 fill-current shrink-0" />
+                                <div className="flex items-center gap-1.5 text-amber-300 font-bold font-mono tabular-nums text-xs sm:text-sm">
+                                  <img
+                                    src={ecoCoinBadgeImg}
+                                    alt="EC"
+                                    className="w-4 h-4 rounded-full object-cover shrink-0"
+                                  />
                                   <span>{item.priceCoins.toLocaleString()}</span>
                                 </div>
-                                <span className="text-[10px] text-emerald-200/65 capitalize truncate">
+                                <span className="text-[10px] text-emerald-200/70 capitalize truncate">
                                   {item.category}
                                 </span>
                               </div>

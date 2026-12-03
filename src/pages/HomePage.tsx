@@ -6,15 +6,16 @@ import {
   ChevronLeft,
   ChevronRight,
   Clock,
-  Coins,
   Edit2,
   ExternalLink,
+  Flame,
   Globe,
   Image as ImageIcon,
   Leaf,
   Play,
   Plus,
   Send,
+  Sparkles,
   Sprout,
   Target,
   Trash2,
@@ -38,6 +39,8 @@ import { getNationalGreeting } from '../config/themes';
 import { NationalPatternBg } from '../components/common/NationalPatternBg';
 import { EcoMission, HomePost, HomePostCategory } from '../types/eco';
 import heroEcoForestImg from '../assets/images/hero_eco_forest_1795179384249.jpg';
+import futuristicEcoCityBg from '../assets/images/futuristic_eco_city_bg_1796305332736.jpg';
+import ecoCoinBadgeImg from '../assets/images/eco_coin_3d_badge_1796305334814.jpg';
 import earthEmblemImg from '../assets/images/mission_photo_earth_1795603120184.jpg';
 import ecoCoinVaultImg from '../assets/images/wallet_ecocoin_vault_1795687842608.jpg';
 import missionPlantingImg from '../assets/images/mission_photo_planting_1795603120304.jpg';
@@ -561,7 +564,8 @@ export const HomePage: React.FC = () => {
 
   const defaultPostImage = resolveSiteImage('defaultPostImageUrl', '/assets/schools/eco_courtyard.jpg');
   const newsEmblemSrc = resolveMediaUrl(resolveSiteImage('newsEmblemUrl', earthEmblemImg)) || earthEmblemImg;
-  const heroBannerSrc = resolveMediaUrl(resolveSiteImage('homeHeroBannerUrl', heroEcoForestImg)) || heroEcoForestImg;
+  const heroBannerSrc =
+    resolveMediaUrl(resolveSiteImage('homeHeroBannerUrl', futuristicEcoCityBg)) || futuristicEcoCityBg;
 
   const resolvePostAction = (post: HomePost) => {
     const telegramPostUrl = resolveNewsTelegramPostUrl(post);
@@ -780,24 +784,52 @@ export const HomePage: React.FC = () => {
         className="max-w-6xl mx-auto px-3 sm:px-6 lg:px-8"
       >
         <div
-          className="relative overflow-hidden rounded-[22px] border border-emerald-400/30 bg-[#052216]/68 backdrop-blur-md shadow-lg shadow-black/25 p-4 sm:p-5"
+          className="relative overflow-hidden rounded-[24px] eco-glass-vivid p-4 sm:p-5 lg:p-6"
         >
           <NationalPatternBg
             className="absolute inset-0"
             pattern={siteSettings.theme?.nationalPattern || 'atlas'}
             opacity={0.055}
           />
+          <div
+            aria-hidden="true"
+            className="pointer-events-none absolute -top-16 -right-12 w-56 h-56 rounded-full bg-radial from-[#00F5A0]/20 via-emerald-400/5 to-transparent blur-xl"
+          />
           <div className="relative z-10 flex items-center justify-between gap-4">
-            <div className="min-w-0 space-y-1.5">
+            <div className="min-w-0 space-y-2">
               <div className="flex flex-wrap items-center gap-2">
                 <span
-                  className="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-lg border border-emerald-400/35 bg-emerald-500/18 text-emerald-200 text-[11px] font-bold"
+                  className="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-lg border border-[#00F5A0]/40 bg-emerald-500/18 text-emerald-100 text-[11px] font-bold shadow-xs"
                 >
-                  <Sprout className="w-3.5 h-3.5 shrink-0 text-emerald-300" />
+                  <Sprout className="w-3.5 h-3.5 shrink-0 text-[#00F5A0]" />
                   <span>{siteSettings.brand?.tagline?.[language] || t('brand.slogan')}</span>
                 </span>
+
+                <button
+                  type="button"
+                  onClick={() => {
+                    triggerHaptic('light');
+                    setActiveTab('coins');
+                  }}
+                  className="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-lg border border-amber-400/40 bg-amber-500/15 hover:bg-amber-500/25 text-amber-200 text-[11px] font-extrabold tabular-nums transition-colors cursor-pointer"
+                >
+                  <img
+                    src={ecoCoinBadgeImg}
+                    alt="EcoCoin"
+                    className="w-3.5 h-3.5 rounded-full object-cover shrink-0"
+                  />
+                  <span>{Number(user.ecoCoins || 0).toLocaleString()} EC</span>
+                </button>
+
+                {Number(user.streakDays || user.activityStats?.streakDays || 0) > 0 && (
+                  <span className="inline-flex items-center gap-1 px-2 py-0.5 rounded-lg border border-orange-400/35 bg-orange-500/15 text-orange-200 text-[11px] font-bold tabular-nums">
+                    <Flame className="w-3 h-3 text-orange-400 shrink-0" />
+                    <span>{Number(user.streakDays || user.activityStats?.streakDays || 0)} kun</span>
+                  </span>
+                )}
               </div>
-              <h2 className="font-display text-lg sm:text-2xl font-extrabold text-white tracking-tight leading-snug">
+
+              <h2 className="font-display text-lg sm:text-2xl font-extrabold text-white tracking-tight leading-snug drop-shadow-[0_2px_10px_rgba(0,0,0,0.45)]">
                 {nationalGreeting.greeting}
                 {firstName ? `, ${firstName}` : ''}!
               </h2>
@@ -806,15 +838,23 @@ export const HomePage: React.FC = () => {
               </p>
             </div>
 
-            <div className="hidden sm:block relative w-28 h-20 md:w-36 md:h-24 rounded-2xl overflow-hidden border border-emerald-400/35 shrink-0 shadow-md">
+            <div className="hidden sm:block relative w-32 h-22 md:w-40 md:h-26 rounded-2xl overflow-hidden border border-[#00F5A0]/40 shrink-0 shadow-[0_10px_24px_-10px_rgba(0,245,160,0.4)]">
               <img
                 src={heroBannerSrc}
                 alt={siteSettings.brand?.appName || 'EcoHero'}
+                referrerPolicy="no-referrer"
                 onError={e => {
+                  if (e.currentTarget.dataset.fallbackUsed) return;
+                  e.currentTarget.dataset.fallbackUsed = '1';
                   e.currentTarget.src = heroEcoForestImg;
                 }}
                 className="w-full h-full object-cover"
               />
+              <div className="pointer-events-none absolute inset-0 bg-gradient-to-t from-[#03160E]/75 via-transparent to-transparent" />
+              <span className="pointer-events-none absolute bottom-1.5 right-1.5 inline-flex items-center gap-1 px-1.5 py-0.5 rounded-md bg-[#03160E]/85 border border-[#00F5A0]/35 text-[9.5px] font-bold text-[#00F5A0]">
+                <Sparkles className="w-2.5 h-2.5" />
+                EcoWorld
+              </span>
             </div>
           </div>
         </div>
@@ -829,19 +869,21 @@ export const HomePage: React.FC = () => {
         <div className="flex items-center justify-between gap-2.5">
           <div className="flex items-center gap-2.5 min-w-0">
             <div
-              className="relative w-8 h-8 sm:w-9 sm:h-9 rounded-full overflow-hidden border border-emerald-400/35 shrink-0 bg-[#04120C] shadow-sm"
+              className="relative w-8 h-8 sm:w-9 sm:h-9 rounded-full overflow-hidden border border-[#00F5A0]/45 shrink-0 bg-[#04120C] shadow-[0_0_14px_rgba(0,245,160,0.22)]"
             >
               <img
                 src={newsEmblemSrc}
                 alt={t('home.newsTitle')}
                 referrerPolicy="no-referrer"
                 onError={e => {
+                  if (e.currentTarget.dataset.fallbackUsed) return;
+                  e.currentTarget.dataset.fallbackUsed = '1';
                   e.currentTarget.src = earthEmblemImg;
                 }}
                 className="w-full h-full object-cover"
               />
             </div>
-            <h1 className="font-display text-base sm:text-xl font-extrabold text-white drop-shadow-[0_1px_6px_rgba(0,0,0,0.45)] tracking-tight truncate">
+            <h1 className="font-display text-base sm:text-xl font-extrabold text-white drop-shadow-[0_1px_8px_rgba(0,0,0,0.5)] tracking-tight truncate">
               {t('home.newsTitle')}
             </h1>
           </div>
@@ -851,7 +893,7 @@ export const HomePage: React.FC = () => {
               <button
                 type="button"
                 onClick={openCreatePost}
-                className="min-h-[36px] px-3 py-1.5 rounded-full border border-emerald-400/40 bg-emerald-500/20 backdrop-blur-md text-emerald-200 hover:bg-emerald-500/30 text-xs font-bold inline-flex items-center gap-1 cursor-pointer transition-all whitespace-nowrap"
+                className="min-h-[36px] px-3 py-1.5 rounded-full border border-[#00F5A0]/45 bg-emerald-500/20 backdrop-blur-md text-[#00F5A0] hover:bg-emerald-500/30 text-xs font-bold inline-flex items-center gap-1 cursor-pointer transition-all whitespace-nowrap"
               >
                 <Plus className="w-3.5 h-3.5" />
                 <span className="hidden sm:inline">Post qo‘shish</span>
@@ -863,10 +905,10 @@ export const HomePage: React.FC = () => {
                 triggerHaptic('light');
                 setActiveTab('media');
               }}
-              className="min-h-[36px] px-3.5 py-1.5 rounded-full bg-[#062418]/75 backdrop-blur-md border border-emerald-400/32 hover:border-emerald-300/60 text-white text-xs font-bold inline-flex items-center gap-1.5 shadow-sm shadow-black/20 cursor-pointer transition-all whitespace-nowrap shrink-0"
+              className="min-h-[36px] px-3.5 py-1.5 rounded-full eco-glass-subtle hover:border-[#00F5A0]/55 text-white text-xs font-bold inline-flex items-center gap-1.5 shadow-sm shadow-black/20 cursor-pointer transition-all whitespace-nowrap shrink-0"
             >
               <span>{t('home.newsAll')}</span>
-              <ArrowRight className="w-3.5 h-3.5 text-emerald-300" />
+              <ArrowRight className="w-3.5 h-3.5 text-[#00F5A0]" />
             </button>
           </div>
         </div>
@@ -917,7 +959,7 @@ export const HomePage: React.FC = () => {
                       key={isTailClone ? `${post.id}__tail_slide` : post.id}
                       data-news-card
                       onClick={() => handleOpenPostReader(post)}
-                      className="w-[78vw] max-w-[335px] sm:w-[330px] lg:w-[calc((100%-2rem)/3)] shrink-0 snap-start rounded-[22px] overflow-hidden border border-emerald-400/28 bg-[#052015]/68 backdrop-blur-md shadow-lg shadow-black/25 flex flex-col justify-between transition-colors hover:border-emerald-300/60 cursor-pointer"
+                      className="w-[78vw] max-w-[335px] sm:w-[330px] lg:w-[calc((100%-2rem)/3)] shrink-0 snap-start rounded-[22px] overflow-hidden eco-glass-vivid eco-pressable hover:border-[#00F5A0]/60 flex flex-col justify-between cursor-pointer"
                     >
                       <div className="min-w-0">
                         {/* Card Media Stage (Video or Photo) */}
@@ -944,7 +986,10 @@ export const HomePage: React.FC = () => {
                                 {hasCustomCover ? (
                                   <img
                                     src={resolveMediaUrl(post.imageUrl!)}
+                                    loading="lazy"
                                     onError={e => {
+                                      if (e.currentTarget.dataset.fallbackUsed) return;
+                                      e.currentTarget.dataset.fallbackUsed = '1';
                                       e.currentTarget.src = heroEcoForestImg;
                                     }}
                                     referrerPolicy="no-referrer"
@@ -969,7 +1014,7 @@ export const HomePage: React.FC = () => {
                                     triggerHaptic('light');
                                     setPlayingVideoPostId(post.id);
                                   }}
-                                  className="absolute inset-0 m-auto w-11 h-11 rounded-full bg-[#04140D]/85 hover:bg-emerald-500 text-white hover:text-[#04110B] border border-emerald-400/60 shadow-[0_0_16px_rgba(16,232,138,0.35)] flex items-center justify-center transition-colors cursor-pointer z-10"
+                                  className="absolute inset-0 m-auto w-11 h-11 rounded-full bg-[#04140D]/85 hover:bg-emerald-500 text-white hover:text-[#04110B] border border-[#00F5A0]/65 shadow-[0_0_18px_rgba(0,245,160,0.4)] flex items-center justify-center transition-colors cursor-pointer z-10"
                                 >
                                   <Play className="w-5 h-5 fill-current ml-0.5" />
                                 </button>
@@ -983,7 +1028,10 @@ export const HomePage: React.FC = () => {
                                     ? defaultPostImage
                                     : post.imageUrl
                                 )}
+                                loading="lazy"
                                 onError={e => {
+                                  if (e.currentTarget.dataset.fallbackUsed) return;
+                                  e.currentTarget.dataset.fallbackUsed = '1';
                                   e.currentTarget.src = heroEcoForestImg;
                                 }}
                                 referrerPolicy="no-referrer"
@@ -1148,7 +1196,7 @@ export const HomePage: React.FC = () => {
           className="max-w-6xl mx-auto px-3 sm:px-6 lg:px-8 space-y-2 sm:space-y-2.5"
         >
           <div className="flex items-center justify-between gap-2.5">
-            <h2 className="font-display text-base sm:text-xl font-extrabold text-white drop-shadow-[0_1px_6px_rgba(0,0,0,0.45)] tracking-tight truncate">
+            <h2 className="font-display text-base sm:text-xl font-extrabold text-white drop-shadow-[0_1px_8px_rgba(0,0,0,0.5)] tracking-tight truncate">
               {t('home.quickTitle')}
             </h2>
 
@@ -1158,10 +1206,10 @@ export const HomePage: React.FC = () => {
                 triggerHaptic('light');
                 setActiveTab('rewards');
               }}
-              className="min-h-[36px] px-3.5 py-1.5 rounded-full bg-[#062418]/75 backdrop-blur-md border border-emerald-400/32 hover:border-emerald-300/60 text-white text-xs font-bold inline-flex items-center gap-1.5 shadow-sm shadow-black/20 cursor-pointer transition-all whitespace-nowrap shrink-0 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-emerald-400"
+              className="min-h-[36px] px-3.5 py-1.5 rounded-full eco-glass-subtle hover:border-[#00F5A0]/55 text-white text-xs font-bold inline-flex items-center gap-1.5 shadow-sm shadow-black/20 cursor-pointer transition-all whitespace-nowrap shrink-0 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#00F5A0]"
             >
               <span>{t('home.quickMore')}</span>
-              <ArrowRight className="w-3.5 h-3.5 text-emerald-300" />
+              <ArrowRight className="w-3.5 h-3.5 text-[#00F5A0]" />
             </button>
           </div>
 
@@ -1177,19 +1225,22 @@ export const HomePage: React.FC = () => {
                 whileTap={{ scale: 0.985 }}
                 type="button"
                 onClick={tile.onClick}
-                className="relative overflow-hidden rounded-2xl sm:rounded-[20px] border border-emerald-400/28 hover:border-emerald-300/60 bg-[#052015]/68 backdrop-blur-md flex flex-col text-left shadow-lg shadow-black/25 group cursor-pointer transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-emerald-400 min-h-[118px]"
+                className="relative overflow-hidden rounded-2xl sm:rounded-[20px] eco-glass-vivid hover:border-[#00F5A0]/65 flex flex-col text-left group cursor-pointer transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#00F5A0] min-h-[118px]"
               >
-                <div className="relative w-full h-[72px] sm:h-24 lg:h-28 overflow-hidden bg-gradient-to-br from-[#0B2E20] via-[#072116] to-[#04120C] shrink-0">
+                <div className="relative w-full h-[76px] sm:h-24 lg:h-28 overflow-hidden bg-gradient-to-br from-[#0B2E20] via-[#072116] to-[#04120C] shrink-0">
                   <img
                     src={tile.photo}
                     alt={tile.title}
+                    loading="lazy"
                     referrerPolicy="no-referrer"
                     onError={e => {
+                      if (e.currentTarget.dataset.fallbackUsed) return;
+                      e.currentTarget.dataset.fallbackUsed = '1';
                       e.currentTarget.src = heroEcoForestImg;
                     }}
                     className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300"
                   />
-                  <div className="pointer-events-none absolute inset-x-0 bottom-0 h-8 bg-gradient-to-t from-[#052015]/90 via-[#052015]/35 to-transparent" />
+                  <div className="pointer-events-none absolute inset-x-0 bottom-0 h-9 bg-gradient-to-t from-[#041B12]/95 via-[#041B12]/40 to-transparent" />
                 </div>
 
                 <div className="flex-1 w-full px-2.5 py-2 sm:px-3.5 sm:py-2.5 flex items-center justify-between gap-2 min-w-0">
@@ -1203,7 +1254,7 @@ export const HomePage: React.FC = () => {
                   </div>
 
                   <span
-                    className="w-6 h-6 sm:w-7 sm:h-7 rounded-full border border-emerald-400/35 bg-emerald-500/18 text-emerald-300 flex items-center justify-center shrink-0 group-hover:translate-x-0.5 transition-transform"
+                    className="w-6 h-6 sm:w-7 sm:h-7 rounded-full border border-[#00F5A0]/45 bg-[#00F5A0]/14 text-[#00F5A0] flex items-center justify-center shrink-0 group-hover:translate-x-0.5 group-hover:bg-[#00F5A0]/25 transition-all"
                   >
                     <ChevronRight className="w-3.5 h-3.5" />
                   </span>
@@ -1223,12 +1274,12 @@ export const HomePage: React.FC = () => {
           <div className="flex items-center justify-between gap-2.5">
             <div className="flex items-center gap-2.5 min-w-0">
               <div
-                className="w-8 h-8 sm:w-9 sm:h-9 rounded-xl border border-emerald-400/35 bg-[#062418]/75 backdrop-blur-md text-emerald-300 flex items-center justify-center shrink-0 shadow-sm"
+                className="w-8 h-8 sm:w-9 sm:h-9 rounded-xl border border-[#00F5A0]/45 bg-[#062418]/80 backdrop-blur-md text-[#00F5A0] flex items-center justify-center shrink-0 shadow-[0_0_14px_rgba(0,245,160,0.2)]"
               >
                 <Target className="w-4 h-4 sm:w-5 sm:h-5" />
               </div>
               <div className="min-w-0">
-                <h2 className="font-display text-base sm:text-xl font-extrabold text-white drop-shadow-[0_1px_6px_rgba(0,0,0,0.45)] tracking-tight truncate">
+                <h2 className="font-display text-base sm:text-xl font-extrabold text-white drop-shadow-[0_1px_8px_rgba(0,0,0,0.5)] tracking-tight truncate">
                   {t('home.missionsTitle')}
                 </h2>
                 <p className="text-[10.5px] sm:text-xs font-medium text-emerald-100/80 truncate">
@@ -1337,15 +1388,18 @@ export const HomePage: React.FC = () => {
                         triggerHaptic('medium');
                         openMissionInTab(mission.id);
                       }}
-                      className="w-[78vw] max-w-[325px] sm:w-[320px] lg:w-[calc((100%-1.75rem)/3)] shrink-0 snap-start rounded-[20px] overflow-hidden border border-emerald-400/28 bg-[#052015]/68 backdrop-blur-md shadow-lg shadow-black/25 flex flex-col justify-between transition-colors hover:border-emerald-300/60 cursor-pointer"
+                      className="w-[78vw] max-w-[325px] sm:w-[320px] lg:w-[calc((100%-1.75rem)/3)] shrink-0 snap-start rounded-[20px] overflow-hidden eco-glass-vivid eco-pressable hover:border-[#00F5A0]/60 flex flex-col justify-between cursor-pointer"
                     >
                       <div className="p-3 sm:p-3.5 flex gap-3 items-stretch">
-                        <div className="relative w-20 h-20 sm:w-22 sm:h-22 rounded-2xl overflow-hidden border border-emerald-400/35 bg-[#04120C] shrink-0">
+                        <div className="relative w-20 h-20 sm:w-22 sm:h-22 rounded-2xl overflow-hidden border border-[#00F5A0]/35 bg-[#04120C] shrink-0 shadow-sm">
                           <img
                             src={resolveMediaUrl(photoSrc)}
                             alt={mission.title}
+                            loading="lazy"
                             referrerPolicy="no-referrer"
                             onError={e => {
+                              if (e.currentTarget.dataset.fallbackUsed) return;
+                              e.currentTarget.dataset.fallbackUsed = '1';
                               e.currentTarget.src = missionPlantingImg;
                             }}
                             className="w-full h-full object-cover"
@@ -1359,8 +1413,12 @@ export const HomePage: React.FC = () => {
                             >
                               {badge.label}
                             </span>
-                            <span className="inline-flex items-center gap-0.5 text-[10.5px] font-mono font-extrabold text-amber-300 tabular-nums shrink-0">
-                              <Coins className="w-3 h-3 shrink-0" />
+                            <span className="inline-flex items-center gap-1 px-1.5 py-0.5 rounded-full bg-amber-500/15 border border-amber-400/35 text-[10.5px] font-mono font-extrabold text-amber-200 tabular-nums shrink-0">
+                              <img
+                                src={ecoCoinBadgeImg}
+                                alt="EC"
+                                className="w-3.5 h-3.5 rounded-full object-cover shrink-0"
+                              />
                               <span>+{mission.rewardCoins} EC</span>
                             </span>
                           </div>
@@ -1375,21 +1433,34 @@ export const HomePage: React.FC = () => {
                       </div>
 
                       <div className="px-3 sm:px-3.5 pb-3 pt-0.5 flex items-center justify-between gap-2">
-                        <span className="inline-flex items-center gap-1 text-[10.5px] font-semibold text-emerald-100/80 truncate tabular-nums">
-                          {isCompleted ? (
-                            <span className="text-[#00F5A0] inline-flex items-center gap-1 font-bold">
-                              <CheckCircle2 className="w-3.5 h-3.5" />
-                              Bajarilgan
-                            </span>
-                          ) : mySub?.status === 'pending' ? (
-                            <span className="text-amber-300 inline-flex items-center gap-1 font-bold">
-                              <Clock className="w-3.5 h-3.5" />
-                              Tekshiruvda
-                            </span>
-                          ) : (
-                            <span>+{mission.rewardCoins * 4} XP mukofot</span>
-                          )}
-                        </span>
+                        <div className="min-w-0 flex-1 space-y-1">
+                          <span className="inline-flex items-center gap-1 text-[10.5px] font-semibold text-emerald-100/80 truncate tabular-nums">
+                            {isCompleted ? (
+                              <span className="text-[#00F5A0] inline-flex items-center gap-1 font-bold">
+                                <CheckCircle2 className="w-3.5 h-3.5" />
+                                Bajarilgan
+                              </span>
+                            ) : mySub?.status === 'pending' ? (
+                              <span className="text-amber-300 inline-flex items-center gap-1 font-bold">
+                                <Clock className="w-3.5 h-3.5" />
+                                Tekshiruvda
+                              </span>
+                            ) : (
+                              <span>+{mission.rewardCoins * 4} XP mukofot</span>
+                            )}
+                          </span>
+                          <div className="h-1 w-24 rounded-full bg-[#03140D]/90 overflow-hidden border border-emerald-400/15">
+                            <div
+                              className={`h-full rounded-full ${
+                                isCompleted
+                                  ? 'w-full bg-[#00F5A0]'
+                                  : mySub?.status === 'pending'
+                                  ? 'w-2/3 bg-amber-400'
+                                  : 'w-1/3 bg-emerald-400/80'
+                              }`}
+                            />
+                          </div>
+                        </div>
 
                         <button
                           type="button"
@@ -1532,7 +1603,7 @@ export const HomePage: React.FC = () => {
       {/* Super Admin Inline Post Create / Edit Modal */}
       {isSuperAdmin && postModalOpen && (
         <div className="fixed inset-0 z-[130] flex items-center justify-center p-4 bg-black/75 backdrop-blur-sm">
-          <div className="w-full max-w-md max-h-[90vh] overflow-y-auto rounded-3xl bg-[#071812] border border-emerald-500/25 text-white p-5 sm:p-6 space-y-4 shadow-2xl">
+          <div className="w-full max-w-md max-h-[90vh] overflow-y-auto rounded-3xl eco-glass-panel text-white p-5 sm:p-6 space-y-4 shadow-2xl">
             <div className="flex items-center justify-between">
               <h3 className="text-base font-black uppercase">
                 {editingPost ? "Postni O'zgartirish" : "Yangi Post Qo'shish"}

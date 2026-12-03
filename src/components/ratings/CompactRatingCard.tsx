@@ -162,9 +162,9 @@ export const CompactRatingCard: React.FC<CompactRatingCardProps> = ({
         {/* Neon compact progress bar */}
         <div className="mt-2 h-1.5 w-full rounded-full bg-[#092118] overflow-hidden">
           <div
-            className={`h-full rounded-full transition-all duration-300 ${
+            className={`relative overflow-hidden h-full rounded-full transition-all duration-300 ${
               entry.rank === 1
-                ? 'bg-gradient-to-r from-amber-300 via-[#00F5A0] to-emerald-400'
+                ? 'eco-progress-sheen bg-gradient-to-r from-amber-300 via-[#00F5A0] to-emerald-400'
                 : 'bg-gradient-to-r from-[#00F5A0] to-emerald-500'
             }`}
             style={{ width: `${pct}%` }}
@@ -176,7 +176,7 @@ export const CompactRatingCard: React.FC<CompactRatingCardProps> = ({
 
   return (
     <>
-      <section className="rounded-3xl eco-glass-card p-4 sm:p-5 text-white space-y-3.5 relative overflow-hidden">
+      <section className="rounded-3xl eco-glass-vivid p-4 sm:p-5 text-white space-y-3.5 relative overflow-hidden">
         <div className="pointer-events-none absolute -top-12 -right-12 w-36 h-36 rounded-full bg-[#00F5A0]/10 blur-2xl" />
 
         {/* Header */}

@@ -2,6 +2,7 @@ import React from 'react';
 import { Home, MapPin, Sparkles, ShieldAlert, ShoppingBag } from 'lucide-react';
 import { motion, AnimatePresence } from 'framer-motion';
 import { useEco } from '../../context/EcoContext';
+import futuristicAiCoreImg from '../../assets/images/futuristic_eco_ai_core_1796305333985.jpg';
 
 export const MobileNav: React.FC = () => {
   const { activeTab, setActiveTab, triggerHaptic, t } = useEco();
@@ -24,9 +25,9 @@ export const MobileNav: React.FC = () => {
     <div className="fixed bottom-3 sm:bottom-5 left-3 right-3 sm:left-4 sm:right-4 max-w-md mx-auto z-50 xl:hidden">
       <nav
         aria-label="Mobil navigatsiya"
-        className={`backdrop-blur-xl border shadow-lg rounded-[26px] px-2 py-1.5 ${
+        className={`backdrop-blur-2xl border shadow-xl rounded-[26px] px-2 py-1.5 ${
           isUnifiedEcoView
-            ? 'bg-[#041B12]/86 border-emerald-400/28 shadow-black/50'
+            ? 'bg-[#041B12]/88 border-[#00F5A0]/32 shadow-[0_14px_34px_-8px_rgba(0,0,0,0.65)]'
             : 'bg-white/95 dark:bg-[#06150F]/95 border-[var(--eco-border)]'
         }`}
       >
@@ -59,13 +60,25 @@ export const MobileNav: React.FC = () => {
                             color: 'var(--eco-button-text)',
                           }
                     }
-                    className={`w-13 h-13 rounded-2xl flex items-center justify-center border-2 transition-all duration-200 ${
+                    className={`relative w-13 h-13 rounded-2xl overflow-hidden flex items-center justify-center border-2 transition-all duration-200 ${
                       isUnifiedEcoView
-                        ? 'border-[#041B12] shadow-[0_0_24px_rgba(0,245,160,0.48)]'
+                        ? 'border-[#00F5A0]/80 shadow-[0_0_26px_rgba(0,245,160,0.55)]'
                         : 'border-white dark:border-[#06150F] shadow-md'
                     }`}
                   >
-                    <Icon className="w-6 h-6" />
+                    {isUnifiedEcoView ? (
+                      <>
+                        <img
+                          src={futuristicAiCoreImg}
+                          alt=""
+                          className="absolute inset-0 w-full h-full object-cover opacity-90"
+                        />
+                        <div className="absolute inset-0 bg-emerald-950/20" />
+                        <Icon className="w-5 h-5 relative z-10 text-[#00F5A0] drop-shadow-[0_0_8px_rgba(0,245,160,0.9)]" />
+                      </>
+                    ) : (
+                      <Icon className="w-6 h-6" />
+                    )}
                   </motion.div>
                   <span
                     style={isUnifiedEcoView ? { color: '#00F5A0' } : { color: 'var(--eco-primary)' }}

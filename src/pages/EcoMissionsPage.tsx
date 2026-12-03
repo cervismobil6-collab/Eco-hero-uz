@@ -64,6 +64,9 @@ import {
   resolveMissionPhoto,
   resolveMissionSubjectKey,
 } from '../utils/missionMedia';
+import dailyQuestChestImg from '../assets/images/daily_quest_chest_1795179383259.jpg';
+import ecoKnowledgeDeskImg from '../assets/images/eco_knowledge_desk_photo_1795843393217.jpg';
+import ecoCoinBadgeImg from '../assets/images/eco_coin_3d_badge_1796305334814.jpg';
 
 type MissionFilter =
   | 'all'
@@ -207,6 +210,7 @@ const MissionCardPhoto: React.FC<{ mission: EcoMission }> = ({ mission }) => {
         <img
           src={resolveMediaUrl(src)}
           alt={mission.title}
+          loading="lazy"
           referrerPolicy="no-referrer"
           onError={() => setFailed(true)}
           className="w-full h-full object-cover"
@@ -1183,34 +1187,52 @@ export const EcoMissionsPage: React.FC<EcoMissionsPageProps> = ({ mode = 'missio
 
   return (
     <div className="max-w-6xl mx-auto px-3 sm:px-6 lg:px-8 py-3 sm:py-6 pb-28 space-y-3.5 sm:space-y-4">
-      {/* 1. Compact Header per active section */}
-      <div className="flex items-center justify-between gap-3">
-        <div className="flex items-center gap-2.5 sm:gap-3 min-w-0">
-          <div className="w-10 h-10 sm:w-11 sm:h-11 rounded-xl bg-emerald-500/15 border border-emerald-400/35 flex items-center justify-center shrink-0">
-            {isQuizzesMode ? (
-              <BookOpen className="w-5 h-5 sm:w-6 sm:h-6 text-[#00F5A0]" />
-            ) : (
-              <Target className="w-5 h-5 sm:w-6 sm:h-6 text-[#00F5A0]" />
-            )}
+      {/* 1. Futuristic Green World Header per active section */}
+      <div className="relative overflow-hidden rounded-[24px] eco-glass-vivid p-4 sm:p-5">
+        <div
+          aria-hidden="true"
+          className="pointer-events-none absolute -top-12 -right-10 w-48 h-48 rounded-full bg-[#00F5A0]/15 blur-3xl"
+        />
+        <div className="relative z-10 flex items-center justify-between gap-3">
+          <div className="flex items-center gap-3 sm:gap-3.5 min-w-0">
+            <div className="w-12 h-12 sm:w-14 sm:h-14 rounded-2xl overflow-hidden border border-[#00F5A0]/40 shadow-[0_0_20px_rgba(0,245,160,0.22)] shrink-0 bg-[#041B12]">
+              <img
+                src={isQuizzesMode ? ecoKnowledgeDeskImg : dailyQuestChestImg}
+                alt={isQuizzesMode ? 'Eco Bilim' : 'Eco Missiyalar'}
+                className="w-full h-full object-cover"
+              />
+            </div>
+            <div className="min-w-0">
+              <div className="inline-flex items-center gap-1.5 text-[10px] font-black uppercase tracking-wider text-[#00F5A0]">
+                {isQuizzesMode ? <BookOpen className="w-3 h-3" /> : <Target className="w-3 h-3" />}
+                <span>{isQuizzesMode ? 'Bilim & Viktorinalar' : 'Amaliy Eco Vazifalar'}</span>
+              </div>
+              <h1 className="font-display text-lg sm:text-2xl font-extrabold text-white tracking-tight truncate">
+                {isQuizzesMode ? 'Eco Bilim' : 'Eco Missiyalar'}
+              </h1>
+              <p className="text-[11px] sm:text-xs font-medium text-emerald-100/80 truncate">
+                {isQuizzesMode
+                  ? 'Ekologiya va fanlar bo‘yicha testlar hamda viktorinalar'
+                  : 'Tabiat uchun amaliy vazifalarni bajaring va EcoCoin yig‘ing!'}
+              </p>
+            </div>
           </div>
-          <div className="min-w-0">
-            <h1 className="font-display text-lg sm:text-2xl font-extrabold text-white tracking-tight truncate">
-              {isQuizzesMode ? 'Eco Bilim' : 'Eco Missiyalar'}
-            </h1>
-            <p className="text-[11px] sm:text-xs font-medium text-emerald-100/75 truncate">
-              {isQuizzesMode
-                ? 'Ekologiya va fanlar bo‘yicha testlar hamda viktorinalar'
-                : 'Tabiat uchun amaliy vazifalarni bajaring va EcoCoin yig‘ing!'}
-            </p>
-          </div>
-        </div>
 
-        <div className="flex items-center gap-2 shrink-0">
-          <div className="eco-glass-subtle px-3 sm:px-4 py-1.5 sm:py-2 rounded-full flex items-center gap-1.5 text-xs sm:text-sm font-extrabold font-mono tabular-nums text-white">
-            <GraduationCap className="w-4 h-4 text-[#00F5A0] shrink-0" />
-            <span>
-              {completedCount} / {activeCount}
-            </span>
+          <div className="flex flex-col items-end gap-1.5 shrink-0">
+            <div className="eco-glass-subtle px-3 sm:px-4 py-1.5 sm:py-2 rounded-full border-[#00F5A0]/30 flex items-center gap-1.5 text-xs sm:text-sm font-extrabold font-mono tabular-nums text-white">
+              <GraduationCap className="w-4 h-4 text-[#00F5A0] shrink-0" />
+              <span>
+                {completedCount} / {activeCount}
+              </span>
+            </div>
+            {activeCount > 0 && (
+              <div className="w-24 sm:w-28 h-1.5 rounded-full bg-[#03150c]/90 border border-emerald-400/25 overflow-hidden">
+                <div
+                  className="relative overflow-hidden eco-progress-sheen h-full rounded-full bg-gradient-to-r from-[#00F5A0] to-emerald-400 transition-all duration-500"
+                  style={{ width: `${Math.min(100, Math.round((completedCount / activeCount) * 100))}%` }}
+                />
+              </div>
+            )}
           </div>
         </div>
       </div>
@@ -1446,14 +1468,14 @@ export const EcoMissionsPage: React.FC<EcoMissionsPageProps> = ({ mode = 'missio
               return (
                 <div
                   key={mission.id}
-                  className={`eco-glass-card relative rounded-2xl p-2.5 sm:p-3 flex items-stretch gap-2.5 sm:gap-3.5 transition-all ${
+                  className={`eco-glass-vivid eco-pressable relative rounded-2xl p-2.5 sm:p-3 flex items-stretch gap-2.5 sm:gap-3.5 transition-all ${
                     isFocused
                       ? 'border-[#00F5A0] ring-2 ring-[#00F5A0]/40'
                       : mission.status === 'paused'
                       ? 'border-amber-500/40 opacity-75'
                       : isCompleted
                       ? 'border-emerald-400/65'
-                      : 'hover:border-emerald-400/55'
+                      : 'hover:border-[#00F5A0]/55'
                   }`}
                 >
                   {/* Left Realistic Subject Photo */}
@@ -1639,9 +1661,14 @@ export const EcoMissionsPage: React.FC<EcoMissionsPageProps> = ({ mode = 'missio
 
                     {/* Bottom Reward + CTA Row */}
                     <div className="flex items-center justify-between gap-2 pt-1">
-                      <div className="flex items-center gap-2.5 font-mono tabular-nums text-[11px] sm:text-xs font-extrabold whitespace-nowrap">
-                        <span className="inline-flex items-center gap-1 text-amber-400">
-                          <Coins className="w-3.5 h-3.5 shrink-0" />
+                      <div className="flex items-center gap-2 font-mono tabular-nums text-[11px] sm:text-xs font-extrabold whitespace-nowrap">
+                        <span className="inline-flex items-center gap-1.5 px-2 py-0.5 rounded-full bg-amber-400/12 border border-amber-400/30 text-amber-300">
+                          <img
+                            src={ecoCoinBadgeImg}
+                            alt=""
+                            aria-hidden="true"
+                            className="w-3.5 h-3.5 rounded-full object-cover shrink-0"
+                          />
                           <span>+{mission.rewardCoins}</span>
                         </span>
                         <span className="inline-flex items-center gap-1 text-violet-300">

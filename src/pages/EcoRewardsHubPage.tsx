@@ -18,6 +18,8 @@ import {
 } from 'lucide-react';
 import { motion, Variants } from 'framer-motion';
 import { useEco } from '../context/EcoContext';
+import dailyQuestChestImg from '../assets/images/daily_quest_chest_1795179383259.jpg';
+import ecoCoinBadgeImg from '../assets/images/eco_coin_3d_badge_1796305334814.jpg';
 
 export const EcoRewardsHubPage: React.FC = () => {
   const { user, setActiveTab, triggerHaptic, showNotification } = useEco();
@@ -168,18 +170,26 @@ export const EcoRewardsHubPage: React.FC = () => {
       variants={containerVariants}
       className="max-w-7xl mx-auto px-3 sm:px-6 lg:px-8 py-4 sm:py-8 space-y-5 sm:space-y-8 pb-24"
     >
-      {/* Compact Header */}
+      {/* Futuristic Rewards Hub Hero */}
       <motion.section
         variants={itemVariants}
-        className="p-4 sm:p-6 rounded-3xl eco-glass-panel text-white"
+        className="relative overflow-hidden p-4 sm:p-6 rounded-3xl eco-glass-vivid text-white"
       >
-        <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+        <div
+          aria-hidden="true"
+          className="pointer-events-none absolute -top-12 -right-12 w-52 h-52 rounded-full bg-radial from-[#00F5A0]/18 via-amber-400/5 to-transparent blur-2xl"
+        />
+        <div className="relative z-10 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
           <div className="flex items-center gap-3.5 max-w-xl">
-            <div className="w-14 h-14 sm:w-16 sm:h-16 rounded-2xl eco-glass-subtle border-emerald-400/35 text-[#00F5A0] flex items-center justify-center shrink-0">
-              <Gift className="w-7 h-7 sm:w-8 sm:h-8" />
+            <div className="w-15 h-15 sm:w-18 sm:h-18 rounded-2xl p-[1.5px] bg-gradient-to-tr from-[#00F5A0] to-amber-300 shadow-[0_0_22px_rgba(0,245,160,0.3)] shrink-0">
+              <img
+                src={dailyQuestChestImg}
+                alt="Mukofotlar markazi"
+                className="w-full h-full rounded-[14px] object-cover"
+              />
             </div>
             <div className="space-y-1 min-w-0">
-              <p className="text-xs font-semibold text-[#00F5A0]">Mukofotlar markazi · EcoHero</p>
+              <p className="text-xs font-bold text-[#00F5A0]">Mukofotlar markazi · EcoHero</p>
               <h1 className="text-xl sm:text-3xl font-extrabold tracking-tight text-balance text-white">
                 Asrang, yig&apos;ing va sovrin yuting
               </h1>
@@ -190,8 +200,12 @@ export const EcoRewardsHubPage: React.FC = () => {
           </div>
 
           <div className="flex flex-wrap items-center gap-3">
-            <div className="px-4 py-2.5 rounded-2xl eco-glass-subtle flex items-center gap-3">
-              <Coins className="w-6 h-6 text-amber-400 fill-amber-400 shrink-0" />
+            <div className="px-4 py-2.5 rounded-2xl eco-glass-subtle border-amber-400/35 flex items-center gap-3">
+              <img
+                src={ecoCoinBadgeImg}
+                alt="EcoCoin"
+                className="w-8 h-8 rounded-full object-cover border border-amber-300/60 shrink-0"
+              />
               <div>
                 <div className="text-[10px] text-[#00F5A0] font-semibold">Balans</div>
                 <div className="text-lg font-extrabold font-mono tabular-nums text-white">
@@ -254,7 +268,7 @@ export const EcoRewardsHubPage: React.FC = () => {
                 triggerHaptic('light');
                 setActiveTab(mod.tabKey as any);
               }}
-              className="group text-left p-3 sm:p-4 rounded-2xl eco-glass-card hover:border-[#00F5A0]/50 transition-all cursor-pointer flex flex-col justify-between gap-3 h-full min-h-[44px]"
+              className="group text-left p-3 sm:p-4 rounded-2xl eco-glass-vivid eco-pressable hover:border-[#00F5A0]/65 transition-all cursor-pointer flex flex-col justify-between gap-3 h-full min-h-[44px]"
             >
               <div className="space-y-2">
                 <div className="flex items-center justify-between gap-2">

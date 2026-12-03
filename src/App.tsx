@@ -342,6 +342,7 @@ const AppContent: React.FC = () => {
     >
       {!isMapTab && (
         <EcoGlobalBackdrop
+          activeTab={activeTab}
           pattern={siteSettings.theme?.nationalPattern || 'atlas'}
           patternOpacity={siteSettings.theme?.patternOpacity ?? 0.032}
         />

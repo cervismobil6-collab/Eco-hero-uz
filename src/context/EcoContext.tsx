@@ -1566,7 +1566,12 @@ export const EcoProvider: React.FC<{ children: React.ReactNode }> = ({ children 
   const triggerHaptic = useCallback((style: 'light' | 'medium' | 'heavy' | 'success' | 'warning' | 'error' = 'medium') => {
     try {
       const tg = (window as any).Telegram?.WebApp;
-      if (tg?.HapticFeedback) {
+      const canHaptic =
+        tg &&
+        typeof tg.isVersionAtLeast === 'function' &&
+        tg.isVersionAtLeast('6.1') &&
+        tg.HapticFeedback;
+      if (canHaptic) {
         if (style === 'success' || style === 'warning' || style === 'error') {
           tg.HapticFeedback.notificationOccurred(style);
         } else {
@@ -2393,8 +2398,9 @@ export const EcoProvider: React.FC<{ children: React.ReactNode }> = ({ children 
       try {
         tg.ready();
         tg.expand();
-        if (typeof tg.setHeaderColor === 'function') tg.setHeaderColor('#020617');
-        if (typeof tg.setBackgroundColor === 'function') tg.setBackgroundColor('#020617');
+        const canColors = typeof tg.isVersionAtLeast === 'function' && tg.isVersionAtLeast('6.1');
+        if (canColors && typeof tg.setHeaderColor === 'function') tg.setHeaderColor('#020617');
+        if (canColors && typeof tg.setBackgroundColor === 'function') tg.setBackgroundColor('#020617');
         if (tg.colorScheme === 'light') setTheme('light');
       } catch {
         // ignore WebApp styling issues

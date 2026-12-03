@@ -974,7 +974,7 @@ export const AdminDashboardPage: React.FC = () => {
         {/* Unified Kabinet Profile Card (All Roles) */}
         <section
           aria-label="Kabinet Profil Kartasi"
-          className="relative rounded-[26px] eco-glass-panel overflow-hidden p-4 sm:p-5 text-white"
+          className="relative rounded-[26px] eco-glass-vivid overflow-hidden p-4 sm:p-5 text-white"
         >
           <div
             aria-hidden="true"
@@ -1053,7 +1053,7 @@ export const AdminDashboardPage: React.FC = () => {
 
                 <div className="w-full h-2.5 rounded-full bg-[#03130C] border border-emerald-400/20 overflow-hidden">
                   <div
-                    className="h-full rounded-full bg-gradient-to-r from-[#00F5A0] via-emerald-400 to-green-300 shadow-[0_0_12px_rgba(0,245,160,0.55)] transition-all duration-500"
+                    className="relative overflow-hidden eco-progress-sheen h-full rounded-full bg-gradient-to-r from-[#00F5A0] via-emerald-400 to-green-300 shadow-[0_0_12px_rgba(0,245,160,0.55)] transition-all duration-500"
                     style={{ width: `${heroLevelInfo.progressPct}%` }}
                   />
                 </div>

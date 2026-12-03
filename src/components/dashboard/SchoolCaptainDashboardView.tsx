@@ -443,10 +443,10 @@ export const SchoolCaptainDashboardView: React.FC = () => {
       {/* Bugungi Missiyalarni Tekshirish Queue */}
       <div
         ref={dailyVerifyRef}
-        className={`p-4 sm:p-5 rounded-2xl bg-white dark:bg-[#061812] border space-y-4 ${
+        className={`p-4 sm:p-5 rounded-2xl eco-glass-vivid border space-y-4 ${
           pendingDailySubmissions.length > 0
-            ? 'border-emerald-500/50 shadow-lg shadow-emerald-500/10'
-            : 'border-slate-200 dark:border-emerald-500/20'
+            ? 'border-[#00F5A0]/50 shadow-lg shadow-emerald-500/10'
+            : 'border-emerald-500/25'
         }`}
       >
         <div className="flex flex-wrap items-center justify-between gap-3">

@@ -193,7 +193,7 @@ export const EcoMediaPage: React.FC = () => {
     <div className="pb-24 text-white">
       <div className="max-w-7xl mx-auto px-3 sm:px-4 pt-4 sm:pt-6 space-y-6">
         {/* Compact Hero Header */}
-        <div className="relative overflow-hidden rounded-3xl eco-glass-panel p-4 sm:p-6">
+        <div className="relative overflow-hidden rounded-3xl eco-glass-vivid p-4 sm:p-6">
           <div className="flex flex-col md:flex-row md:items-center justify-between gap-4">
             <div className="flex items-center gap-3.5 min-w-0">
               <div className="w-14 h-14 sm:w-16 sm:h-16 rounded-2xl eco-glass-subtle border-[#00F5A0]/35 text-[#00F5A0] flex items-center justify-center shrink-0">

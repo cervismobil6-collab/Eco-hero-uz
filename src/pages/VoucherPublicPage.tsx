@@ -94,7 +94,7 @@ export const VoucherPublicPage: React.FC<VoucherPublicPageProps> = ({ voucherCod
       <motion.div
         initial={{ opacity: 0, y: 16, scale: 0.97 }}
         animate={{ opacity: 1, y: 0, scale: 1 }}
-        className="max-w-lg w-full rounded-3xl eco-glass-panel overflow-hidden"
+        className="max-w-lg w-full rounded-3xl eco-glass-vivid overflow-hidden"
       >
         {/* Hero Gift Photo */}
         <div className="relative h-56 sm:h-64 bg-[#02120C] overflow-hidden">

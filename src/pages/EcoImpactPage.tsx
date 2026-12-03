@@ -94,7 +94,7 @@ export const EcoImpactPage: React.FC = () => {
   return (
     <div className="max-w-7xl mx-auto px-3 sm:px-6 lg:px-8 py-4 sm:py-6 pb-24 space-y-5 text-white">
       {/* Compact Analytics Hero */}
-      <div className="relative overflow-hidden rounded-3xl p-4 sm:p-6 eco-glass-panel">
+      <div className="relative overflow-hidden rounded-3xl p-4 sm:p-6 eco-glass-vivid">
         <div className="flex flex-col md:flex-row md:items-center justify-between gap-4">
           <div className="flex items-start gap-3.5 max-w-2xl">
             <div className="w-14 h-14 sm:w-16 sm:h-16 rounded-2xl eco-glass-subtle border-[#00F5A0]/35 text-[#00F5A0] flex items-center justify-center shrink-0">

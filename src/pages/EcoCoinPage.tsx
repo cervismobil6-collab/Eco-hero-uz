@@ -20,6 +20,9 @@ import {
 import { motion, Variants, AnimatePresence } from 'framer-motion';
 import { useEco } from '../context/EcoContext';
 import { computeUserStreakState } from '../utils/streak';
+import walletEcoCoinVaultImg from '../assets/images/wallet_ecocoin_vault_1795687842608.jpg';
+import ecoCoinBadgeImg from '../assets/images/eco_coin_3d_badge_1796305334814.jpg';
+import ecoMedalPodiumImg from '../assets/images/eco_medal_podium_3d_1796305334451.jpg';
 
 export const EcoCoinPage: React.FC = () => {
   const { user, transactions, setActiveTab, claimDailyQuizReward, showNotification } = useEco();
@@ -95,15 +98,23 @@ export const EcoCoinPage: React.FC = () => {
       variants={containerVariants}
       className="max-w-7xl mx-auto px-3 sm:px-6 lg:px-8 py-4 sm:py-6 space-y-5"
     >
-      {/* 1. Compact Duolingo Wallet Hero */}
+      {/* 1. Futuristic Wallet Hero */}
       <motion.section
         variants={itemVariants}
-        className="relative overflow-hidden rounded-3xl p-4 sm:p-6 eco-glass-panel text-white"
+        className="relative overflow-hidden rounded-3xl p-4 sm:p-6 eco-glass-vivid text-white"
       >
+        <div
+          aria-hidden="true"
+          className="pointer-events-none absolute -top-14 -right-10 w-56 h-56 rounded-full bg-radial from-amber-400/15 via-[#00F5A0]/10 to-transparent blur-2xl"
+        />
         <div className="relative z-10 flex flex-col md:flex-row md:items-center justify-between gap-4">
           <div className="flex items-start gap-3.5 max-w-2xl">
-            <div className="w-14 h-14 sm:w-16 sm:h-16 rounded-2xl eco-glass-subtle border-amber-400/40 text-amber-400 flex items-center justify-center shrink-0">
-              <Wallet className="w-7 h-7 sm:w-8 sm:h-8" />
+            <div className="w-15 h-15 sm:w-18 sm:h-18 rounded-2xl p-[1.5px] bg-gradient-to-tr from-amber-400 to-[#00F5A0] shadow-[0_0_24px_rgba(251,191,36,0.3)] shrink-0">
+              <img
+                src={walletEcoCoinVaultImg}
+                alt="EcoCoin Hamyon"
+                className="w-full h-full rounded-[14px] object-cover"
+              />
             </div>
             <div className="space-y-1 min-w-0">
               <div className="inline-flex items-center gap-1.5 text-[11px] font-black uppercase tracking-wider text-[#00F5A0]">
@@ -133,18 +144,20 @@ export const EcoCoinPage: React.FC = () => {
       <section className="grid grid-cols-1 lg:grid-cols-12 gap-4">
         {/* Main Balance Card */}
         <motion.div variants={itemVariants} className="lg:col-span-6">
-          <div className="h-full p-5 sm:p-6 rounded-3xl eco-glass-card text-white flex flex-col justify-between gap-5 relative overflow-hidden">
+          <div className="h-full p-5 sm:p-6 rounded-3xl eco-glass-vivid text-white flex flex-col justify-between gap-5 relative overflow-hidden">
             <div className="flex items-center justify-between">
-              <span className="text-[11px] font-black text-amber-400 uppercase tracking-wider">Joriy balans</span>
-              <div className="w-9 h-9 rounded-xl bg-amber-500/15 border border-amber-400/30 flex items-center justify-center">
-                <Coins className="w-5 h-5 text-amber-400" />
-              </div>
+              <span className="text-[11px] font-black text-amber-300 uppercase tracking-wider">Joriy balans</span>
+              <img
+                src={ecoCoinBadgeImg}
+                alt="EcoCoin"
+                className="w-10 h-10 rounded-full object-cover border border-amber-300/60 shadow-[0_0_14px_rgba(251,191,36,0.4)]"
+              />
             </div>
 
             <div className="space-y-1">
               <div className="text-4xl sm:text-6xl font-black text-amber-400 font-mono tabular-nums tracking-tight flex items-baseline gap-2.5">
                 {user.ecoCoins.toLocaleString()}
-                <span className="text-base sm:text-lg font-black text-[#00F5A0]/80 uppercase tracking-wider font-sans">ECO</span>
+                <span className="text-base sm:text-lg font-black text-[#00F5A0]/85 uppercase tracking-wider font-sans">ECO</span>
               </div>
               <p className="text-xs text-emerald-100/75">Platformadagi barcha mukofot va vaucherlar uchun yagona valyuta.</p>
             </div>
@@ -164,11 +177,15 @@ export const EcoCoinPage: React.FC = () => {
 
         {/* Level & Streak Cards */}
         <div className="lg:col-span-6 grid grid-cols-1 sm:grid-cols-2 gap-4">
-          <motion.div variants={itemVariants} className="p-5 rounded-2xl eco-glass-card space-y-5 flex flex-col justify-between text-white">
+          <motion.div variants={itemVariants} className="p-5 rounded-2xl eco-glass-vivid space-y-5 flex flex-col justify-between text-white">
             <div className="space-y-3">
               <div className="flex items-center justify-between">
-                <div className="w-10 h-10 rounded-xl bg-emerald-500/15 border border-emerald-500/25 flex items-center justify-center text-[#00F5A0]">
-                  <Award className="w-5 h-5" />
+                <div className="w-10 h-10 rounded-xl overflow-hidden border border-[#00F5A0]/45 shadow-[0_0_14px_rgba(0,245,160,0.3)] shrink-0">
+                  <img
+                    src={ecoMedalPodiumImg}
+                    alt="Daraja"
+                    className="w-full h-full object-cover"
+                  />
                 </div>
                 <span className="text-[10px] font-bold text-emerald-100/65 uppercase tracking-wider">Eco-Daraja</span>
               </div>
@@ -191,16 +208,16 @@ export const EcoCoinPage: React.FC = () => {
                 <motion.div
                   initial={{ width: 0 }}
                   animate={{ width: `${Math.min(((user.totalCoinsEarned || 0) / 1500) * 100, 100)}%` }}
-                  className="h-full bg-gradient-to-r from-[#00F5A0] to-[#10B981] rounded-full"
+                  className="relative overflow-hidden eco-progress-sheen h-full bg-gradient-to-r from-[#00F5A0] to-[#10B981] rounded-full shadow-[0_0_10px_rgba(0,245,160,0.6)]"
                 />
               </div>
             </div>
           </motion.div>
 
-          <motion.div variants={itemVariants} className="p-5 rounded-2xl eco-glass-card space-y-5 flex flex-col justify-between relative overflow-hidden text-white">
+          <motion.div variants={itemVariants} className="p-5 rounded-2xl eco-glass-vivid space-y-5 flex flex-col justify-between relative overflow-hidden text-white">
             <div className="space-y-3">
               <div className="flex items-center justify-between">
-                <div className="w-10 h-10 rounded-xl bg-amber-500/15 border border-amber-500/25 flex items-center justify-center text-amber-400">
+                <div className="w-10 h-10 rounded-xl bg-amber-500/15 border border-amber-400/35 flex items-center justify-center text-amber-400">
                   <Flame className="w-5 h-5" />
                 </div>
                 <span className="text-[10px] font-bold text-emerald-100/65 uppercase tracking-wider">Faollik seriyasi</span>

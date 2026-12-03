@@ -329,6 +329,18 @@ export async function verifyPassiveAdReady(ad: EcoAd): Promise<boolean> {
   });
 }
 
+function supportsTgVersion(tg: any, minVersion: string): boolean {
+  if (!tg) return false;
+  if (typeof tg.isVersionAtLeast === 'function') {
+    try {
+      return Boolean(tg.isVersionAtLeast(minVersion));
+    } catch {
+      return false;
+    }
+  }
+  return false;
+}
+
 /**
  * Enters Android Full-Screen Immersive mode cleanly when permitted, without throwing if restricted by iframe/gesture.
  */
@@ -339,14 +351,16 @@ export function enterAndroidImmersiveFullscreen(): () => void {
   document.body.style.overflow = 'hidden';
 
   const tg = (window as any).Telegram?.WebApp;
+  const canTgFullscreen = supportsTgVersion(tg, '8.0');
+  const canTgColors = supportsTgVersion(tg, '6.1');
   try {
     if (tg) {
       if (typeof tg.expand === 'function') tg.expand();
-      if (typeof tg.requestFullscreen === 'function') {
+      if (canTgFullscreen && typeof tg.requestFullscreen === 'function') {
         Promise.resolve(tg.requestFullscreen()).catch(() => {});
       }
-      if (typeof tg.setHeaderColor === 'function') tg.setHeaderColor('#020907');
-      if (typeof tg.setBackgroundColor === 'function') tg.setBackgroundColor('#020907');
+      if (canTgColors && typeof tg.setHeaderColor === 'function') tg.setHeaderColor('#020907');
+      if (canTgColors && typeof tg.setBackgroundColor === 'function') tg.setBackgroundColor('#020907');
     }
   } catch {
     // ignore Telegram API unavailability
@@ -374,11 +388,11 @@ export function enterAndroidImmersiveFullscreen(): () => void {
     document.body.style.overflow = prevOverflow;
     try {
       if (tg) {
-        if (typeof tg.exitFullscreen === 'function') {
+        if (canTgFullscreen && typeof tg.exitFullscreen === 'function') {
           Promise.resolve(tg.exitFullscreen()).catch(() => {});
         }
-        if (typeof tg.setHeaderColor === 'function') tg.setHeaderColor('#040D0A');
-        if (typeof tg.setBackgroundColor === 'function') tg.setBackgroundColor('#040D0A');
+        if (canTgColors && typeof tg.setHeaderColor === 'function') tg.setHeaderColor('#040D0A');
+        if (canTgColors && typeof tg.setBackgroundColor === 'function') tg.setBackgroundColor('#040D0A');
       }
     } catch {
       // ignore
