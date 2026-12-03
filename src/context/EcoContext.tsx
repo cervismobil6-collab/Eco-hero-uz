@@ -362,6 +362,7 @@ interface EcoContextType {
   openDailyStreakModal: () => void;
   closeDailyStreakModal: () => void;
   syncBootstrap: (overrideUid?: string, overrideTelegramId?: number | string | null) => Promise<void>;
+  bootstrapReady: boolean;
   updateShopItemPriceAndStock: (itemId: string, newPriceCoins: number, newStock: number) => Promise<boolean>;
   updateShopItem: (itemId: string, updates: Partial<ShopItem>) => Promise<boolean>;
   createShopItem: (itemData: Omit<ShopItem, 'id'>) => Promise<boolean>;
@@ -6359,6 +6360,7 @@ export const EcoProvider: React.FC<{ children: React.ReactNode }> = ({ children 
         openDailyStreakModal,
         closeDailyStreakModal,
         syncBootstrap,
+        bootstrapReady,
         updateShopItemPriceAndStock,
         updateShopItem,
         createShopItem,

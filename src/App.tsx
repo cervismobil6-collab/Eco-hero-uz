@@ -34,6 +34,7 @@ import { GlobalErrorBoundary } from './components/common/GlobalErrorBoundary';
 import { OfflineSyncBanner } from './components/common/OfflineSyncBanner';
 import { DailyStreakModal } from './components/common/DailyStreakModal';
 import { EcoGlobalBackdrop } from './components/common/EcoGlobalBackdrop';
+import { EcoSplashScreen } from './components/common/EcoSplashScreen';
 import { CheckCircle2, AlertTriangle, X, Loader2, Sparkles, WifiOff, RotateCw } from 'lucide-react';
 
 function getVoucherCodeFromLocation(): string | null {
@@ -443,6 +444,9 @@ const AppContent: React.FC = () => {
       {/* Multi-Role Switcher & Cabinet Profile Settings */}
       <RoleSwitcherModal />
       <CabinetProfileSettingsPanel />
+
+      {/* Premium Futuristic Green World Startup Splash Screen */}
+      <EcoSplashScreen />
     </div>
   );
 };

@@ -18,36 +18,55 @@
         background: #040D0A;
       }
       .eco-boot-splash {
+        min-height: 100vh;
         min-height: 100dvh;
         display: flex;
         flex-direction: column;
         align-items: center;
         justify-content: center;
-        gap: 12px;
-        background: radial-gradient(circle at top, rgba(16, 185, 129, 0.16), #040D0A 60%);
+        gap: 10px;
+        padding: 24px;
+        text-align: center;
+        background: radial-gradient(ellipse 90% 60% at 50% 34%, rgba(16, 185, 129, 0.28) 0%, rgba(4, 48, 28, 0.88) 46%, #02140B 100%);
         color: #f1f5f9;
       }
-      .eco-boot-badge {
-        width: 52px;
-        height: 52px;
-        border-radius: 16px;
-        background: linear-gradient(135deg, #10b981, #34d399);
+      .eco-boot-emblem {
+        width: 148px;
+        height: 148px;
+        border-radius: 9999px;
+        background: radial-gradient(circle at 38% 24%, #4AF58E 0%, #109B54 34%, #064E2E 68%, #021E12 100%);
+        border: 1px solid rgba(110, 231, 183, 0.35);
+        box-shadow: 0 0 38px rgba(34, 245, 130, 0.3), inset 0 -18px 36px rgba(1, 20, 11, 0.82);
         display: flex;
         align-items: center;
         justify-content: center;
-        font-weight: 800;
-        font-size: 22px;
-        color: #040D0A;
-        box-shadow: 0 10px 30px rgba(16, 185, 129, 0.28);
+        margin-bottom: 6px;
       }
-      .eco-boot-title {
-        font-size: 16px;
-        font-weight: 700;
-        letter-spacing: 0.04em;
+      .eco-boot-wordmark {
+        font-family: 'Outfit', system-ui, sans-serif;
+        font-size: 38px;
+        font-weight: 800;
+        letter-spacing: -0.02em;
+        line-height: 1;
+      }
+      .eco-boot-wordmark .eco { color: #f8fafc; }
+      .eco-boot-wordmark .hero {
+        background: linear-gradient(90deg, #B8FF3D, #22E564, #00F5A0);
+        -webkit-background-clip: text;
+        background-clip: text;
+        color: transparent;
       }
       .eco-boot-sub {
-        font-size: 12px;
-        color: #94a3b8;
+        font-size: 13px;
+        font-weight: 600;
+        color: rgba(236, 253, 245, 0.92);
+      }
+      .eco-boot-motto {
+        margin-top: 24px;
+        font-size: 11px;
+        font-weight: 800;
+        letter-spacing: 0.24em;
+        color: rgba(209, 250, 229, 0.85);
       }
     </style>
     <script src="https://telegram.org/js/telegram-web-app.js"></script>
@@ -168,10 +187,24 @@
   </head>
   <body class="bg-[#040D0A] text-slate-100 antialiased selection:bg-emerald-500/30 selection:text-emerald-200">
     <div id="root">
-      <div class="eco-boot-splash" aria-label="ECO HERO yuklanmoqda">
-        <div class="eco-boot-badge">E</div>
-        <div class="eco-boot-title">ECO HERO</div>
-        <div class="eco-boot-sub">O'zbekiston Ekologik Platformasi</div>
+      <div class="eco-boot-splash" aria-label="EcoHero platformasi yuklanmoqda">
+        <div class="eco-boot-emblem" aria-hidden="true">
+          <svg viewBox="0 0 160 150" width="128" height="120" fill="none">
+            <defs>
+              <linearGradient id="bootEcoE" x1="35" y1="30" x2="120" y2="125" gradientUnits="userSpaceOnUse">
+                <stop offset="0%" stop-color="#D4FF4F" />
+                <stop offset="50%" stop-color="#2EE86D" />
+                <stop offset="100%" stop-color="#047843" />
+              </linearGradient>
+            </defs>
+            <path d="M114 70C112 52 98 40 79 41C58 42 43 59 44 80C45 101 61 117 83 117C97 117 109 110 115 99L100 91C95 98 90 102 82 102C71 102 63 94 62 84H114C115 79 115 75 114 70ZM62 71C64 62 71 56 80 56C89 56 95 61 97 71H62Z" fill="url(#bootEcoE)" stroke="#D9FF8E" stroke-opacity="0.5" stroke-width="1.4" />
+            <path d="M128 24C110 25 97 35 96 52C96 55 98 57 101 57C116 56 127 44 128 24Z" fill="url(#bootEcoE)" stroke="#E5FFB0" stroke-width="1.3" />
+            <ellipse cx="80" cy="80" rx="68" ry="18" transform="rotate(-17 80 80)" stroke="#B8FF3D" stroke-opacity="0.7" stroke-width="2.2" />
+          </svg>
+        </div>
+        <div class="eco-boot-wordmark"><span class="eco">Eco</span><span class="hero">Hero</span></div>
+        <div class="eco-boot-sub">O‘zbekiston Ekologik Platformasi</div>
+        <div class="eco-boot-motto">YASHIL KELAJAK UCHUN</div>
       </div>
     </div>
     <script type="module" src="/src/main.tsx"></script>
