@@ -302,33 +302,6 @@
   animation: eco-progress-sheen 2.4s ease-in-out infinite;
 }
 
-@keyframes eco-splash-spin {
-  0% {
-    transform: rotate(0deg);
-  }
-  100% {
-    transform: rotate(360deg);
-  }
-}
-
-@keyframes eco-splash-spin-reverse {
-  0% {
-    transform: rotate(360deg);
-  }
-  100% {
-    transform: rotate(0deg);
-  }
-}
-
-@keyframes eco-splash-leaf-drift {
-  0%, 100% {
-    transform: translate3d(0, 0, 0) rotate(0deg);
-  }
-  50% {
-    transform: translate3d(6px, -10px, 0) rotate(6deg);
-  }
-}
-
 @keyframes eco-splash-aura {
   0%, 100% {
     opacity: 0.72;
@@ -340,10 +313,14 @@
   }
 }
 
-@keyframes eco-splash-enter {
+@keyframes eco-duo-pop {
   0% {
     opacity: 0;
-    transform: translate3d(0, 12px, 0) scale(0.96);
+    transform: translate3d(0, 18px, 0) scale(0.84);
+  }
+  65% {
+    opacity: 1;
+    transform: translate3d(0, -4px, 0) scale(1.03);
   }
   100% {
     opacity: 1;
@@ -351,28 +328,42 @@
   }
 }
 
-.eco-splash-spin {
-  animation: eco-splash-spin 1.45s linear infinite;
+@keyframes eco-duo-float {
+  0%, 100% {
+    transform: translate3d(0, 0, 0);
+  }
+  50% {
+    transform: translate3d(0, -7px, 0);
+  }
 }
 
-.eco-splash-spin-slow {
-  animation: eco-splash-spin 9s linear infinite;
-}
-
-.eco-splash-spin-reverse {
-  animation: eco-splash-spin-reverse 2.4s linear infinite;
-}
-
-.eco-splash-leaf {
-  animation: eco-splash-leaf-drift 5.2s ease-in-out infinite;
+@keyframes eco-duo-bar-fill {
+  0% {
+    transform: scaleX(0.12);
+  }
+  60% {
+    transform: scaleX(0.76);
+  }
+  100% {
+    transform: scaleX(1);
+  }
 }
 
 .eco-splash-aura {
   animation: eco-splash-aura 4s ease-in-out infinite;
 }
 
-.eco-splash-enter {
-  animation: eco-splash-enter 0.65s cubic-bezier(0.22, 1, 0.36, 1) both;
+.eco-duo-pop {
+  animation: eco-duo-pop 0.7s cubic-bezier(0.34, 1.56, 0.64, 1) both;
+}
+
+.eco-duo-float {
+  animation: eco-duo-float 4.6s ease-in-out infinite;
+}
+
+.eco-duo-bar-fill {
+  transform-origin: left center;
+  animation: eco-duo-bar-fill 1.15s cubic-bezier(0.22, 1, 0.36, 1) forwards;
 }
 
 @media (prefers-reduced-motion: reduce) {
@@ -382,12 +373,10 @@
   .eco-coin-pop,
   .eco-sunbeam,
   .eco-progress-sheen::after,
-  .eco-splash-spin,
-  .eco-splash-spin-slow,
-  .eco-splash-spin-reverse,
-  .eco-splash-leaf,
   .eco-splash-aura,
-  .eco-splash-enter,
+  .eco-duo-pop,
+  .eco-duo-float,
+  .eco-duo-bar-fill,
   .animate-ping,
   .animate-bounce {
     animation: none !important;
