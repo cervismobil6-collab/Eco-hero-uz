@@ -408,8 +408,8 @@ const AppContent: React.FC = () => {
         {renderActivePage()}
       </main>
 
-      {/* Footer (hidden on map and AI chat for full-screen experience) */}
-      {!isFullViewportTab && <Footer />}
+      {/* Footer (shown exclusively on Home page to avoid duplicating general platform info in Shop/Cabinet) */}
+      {activeTab === 'home' && <Footer />}
 
       {/* Floating Bottom Nav for Mobile & Telegram Mini App */}
       <MobileNav />
