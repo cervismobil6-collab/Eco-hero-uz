@@ -211,7 +211,7 @@
       "ru": {},
       "en": {}
     },
-    "updatedAt": "2026-12-03T15:02:37.822Z",
+    "updatedAt": "2026-12-04T10:12:17.346Z",
     "updatedByUid": "system",
     "updatedByName": "System"
   },
@@ -2595,6 +2595,9 @@
   },
   "registrationSessions": {},
   "dailyQuizClaims": {},
+  "dailyStreakClaims": {},
+  "monthlyWheelSpins": {},
+  "rewardIdempotency": {},
   "quizSessions": {},
   "quizDailyAttempts": {},
   "qrEcoScans": [],
@@ -2680,7 +2683,7 @@
   "telegramLoginTokens": {},
   "meta": {
     "version": 2,
-    "updatedAt": "2026-12-03T15:02:39.374Z",
+    "updatedAt": "2026-12-04T10:12:18.987Z",
     "purgedDemoDataV2": true,
     "botProfileLastSyncedAt": "2026-11-30T10:04:19.140Z",
     "botProfileLastResults": {
