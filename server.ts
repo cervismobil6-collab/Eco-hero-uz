@@ -75,6 +75,12 @@ import {
 } from './server-db';
 import { mergeSiteSettings, DEFAULT_SITE_SETTINGS } from './src/config/siteSettingsDefaults';
 import {
+  QUIZ_SECONDS_PER_QUESTION,
+  QUIZ_MAX_VIOLATIONS,
+  QUIZ_MAX_DAILY_ATTEMPTS,
+  QUIZ_SUSPICIOUS_FAST_MS,
+} from './src/config/quizConfig.ts';
+import {
   RETIRED_CATALOG_IDS,
   fetchAllCatalogFromFirestoreRest,
   upsertCatalogDocToFirestoreRest,
@@ -15573,7 +15579,7 @@ function stripQuizOptionMarker(opt: any): string {
 function shuffleQuizArray<T>(items: T[]): T[] {
   const copy = [...items];
   for (let i = copy.length - 1; i > 0; i -= 1) {
-    const j = Math.floor(Math.random() * (i + 1));
+    const j = crypto.randomInt(i + 1);
     [copy[i], copy[j]] = [copy[j], copy[i]];
   }
   return copy;
@@ -16162,10 +16168,8 @@ app.post('/api/missions/weekly/claim', requireAuth, (req: AuthenticatedRequest, 
   }
 });
 
-// Proctored Quiz Anti-Cheat Session Endpoints (One question at a time, server timer, option/question shuffle, speed check, daily limit)
-const QUIZ_TIME_LIMIT_SECONDS = 20;
-const QUIZ_SUSPICIOUS_FAST_MS = 2000;
-const QUIZ_MAX_DAILY_ATTEMPTS = 3;
+// Proctored Quiz Anti-Cheat Session Endpoints (One question at a time, server timer, option/question shuffle by ID, speed check, 3-violation auto-finish, daily limit)
+const QUIZ_TIME_LIMIT_SECONDS = QUIZ_SECONDS_PER_QUESTION;
 const QUIZ_PROCTOR_NOTICE_UZ =
   "Bu testni sunʼiy intellekt yordamida yechish taqiqlangan. Shubhali urinishlar uchun mukofot berilmaydi.";
 
@@ -16200,25 +16204,31 @@ app.post('/api/missions/:id/quiz/start', requireAuth, (req: AuthenticatedRequest
       });
     }
 
-    // Select random subset if question bank > 10, otherwise shuffle question order
+    // Randomize questions and options per user and per attempt; track correct option strictly by unique ID
     const shuffledPool = shuffleQuizArray(allQuestions);
     const maxQuestionsPerAttempt = Math.min(shuffledPool.length, 10);
     const chosenQuestions = (shuffledPool.length > 10 ? shuffledPool.slice(0, maxQuestionsPerAttempt) : shuffledPool).map(
       (q: any) => {
-        const indexedOptions: { text: string; isCorrect: boolean }[] = q.options.map((text: string, origIdx: number) => ({
-          text: stripQuizOptionMarker(text),
-          isCorrect: origIdx === Number(q.correctIndex),
-        }));
-        const shuffledOptions = shuffleQuizArray(indexedOptions) as { text: string; isCorrect: boolean }[];
+        const indexedOptions: { id: string; text: string; isCorrect: boolean }[] = q.options.map(
+          (text: string, origIdx: number) => ({
+            id: `opt_${crypto.randomBytes(5).toString('hex')}`,
+            text: stripQuizOptionMarker(text),
+            isCorrect: origIdx === Number(q.correctIndex),
+          })
+        );
+        const shuffledOptions = shuffleQuizArray(indexedOptions);
+        const correctOpt = shuffledOptions.find(o => o.isCorrect) || shuffledOptions[0];
         const shuffledCorrectIndex = Math.max(
           0,
-          shuffledOptions.findIndex((o: { text: string; isCorrect: boolean }) => o.isCorrect)
+          shuffledOptions.findIndex(o => o.id === correctOpt.id)
         );
         return {
           id: q.id,
           question: q.question,
           imageUrl: q.imageUrl || undefined,
-          options: shuffledOptions.map((o: { text: string; isCorrect: boolean }) => o.text),
+          optionItems: shuffledOptions.map(o => ({ id: o.id, text: o.text })),
+          options: shuffledOptions.map(o => o.text),
+          correctOptionId: correctOpt.id,
           shuffledCorrectIndex,
           explanation: q.explanation || '',
         };
@@ -16273,6 +16283,7 @@ app.post('/api/missions/:id/quiz/start', requireAuth, (req: AuthenticatedRequest
       totalQuestions: chosenQuestions.length,
       currentIndex: 0,
       timeLimitSeconds: QUIZ_TIME_LIMIT_SECONDS,
+      maxViolations: QUIZ_MAX_VIOLATIONS,
       questionStartedAt: nowIso,
       attemptsUsedToday: nextAttemptsUsed,
       maxAttemptsPerDay: QUIZ_MAX_DAILY_ATTEMPTS,
@@ -16282,6 +16293,7 @@ app.post('/api/missions/:id/quiz/start', requireAuth, (req: AuthenticatedRequest
         id: firstQ.id,
         question: firstQ.question,
         options: firstQ.options,
+        optionItems: firstQ.optionItems,
         ...(firstQ.imageUrl ? { imageUrl: firstQ.imageUrl } : {}),
       },
     });
@@ -16294,6 +16306,7 @@ app.post('/api/missions/:id/quiz/violation', requireAuth, (req: AuthenticatedReq
   try {
     const caller = req.authUser;
     const { sessionId, reason } = req.body || {};
+    const mission = (centralDb.ecoMissions || []).find((m: any) => m.id === req.params.id);
     const session = centralDb.quizSessions?.[String(sessionId || '')];
     if (!session || session.userId !== caller.uid || session.missionId !== req.params.id) {
       return res.status(404).json({ error: 'Test sessiyasi topilmadi' });
@@ -16302,45 +16315,114 @@ app.post('/api/missions/:id/quiz/violation', requireAuth, (req: AuthenticatedReq
       return res.json({
         success: true,
         cancelled: Boolean(session.cancelled),
+        finished: Boolean(session.finished),
+        autoFinished: Boolean(session.autoFinishedByViolation),
         warningCount: Number(session.tabViolations || 0),
+        maxViolations: QUIZ_MAX_VIOLATIONS,
         message: session.cancelReason || 'Test yakunlangan.',
       });
     }
 
     session.tabViolations = Number(session.tabViolations || 0) + 1;
     const count = session.tabViolations;
-    if (count >= 2) {
-      session.cancelled = true;
+    if (count >= QUIZ_MAX_VIOLATIONS) {
+      const nowIso = new Date().toISOString();
+      session.autoFinishedByViolation = true;
       session.finished = true;
+      session.finishedAt = nowIso;
       session.isSuspicious = true;
-      session.cancelReason =
-        "Test paytida ilova yoki oyna ikki marta almashtirilgani sababli urinish bekor qilindi.";
+
+      // Mark any remaining unanswered questions as unanswered (incorrect)
+      const answeredIds = new Set((session.answers || []).map((a: any) => a.questionId));
+      for (const qObj of session.questions || []) {
+        if (!answeredIds.has(qObj.id)) {
+          session.answers.push({
+            questionId: qObj.id,
+            question: qObj.question,
+            selectedIndex: -1,
+            selectedOptionId: null,
+            correctIndex: Number(qObj.shuffledCorrectIndex),
+            correctOptionId: qObj.correctOptionId,
+            isCorrect: false,
+            timedOut: false,
+            suspiciousFast: false,
+            elapsedMs: 0,
+            explanation: qObj.explanation || '',
+          });
+        }
+      }
+
+      const totalCount = (session.questions || []).length;
+      const correctCount = (session.answers || []).filter((a: any) => a.isCorrect).length;
+      const scorePercent = totalCount > 0 ? Math.round((correctCount / totalCount) * 100) : 0;
+      const passingPercent = Math.max(10, Math.min(100, Number(mission?.passingPercent) || 70));
+      const passed = false; // Disqualified from passing/rewards due to 3 proctoring violations
+
+      const userCompleted = Array.isArray(centralDb.missionCompletions?.[caller.uid])
+        ? centralDb.missionCompletions[caller.uid]
+        : [];
+      const alreadyRewarded = Boolean(mission?.id && userCompleted.includes(mission.id));
+
+      const autoFinishReason = `${QUIZ_MAX_VIOLATIONS} marta test oynasidan chiqilgani sababli test avtomatik yakunlandi (${scorePercent}%).`;
+      session.cancelReason = autoFinishReason;
+
       addAuditLog({
         actorUid: caller.uid,
         actorName: caller.fullName,
         actorRole: caller.role,
-        action: 'quiz_attempt_cancelled_tab_switch',
+        action: 'quiz_attempt_auto_finished_violations',
         targetCollection: 'eco_missions',
         targetId: req.params.id,
-        details: { sessionId, reason: reason || 'visibilitychange', tabViolations: count },
+        details: { sessionId, reason: reason || 'visibilitychange', tabViolations: count, scorePercent },
       });
       saveCentralDb();
+
       return res.json({
         success: true,
-        cancelled: true,
+        cancelled: false,
+        finished: true,
+        autoFinished: true,
         warningCount: count,
+        maxViolations: QUIZ_MAX_VIOLATIONS,
+        passed,
+        scorePercent,
+        correctCount,
+        totalCount,
+        passingPercent,
+        awardedCoins: 0,
+        awardedXp: 0,
+        isSuspicious: true,
+        suspiciousReason: autoFinishReason,
+        alreadyRewarded,
         noticeUz: QUIZ_PROCTOR_NOTICE_UZ,
-        message: session.cancelReason,
+        results: (session.answers || []).map((a: any) => ({
+          questionId: a.questionId,
+          question: a.question,
+          selectedIndex: a.selectedIndex,
+          selectedOptionId: a.selectedOptionId ?? null,
+          correctIndex: a.correctIndex,
+          correctOptionId: a.correctOptionId,
+          isCorrect: a.isCorrect,
+          timedOut: a.timedOut,
+          explanation: a.explanation,
+        })),
+        message: autoFinishReason,
       });
     }
 
     saveCentralDb();
+    const remainingWarnings = QUIZ_MAX_VIOLATIONS - count;
     return res.json({
       success: true,
       cancelled: false,
+      finished: false,
+      autoFinished: false,
       warningCount: count,
+      maxViolations: QUIZ_MAX_VIOLATIONS,
       message:
-        "Diqqat! Test paytida boshqa oynaga o‘tish taqiqlangan. Yana bir marta takrorlansa urinish avtomatik bekor qilinadi!",
+        count === 1
+          ? `Diqqat! Test paytida boshqa oyna yoki ilovaga o‘tish taqiqlangan (1/${QUIZ_MAX_VIOLATIONS} qoidabuzarlik). ${QUIZ_MAX_VIOLATIONS} martada test avtomatik yakunlanadi!`
+          : `Ogohlantirish! Yana ${remainingWarnings} marta ilovadan chiqilsa test avtomatik yakunlanadi (${count}/${QUIZ_MAX_VIOLATIONS}).`,
     });
   } catch (err: any) {
     return res.status(500).json({ error: err?.message || 'Xatolik' });
@@ -16355,7 +16437,7 @@ app.post('/api/missions/:id/quiz/answer', requireAuth, (req: AuthenticatedReques
       return res.status(404).json({ error: 'Test topilmadi yoki faol emas' });
     }
 
-    const { sessionId, questionIndex, selectedIndex, timedOut } = req.body || {};
+    const { sessionId, questionIndex, selectedIndex, selectedOptionId, timedOut } = req.body || {};
     const session = centralDb.quizSessions?.[String(sessionId || '')];
     if (!session || session.userId !== caller.uid || session.missionId !== mission.id) {
       return res.status(404).json({ error: 'Faol test sessiyasi topilmadi' });
@@ -16380,9 +16462,30 @@ app.post('/api/missions/:id/quiz/answer', requireAuth, (req: AuthenticatedReques
     const nowMs = Date.now();
     const elapsedMs = Math.max(0, nowMs - Number(session.questionStartedAtMs || nowMs));
     const isTimedOut = Boolean(timedOut) || elapsedMs > (QUIZ_TIME_LIMIT_SECONDS * 1000 + 1500);
-    const parsedSelected = selectedIndex === null || selectedIndex === undefined ? -1 : Number(selectedIndex);
-    const isValidSelection =
-      !isTimedOut && !Number.isNaN(parsedSelected) && parsedSelected >= 0 && parsedSelected < qObj.options.length;
+
+    const optionItems: { id: string; text: string }[] = Array.isArray(qObj.optionItems)
+      ? qObj.optionItems
+      : (qObj.options || []).map((t: string, i: number) => ({ id: String(i), text: t }));
+
+    // Resolve choice by option ID first (position-independent grading)
+    let resolvedOptionId: string | null = null;
+    let resolvedIndex = -1;
+
+    if (!isTimedOut && typeof selectedOptionId === 'string' && selectedOptionId.trim()) {
+      const idxById = optionItems.findIndex(o => o.id === selectedOptionId.trim());
+      if (idxById >= 0) {
+        resolvedOptionId = optionItems[idxById].id;
+        resolvedIndex = idxById;
+      }
+    } else if (!isTimedOut && selectedIndex !== null && selectedIndex !== undefined) {
+      const parsedSelected = Number(selectedIndex);
+      if (!Number.isNaN(parsedSelected) && parsedSelected >= 0 && parsedSelected < optionItems.length) {
+        resolvedOptionId = optionItems[parsedSelected].id;
+        resolvedIndex = parsedSelected;
+      }
+    }
+
+    const isValidSelection = !isTimedOut && Boolean(resolvedOptionId);
     const isSuspiciousFast = !isTimedOut && isValidSelection && elapsedMs < QUIZ_SUSPICIOUS_FAST_MS;
 
     if (isSuspiciousFast) {
@@ -16390,13 +16493,18 @@ app.post('/api/missions/:id/quiz/answer', requireAuth, (req: AuthenticatedReques
       session.isSuspicious = true;
     }
 
-    const isCorrect = !isTimedOut && isValidSelection && parsedSelected === Number(qObj.shuffledCorrectIndex);
+    const expectedCorrectId =
+      qObj.correctOptionId || optionItems[Number(qObj.shuffledCorrectIndex)]?.id || '';
+    const isCorrect =
+      !isTimedOut && isValidSelection && Boolean(expectedCorrectId) && resolvedOptionId === expectedCorrectId;
 
     session.answers.push({
       questionId: qObj.id,
       question: qObj.question,
-      selectedIndex: isValidSelection ? parsedSelected : -1,
+      selectedIndex: isValidSelection ? resolvedIndex : -1,
+      selectedOptionId: isValidSelection ? resolvedOptionId : null,
       correctIndex: Number(qObj.shuffledCorrectIndex),
+      correctOptionId: expectedCorrectId,
       isCorrect,
       timedOut: isTimedOut,
       suspiciousFast: isSuspiciousFast,
@@ -16416,6 +16524,7 @@ app.post('/api/missions/:id/quiz/answer', requireAuth, (req: AuthenticatedReques
         currentIndex: session.currentIndex,
         totalQuestions: session.questions.length,
         timeLimitSeconds: QUIZ_TIME_LIMIT_SECONDS,
+        maxViolations: QUIZ_MAX_VIOLATIONS,
         questionStartedAt: new Date(nowMs).toISOString(),
         lastQuestionTimedOut: isTimedOut,
         lastQuestionSuspiciousFast: isSuspiciousFast,
@@ -16423,6 +16532,7 @@ app.post('/api/missions/:id/quiz/answer', requireAuth, (req: AuthenticatedReques
           id: nextQ.id,
           question: nextQ.question,
           options: nextQ.options,
+          optionItems: nextQ.optionItems,
           ...(nextQ.imageUrl ? { imageUrl: nextQ.imageUrl } : {}),
         },
       });

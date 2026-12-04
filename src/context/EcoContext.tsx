@@ -794,19 +794,18 @@ interface EcoContextType {
   startQuizSession: (missionId: string) => Promise<ProctoredQuizStartResponse>;
   submitQuizAnswer: (
     missionId: string,
-    payload: { sessionId: string; questionIndex: number; selectedIndex: number | null; timedOut?: boolean }
+    payload: {
+      sessionId: string;
+      questionIndex: number;
+      selectedIndex?: number | null;
+      selectedOptionId?: string | null;
+      timedOut?: boolean;
+    }
   ) => Promise<ProctoredQuizAnswerResponse>;
   reportQuizViolation: (
     missionId: string,
     payload: { sessionId: string; reason?: string }
-  ) => Promise<{
-    success: boolean;
-    cancelled?: boolean;
-    warningCount?: number;
-    message?: string;
-    noticeUz?: string;
-    error?: string;
-  }>;
+  ) => Promise<ProctoredQuizAnswerResponse & { cancelled?: boolean; warningCount?: number; maxViolations?: number }>;
   submitMission: (
     id: string,
     payload: {
@@ -5418,10 +5417,21 @@ export const EcoProvider: React.FC<{ children: React.ReactNode }> = ({ children 
         if (!res.ok || !data.success) {
           return { success: false, error: data.error || 'Xatolik' };
         }
+        if (data.finished) {
+          await syncBootstrap();
+          showNotification(
+            data.message || '3 marta qoidabuzarlik aniqlandi — test avtomatik yakunlandi.',
+            'warning'
+          );
+        }
         return {
+          ...(data as ProctoredQuizAnswerResponse),
           success: true,
           cancelled: Boolean(data.cancelled),
+          finished: Boolean(data.finished),
+          autoFinished: Boolean(data.autoFinished),
           warningCount: Number(data.warningCount || 0),
+          maxViolations: Number(data.maxViolations || 3),
           message: data.message,
           noticeUz: data.noticeUz,
         };
@@ -5429,7 +5439,7 @@ export const EcoProvider: React.FC<{ children: React.ReactNode }> = ({ children 
         return { success: false, error: err?.message || 'Tarmoq xatoligi' };
       }
     },
-    [apiFetch]
+    [apiFetch, showNotification, syncBootstrap]
   );
 
   const submitMission: EcoContextType['submitMission'] = useCallback(

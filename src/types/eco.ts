@@ -1157,10 +1157,16 @@ export interface QuizQuestionItem {
   imageUrl?: string;
 }
 
+export interface ProctoredQuizOptionView {
+  id: string;
+  text: string;
+}
+
 export interface ProctoredQuizQuestionView {
   id: string;
   question: string;
   options: string[];
+  optionItems?: ProctoredQuizOptionView[];
   imageUrl?: string;
 }
 
@@ -1170,6 +1176,7 @@ export interface ProctoredQuizStartResponse {
   totalQuestions?: number;
   currentIndex?: number;
   timeLimitSeconds?: number;
+  maxViolations?: number;
   questionStartedAt?: string;
   attemptsUsedToday?: number;
   maxAttemptsPerDay?: number;
@@ -1183,6 +1190,9 @@ export interface ProctoredQuizStartResponse {
 export interface ProctoredQuizAnswerResponse {
   success: boolean;
   finished?: boolean;
+  autoFinished?: boolean;
+  warningCount?: number;
+  maxViolations?: number;
   currentIndex?: number;
   totalQuestions?: number;
   timeLimitSeconds?: number;
@@ -1206,7 +1216,9 @@ export interface ProctoredQuizAnswerResponse {
     questionId: string;
     question: string;
     selectedIndex: number;
+    selectedOptionId?: string | null;
     correctIndex: number;
+    correctOptionId?: string;
     isCorrect: boolean;
     timedOut?: boolean;
     explanation?: string;
