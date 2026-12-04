@@ -99,7 +99,7 @@ import {
   buildUserStreakAndWheelSummary,
   processServerDailyStreakClaim,
   processServerMonthlyWheelSpin,
-} from './server-rewards';
+} from './server-rewards.ts';
 import {
   attachAuthUser,
   requireAuth,

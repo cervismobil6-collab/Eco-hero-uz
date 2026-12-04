@@ -11,14 +11,14 @@ import {
   MonthlyWheelSpinRecord,
   MonthlyWheelStatus,
   UserStreakState,
-} from './src/utils/streak';
+} from './src/utils/streak.ts';
 import {
   addAuditLog,
   centralDb,
   recordTransaction,
   saveCentralDb,
   syncUserStatsConsistency,
-} from './server-db';
+} from './server-db.ts';
 
 // Per-user async mutex to serialize concurrent reward requests (double-clicks / flaky reconnects)
 const userRewardLocks = new Map<string, Promise<unknown>>();

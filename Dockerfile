@@ -38,6 +38,7 @@ COPY --from=builder /app/server-db.ts ./
 COPY --from=builder /app/server-ads.ts ./
 COPY --from=builder /app/server-security.ts ./
 COPY --from=builder /app/server-firestore.ts ./
+COPY --from=builder /app/server-rewards.ts ./
 COPY --from=builder /app/tsconfig.json ./
 COPY --from=builder /app/firebase-applet-config.json ./
 RUN mkdir -p /app/public/uploads
