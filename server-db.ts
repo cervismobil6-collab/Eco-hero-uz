@@ -185,6 +185,9 @@ export interface UnifiedDatabase {
   };
   registrationSessions: Record<string, any>;
   dailyQuizClaims: Record<string, string>; // key: uid -> YYYY-MM-DD
+  dailyStreakClaims?: Record<string, string>; // key: uid -> YYYY-MM-DD (Asia/Tashkent)
+  monthlyWheelSpins?: Record<string, Record<string, any>>; // key: uid -> YYYY-MM -> spinRecord
+  rewardIdempotency?: Record<string, { type: 'streak' | 'wheel'; uid: string; dateOrMonthKey: string; response: any; createdAt: string }>;
   quizSessions?: Record<string, any>;
   quizDailyAttempts?: Record<string, Record<string, number>>;
   qrEcoScans: any[];
@@ -1411,6 +1414,9 @@ function createDefaultDatabase(): UnifiedDatabase {
     weeklyChallenge: createDefaultWeeklyChallenge(),
     registrationSessions: {},
     dailyQuizClaims: {},
+    dailyStreakClaims: {},
+    monthlyWheelSpins: {},
+    rewardIdempotency: {},
     quizSessions: {},
     quizDailyAttempts: {},
     qrEcoScans: [],
@@ -1957,6 +1963,18 @@ function loadUnifiedDatabase(): { db: UnifiedDatabase; needsSave: boolean } {
         weeklyChallenge: parsedWeekly,
         registrationSessions: parsed.registrationSessions || {},
         dailyQuizClaims: parsed.dailyQuizClaims || {},
+        dailyStreakClaims:
+          parsed.dailyStreakClaims && typeof parsed.dailyStreakClaims === 'object'
+            ? parsed.dailyStreakClaims
+            : {},
+        monthlyWheelSpins:
+          parsed.monthlyWheelSpins && typeof parsed.monthlyWheelSpins === 'object'
+            ? parsed.monthlyWheelSpins
+            : {},
+        rewardIdempotency:
+          parsed.rewardIdempotency && typeof parsed.rewardIdempotency === 'object'
+            ? parsed.rewardIdempotency
+            : {},
         quizSessions:
           parsed.quizSessions && typeof parsed.quizSessions === 'object' ? parsed.quizSessions : {},
         quizDailyAttempts:
@@ -3082,6 +3100,8 @@ export function exportCompactBackupSnapshot() {
       schoolDuels: centralDb.schoolDuels || [],
       qrEcoScans: centralDb.qrEcoScans || [],
       dailyQuizClaims: centralDb.dailyQuizClaims || {},
+      dailyStreakClaims: centralDb.dailyStreakClaims || {},
+      monthlyWheelSpins: centralDb.monthlyWheelSpins || {},
       missionSubmissions: centralDb.missionSubmissions || [],
       missionCompletions: centralDb.missionCompletions || {},
       dailyMissions: centralDb.dailyMissions || [],
@@ -3138,6 +3158,8 @@ export function mergeDatabaseSnapshotNonDestructive(rawSnapshot: any): {
       userAdStates: rawSnapshot.userAdStates,
       uidAliases: rawSnapshot.uidAliases,
       dailyQuizClaims: rawSnapshot.dailyQuizClaims,
+      dailyStreakClaims: rawSnapshot.dailyStreakClaims,
+      monthlyWheelSpins: rawSnapshot.monthlyWheelSpins,
       missionCompletions: rawSnapshot.missionCompletions,
     },
   };
@@ -3231,7 +3253,8 @@ export function mergeDatabaseSnapshotNonDestructive(rawSnapshot: any): {
             reportsCount: Math.max(Number(existing.reportsCount || 0), Number(remoteUser.reportsCount || 0)),
             cleanupsCount: Math.max(Number(existing.cleanupsCount || 0), Number(remoteUser.cleanupsCount || 0)),
             treesPlanted: Math.max(Number(existing.treesPlanted || 0), Number(remoteUser.treesPlanted || 0)),
-            streakDays: Math.max(Number(existing.streakDays || 1), Number(remoteUser.streakDays || 1)),
+            streakDays: Math.max(Number(existing.streakDays || 0), Number(remoteUser.streakDays || 0)),
+            bestStreakDays: Math.max(Number(existing.bestStreakDays || 0), Number(remoteUser.bestStreakDays || 0)),
             isOnboarded: Boolean(existing.isOnboarded || remoteUser.isOnboarded),
             welcomeBonusClaimed: Boolean(existing.welcomeBonusClaimed || remoteUser.welcomeBonusClaimed),
             ...(shouldPreferRemoteSchool
@@ -3321,6 +3344,17 @@ export function mergeDatabaseSnapshotNonDestructive(rawSnapshot: any): {
     if (extra.dailyQuizClaims && typeof extra.dailyQuizClaims === 'object') {
       centralDb.dailyQuizClaims = { ...extra.dailyQuizClaims, ...(centralDb.dailyQuizClaims || {}) };
     }
+    if (extra.dailyStreakClaims && typeof extra.dailyStreakClaims === 'object') {
+      centralDb.dailyStreakClaims = { ...extra.dailyStreakClaims, ...(centralDb.dailyStreakClaims || {}) };
+    }
+    if (extra.monthlyWheelSpins && typeof extra.monthlyWheelSpins === 'object') {
+      if (!centralDb.monthlyWheelSpins) centralDb.monthlyWheelSpins = {};
+      for (const [uid, spins] of Object.entries(extra.monthlyWheelSpins) as [string, any][]) {
+        if (uid && spins && typeof spins === 'object') {
+          centralDb.monthlyWheelSpins[uid] = { ...spins, ...(centralDb.monthlyWheelSpins[uid] || {}) };
+        }
+      }
+    }
     if (extra.missionCompletions && typeof extra.missionCompletions === 'object') {
       for (const [uid, arr] of Object.entries(extra.missionCompletions) as [string, any][]) {
         if (!Array.isArray(arr)) continue;
@@ -3389,7 +3423,10 @@ export function syncUserStatsConsistency(u: any): any {
   const reportsCount = Math.max(Number(u.reportsCount || 0), Number(u.activityStats?.reportsCount || 0));
   const cleanupsCount = Math.max(Number(u.cleanupsCount || 0), Number(u.activityStats?.cleanupsCount || 0));
   const treesPlanted = Math.max(Number(u.treesPlanted || 0), Number(u.activityStats?.treesPlanted || 0));
-  const streakDays = Math.max(1, Number(u.streakDays ?? u.activityStats?.streakDays ?? 1));
+  const streakDays = Math.max(0, Number(u.streakDays ?? u.activityStats?.streakDays ?? 0));
+  const bestStreakDays = Math.max(streakDays, Number(u.bestStreakDays || 0));
+  const previousStreakDays = Math.max(0, Number(u.previousStreakDays || 0));
+  const totalStreakClaims = Math.max(0, Number(u.totalStreakClaims || 0));
   const computedXp = Math.max(Number(u.ecoXP || 0), totalEarned * 4);
   const computedLevel = calculateLevelFromXp(computedXp);
 
@@ -3398,6 +3435,9 @@ export function syncUserStatsConsistency(u: any): any {
   u.cleanupsCount = cleanupsCount;
   u.treesPlanted = treesPlanted;
   u.streakDays = streakDays;
+  u.bestStreakDays = bestStreakDays;
+  u.previousStreakDays = previousStreakDays;
+  u.totalStreakClaims = totalStreakClaims;
   u.ecoXP = computedXp;
   u.level = computedLevel;
   u.activityStats = {
@@ -4038,7 +4078,14 @@ export function mergeUserAccounts(
       treesPlanted: Number(primary.treesPlanted || 0) + Number(secondary.treesPlanted || 0),
       referralCount: Number(primary.referralCount || 0) + Number(secondary.referralCount || 0),
       referralEarnings: Number(primary.referralEarnings || 0) + Number(secondary.referralEarnings || 0),
-      streakDays: Math.max(Number(primary.streakDays || 1), Number(secondary.streakDays || 1)),
+      streakDays: Math.max(Number(primary.streakDays || 0), Number(secondary.streakDays || 0)),
+      bestStreakDays: Math.max(Number(primary.bestStreakDays || 0), Number(secondary.bestStreakDays || 0)),
+      previousStreakDays: Math.max(Number(primary.previousStreakDays || 0), Number(secondary.previousStreakDays || 0)),
+      totalStreakClaims: Number(primary.totalStreakClaims || 0) + Number(secondary.totalStreakClaims || 0),
+      monthlyWheelSpins: {
+        ...(secondary.monthlyWheelSpins || {}),
+        ...(primary.monthlyWheelSpins || {}),
+      },
       ...(latestStreakDate ? { lastStreakClaimDate: latestStreakDate } : {}),
       linkedUids: Array.from(linkedSet),
       lastUpdated: new Date().toISOString(),
@@ -4100,6 +4147,22 @@ export function mergeUserAccounts(
       centralDb.dailyQuizClaims[primaryUid] = centralDb.dailyQuizClaims[secondaryUid];
     }
     delete centralDb.dailyQuizClaims[secondaryUid];
+  }
+  if (centralDb.dailyStreakClaims && centralDb.dailyStreakClaims[secondaryUid]) {
+    if (
+      !centralDb.dailyStreakClaims[primaryUid] ||
+      centralDb.dailyStreakClaims[secondaryUid] > centralDb.dailyStreakClaims[primaryUid]
+    ) {
+      centralDb.dailyStreakClaims[primaryUid] = centralDb.dailyStreakClaims[secondaryUid];
+    }
+    delete centralDb.dailyStreakClaims[secondaryUid];
+  }
+  if (centralDb.monthlyWheelSpins && centralDb.monthlyWheelSpins[secondaryUid]) {
+    centralDb.monthlyWheelSpins[primaryUid] = {
+      ...(centralDb.monthlyWheelSpins[secondaryUid] || {}),
+      ...(centralDb.monthlyWheelSpins[primaryUid] || {}),
+    };
+    delete centralDb.monthlyWheelSpins[secondaryUid];
   }
   for (const adClaim of centralDb.adRewardClaims || []) {
     if (adClaim.userId === secondaryUid) adClaim.userId = primaryUid;
@@ -4226,6 +4289,7 @@ export function mergeUserAccounts(
 }
 
 export function recordTransaction(tx: {
+  id?: string;
   userId: string;
   amount: number;
   type: 'earn' | 'spend' | 'bonus' | 'adjustment';
@@ -4236,8 +4300,14 @@ export function recordTransaction(tx: {
   reportId?: string;
   rewardStage?: string;
 }) {
+  if (tx.id) {
+    const existing = centralDb.transactions.find((item: any) => item?.id === tx.id);
+    if (existing) {
+      return existing;
+    }
+  }
   const record = {
-    id: `tx_${Date.now()}_${Math.random().toString(36).slice(2, 6)}`,
+    id: tx.id || `tx_${Date.now()}_${Math.random().toString(36).slice(2, 6)}`,
     userId: tx.userId,
     amount: tx.amount,
     type: tx.type,

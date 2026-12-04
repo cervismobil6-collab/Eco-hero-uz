@@ -13,7 +13,11 @@ import compression from 'compression';
 import helmet from 'helmet';
 import rateLimit from 'express-rate-limit';
 import QRCode from 'qrcode';
-import { computeUserStreakState, getUzbekistanDateKey } from './src/utils/streak';
+import {
+  getUzbekistanDateKey,
+  MONTHLY_WHEEL_LOCKED_JACKPOT,
+  MONTHLY_WHEEL_SEGMENTS,
+} from './src/utils/streak';
 import { calculateLevelFromXp } from './src/utils/level';
 import {
   isGenericEcoHerouzChannelUrl,
@@ -91,6 +95,11 @@ import {
   sanitizePublicUserAdState,
   extractAdTelegramChannel,
 } from './server-ads';
+import {
+  buildUserStreakAndWheelSummary,
+  processServerDailyStreakClaim,
+  processServerMonthlyWheelSpin,
+} from './server-rewards';
 import {
   attachAuthUser,
   requireAuth,
@@ -1002,6 +1011,9 @@ app.get('/api/bootstrap', (req: AuthenticatedRequest, res) => {
       : (centralDb.dailyMissionSubmissions || []).filter((s: any) => s.userId === caller.uid);
     const callerCompletedDailyMissions = caller ? centralDb.dailyMissionCompletions?.[caller.uid] || [] : [];
 
+    const serverDateKey = getUzbekistanDateKey();
+    const rewardSummary = buildUserStreakAndWheelSummary(caller, serverDateKey);
+
     res.json({
       success: true,
       user: sanitizeSelfUser(caller),
@@ -1052,7 +1064,9 @@ app.get('/api/bootstrap', (req: AuthenticatedRequest, res) => {
         }),
       monthlyAwards: centralDb.monthlyAwards || [],
       serverNow: new Date().toISOString(),
-      serverDateKey: getUzbekistanDateKey(),
+      serverDateKey,
+      streakState: rewardSummary.streakState,
+      monthlyWheel: rewardSummary.monthlyWheel,
       liveMetrics: computeLiveMetrics(),
       ecoMissions: visibleMissions,
       missionSubmissions: visibleMissionSubmissions,
@@ -4975,108 +4989,109 @@ app.post('/api/quiz/claim', requireAuth, (req: AuthenticatedRequest, res) => {
   }
 });
 
-// Server-Authoritative Progressive Daily Eco-Streak Status & Claim (Asia/Tashkent)
+// Server-Authoritative Progressive Daily Eco-Streak & Monthly Wheel 2.0 (Asia/Tashkent)
 app.get('/api/streak/status', (req: AuthenticatedRequest, res) => {
   const caller = req.authUser || null;
   const serverDateKey = getUzbekistanDateKey();
-  const state = computeUserStreakState(
-    {
-      lastStreakClaimDate: caller?.lastStreakClaimDate || null,
-      storedStreakDays: caller?.streakDays ?? caller?.activityStats?.streakDays ?? 0,
-    },
-    serverDateKey
-  );
+  const summary = buildUserStreakAndWheelSummary(caller, serverDateKey);
   res.json({
     success: true,
+    serverNow: new Date().toISOString(),
     serverDateKey,
-    streakState: state,
+    streakState: summary.streakState,
+    monthlyWheel: summary.monthlyWheel,
+    wheelConfig: summary.wheelConfig,
+    ...(caller ? { user: sanitizeSelfUser(caller) } : {}),
   });
 });
 
-app.post('/api/streak/claim', requireAuth, (req: AuthenticatedRequest, res) => {
+app.post('/api/streak/claim', requireAuth, async (req: AuthenticatedRequest, res) => {
   try {
     const caller = req.authUser;
-    const todayKey = getUzbekistanDateKey();
-    const state = computeUserStreakState(
-      {
-        lastStreakClaimDate: caller.lastStreakClaimDate,
-        storedStreakDays: caller.streakDays ?? caller.activityStats?.streakDays ?? 0,
-      },
-      todayKey
-    );
+    const idempotencyKey = String(
+      req.headers['x-idempotency-key'] || req.body?.idempotencyKey || ''
+    ).trim();
 
-    if (state.claimedToday) {
-      return res.json({
-        success: false,
-        alreadyClaimed: true,
-        message: 'Bugungi kunlik Eko-Streak mukofoti allaqachon olingan',
-        streakDays: state.currentStreakDays,
-        lastStreakClaimDate: caller.lastStreakClaimDate,
-        nextTomorrowReward: state.nextTomorrowReward,
-        user: sanitizeSelfUser(caller),
-      });
+    const result = await processServerDailyStreakClaim({
+      user: caller,
+      idempotencyKey: idempotencyKey || null,
+    });
+
+    if (result.success && !result.idempotentReplay) {
+      broadcastRealtimeEvent('db:updated', { scope: 'users' });
     }
 
-    const newStreakDays = state.claimDayNumber;
-    const rewardCoins = state.todayReward;
-
-    caller.ecoCoins = (caller.ecoCoins || 0) + rewardCoins;
-    caller.totalCoinsEarned = (caller.totalCoinsEarned || 0) + rewardCoins;
-    caller.streakDays = newStreakDays;
-    caller.lastStreakClaimDate = todayKey;
-    caller.activityStats = {
-      ...(caller.activityStats || {
-        reportsCount: caller.reportsCount || 0,
-        cleanupsCount: caller.cleanupsCount || 0,
-        treesPlanted: caller.treesPlanted || 0,
-        streakDays: newStreakDays,
-        totalCoinsEarned: 0,
-      }),
-      streakDays: newStreakDays,
-      totalCoinsEarned: (caller.activityStats?.totalCoinsEarned || 0) + rewardCoins,
-    };
-
-    recordTransaction({
-      userId: caller.uid,
-      amount: rewardCoins,
-      type: 'bonus',
-      status: 'approved',
-      reason: state.wasResetDueToInactivity
-        ? `1-kunlik Eko-Streak (tanaffusdan keyin qayta boshlandi, +${rewardCoins} EcoCoin)`
-        : `${newStreakDays}-kunlik uzluksiz Eko-Streak mukofoti (+${rewardCoins} EcoCoin)`,
-    });
-
-    addAuditLog({
-      actorUid: caller.uid,
-      actorName: caller.fullName,
-      actorRole: caller.role,
-      action: 'daily_streak_claimed',
-      targetCollection: 'users',
-      targetId: caller.uid,
-      details: {
-        streakDays: newStreakDays,
-        rewardCoins,
-        dateKey: todayKey,
-        wasResetDueToInactivity: state.wasResetDueToInactivity,
-      },
-    });
-
-    syncUserStatsConsistency(caller);
-    saveCentralDb();
-    broadcastRealtimeEvent('db:updated', { scope: 'users' });
-
-    res.json({
-      success: true,
-      rewardCoins,
-      streakDays: newStreakDays,
-      lastStreakClaimDate: todayKey,
-      wasResetDueToInactivity: state.wasResetDueToInactivity,
-      nextTomorrowReward: state.nextTomorrowReward,
-      ecoCoins: caller.ecoCoins,
+    return res.status(result.statusCode).json({
+      success: result.success,
+      alreadyClaimed: Boolean(result.alreadyClaimed),
+      idempotentReplay: Boolean(result.idempotentReplay),
+      message: result.message,
+      error: result.error,
+      transactionId: result.transactionId,
+      rewardCoins: result.rewardCoins,
+      streakDays: result.streakDays,
+      lastStreakClaimDate: result.lastStreakClaimDate,
+      wasResetDueToInactivity: result.wasResetDueToInactivity,
+      nextTomorrowReward: result.nextTomorrowReward,
+      ecoCoins: result.ecoCoins,
+      streakState: result.streakState,
+      monthlyWheel: result.monthlyWheel,
       user: sanitizeSelfUser(caller),
     });
   } catch (err: any) {
-    res.status(500).json({ error: err.message });
+    res.status(500).json({ error: err?.message || 'Kunlik mukofotni berishda xatolik' });
+  }
+});
+
+app.get('/api/wheel/status', (req: AuthenticatedRequest, res) => {
+  const caller = req.authUser || null;
+  const serverDateKey = getUzbekistanDateKey();
+  const summary = buildUserStreakAndWheelSummary(caller, serverDateKey);
+  res.json({
+    success: true,
+    serverNow: new Date().toISOString(),
+    serverDateKey,
+    monthlyWheel: summary.monthlyWheel,
+    wheelConfig: {
+      segments: MONTHLY_WHEEL_SEGMENTS,
+      lockedJackpotAmount: MONTHLY_WHEEL_LOCKED_JACKPOT,
+    },
+  });
+});
+
+app.post('/api/wheel/spin', requireAuth, async (req: AuthenticatedRequest, res) => {
+  try {
+    const caller = req.authUser;
+    const idempotencyKey = String(
+      req.headers['x-idempotency-key'] || req.body?.idempotencyKey || ''
+    ).trim();
+
+    const result = await processServerMonthlyWheelSpin({
+      user: caller,
+      idempotencyKey: idempotencyKey || null,
+    });
+
+    if (result.success && !result.idempotentReplay) {
+      broadcastRealtimeEvent('db:updated', { scope: 'users' });
+    }
+
+    return res.status(result.statusCode).json({
+      success: result.success,
+      alreadySpun: Boolean(result.alreadySpun),
+      idempotentReplay: Boolean(result.idempotentReplay),
+      code: result.code,
+      error: result.error,
+      transactionId: result.transactionId,
+      rewardCoins: result.rewardCoins,
+      segmentIndex: result.segmentIndex,
+      segmentId: result.segmentId,
+      spinRecord: result.spinRecord,
+      ecoCoins: result.ecoCoins,
+      monthlyWheel: result.monthlyWheel,
+      user: sanitizeSelfUser(caller),
+    });
+  } catch (err: any) {
+    res.status(500).json({ error: err?.message || 'Barabanni aylantirishda server xatoligi' });
   }
 });
 

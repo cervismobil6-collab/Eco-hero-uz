@@ -19,14 +19,61 @@ import {
 } from 'lucide-react';
 import { motion, Variants, AnimatePresence } from 'framer-motion';
 import { useEco } from '../context/EcoContext';
-import { computeUserStreakState } from '../utils/streak';
+import {
+  computeMonthlyWheelStatus,
+  computeUserStreakState,
+  formatCountdownHhMmSs,
+  getMsUntilUzbekistanMidnight,
+} from '../utils/streak';
 import walletEcoCoinVaultImg from '../assets/images/wallet_ecocoin_vault_1795687842608.jpg';
 import ecoCoinBadgeImg from '../assets/images/eco_coin_3d_badge_1796305334814.jpg';
 import ecoMedalPodiumImg from '../assets/images/eco_medal_podium_3d_1796305334451.jpg';
 
 export const EcoCoinPage: React.FC = () => {
-  const { user, transactions, setActiveTab, claimDailyQuizReward, showNotification } = useEco();
+  const {
+    user,
+    transactions,
+    setActiveTab,
+    claimDailyQuizReward,
+    showNotification,
+    serverDateKey,
+    monthlyWheelStatus,
+    openDailyStreakModal,
+  } = useEco();
   const [copied, setCopied] = useState(false);
+  const [countdownText, setCountdownText] = useState(() =>
+    formatCountdownHhMmSs(getMsUntilUzbekistanMidnight())
+  );
+
+  React.useEffect(() => {
+    const id = window.setInterval(() => {
+      setCountdownText(formatCountdownHhMmSs(getMsUntilUzbekistanMidnight()));
+    }, 1000);
+    return () => window.clearInterval(id);
+  }, []);
+
+  const streakState = computeUserStreakState(
+    {
+      lastStreakClaimDate: user.lastStreakClaimDate,
+      storedStreakDays: user.streakDays ?? user.activityStats?.streakDays ?? 0,
+      bestStreakDays: user.bestStreakDays ?? 0,
+      previousStreakDays: user.previousStreakDays ?? 0,
+      totalStreakClaims: user.totalStreakClaims ?? 0,
+    },
+    serverDateKey
+  );
+
+  const wheelStatus =
+    monthlyWheelStatus ||
+    computeMonthlyWheelStatus(
+      {
+        monthlyStreakDates: user.monthlyStreakDates,
+        monthlyWheelSpins: user.monthlyWheelSpins,
+        lastStreakClaimDate: user.lastStreakClaimDate,
+        storedStreakDays: user.streakDays ?? user.activityStats?.streakDays ?? 0,
+      },
+      serverDateKey
+    );
 
   // Daily Quiz state
   const [quizAnswered, setQuizAnswered] = useState(false);
@@ -214,26 +261,47 @@ export const EcoCoinPage: React.FC = () => {
             </div>
           </motion.div>
 
-          <motion.div variants={itemVariants} className="p-5 rounded-2xl eco-glass-vivid space-y-5 flex flex-col justify-between relative overflow-hidden text-white">
+          <motion.div variants={itemVariants} className="p-5 rounded-2xl eco-glass-vivid space-y-4 flex flex-col justify-between relative overflow-hidden text-white">
             <div className="space-y-3">
               <div className="flex items-center justify-between">
                 <div className="w-10 h-10 rounded-xl bg-amber-500/15 border border-amber-400/35 flex items-center justify-center text-amber-400">
                   <Flame className="w-5 h-5" />
                 </div>
-                <span className="text-[10px] font-bold text-emerald-100/65 uppercase tracking-wider">Faollik seriyasi</span>
+                <span className="text-[10px] font-bold text-emerald-100/65 uppercase tracking-wider">
+                  Rekord: {streakState.bestStreakDays} kun
+                </span>
               </div>
               <div className="space-y-0.5">
                 <div className="text-3xl font-black text-white font-mono tracking-tight tabular-nums">
-                  {computeUserStreakState({ lastStreakClaimDate: user.lastStreakClaimDate, storedStreakDays: user.streakDays ?? user.activityStats?.streakDays }).currentStreakDays} KUN
+                  {streakState.currentStreakDays} KUN
                 </div>
                 <p className="text-[11px] text-amber-400 font-black uppercase tracking-wider flex items-center gap-1.5">
-                  <Zap className="w-3.5 h-3.5" /> Uzluksiz faollik
+                  <Zap className="w-3.5 h-3.5" />
+                  {streakState.claimedToday ? `Keyingi: ${countdownText}` : `Bugun +${streakState.todayReward} ECO`}
                 </p>
               </div>
             </div>
-            <p className="text-[11px] text-emerald-100/75 leading-relaxed font-medium">
-              Har kuni kiring: 1-kun <span className="text-white font-black">+50</span>, 2-kun <span className="text-white font-black">+100</span>, 3-kun <span className="text-white font-black">+300</span>, 7-kunda <span className="text-[#00F5A0] font-black">+1,000 ECO</span>!
-            </p>
+
+            <div className="space-y-2">
+              <div className="flex items-center justify-between text-[10px] font-bold text-emerald-100/80">
+                <span>Oylik baraban ({wheelStatus.monthlyActiveDays}/{wheelStatus.requiredDays})</span>
+                <span className="font-mono tabular-nums text-[#00F5A0]">{wheelStatus.progressPercent}%</span>
+              </div>
+              <div className="w-full h-2 rounded-full eco-glass-subtle overflow-hidden">
+                <div
+                  style={{ width: `${wheelStatus.progressPercent}%` }}
+                  className="h-full rounded-full bg-gradient-to-r from-[#00F5A0] to-amber-300"
+                />
+              </div>
+              <button
+                type="button"
+                onClick={openDailyStreakModal}
+                className="w-full min-h-[38px] px-3 py-1.5 rounded-xl bg-emerald-500/18 hover:bg-emerald-500/28 border border-[#00F5A0]/40 text-xs font-extrabold text-[#00F5A0] flex items-center justify-center gap-1.5 transition-colors cursor-pointer"
+              >
+                <span>Kunlik Bonus &amp; Oylik Baraban</span>
+                <ChevronRight className="w-3.5 h-3.5" />
+              </button>
+            </div>
           </motion.div>
         </div>
       </section>

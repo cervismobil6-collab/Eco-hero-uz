@@ -44,6 +44,12 @@
         "level": { "type": "number", "description": "Foydalanuvchi darajasi" },
         "streakDays": { "type": "number", "description": "Ketma-ket faol kunlar" },
         "lastStreakClaimDate": { "type": "string", "maxLength": 32, "description": "Oxirgi streak sanasi" },
+        "bestStreakDays": { "type": "number", "description": "Eng uzun streak rekordi" },
+        "previousStreakDays": { "type": "number", "description": "Oldingi tugagan streak uzunligi" },
+        "totalStreakClaims": { "type": "number", "description": "Jami olingan kunlik bonuslar soni" },
+        "streakHistory": { "type": "array", "description": "Oldingi streak natijalari tarixi" },
+        "monthlyStreakDates": { "type": "object", "description": "Oy kesimida kirilgan sanalar (YYYY-MM -> string[])" },
+        "monthlyWheelSpins": { "type": "object", "description": "Oylik mukofot barabani natijalari (YYYY-MM -> spinRecord)" },
         "allowStudentMessages": { "type": "boolean", "description": "O'quvchilararo chat ruxsati sozlamasi" },
         "createdAt": { "type": "string", "format": "date-time", "description": "Yaratilgan vaqt" },
         "updatedAt": { "type": "string", "format": "date-time", "description": "Yangilangan vaqt" },
@@ -900,6 +906,39 @@
         "updatedByName": { "type": "string", "maxLength": 150 }
       },
       "required": ["id", "version", "brand", "images", "homeCards", "theme", "texts", "updatedAt"]
+    },
+    "DailyStreakClaim": {
+      "title": "DailyStreakClaim",
+      "description": "Server-authoritative daily login streak bonus record (unique per user & Asia/Tashkent calendar day)",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "uid": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "dateKey": { "type": "string", "maxLength": 16 },
+        "monthKey": { "type": "string", "maxLength": 12 },
+        "streakDay": { "type": "number", "minimum": 1 },
+        "rewardCoins": { "type": "number", "minimum": 50 },
+        "transactionId": { "type": "string", "minLength": 1, "maxLength": 128 },
+        "wasResetDueToInactivity": { "type": "boolean" },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["id", "uid", "dateKey", "monthKey", "streakDay", "rewardCoins", "transactionId", "createdAt"]
+    },
+    "MonthlyWheelSpin": {
+      "title": "MonthlyWheelSpin",
+      "description": "Immutable end-of-month Reward Wheel spin record (once per user per month)",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "uid": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "monthKey": { "type": "string", "maxLength": 12 },
+        "segmentIndex": { "type": "number", "minimum": 0, "maximum": 5 },
+        "segmentId": { "type": "string", "maxLength": 32 },
+        "rewardCoins": { "type": "number", "minimum": 1000, "maximum": 4500 },
+        "transactionId": { "type": "string", "minLength": 1, "maxLength": 128 },
+        "spunAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["id", "uid", "monthKey", "segmentIndex", "rewardCoins", "transactionId", "spunAt"]
     }
   },
   "firestore": {
@@ -1066,6 +1105,14 @@
     "/user_ad_states/{userId}": {
       "schema": "UserAdState",
       "description": "Har bir foydalanuvchi uchun aqlli reklama navbati, 2 soatlik vaqt oralig'i va Telegram obuna holati"
+    },
+    "/daily_streak_claims/{claimId}": {
+      "schema": "DailyStreakClaim",
+      "description": "Kunlik kirish bonusi (har bir foydalanuvchi va kun uchun unikal tranzaksiya)"
+    },
+    "/monthly_wheel_spins/{spinId}": {
+      "schema": "MonthlyWheelSpin",
+      "description": "Oy yakuni mukofot barabani natijalari (oyiga bir marta, o'zgarmas)"
     }
   }
 }

@@ -109,7 +109,9 @@ service cloud.firestore {
           'uid', 'fullName', 'username', 'email', 'phoneNumber', 'profileImage', 'avatarUrl',
           'role', 'activeRole', 'approvedRoles', 'linkedProviders', 'schoolId', 'schoolName', 'schoolNumber',
           'region', 'district', 'grade', 'ecoCoins', 'ecoXP', 'level',
-          'streakDays', 'lastStreakClaimDate', 'registrationDate',
+          'streakDays', 'lastStreakClaimDate', 'bestStreakDays', 'previousStreakDays',
+          'totalStreakClaims', 'streakHistory', 'monthlyStreakDates', 'monthlyWheelSpins',
+          'registrationDate',
           'isVerified', 'badge', 'telegramUsername', 'telegramId',
           'allowStudentMessages', 'activityStats', 'createdAt', 'updatedAt'
         ]) &&
@@ -121,6 +123,14 @@ service cloud.firestore {
         data.region is string && data.region.size() >= 2 && data.region.size() <= 100 &&
         data.district is string && data.district.size() >= 2 && data.district.size() <= 100 &&
         data.ecoCoins is number && data.ecoCoins >= 0 &&
+        (!('streakDays' in data) || (data.streakDays is number && data.streakDays >= 0)) &&
+        (!('bestStreakDays' in data) || (data.bestStreakDays is number && data.bestStreakDays >= 0)) &&
+        (!('previousStreakDays' in data) || (data.previousStreakDays is number && data.previousStreakDays >= 0)) &&
+        (!('totalStreakClaims' in data) || (data.totalStreakClaims is number && data.totalStreakClaims >= 0)) &&
+        (!('lastStreakClaimDate' in data) || (data.lastStreakClaimDate is string && data.lastStreakClaimDate.size() <= 32)) &&
+        (!('streakHistory' in data) || (data.streakHistory is list && data.streakHistory.size() <= 30)) &&
+        (!('monthlyStreakDates' in data) || (data.monthlyStreakDates is map && data.monthlyStreakDates.size() <= 36)) &&
+        (!('monthlyWheelSpins' in data) || (data.monthlyWheelSpins is map && data.monthlyWheelSpins.size() <= 36)) &&
         data.registrationDate is string && data.registrationDate.size() <= 64 &&
         data.createdAt is timestamp &&
         (!('email' in data) || (data.email is string && data.email.size() <= 180)) &&
@@ -869,6 +879,39 @@ service cloud.firestore {
         (!('updatedByUid' in data) || (data.updatedByUid is string && data.updatedByUid.size() <= 128)) &&
         (!('updatedByName' in data) || (data.updatedByName is string && data.updatedByName.size() <= 150)) &&
         (data.updatedAt is timestamp || (data.updatedAt is string && data.updatedAt.size() <= 64));
+    }
+
+    function isValidDailyStreakClaim(data) {
+      return data.keys().hasAll(['id', 'uid', 'dateKey', 'monthKey', 'streakDay', 'rewardCoins', 'transactionId', 'createdAt']) &&
+        data.keys().hasOnly([
+          'id', 'uid', 'dateKey', 'monthKey', 'streakDay',
+          'rewardCoins', 'transactionId', 'wasResetDueToInactivity', 'createdAt'
+        ]) &&
+        isValidId(data.id) &&
+        isValidId(data.uid) &&
+        data.dateKey is string && data.dateKey.size() <= 16 &&
+        data.monthKey is string && data.monthKey.size() <= 12 &&
+        data.streakDay is number && data.streakDay >= 1 &&
+        data.rewardCoins is number && data.rewardCoins >= 50 && data.rewardCoins <= 1000 &&
+        isValidId(data.transactionId) &&
+        (!('wasResetDueToInactivity' in data) || data.wasResetDueToInactivity is bool) &&
+        data.createdAt is timestamp;
+    }
+
+    function isValidMonthlyWheelSpin(data) {
+      return data.keys().hasAll(['id', 'uid', 'monthKey', 'segmentIndex', 'rewardCoins', 'transactionId', 'spunAt']) &&
+        data.keys().hasOnly([
+          'id', 'uid', 'monthKey', 'segmentIndex', 'segmentId',
+          'rewardCoins', 'transactionId', 'spunAt'
+        ]) &&
+        isValidId(data.id) &&
+        isValidId(data.uid) &&
+        data.monthKey is string && data.monthKey.size() <= 12 &&
+        data.segmentIndex is number && data.segmentIndex >= 0 && data.segmentIndex <= 5 &&
+        (!('segmentId' in data) || (data.segmentId is string && data.segmentId.size() <= 32)) &&
+        data.rewardCoins is number && data.rewardCoins in [1000, 2000, 2500, 3000, 3500, 4500] &&
+        isValidId(data.transactionId) &&
+        data.spunAt is timestamp;
     }
 
     // ========================================================
@@ -1637,6 +1680,22 @@ service cloud.firestore {
         isValidUserAdState(incoming()) &&
         incoming().userId == userId;
       allow delete: if isValidId(userId) && isSuperAdmin();
+    }
+
+    // 30. Server-Authoritative Daily Login Streak Claims (Immutable, Zero Client Tampering)
+    match /daily_streak_claims/{claimId} {
+      allow get: if isValidId(claimId) && isSignedIn() && (existing().uid == request.auth.uid || isSuperAdmin());
+      allow list: if isSignedIn() && (existing().uid == request.auth.uid || isBootstrappedAdmin());
+      allow create: if isValidId(claimId) && isSuperAdmin() && isValidDailyStreakClaim(incoming()) && incoming().createdAt == request.time;
+      allow update, delete: if false;
+    }
+
+    // 31. Monthly Reward Wheel Spins (Immutable, Once-Per-Month, Zero Client Tampering)
+    match /monthly_wheel_spins/{spinId} {
+      allow get: if isValidId(spinId) && isSignedIn() && (existing().uid == request.auth.uid || isSuperAdmin());
+      allow list: if isSignedIn() && (existing().uid == request.auth.uid || isBootstrappedAdmin());
+      allow create: if isValidId(spinId) && isSuperAdmin() && isValidMonthlyWheelSpin(incoming()) && incoming().spunAt == request.time;
+      allow update, delete: if false;
     }
   }
 }

@@ -119,6 +119,22 @@ export interface UserProfile {
   totalCoinsEarned?: number;
   streakDays?: number;
   lastStreakClaimDate?: string;
+  bestStreakDays?: number;
+  previousStreakDays?: number;
+  totalStreakClaims?: number;
+  streakHistory?: { endedAt: string; streakDays: number; lastClaimDate: string }[];
+  monthlyStreakDates?: Record<string, string[]>;
+  monthlyWheelSpins?: Record<
+    string,
+    {
+      monthKey: string;
+      rewardCoins: number;
+      segmentIndex: number;
+      segmentId: string;
+      spunAt: string;
+      transactionId: string;
+    }
+  >;
   avatarUrl?: string;
 }
 

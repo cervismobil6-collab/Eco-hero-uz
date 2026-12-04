@@ -1,6 +1,6 @@
 import React, { createContext, useContext, useState, useEffect, useCallback, useRef } from 'react';
 import confetti from 'canvas-confetti';
-import { computeUserStreakState, getUzbekistanDateKey } from '../utils/streak';
+import { computeMonthlyWheelStatus, computeUserStreakState, getUzbekistanDateKey, MonthlyWheelStatus } from '../utils/streak';
 import {
   UserProfile,
   EcoReport,
@@ -354,8 +354,21 @@ interface EcoContextType {
     success: boolean;
     rewardCoins?: number;
     streakDays?: number;
+    transactionId?: string;
     wasReset?: boolean;
     alreadyClaimed?: boolean;
+    requiresAuth?: boolean;
+  }>;
+  monthlyWheelStatus: MonthlyWheelStatus | null;
+  spinMonthlyWheel: () => Promise<{
+    success: boolean;
+    alreadySpun?: boolean;
+    rewardCoins?: number;
+    segmentIndex?: number;
+    segmentId?: string;
+    transactionId?: string;
+    error?: string;
+    monthlyWheel?: MonthlyWheelStatus;
   }>;
   serverDateKey: string;
   dailyStreakModalOpen: boolean;
@@ -1052,6 +1065,9 @@ export const EcoProvider: React.FC<{ children: React.ReactNode }> = ({ children 
   const [editProfileModalOpen, setEditProfileModalOpen] = useState(false);
   const [dailyStreakModalOpen, setDailyStreakModalOpen] = useState(false);
   const [serverDateKey, setServerDateKey] = useState<string>(() => getUzbekistanDateKey());
+  const [monthlyWheelStatus, setMonthlyWheelStatus] = useState<MonthlyWheelStatus | null>(null);
+  const streakIdempotencyRef = useRef<{ dateKey: string; key: string } | null>(null);
+  const wheelIdempotencyRef = useRef<{ monthKey: string; key: string } | null>(null);
   const [bootstrapReady, setBootstrapReady] = useState(false);
   const [telegramAuthReady, setTelegramAuthReady] = useState<boolean>(() => {
     if (typeof window === 'undefined') return true;
@@ -1779,6 +1795,9 @@ export const EcoProvider: React.FC<{ children: React.ReactNode }> = ({ children 
         }
         if (data.serverDateKey && /^\d{4}-\d{2}-\d{2}$/.test(String(data.serverDateKey))) {
           setServerDateKey(String(data.serverDateKey));
+        }
+        if (data.monthlyWheel) {
+          setMonthlyWheelStatus(data.monthlyWheel);
         }
         if (data.liveMetrics) {
           hasServerMetricsRef.current = true;
@@ -3159,152 +3178,215 @@ export const EcoProvider: React.FC<{ children: React.ReactNode }> = ({ children 
     success: boolean;
     rewardCoins?: number;
     streakDays?: number;
+    transactionId?: string;
     wasReset?: boolean;
     alreadyClaimed?: boolean;
+    requiresAuth?: boolean;
   }> => {
     try {
       let activeTok = sessionTokenRef.current;
       if (!activeTok) {
         activeTok = await refreshSessionToken();
       }
-      if (activeTok) {
-        const res = await apiFetch('/api/streak/claim', {
-          method: 'POST',
-          body: JSON.stringify({}),
-        });
-        const data = await parseApiJson<any>(res);
-        if (data.alreadyClaimed) {
-          if (data.user) {
-            setUser(prev => {
-              const updated = { ...prev, ...data.user };
-              localStorage.setItem('ecohero_user', JSON.stringify(updated));
-              return updated;
-            });
-          }
-          setDailyStreakModalOpen(false);
-          showNotification(data.message || 'Bugungi kunlik streak mukofoti allaqachon olingan', 'info');
-          return { success: false, alreadyClaimed: true, streakDays: data.streakDays };
-        }
+      if (!activeTok) {
+        setAuthModalOpen(true);
+        showNotification("Kunlik bonusni olish uchun avval hisobingizga kiring", 'info');
+        return { success: false, requiresAuth: true };
+      }
 
-        if (res.ok && data.success) {
-          const earned = Number(data.rewardCoins || 50);
-          const nextDays = Number(data.streakDays || 1);
+      if (!streakIdempotencyRef.current || streakIdempotencyRef.current.dateKey !== serverDateKey) {
+        const randPart =
+          typeof crypto !== 'undefined' && typeof crypto.randomUUID === 'function'
+            ? crypto.randomUUID()
+            : `${Date.now()}_${Math.random().toString(36).slice(2, 10)}`;
+        streakIdempotencyRef.current = { dateKey: serverDateKey, key: `idem_streak_${randPart}` };
+      }
+
+      const res = await apiFetch('/api/streak/claim', {
+        method: 'POST',
+        headers: {
+          'x-idempotency-key': streakIdempotencyRef.current.key,
+        },
+        body: JSON.stringify({
+          idempotencyKey: streakIdempotencyRef.current.key,
+        }),
+      });
+      const data = await parseApiJson<any>(res);
+
+      if (data?.monthlyWheel) {
+        setMonthlyWheelStatus(data.monthlyWheel);
+      }
+
+      if (data?.alreadyClaimed) {
+        streakIdempotencyRef.current = null;
+        if (data.user) {
           setUser(prev => {
-            const updated: UserProfile = {
-              ...prev,
-              ...(data.user || {}),
-              ecoCoins: data.ecoCoins ?? (prev.ecoCoins || 0) + earned,
-              totalCoinsEarned: (prev.totalCoinsEarned || 0) + earned,
-              streakDays: nextDays,
-              lastStreakClaimDate: data.lastStreakClaimDate,
-              activityStats: {
-                ...(prev.activityStats || {
-                  reportsCount: 0,
-                  cleanupsCount: 0,
-                  treesPlanted: 0,
-                  streakDays: nextDays,
-                  totalCoinsEarned: 0,
-                }),
-                ...(data.user?.activityStats || {}),
-                streakDays: nextDays,
-                totalCoinsEarned:
-                  data.user?.activityStats?.totalCoinsEarned ??
-                  (prev.activityStats?.totalCoinsEarned || 0) + earned,
-              },
-            };
+            const updated = { ...prev, ...data.user };
             localStorage.setItem('ecohero_user', JSON.stringify(updated));
             return updated;
           });
-          setDailyStreakModalOpen(false);
-          await syncBootstrap();
-          triggerConfetti();
-          triggerHaptic('success');
-          if (data.wasResetDueToInactivity) {
-            showNotification(
-              `Kecha kirmaganingiz uchun streak 1-kundan boshlandi: +${earned} EcoCoin! Ertaga +${data.nextTomorrowReward || 100} oling!`,
-              'info'
-            );
-          } else {
-            showNotification(
-              `${nextDays}-kunlik Eko-Streak! +${earned} EcoCoin qo'shildi. Ertaga kirsangiz +${data.nextTomorrowReward || 100} EcoCoin!`,
-              'success'
-            );
-          }
-          return {
-            success: true,
-            rewardCoins: earned,
+        }
+        showNotification(data.message || 'Bugungi kunlik streak mukofoti allaqachon olingan', 'info');
+        return {
+          success: false,
+          alreadyClaimed: true,
+          streakDays: data.streakDays,
+          transactionId: data.transactionId,
+        };
+      }
+
+      if (res.ok && data?.success) {
+        streakIdempotencyRef.current = null;
+        const earned = Number(data.rewardCoins || 50);
+        const nextDays = Number(data.streakDays || 1);
+        setUser(prev => {
+          const updated: UserProfile = {
+            ...prev,
+            ...(data.user || {}),
+            ecoCoins: Number(data.ecoCoins ?? prev.ecoCoins ?? 0),
             streakDays: nextDays,
-            wasReset: Boolean(data.wasResetDueToInactivity),
+            lastStreakClaimDate: data.lastStreakClaimDate || serverDateKey,
+            activityStats: {
+              ...(prev.activityStats || {
+                reportsCount: 0,
+                cleanupsCount: 0,
+                treesPlanted: 0,
+                streakDays: nextDays,
+                totalCoinsEarned: 0,
+              }),
+              ...(data.user?.activityStats || {}),
+              streakDays: nextDays,
+            },
           };
+          localStorage.setItem('ecohero_user', JSON.stringify(updated));
+          return updated;
+        });
+        await syncBootstrap();
+        triggerConfetti();
+        triggerHaptic('success');
+        if (data.wasResetDueToInactivity) {
+          showNotification(
+            `Tanaffusdan so'ng streak 1-kundan qayta boshlandi: +${earned.toLocaleString()} EcoCoin!`,
+            'info'
+          );
+        } else {
+          showNotification(
+            `${nextDays}-kunlik Eko-Streak! +${earned.toLocaleString()} EcoCoin qo'shildi!`,
+            'success'
+          );
         }
-
-        if (!res.ok) {
-          showNotification(data?.error || 'Mukofotni olishda server xatoligi yuz berdi', 'warning');
-          return { success: false };
-        }
-      }
-    } catch (e) {
-      console.warn('Server streak claim error, checking guest state:', e);
-      if (sessionTokenRef.current || user.isOnboarded) {
-        showNotification('Server bilan ulanishda xatolik. Qayta urinib ko‘ring.', 'warning');
-        return { success: false };
-      }
-    }
-
-    // Guest / pre-auth fallback using exact same calendar-day escalating logic
-    const computed = computeUserStreakState(
-      {
-        lastStreakClaimDate: user.lastStreakClaimDate,
-        storedStreakDays: user.streakDays ?? user.activityStats?.streakDays ?? 0,
-      },
-      serverDateKey
-    );
-
-    if (computed.claimedToday) {
-      setDailyStreakModalOpen(false);
-      showNotification('Bugungi kunlik streak mukofoti allaqachon olingan', 'info');
-      return { success: false, alreadyClaimed: true, streakDays: computed.currentStreakDays };
-    }
-
-    const earned = computed.todayReward;
-    const nextDays = computed.claimDayNumber;
-    setUser(prev => {
-      const updated: UserProfile = {
-        ...prev,
-        ecoCoins: (prev.ecoCoins || 0) + earned,
-        totalCoinsEarned: (prev.totalCoinsEarned || 0) + earned,
-        streakDays: nextDays,
-        lastStreakClaimDate: computed.todayKey,
-        activityStats: {
-          ...(prev.activityStats || {
-            reportsCount: 0,
-            cleanupsCount: 0,
-            treesPlanted: 0,
-            streakDays: nextDays,
-            totalCoinsEarned: 0,
-          }),
+        return {
+          success: true,
+          rewardCoins: earned,
           streakDays: nextDays,
-          totalCoinsEarned: (prev.activityStats?.totalCoinsEarned || 0) + earned,
+          transactionId: data.transactionId,
+          wasReset: Boolean(data.wasResetDueToInactivity),
+        };
+      }
+
+      if (res.status === 401) {
+        setAuthModalOpen(true);
+        showNotification("Sessiya muddati tugagan. Qayta kiring.", 'warning');
+        return { success: false, requiresAuth: true };
+      }
+
+      showNotification(data?.error || 'Mukofotni olishda server xatoligi yuz berdi', 'warning');
+      return { success: false };
+    } catch (e) {
+      console.warn('Server streak claim error:', e);
+      showNotification("Internet yoki server bilan aloqa uzildi. Qayta urinib ko'ring.", 'warning');
+      return { success: false };
+    }
+  };
+
+  const spinMonthlyWheel = async (): Promise<{
+    success: boolean;
+    alreadySpun?: boolean;
+    rewardCoins?: number;
+    segmentIndex?: number;
+    segmentId?: string;
+    transactionId?: string;
+    error?: string;
+    monthlyWheel?: MonthlyWheelStatus;
+  }> => {
+    try {
+      let activeTok = sessionTokenRef.current;
+      if (!activeTok) {
+        activeTok = await refreshSessionToken();
+      }
+      if (!activeTok) {
+        setAuthModalOpen(true);
+        return { success: false, error: 'Avtorizatsiya talab qilinadi' };
+      }
+
+      const monthKey = serverDateKey.slice(0, 7);
+      if (!wheelIdempotencyRef.current || wheelIdempotencyRef.current.monthKey !== monthKey) {
+        const randPart =
+          typeof crypto !== 'undefined' && typeof crypto.randomUUID === 'function'
+            ? crypto.randomUUID()
+            : `${Date.now()}_${Math.random().toString(36).slice(2, 10)}`;
+        wheelIdempotencyRef.current = { monthKey, key: `idem_wheel_${randPart}` };
+      }
+
+      const res = await apiFetch('/api/wheel/spin', {
+        method: 'POST',
+        headers: {
+          'x-idempotency-key': wheelIdempotencyRef.current.key,
         },
+        body: JSON.stringify({
+          idempotencyKey: wheelIdempotencyRef.current.key,
+        }),
+      });
+      const data = await parseApiJson<any>(res);
+
+      if (data?.monthlyWheel) {
+        setMonthlyWheelStatus(data.monthlyWheel);
+      }
+
+      if (data?.alreadySpun) {
+        wheelIdempotencyRef.current = null;
+        return {
+          success: false,
+          alreadySpun: true,
+          rewardCoins: data.rewardCoins,
+          segmentIndex: data.segmentIndex,
+          segmentId: data.segmentId,
+          transactionId: data.transactionId,
+          error: data.error,
+          monthlyWheel: data.monthlyWheel,
+        };
+      }
+
+      if (res.ok && data?.success) {
+        wheelIdempotencyRef.current = null;
+        if (data.user) {
+          setUser(prev => {
+            const updated = { ...prev, ...data.user };
+            localStorage.setItem('ecohero_user', JSON.stringify(updated));
+            return updated;
+          });
+        }
+        return {
+          success: true,
+          rewardCoins: Number(data.rewardCoins || 1000),
+          segmentIndex: Number(data.segmentIndex ?? 0),
+          segmentId: data.segmentId,
+          transactionId: data.transactionId,
+          monthlyWheel: data.monthlyWheel,
+        };
+      }
+
+      return {
+        success: false,
+        error: data?.error || 'Barabanni aylantirish imkoni bo‘lmadi',
+        monthlyWheel: data?.monthlyWheel,
       };
-      localStorage.setItem('ecohero_user', JSON.stringify(updated));
-      return updated;
-    });
-    setDailyStreakModalOpen(false);
-    triggerConfetti();
-    triggerHaptic('success');
-    showNotification(
-      computed.wasResetDueToInactivity
-        ? `Kecha kirmaganingiz uchun streak 1-kundan boshlandi: +${earned} EcoCoin!`
-        : `${nextDays}-kunlik Eko-Streak! +${earned} EcoCoin qo'shildi!`,
-      computed.wasResetDueToInactivity ? 'info' : 'success'
-    );
-    return {
-      success: true,
-      rewardCoins: earned,
-      streakDays: nextDays,
-      wasReset: computed.wasResetDueToInactivity,
-    };
+    } catch {
+      return {
+        success: false,
+        error: "Server bilan aloqa uzildi. Qayta urinib ko'ring.",
+      };
+    }
   };
 
   const updateShopItemPriceAndStock = async (itemId: string, newPriceCoins: number, newStock: number): Promise<boolean> => {
@@ -6355,6 +6437,18 @@ export const EcoProvider: React.FC<{ children: React.ReactNode }> = ({ children 
         updateUserProfile,
         claimDailyQuizReward,
         claimDailyStreakReward,
+        monthlyWheelStatus:
+          monthlyWheelStatus ||
+          computeMonthlyWheelStatus(
+            {
+              monthlyStreakDates: user.monthlyStreakDates,
+              monthlyWheelSpins: user.monthlyWheelSpins,
+              lastStreakClaimDate: user.lastStreakClaimDate,
+              storedStreakDays: user.streakDays ?? user.activityStats?.streakDays ?? 0,
+            },
+            serverDateKey
+          ),
+        spinMonthlyWheel,
         serverDateKey,
         dailyStreakModalOpen,
         openDailyStreakModal,
