@@ -75,6 +75,8 @@ export const EcoShopPage: React.FC = () => {
     triggerHaptic,
     showNotification,
     resolveSiteImage,
+    sessionToken,
+    openAuthModal,
     t,
   } = useEco();
   const [activeTabMode, setActiveTabMode] = useState<'catalog' | 'my_orders'>('catalog');
@@ -532,6 +534,20 @@ export const EcoShopPage: React.FC = () => {
 
   const handleConfirmRedeem = async () => {
     if (!activeModalItem || savingLoading) return;
+    if (!sessionToken) {
+      setActiveModalItem(null);
+      openAuthModal();
+      showNotification("Sovg'a sotib olish uchun avval hisobingizga kiring", 'warning');
+      return;
+    }
+    if (activeModalItem.stock <= 0) {
+      showNotification("Bu sovg'a omborda tugagan", 'warning');
+      return;
+    }
+    if (user.ecoCoins < activeModalItem.priceCoins) {
+      showNotification("Balansingizda EcoCoin yetarli emas", 'warning');
+      return;
+    }
     const gate = activeModalItem.redemptionGate;
     const mode = gate?.mode || 'none';
     const requiredSubs = gate?.requiredSubscriptions || [];
@@ -1265,6 +1281,12 @@ export const EcoShopPage: React.FC = () => {
                               ? 'Topshirilgan'
                               : order.verifiedBySchoolAdmin
                               ? 'Maktab admini tasdiqlagan'
+                              : order.status === 'pending'
+                              ? 'Kutilmoqda'
+                              : order.status === 'cancelled'
+                              ? 'Bekor qilingan'
+                              : order.status === 'approved'
+                              ? 'Tasdiqlangan'
                               : order.status}
                           </div>
                         </div>
@@ -1396,11 +1418,18 @@ export const EcoShopPage: React.FC = () => {
                    >
                      Bekor qilish
                    </button>
-                   <button 
+                   <button
                      onClick={handleConfirmRedeem}
-                     className="flex-[2] min-h-[44px] py-2.5 eco-btn-neon rounded-xl text-xs transition-all cursor-pointer"
+                     disabled={savingLoading || activeModalItem.stock <= 0 || user.ecoCoins < activeModalItem.priceCoins}
+                     className="flex-[2] min-h-[44px] py-2.5 eco-btn-neon rounded-xl text-xs transition-all cursor-pointer disabled:opacity-45 disabled:cursor-not-allowed"
                    >
-                     Tasdiqlash & Olish
+                     {savingLoading
+                       ? 'Yuborilmoqda...'
+                       : activeModalItem.stock <= 0
+                       ? 'Tugagan'
+                       : user.ecoCoins < activeModalItem.priceCoins
+                       ? 'Coin yetarli emas'
+                       : 'Tasdiqlash & Olish'}
                    </button>
                 </div>
               </div>

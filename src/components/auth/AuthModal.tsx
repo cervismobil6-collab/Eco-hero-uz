@@ -35,8 +35,7 @@ export const AuthModal: React.FC<AuthModalProps> = ({ isOpen, onClose }) => {
   const [phoneNumber, setPhoneNumber] = useState('+998 ');
   const [region, setRegion] = useState(UZBEKISTAN_REGIONS[0]);
   const [district, setDistrict] = useState((UZBEKISTAN_DISTRICTS[UZBEKISTAN_REGIONS[0]] || [])[0] || 'Shayxontohur tumani');
-  const [schoolName, setSchoolName] = useState('17-sonli maktab');
-  const [schoolNumber] = useState('17');
+  const [schoolName, setSchoolName] = useState('');
   const [grade, setGrade] = useState('9-sinf');
 
   // Phone OTP flow state
@@ -78,15 +77,33 @@ export const AuthModal: React.FC<AuthModalProps> = ({ isOpen, onClose }) => {
         await loginUser(email, password);
         onClose();
       } else {
-        await registerUser(email, password, {
-          fullName,
-          phoneNumber,
+        const cleanName = fullName.trim();
+        const cleanPhoneDigits = phoneNumber.replace(/\D/g, '');
+        const cleanSchool = schoolName.trim();
+        const cleanEmail = email.trim();
+        if (cleanName.length < 2) {
+          throw new Error("Iltimos, ism va familiyangizni to'liq kiriting (kamida 2 ta belgi).");
+        }
+        if (cleanPhoneDigits.length < 9) {
+          throw new Error("Iltimos, to'g'ri telefon raqamingizni kiriting (kamida 9 ta raqam).");
+        }
+        if (cleanSchool.length < 2) {
+          throw new Error("Iltimos, maktabingiz nomi yoki raqamini kiriting.");
+        }
+        if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(cleanEmail)) {
+          throw new Error("Iltimos, to'g'ri elektron pochta manzilini kiriting.");
+        }
+        if (password.length < 6) {
+          throw new Error("Parol kamida 6 ta belgidan iborat bo'lishi kerak.");
+        }
+        await registerUser(cleanEmail, password, {
+          fullName: cleanName,
+          phoneNumber: phoneNumber.trim(),
           role: 'student',
           region,
           district,
-          schoolName,
-          schoolNumber,
-          grade,
+          schoolName: cleanSchool,
+          grade: grade.trim() || '9-sinf',
         });
         onClose();
       }
@@ -168,6 +185,8 @@ export const AuthModal: React.FC<AuthModalProps> = ({ isOpen, onClose }) => {
                 setError(null);
                 setRecoveryMethods(null);
                 setOtpInfo(null);
+                setOtpStep('request');
+                setOtpCode('');
               }}
               className={`min-h-[40px] py-2 rounded-lg transition-colors cursor-pointer ${
                 mode === tab.id
@@ -353,7 +372,14 @@ export const AuthModal: React.FC<AuthModalProps> = ({ isOpen, onClose }) => {
                     type="tel"
                     required
                     value={otpPhone}
-                    onChange={e => setOtpPhone(e.target.value)}
+                    onChange={e => {
+                      setOtpPhone(e.target.value);
+                      if (otpStep !== 'request') {
+                        setOtpStep('request');
+                        setOtpCode('');
+                        setOtpInfo(null);
+                      }
+                    }}
                     placeholder="+998 90 123 45 67"
                     className="w-full min-h-[44px] pl-9 pr-3 py-2.5 rounded-xl eco-glass-input text-xs font-mono tabular-nums focus:outline-none focus:border-[#00F5A0]"
                   />

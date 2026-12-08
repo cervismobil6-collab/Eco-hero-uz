@@ -1312,6 +1312,12 @@ export const EcoProvider: React.FC<{ children: React.ReactNode }> = ({ children 
   const cloudVaultCheckedUidRef = useRef<string | null>(null);
   const lastCloudVaultSigRef = useRef<string>('');
   const lastSyncedSchoolsSigRef = useRef<string>('');
+  const authExchangeGuardRef = useRef<{
+    inFlight: boolean;
+    suppressUntil: number;
+    lastUid: string | null;
+    lastAt: number;
+  }>({ inFlight: false, suppressUntil: 0, lastUid: null, lastAt: 0 });
   const [firebaseAuthUid, setFirebaseAuthUid] = useState<string | null>(null);
 
   const saveSessionToken = useCallback((token: string | null) => {
@@ -2267,6 +2273,12 @@ export const EcoProvider: React.FC<{ children: React.ReactNode }> = ({ children 
     const unsub = onAuthStateChanged(auth, async (fbUser) => {
       setFirebaseAuthUid(fbUser ? fbUser.uid : null);
       if (!fbUser) return;
+      const guard = authExchangeGuardRef.current;
+      const now = Date.now();
+      if (guard.inFlight || now < guard.suppressUntil) return;
+      if (guard.lastUid === fbUser.uid && now - guard.lastAt < 5000) return;
+      guard.lastUid = fbUser.uid;
+      guard.lastAt = now;
       try {
         const idToken = await fbUser.getIdToken();
         const sessionController = new AbortController();
@@ -2776,122 +2788,150 @@ export const EcoProvider: React.FC<{ children: React.ReactNode }> = ({ children 
 
   const loginUser = async (email: string, pass: string) => {
     let fbUid: string | null = null;
-    if (email.includes('@')) {
-      try {
-        const fbUser = await loginWithEmail(email, pass);
-        fbUid = fbUser?.uid || null;
-      } catch {
-        // ignore if Firebase Auth account uses phone/username or centralDb only
+    authExchangeGuardRef.current.inFlight = true;
+    try {
+      if (email.includes('@')) {
+        try {
+          const fbUser = await loginWithEmail(email, pass);
+          fbUid = fbUser?.uid || null;
+          if (fbUid) {
+            authExchangeGuardRef.current.lastUid = fbUid;
+            authExchangeGuardRef.current.lastAt = Date.now();
+          }
+        } catch {
+          // ignore if Firebase Auth account uses phone/username or centralDb only
+        }
       }
+
+      const res = await apiFetch('/api/auth/login-user', {
+        method: 'POST',
+        body: JSON.stringify({ identifier: email.trim(), email: email.trim(), password: pass }),
+      });
+      const data = await parseApiJson<any>(res);
+      if (!res.ok || !data?.success || !data?.user) {
+        throw new Error(data?.error || "Login yoki parol noto'g'ri");
+      }
+
+      if (data.sessionToken) saveSessionToken(data.sessionToken);
+      if (Array.isArray(data.activeSessions)) setActiveSessions(data.activeSessions);
+      setUser(prev => ({
+        ...prev,
+        ...data.user,
+        ...(fbUid ? { uid: data.user.uid || fbUid } : {}),
+      }));
+      if (data.user.uid) localStorage.setItem('ecohero_session_uid', data.user.uid);
+      if (data.user.isOnboarded) localStorage.setItem('ecohero_onboarded', 'true');
+      if (data.user.welcomeBonusClaimed) localStorage.setItem('ecohero_welcome_bonus_claimed', 'true');
+
+      await syncBootstrap(data.user.uid, data.user.telegramId);
+      triggerHaptic('success');
+      showNotification(`Xush kelibsiz, ${data.user.fullName}!`, 'success');
+    } finally {
+      authExchangeGuardRef.current.inFlight = false;
+      authExchangeGuardRef.current.suppressUntil = Date.now() + 5000;
     }
-
-    const res = await apiFetch('/api/auth/login-user', {
-      method: 'POST',
-      body: JSON.stringify({ identifier: email.trim(), email: email.trim(), password: pass }),
-    });
-    const data = await parseApiJson<any>(res);
-    if (!res.ok || !data?.success || !data?.user) {
-      throw new Error(data?.error || "Login yoki parol noto'g'ri");
-    }
-
-    if (data.sessionToken) saveSessionToken(data.sessionToken);
-    if (Array.isArray(data.activeSessions)) setActiveSessions(data.activeSessions);
-    setUser(prev => ({
-      ...prev,
-      ...data.user,
-      ...(fbUid ? { uid: data.user.uid || fbUid } : {}),
-    }));
-    if (data.user.uid) localStorage.setItem('ecohero_session_uid', data.user.uid);
-    if (data.user.isOnboarded) localStorage.setItem('ecohero_onboarded', 'true');
-    if (data.user.welcomeBonusClaimed) localStorage.setItem('ecohero_welcome_bonus_claimed', 'true');
-
-    await syncBootstrap(data.user.uid, data.user.telegramId);
-    triggerHaptic('success');
-    showNotification(`Xush kelibsiz, ${data.user.fullName}!`, 'success');
   };
 
   const registerUser = async (email: string, pass: string, profileData: Partial<UserProfile>) => {
-    const res = await apiFetch('/api/auth/register-user', {
-      method: 'POST',
-      body: JSON.stringify({
-        email: email.trim(),
-        password: pass,
-        fullName: profileData.fullName,
-        phoneNumber: profileData.phoneNumber,
-        schoolName: profileData.schoolName,
-        schoolNumber: profileData.schoolNumber,
-        region: profileData.region,
-        district: profileData.district,
-        grade: profileData.grade,
-      }),
-    });
-
-    const data = await parseApiJson<any>(res);
-    if (!res.ok || !data?.success || !data?.user) {
-      const err: any = new Error(data?.error || "Ro'yxatdan o'tishda xatolik yuz berdi");
-      if (data?.code) err.code = data.code;
-      if (Array.isArray(data?.availableMethods)) err.availableMethods = data.availableMethods;
-      throw err;
-    }
-
-    if (!data.signedIntoExisting) {
-      try {
-        await registerWithEmail(email, pass, profileData);
-      } catch {
-        // non-blocking Firebase Auth mirror
-      }
-    }
-
-    if (data.sessionToken) saveSessionToken(data.sessionToken);
-    if (Array.isArray(data.activeSessions)) setActiveSessions(data.activeSessions);
-    setUser(data.user);
-    localStorage.setItem('ecohero_session_uid', data.user.uid);
-    localStorage.setItem('ecohero_onboarded', 'true');
-    localStorage.setItem('ecohero_welcome_bonus_claimed', 'true');
-    if (data.school) {
-      setSchools(prev => {
-        const exists = prev.some(s => s.id === data.school.id);
-        return exists ? prev.map(s => (s.id === data.school.id ? data.school : s)) : [...prev, data.school];
+    authExchangeGuardRef.current.inFlight = true;
+    try {
+      const res = await apiFetch('/api/auth/register-user', {
+        method: 'POST',
+        body: JSON.stringify({
+          email: email.trim(),
+          password: pass,
+          fullName: profileData.fullName,
+          phoneNumber: profileData.phoneNumber,
+          schoolName: profileData.schoolName,
+          schoolNumber: profileData.schoolNumber,
+          region: profileData.region,
+          district: profileData.district,
+          grade: profileData.grade,
+        }),
       });
-    }
 
-    await syncBootstrap(data.user.uid, data.user.telegramId);
-    triggerConfetti();
-    triggerHaptic('success');
-    showNotification(
-      data.signedIntoExisting
-        ? `Yagona hisobingizga muvaffaqiyatli kirdingiz, ${data.user.fullName}!`
-        : `Ro'yxatdan muvaffaqiyatli o'tdingiz! +${rewardSettings.welcomeBonus} EcoCoin qo'shildi.`,
-      'success'
-    );
+      const data = await parseApiJson<any>(res);
+      if (!res.ok || !data?.success || !data?.user) {
+        const err: any = new Error(data?.error || "Ro'yxatdan o'tishda xatolik yuz berdi");
+        if (data?.code) err.code = data.code;
+        if (Array.isArray(data?.availableMethods)) err.availableMethods = data.availableMethods;
+        throw err;
+      }
+
+      if (!data.signedIntoExisting) {
+        try {
+          const fbProfile = await registerWithEmail(email, pass, profileData);
+          if (fbProfile?.uid) {
+            authExchangeGuardRef.current.lastUid = fbProfile.uid;
+            authExchangeGuardRef.current.lastAt = Date.now();
+          }
+        } catch {
+          // non-blocking Firebase Auth mirror
+        }
+      }
+
+      if (data.sessionToken) saveSessionToken(data.sessionToken);
+      if (Array.isArray(data.activeSessions)) setActiveSessions(data.activeSessions);
+      setUser(data.user);
+      localStorage.setItem('ecohero_session_uid', data.user.uid);
+      localStorage.setItem('ecohero_onboarded', 'true');
+      localStorage.setItem('ecohero_welcome_bonus_claimed', 'true');
+      if (data.school) {
+        setSchools(prev => {
+          const exists = prev.some(s => s.id === data.school.id);
+          return exists ? prev.map(s => (s.id === data.school.id ? data.school : s)) : [...prev, data.school];
+        });
+      }
+
+      await syncBootstrap(data.user.uid, data.user.telegramId);
+      triggerConfetti();
+      triggerHaptic('success');
+      showNotification(
+        data.signedIntoExisting
+          ? `Yagona hisobingizga muvaffaqiyatli kirdingiz, ${data.user.fullName}!`
+          : `Ro'yxatdan muvaffaqiyatli o'tdingiz! +${rewardSettings.welcomeBonus} EcoCoin qo'shildi.`,
+        'success'
+      );
+    } finally {
+      authExchangeGuardRef.current.inFlight = false;
+      authExchangeGuardRef.current.suppressUntil = Date.now() + 5000;
+    }
   };
 
   const loginWithGoogle = async () => {
-    const fbUser = await signInWithGoogle();
-    const idToken = await fbUser.getIdToken();
-    const res = await apiFetch('/api/auth/session', {
-      method: 'POST',
-      body: JSON.stringify({
-        idToken,
-        firebaseIdToken: idToken,
-        uid: fbUser.uid,
-        email: fbUser.email,
-        fullName: fbUser.displayName || undefined,
-      }),
-    });
-    const data = await parseApiJson<any>(res);
-    if (!res.ok || !data?.success || !data?.user) {
-      throw new Error(data?.error || "Google orqali sessiya ochib bo'lmadi");
+    authExchangeGuardRef.current.inFlight = true;
+    try {
+      const fbUser = await signInWithGoogle();
+      authExchangeGuardRef.current.lastUid = fbUser.uid;
+      authExchangeGuardRef.current.lastAt = Date.now();
+      const idToken = await fbUser.getIdToken();
+      const res = await apiFetch('/api/auth/session', {
+        method: 'POST',
+        body: JSON.stringify({
+          idToken,
+          firebaseIdToken: idToken,
+          uid: fbUser.uid,
+          email: fbUser.email,
+          fullName: fbUser.displayName || undefined,
+        }),
+      });
+      const data = await parseApiJson<any>(res);
+      if (!res.ok || !data?.success || !data?.user) {
+        throw new Error(data?.error || "Google orqali sessiya ochib bo'lmadi");
+      }
+      if (data.sessionToken) saveSessionToken(data.sessionToken);
+      if (Array.isArray(data.activeSessions)) setActiveSessions(data.activeSessions);
+      setUser(prev => ({ ...prev, ...data.user }));
+      if (data.user.uid) localStorage.setItem('ecohero_session_uid', data.user.uid);
+      if (data.user.isOnboarded) localStorage.setItem('ecohero_onboarded', 'true');
+      if (data.user.welcomeBonusClaimed) localStorage.setItem('ecohero_welcome_bonus_claimed', 'true');
+      await syncBootstrap(data.user.uid, data.user.telegramId);
+      triggerHaptic('success');
+      showNotification(`Xush kelibsiz, ${data.user.fullName || fbUser.displayName || 'Eko-Qahramon'}!`, 'success');
+    } finally {
+      authExchangeGuardRef.current.inFlight = false;
+      authExchangeGuardRef.current.suppressUntil = Date.now() + 5000;
     }
-    if (data.sessionToken) saveSessionToken(data.sessionToken);
-    if (Array.isArray(data.activeSessions)) setActiveSessions(data.activeSessions);
-    setUser(prev => ({ ...prev, ...data.user }));
-    if (data.user.uid) localStorage.setItem('ecohero_session_uid', data.user.uid);
-    if (data.user.isOnboarded) localStorage.setItem('ecohero_onboarded', 'true');
-    if (data.user.welcomeBonusClaimed) localStorage.setItem('ecohero_welcome_bonus_claimed', 'true');
-    await syncBootstrap(data.user.uid, data.user.telegramId);
-    triggerHaptic('success');
-    showNotification(`Xush kelibsiz, ${data.user.fullName || fbUser.displayName || 'Eko-Qahramon'}!`, 'success');
   };
 
   const fetchActiveSessions = useCallback(async (): Promise<ActiveSessionRecord[]> => {

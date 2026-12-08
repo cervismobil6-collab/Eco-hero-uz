@@ -43,6 +43,8 @@ export const ReportProblemPage: React.FC = () => {
     rewardSettings,
     uploadMediaFile,
     apiFetch,
+    sessionToken,
+    openAuthModal,
     setActiveTab,
     triggerConfetti,
     triggerHaptic,
@@ -117,6 +119,11 @@ export const ReportProblemPage: React.FC = () => {
 
   const runAiValidation = async (imgBase64: string | null, imgUrlVal: string) => {
     if (!imgBase64 && !imgUrlVal) return;
+    if (!sessionToken) {
+      openAuthModal();
+      setErrorMessage("AI rasm tekshiruvi uchun avval hisobingizga kiring.");
+      return;
+    }
     setIsAnalyzing(true);
     setErrorMessage('');
     setAiRejected(false);
@@ -131,7 +138,16 @@ export const ReportProblemPage: React.FC = () => {
           imageUrl: imgUrlVal && !imgUrlVal.startsWith('data:') ? imgUrlVal : undefined,
         }),
       });
-      const data = await res.json();
+      const data = await res.json().catch(() => ({}));
+      if (res.status === 401) {
+        openAuthModal();
+        setErrorMessage("Sessiyangiz muddati tugagan. Iltimos, qayta kiring.");
+        return;
+      }
+      if (!res.ok) {
+        showNotification(data?.error || 'AI tekshiruvi vaqtincha mavjud emas. Davom etishingiz mumkin.', 'warning');
+        return;
+      }
       if (data.success && data.analysis) {
         if (data.analysis.isValidEcoProblem === false || data.analysis.isAiGenerated === true) {
           setAiResult(null);
@@ -151,6 +167,7 @@ export const ReportProblemPage: React.FC = () => {
       }
     } catch (err) {
       console.error('AI error:', err);
+      showNotification('AI tahlili bilan aloqa uzildi. Davom etishingiz mumkin.', 'warning');
     } finally {
       setIsAnalyzing(false);
     }
@@ -194,6 +211,8 @@ export const ReportProblemPage: React.FC = () => {
             setImageUrl(finalUploadedUrl);
           }
           showNotification('Fayl serverga xavfsiz yuklandi!', 'success');
+        } else {
+          showNotification(up.error || 'Media serverga yuklanmadi, mahalliy nusxadan foydalaniladi.', 'warning');
         }
         if (!isVideo) {
           await runAiValidation(base64String, finalUploadedUrl || base64String);
@@ -211,17 +230,25 @@ export const ReportProblemPage: React.FC = () => {
   };
 
   const handleGetLocation = () => {
-    if (navigator.geolocation) {
-      navigator.geolocation.getCurrentPosition(
-        pos => {
-          setLat(pos.coords.latitude);
-          setLng(pos.coords.longitude);
-          setAddress(`${pos.coords.latitude.toFixed(4)}, ${pos.coords.longitude.toFixed(4)}`);
-          triggerHaptic('success');
-        },
-        () => triggerHaptic('error')
-      );
+    if (!navigator.geolocation) {
+      setErrorMessage("Qurilmangiz GPS joylashuvni qo'llab-quvvatlamaydi. Manzilni qo'lda kiriting.");
+      showNotification("GPS qo'llab-quvvatlanmaydi", 'warning');
+      return;
     }
+    navigator.geolocation.getCurrentPosition(
+      pos => {
+        setLat(pos.coords.latitude);
+        setLng(pos.coords.longitude);
+        setAddress(`${pos.coords.latitude.toFixed(4)}, ${pos.coords.longitude.toFixed(4)}`);
+        setErrorMessage('');
+        triggerHaptic('success');
+      },
+      () => {
+        setErrorMessage("Joylashuvga ruxsat berilmadi. Manzilni qo'lda kiriting.");
+        showNotification("Joylashuvni aniqlab bo'lmadi", 'warning');
+        triggerHaptic('error');
+      }
+    );
   };
 
   const resetForm = () => {
@@ -303,7 +330,14 @@ export const ReportProblemPage: React.FC = () => {
       return;
     }
 
-    // 2. Online submission with automatic IndexedDB fallback
+    // 2. Online submission requires verified session
+    if (!sessionToken) {
+      setIsSubmitting(false);
+      setErrorMessage("Hisobot yuborish uchun avval hisobingizga kiring.");
+      openAuthModal();
+      return;
+    }
+
     try {
       const res = await apiFetch('/api/reports/submit', {
         method: 'POST',
@@ -1021,7 +1055,7 @@ export const ReportProblemPage: React.FC = () => {
                       <ChevronLeft className="w-4 h-4" /> Orqaga
                     </button>
                     <button
-                      disabled={isSubmitting}
+                      disabled={isSubmitting || isUploadingMedia || isAnalyzing || aiRejected}
                       onClick={handleSubmit}
                       className="min-h-[44px] px-6 py-2.5 eco-btn-neon rounded-xl text-xs flex items-center gap-2 cursor-pointer disabled:opacity-50"
                     >

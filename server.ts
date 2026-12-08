@@ -3986,8 +3986,17 @@ app.post('/api/auth/session', async (req, res) => {
           schoolName: 'Maktab kiritilmagan',
           schoolNumber: '',
           registrationDate: new Date().toISOString(),
-          activityStats: { reportsCount: 0, cleanupsCount: 0, treesPlanted: 0, streakDays: 1, totalCoinsEarned: welcomeBonus },
+          activityStats: { reportsCount: 0, cleanupsCount: 0, treesPlanted: 0, streakDays: 0, totalCoinsEarned: welcomeBonus },
         });
+        if (welcomeBonus > 0) {
+          recordTransaction({
+            userId: user.uid,
+            amount: welcomeBonus,
+            type: 'bonus',
+            status: 'approved',
+            reason: `ECO HERO Google kirish tabrik bonusi (+${welcomeBonus} EcoCoin)`,
+          });
+        }
         reconcileSchoolsAndStudents(false);
         saveCentralDb();
       }
@@ -4107,25 +4116,37 @@ app.post('/api/auth/register-user', async (req, res) => {
   try {
     const { email, password, fullName, phoneNumber, schoolName, schoolNumber, region, district, grade } = req.body || {};
 
-    if (!email || !fullName) {
-      return res.status(400).json({ error: "Email va to'liq ism talab qilinadi" });
+    const cleanEmail = String(email || '').trim().toLowerCase();
+    const cleanFullName = String(fullName || '').trim();
+    if (!cleanEmail || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(cleanEmail)) {
+      return res.status(400).json({ error: "To'g'ri elektron pochta manzilini kiriting" });
+    }
+    if (cleanFullName.length < 2) {
+      return res.status(400).json({ error: "Ism va familiya kamida 2 ta belgidan iborat bo'lishi shart" });
     }
     const cleanPassword = String(password || '');
     if (cleanPassword.length < 6) {
       return res.status(400).json({ error: "Parol kamida 6 ta belgidan iborat bo'lishi shart" });
     }
+    const cleanPhone = String(phoneNumber || '').trim();
+    if (cleanPhone && phoneMatchKey(cleanPhone).length < 9) {
+      return res.status(400).json({ error: "To'g'ri telefon raqamini kiriting (kamida 9 ta raqam)" });
+    }
+    const rawSchoolName = String(schoolName || '').trim();
+    if (!rawSchoolName || rawSchoolName.length < 2 || rawSchoolName === 'Maktab kiritilmagan') {
+      return res.status(400).json({ error: "Maktabingiz raqami yoki nomini kiriting" });
+    }
 
-    const existing = findUserByAnyIdentifier({ email, phoneNumber });
+    const existing = findUserByAnyIdentifier({ email: cleanEmail, phoneNumber: cleanPhone });
     if (existing) {
       // Unified Single-Account Policy: if caller proves ownership with matching password, sign directly into that unified account
       if (existing.passwordHash) {
         const pwdCheck = await verifyPassword(cleanPassword, existing.passwordHash);
         if (pwdCheck.valid) {
-          const cleanEmail = String(email).trim().toLowerCase();
           const mergedExisting = upsertUser({
             ...existing,
             ...(isSyntheticEmail(existing.email) && cleanEmail ? { email: cleanEmail } : {}),
-            ...(!existing.phoneNumber && phoneNumber ? { phoneNumber: String(phoneNumber).trim() } : {}),
+            ...(!existing.phoneNumber && cleanPhone ? { phoneNumber: cleanPhone } : {}),
           });
           const activeSess = recordActiveSession(mergedExisting.uid, req, { loginMethod: 'password' });
           saveCentralDb();
@@ -4157,9 +4178,9 @@ app.post('/api/auth/register-user', async (req, res) => {
 
     const passwordHash = await hashPassword(cleanPassword);
     const welcomeBonus = getConfiguredReward('welcomeBonus');
-    const cleanSchoolName = schoolName || 'Toshkent sh. 17-maktab';
-    const cleanRegion = region || 'Toshkent shahri';
-    const cleanDistrict = district || 'Shayxontohur tumani';
+    const cleanSchoolName = rawSchoolName;
+    const cleanRegion = String(region || 'Toshkent shahri').trim() || 'Toshkent shahri';
+    const cleanDistrict = String(district || 'Shayxontohur tumani').trim() || 'Shayxontohur tumani';
     const linkedSchool = findOrCreateSchool({
       schoolName: cleanSchoolName,
       schoolNumber,
@@ -4172,10 +4193,10 @@ app.post('/api/auth/register-user', async (req, res) => {
     const uid = `user_${crypto.randomUUID()}`;
     const userProfile = upsertUser({
       uid,
-      fullName: String(fullName).trim(),
-      email: String(email).trim().toLowerCase(),
+      fullName: cleanFullName,
+      email: cleanEmail,
       passwordHash,
-      phoneNumber: phoneNumber || '',
+      phoneNumber: cleanPhone,
       role: 'student',
       activeRole: 'student',
       approvedRoles: ['student'],
@@ -4190,7 +4211,7 @@ app.post('/api/auth/register-user', async (req, res) => {
       reportsCount: 0,
       cleanupsCount: 0,
       treesPlanted: 0,
-      streakDays: 1,
+      streakDays: 0,
       badge: 'Yangi Eko-Qahramon',
       referralCode: `ECO${uid.replace(/[^a-zA-Z0-9]/g, '').slice(-4).toUpperCase()}`,
       isVerified: false,
@@ -4204,7 +4225,7 @@ app.post('/api/auth/register-user', async (req, res) => {
         reportsCount: 0,
         cleanupsCount: 0,
         treesPlanted: 0,
-        streakDays: 1,
+        streakDays: 0,
         totalCoinsEarned: welcomeBonus,
       },
     });
@@ -4378,7 +4399,7 @@ app.post('/api/user/onboarding', requireAuth, (req: AuthenticatedRequest, res) =
       reportsCount: existing?.reportsCount || 0,
       treesPlanted: existing?.treesPlanted || 0,
       cleanupsCount: existing?.cleanupsCount || 0,
-      streakDays: existing?.streakDays || 1,
+      streakDays: existing?.streakDays ?? 0,
       role: existing?.role || 'student',
       approvedRoles: existing?.approvedRoles || ['student'],
       badge: existing?.badge || 'Yangi Eko-Qahramon',
@@ -4393,7 +4414,7 @@ app.post('/api/user/onboarding', requireAuth, (req: AuthenticatedRequest, res) =
         reportsCount: existing?.reportsCount || 0,
         cleanupsCount: existing?.cleanupsCount || 0,
         treesPlanted: existing?.treesPlanted || 0,
-        streakDays: existing?.streakDays || 1,
+        streakDays: existing?.streakDays ?? 0,
         totalCoinsEarned: totalEarned,
       },
     });
@@ -4676,23 +4697,39 @@ app.post('/api/auth/phone-request-otp', async (req: AuthenticatedRequest, res) =
       req.authUser?.telegramChatId ||
       req.authUser?.telegramId;
 
-    centralDb.phoneOtps[key] = {
-      phoneKey: key,
-      phoneNumber: cleanPhone,
-      codeHash,
-      uid: matchedUser?.uid || req.authUser?.uid,
-      targetAction: req.authUser ? 'link' : 'login',
-      channel: chatTarget && activeBotToken ? 'telegram' : 'web',
-      createdAt: new Date(nowMs).toISOString(),
-      expiresAt: new Date(nowMs + 5 * 60 * 1000).toISOString(),
-      attempts: 0,
-    };
-    saveCentralDb();
+    if (!matchedUser && !req.authUser) {
+      return res.status(404).json({
+        error: "Bu telefon raqami bo'yicha ro'yxatdan o'tgan hisob topilmadi. Avval «Ro'yxat» bo'limidan o'ting yoki Telegram/Google orqali kiring.",
+        code: 'ACCOUNT_NOT_FOUND',
+      });
+    }
+
+    if (req.authUser && (!chatTarget || !activeBotToken)) {
+      return res.status(400).json({
+        error: !chatTarget
+          ? "Telegram OTP olish uchun avval profilingizni Telegram Bot (/link) bilan bog'lang."
+          : "Telegram bot serverda faollashtirilmagan.",
+        code: 'TELEGRAM_NOT_LINKED',
+      });
+    }
 
     if (chatTarget && activeBotToken) {
+      centralDb.phoneOtps[key] = {
+        phoneKey: key,
+        phoneNumber: cleanPhone,
+        codeHash,
+        uid: matchedUser?.uid || req.authUser?.uid,
+        targetAction: req.authUser ? 'link' : 'login',
+        channel: 'telegram',
+        createdAt: new Date(nowMs).toISOString(),
+        expiresAt: new Date(nowMs + 5 * 60 * 1000).toISOString(),
+        attempts: 0,
+      };
+      saveCentralDb();
+
       await sendTelegramMessage(
         chatTarget,
-        `🔐 <b>ECO HERO Tasdiqlash Kodi</b>\n\n📱 Raqam: <code>${cleanPhone}</code>\n🔢 Kod: <b>${otpCode}</b>\n⏳ Amal qilish muddati: 5 daqiqa.`
+        `🔐 <b>ECO HERO Tasdiqlash Kodi</b>\n\n📱 Raqam: <code>${escapeTelegramHtml(cleanPhone)}</code>\n🔢 Kod: <b>${otpCode}</b>\n⏳ Amal qilish muddati: 5 daqiqa.`
       );
       return res.json({
         success: true,
@@ -4703,15 +4740,15 @@ app.post('/api/auth/phone-request-otp', async (req: AuthenticatedRequest, res) =
       });
     }
 
+    saveCentralDb();
     return res.json({
       success: true,
-      deliveryChannel: matchedUser ? 'password_or_link' : 'new_phone',
+      deliveryChannel: 'password_or_link',
       hasExistingAccount: Boolean(matchedUser),
       hasPassword: Boolean(matchedUser?.passwordHash),
       expiresInSeconds: 300,
-      message: matchedUser
-        ? "Ushbu raqamga Telegram ulanmagan — mavjud parolingiz, Google yoki Telegram /web kodi orqali tasdiqlang."
-        : "Raqamingiz tasdiqlash uchun tayyor. Ro'yxatdan o'tish yoki profilingizga saqlashingiz mumkin.",
+      message:
+        "Ushbu raqamga Telegram ulanmagan — mavjud parolingiz, Google yoki Telegram /web kodi orqali tasdiqlang.",
     });
   } catch (err: any) {
     res.status(500).json({ error: err.message });
@@ -5668,7 +5705,7 @@ function syncOrCreateUserWithRole(params: {
       reportsCount: 0,
       cleanupsCount: 0,
       treesPlanted: 0,
-      streakDays: 1,
+      streakDays: 0,
       totalCoinsEarned: existing?.totalCoinsEarned ?? 150,
     },
   });
@@ -6464,7 +6501,7 @@ app.post('/api/admin/roles/manage', requireRoles('super_admin'), (req: Authentic
     if (tg) {
       sendTelegramMessage(
         tg,
-        `🛡 <b>ROLINGIZ YANGILANDI</b>\n\nYangi holat: <b>${targetUser.role}</b>\nSabab: ${reason}`
+        `🛡 <b>ROLINGIZ YANGILANDI</b>\n\nYangi holat: <b>${escapeTelegramHtml(targetUser.role)}</b>\nSabab: ${escapeTelegramHtml(reason)}`
       ).catch(() => {});
     }
 
@@ -6525,10 +6562,10 @@ app.post('/api/roles/request', requireAuth, async (req: AuthenticatedRequest, re
 
     notifySuperAdminsTelegram(
       `🛡 <b>YANGI ROL UCHUN RUXSAT SO'ROVI</b>\n\n` +
-        `👤 <b>Foydalanuvchi:</b> ${newRequest.userName}\n` +
-        `🏫 <b>Maktab:</b> ${newRequest.userSchool}\n` +
-        `🎯 <b>Lavozim:</b> <b>${newRequest.requestedRoleName}</b>\n` +
-        `📝 <b>Sabab:</b> <i>${newRequest.reason}</i>`,
+        `👤 <b>Foydalanuvchi:</b> ${escapeTelegramHtml(newRequest.userName)}\n` +
+        `🏫 <b>Maktab:</b> ${escapeTelegramHtml(newRequest.userSchool)}\n` +
+        `🎯 <b>Lavozim:</b> <b>${escapeTelegramHtml(newRequest.requestedRoleName)}</b>\n` +
+        `📝 <b>Sabab:</b> <i>${escapeTelegramHtml(newRequest.reason)}</i>`,
       {
         reply_markup: {
           inline_keyboard: [
@@ -6572,7 +6609,7 @@ async function approveRoleRequestUnified(requestId: string, reviewedBy: string =
     if (chatId) {
       sendTelegramMessage(
         chatId,
-        `🎉 <b>TABRIKLAYMIZ! RUXSAT BERILDI!</b>\n\nSizning <b>${request.requestedRoleName}</b> roli bo'yicha so'rovingiz tasdiqlandi!`,
+        `🎉 <b>TABRIKLAYMIZ! RUXSAT BERILDI!</b>\n\nSizning <b>${escapeTelegramHtml(request.requestedRoleName)}</b> roli bo'yicha so'rovingiz tasdiqlandi!`,
         { reply_markup: { inline_keyboard: [[{ text: '🌍 ECO HERO ilovasini ochish', web_app: { url: APP_URL } }]] } }
       ).catch(() => {});
     }
@@ -17771,6 +17808,7 @@ interface RegistrationSession {
   firstTimeRefEligible?: boolean;
   lat?: number;
   lng?: number;
+  addressText?: string;
   requestedRole?: string;
   contactInfo?: string;
   verificationDetails?: string;
@@ -17782,11 +17820,21 @@ interface RegistrationSession {
   updatedAt: number;
 }
 
+const REGISTRATION_SESSION_TTL_MS = 2 * 60 * 60 * 1000;
+
 function getRegistrationSession(chatKey: string): RegistrationSession | undefined {
-  return centralDb.registrationSessions[chatKey];
+  const session = centralDb.registrationSessions[chatKey];
+  if (!session) return undefined;
+  if (session.updatedAt && Date.now() - Number(session.updatedAt) > REGISTRATION_SESSION_TTL_MS) {
+    delete centralDb.registrationSessions[chatKey];
+    saveCentralDb();
+    return undefined;
+  }
+  return session;
 }
 
 function setRegistrationSession(chatKey: string, session: RegistrationSession) {
+  session.updatedAt = Date.now();
   centralDb.registrationSessions[chatKey] = session;
   saveCentralDb();
 }
@@ -17883,6 +17931,25 @@ async function waitForPublicUrlBriefly(maxWaitMs = 3500): Promise<void> {
   }
 }
 
+function escapeTelegramHtml(value: unknown): string {
+  return String(value ?? '')
+    .replace(/&/g, '&amp;')
+    .replace(/</g, '&lt;')
+    .replace(/>/g, '&gt;');
+}
+
+async function prepareTelegramReplyMarkup(markup: any): Promise<any> {
+  if (!markup || typeof markup !== 'object') return undefined;
+  const normalized: any = { ...markup };
+  if (normalized.remove_keyboard && (normalized.inline_keyboard || normalized.keyboard)) {
+    delete normalized.remove_keyboard;
+  }
+  if (JSON.stringify(normalized).includes('web_app')) {
+    await waitForPublicUrlBriefly(3500);
+  }
+  return sanitizeTelegramReplyMarkup(normalized);
+}
+
 async function sendTelegramMessage(chatId: string | number, text: string, extraOptions: any = {}) {
   if (!activeBotToken) {
     console.log(`[Telegram Bot Simulation -> ${chatId}]: ${text}`);
@@ -17890,9 +17957,8 @@ async function sendTelegramMessage(chatId: string | number, text: string, extraO
   }
   try {
     const rawOptions = { ...extraOptions };
-    if (rawOptions.reply_markup && JSON.stringify(rawOptions.reply_markup).includes('web_app')) {
-      await waitForPublicUrlBriefly(3500);
-      const cleanedMarkup = sanitizeTelegramReplyMarkup(rawOptions.reply_markup);
+    if (rawOptions.reply_markup) {
+      const cleanedMarkup = await prepareTelegramReplyMarkup(rawOptions.reply_markup);
       if (cleanedMarkup) rawOptions.reply_markup = cleanedMarkup;
       else delete rawOptions.reply_markup;
     }
@@ -17909,9 +17975,15 @@ async function sendTelegramMessage(chatId: string | number, text: string, extraO
     });
     const data: any = await res.json();
     if (!data?.ok) {
-      console.error(`[Telegram Bot] sendMessage xatolik (chat=${chatId}):`, data?.description || data);
+      const desc = String(data?.description || '');
+      console.error(`[Telegram Bot] sendMessage xatolik (chat=${chatId}):`, desc || data);
       if (rawOptions.reply_markup || data?.error_code === 400) {
-        const retryBody: any = { chat_id: chatId, text: String(text).replace(/<[^>]+>/g, '') };
+        const isMarkupErr = /reply_markup|keyboard|button|web_app/i.test(desc);
+        const retryBody: any = {
+          chat_id: chatId,
+          text: String(text).replace(/<[^>]+>/g, ''),
+          ...(!isMarkupErr && rawOptions.reply_markup ? { reply_markup: rawOptions.reply_markup } : {}),
+        };
         const retryRes = await fetch(`https://api.telegram.org/bot${activeBotToken}/sendMessage`, {
           method: 'POST',
           headers: { 'Content-Type': 'application/json' },
@@ -17929,6 +18001,14 @@ async function sendTelegramMessage(chatId: string | number, text: string, extraO
 
 async function sendTelegramPhoto(chatId: string | number, photoUrl: string, caption: string, extraOptions: any = {}) {
   if (!activeBotToken) return { ok: true, simulated: true };
+  const rawOptions = { ...extraOptions };
+  if (rawOptions.reply_markup) {
+    const cleanedMarkup = await prepareTelegramReplyMarkup(rawOptions.reply_markup);
+    if (cleanedMarkup) rawOptions.reply_markup = cleanedMarkup;
+    else delete rawOptions.reply_markup;
+  }
+  const fallbackOptions = rawOptions.reply_markup ? { reply_markup: rawOptions.reply_markup } : {};
+
   try {
     const cleanUrl = String(photoUrl || '').trim();
     if (cleanUrl.startsWith('/uploads/') || cleanUrl.startsWith('/assets/')) {
@@ -17952,8 +18032,8 @@ async function sendTelegramPhoto(chatId: string | number, photoUrl: string, capt
         form.append('chat_id', String(chatId));
         form.append('caption', caption);
         form.append('parse_mode', 'HTML');
-        if (extraOptions?.reply_markup) {
-          form.append('reply_markup', JSON.stringify(extraOptions.reply_markup));
+        if (rawOptions.reply_markup) {
+          form.append('reply_markup', JSON.stringify(rawOptions.reply_markup));
         }
         form.append('photo', new Blob([buffer], { type: mime }), `ecohero_photo${ext}`);
         const uploadRes = await fetch(`https://api.telegram.org/bot${activeBotToken}/sendPhoto`, {
@@ -17962,7 +18042,9 @@ async function sendTelegramPhoto(chatId: string | number, photoUrl: string, capt
         });
         const uploadData: any = await uploadRes.json();
         if (uploadData?.ok) return uploadData;
+        console.error(`[Telegram Bot] local sendPhoto xatolik (chat=${chatId}):`, uploadData?.description || uploadData);
       }
+      return await sendTelegramMessage(chatId, caption, fallbackOptions);
     }
 
     const res = await fetch(`https://api.telegram.org/bot${activeBotToken}/sendPhoto`, {
@@ -17973,16 +18055,17 @@ async function sendTelegramPhoto(chatId: string | number, photoUrl: string, capt
         photo: cleanUrl,
         caption,
         parse_mode: 'HTML',
-        ...extraOptions,
+        ...rawOptions,
       }),
     });
     const data: any = await res.json();
     if (!data?.ok) {
-      return await sendTelegramMessage(chatId, `${caption}\n\n📷 Rasm: ${cleanUrl}`);
+      console.error(`[Telegram Bot] sendPhoto xatolik (chat=${chatId}):`, data?.description || data);
+      return await sendTelegramMessage(chatId, caption, fallbackOptions);
     }
     return data;
   } catch (err) {
-    return await sendTelegramMessage(chatId, caption).catch(() => ({ ok: false, error: err }));
+    return await sendTelegramMessage(chatId, caption, fallbackOptions).catch(() => ({ ok: false, error: err }));
   }
 }
 
@@ -18023,6 +18106,12 @@ async function answerCallbackQuery(callbackQueryId: string, text?: string) {
 async function editTelegramMessage(chatId: string | number, messageId: number, text: string, extraOptions: any = {}) {
   if (!activeBotToken) return;
   try {
+    const rawOptions = { ...extraOptions };
+    if (rawOptions.reply_markup) {
+      const cleanedMarkup = await prepareTelegramReplyMarkup(rawOptions.reply_markup);
+      if (cleanedMarkup) rawOptions.reply_markup = cleanedMarkup;
+      else delete rawOptions.reply_markup;
+    }
     const res = await fetch(`https://api.telegram.org/bot${activeBotToken}/editMessageText`, {
       method: 'POST',
       headers: { 'Content-Type': 'application/json' },
@@ -18031,10 +18120,31 @@ async function editTelegramMessage(chatId: string | number, messageId: number, t
         message_id: messageId,
         text,
         parse_mode: 'HTML',
-        ...extraOptions,
+        ...rawOptions,
       }),
     });
-    return await res.json();
+    const data: any = await res.json();
+    if (!data?.ok) {
+      const desc = String(data?.description || '');
+      if (!desc.includes('message is not modified')) {
+        console.error(`[Telegram Bot] editMessageText xatolik (chat=${chatId}):`, desc || data);
+        if (data?.error_code === 400) {
+          const isMarkupErr = /reply_markup|keyboard|button|web_app/i.test(desc);
+          const retryRes = await fetch(`https://api.telegram.org/bot${activeBotToken}/editMessageText`, {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify({
+              chat_id: chatId,
+              message_id: messageId,
+              text: String(text).replace(/<[^>]+>/g, ''),
+              ...(!isMarkupErr && rawOptions.reply_markup ? { reply_markup: rawOptions.reply_markup } : {}),
+            }),
+          });
+          return await retryRes.json();
+        }
+      }
+    }
+    return data;
   } catch {}
 }
 
@@ -18179,13 +18289,13 @@ app.post('/api/telegram/auth-webapp', (req, res) => {
       reportsCount: 0,
       treesPlanted: 0,
       cleanupsCount: 0,
-      streakDays: 1,
+      streakDays: 0,
       totalCoinsEarned: 0,
       activityStats: {
         reportsCount: 0,
         cleanupsCount: 0,
         treesPlanted: 0,
-        streakDays: 1,
+        streakDays: 0,
         totalCoinsEarned: 0,
       },
       referralCode: `ECO${String(tgUser.id).slice(-4)}`,
@@ -18308,7 +18418,7 @@ async function completeTelegramRegistration(
     reportsCount: existing?.reportsCount || 0,
     treesPlanted: existing?.treesPlanted || 0,
     cleanupsCount: existing?.cleanupsCount || 0,
-    streakDays: existing?.streakDays || 1,
+    streakDays: existing?.streakDays ?? 0,
     role:
       existing?.activeRole && ALL_USER_ROLES.includes(existing.activeRole)
         ? existing.activeRole
@@ -18333,7 +18443,7 @@ async function completeTelegramRegistration(
       reportsCount: existing?.reportsCount || 0,
       cleanupsCount: existing?.cleanupsCount || 0,
       treesPlanted: existing?.treesPlanted || 0,
-      streakDays: existing?.streakDays || 1,
+      streakDays: existing?.streakDays ?? 0,
       totalCoinsEarned: totalCoins,
     },
   });
@@ -18403,7 +18513,7 @@ async function completeTelegramRegistration(
         if (refChatId) {
           sendTelegramMessage(
             refChatId,
-            `🎉 <b>TAKLIF BONUSI!</b>\n\nDo'stingiz <b>${finalProfile.fullName}</b> birinchi marta botga qo'shilib sizning havolangiz orqali ro'yxatdan o'tdi!\n💰 Sizga <b>+${inviterBonus} EcoCoin</b> qo'shildi.`
+            `🎉 <b>TAKLIF BONUSI!</b>\n\nDo'stingiz <b>${escapeTelegramHtml(finalProfile.fullName)}</b> birinchi marta botga qo'shilib sizning havolangiz orqali ro'yxatdan o'tdi!\n💰 Sizga <b>+${inviterBonus} EcoCoin</b> qo'shildi.`
           ).catch(() => {});
         }
       }
@@ -18422,8 +18532,8 @@ async function completeTelegramRegistration(
   broadcastRealtimeEvent('db:updated', { scope: 'users' });
 
   const completedText = isNewUser
-    ? `🎉 <b>TABRIKLAYMIZ! RO'YXATDAN MUVAFFAQIYATLI O'TDINGIZ!</b>\n\nSizga dastlabki <b>+${welcomeReward} ECO COIN</b> sovg'a taqdim etildi! 💰${referralSummaryText}\n\n📋 <b>Sizning ma'lumotlaringiz (Yagona bazaga saqlandi):</b>\n👤 <b>Ism-familiya:</b> ${finalProfile.fullName}\n📱 <b>Telefon:</b> ${finalProfile.phoneNumber}\n📍 <b>Hudud:</b> ${finalProfile.region}, ${finalProfile.district}\n🏫 <b>Maktab va sinf:</b> ${finalProfile.schoolName} (${finalProfile.grade})\n🏆 <b>Maktab reytingi o'rni:</b> #${linkedSchool?.ratingRank || '-'}\n💰 <b>Balans:</b> ${finalProfile.ecoCoins} EcoCoin\n\nBuyruqlar: /report · /activity · /profile · /web · /sync · /invite · /coins · /help`
-    : `✅ <b>PROFILINGIZ YANGILANDI!</b>\n\n👤 <b>Ism:</b> ${finalProfile.fullName}\n🏫 <b>Maktab:</b> ${finalProfile.schoolName} (${finalProfile.grade})\n💰 <b>Balans:</b> ${finalProfile.ecoCoins} EcoCoin`;
+    ? `🎉 <b>TABRIKLAYMIZ! RO'YXATDAN MUVAFFAQIYATLI O'TDINGIZ!</b>\n\nSizga dastlabki <b>+${welcomeReward} ECO COIN</b> sovg'a taqdim etildi! 💰${referralSummaryText}\n\n📋 <b>Sizning ma'lumotlaringiz (Yagona bazaga saqlandi):</b>\n👤 <b>Ism-familiya:</b> ${escapeTelegramHtml(finalProfile.fullName)}\n📱 <b>Telefon:</b> ${escapeTelegramHtml(finalProfile.phoneNumber)}\n📍 <b>Hudud:</b> ${escapeTelegramHtml(finalProfile.region)}, ${escapeTelegramHtml(finalProfile.district)}\n🏫 <b>Maktab va sinf:</b> ${escapeTelegramHtml(finalProfile.schoolName)} (${escapeTelegramHtml(finalProfile.grade)})\n🏆 <b>Maktab reytingi o'rni:</b> #${linkedSchool?.ratingRank || '-'}\n💰 <b>Balans:</b> ${finalProfile.ecoCoins} EcoCoin\n\nBuyruqlar: /report · /activity · /profile · /web · /sync · /invite · /coins · /help`
+    : `✅ <b>PROFILINGIZ YANGILANDI!</b>\n\n👤 <b>Ism:</b> ${escapeTelegramHtml(finalProfile.fullName)}\n🏫 <b>Maktab:</b> ${escapeTelegramHtml(finalProfile.schoolName)} (${escapeTelegramHtml(finalProfile.grade)})\n💰 <b>Balans:</b> ${finalProfile.ecoCoins} EcoCoin`;
 
   await sendTelegramMessage(chatId, completedText, {
     reply_markup: {
@@ -18604,8 +18714,12 @@ async function handleTelegramUpdateSerialized(update: any) {
 
       if (data.startsWith('reg_reg:')) {
         if (!session) session = { mode: 'REGISTER', step: 'REGION', updatedAt: Date.now() };
-        const regIdx = Math.max(0, parseInt(data.replace('reg_reg:', ''), 10) || 0);
-        const resolvedReg = UZBEKISTAN_REGIONS[regIdx] || UZBEKISTAN_REGIONS[0];
+        const regIdx = parseInt(data.replace('reg_reg:', ''), 10);
+        if (Number.isNaN(regIdx) || regIdx < 0 || regIdx >= UZBEKISTAN_REGIONS.length) {
+          await sendTelegramMessage(chatId, "⚠️ Viloyat noto'g'ri tanlandi. Qaytadan urinib ko'ring.");
+          return;
+        }
+        const resolvedReg = UZBEKISTAN_REGIONS[regIdx];
         session.region = resolvedReg;
         session.step = 'DISTRICT';
         session.updatedAt = Date.now();
@@ -18619,7 +18733,7 @@ async function handleTelegramUpdateSerialized(update: any) {
           districtButtons.push(row);
         }
 
-        await sendTelegramMessage(chatId, `✅ Viloyat: <b>${resolvedReg}</b>\n\n4️⃣ <b>Tuman yoki shahringizni tanlang:</b>`, {
+        await sendTelegramMessage(chatId, `✅ Viloyat: <b>${escapeTelegramHtml(resolvedReg)}</b>\n\n4️⃣ <b>Tuman yoki shahringizni tanlang:</b>`, {
           reply_markup: { inline_keyboard: districtButtons },
         });
         return;
@@ -18634,13 +18748,15 @@ async function handleTelegramUpdateSerialized(update: any) {
         const distIdx = hasComposite ? parseInt(parts[1], 10) : parseInt(parts[0], 10);
 
         const resolvedRegion =
-          (regIdx >= 0 && UZBEKISTAN_REGIONS[regIdx]) ||
+          (regIdx >= 0 && regIdx < UZBEKISTAN_REGIONS.length ? UZBEKISTAN_REGIONS[regIdx] : undefined) ||
           session?.region ||
           existingTgUser?.region ||
           UZBEKISTAN_REGIONS[0];
         const distList = UZBEKISTAN_DISTRICTS[resolvedRegion] || [];
         const resolvedDistrict =
-          (!Number.isNaN(distIdx) && distList[distIdx]) || distList[0] || 'Markaziy tumani';
+          (!Number.isNaN(distIdx) && distIdx >= 0 && distIdx < distList.length ? distList[distIdx] : undefined) ||
+          distList[0] ||
+          'Markaziy tumani';
 
         if (!session) {
           session = {
@@ -18660,15 +18776,19 @@ async function handleTelegramUpdateSerialized(update: any) {
         await sendTelegramMessage(
           chatId,
           session.mode === 'APPLY'
-            ? `✅ Hudud: <b>${resolvedRegion}, ${resolvedDistrict}</b>\n\n🏫 <b>Maktab raqamini yozing</b> (Masalan: <code>17</code>):`
-            : `✅ Hudud: <b>${resolvedRegion}, ${resolvedDistrict}</b>\n\n5️⃣ <b>Maktabingiz raqami yoki nomini yozib yuboring</b> (Masalan: <code>17-maktab</code>):`,
+            ? `✅ Hudud: <b>${escapeTelegramHtml(resolvedRegion)}, ${escapeTelegramHtml(resolvedDistrict)}</b>\n\n🏫 <b>Maktab raqamini yozing</b> (Masalan: <code>17</code>):`
+            : `✅ Hudud: <b>${escapeTelegramHtml(resolvedRegion)}, ${escapeTelegramHtml(resolvedDistrict)}</b>\n\n5️⃣ <b>Maktabingiz raqami yoki nomini yozib yuboring</b> (Masalan: <code>17-maktab</code>):`,
           { reply_markup: { remove_keyboard: true } }
         );
         return;
       }
 
       if (data.startsWith('reg_grade:')) {
-        const chosenGrade = data.replace('reg_grade:', '');
+        const chosenGrade = data.replace('reg_grade:', '').trim();
+        if (!chosenGrade) {
+          await sendTelegramMessage(chatId, "⚠️ Sinf noto'g'ri tanlandi. Qaytadan tanlang.");
+          return;
+        }
         if (!session) {
           const existingTgUser = findUserByAnyIdentifier({ telegramId: chatKey, chatId: chatKey });
           session = {
@@ -18688,7 +18808,12 @@ async function handleTelegramUpdateSerialized(update: any) {
       }
 
       if (data.startsWith('apply_role:')) {
-        const requestedRole = data.replace('apply_role:', '');
+        const requestedRole = data.replace('apply_role:', '').trim();
+        const allowedApplyRoles = ['ambassador', 'school_admin', 'district_coordinator', 'regional_coordinator'];
+        if (!allowedApplyRoles.includes(requestedRole)) {
+          await sendTelegramMessage(chatId, "⚠️ Noto'g'ri lavozim tanlandi. /apply buyrug'ini qayta yuboring.");
+          return;
+        }
         const existingUser = findUserByAnyIdentifier({ telegramId: chatKey, chatId: chatKey });
         const regionButtons = [];
         for (let i = 0; i < UZBEKISTAN_REGIONS.length; i += 2) {
@@ -18704,14 +18829,19 @@ async function handleTelegramUpdateSerialized(update: any) {
           contactInfo: existingUser?.phoneNumber || '',
           updatedAt: Date.now(),
         });
-        await sendTelegramMessage(chatId, `🎯 Tanlangan lavozim: <b>${requestedRole}</b>\n\n📍 <b>Viloyatingizni tanlang:</b>`, {
+        await sendTelegramMessage(chatId, `🎯 Tanlangan lavozim: <b>${escapeTelegramHtml(requestedRole)}</b>\n\n📍 <b>Viloyatingizni tanlang:</b>`, {
           reply_markup: { inline_keyboard: regionButtons },
         });
         return;
       }
 
       if (data.startsWith('act_cat:')) {
-        const activityCategory = data.replace('act_cat:', '');
+        const activityCategory = data.replace('act_cat:', '').trim();
+        const allowedActCats = ['tree_planting', 'tree_care', 'school_garden', 'waste_sorting', 'awareness_video', 'environmental_campaign'];
+        if (!allowedActCats.includes(activityCategory)) {
+          await sendTelegramMessage(chatId, "⚠️ Faoliyat turi noto'g'ri tanlandi. /activity buyrug'ini qayta yuboring.");
+          return;
+        }
         setRegistrationSession(chatKey, {
           mode: 'ACTIVITY',
           step: 'ACT_MEDIA',
@@ -18720,13 +18850,18 @@ async function handleTelegramUpdateSerialized(update: any) {
         });
         await sendTelegramMessage(
           chatId,
-          `📸 <b>${activityCategory}</b> faoliyatingiz uchun <b>rasm yoki video</b> yuboring:`
+          `📸 <b>${escapeTelegramHtml(activityCategory)}</b> faoliyatingiz uchun <b>rasm yoki video</b> yuboring:`
         );
         return;
       }
 
       if (data.startsWith('rep_cat:')) {
-        const reportCategory = data.replace('rep_cat:', '');
+        const reportCategory = data.replace('rep_cat:', '').trim();
+        const allowedRepCats = ['waste', 'water', 'deforestation', 'greening_needed', 'electrical_hazard', 'chemical_hazard'];
+        if (!allowedRepCats.includes(reportCategory)) {
+          await sendTelegramMessage(chatId, "⚠️ Muammo turi noto'g'ri tanlandi. /report buyrug'ini qayta yuboring.");
+          return;
+        }
         const hazardWarning =
           reportCategory === 'electrical_hazard' || reportCategory === 'chemical_hazard'
             ? `\n\n🚨 <b>XAVFSIZLIK ESLATMASI:</b> Elektr yoki kimyoviy chiqindilarga ASLO qo'l tekkizmang! Faqat xavfsiz masofadan suratga oling.`
@@ -18739,7 +18874,7 @@ async function handleTelegramUpdateSerialized(update: any) {
         });
         await sendTelegramMessage(
           chatId,
-          `⚠️ Muammo turi: <b>${reportCategory}</b>${hazardWarning}\n\n📸 Endi muammoning <b>rasm yoki videosini</b> yuboring:`
+          `⚠️ Muammo turi: <b>${escapeTelegramHtml(reportCategory)}</b>${hazardWarning}\n\n📸 Endi muammoning <b>rasm yoki videosini</b> yuboring:`
         );
         return;
       }
@@ -18767,7 +18902,7 @@ async function handleTelegramUpdateSerialized(update: any) {
         if (data.startsWith('deliver_ord:')) {
           const orderId = data.replace('deliver_ord:', '');
           const order = centralDb.shopOrders.find((o) => o.id === orderId);
-          if (order) {
+          if (order && order.status !== 'delivered') {
             order.status = 'delivered';
             order.approvedAt = new Date().toISOString();
             saveCentralDb();
@@ -18775,7 +18910,7 @@ async function handleTelegramUpdateSerialized(update: any) {
             if (winnerUser?.telegramChatId || winnerUser?.telegramId) {
               sendTelegramMessage(
                 winnerUser.telegramChatId || winnerUser.telegramId,
-                `🎁 <b>SOVG'ANGIZ TOPSHIRILDI!</b>\n\n<b>${order.itemTitle}</b> (${order.voucherCode}) tasdiqlandi!`
+                `🎁 <b>SOVG'ANGIZ TOPSHIRILDI!</b>\n\n<b>${escapeTelegramHtml(order.itemTitle)}</b> (${escapeTelegramHtml(order.voucherCode)}) tasdiqlandi!`
               ).catch(() => {});
             }
           }
@@ -18784,7 +18919,7 @@ async function handleTelegramUpdateSerialized(update: any) {
               chatId,
               cq.message.message_id,
               order
-                ? `✅ <b>SOVG'A TOPSHIRILDI!</b>\n\n🎁 ${order.itemTitle}\n🎟 <code>${order.voucherCode}</code>\n👤 ${order.userName}`
+                ? `✅ <b>SOVG'A TOPSHIRILDI!</b>\n\n🎁 ${escapeTelegramHtml(order.itemTitle)}\n🎟 <code>${escapeTelegramHtml(order.voucherCode)}</code>\n👤 ${escapeTelegramHtml(order.userName)}`
                 : `⚠️ Buyurtma topilmadi`
             ).catch(() => {});
           }
@@ -18794,11 +18929,13 @@ async function handleTelegramUpdateSerialized(update: any) {
         if (data.startsWith('appr_rep:')) {
           const reportId = data.replace('appr_rep:', '');
           const reportData = await approveReportAndReward(reportId, 'verified', approverName);
-          if (reportData && cq.message?.message_id) {
+          if (cq.message?.message_id) {
             editTelegramMessage(
               chatId,
               cq.message.message_id,
-              `✅ <b>HISOBOT TASDIQLANDI (+${reportData.rewardCoins || getConfiguredReward('problemVerified')} ECO)!</b>\n\n📌 ${reportData.title}\n👤 ${reportData.reporterName} (${reportData.schoolName})`
+              reportData
+                ? `✅ <b>HISOBOT TASDIQLANDI (+${reportData.rewardCoins || getConfiguredReward('problemVerified')} ECO)!</b>\n\n📌 ${escapeTelegramHtml(reportData.title)}\n👤 ${escapeTelegramHtml(reportData.reporterName)} (${escapeTelegramHtml(reportData.schoolName)})`
+                : `⚠️ Hisobot topilmadi`
             ).catch(() => {});
           }
           return;
@@ -18813,7 +18950,11 @@ async function handleTelegramUpdateSerialized(update: any) {
             saveCentralDb();
           }
           if (cq.message?.message_id) {
-            editTelegramMessage(chatId, cq.message.message_id, `❌ <b>HISOBOT RAD ETILDI!</b>`).catch(() => {});
+            editTelegramMessage(
+              chatId,
+              cq.message.message_id,
+              report ? `❌ <b>HISOBOT RAD ETILDI!</b>` : `⚠️ Hisobot topilmadi`
+            ).catch(() => {});
           }
           return;
         }
@@ -18821,11 +18962,13 @@ async function handleTelegramUpdateSerialized(update: any) {
         if (data.startsWith('appr_role:')) {
           const reqId = data.replace('appr_role:', '');
           const roleReq = await approveRoleRequestUnified(reqId, approverName);
-          if (roleReq && cq.message?.message_id) {
+          if (cq.message?.message_id) {
             editTelegramMessage(
               chatId,
               cq.message.message_id,
-              `✅ <b>ROL TASDIQLANDI!</b>\n👤 ${roleReq.userName}\n🛡 Lavozim: ${roleReq.requestedRoleName}`
+              roleReq
+                ? `✅ <b>ROL TASDIQLANDI!</b>\n👤 ${escapeTelegramHtml(roleReq.userName)}\n🛡 Lavozim: ${escapeTelegramHtml(roleReq.requestedRoleName)}`
+                : `⚠️ Rol so'rovi topilmadi`
             ).catch(() => {});
           }
           return;
@@ -18840,7 +18983,11 @@ async function handleTelegramUpdateSerialized(update: any) {
             saveCentralDb();
           }
           if (cq.message?.message_id) {
-            editTelegramMessage(chatId, cq.message.message_id, `❌ <b>ROL SO'ROVI RAD ETILDI</b>`).catch(() => {});
+            editTelegramMessage(
+              chatId,
+              cq.message.message_id,
+              roleReq ? `❌ <b>ROL SO'ROVI RAD ETILDI</b>` : `⚠️ Rol so'rovi topilmadi`
+            ).catch(() => {});
           }
           return;
         }
@@ -18863,12 +19010,12 @@ async function handleTelegramUpdateSerialized(update: any) {
           if (cq.message?.message_id) {
             const label =
               resApp.error
-                ? `⚠️ Xatolik: ${resApp.error}`
+                ? `⚠️ Xatolik: ${escapeTelegramHtml(resApp.error)}`
                 : action === 'approve'
-                ? `✅ <b>ARIZA TASDIQLANDI!</b>\n👤 ${resApp.application?.fullName}\n🛡 ${resApp.application?.requestedRoleName}`
+                ? `✅ <b>ARIZA TASDIQLANDI!</b>\n👤 ${escapeTelegramHtml(resApp.application?.fullName)}\n🛡 ${escapeTelegramHtml(resApp.application?.requestedRoleName)}`
                 : action === 'reject'
-                ? `❌ <b>ARIZA RAD ETILDI</b>\n👤 ${resApp.application?.fullName}`
-                : `💬 <b>QO'SHIMCHA MA'LUMOT SO'RALDI</b>\n👤 ${resApp.application?.fullName}`;
+                ? `❌ <b>ARIZA RAD ETILDI</b>\n👤 ${escapeTelegramHtml(resApp.application?.fullName)}`
+                : `💬 <b>QO'SHIMCHA MA'LUMOT SO'RALDI</b>\n👤 ${escapeTelegramHtml(resApp.application?.fullName)}`;
             editTelegramMessage(chatId, cq.message.message_id, label).catch(() => {});
           }
           return;
@@ -18887,10 +19034,10 @@ async function handleTelegramUpdateSerialized(update: any) {
           });
           if (cq.message?.message_id) {
             const label = resMed.error
-              ? `⚠️ ${resMed.error}`
+              ? `⚠️ ${escapeTelegramHtml(resMed.error)}`
               : decision === 'APPROVED'
-              ? `✅ <b>MEDIA TASDIQLANDI (+${resMed.submission?.awardedCoins} ECO)!</b>\n👤 ${resMed.submission?.userName}`
-              : `❌ <b>MEDIA RAD ETILDI</b>\n👤 ${resMed.submission?.userName}`;
+              ? `✅ <b>MEDIA TASDIQLANDI (+${resMed.submission?.awardedCoins} ECO)!</b>\n👤 ${escapeTelegramHtml(resMed.submission?.userName)}`
+              : `❌ <b>MEDIA RAD ETILDI</b>\n👤 ${escapeTelegramHtml(resMed.submission?.userName)}`;
             editTelegramMessage(chatId, cq.message.message_id, label).catch(() => {});
           }
           return;
@@ -18992,13 +19139,16 @@ async function handleTelegramUpdateSerialized(update: any) {
           }
         );
       } catch (err: any) {
-        await sendTelegramMessage(chatId, `⚠️ JSON zaxira faylini o'qishda xatolik: ${err?.message || 'Noto‘g‘ri JSON'}`);
+        await sendTelegramMessage(chatId, `⚠️ JSON zaxira faylini o'qishda xatolik: ${escapeTelegramHtml(err?.message || 'Noto‘g‘ri JSON')}`);
       }
       return;
     }
 
+    const rawFirstToken = text.split(/\s+/)[0] || '';
+    const cmd = rawFirstToken.startsWith('/') ? rawFirstToken.split('@')[0].toLowerCase() : '';
+
     // Admin Token Switch Command (in-memory only; use TELEGRAM_BOT_TOKEN env for persistence)
-    if (text.startsWith('/token ') || text.startsWith('/settoken ')) {
+    if (cmd === '/token' || cmd === '/settoken') {
       const newToken = text.split(/\s+/)[1]?.trim();
       if (!isBotSuperAdmin) {
         await sendTelegramMessage(chatId, '⛔️ Ushbu buyruq faqat Super Admin uchun.');
@@ -19008,19 +19158,26 @@ async function handleTelegramUpdateSerialized(update: any) {
         await sendTelegramMessage(chatId, "⚠️ Token formati noto'g'ri.");
         return;
       }
-      const testRes = await fetch(`https://api.telegram.org/bot${newToken}/getMe`);
-      const testData = await testRes.json();
-      if (!testData.ok) {
-        await sendTelegramMessage(chatId, `❌ Bot token tasdiqlanmadi: ${testData.description}`);
-        return;
+      try {
+        const testRes = await fetch(`https://api.telegram.org/bot${newToken}/getMe`);
+        const testData: any = await testRes.json();
+        if (!testData?.ok) {
+          await sendTelegramMessage(chatId, `❌ Bot token tasdiqlanmadi: ${escapeTelegramHtml(testData?.description || 'Token xato')}`);
+          return;
+        }
+        activeBotToken = newToken;
+        activeBotUsername = testData.result.username;
+        lastSyncedMenuUrl = '';
+        pollingOffset = 0;
+        isWebhookMode = false;
+        startTelegramPolling(newToken);
+        await sendTelegramMessage(
+          chatId,
+          `✅ Yangi bot ulandi (joriy jarayon uchun): @${escapeTelegramHtml(activeBotUsername)}\nℹ️ Doimiy saqlash uchun TELEGRAM_BOT_TOKEN env o'zgaruvchisini yangilang.`
+        );
+      } catch (err: any) {
+        await sendTelegramMessage(chatId, `❌ Bot tokenni tekshirishda tarmoq xatoligi: ${escapeTelegramHtml(err?.message || 'Xatolik')}`);
       }
-      activeBotToken = newToken;
-      activeBotUsername = testData.result.username;
-      startTelegramPolling(newToken);
-      await sendTelegramMessage(
-        chatId,
-        `✅ Yangi bot ulandi (joriy jarayon uchun): @${activeBotUsername}\nℹ️ Doimiy saqlash uchun TELEGRAM_BOT_TOKEN env o'zgaruvchisini yangilang.`
-      );
       return;
     }
 
@@ -19080,7 +19237,6 @@ async function handleTelegramUpdateSerialized(update: any) {
           `👑 <b>XUSH KELIBSIZ, BOSH ADMINISTRATOR!</b>\n\n🛡 <b>Vakolat:</b> Super Admin\n💰 <b>Balans:</b> ${superProfile.ecoCoins || 0} EcoCoin`,
           {
             reply_markup: {
-              remove_keyboard: true,
               inline_keyboard: [[{ text: '🌍 ECO HERO Boshqaruv Panelini ochish', web_app: { url: APP_URL } }]],
             },
           }
@@ -19108,10 +19264,9 @@ async function handleTelegramUpdateSerialized(update: any) {
 
         await sendTelegramMessage(
           chatId,
-          `✅ <b>Hisobingiz muvaffaqiyatli bog'landi (Yagona Xotira), ${matchedExisting.fullName}!</b>\n\n🏫 <b>Maktab:</b> ${matchedExisting.schoolName}\n💰 <b>Balans:</b> ${matchedExisting.ecoCoins || 0} EcoCoin · ⚡ <b>XP:</b> ${matchedExisting.ecoXP || 0}\n\nBuyruqlar: /report, /activity, /web, /sync, /tasks, /coins`,
+          `✅ <b>Hisobingiz muvaffaqiyatli bog'landi (Yagona Xotira), ${escapeTelegramHtml(matchedExisting.fullName)}!</b>\n\n🏫 <b>Maktab:</b> ${escapeTelegramHtml(matchedExisting.schoolName)}\n💰 <b>Balans:</b> ${matchedExisting.ecoCoins || 0} EcoCoin · ⚡ <b>XP:</b> ${matchedExisting.ecoXP || 0}\n\nBuyruqlar: /report, /activity, /web, /sync, /tasks, /coins`,
           {
             reply_markup: {
-              remove_keyboard: true,
               inline_keyboard: [[{ text: '🌍 ECO HERO ilovasini ochish', web_app: { url: APP_URL } }]],
             },
           }
@@ -19126,6 +19281,7 @@ async function handleTelegramUpdateSerialized(update: any) {
         phoneVerified: true,
         fullName: contactFullName,
         referredBy: session?.referredBy,
+        firstTimeRefEligible: session?.firstTimeRefEligible,
         updatedAt: Date.now(),
       };
       setRegistrationSession(chatKey, session);
@@ -19141,20 +19297,31 @@ async function handleTelegramUpdateSerialized(update: any) {
 
       await sendTelegramMessage(
         chatId,
-        `✅ <b>Telefon raqam qabul qilindi:</b> ${rawPhone}\n👤 <b>Ism:</b> ${contactFullName}\n\n3️⃣ <b>Viloyatingizni tanlang:</b>`,
+        `✅ <b>Telefon raqam qabul qilindi:</b> ${escapeTelegramHtml(rawPhone)}\n👤 <b>Ism:</b> ${escapeTelegramHtml(contactFullName)}\n\n3️⃣ <b>Viloyatingizni tanlang:</b>`,
         { reply_markup: { inline_keyboard: regionButtons } }
       );
       return;
     }
 
     // 2. Incoming Photo / Video Handling for /activity or /report sessions
-    const hasPhoto = Boolean(msg.photo && msg.photo.length > 0);
+    const hasPhoto = Boolean((msg.photo && msg.photo.length > 0) || msg.document?.mime_type?.startsWith('image/'));
     const hasVideo = Boolean(msg.video || msg.document?.mime_type?.startsWith('video/'));
 
     if ((hasPhoto || hasVideo) && session && (session.step === 'ACT_MEDIA' || session.step === 'REP_MEDIA')) {
-      const fileId = hasVideo
-        ? msg.video?.file_id || msg.document?.file_id
-        : msg.photo[msg.photo.length - 1]?.file_id;
+      const fileObj = hasVideo
+        ? msg.video || msg.document
+        : msg.photo && msg.photo.length > 0
+        ? msg.photo[msg.photo.length - 1]
+        : msg.document;
+      const fileId = fileObj?.file_id;
+      const fileSize = Number(fileObj?.file_size || 0);
+      if (fileSize > 20 * 1024 * 1024) {
+        await sendTelegramMessage(
+          chatId,
+          "⚠️ Fayl hajmi 20 MB dan katta. Telegram bot orqali 20 MB gacha rasm/video yuboring yoki ilova ichidan yuklang."
+        );
+        return;
+      }
       const savedMedia = await downloadTelegramFileToUploads(fileId, hasVideo ? 'video' : 'image');
       if (!savedMedia) {
         await sendTelegramMessage(chatId, "⚠️ Media faylni yuklab bo'lmadi. Qayta urinib ko'ring.");
@@ -19201,11 +19368,18 @@ async function handleTelegramUpdateSerialized(update: any) {
         return;
       }
     } else if (hasPhoto || hasVideo) {
-      await sendTelegramMessage(
-        chatId,
-        '📸 Rasm yoki video yuborishdan oldin quyidagi buyruqlardan birini tanlang:\n\n• /report — Ekologik muammo yuborish\n• /activity — Ekologik faoliyat (daraxt ekish, tozalash) yuklash',
-        { reply_markup: { inline_keyboard: [[{ text: '🌍 ECO HERO ilovasini ochish', web_app: { url: APP_URL } }]] } }
-      );
+      if (session) {
+        await sendTelegramMessage(
+          chatId,
+          "⚠️ Hozirgi bosqichda rasm/video emas, so'ralgan matn yoki tugma kutilmoqda.\nDavom eting yoki joriy amalni bekor qilish uchun /cancel yuboring."
+        );
+      } else {
+        await sendTelegramMessage(
+          chatId,
+          '📸 Rasm yoki video yuborishdan oldin quyidagi buyruqlardan birini tanlang:\n\n• /report — Ekologik muammo yuborish\n• /activity — Ekologik faoliyat (daraxt ekish, tozalash) yuklash',
+          { reply_markup: { inline_keyboard: [[{ text: '🌍 ECO HERO ilovasini ochish', web_app: { url: APP_URL } }]] } }
+        );
+      }
       return;
     }
 
@@ -19225,7 +19399,7 @@ async function handleTelegramUpdateSerialized(update: any) {
     }
 
     // 3. /start, /menu, /help, /cancel commands (always clear stale active session)
-    if (text === '/cancel' || text === '/bekor') {
+    if (cmd === '/cancel' || cmd === '/bekor') {
       deleteRegistrationSession(chatKey);
       await sendTelegramMessage(chatId, '✅ Joriy amal bekor qilindi. Barcha buyruqlar: /help', {
         reply_markup: { remove_keyboard: true },
@@ -19233,7 +19407,7 @@ async function handleTelegramUpdateSerialized(update: any) {
       return;
     }
 
-    if (text === '/help' || text === '/yordam') {
+    if (cmd === '/help' || cmd === '/yordam') {
       await sendTelegramMessage(
         chatId,
         `🌿 <b>ECO HERO BOT — BARCHA BUYRUQLAR</b>\n\n` +
@@ -19261,7 +19435,7 @@ async function handleTelegramUpdateSerialized(update: any) {
       return;
     }
 
-    if (text.startsWith('/link')) {
+    if (cmd === '/link') {
       const codeArg = text.split(/\s+/)[1]?.trim();
       if (!codeArg) {
         await sendTelegramMessage(
@@ -19272,16 +19446,15 @@ async function handleTelegramUpdateSerialized(update: any) {
       }
       const resLink = consumeTelegramLinkCode(codeArg, chatKey, username, userFirstName);
       if (!resLink.ok || !resLink.user) {
-        await sendTelegramMessage(chatId, `⚠️ ${resLink.error || "Bog'lash amalga oshmadi."}`);
+        await sendTelegramMessage(chatId, `⚠️ ${escapeTelegramHtml(resLink.error || "Bog'lash amalga oshmadi.")}`);
         return;
       }
       deleteRegistrationSession(chatKey);
       await sendTelegramMessage(
         chatId,
-        `✅ <b>YAGONA XOTIRA ULANGAN!</b>\n\n👤 <b>Profil:</b> ${resLink.user.fullName}\n💰 <b>Balans:</b> ${resLink.user.ecoCoins || 0} EcoCoin · ⚡ <b>XP:</b> ${resLink.user.ecoXP || 0}\n🏫 <b>Maktab:</b> ${resLink.user.schoolName || '-'}\n\nEndi Telegram Bot, Mini App va Veb / PWA ilovasida natijalaringiz 100% bir xil saqlanadi!`,
+        `✅ <b>YAGONA XOTIRA ULANGAN!</b>\n\n👤 <b>Profil:</b> ${escapeTelegramHtml(resLink.user.fullName)}\n💰 <b>Balans:</b> ${resLink.user.ecoCoins || 0} EcoCoin · ⚡ <b>XP:</b> ${resLink.user.ecoXP || 0}\n🏫 <b>Maktab:</b> ${escapeTelegramHtml(resLink.user.schoolName || '-')}\n\nEndi Telegram Bot, Mini App va Veb / PWA ilovasida natijalaringiz 100% bir xil saqlanadi!`,
         {
           reply_markup: {
-            remove_keyboard: true,
             inline_keyboard: [[{ text: '🌍 ECO HERO ilovasini ochish', web_app: { url: APP_URL } }]],
           },
         }
@@ -19289,7 +19462,7 @@ async function handleTelegramUpdateSerialized(update: any) {
       return;
     }
 
-    if (text === '/web' || text === '/login' || text.startsWith('/web@')) {
+    if (cmd === '/web' || cmd === '/login') {
       if (!regUser || !regUser.isOnboarded) {
         await sendTelegramMessage(chatId, "🌐 Veb-ilova / PWA ga kirish uchun avval botda ro'yxatdan o'ting:", {
           reply_markup: { inline_keyboard: [[{ text: "🚀 Ro'yxatdan o'tish", callback_data: 'restart_reg' }]] },
@@ -19305,7 +19478,7 @@ async function handleTelegramUpdateSerialized(update: any) {
       inlineRows.push([{ text: '📱 Mini Appda ochish', web_app: { url: APP_URL } }]);
       await sendTelegramMessage(
         chatId,
-        `🌐 <b>VEB-ILOVA VA PWA GA KIRISH (10 DAQIQA)</b>\n\n👤 <b>Hisob:</b> ${regUser.fullName}\n💰 <b>Balans:</b> ${regUser.ecoCoins || 0} EcoCoin\n\n🔑 <b>Bir martalik kirish kodi:</b> <code>${magic.code}</code>\n${isPublicHttps ? `\n🔗 Yoki tayyor havola orqali kiring:\n${magic.loginUrl}` : "\n📱 Brauzer yoki PWA ilovada «Kirish» → «Telegram Bot kodi bilan kirish» bo'limiga yuqoridagi kodni kiriting."}`,
+        `🌐 <b>VEB-ILOVA VA PWA GA KIRISH (10 DAQIQA)</b>\n\n👤 <b>Hisob:</b> ${escapeTelegramHtml(regUser.fullName)}\n💰 <b>Balans:</b> ${regUser.ecoCoins || 0} EcoCoin\n\n🔑 <b>Bir martalik kirish kodi:</b> <code>${magic.code}</code>\n${isPublicHttps ? `\n🔗 Yoki tayyor havola orqali kiring:\n${magic.loginUrl}` : "\n📱 Brauzer yoki PWA ilovada «Kirish» → «Telegram Bot kodi bilan kirish» bo'limiga yuqoridagi kodni kiriting."}`,
         {
           reply_markup: { inline_keyboard: inlineRows },
         }
@@ -19313,7 +19486,7 @@ async function handleTelegramUpdateSerialized(update: any) {
       return;
     }
 
-    if (text === '/sync' || text === '/sinxron') {
+    if (cmd === '/sync' || cmd === '/sinxron') {
       if (!regUser) {
         await sendTelegramMessage(chatId, "🔄 Sinxronlash uchun avval ro'yxatdan o'ting yoki veb-profilingizdan <code>/link KOD</code> yuboring.", {
           reply_markup: { inline_keyboard: [[{ text: "🚀 Ro'yxatdan o'tish", callback_data: 'restart_reg' }]] },
@@ -19325,7 +19498,7 @@ async function handleTelegramUpdateSerialized(update: any) {
       broadcastRealtimeEvent('db:updated', { scope: 'users' });
       await sendTelegramMessage(
         chatId,
-        `🔄 <b>YAGONA XOTIRA SINXRONLANDI!</b>\n\n👤 <b>Foydalanuvchi:</b> ${regUser.fullName}\n💰 <b>Balans:</b> ${regUser.ecoCoins || 0} EcoCoin\n⚡ <b>Tajriba:</b> ${regUser.ecoXP || 0} XP (Daraja ${regUser.level || 1})\n🔥 <b>Kunlik streak:</b> ${regUser.streakDays || 1} kun\n🏫 <b>Maktab:</b> ${regUser.schoolName || '-'}\n\nUshbu natijalar Bot, Mini App va Veb / PWA ilovasida bir vaqtning o'zida amal qiladi.`,
+        `🔄 <b>YAGONA XOTIRA SINXRONLANDI!</b>\n\n👤 <b>Foydalanuvchi:</b> ${escapeTelegramHtml(regUser.fullName)}\n💰 <b>Balans:</b> ${regUser.ecoCoins || 0} EcoCoin\n⚡ <b>Tajriba:</b> ${regUser.ecoXP || 0} XP (Daraja ${regUser.level || 1})\n🔥 <b>Kunlik streak:</b> ${regUser.streakDays || 0} kun\n🏫 <b>Maktab:</b> ${escapeTelegramHtml(regUser.schoolName || '-')}\n\nUshbu natijalar Bot, Mini App va Veb / PWA ilovasida bir vaqtning o'zida amal qiladi.`,
         {
           reply_markup: {
             inline_keyboard: [[{ text: '🌍 ECO HERO ilovasini ochish', web_app: { url: APP_URL } }]],
@@ -19335,7 +19508,7 @@ async function handleTelegramUpdateSerialized(update: any) {
       return;
     }
 
-    if (text.startsWith('/start')) {
+    if (cmd === '/start') {
       const startParam = text.split(/\s+/)[1]?.trim();
       deleteRegistrationSession(chatKey);
 
@@ -19343,15 +19516,14 @@ async function handleTelegramUpdateSerialized(update: any) {
         const linkCode = startParam.slice(5).trim();
         const resLink = consumeTelegramLinkCode(linkCode, chatKey, username, userFirstName);
         if (!resLink.ok || !resLink.user) {
-          await sendTelegramMessage(chatId, `⚠️ ${resLink.error || "Bog'lash amalga oshmadi."}`);
+          await sendTelegramMessage(chatId, `⚠️ ${escapeTelegramHtml(resLink.error || "Bog'lash amalga oshmadi.")}`);
           return;
         }
         await sendTelegramMessage(
           chatId,
-          `✅ <b>YAGONA XOTIRA ULANGAN!</b>\n\n👤 <b>Profil:</b> ${resLink.user.fullName}\n💰 <b>Balans:</b> ${resLink.user.ecoCoins || 0} EcoCoin · ⚡ <b>XP:</b> ${resLink.user.ecoXP || 0}\n🏫 <b>Maktab:</b> ${resLink.user.schoolName || '-'}\n\nEndi Telegram Bot, Mini App va Veb / PWA ilovasida natijalaringiz 100% bir xil!`,
+          `✅ <b>YAGONA XOTIRA ULANGAN!</b>\n\n👤 <b>Profil:</b> ${escapeTelegramHtml(resLink.user.fullName)}\n💰 <b>Balans:</b> ${resLink.user.ecoCoins || 0} EcoCoin · ⚡ <b>XP:</b> ${resLink.user.ecoXP || 0}\n🏫 <b>Maktab:</b> ${escapeTelegramHtml(resLink.user.schoolName || '-')}\n\nEndi Telegram Bot, Mini App va Veb / PWA ilovasida natijalaringiz 100% bir xil!`,
           {
             reply_markup: {
-              remove_keyboard: true,
               inline_keyboard: [[{ text: '🌍 ECO HERO ilovasini ochish', web_app: { url: APP_URL } }]],
             },
           }
@@ -19389,7 +19561,7 @@ async function handleTelegramUpdateSerialized(update: any) {
             ? `\n\nℹ️ <i>Siz botga avvaldan qo'shilganingiz sababli referal bonusi faqat botga birinchi marta kirayotgan do'stlarga beriladi.</i>`
             : '';
         await sendWelcome(
-          `🌿 <b>Assalomu alaykum, ${regUser.fullName}!</b>\n\n💰 <b>Balans:</b> ${regUser.ecoCoins} EcoCoin · ⚡ <b>${regUser.ecoXP || 0} XP</b>\n🏫 <b>Maktab:</b> ${regUser.schoolName}\n🛡 <b>Rol:</b> ${regUser.role}${refRejectedNotice}\n\n<b>Mavjud buyruqlar:</b>\n• /report — Ekologik muammo xabar qilish\n• /activity — Eko-faoliyat (foto/video) yuklash\n• /web — Veb / PWA ga kirish kodi · /sync — Sinxronlash\n• /profile — Profilim · /invite — Do'st taklif qilish\n• /tasks — Vazifalarim · /rank — Reytinglar · /coins — Hamyon`,
+          `🌿 <b>Assalomu alaykum, ${escapeTelegramHtml(regUser.fullName)}!</b>\n\n💰 <b>Balans:</b> ${regUser.ecoCoins} EcoCoin · ⚡ <b>${regUser.ecoXP || 0} XP</b>\n🏫 <b>Maktab:</b> ${escapeTelegramHtml(regUser.schoolName)}\n🛡 <b>Rol:</b> ${escapeTelegramHtml(regUser.role)}${refRejectedNotice}\n\n<b>Mavjud buyruqlar:</b>\n• /report — Ekologik muammo xabar qilish\n• /activity — Eko-faoliyat (foto/video) yuklash\n• /web — Veb / PWA ga kirish kodi · /sync — Sinxronlash\n• /profile — Profilim · /invite — Do'st taklif qilish\n• /tasks — Vazifalarim · /rank — Reytinglar · /coins — Hamyon`,
           {
             reply_markup: {
               inline_keyboard: [
@@ -19418,7 +19590,7 @@ async function handleTelegramUpdateSerialized(update: any) {
         updatedAt: Date.now(),
       });
       await sendWelcome(
-        `🌿 <b>Assalomu alaykum! ${brandName} platformasiga xush kelibsiz!</b>\n\nRo'yxatdan o'tib +${welcomeBonus} EcoCoin${canApplyReferral ? ` (+${inviteeBonus} birinchi qo'shilish bonusi)` : ''} olish uchun telefon raqamingizni yuboring:\n\n1️⃣ Pastdagi <b>«📲 Telefon raqamni yuborish»</b> tugmasini bosing:`,
+        `🌿 <b>Assalomu alaykum! ${escapeTelegramHtml(brandName)} platformasiga xush kelibsiz!</b>\n\nRo'yxatdan o'tib +${welcomeBonus} EcoCoin${canApplyReferral ? ` (+${inviteeBonus} birinchi qo'shilish bonusi)` : ''} olish uchun telefon raqamingizni yuboring:\n\n1️⃣ Pastdagi <b>«📲 Telefon raqamni yuborish»</b> tugmasini bosing:`,
         {
           reply_markup: {
             keyboard: [[{ text: '📲 Telefon raqamni yuborish', request_contact: true }]],
@@ -19430,7 +19602,7 @@ async function handleTelegramUpdateSerialized(update: any) {
       return;
     }
 
-    if (text === '/menu' || text.startsWith('/menu@')) {
+    if (cmd === '/menu') {
       deleteRegistrationSession(chatKey);
       await sendTelegramMessage(
         chatId,
@@ -19446,7 +19618,8 @@ async function handleTelegramUpdateSerialized(update: any) {
       return;
     }
 
-    if (text === '/profile' || text === '/profil') {
+    if (cmd === '/profile' || cmd === '/profil') {
+      deleteRegistrationSession(chatKey);
       if (!regUser || !regUser.isOnboarded) {
         await sendTelegramMessage(chatId, "Avval ro'yxatdan o'ting:", {
           reply_markup: { inline_keyboard: [[{ text: "🚀 Ro'yxatdan o'tish", callback_data: 'restart_reg' }]] },
@@ -19456,13 +19629,13 @@ async function handleTelegramUpdateSerialized(update: any) {
       await sendTelegramMessage(
         chatId,
         `👤 <b>SIZNING ECO HERO PROFILINGIZ</b>\n\n` +
-          `📛 <b>Ism:</b> ${regUser.fullName}\n` +
-          `📱 <b>Telefon:</b> ${regUser.phoneNumber || 'Kiritilmagan'}\n` +
-          `📍 <b>Hudud:</b> ${regUser.region}, ${regUser.district || '-'}\n` +
-          `🏫 <b>Maktab:</b> ${regUser.schoolName} (${regUser.grade || '-'})\n` +
-          `🛡 <b>Rol:</b> ${regUser.role}\n` +
+          `📛 <b>Ism:</b> ${escapeTelegramHtml(regUser.fullName)}\n` +
+          `📱 <b>Telefon:</b> ${escapeTelegramHtml(regUser.phoneNumber || 'Kiritilmagan')}\n` +
+          `📍 <b>Hudud:</b> ${escapeTelegramHtml(regUser.region)}, ${escapeTelegramHtml(regUser.district || '-')}\n` +
+          `🏫 <b>Maktab:</b> ${escapeTelegramHtml(regUser.schoolName)} (${escapeTelegramHtml(regUser.grade || '-')})\n` +
+          `🛡 <b>Rol:</b> ${escapeTelegramHtml(regUser.role)}\n` +
           `💰 <b>Balans:</b> ${regUser.ecoCoins || 0} EcoCoin\n` +
-          `🔥 <b>Faollik:</b> ${regUser.streakDays || 1} kun · 🏆 <b>Taklif kodi:</b> <code>${regUser.referralCode || '-'}</code>`,
+          `🔥 <b>Faollik:</b> ${regUser.streakDays || 0} kun · 🏆 <b>Taklif kodi:</b> <code>${escapeTelegramHtml(regUser.referralCode || '-')}</code>`,
         {
           reply_markup: {
             inline_keyboard: [
@@ -19475,7 +19648,7 @@ async function handleTelegramUpdateSerialized(update: any) {
       return;
     }
 
-    if (text === '/invite' || text === '/taklif') {
+    if (cmd === '/invite' || cmd === '/taklif') {
       if (!regUser || !regUser.isOnboarded) {
         await sendTelegramMessage(chatId, "Taklif havolasi olish uchun avval ro'yxatdan o'ting:", {
           reply_markup: { inline_keyboard: [[{ text: "🚀 Ro'yxatdan o'tish", callback_data: 'restart_reg' }]] },
@@ -19506,7 +19679,7 @@ async function handleTelegramUpdateSerialized(update: any) {
       return;
     }
 
-    if (text === '/stats' || text === '/jonli' || text.startsWith('/stats@')) {
+    if (cmd === '/stats' || cmd === '/jonli') {
       reconcileSchoolsAndStudents(false);
       const metrics = computeLiveMetrics();
       const topLiveSchools = getLiveSchoolsList(true).slice(0, 5);
@@ -19515,7 +19688,7 @@ async function handleTelegramUpdateSerialized(update: any) {
           ? topLiveSchools
               .map(
                 (s, i) =>
-                  `${i + 1}. <b>${s.name}</b> — ${s.registeredStudentsCount || s.studentsCount || 0} o'quvchi · ${s.totalCoins || 0} ECO`
+                  `${i + 1}. <b>${escapeTelegramHtml(s.name)}</b> — ${s.registeredStudentsCount || s.studentsCount || 0} o'quvchi · ${s.totalCoins || 0} ECO`
               )
               .join('\n')
           : "Hozircha maktablar ro'yxatdan o'tmagan.";
@@ -19538,7 +19711,7 @@ async function handleTelegramUpdateSerialized(update: any) {
       return;
     }
 
-    if (text === '/botusers' || text === '/foydalanuvchilar' || text.startsWith('/botusers@')) {
+    if (cmd === '/botusers' || cmd === '/foydalanuvchilar') {
       if (!isBotSuperAdmin) {
         await sendTelegramMessage(chatId, '⛔️ Ushbu buyruq faqat Super Admin uchun.');
         return;
@@ -19549,14 +19722,14 @@ async function handleTelegramUpdateSerialized(update: any) {
       const topLines = detectedUsers
         .slice(0, 20)
         .map((u, idx) => {
-          const uname = u.username ? ` (${u.username})` : '';
-          const schoolLabel = u.schoolName && u.schoolName !== 'Maktab kiritilmagan' ? ` · ${u.schoolName}` : '';
-          return `${idx + 1}. <b>${u.fullName}</b>${uname}\n    🆔 <code>${u.telegramId || u.uid}</code>${schoolLabel} · ${u.ecoCoins} ECO`;
+          const uname = u.username ? ` (${escapeTelegramHtml(u.username)})` : '';
+          const schoolLabel = u.schoolName && u.schoolName !== 'Maktab kiritilmagan' ? ` · ${escapeTelegramHtml(u.schoolName)}` : '';
+          return `${idx + 1}. <b>${escapeTelegramHtml(u.fullName)}</b>${uname}\n    🆔 <code>${escapeTelegramHtml(u.telegramId || u.uid)}</code>${schoolLabel} · ${u.ecoCoins} ECO`;
         })
         .join('\n');
       const diskWarn = !summary.persistentVolumeActive
-        ? `\n\n⚠️ <b>MUHIM OGOHLANTIRISH (Railway Volume yo'q!):</b>\nServerda <code>DATA_DIR</code> / Volume ulanmagan (<code>${summary.dataDir}</code>). Har safar Railway qayta yuklanganda eski lokal JSON o'chib ketadi. Telegram API o'chib ketgan eski tarixni qayta bermaydi.\n💡 Doimiy saqlash uchun Railway'da <code>/data</code> Volume + <code>DATA_DIR=/data</code> ulang va muntazam /backup olib turing (yoki .json zaxirani shu chatga tashlang).`
-        : `\n\n✅ <b>Doimiy Disk (Volume) faol:</b> <code>${summary.dataDir}</code> (${summary.snapshotsCount} snapshot)`;
+        ? `\n\n⚠️ <b>MUHIM OGOHLANTIRISH (Railway Volume yo'q!):</b>\nServerda <code>DATA_DIR</code> / Volume ulanmagan (<code>${escapeTelegramHtml(summary.dataDir)}</code>). Har safar Railway qayta yuklanganda eski lokal JSON o'chib ketadi. Telegram API o'chib ketgan eski tarixni qayta bermaydi.\n💡 Doimiy saqlash uchun Railway'da <code>/data</code> Volume + <code>DATA_DIR=/data</code> ulang va muntazam /backup olib turing (yoki .json zaxirani shu chatga tashlang).`
+        : `\n\n✅ <b>Doimiy Disk (Volume) faol:</b> <code>${escapeTelegramHtml(summary.dataDir)}</code> (${summary.snapshotsCount} snapshot)`;
       await sendTelegramMessage(
         chatId,
         `🤖 <b>BOTDAN JAMI FOYDALANGANLAR HISOBOTI</b>\n\n` +
@@ -19575,7 +19748,7 @@ async function handleTelegramUpdateSerialized(update: any) {
       return;
     }
 
-    if (text === '/backup' || text === '/zaxira' || text.startsWith('/backup@')) {
+    if (cmd === '/backup' || cmd === '/zaxira') {
       if (!isBotSuperAdmin) {
         await sendTelegramMessage(chatId, '⛔️ Ushbu buyruq faqat Super Admin uchun.');
         return;
@@ -19598,15 +19771,15 @@ async function handleTelegramUpdateSerialized(update: any) {
         });
         const docData: any = await docRes.json().catch(() => null);
         if (!docData?.ok) {
-          await sendTelegramMessage(chatId, `⚠️ Fayl yuborilmadi: ${docData?.description || 'Xatolik'}`);
+          await sendTelegramMessage(chatId, `⚠️ Fayl yuborilmadi: ${escapeTelegramHtml(docData?.description || 'Xatolik')}`);
         }
       } catch (err: any) {
-        await sendTelegramMessage(chatId, `⚠️ Zaxira yaratishda xatolik: ${err?.message || 'Noma‘lum xato'}`);
+        await sendTelegramMessage(chatId, `⚠️ Zaxira yaratishda xatolik: ${escapeTelegramHtml(err?.message || 'Noma‘lum xato')}`);
       }
       return;
     }
 
-    if (text === '/admin') {
+    if (cmd === '/admin') {
       if (!checkIsSuperAdmin({ telegramId: chatId, verifiedTelegram: true }) && !(regUser && checkIsSuperAdmin(regUser))) {
         await sendTelegramMessage(chatId, '⛔️ Ushbu buyruq faqat Super Admin uchun.');
         return;
@@ -19625,7 +19798,7 @@ async function handleTelegramUpdateSerialized(update: any) {
           `⏳ <b>Kutilayotgan muammolar:</b> ${pendingRep}\n` +
           `🎬 <b>Kutilayotgan media:</b> ${pendingMed}\n` +
           `🛡 <b>Kutilayotgan arizalar:</b> ${pendingApps}\n` +
-          `🌐 <b>Mini App URL:</b> <code>${APP_URL}</code>\n` +
+          `🌐 <b>Mini App URL:</b> <code>${escapeTelegramHtml(APP_URL)}</code>\n` +
           `📡 <b>Rejim:</b> ${isWebhookMode ? 'Webhook (24/7)' : 'Long-Polling'}\n\n` +
           `🛠 <b>Super Admin:</b> /botusers · /backup · /stats`,
         {
@@ -19638,7 +19811,7 @@ async function handleTelegramUpdateSerialized(update: any) {
     }
 
     // 4. Bot Feature Commands (/coins, /apply, /activity, /report, /tasks, /rank)
-    if (text === '/coins' || text.toLowerCase().includes('tang') || text.toLowerCase().includes('balans')) {
+    if (cmd === '/coins' || (!session && !cmd && (text.toLowerCase().includes('tang') || text.toLowerCase().includes('balans')))) {
       if (!regUser) {
         await sendTelegramMessage(chatId, "Hamyonni ko'rish uchun avval ro'yxatdan o'ting:", {
           reply_markup: { inline_keyboard: [[{ text: "🚀 Ro'yxatdan o'tish", callback_data: 'restart_reg' }]] },
@@ -19660,7 +19833,8 @@ async function handleTelegramUpdateSerialized(update: any) {
       return;
     }
 
-    if (text === '/apply') {
+    if (cmd === '/apply') {
+      deleteRegistrationSession(chatKey);
       if (!regUser || !regUser.isOnboarded) {
         await sendTelegramMessage(chatId, "Ariza topshirishdan oldin iltimos ro'yxatdan o'ting:", {
           reply_markup: { inline_keyboard: [[{ text: "🚀 Ro'yxatdan o'tish", callback_data: 'restart_reg' }]] },
@@ -19680,7 +19854,8 @@ async function handleTelegramUpdateSerialized(update: any) {
       return;
     }
 
-    if (text === '/activity') {
+    if (cmd === '/activity') {
+      deleteRegistrationSession(chatKey);
       if (!regUser || !regUser.isOnboarded) {
         await sendTelegramMessage(chatId, "Eko-faoliyat yuklashdan oldin iltimos ro'yxatdan o'ting:", {
           reply_markup: { inline_keyboard: [[{ text: "🚀 Ro'yxatdan o'tish", callback_data: 'restart_reg' }]] },
@@ -19699,7 +19874,8 @@ async function handleTelegramUpdateSerialized(update: any) {
       return;
     }
 
-    if (text === '/report') {
+    if (cmd === '/report') {
+      deleteRegistrationSession(chatKey);
       if (!regUser || !regUser.isOnboarded) {
         await sendTelegramMessage(chatId, "Muammo yuborishdan oldin iltimos ro'yxatdan o'ting:", {
           reply_markup: { inline_keyboard: [[{ text: "🚀 Ro'yxatdan o'tish", callback_data: 'restart_reg' }]] },
@@ -19719,7 +19895,7 @@ async function handleTelegramUpdateSerialized(update: any) {
       return;
     }
 
-    if (text === '/tasks') {
+    if (cmd === '/tasks') {
       if (!regUser) {
         await sendTelegramMessage(chatId, "Vazifalarni ko'rish uchun avval ro'yxatdan o'ting:", {
           reply_markup: { inline_keyboard: [[{ text: "🚀 Ro'yxatdan o'tish", callback_data: 'restart_reg' }]] },
@@ -19735,7 +19911,7 @@ async function handleTelegramUpdateSerialized(update: any) {
       }
       const lines = myTasks
         .slice(0, 6)
-        .map((t, idx) => `${idx + 1}. <b>${t.title}</b> — [${t.status}] (+${t.rewardCoins} ECO)\n   📝 ${t.instructions}`)
+        .map((t, idx) => `${idx + 1}. <b>${escapeTelegramHtml(t.title)}</b> — [${escapeTelegramHtml(t.status)}] (+${t.rewardCoins} ECO)\n   📝 ${escapeTelegramHtml(t.instructions)}`)
         .join('\n\n');
       await sendTelegramMessage(chatId, `📋 <b>EKO VAZIFALARINGIZ:</b>\n\n${lines}`, {
         reply_markup: { inline_keyboard: [[{ text: '🌍 Kabinetda boshqarish', web_app: { url: APP_URL } }]] },
@@ -19743,7 +19919,7 @@ async function handleTelegramUpdateSerialized(update: any) {
       return;
     }
 
-    if (text === '/rank') {
+    if (cmd === '/rank') {
       reconcileSchoolsAndStudents(false);
       recalculateSchoolRanks();
       const metrics = computeLiveMetrics();
@@ -19751,7 +19927,7 @@ async function handleTelegramUpdateSerialized(update: any) {
       const schoolLines = topSchools
         .map(
           (s, i) =>
-            `${i + 1}. <b>${s.name}</b> — ${s.registeredStudentsCount || s.studentsCount || 0} o'quvchi · ${s.totalCoins || 0} ECO`
+            `${i + 1}. <b>${escapeTelegramHtml(s.name)}</b> — ${s.registeredStudentsCount || s.studentsCount || 0} o'quvchi · ${s.totalCoins || 0} ECO`
         )
         .join('\n');
       await sendTelegramMessage(
@@ -19762,7 +19938,7 @@ async function handleTelegramUpdateSerialized(update: any) {
       return;
     }
 
-    if (text.startsWith('/check') || text.startsWith('/tekshir')) {
+    if (cmd === '/check' || cmd === '/tekshir') {
       const isAuthorizedChecker =
         checkIsSuperAdmin({ telegramId: chatKey, verifiedTelegram: true }) ||
         Boolean(regUser && hasAnyRole(regUser, ['school_admin', 'district_coordinator', 'regional_coordinator', 'moderator', 'super_admin']));
@@ -19777,18 +19953,26 @@ async function handleTelegramUpdateSerialized(update: any) {
       }
       const order = centralDb.shopOrders.find((o) => String(o.voucherCode || '').trim().toUpperCase() === codeArg);
       if (!order) {
-        await sendTelegramMessage(chatId, `❌ <b>PROMOKOD TOPILMADI:</b> <code>${codeArg}</code>\nBu o'quvchining sovg'a yutganligi bazada tasdiqlanmadi.`);
+        await sendTelegramMessage(chatId, `❌ <b>PROMOKOD TOPILMADI:</b> <code>${escapeTelegramHtml(codeArg)}</code>\nBu o'quvchining sovg'a yutganligi bazada tasdiqlanmadi.`);
         return;
       }
       await sendTelegramMessage(
         chatId,
-        `✅ <b>HAQIQIY YUTUQ VAUCHERI!</b>\n\n🎟 <b>Promokod:</b> <code>${order.voucherCode}</code>\n🎁 <b>Sovg'a:</b> ${order.itemTitle}\n👤 <b>G'olib:</b> ${order.userName}\n🏫 <b>Maktab:</b> ${order.schoolName}\n📌 <b>Holat:</b> ${order.status}\n🔗 <b>QR Havola:</b> ${APP_URL}/voucher/${order.voucherCode}`
+        `✅ <b>HAQIQIY YUTUQ VAUCHERI!</b>\n\n🎟 <b>Promokod:</b> <code>${escapeTelegramHtml(order.voucherCode)}</code>\n🎁 <b>Sovg'a:</b> ${escapeTelegramHtml(order.itemTitle)}\n👤 <b>G'olib:</b> ${escapeTelegramHtml(order.userName)}\n🏫 <b>Maktab:</b> ${escapeTelegramHtml(order.schoolName)}\n📌 <b>Holat:</b> ${escapeTelegramHtml(order.status)}\n🔗 <b>QR Havola:</b> ${escapeTelegramHtml(APP_URL)}/voucher/${escapeTelegramHtml(order.voucherCode)}`
       );
       return;
     }
 
     // 5. Multi-step Session Text Handling
     if (session) {
+      if (cmd) {
+        await sendTelegramMessage(
+          chatId,
+          "⚠️ Noma'lum buyruq. Joriy amalni bekor qilish uchun /cancel yuboring yoki so'ralgan ma'lumotni kiriting."
+        );
+        return;
+      }
+
       if (session.step === 'PHONE') {
         if (text.replace(/[^\d]/g, '').length >= 9) {
           const norm = text.startsWith('+') ? text : `+${text}`;
@@ -19811,7 +19995,7 @@ async function handleTelegramUpdateSerialized(update: any) {
           if (alreadySelf && alreadySelf.isOnboarded) {
             deleteRegistrationSession(chatKey);
             saveCentralDb();
-            await sendTelegramMessage(chatId, `✅ Hisobingiz faol, <b>${alreadySelf.fullName}</b>! /coins yoki /report yuborishingiz mumkin.`, {
+            await sendTelegramMessage(chatId, `✅ Hisobingiz faol, <b>${escapeTelegramHtml(alreadySelf.fullName)}</b>! /coins yoki /report yuborishingiz mumkin.`, {
               reply_markup: { remove_keyboard: true },
             });
             return;
@@ -19820,7 +20004,7 @@ async function handleTelegramUpdateSerialized(update: any) {
           session.phoneVerified = false;
           session.step = 'NAME';
           setRegistrationSession(chatKey, session);
-          await sendTelegramMessage(chatId, `✅ Telefon qabul qilindi: <b>${norm}</b>\n\n2️⃣ <b>Ism va familiyangizni kiriting:</b>`, {
+          await sendTelegramMessage(chatId, `✅ Telefon qabul qilindi: <b>${escapeTelegramHtml(norm)}</b>\n\n2️⃣ <b>Ism va familiyangizni kiriting:</b>`, {
             reply_markup: { remove_keyboard: true },
           });
         } else {
@@ -19836,8 +20020,9 @@ async function handleTelegramUpdateSerialized(update: any) {
       }
 
       if (session.step === 'NAME') {
-        if (text.length >= 2) {
-          session.fullName = text;
+        const cleanName = text.trim();
+        if (cleanName.length >= 2 && cleanName.length <= 120) {
+          session.fullName = cleanName;
           session.step = 'REGION';
           setRegistrationSession(chatKey, session);
 
@@ -19847,18 +20032,19 @@ async function handleTelegramUpdateSerialized(update: any) {
             if (i + 1 < UZBEKISTAN_REGIONS.length) row.push({ text: `📍 ${UZBEKISTAN_REGIONS[i + 1]}`, callback_data: `reg_reg:${i + 1}` });
             regionButtons.push(row);
           }
-          await sendTelegramMessage(chatId, `✅ Ism: <b>${text}</b>\n\n3️⃣ <b>Viloyatni tanlang:</b>`, {
+          await sendTelegramMessage(chatId, `✅ Ism: <b>${escapeTelegramHtml(cleanName)}</b>\n\n3️⃣ <b>Viloyatni tanlang:</b>`, {
             reply_markup: { inline_keyboard: regionButtons },
           });
         } else {
-          await sendTelegramMessage(chatId, "⚠️ Iltimos, ism va familiyangizni to'liq kiriting:");
+          await sendTelegramMessage(chatId, "⚠️ Iltimos, ism va familiyangizni to'liq kiriting (kamida 2 ta belgi):");
         }
         return;
       }
 
       if (session.step === 'SCHOOL') {
-        if (text.length >= 1) {
-          session.schoolName = text;
+        const cleanSchoolInput = text.trim();
+        if (cleanSchoolInput.length >= 2) {
+          session.schoolName = cleanSchoolInput.slice(0, 120);
           session.step = 'GRADE';
           setRegistrationSession(chatKey, session);
 
@@ -19868,22 +20054,34 @@ async function handleTelegramUpdateSerialized(update: any) {
             [{ text: '9-sinf', callback_data: 'reg_grade:9-sinf' }, { text: '10-sinf', callback_data: 'reg_grade:10-sinf' }],
             [{ text: '11-sinf', callback_data: 'reg_grade:11-sinf' }, { text: 'Talaba / Yoshlar', callback_data: 'reg_grade:Talaba' }],
           ];
-          await sendTelegramMessage(chatId, `✅ Maktab: <b>${text}</b>\n\n6️⃣ <b>Sinfingizni tanlang:</b>`, {
+          await sendTelegramMessage(chatId, `✅ Maktab: <b>${escapeTelegramHtml(session.schoolName)}</b>\n\n6️⃣ <b>Sinfingizni tanlang:</b>`, {
             reply_markup: { inline_keyboard: gradeButtons },
           });
+        } else {
+          await sendTelegramMessage(chatId, "⚠️ Iltimos, maktabingiz raqami yoki nomini kiriting (Masalan: <code>17-maktab</code>):");
         }
         return;
       }
 
       if (session.step === 'GRADE') {
-        session.grade = text;
+        const cleanGrade = text.trim().slice(0, 24);
+        if (!cleanGrade) {
+          await sendTelegramMessage(chatId, "⚠️ Iltimos, sinfingizni tanlang yoki kiriting (Masalan: <code>9-sinf</code>):");
+          return;
+        }
+        session.grade = cleanGrade;
         await completeTelegramRegistration(chatId, session, username, userFirstName);
         return;
       }
 
       // /apply steps
       if (session.step === 'APPLY_SCHOOL_NUM') {
-        session.schoolNumber = text.trim();
+        const cleanNum = text.trim();
+        if (!cleanNum || cleanNum.length > 20) {
+          await sendTelegramMessage(chatId, "⚠️ Maktab raqamini to'g'ri kiriting (Masalan: <code>17</code>):");
+          return;
+        }
+        session.schoolNumber = cleanNum;
         session.step = 'APPLY_SCHOOL_NAME';
         setRegistrationSession(chatKey, session);
         await sendTelegramMessage(chatId, "🏫 <b>Maktabning rasmiy to'liq nomini yozing</b> (Masalan: <code>17-sonli umumta'lim maktabi</code>):");
@@ -19891,7 +20089,12 @@ async function handleTelegramUpdateSerialized(update: any) {
       }
 
       if (session.step === 'APPLY_SCHOOL_NAME') {
-        session.schoolName = text.trim();
+        const cleanName = text.trim();
+        if (cleanName.length < 3) {
+          await sendTelegramMessage(chatId, "⚠️ Maktabning rasmiy nomini kamida 3 ta belgi bilan kiriting:");
+          return;
+        }
+        session.schoolName = cleanName;
         session.step = 'APPLY_CONTACT';
         setRegistrationSession(chatKey, session);
         await sendTelegramMessage(chatId, '📞 <b>Aloqa raqamingizni kiriting</b> (+998 ...):');
@@ -19899,7 +20102,12 @@ async function handleTelegramUpdateSerialized(update: any) {
       }
 
       if (session.step === 'APPLY_CONTACT') {
-        session.contactInfo = text.trim();
+        const cleanContact = text.trim();
+        if (cleanContact.replace(/\D/g, '').length < 9 && !/^@[a-zA-Z0-9_]{3,}$/.test(cleanContact)) {
+          await sendTelegramMessage(chatId, "⚠️ Aloqa uchun to'g'ri telefon raqami (+998...) yoki @username kiriting:");
+          return;
+        }
+        session.contactInfo = cleanContact;
         session.step = 'APPLY_VERIFY';
         setRegistrationSession(chatKey, session);
         await sendTelegramMessage(chatId, "📝 <b>Tasdiqlovchi ma'lumot yozing</b> (Tajriba, maktabdagi rolingiz yoki tavsiya):");
@@ -19907,6 +20115,11 @@ async function handleTelegramUpdateSerialized(update: any) {
       }
 
       if (session.step === 'APPLY_VERIFY') {
+        const cleanVerify = text.trim();
+        if (cleanVerify.length < 5) {
+          await sendTelegramMessage(chatId, "⚠️ Tasdiqlovchi ma'lumot kamida 5 ta belgidan iborat bo'lishi kerak:");
+          return;
+        }
         const callerUid = regUser?.uid || `user_tg_${chatKey}`;
         const school = findOrCreateSchool({
           schoolName: session.schoolName || 'Maktab',
@@ -19924,7 +20137,7 @@ async function handleTelegramUpdateSerialized(update: any) {
         deleteRegistrationSession(chatKey);
 
         if (dup) {
-          await sendTelegramMessage(chatId, `⚠️ <b>Ariza qabul qilinmadi:</b>\n${dup}`);
+          await sendTelegramMessage(chatId, `⚠️ <b>Ariza qabul qilinmadi:</b>\n${escapeTelegramHtml(dup)}`);
           return;
         }
 
@@ -19942,7 +20155,7 @@ async function handleTelegramUpdateSerialized(update: any) {
           requestedRole: session.requestedRole || 'ambassador',
           requestedRoleName: session.requestedRole || 'ambassador',
           contactInfo: session.contactInfo || regUser?.phoneNumber || '',
-          verificationDetails: text.trim(),
+          verificationDetails: cleanVerify,
           status: 'pending',
           createdAt: new Date().toISOString(),
         };
@@ -19951,7 +20164,7 @@ async function handleTelegramUpdateSerialized(update: any) {
         broadcastRealtimeEvent('db:updated', { scope: 'applications' });
 
         notifySuperAdminsTelegram(
-          `📋 <b>YANGI BOT ORQALI ARIZA</b>\n\n👤 ${newApp.fullName} (TG: ${chatKey})\n📍 ${newApp.region}, ${newApp.district}\n🏫 #${newApp.schoolNumber} ${newApp.officialSchoolName}\n🎯 Lavozim: <b>${newApp.requestedRole}</b>\n📞 ${newApp.contactInfo}\n📝 ${newApp.verificationDetails}`,
+          `📋 <b>YANGI BOT ORQALI ARIZA</b>\n\n👤 ${escapeTelegramHtml(newApp.fullName)} (TG: ${escapeTelegramHtml(chatKey)})\n📍 ${escapeTelegramHtml(newApp.region)}, ${escapeTelegramHtml(newApp.district)}\n🏫 #${escapeTelegramHtml(newApp.schoolNumber)} ${escapeTelegramHtml(newApp.officialSchoolName)}\n🎯 Lavozim: <b>${escapeTelegramHtml(newApp.requestedRole)}</b>\n📞 ${escapeTelegramHtml(newApp.contactInfo)}\n📝 ${escapeTelegramHtml(newApp.verificationDetails)}`,
           {
             reply_markup: {
               inline_keyboard: [
@@ -20000,7 +20213,7 @@ async function handleTelegramUpdateSerialized(update: any) {
         broadcastRealtimeEvent('db:updated', { scope: 'media' });
 
         notifySuperAdminsTelegram(
-          `🎬 <b>BOTDAN YANGI EKO-MEDIA (MODERATSIYA)</b>\n👤 ${sub.userName} (${sub.schoolName})\n🏷 ${sub.activityCategory}\n📝 ${sub.description}`,
+          `🎬 <b>BOTDAN YANGI EKO-MEDIA (MODERATSIYA)</b>\n👤 ${escapeTelegramHtml(sub.userName)} (${escapeTelegramHtml(sub.schoolName)})\n🏷 ${escapeTelegramHtml(sub.activityCategory)}\n📝 ${escapeTelegramHtml(sub.description)}`,
           {
             reply_markup: {
               inline_keyboard: [
@@ -20017,14 +20230,20 @@ async function handleTelegramUpdateSerialized(update: any) {
         return;
       }
 
-      // /report location skip / fallback
+      // /report location skip / typed address
       if (session.step === 'REP_LOC') {
+        const isSkip = text === "⏭ O'tkazib yuborish" || text.toLowerCase() === 'skip';
+        if (!isSkip && text.trim().length >= 3) {
+          session.addressText = text.trim().slice(0, 200);
+        }
         session.step = 'REP_DESC';
         session.updatedAt = Date.now();
         setRegistrationSession(chatKey, session);
         await sendTelegramMessage(
           chatId,
-          "✍️ Maktab hududi koordinatasi tanlandi. Endi muammoning <b>batafsil tavsifini yozing</b> (kamida 5 ta belgi):",
+          session.addressText
+            ? `📍 Manzil qabul qilindi: <b>${escapeTelegramHtml(session.addressText)}</b>\n\nEndi muammoning <b>batafsil tavsifini yozing</b> (kamida 5 ta belgi):`
+            : "✍️ Maktab hududi koordinatasi tanlandi. Endi muammoning <b>batafsil tavsifini yozing</b> (kamida 5 ta belgi):",
           { reply_markup: { remove_keyboard: true } }
         );
         return;
@@ -20034,7 +20253,7 @@ async function handleTelegramUpdateSerialized(update: any) {
       if (session.step === 'REP_DESC') {
         const desc = text.trim();
         if (desc.length < 5) {
-          await sendTelegramMessage(chatId, '⚠️ Muammo tavsifini batafsilroq yozing.');
+          await sendTelegramMessage(chatId, '⚠️ Muammo tavsifini batafsilroq yozing (kamida 5 ta belgi).');
           return;
         }
         const cat = session.reportCategory || 'waste';
@@ -20050,10 +20269,10 @@ async function handleTelegramUpdateSerialized(update: any) {
             deleteRegistrationSession(chatKey);
             await sendTelegramMessage(
               chatId,
-              `⚠️ <b>AI Tekshiruvi rad etdi:</b>\n\n${
+              `⚠️ <b>AI Tekshiruvi rad etdi:</b>\n\n${escapeTelegramHtml(
                 aiCheck.rejectionReasonUz ||
                 "Ushbu rasmda haqiqiy ekologik muammo aniqlanmadi yoki rasm AI yordamida yaratilgan. Iltimos, faqat haqiqiy ekologik muammoni suratga olib /report orqali yuboring!"
-              }`
+              )}`
             );
             return;
           }
@@ -20074,7 +20293,7 @@ async function handleTelegramUpdateSerialized(update: any) {
           rewardCoins: configuredReward,
           region: regUser?.region || 'Toshkent shahri',
           district: regUser?.district || 'Shayxontohur tumani',
-          address: `${regUser?.region || 'Toshkent'}, ${regUser?.schoolName || ''}`,
+          address: session.addressText || `${regUser?.region || 'Toshkent'}, ${regUser?.schoolName || ''}`,
           lat: session.lat ?? userSchool?.lat ?? 41.2995,
           lng: session.lng ?? userSchool?.lng ?? 69.2401,
           imageUrl: session.uploadedMediaType === 'video' ? '' : session.uploadedMediaUrl || '',
@@ -20108,7 +20327,7 @@ async function handleTelegramUpdateSerialized(update: any) {
         broadcastRealtimeEvent('db:updated', { scope: 'reports' });
 
         notifySuperAdminsTelegram(
-          `📸 <b>BOTDAN YANGI MUAMMO HISOBOTI (AI TASDIQLADI)</b>\n👤 ${report.reporterName} (${report.schoolName})\n🏷 ${cat}${hazard.isHazardous ? '\n🚨 <b>XAVFLI HOLAT — O‘QUVCHILAR TEGMASIN!</b>' : ''}\n📝 ${desc}`,
+          `📸 <b>BOTDAN YANGI MUAMMO HISOBOTI (AI TASDIQLADI)</b>\n👤 ${escapeTelegramHtml(report.reporterName)} (${escapeTelegramHtml(report.schoolName)})\n🏷 ${escapeTelegramHtml(cat)}${hazard.isHazardous ? '\n🚨 <b>XAVFLI HOLAT — O‘QUVCHILAR TEGMASIN!</b>' : ''}\n📝 ${escapeTelegramHtml(desc)}`,
           {
             reply_markup: {
               inline_keyboard: [
@@ -20123,7 +20342,7 @@ async function handleTelegramUpdateSerialized(update: any) {
 
         await sendTelegramMessage(
           chatId,
-          `✅ <b>Ekologik muammo hisobotingiz AI tekshiruvidan o'tdi va maktabingiz adminiga yuborildi!</b>${hazard.safetyWarning ? `\n\n🚨 ${hazard.safetyWarning}` : ''}`
+          `✅ <b>Ekologik muammo hisobotingiz AI tekshiruvidan o'tdi va maktabingiz adminiga yuborildi!</b>${hazard.safetyWarning ? `\n\n🚨 ${escapeTelegramHtml(hazard.safetyWarning)}` : ''}`
         );
         return;
       }
@@ -20142,15 +20361,15 @@ async function handleTelegramUpdateSerialized(update: any) {
             await sendTelegramMessage(
               chatId,
               session.mode === 'APPLY'
-                ? `✅ Hudud: <b>${session.region}, ${matchedDist}</b>\n\n🏫 <b>Maktab raqamini yozing</b> (Masalan: <code>17</code>):`
-                : `✅ Hudud: <b>${session.region}, ${matchedDist}</b>\n\n5️⃣ <b>Maktabingiz raqami yoki nomini yozib yuboring</b> (Masalan: <code>17-maktab</code>):`,
+                ? `✅ Hudud: <b>${escapeTelegramHtml(session.region)}, ${escapeTelegramHtml(matchedDist)}</b>\n\n🏫 <b>Maktab raqamini yozing</b> (Masalan: <code>17</code>):`
+                : `✅ Hudud: <b>${escapeTelegramHtml(session.region)}, ${escapeTelegramHtml(matchedDist)}</b>\n\n5️⃣ <b>Maktabingiz raqami yoki nomini yozib yuboring</b> (Masalan: <code>17-maktab</code>):`,
               { reply_markup: { remove_keyboard: true } }
             );
             return;
           }
           // If district was already stored on session (e.g. from earlier tap) and user typed a school name
           if (session.district && /\d|maktab|litsey|kollej/i.test(text)) {
-            session.schoolName = text;
+            session.schoolName = text.trim().slice(0, 120);
             session.step = 'GRADE';
             setRegistrationSession(chatKey, session);
             const gradeButtons = [
@@ -20159,7 +20378,7 @@ async function handleTelegramUpdateSerialized(update: any) {
               [{ text: '9-sinf', callback_data: 'reg_grade:9-sinf' }, { text: '10-sinf', callback_data: 'reg_grade:10-sinf' }],
               [{ text: '11-sinf', callback_data: 'reg_grade:11-sinf' }, { text: 'Talaba / Yoshlar', callback_data: 'reg_grade:Talaba' }],
             ];
-            await sendTelegramMessage(chatId, `✅ Maktab: <b>${text}</b>\n\n6️⃣ <b>Sinfingizni tanlang:</b>`, {
+            await sendTelegramMessage(chatId, `✅ Maktab: <b>${escapeTelegramHtml(session.schoolName)}</b>\n\n6️⃣ <b>Sinfingizni tanlang:</b>`, {
               reply_markup: { inline_keyboard: gradeButtons },
             });
             return;
@@ -20681,6 +20900,9 @@ app.post('/api/telegram/configure-token', requireRoles('super_admin'), async (re
     const botInfo = testData.result;
     activeBotToken = cleanToken;
     activeBotUsername = botInfo.username;
+    lastSyncedMenuUrl = '';
+    pollingOffset = 0;
+    isWebhookMode = false;
     startTelegramPolling(cleanToken);
     res.json({
       success: true,
@@ -20737,7 +20959,7 @@ app.post('/api/telegram/broadcast', requireRoles('super_admin'), async (req: Aut
     centralDb.broadcasts.unshift(broadcastRecord);
     saveCentralDb();
 
-    const formattedText = `📢 <b>DIQQAT: ${title}</b>\n\n${message}\n\n<i>ECO HERO Rasmiy Xabarnomasi</i>`;
+    const formattedText = `📢 <b>DIQQAT: ${escapeTelegramHtml(title)}</b>\n\n${escapeTelegramHtml(message)}\n\n<i>ECO HERO Rasmiy Xabarnomasi</i>`;
     for (const u of recipients as any[]) {
       const targetChatId = u.telegramId || u.chatId;
       if (targetChatId) {
@@ -20817,24 +21039,25 @@ app.post('/api/telegram/sync-menu-button', requireRoles('super_admin'), async (_
 app.post('/api/telegram/set-webhook', requireRoles('super_admin'), async (_req, res) => {
   try {
     if (!activeBotToken) {
-      return res.json({
-        success: true,
-        message: 'TELEGRAM_BOT_TOKEN kiritilmagan.',
+      return res.status(400).json({
+        success: false,
+        error: 'TELEGRAM_BOT_TOKEN sozlanmagan.',
         webhookUrl: `${APP_URL}/api/telegram/webhook`,
       });
     }
     if (!APP_URL || !APP_URL.startsWith('https://') || isPrivateAiStudioOrLocalUrl(APP_URL)) {
       return res.status(400).json({
+        success: false,
         error: "Webhook uchun umumiy ochiq 24/7 HTTPS server manzili (masalan Render yoki Cloud Run) kerak.",
       });
     }
     if (!TELEGRAM_WEBHOOK_SECRET) {
       return res.status(400).json({
+        success: false,
         error: "TELEGRAM_WEBHOOK_SECRET muhit o'zgaruvchisi sozlanmagan. Webhook xavfsizligi uchun uni kiriting.",
       });
     }
     stopTelegramPolling();
-    isWebhookMode = true;
     const webhookUrl = `${APP_URL}/api/telegram/webhook`;
     const resp = await fetch(`https://api.telegram.org/bot${activeBotToken}/setWebhook`, {
       method: 'POST',
@@ -20843,12 +21066,24 @@ app.post('/api/telegram/set-webhook', requireRoles('super_admin'), async (_req, 
         url: webhookUrl,
         drop_pending_updates: true,
         secret_token: TELEGRAM_WEBHOOK_SECRET,
+        allowed_updates: ['message', 'edited_message', 'callback_query', 'my_chat_member'],
       }),
     });
-    const data = await resp.json();
+    const data: any = await resp.json().catch(() => null);
+    if (!data?.ok) {
+      isWebhookMode = false;
+      return res.status(400).json({
+        success: false,
+        error: data?.description || "Telegram Webhook o'rnatib bo'lmadi",
+        telegramResponse: data,
+        webhookUrl,
+      });
+    }
+    isWebhookMode = true;
     res.json({ success: true, telegramResponse: data, webhookUrl });
   } catch (err: any) {
-    res.status(500).json({ error: err.message });
+    isWebhookMode = false;
+    res.status(500).json({ success: false, error: err.message });
   }
 });
 
@@ -21338,9 +21573,9 @@ app.post(
         sendTelegramMessage(
           tgChat,
           `♻️ <b>ECO-PUNKT QR TASDIQLANDI!</b>\n\n` +
-            `📦 <b>Topshirildi:</b> ${qty} ${rateInfo.unit} ${rateInfo.label}\n` +
+            `📦 <b>Topshirildi:</b> ${qty} ${escapeTelegramHtml(rateInfo.unit)} ${escapeTelegramHtml(rateInfo.label)}\n` +
             `🪙 <b>Mukofot:</b> +${coinsAwarded} EcoCoin (+${xpAwarded} XP)\n` +
-            `👤 <b>Tasdiqladi:</b> ${caller.fullName}\n` +
+            `👤 <b>Tasdiqladi:</b> ${escapeTelegramHtml(caller.fullName)}\n` +
             `💰 <b>Joriy balansingiz:</b> ${targetUser.ecoCoins.toLocaleString()} EcoCoin`
         ).catch(() => {});
       }
@@ -22418,19 +22653,31 @@ async function startServer() {
 
         if (canUseWebhook && TELEGRAM_WEBHOOK_SECRET) {
           try {
-            isWebhookMode = true;
             const webhookUrl = `${webhookBaseUrl}/api/telegram/webhook`;
-            await fetch(`https://api.telegram.org/bot${activeBotToken}/setWebhook`, {
+            const whRes = await fetch(`https://api.telegram.org/bot${activeBotToken}/setWebhook`, {
               method: 'POST',
               headers: { 'Content-Type': 'application/json' },
               body: JSON.stringify({
                 url: webhookUrl,
                 secret_token: TELEGRAM_WEBHOOK_SECRET,
+                allowed_updates: ['message', 'edited_message', 'callback_query', 'my_chat_member'],
               }),
+              signal: AbortSignal.timeout(10000),
             });
-            await syncTelegramBotProfile(activeBotToken, APP_URL);
-            console.log(`[Telegram Bot] 24/7 Production Webhook faollashtirildi: ${webhookUrl} (Mini App: ${APP_URL})`);
-          } catch {
+            const whData: any = await whRes.json().catch(() => null);
+            if (!whData?.ok) {
+              console.warn(`[Telegram Bot] setWebhook rad etildi (${whData?.description || 'noma’lum xato'}) — polling rejimiga o'tilmoqda.`);
+              isWebhookMode = false;
+              await fetch(`https://api.telegram.org/bot${activeBotToken}/deleteWebhook`).catch(() => {});
+              startTelegramPolling(activeBotToken);
+            } else {
+              isWebhookMode = true;
+              await syncTelegramBotProfile(activeBotToken, APP_URL);
+              console.log(`[Telegram Bot] 24/7 Production Webhook faollashtirildi: ${webhookUrl} (Mini App: ${APP_URL})`);
+            }
+          } catch (whErr: any) {
+            console.warn('[Telegram Bot] setWebhook tarmoq xatosi — polling rejimiga o‘tilmoqda:', whErr?.message || whErr);
+            isWebhookMode = false;
             startTelegramPolling(activeBotToken);
           }
         } else {

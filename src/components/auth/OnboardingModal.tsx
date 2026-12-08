@@ -52,6 +52,7 @@ export const OnboardingModal: React.FC<OnboardingModalProps> = ({
   };
   const [privacyAccepted, setPrivacyAccepted] = useState(true);
   const [error, setError] = useState<string | null>(null);
+  const [accountExistsError, setAccountExistsError] = useState(false);
   const [loading, setLoading] = useState(false);
   const [telegramDetectedId, setTelegramDetectedId] = useState<string | number | null>(null);
   const [telegramDetectedUsername, setTelegramDetectedUsername] = useState<string | null>(null);
@@ -64,6 +65,10 @@ export const OnboardingModal: React.FC<OnboardingModalProps> = ({
     if (!justOpened) return;
 
     setError(null);
+    setAccountExistsError(false);
+    if (user.email && !user.email.endsWith('@ecohero.uz') && !user.email.endsWith('@telegram.ecohero.uz')) {
+      setEmail(user.email);
+    }
     if (user.phoneNumber) setPhoneNumber(user.phoneNumber);
     if (user.fullName && user.fullName !== 'Eko-Qahramon' && user.fullName !== 'Jasurbek Aliyev' && user.fullName !== "O'quvchi") {
       setFullName(user.fullName);
@@ -153,10 +158,11 @@ export const OnboardingModal: React.FC<OnboardingModalProps> = ({
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
     setError(null);
+    setAccountExistsError(false);
 
     const cleanFullName = fullName.trim();
-    if (!cleanFullName) {
-      setError("Iltimos, ism va familiyangizni to'liq kiriting");
+    if (cleanFullName.length < 2) {
+      setError("Iltimos, ism va familiyangizni to'liq kiriting (kamida 2 ta belgi)");
       return;
     }
 
@@ -167,13 +173,13 @@ export const OnboardingModal: React.FC<OnboardingModalProps> = ({
     }
 
     const cleanSchool = schoolName.trim();
-    if (!cleanSchool) {
+    if (cleanSchool.length < 2) {
       setError("Iltimos, maktabingiz raqami yoki nomini kiriting (Masalan: 17-maktab)");
       return;
     }
 
     if (needsWebCredentials) {
-      if (!email.trim() || !email.includes('@')) {
+      if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email.trim())) {
         setError("Iltimos, to'g'ri elektron pochta manzilini kiriting");
         return;
       }
@@ -230,6 +236,9 @@ export const OnboardingModal: React.FC<OnboardingModalProps> = ({
       }
     } catch (err: any) {
       setError(err?.message || "Xatolik yuz berdi. Qaytadan urinib ko'ring.");
+      if (err?.code === 'ACCOUNT_EXISTS' || err?.code === 'PHONE_VERIFICATION_REQUIRED') {
+        setAccountExistsError(true);
+      }
     } finally {
       setLoading(false);
     }
@@ -294,9 +303,23 @@ export const OnboardingModal: React.FC<OnboardingModalProps> = ({
         </div>
 
         {error && (
-          <div className="mt-3 p-3 rounded-xl bg-rose-950/60 border border-rose-500/40 text-rose-200 text-xs flex items-center gap-2">
-            <AlertCircle className="w-4 h-4 shrink-0 text-rose-400" />
-            <span>{error}</span>
+          <div className="mt-3 p-3 rounded-xl bg-rose-950/60 border border-rose-500/40 text-rose-200 text-xs space-y-2">
+            <div className="flex items-center gap-2">
+              <AlertCircle className="w-4 h-4 shrink-0 text-rose-400" />
+              <span>{error}</span>
+            </div>
+            {accountExistsError && (
+              <button
+                type="button"
+                onClick={() => {
+                  onClose();
+                  openAuthModal();
+                }}
+                className="min-h-[36px] px-3 py-1.5 rounded-lg eco-btn-neon text-[11px] font-bold cursor-pointer"
+              >
+                Mavjud hisobga kirish
+              </button>
+            )}
           </div>
         )}
 

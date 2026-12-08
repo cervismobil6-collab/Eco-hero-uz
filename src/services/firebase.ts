@@ -175,13 +175,13 @@ export async function registerWithEmail(
       reportsCount: 0,
       cleanupsCount: 0,
       treesPlanted: 0,
-      streakDays: 1,
+      streakDays: 0,
       totalCoinsEarned: 0,
       activityStats: {
         reportsCount: 0,
         cleanupsCount: 0,
         treesPlanted: 0,
-        streakDays: 1,
+        streakDays: 0,
         totalCoinsEarned: 0,
       },
     };

@@ -136,6 +136,7 @@ export const CabinetProfileSettingsPanel: React.FC = () => {
   const [allowMessages, setAllowMessages] = useState<boolean>(user.allowStudentMessages ?? true);
   const [notifsEnabled, setNotifsEnabled] = useState<boolean>(user.notificationsEnabled ?? true);
   const [preferredLang, setPreferredLang] = useState<'uz' | 'ru' | 'en'>(user.preferredLanguage || 'uz');
+  const [savingPrefs, setSavingPrefs] = useState(false);
 
   useEffect(() => {
     if (profileSettingsOpen) {
@@ -371,12 +372,18 @@ export const CabinetProfileSettingsPanel: React.FC = () => {
   };
 
   const handleSavePreferences = async () => {
-    setLanguage(preferredLang);
-    await updateUserProfile({
-      allowStudentMessages: allowMessages,
-      notificationsEnabled: notifsEnabled,
-      preferredLanguage: preferredLang,
-    });
+    if (savingPrefs) return;
+    setSavingPrefs(true);
+    try {
+      setLanguage(preferredLang);
+      await updateUserProfile({
+        allowStudentMessages: allowMessages,
+        notificationsEnabled: notifsEnabled,
+        preferredLanguage: preferredLang,
+      });
+    } finally {
+      setSavingPrefs(false);
+    }
   };
 
   return (
@@ -1149,10 +1156,11 @@ export const CabinetProfileSettingsPanel: React.FC = () => {
 
                 <button
                   type="button"
+                  disabled={savingPrefs}
                   onClick={handleSavePreferences}
-                  className="w-full py-3 min-h-[46px] rounded-2xl eco-btn-neon text-xs uppercase tracking-wider cursor-pointer"
+                  className="w-full py-3 min-h-[46px] rounded-2xl eco-btn-neon text-xs uppercase tracking-wider cursor-pointer disabled:opacity-50"
                 >
-                  {t('profile.saveBtn')}
+                  {savingPrefs ? 'Saqlanmoqda...' : t('profile.saveBtn')}
                 </button>
               </div>
             )}

@@ -1,5 +1,6 @@
 import React, { useEffect, useMemo, useRef, useState } from 'react';
 import {
+  AlertCircle,
   ArrowLeft,
   ArrowUp,
   Award,
@@ -171,11 +172,16 @@ export const EcoAiPage: React.FC = () => {
     triggerHaptic,
     claimDailyQuizReward,
     apiFetch,
+    sessionToken,
     openAuthModal,
   } = useEco();
 
   const [mode, setMode] = useState<WorkspaceMode>('chat');
   const [sidebarOpen, setSidebarOpen] = useState<boolean>(false);
+  const [aiServiceStatus, setAiServiceStatus] = useState<{ checked: boolean; configured: boolean }>({
+    checked: false,
+    configured: true,
+  });
 
   // Multi-session chat state
   const [sessions, setSessions] = useState<ChatSession[]>(() => {
@@ -235,6 +241,28 @@ export const EcoAiPage: React.FC = () => {
 
   const dailyQuizzes = INITIAL_ECO_QUIZZES.slice(0, 5);
   const currentQuiz = dailyQuizzes[currentQuizIdx] || dailyQuizzes[0];
+
+  // Check whether Gemini AI is configured on the server
+  useEffect(() => {
+    let active = true;
+    apiFetch('/api/ai/status')
+      .then((res) => parseApiJson<{ configured?: boolean }>(res))
+      .then((data) => {
+        if (!active) return;
+        setAiServiceStatus({
+          checked: true,
+          configured: Boolean(data?.configured),
+        });
+      })
+      .catch(() => {
+        // Keep optimistic default on transient network error
+      });
+    return () => {
+      active = false;
+    };
+  }, [apiFetch]);
+
+  const isAiServiceUnavailable = aiServiceStatus.checked && !aiServiceStatus.configured;
 
   // Persist sessions whenever they change
   useEffect(() => {
@@ -354,6 +382,15 @@ export const EcoAiPage: React.FC = () => {
     const attachmentsToSend = overrideAttachments !== undefined ? overrideAttachments : pendingAttachments;
 
     if ((!rawText.trim() && attachmentsToSend.length === 0) || isStreaming || !activeSession) {
+      return;
+    }
+    if (isAiServiceUnavailable) {
+      setAttachmentError("AI xizmati hozirda serverda sozlanmagan (GEMINI_API_KEY ulanmagan). Kunlik Quiz bo'limidan foydalanishingiz mumkin.");
+      return;
+    }
+    if (!sessionToken) {
+      setAttachmentError("EcoHero AI dan foydalanish uchun avval hisobingizga kiring.");
+      openAuthModal();
       return;
     }
 
@@ -605,6 +642,15 @@ export const EcoAiPage: React.FC = () => {
 
   const handleRunScan = async () => {
     if (!scanImage) return;
+    if (isAiServiceUnavailable) {
+      setAttachmentError("AI rasm tahlili hozirda serverda sozlanmagan (GEMINI_API_KEY ulanmagan).");
+      return;
+    }
+    if (!sessionToken) {
+      setAttachmentError("Vision AI tahlili uchun avval hisobingizga kiring.");
+      openAuthModal();
+      return;
+    }
     setIsScanning(true);
     setAttachmentError(null);
     try {
@@ -636,6 +682,15 @@ export const EcoAiPage: React.FC = () => {
   };
 
   const handleGetTreePlan = async () => {
+    if (isAiServiceUnavailable) {
+      setTreePlanResult("Xatolik: AI ko‘chat rejasi xizmati hozirda serverda sozlanmagan (GEMINI_API_KEY ulanmagan).");
+      return;
+    }
+    if (!sessionToken) {
+      openAuthModal();
+      setTreePlanResult("Ko‘chat ekish rejasini tuzish uchun avval hisobingizga kiring.");
+      return;
+    }
     setIsTreeLoading(true);
     setTreePlanResult(null);
     try {
@@ -938,13 +993,33 @@ export const EcoAiPage: React.FC = () => {
                       </div>
                     </div>
 
+                    {isAiServiceUnavailable && (
+                      <div className="w-full p-4 rounded-2xl bg-amber-500/15 border border-amber-400/35 text-amber-100 text-xs flex items-center justify-between gap-3 text-left">
+                        <div className="flex items-start gap-2.5">
+                          <AlertCircle className="w-4 h-4 shrink-0 mt-0.5 text-amber-300" />
+                          <span>
+                            AI yordamchisi vaqtincha bloklangan (serverda Gemini API kaliti ulanmagan).
+                            Kunlik <b>Quiz</b> bo‘limidan odatdagidek foydalanishingiz mumkin.
+                          </span>
+                        </div>
+                        <button
+                          type="button"
+                          onClick={() => setMode('quizzes')}
+                          className="shrink-0 px-3 py-1.5 rounded-xl bg-amber-400/20 border border-amber-300/40 text-amber-200 font-bold cursor-pointer"
+                        >
+                          Quizga o‘tish
+                        </button>
+                      </div>
+                    )}
+
                     <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 w-full text-left">
                       {starterPrompts.map((item) => (
                         <button
                           key={item.title}
                           type="button"
+                          disabled={isAiServiceUnavailable}
                           onClick={() => handleSendMessage(item.prompt)}
-                          className="relative overflow-hidden p-4 rounded-2xl eco-glass-vivid eco-pressable hover:border-[#00F5A0]/60 cursor-pointer space-y-1.5 group"
+                          className="relative overflow-hidden p-4 rounded-2xl eco-glass-vivid eco-pressable hover:border-[#00F5A0]/60 cursor-pointer disabled:opacity-45 disabled:cursor-not-allowed space-y-1.5 group"
                         >
                           <div className="flex items-center justify-between gap-2">
                             <span className="text-xs font-black text-[#00F5A0]">
@@ -1181,9 +1256,10 @@ export const EcoAiPage: React.FC = () => {
                 >
                   <button
                     type="button"
+                    disabled={isAiServiceUnavailable}
                     onClick={() => fileInputRef.current?.click()}
                     title="PDF, Word, matn yoki kod fayl biriktirish"
-                    className="min-h-[44px] min-w-[44px] flex items-center justify-center rounded-xl text-emerald-200/75 hover:bg-emerald-400/12 hover:text-[#00F5A0] transition-colors cursor-pointer shrink-0"
+                    className="min-h-[44px] min-w-[44px] flex items-center justify-center rounded-xl text-emerald-200/75 hover:bg-emerald-400/12 hover:text-[#00F5A0] disabled:opacity-35 disabled:cursor-not-allowed transition-colors cursor-pointer shrink-0"
                     aria-label="Fayl biriktirish"
                   >
                     <Paperclip className="w-5 h-5" />
@@ -1191,9 +1267,10 @@ export const EcoAiPage: React.FC = () => {
 
                   <button
                     type="button"
+                    disabled={isAiServiceUnavailable}
                     onClick={() => imageInputRef.current?.click()}
                     title="Rasm yuklash"
-                    className="hidden sm:flex min-h-[44px] min-w-[44px] items-center justify-center rounded-xl text-emerald-200/75 hover:bg-emerald-400/12 hover:text-[#00F5A0] transition-colors cursor-pointer shrink-0"
+                    className="hidden sm:flex min-h-[44px] min-w-[44px] items-center justify-center rounded-xl text-emerald-200/75 hover:bg-emerald-400/12 hover:text-[#00F5A0] disabled:opacity-35 disabled:cursor-not-allowed transition-colors cursor-pointer shrink-0"
                     aria-label="Rasm yuklash"
                   >
                     <ImagePlus className="w-5 h-5" />
@@ -1202,6 +1279,7 @@ export const EcoAiPage: React.FC = () => {
                   <textarea
                     ref={textareaRef}
                     rows={1}
+                    disabled={isAiServiceUnavailable}
                     value={inputMessage}
                     onChange={(e) => setInputMessage(e.target.value)}
                     onPaste={handlePaste}
@@ -1211,8 +1289,12 @@ export const EcoAiPage: React.FC = () => {
                         handleSendMessage();
                       }
                     }}
-                    placeholder="Istalgan savol yozing, rasm yoki PDF fayl yuklang..."
-                    className="flex-1 bg-transparent resize-none py-2.5 px-1 text-sm sm:text-[15px] text-white placeholder:text-emerald-100/55 outline-none max-h-40 leading-relaxed"
+                    placeholder={
+                      isAiServiceUnavailable
+                        ? 'AI xizmati serverda sozlanmagan (vaqtincha bloklangan)...'
+                        : 'Istalgan savol yozing, rasm yoki PDF fayl yuklang...'
+                    }
+                    className="flex-1 bg-transparent resize-none py-2.5 px-1 text-sm sm:text-[15px] text-white placeholder:text-emerald-100/55 outline-none max-h-40 leading-relaxed disabled:opacity-50"
                   />
 
                   {isStreaming ? (
@@ -1227,7 +1309,7 @@ export const EcoAiPage: React.FC = () => {
                   ) : (
                     <button
                       type="submit"
-                      disabled={!inputMessage.trim() && pendingAttachments.length === 0}
+                      disabled={isAiServiceUnavailable || (!inputMessage.trim() && pendingAttachments.length === 0)}
                       className="min-h-[44px] min-w-[44px] flex items-center justify-center rounded-xl eco-btn-neon disabled:opacity-35 disabled:shadow-none cursor-pointer shrink-0"
                       aria-label="Yuborish"
                     >
@@ -1313,14 +1395,34 @@ export const EcoAiPage: React.FC = () => {
                   </button>
                 </div>
 
+                {isAiServiceUnavailable && (
+                  <div className="p-3 rounded-xl bg-amber-500/15 border border-amber-400/35 text-amber-100 text-xs flex items-start gap-2">
+                    <AlertCircle className="w-4 h-4 shrink-0 mt-0.5 text-amber-300" />
+                    <span>Vision AI tahlili hozirda bloklangan (serverda Gemini API kaliti ulanmagan).</span>
+                  </div>
+                )}
+
+                {attachmentError && (
+                  <div className="p-3 rounded-xl bg-rose-500/15 border border-rose-400/35 text-rose-200 text-xs flex items-start gap-2">
+                    <AlertCircle className="w-4 h-4 shrink-0 mt-0.5 text-rose-300" />
+                    <span>{attachmentError}</span>
+                  </div>
+                )}
+
                 <button
                   type="button"
                   onClick={handleRunScan}
-                  disabled={isScanning || !scanImage}
+                  disabled={isAiServiceUnavailable || isScanning || !scanImage}
                   className="w-full py-3 eco-btn-neon disabled:opacity-45 rounded-xl text-xs uppercase tracking-wider flex items-center justify-center gap-2 cursor-pointer min-h-[44px]"
                 >
                   {isScanning ? <Loader2 className="w-4 h-4 animate-spin" /> : <Sparkles className="w-4 h-4" />}
-                  <span>{isScanning ? 'Tahlil qilinmoqda...' : 'Tahlilni boshlash'}</span>
+                  <span>
+                    {isAiServiceUnavailable
+                      ? 'Vision AI vaqtincha bloklangan'
+                      : isScanning
+                      ? 'Tahlil qilinmoqda...'
+                      : 'Tahlilni boshlash'}
+                  </span>
                 </button>
               </div>
 
@@ -1425,14 +1527,27 @@ export const EcoAiPage: React.FC = () => {
                 </div>
               </div>
 
+              {isAiServiceUnavailable && (
+                <div className="p-3 rounded-xl bg-amber-500/15 border border-amber-400/35 text-amber-100 text-xs flex items-start gap-2">
+                  <AlertCircle className="w-4 h-4 shrink-0 mt-0.5 text-amber-300" />
+                  <span>Daraxtlar AI rejasi hozirda bloklangan (serverda Gemini API kaliti ulanmagan).</span>
+                </div>
+              )}
+
               <button
                 type="button"
                 onClick={handleGetTreePlan}
-                disabled={isTreeLoading}
+                disabled={isAiServiceUnavailable || isTreeLoading}
                 className="w-full py-3 eco-btn-neon disabled:opacity-50 rounded-xl text-xs uppercase tracking-wider flex items-center justify-center gap-2 cursor-pointer min-h-[44px]"
               >
                 {isTreeLoading ? <Loader2 className="w-4 h-4 animate-spin" /> : <TreePine className="w-4 h-4" />}
-                <span>{isTreeLoading ? 'Reja tuzilmoqda...' : 'Daraxtlar rejasini tuzish'}</span>
+                <span>
+                  {isAiServiceUnavailable
+                    ? 'AI rejasi vaqtincha bloklangan'
+                    : isTreeLoading
+                    ? 'Reja tuzilmoqda...'
+                    : 'Daraxtlar rejasini tuzish'}
+                </span>
               </button>
 
               {treePlanResult && (
