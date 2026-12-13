@@ -2166,7 +2166,7 @@ export const EcoMapPage: React.FC = () => {
             alt="Katta ko‘rinish"
             referrerPolicy="no-referrer"
             onError={(e) => {
-              e.currentTarget.src = FALLBACK_REPORT_SVG;
+              e.currentTarget.src = FALLBACK_REPORT_PHOTO;
             }}
             className="max-w-full max-h-[88vh] rounded-2xl object-contain shadow-2xl"
             onClick={(e) => e.stopPropagation()}

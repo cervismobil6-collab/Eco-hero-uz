@@ -43,7 +43,7 @@ import { AdPlayerModal } from '../components/AdPlayerModal';
 import { GiftGateConfigEditor } from '../components/shop/GiftGateConfigEditor';
 import { isInsideTelegramWebApp, normalizeAdTargetUrl, resolveMediaUrl, openAdTargetUrl } from '../utils/api';
 import { ECO_PHOTOS } from '../utils/ecoPhotos';
-import heroEcoForestImg from '../assets/images/hero_eco_forest_1795179384249.jpg';
+import heroEcoForestImg from '../assets/images/real_forest_canopy_photo_1797137332858.jpg';
 import homeGiftLeavesImg from '../assets/images/home_gift_leaves_1795602395449.jpg';
 import ecoCoinBadgeImg from '../assets/images/eco_coin_3d_badge_1796305334814.jpg';
 import dailyQuestChestImg from '../assets/images/daily_quest_chest_1795179383259.jpg';

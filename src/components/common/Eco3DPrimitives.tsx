@@ -6,11 +6,15 @@ export interface Eco3DSurfaceProps {
   tone?: EcoSurfaceTone;
   variant?: EcoSurfaceTone;
   interactiveTilt?: boolean;
-  onClick?: (e: React.MouseEvent<HTMLButtonElement>) => void;
+  onClick?: (e: React.MouseEvent<HTMLElement>) => void;
+  onKeyDown?: (e: React.KeyboardEvent<HTMLElement>) => void;
+  role?: string;
+  tabIndex?: number;
+  'aria-disabled'?: boolean;
+  'aria-label'?: string;
   className?: string;
   children: React.ReactNode;
   title?: string;
-  'aria-label'?: string;
 }
 
 const TONE_CLASSES: Record<EcoSurfaceTone, string> = {
@@ -25,10 +29,14 @@ export const Eco3DSurface: React.FC<Eco3DSurfaceProps> = ({
   variant,
   interactiveTilt = false,
   onClick,
+  onKeyDown,
+  role,
+  tabIndex,
+  'aria-disabled': ariaDisabled,
+  'aria-label': ariaLabel,
   className = '',
   children,
   title,
-  'aria-label': ariaLabel,
 }) => {
   const resolvedTone: EcoSurfaceTone = tone || variant || 'card';
   const baseClass = `relative overflow-hidden transition-all duration-200 ${TONE_CLASSES[resolvedTone]} ${
@@ -63,15 +71,17 @@ export const Eco3DSurface: React.FC<Eco3DSurfaceProps> = ({
     }
   };
 
-  if (onClick) {
+  if (onClick && !role) {
     return (
       <button
         type="button"
         onClick={onClick}
+        onKeyDown={onKeyDown}
         onMouseMove={handleMouseMove}
         onMouseLeave={handleMouseLeave}
         style={tiltStyle}
         title={title}
+        aria-disabled={ariaDisabled}
         aria-label={ariaLabel}
         className={baseClass}
       >
@@ -82,10 +92,15 @@ export const Eco3DSurface: React.FC<Eco3DSurfaceProps> = ({
 
   return (
     <div
+      role={role}
+      tabIndex={tabIndex}
+      onClick={onClick}
+      onKeyDown={onKeyDown}
       onMouseMove={handleMouseMove}
       onMouseLeave={handleMouseLeave}
       style={tiltStyle}
       title={title}
+      aria-disabled={ariaDisabled}
       aria-label={ariaLabel}
       className={baseClass}
     >

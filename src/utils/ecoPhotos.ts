@@ -6,17 +6,28 @@ import regionalAi from '../assets/images/regional_ai_analyst_1795859013540.jpg';
 import trophyCrest from '../assets/images/eco_trophy_crest_1795179383102.jpg';
 import schoolCourtyard from '../assets/images/school_eco_courtyard_1794751453744.jpg';
 import marketGifts from '../assets/images/market_eco_gifts_photo_1795843392666.jpg';
-import heroForest from '../assets/images/hero_eco_forest_1795179384249.jpg';
+import heroForest from '../assets/images/real_forest_canopy_photo_1797137332858.jpg';
 import captainBanner from '../assets/images/cabinet_captain_banner_1795687841413.jpg';
 import coinBadge from '../assets/images/eco_coin_3d_badge_1796305334814.jpg';
-import earthSprout from '../assets/images/kabinet_earth_sprout_1795606728116.jpg';
+import earthSprout from '../assets/images/real_sprout_emblem_photo_1797137332733.jpg';
 import medalPodium from '../assets/images/eco_medal_podium_3d_1796305334451.jpg';
 import moderatorShield from '../assets/images/cabinet_moderator_shield_1795687841760.jpg';
 import ecoWallet from '../assets/images/wallet_ecocoin_vault_1795687842608.jpg';
 import ecoCamera from '../assets/images/media_eco_camera_1795687842823.jpg';
+import mediaCamera from '../assets/images/media_eco_camera_1795687842823.jpg';
 import cleanNature from '../assets/images/report_clean_nature_1795687843689.jpg';
 import cityPark from '../assets/images/green_city_park_photo_1795843393037.jpg';
+import greenPark from '../assets/images/green_city_park_photo_1795843393037.jpg';
 import aiCore from '../assets/images/futuristic_eco_ai_core_1796305333985.jpg';
+import knowledgeDesk from '../assets/images/eco_knowledge_desk_photo_1795843393217.jpg';
+import recyclingHub from '../assets/images/photo_recycling_hub_1797134083399.jpg';
+import riverSensor from '../assets/images/photo_river_sensor_1797134083305.jpg';
+import shopBottle from '../assets/images/photo_eco_thermos_1797134082283.jpg';
+import youthPlanting from '../assets/images/photo_youth_planting_1797134083352.jpg';
+import tashkentSchool from '../assets/images/school_tashkent_campus_1794751452009.jpg';
+import samarkandSchool from '../assets/images/school_samarkand_campus_1794751452764.jpg';
+import ferganaSchool from '../assets/images/school_fergana_campus_1794751452729.jpg';
+import bukharaSchool from '../assets/images/school_bukhara_campus_1794751453733.jpg';
 
 export const ECO_PHOTOS = {
   defaultAvatar,
@@ -35,9 +46,20 @@ export const ECO_PHOTOS = {
   moderatorShield,
   ecoWallet,
   ecoCamera,
+  mediaCamera,
   cleanNature,
   cityPark,
+  greenPark,
   aiCore,
+  knowledgeDesk,
+  recyclingHub,
+  riverSensor,
+  shopBottle,
+  youthPlanting,
+  tashkentSchool,
+  samarkandSchool,
+  ferganaSchool,
+  bukharaSchool,
 } as const;
 
 export type EcoPhotoKey = keyof typeof ECO_PHOTOS;

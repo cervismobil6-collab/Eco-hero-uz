@@ -1,12 +1,12 @@
 import React from 'react';
 import { NationalPatternId } from '../../types/eco';
 import { NationalPatternBg } from './NationalPatternBg';
-import homeWorldLandscapeImg from '../../assets/images/eco_home_bg_landscape_1796203405636.jpg';
-import homeWorldPortraitImg from '../../assets/images/eco_home_bg_portrait_1796203405411.jpg';
-import futuristicCityBgImg from '../../assets/images/futuristic_eco_city_bg_1796305332736.jpg';
-import valleyRiverBgImg from '../../assets/images/futuristic_valley_river_bg_1796305333000.jpg';
-import heroForestBgImg from '../../assets/images/hero_eco_forest_1795179384249.jpg';
-import kabinetEarthBgImg from '../../assets/images/kabinet_earth_sprout_1795606728116.jpg';
+import realSplashLandscape from '../../assets/images/real_splash_landscape_1797137331500.jpg';
+import realWoodlandPortrait from '../../assets/images/real_woodland_portrait_1797137331880.jpg';
+import greenCityParkPhoto from '../../assets/images/green_city_park_photo_1795843393037.jpg';
+import realValleyRiverPhoto from '../../assets/images/real_valley_river_photo_1797137332172.jpg';
+import realForestCanopyPhoto from '../../assets/images/real_forest_canopy_photo_1797137332858.jpg';
+import realSplashPortrait from '../../assets/images/real_splash_portrait_1797137330829.jpg';
 import riverSensorBgImg from '../../assets/images/photo_river_sensor_1797134083305.jpg';
 
 interface EcoGlobalBackdropProps {
@@ -64,8 +64,8 @@ const SCENE_CONFIG: Record<
   }
 > = {
   home: {
-    desktopSrc: homeWorldLandscapeImg,
-    mobileSrc: homeWorldPortraitImg,
+    desktopSrc: realSplashLandscape,
+    mobileSrc: realWoodlandPortrait,
     scrimGradient:
       'linear-gradient(180deg, rgba(2, 14, 10, 0.72) 0%, rgba(2, 16, 11, 0.74) 48%, rgba(1, 10, 7, 0.90) 100%)',
     topGlowColor: 'rgba(0, 245, 160, 0.13)',
@@ -77,25 +77,26 @@ const SCENE_CONFIG: Record<
     topGlowColor: 'rgba(56, 189, 248, 0.12)',
   },
   ai: {
-    desktopSrc: futuristicCityBgImg,
+    desktopSrc: greenCityParkPhoto,
     scrimGradient:
       'linear-gradient(180deg, rgba(2, 14, 10, 0.76) 0%, rgba(2, 17, 12, 0.78) 46%, rgba(1, 10, 7, 0.92) 100%)',
     topGlowColor: 'rgba(0, 245, 160, 0.15)',
   },
   shop: {
-    desktopSrc: heroForestBgImg,
+    desktopSrc: realForestCanopyPhoto,
     scrimGradient:
       'linear-gradient(180deg, rgba(2, 14, 10, 0.76) 0%, rgba(2, 17, 12, 0.76) 48%, rgba(1, 10, 7, 0.90) 100%)',
     topGlowColor: 'rgba(251, 191, 36, 0.10)',
   },
   valley: {
-    desktopSrc: valleyRiverBgImg,
+    desktopSrc: realValleyRiverPhoto,
     scrimGradient:
       'linear-gradient(180deg, rgba(2, 14, 10, 0.74) 0%, rgba(2, 16, 11, 0.76) 48%, rgba(1, 10, 7, 0.90) 100%)',
     topGlowColor: 'rgba(16, 185, 129, 0.12)',
   },
   cabinet: {
-    desktopSrc: kabinetEarthBgImg,
+    desktopSrc: realSplashLandscape,
+    mobileSrc: realSplashPortrait,
     scrimGradient:
       'linear-gradient(180deg, rgba(2, 14, 10, 0.78) 0%, rgba(2, 16, 11, 0.78) 50%, rgba(1, 10, 7, 0.92) 100%)',
     topGlowColor: 'rgba(0, 245, 160, 0.12)',
@@ -171,73 +172,6 @@ export const EcoGlobalBackdrop: React.FC<EcoGlobalBackdropProps> = ({
           background: `radial-gradient(ellipse at center, ${scene.topGlowColor} 0%, rgba(16, 185, 129, 0.04) 48%, transparent 74%)`,
         }}
       />
-
-      {/* Refined Edge Botanical Leaf Hairlines & Holographic Orbital Arc */}
-      <svg
-        className="absolute inset-0 w-full h-full opacity-30"
-        viewBox="0 0 1440 960"
-        preserveAspectRatio="xMidYMid slice"
-        xmlns="http://www.w3.org/2000/svg"
-      >
-        <defs>
-          <linearGradient id="ecoHorizonRing" x1="0%" y1="0%" x2="100%" y2="0%">
-            <stop offset="0%" stopColor="#00F5A0" stopOpacity="0" />
-            <stop offset="50%" stopColor="#00F5A0" stopOpacity="0.22" />
-            <stop offset="100%" stopColor="#00F5A0" stopOpacity="0" />
-          </linearGradient>
-          <linearGradient id="ecoEdgeLeafGrad" x1="0%" y1="0%" x2="100%" y2="100%">
-            <stop offset="0%" stopColor="#00F5A0" stopOpacity="0.12" />
-            <stop offset="100%" stopColor="#065F46" stopOpacity="0.03" />
-          </linearGradient>
-        </defs>
-
-        <circle
-          cx="720"
-          cy="1180"
-          r="980"
-          fill="none"
-          stroke="url(#ecoHorizonRing)"
-          strokeWidth="1"
-        />
-
-        {/* Delicate Corner Botanical Leaves */}
-        <g transform="translate(-26, -18) rotate(-14)" opacity="0.55">
-          <path
-            d="M40 220 C 50 110, 145 45, 255 38 C 240 148, 155 215, 40 220 Z"
-            fill="url(#ecoEdgeLeafGrad)"
-            stroke="#34D399"
-            strokeOpacity="0.12"
-            strokeWidth="1"
-          />
-          <path
-            d="M40 220 Q 140 130, 245 44"
-            fill="none"
-            stroke="#34D399"
-            strokeOpacity="0.14"
-            strokeWidth="1"
-          />
-        </g>
-
-        <g transform="translate(1240, 36) rotate(22)" opacity="0.48">
-          <path
-            d="M180 180 C 170 85, 95 25, 10 18 C 22 108, 92 168, 180 180 Z"
-            fill="url(#ecoEdgeLeafGrad)"
-            stroke="#00F5A0"
-            strokeOpacity="0.12"
-            strokeWidth="1"
-          />
-        </g>
-
-        <g transform="translate(1175, 710) rotate(-18)" opacity="0.45">
-          <path
-            d="M220 240 C 210 120, 120 45, 18 32 C 32 145, 118 220, 220 240 Z"
-            fill="url(#ecoEdgeLeafGrad)"
-            stroke="#34D399"
-            strokeOpacity="0.12"
-            strokeWidth="1"
-          />
-        </g>
-      </svg>
 
       {/* Subtle National Ornament Overlay */}
       <NationalPatternBg

@@ -1,8 +1,8 @@
 import React, { useEffect, useRef, useState } from 'react';
 import { useEco } from '../../context/EcoContext';
-import splashHeroEmblem from '../../assets/images/splash_hero_emblem_1796339842634.jpg';
-import splashWorldBackdrop from '../../assets/images/splash_world_backdrop_1796339844409.jpg';
-import splashWorldLandscape from '../../assets/images/splash_world_landscape_1796339844280.jpg';
+import realSproutEmblemPhoto from '../../assets/images/real_sprout_emblem_photo_1797137332733.jpg';
+import realSplashPortrait from '../../assets/images/real_splash_portrait_1797137330829.jpg';
+import realSplashLandscape from '../../assets/images/real_splash_landscape_1797137331500.jpg';
 
 const SPLASH_SEEN_STORAGE_KEY = 'ecohero_splash_seen';
 
@@ -64,23 +64,23 @@ export const EcoSplashScreen: React.FC = () => {
       role="status"
       aria-live="polite"
       aria-label="EcoHero platformasi yuklanmoqda"
-      className={`fixed inset-0 z-[260] flex flex-col justify-between overflow-hidden select-none bg-[#02140B] transition-all ${
+      className={`fixed inset-0 z-[260] flex flex-col justify-between overflow-hidden select-none bg-[#03120B] transition-all ${
         isRepeatVisitRef.current ? 'duration-300' : 'duration-400'
       } ease-out ${
         exiting ? 'opacity-0 scale-[1.02] pointer-events-none' : 'opacity-100 scale-100'
       }`}
       style={{ height: '100dvh' }}
     >
-      {/* Full-bleed Photorealistic 3D Green World Environment */}
+      {/* Full-bleed Authentic Nature Landscape Photograph */}
       {backdropReady && (
         <picture aria-hidden="true" className="pointer-events-none absolute inset-0 w-full h-full">
-          <source media="(min-width: 768px)" srcSet={splashWorldLandscape} />
+          <source media="(min-width: 768px)" srcSet={realSplashLandscape} />
           <img
-            src={splashWorldBackdrop}
+            src={realSplashPortrait}
             alt=""
             referrerPolicy="no-referrer"
             onError={() => setBackdropReady(false)}
-            className="w-full h-full object-cover object-bottom"
+            className="w-full h-full object-cover object-center"
           />
         </picture>
       )}
@@ -92,63 +92,46 @@ export const EcoSplashScreen: React.FC = () => {
           className="pointer-events-none absolute inset-0"
           style={{
             background:
-              'radial-gradient(ellipse 90% 60% at 50% 34%, rgba(16, 185, 129, 0.28) 0%, rgba(4, 48, 28, 0.88) 46%, #02140B 100%)',
+              'radial-gradient(ellipse 90% 60% at 50% 34%, rgba(16, 185, 129, 0.24) 0%, rgba(4, 48, 28, 0.88) 46%, #02140B 100%)',
           }}
         />
       )}
 
-      {/* Measured Atmospheric Scrim for crisp Duolingo-grade contrast */}
+      {/* Measured Atmospheric Scrim for crisp contrast over natural photography */}
       <div
         aria-hidden="true"
         className="pointer-events-none absolute inset-0"
         style={{
           background:
-            'radial-gradient(circle at 50% 34%, rgba(2, 20, 11, 0.16) 0%, rgba(2, 20, 11, 0.56) 62%, rgba(2, 16, 9, 0.72) 100%)',
-        }}
-      />
-
-      {/* Ambient breathing emerald spotlight behind the 3D globe */}
-      <div
-        aria-hidden="true"
-        className="eco-splash-aura pointer-events-none absolute left-1/2 top-[30%] -translate-x-1/2 -translate-y-1/2 w-[300px] h-[300px] sm:w-[390px] sm:h-[390px] rounded-full blur-3xl"
-        style={{
-          background:
-            'radial-gradient(circle, rgba(88, 204, 2, 0.34) 0%, rgba(0, 245, 160, 0.16) 50%, transparent 74%)',
+            'linear-gradient(180deg, rgba(2, 14, 9, 0.42) 0%, rgba(2, 16, 10, 0.62) 48%, rgba(2, 14, 9, 0.84) 100%)',
         }}
       />
 
       {/* Top Safe Area Spacer */}
       <div className="h-6 sm:h-10 shrink-0" />
 
-      {/* Center Duolingo-Inspired Hero Stage */}
-      <div className="relative z-10 flex flex-col items-center justify-center px-6 text-center my-auto pb-14 sm:pb-16">
-        {/* Photorealistic 3D Earth Globe + 'e' Leaf + Orbital Neon Ring */}
-        <div className="eco-duo-pop relative flex items-center justify-center mb-3 sm:mb-4">
-          <div className="eco-duo-float relative w-[206px] h-[206px] sm:w-[258px] sm:h-[258px] flex items-center justify-center">
+      {/* Center Hero Stage */}
+      <div className="relative z-10 flex flex-col items-center justify-center px-6 text-center my-auto pb-12 sm:pb-14">
+        {/* Authentic Macro Oak Sapling Photograph Medallion */}
+        <div className="eco-duo-pop relative flex items-center justify-center mb-5">
+          <div className="eco-duo-float relative w-[144px] h-[144px] sm:w-[172px] sm:h-[172px] rounded-full overflow-hidden border-2 border-emerald-200/45 shadow-[0_22px_50px_rgba(0,0,0,0.65)] ring-4 ring-black/25 bg-[#062216]">
             {emblemReady ? (
               <img
-                src={splashHeroEmblem}
-                alt="EcoHero 3D emblemasi"
+                src={realSproutEmblemPhoto}
+                alt="EcoHero — jonli ko'chat"
                 referrerPolicy="no-referrer"
                 onError={() => setEmblemReady(false)}
-                className="w-full h-full object-contain select-none pointer-events-none"
-                style={{
-                  WebkitMaskImage:
-                    'radial-gradient(circle closest-side, rgba(0,0,0,1) 70%, rgba(0,0,0,0.9) 81%, rgba(0,0,0,0.38) 91%, transparent 98%)',
-                  maskImage:
-                    'radial-gradient(circle closest-side, rgba(0,0,0,1) 70%, rgba(0,0,0,0.9) 81%, rgba(0,0,0,0.38) 91%, transparent 98%)',
-                  filter: 'drop-shadow(0 18px 34px rgba(0, 245, 160, 0.28))',
-                }}
+                className="w-full h-full object-cover select-none pointer-events-none"
               />
             ) : (
-              <div className="w-32 h-32 rounded-full bg-gradient-to-br from-[#58CC02] to-[#047857] flex items-center justify-center shadow-2xl border border-emerald-300/40">
-                <span className="font-display text-6xl font-extrabold text-white">e</span>
+              <div className="w-full h-full bg-gradient-to-br from-emerald-600 to-emerald-900 flex items-center justify-center">
+                <span className="font-display text-5xl font-extrabold text-white">E</span>
               </div>
             )}
           </div>
         </div>
 
-        {/* Bold Friendly Duolingo-Grade Wordmark */}
+        {/* Crisp Brand Wordmark */}
         <h1
           className="eco-duo-pop font-display text-[2.75rem] sm:text-[3.35rem] font-extrabold tracking-tight leading-none flex items-baseline justify-center"
           style={{

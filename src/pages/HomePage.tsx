@@ -51,8 +51,8 @@ import {
 } from '../components/common/Eco3DPrimitives';
 import { ECO_PHOTOS } from '../utils/ecoPhotos';
 import { EcoMission, HomePost, HomePostCategory } from '../types/eco';
-import heroEcoForestImg from '../assets/images/hero_eco_forest_1795179384249.jpg';
-import futuristicEcoCityBg from '../assets/images/futuristic_eco_city_bg_1796305332736.jpg';
+import heroEcoForestImg from '../assets/images/real_forest_canopy_photo_1797137332858.jpg';
+import futuristicEcoCityBg from '../assets/images/real_valley_river_photo_1797137332172.jpg';
 import ecoCoinBadgeImg from '../assets/images/eco_coin_3d_badge_1796305334814.jpg';
 import earthEmblemImg from '../assets/images/mission_photo_earth_1795603120184.jpg';
 import ecoCoinVaultImg from '../assets/images/wallet_ecocoin_vault_1795687842608.jpg';
