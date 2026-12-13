@@ -942,21 +942,22 @@ export const HomePage: React.FC = () => {
               </div>
             </div>
 
-            {/* Right Interactive 3D Three.js Biosphere Stage */}
-            <div className="lg:col-span-5 flex flex-col items-center justify-center">
-              <div className="relative w-full max-w-[260px] sm:max-w-[290px] aspect-square flex items-center justify-center">
+            {/* Right Interactive 3D Three.js Earth Globe Stage */}
+            <div className="lg:col-span-5 flex flex-col items-center justify-center w-full pt-1 pb-1 lg:py-0">
+              <div className="relative mx-auto w-full max-w-[285px] sm:max-w-[330px] lg:max-w-[355px] aspect-square flex items-center justify-center">
                 <div
                   aria-hidden="true"
-                  className="pointer-events-none absolute inset-4 rounded-full bg-radial from-[#00F5A0]/22 via-emerald-500/6 to-transparent blur-2xl"
+                  className="pointer-events-none absolute inset-6 rounded-full bg-radial from-[#00F5A0]/18 via-emerald-500/5 to-transparent blur-2xl"
                 />
                 <EcoHero3DBiosphere className="w-full h-full" />
               </div>
               <EcoMetaLine
                 items={[
+                  'Andijon',
                   user.region || "O'zbekiston",
                   user.schoolName || 'EcoHero Tarmog‘i',
                 ]}
-                className="justify-center -mt-2 text-[11px]"
+                className="justify-center mt-1 text-[11px]"
               />
             </div>
           </div>
