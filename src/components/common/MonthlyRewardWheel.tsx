@@ -14,7 +14,7 @@ import {
   MONTHLY_WHEEL_SEGMENTS,
   MonthlyWheelStatus,
 } from '../../utils/streak';
-import ecoCoinBadgeImg from '../../assets/images/eco_coin_3d_badge_1796305334814.jpg';
+import ecoCoinBadgeImg from '../../assets/images/eco_coin_3d_badge_1796305334814.webp';
 
 interface MonthlyRewardWheelProps {
   wheelStatus: MonthlyWheelStatus;

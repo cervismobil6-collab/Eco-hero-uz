@@ -1,7 +1,7 @@
 import React, { useEffect, useRef, useState } from 'react';
 import * as THREE from 'three';
 import { RoomEnvironment } from 'three/examples/jsm/environments/RoomEnvironment.js';
-import earthPhoto from '../../assets/images/mission_photo_earth_1795603120184.jpg';
+import earthPhoto from '../../assets/images/mission_photo_earth_1795603120184.webp';
 import {
   ANDIJAN_COORDS,
   EarthTextureBundle,

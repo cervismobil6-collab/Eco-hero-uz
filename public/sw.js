@@ -1,5 +1,8 @@
-const CACHE_NAME = 'ecohero-cache-v4';
+const CACHE_NAME = 'ecohero-cache-v5';
 const STATIC_ASSETS = [
+  '/splash/splash-portrait.webp',
+  '/splash/splash-landscape.webp',
+  '/splash/sprout-emblem.webp',
   '/manifest.json',
   '/icon-192.png',
   '/icon-512.png',
@@ -68,9 +71,10 @@ self.addEventListener('fetch', (event) => {
     return;
   }
 
-  // Only cache built static assets / icons / manifests
+  // Only cache built static assets / splash / icons / manifests
   const isStaticAsset =
     url.pathname.startsWith('/assets/') ||
+    url.pathname.startsWith('/splash/') ||
     STATIC_ASSETS.includes(url.pathname);
   if (!isStaticAsset) {
     return;

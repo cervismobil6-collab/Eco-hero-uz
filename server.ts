@@ -906,7 +906,75 @@ app.get('/api/bootstrap', (req: AuthenticatedRequest, res) => {
     const isCaptain = Boolean(caller && hasAnyRole(caller, ['school_admin']));
     const isAmbassador = Boolean(caller && hasAnyRole(caller, ['ambassador']));
 
+    const isCriticalScope = String(req.query?.scope || '').toLowerCase() === 'critical';
+
     recalculateSchoolRanks();
+
+    // Safe schools catalog with exact live registered student counts (omit adminEmail for non-admins)
+    const safeSchools = getLiveSchoolsList(true).map((s) => {
+      if (isSuperAdmin || isModerator || (isCaptain && s.id === caller?.schoolId)) return s;
+      const { adminEmail: _ae, ...rest } = s;
+      return rest;
+    });
+
+    const userNotifications = caller
+      ? centralDb.notifications.filter((n) => n.userId === caller.uid)
+      : [];
+
+    const canManageMissions = Boolean(caller && hasAnyRole(caller, ['super_admin', 'moderator', 'school_admin']));
+    const visibleMissions = (centralDb.ecoMissions || [])
+      .filter((m: any) => m.status === 'active' || canManageMissions)
+      .map((m: any) => sanitizeMissionForCaller(m, canManageMissions));
+    const visibleMissionSubmissions = isCriticalScope && !canManageMissions
+      ? []
+      : getScopedMissionSubmissions(caller);
+    const callerCompletedMissions = caller ? centralDb.missionCompletions?.[caller.uid] || [] : [];
+
+    const serverDateKey = getUzbekistanDateKey();
+    const rewardSummary = buildUserStreakAndWheelSummary(caller, serverDateKey);
+    const activeHomePosts = (centralDb.homePosts || [])
+      .filter((p) => {
+        if (p.status === 'active') return true;
+        return Boolean(caller && isSuperAdmin);
+      })
+      .sort((a: any, b: any) => {
+        if (Boolean(b.isPinned) !== Boolean(a.isPinned)) return b.isPinned ? 1 : -1;
+        return new Date(b.createdAt || 0).getTime() - new Date(a.createdAt || 0).getTime();
+      });
+
+    if (isCriticalScope) {
+      return res.json({
+        success: true,
+        scope: 'critical',
+        user: sanitizeSelfUser(caller),
+        topSchools: safeSchools.slice(0, 12),
+        topStudents: sanitizePublicUsersList()
+          .sort((a: any, b: any) => (b.totalCoinsEarned || b.ecoCoins || 0) - (a.totalCoinsEarned || a.ecoCoins || 0))
+          .slice(0, 12),
+        partnersCount: Array.isArray(centralDb.partners) ? centralDb.partners.length : 0,
+        rewardSettings: centralDb.rewardSettings,
+        siteSettings: centralDb.siteSettings || mergeSiteSettings(DEFAULT_SITE_SETTINGS),
+        ecoAds: centralDb.ecoAds.filter((a) => a.status === 'active' || isSuperAdmin),
+        adWatchState: caller ? buildUserAdWatchState(caller.uid) : null,
+        userAdState: caller ? sanitizePublicUserAdState(getOrCreateUserAdState(centralDb, caller.uid)) : null,
+        notifications: userNotifications.slice(0, 25),
+        homePosts: activeHomePosts,
+        serverNow: new Date().toISOString(),
+        serverDateKey,
+        streakState: rewardSummary.streakState,
+        monthlyWheel: rewardSummary.monthlyWheel,
+        liveMetrics: computeLiveMetrics(),
+        ecoMissions: visibleMissions,
+        missionSubmissions: visibleMissionSubmissions,
+        missionCompletions: callerCompletedMissions,
+        botUsername: activeBotUsername,
+        verifiedReferralsCount: caller ? computeVerifiedReferralCountForUser(caller.uid).count : 0,
+        weeklyChallenge: buildWeeklyChallengeSummary(caller),
+        schoolTeamMission: buildSchoolTeamMissionSummary(caller),
+        championshipMeta: buildChampionshipEligibility(caller),
+        deletedCatalogIds: Array.isArray(centralDb.deletedIds) ? centralDb.deletedIds : [],
+      });
+    }
 
     // Scoped reports
     const visibleReports = centralDb.reports.filter((r) => canViewReport(r, caller));
@@ -983,23 +1051,6 @@ app.get('/api/bootstrap', (req: AuthenticatedRequest, res) => {
     const userTransactions = caller
       ? centralDb.transactions.filter((t) => t.userId === caller.uid)
       : [];
-    const userNotifications = caller
-      ? centralDb.notifications.filter((n) => n.userId === caller.uid)
-      : [];
-
-    // Safe schools catalog with exact live registered student counts (omit adminEmail for non-admins)
-    const safeSchools = getLiveSchoolsList(true).map((s) => {
-      if (isSuperAdmin || isModerator || (isCaptain && s.id === caller?.schoolId)) return s;
-      const { adminEmail: _ae, ...rest } = s;
-      return rest;
-    });
-
-    const canManageMissions = Boolean(caller && hasAnyRole(caller, ['super_admin', 'moderator', 'school_admin']));
-    const visibleMissions = (centralDb.ecoMissions || [])
-      .filter((m: any) => m.status === 'active' || canManageMissions)
-      .map((m: any) => sanitizeMissionForCaller(m, canManageMissions));
-    const visibleMissionSubmissions = getScopedMissionSubmissions(caller);
-    const callerCompletedMissions = caller ? centralDb.missionCompletions?.[caller.uid] || [] : [];
 
     const visibleDailyMissions = (centralDb.dailyMissions || []).filter(
       (m: any) => m.status === 'active' || isSuperAdmin
@@ -1018,11 +1069,9 @@ app.get('/api/bootstrap', (req: AuthenticatedRequest, res) => {
       : (centralDb.dailyMissionSubmissions || []).filter((s: any) => s.userId === caller.uid);
     const callerCompletedDailyMissions = caller ? centralDb.dailyMissionCompletions?.[caller.uid] || [] : [];
 
-    const serverDateKey = getUzbekistanDateKey();
-    const rewardSummary = buildUserStreakAndWheelSummary(caller, serverDateKey);
-
     res.json({
       success: true,
+      scope: 'full',
       user: sanitizeSelfUser(caller),
       schools: safeSchools,
       reports: visibleReports,
@@ -1060,15 +1109,7 @@ app.get('/api/bootstrap', (req: AuthenticatedRequest, res) => {
           ? (centralDb.auditLogs || []).filter((l: any) => isAuditLogInCallerDistrict(l, caller)).slice(0, 100)
           : [],
       notifications: userNotifications,
-      homePosts: (centralDb.homePosts || [])
-        .filter((p) => {
-          if (p.status === 'active') return true;
-          return Boolean(caller && isSuperAdmin);
-        })
-        .sort((a: any, b: any) => {
-          if (Boolean(b.isPinned) !== Boolean(a.isPinned)) return b.isPinned ? 1 : -1;
-          return new Date(b.createdAt || 0).getTime() - new Date(a.createdAt || 0).getTime();
-        }),
+      homePosts: activeHomePosts,
       monthlyAwards: centralDb.monthlyAwards || [],
       serverNow: new Date().toISOString(),
       serverDateKey,
@@ -23165,7 +23206,9 @@ async function startServer() {
         index: false,
         maxAge: '7d',
         setHeaders: (res, filePath) => {
-          if (filePath.endsWith('sw.js') || filePath.endsWith('manifest.json')) {
+          if (filePath.includes(`${path.sep}splash${path.sep}`)) {
+            res.setHeader('Cache-Control', 'public, max-age=604800, stale-while-revalidate=2592000');
+          } else if (filePath.endsWith('sw.js') || filePath.endsWith('manifest.json')) {
             res.setHeader('Cache-Control', 'public, max-age=60, stale-while-revalidate=300');
           }
         },

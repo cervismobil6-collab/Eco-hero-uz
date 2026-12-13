@@ -46,6 +46,20 @@ export default defineConfig(() => {
       },
       dedupe: ['react', 'react-dom', 'react/jsx-runtime', 'react/jsx-dev-runtime'],
     },
+    build: {
+      rollupOptions: {
+        output: {
+          manualChunks(id) {
+            if (!id.includes('node_modules')) return;
+            if (id.includes('/three/')) return 'vendor-three';
+            if (id.includes('/firebase/') || id.includes('/@firebase/')) return 'vendor-firebase';
+            if (id.includes('/framer-motion/') || id.includes('/motion/')) return 'vendor-motion';
+            if (id.includes('/maplibre-gl/') || id.includes('/supercluster/')) return 'vendor-maps';
+            if (id.includes('/lucide-react/')) return 'vendor-icons';
+          },
+        },
+      },
+    },
     optimizeDeps: {
       include: [
         'react',

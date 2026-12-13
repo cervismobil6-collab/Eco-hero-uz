@@ -26,7 +26,7 @@ import {
 } from '../../utils/streak';
 import { MonthlyRewardWheel } from './MonthlyRewardWheel';
 import dailyQuestChestImg from '../../assets/images/daily_quest_chest_1795179383259.jpg';
-import ecoCoinBadgeImg from '../../assets/images/eco_coin_3d_badge_1796305334814.jpg';
+import ecoCoinBadgeImg from '../../assets/images/eco_coin_3d_badge_1796305334814.webp';
 
 interface DailyStreakModalProps {
   isOpen: boolean;

@@ -2,10 +2,10 @@ import React, { useState } from 'react';
 import { Gift, Target, Trophy } from 'lucide-react';
 import { useEco } from '../../context/EcoContext';
 import { resolveMediaUrl } from '../../utils/api';
-import giftLeavesImg from '../../assets/images/home_gift_leaves_1795602395449.jpg';
-import championshipCupImg from '../../assets/images/home_championship_cup_1795602397115.jpg';
-import missionTargetImg from '../../assets/images/home_mission_target_1795602397153.jpg';
-import inviteGiftImg from '../../assets/images/home_invite_gift_1795602416207.jpg';
+import giftLeavesImg from '../../assets/images/home_gift_leaves_1795602395449.webp';
+import championshipCupImg from '../../assets/images/home_championship_cup_1795602397115.webp';
+import missionTargetImg from '../../assets/images/home_mission_target_1795602397153.webp';
+import inviteGiftImg from '../../assets/images/home_invite_gift_1795602416207.webp';
 
 export const EcoGiftLeavesArt: React.FC<{ className?: string }> = ({ className = 'w-14 h-14' }) => {
   const { resolveSiteImage } = useEco();

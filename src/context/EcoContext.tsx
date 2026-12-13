@@ -107,6 +107,7 @@ import { getPendingReports, removePendingReport } from '../services/offlineQueue
 import { apiUrl, wsUrl, parseApiJson, isHtmlContentType } from '../utils/api';
 import {
   fetchCatalogFromFirestore,
+  fetchCriticalCatalogFromFirestore,
   syncCatalogRecordToFirestore,
   deleteCatalogRecordFromFirestore,
   mergeServerAndFirestoreCatalog,
@@ -118,6 +119,23 @@ import {
 } from '../services/firestoreCatalogSync';
 import { clearMapDataCache } from '../services/mapDataService';
 import { syncUnifiedAccountToFirestore } from '../services/unifiedAccountSync';
+
+function scheduleIdlePersist(key: string, value: unknown) {
+  if (typeof window === 'undefined') return;
+  const run = () => {
+    try {
+      localStorage.setItem(key, JSON.stringify(value));
+    } catch {
+      // ignore storage quota errors
+    }
+  };
+  const ric = (window as unknown as { requestIdleCallback?: (cb: () => void, opts?: { timeout: number }) => number }).requestIdleCallback;
+  if (typeof ric === 'function') {
+    ric(run, { timeout: 1200 });
+  } else {
+    globalThis.setTimeout(run, 16);
+  }
+}
 
 // One-time cleanup of legacy cached demo records in browser storage
 if (typeof window !== 'undefined') {
@@ -374,8 +392,13 @@ interface EcoContextType {
   dailyStreakModalOpen: boolean;
   openDailyStreakModal: () => void;
   closeDailyStreakModal: () => void;
-  syncBootstrap: (overrideUid?: string, overrideTelegramId?: number | string | null) => Promise<void>;
+  syncBootstrap: (
+    overrideUid?: string,
+    overrideTelegramId?: number | string | null,
+    options?: { scope?: 'critical' | 'full' }
+  ) => Promise<void>;
   bootstrapReady: boolean;
+  startupProgress: number;
   updateShopItemPriceAndStock: (itemId: string, newPriceCoins: number, newStock: number) => Promise<boolean>;
   updateShopItem: (itemId: string, updates: Partial<ShopItem>) => Promise<boolean>;
   createShopItem: (itemData: Omit<ShopItem, 'id'>) => Promise<boolean>;
@@ -1072,6 +1095,9 @@ export const EcoProvider: React.FC<{ children: React.ReactNode }> = ({ children 
   const streakIdempotencyRef = useRef<{ dateKey: string; key: string } | null>(null);
   const wheelIdempotencyRef = useRef<{ monthKey: string; key: string } | null>(null);
   const [bootstrapReady, setBootstrapReady] = useState(false);
+  const [firebaseAuthReady, setFirebaseAuthReady] = useState<boolean>(() => !auth);
+  const [criticalServerDone, setCriticalServerDone] = useState<boolean>(false);
+  const [criticalFirestoreDone, setCriticalFirestoreDone] = useState<boolean>(false);
   const [telegramAuthReady, setTelegramAuthReady] = useState<boolean>(() => {
     if (typeof window === 'undefined') return true;
     const tg = (window as any).Telegram?.WebApp;
@@ -1316,6 +1342,12 @@ export const EcoProvider: React.FC<{ children: React.ReactNode }> = ({ children 
   const cloudVaultCheckedUidRef = useRef<string | null>(null);
   const lastCloudVaultSigRef = useRef<string>('');
   const lastSyncedSchoolsSigRef = useRef<string>('');
+  const bootstrapInFlightRef = useRef<{ scope: 'critical' | 'full'; promise: Promise<void> } | null>(null);
+  const backgroundFullSyncedRef = useRef<boolean>(false);
+  const schoolsRef = useRef<School[]>(schools);
+  schoolsRef.current = schools;
+  const studentsLeaderboardRef = useRef<UserProfile[]>(studentsLeaderboard);
+  studentsLeaderboardRef.current = studentsLeaderboard;
   const authExchangeGuardRef = useRef<{
     inFlight: boolean;
     suppressUntil: number;
@@ -1647,279 +1679,331 @@ export const EcoProvider: React.FC<{ children: React.ReactNode }> = ({ children 
   }, []);
 
   const syncBootstrap = useCallback(
-    async (overrideUid?: string, overrideTelegramId?: number | string | null) => {
-      try {
-        const current = userRef.current;
-        const targetUid = overrideUid ?? current.uid;
-        const targetTgId = overrideTelegramId ?? current.telegramId;
-        const params = new URLSearchParams();
-        if (targetUid) params.set('uid', targetUid);
-        if (targetTgId) params.set('telegramId', String(targetTgId));
+    async (
+      overrideUid?: string,
+      overrideTelegramId?: number | string | null,
+      options?: { scope?: 'critical' | 'full' }
+    ) => {
+      const scope: 'critical' | 'full' = options?.scope || 'full';
 
-        const [res, fsSnapshot] = await Promise.all([
-          apiFetch(`/api/bootstrap?${params.toString()}`),
-          fetchCatalogFromFirestore().catch(() => null),
-        ]);
-        if (!res.ok) return;
-        const data = await res.json();
-        if (!data.success) return;
-
-        const callerRole = data.user?.role;
-        const callerIsSuperAdmin =
-          callerRole === 'super_admin' ||
-          (Array.isArray(data.user?.approvedRoles) && data.user.approvedRoles.includes('super_admin'));
-        const callerCanManageMissions = Boolean(
-          data.user &&
-            (callerIsSuperAdmin ||
-              ['moderator', 'school_admin'].includes(callerRole) ||
-              (Array.isArray(data.user?.approvedRoles) &&
-                data.user.approvedRoles.some((r: string) => ['moderator', 'school_admin'].includes(r))))
-        );
-
-        if (Array.isArray(data.deletedCatalogIds)) {
-          for (const delId of data.deletedCatalogIds) {
-            if (delId) deletedCatalogIdsRef.current.add(String(delId));
-          }
-          try {
-            localStorage.setItem(
-              'ecohero_deleted_catalog_ids',
-              JSON.stringify(Array.from(deletedCatalogIdsRef.current))
-            );
-          } catch {}
-        }
-
-        const effectiveDeletedIds = deletedCatalogIdsRef.current;
-
-        if (fsSnapshot && callerIsSuperAdmin) {
-          for (const fsAd of fsSnapshot.ecoAds || []) {
-            if (fsAd?.id && effectiveDeletedIds.has(fsAd.id)) {
-              deleteCatalogRecordFromFirestore('eco_ads', fsAd.id).catch(() => {});
-            }
-          }
-          for (const fsPost of fsSnapshot.homePosts || []) {
-            if (fsPost?.id && effectiveDeletedIds.has(fsPost.id)) {
-              deleteCatalogRecordFromFirestore('home_posts', fsPost.id).catch(() => {});
-            }
-          }
-          for (const fsMission of fsSnapshot.missions || []) {
-            if (fsMission?.id && effectiveDeletedIds.has(fsMission.id)) {
-              deleteCatalogRecordFromFirestore('eco_missions', fsMission.id).catch(() => {});
-            }
-          }
-          for (const fsShop of fsSnapshot.shopItems || []) {
-            if (fsShop?.id && effectiveDeletedIds.has(fsShop.id)) {
-              deleteCatalogRecordFromFirestore('shopItems', fsShop.id).catch(() => {});
-            }
-          }
-        }
-
-        setIsServerConnected(true);
-        if (Array.isArray(data.schools)) setSchools(data.schools);
-        if (Array.isArray(data.reports)) setReports(data.reports);
-        if (Array.isArray(data.ambassadors)) setAmbassadors(data.ambassadors);
-
-        if (Array.isArray(data.shopItems)) {
-          const mergedShop = fsSnapshot
-            ? mergeServerAndFirestoreCatalog(
-                data.shopItems,
-                fsSnapshot.shopItems,
-                fsSnapshot.tombstones,
-                'shopItems',
-                effectiveDeletedIds
-              )
-            : data.shopItems.filter((i: any) => !effectiveDeletedIds.has(String(i?.id || '')));
-          setShopItems(mergedShop);
-        }
-
-        if (Array.isArray(data.shopOrders)) setShopOrders(data.shopOrders);
-        if (Array.isArray(data.transactions)) setTransactions(data.transactions);
-        if (Array.isArray(data.roleRequests)) setRoleRequests(data.roleRequests);
-        if (Array.isArray(data.registrationApplications)) setRegistrationApplications(data.registrationApplications);
-        if (Array.isArray(data.mediaSubmissions)) setMediaSubmissions(data.mediaSubmissions);
-        if (Array.isArray(data.ecoTasks)) setEcoTasks(data.ecoTasks);
-
-        if (data.rewardSettings || fsSnapshot?.rewardSettings) {
-          const serverSettings = data.rewardSettings || {};
-          const fsSettings = fsSnapshot?.rewardSettings || null;
-          const serverTs = Date.parse(String(serverSettings.updatedAt || '')) || 0;
-          const fsTs = Date.parse(String(fsSettings?.updatedAt || '')) || 0;
-          const chosen = fsSettings && fsTs > serverTs ? { ...serverSettings, ...fsSettings } : serverSettings;
-          setRewardSettings(prev => ({ ...prev, ...chosen }));
-        }
-
-        if (data.siteSettings) {
-          const mergedSite = mergeSiteSettings(data.siteSettings);
-          setSiteSettings(mergedSite);
-          try {
-            localStorage.setItem('ecohero_site_settings', JSON.stringify(mergedSite));
-          } catch {}
-        }
-
-        if (Array.isArray(data.partners)) setPartners(data.partners);
-        if (Array.isArray(data.sponsorshipProjects)) setSponsorshipProjects(data.sponsorshipProjects);
-        if (Array.isArray(data.sponsorshipProposals)) setSponsorshipProposals(data.sponsorshipProposals);
-
-        if (Array.isArray(data.ecoAds)) {
-          const mergedAds = fsSnapshot
-            ? mergeServerAndFirestoreCatalog(
-                data.ecoAds,
-                fsSnapshot.ecoAds,
-                fsSnapshot.tombstones,
-                'eco_ads',
-                effectiveDeletedIds
-              ).filter((a) => a.status === 'active' || callerIsSuperAdmin)
-            : data.ecoAds.filter((a: any) => !effectiveDeletedIds.has(String(a?.id || '')));
-          setEcoAds(mergedAds);
-        }
-        if ('adWatchState' in data) {
-          setAdWatchState(data.adWatchState || null);
-        }
-        if ('userAdState' in data) {
-          setUserAdState(data.userAdState || null);
-        }
-
-        if (Array.isArray(data.referrals)) setReferrals(data.referrals);
-        if (Array.isArray(data.broadcasts)) setBroadcasts(data.broadcasts);
-        if (Array.isArray(data.auditLogs)) setAuditLogs(data.auditLogs);
-        if (Array.isArray(data.notifications)) setNotifications(data.notifications);
-        if (Array.isArray(data.studentsLeaderboard)) setStudentsLeaderboard(data.studentsLeaderboard);
-
-        if (Array.isArray(data.homePosts)) {
-          const mergedPosts = fsSnapshot
-            ? mergeServerAndFirestoreCatalog(
-                data.homePosts,
-                fsSnapshot.homePosts,
-                fsSnapshot.tombstones,
-                'home_posts',
-                effectiveDeletedIds
-              ).filter((p) => p.status === 'active' || callerIsSuperAdmin || callerRole === 'moderator')
-            : data.homePosts.filter((p: any) => !effectiveDeletedIds.has(String(p?.id || '')));
-          setHomePosts(mergedPosts);
-        }
-
-        if (Array.isArray(data.monthlyAwards)) setMonthlyAwards(data.monthlyAwards);
-        if (data.serverNow) {
-          const parsedNow = Date.parse(String(data.serverNow));
-          if (Number.isFinite(parsedNow)) lastBootstrapServerMsRef.current = parsedNow;
-        }
-        if (data.serverDateKey && /^\d{4}-\d{2}-\d{2}$/.test(String(data.serverDateKey))) {
-          setServerDateKey(String(data.serverDateKey));
-        }
-        if (data.monthlyWheel) {
-          setMonthlyWheelStatus(data.monthlyWheel);
-        }
-        if (data.liveMetrics) {
-          hasServerMetricsRef.current = true;
-          setLiveMetrics(data.liveMetrics);
-          try {
-            localStorage.setItem('ecohero_live_metrics', JSON.stringify(data.liveMetrics));
-          } catch {}
-        }
-        if (Array.isArray(data.ecoMissions)) {
-          const mergedMissions = fsSnapshot
-            ? mergeServerAndFirestoreCatalog(
-                data.ecoMissions,
-                fsSnapshot.missions,
-                fsSnapshot.tombstones,
-                'eco_missions',
-                effectiveDeletedIds
-              ).filter((m) => m.status === 'active' || callerCanManageMissions)
-            : data.ecoMissions.filter((m: any) => !effectiveDeletedIds.has(String(m?.id || '')));
-          setEcoMissions(mergedMissions);
-          try {
-            localStorage.setItem('ecohero_eco_missions', JSON.stringify(mergedMissions));
-          } catch {}
-        }
-        if (Array.isArray(data.missionSubmissions)) setMissionSubmissions(data.missionSubmissions);
-        if (Array.isArray(data.missionCompletions)) setMissionCompletions(data.missionCompletions);
-        if (typeof data.botUsername === 'string' && data.botUsername.trim()) {
-          setBotUsername(data.botUsername.trim().replace(/^@/, ''));
-        }
-        if (typeof data.verifiedReferralsCount === 'number') {
-          setVerifiedReferralsCount(data.verifiedReferralsCount);
-        }
-        if (Array.isArray(data.dailyMissions)) {
-          setDailyMissions(data.dailyMissions);
-          try {
-            localStorage.setItem('ecohero_daily_missions', JSON.stringify(data.dailyMissions));
-          } catch {}
-        }
-        if (Array.isArray(data.dailyMissionSubmissions)) setDailyMissionSubmissions(data.dailyMissionSubmissions);
-        if (Array.isArray(data.dailyMissionCompletions)) setDailyMissionCompletions(data.dailyMissionCompletions);
-        if (data.weeklyChallenge) setWeeklyChallenge(data.weeklyChallenge);
-        if (data.schoolTeamMission) setSchoolTeamMission(data.schoolTeamMission);
-        if (data.championshipMeta) setChampionshipMeta(data.championshipMeta);
-
-        if (data.sessionToken) {
-          saveSessionToken(data.sessionToken);
-        }
-        if (Array.isArray(data.activeSessions)) {
-          setActiveSessions(data.activeSessions);
-        }
-        if (Array.isArray(data.linkedAccounts)) {
-          setLinkedAccounts(data.linkedAccounts);
-        }
-        if (Array.isArray(data.rolePermissions)) {
-          setRolePermissions(data.rolePermissions);
-        }
-
-        if (data.user) {
-          const hasCompleteProfile = Boolean(
-            data.user.isOnboarded ||
-              (data.user.fullName &&
-                data.user.phoneNumber &&
-                data.user.schoolName &&
-                data.user.schoolName !== 'Maktab kiritilmagan')
-          );
-          const mergedUser = {
-            ...userRef.current,
-            ...data.user,
-            isOnboarded: Boolean(data.user.isOnboarded || hasCompleteProfile),
-          };
-          setUser(mergedUser);
-          try {
-            localStorage.setItem('ecohero_user', JSON.stringify(mergedUser));
-          } catch {}
-          if (mergedUser.uid) {
-            localStorage.setItem('ecohero_session_uid', mergedUser.uid);
-          }
-          if (mergedUser.isOnboarded) {
-            localStorage.setItem('ecohero_onboarded', 'true');
-            setOnboardingModalOpen(false);
-          }
-          if (data.user.welcomeBonusClaimed) {
-            localStorage.setItem('ecohero_welcome_bonus_claimed', 'true');
-          }
-          syncUnifiedAccountToFirestore({
-            user: mergedUser,
-            activeSessions: Array.isArray(data.activeSessions) ? data.activeSessions : undefined,
-            linkedAccounts: Array.isArray(data.linkedAccounts) ? data.linkedAccounts : undefined,
-          }).catch(() => {});
-        } else {
-          const tg = typeof window !== 'undefined' ? (window as any).Telegram?.WebApp : null;
-          const canSilentRefresh = Boolean(auth?.currentUser || tg?.initData);
-          if (canSilentRefresh && !silentRefreshTriedRef.current) {
-            silentRefreshTriedRef.current = true;
-            refreshSessionToken().then((newTok) => {
-              if (newTok) {
-                syncBootstrap();
-              }
-            });
-          } else if (!canSilentRefresh && !sessionTokenRef.current && userRef.current.role !== 'student') {
-            setUser(prev => ({
-              ...prev,
-              role: 'student',
-              activeRole: 'student',
-              approvedRoles: ['student'],
-              isVerified: false,
-            }));
-          }
-        }
-      } catch (err) {
-        console.warn('[EcoContext] Bootstrap sync skipped:', err);
-      } finally {
-        setBootstrapReady(true);
+      // Coalesce concurrent startup fetches (avoid redundant API + Firestore calls)
+      if (
+        bootstrapInFlightRef.current &&
+        (bootstrapInFlightRef.current.scope === 'full' || bootstrapInFlightRef.current.scope === scope)
+      ) {
+        return bootstrapInFlightRef.current.promise;
       }
+
+      const runner = (async () => {
+        if (typeof navigator !== 'undefined' && !navigator.onLine) {
+          setCriticalServerDone(true);
+          setCriticalFirestoreDone(true);
+          setBootstrapReady(true);
+          return;
+        }
+
+        try {
+          const current = userRef.current;
+          const targetUid = overrideUid ?? current.uid;
+          const targetTgId = overrideTelegramId ?? current.telegramId;
+          const params = new URLSearchParams();
+          if (targetUid) params.set('uid', targetUid);
+          if (targetTgId) params.set('telegramId', String(targetTgId));
+          if (scope === 'critical') params.set('scope', 'critical');
+
+          const serverPromise = apiFetch(`/api/bootstrap?${params.toString()}`, {
+            timeoutMs: scope === 'critical' ? 3500 : 7000,
+          }).finally(() => {
+            if (scope === 'critical') setCriticalServerDone(true);
+          });
+
+          const firestorePromise = (
+            scope === 'critical'
+              ? fetchCriticalCatalogFromFirestore()
+              : fetchCatalogFromFirestore({ force: true })
+          )
+            .catch(() => null)
+            .finally(() => {
+              if (scope === 'critical') setCriticalFirestoreDone(true);
+            });
+
+          const [res, fsSnapshot] = await Promise.all([serverPromise, firestorePromise]);
+          if (!res.ok) return;
+          const data = await res.json();
+          if (!data.success) return;
+
+          const isCriticalPayload = data.scope === 'critical';
+          const callerRole = data.user?.role;
+          const callerIsSuperAdmin =
+            callerRole === 'super_admin' ||
+            (Array.isArray(data.user?.approvedRoles) && data.user.approvedRoles.includes('super_admin'));
+          const callerCanManageMissions = Boolean(
+            data.user &&
+              (callerIsSuperAdmin ||
+                ['moderator', 'school_admin'].includes(callerRole) ||
+                (Array.isArray(data.user?.approvedRoles) &&
+                  data.user.approvedRoles.some((r: string) => ['moderator', 'school_admin'].includes(r))))
+          );
+
+          if (Array.isArray(data.deletedCatalogIds)) {
+            for (const delId of data.deletedCatalogIds) {
+              if (delId) deletedCatalogIdsRef.current.add(String(delId));
+            }
+            try {
+              localStorage.setItem(
+                'ecohero_deleted_catalog_ids',
+                JSON.stringify(Array.from(deletedCatalogIdsRef.current))
+              );
+            } catch {}
+          }
+
+          const effectiveDeletedIds = deletedCatalogIdsRef.current;
+
+          if (!isCriticalPayload && fsSnapshot && callerIsSuperAdmin) {
+            for (const fsAd of fsSnapshot.ecoAds || []) {
+              if (fsAd?.id && effectiveDeletedIds.has(fsAd.id)) {
+                deleteCatalogRecordFromFirestore('eco_ads', fsAd.id).catch(() => {});
+              }
+            }
+            for (const fsPost of fsSnapshot.homePosts || []) {
+              if (fsPost?.id && effectiveDeletedIds.has(fsPost.id)) {
+                deleteCatalogRecordFromFirestore('home_posts', fsPost.id).catch(() => {});
+              }
+            }
+            for (const fsMission of fsSnapshot.missions || []) {
+              if (fsMission?.id && effectiveDeletedIds.has(fsMission.id)) {
+                deleteCatalogRecordFromFirestore('eco_missions', fsMission.id).catch(() => {});
+              }
+            }
+            for (const fsShop of fsSnapshot.shopItems || []) {
+              if (fsShop?.id && effectiveDeletedIds.has(fsShop.id)) {
+                deleteCatalogRecordFromFirestore('shopItems', fsShop.id).catch(() => {});
+              }
+            }
+          }
+
+          setIsServerConnected(true);
+          if (Array.isArray(data.schools)) {
+            setSchools(data.schools);
+          } else if (Array.isArray(data.topSchools) && schoolsRef.current.length === 0) {
+            setSchools(data.topSchools);
+          }
+          if (Array.isArray(data.reports)) setReports(data.reports);
+          if (Array.isArray(data.ambassadors)) setAmbassadors(data.ambassadors);
+
+          if (Array.isArray(data.shopItems)) {
+            const mergedShop = fsSnapshot
+              ? mergeServerAndFirestoreCatalog(
+                  data.shopItems,
+                  fsSnapshot.shopItems,
+                  fsSnapshot.tombstones,
+                  'shopItems',
+                  effectiveDeletedIds
+                )
+              : data.shopItems.filter((i: any) => !effectiveDeletedIds.has(String(i?.id || '')));
+            setShopItems(mergedShop);
+          }
+
+          if (Array.isArray(data.shopOrders)) setShopOrders(data.shopOrders);
+          if (Array.isArray(data.transactions)) setTransactions(data.transactions);
+          if (Array.isArray(data.roleRequests)) setRoleRequests(data.roleRequests);
+          if (Array.isArray(data.registrationApplications)) setRegistrationApplications(data.registrationApplications);
+          if (Array.isArray(data.mediaSubmissions)) setMediaSubmissions(data.mediaSubmissions);
+          if (Array.isArray(data.ecoTasks)) setEcoTasks(data.ecoTasks);
+
+          if (data.rewardSettings || fsSnapshot?.rewardSettings) {
+            const serverSettings = data.rewardSettings || {};
+            const fsSettings = fsSnapshot?.rewardSettings || null;
+            const serverTs = Date.parse(String(serverSettings.updatedAt || '')) || 0;
+            const fsTs = Date.parse(String(fsSettings?.updatedAt || '')) || 0;
+            const chosen = fsSettings && fsTs > serverTs ? { ...serverSettings, ...fsSettings } : serverSettings;
+            setRewardSettings(prev => ({ ...prev, ...chosen }));
+          }
+
+          if (data.siteSettings) {
+            const mergedSite = mergeSiteSettings(data.siteSettings);
+            setSiteSettings(mergedSite);
+            try {
+              localStorage.setItem('ecohero_site_settings', JSON.stringify(mergedSite));
+            } catch {}
+          }
+
+          if (Array.isArray(data.partners)) setPartners(data.partners);
+          if (Array.isArray(data.sponsorshipProjects)) setSponsorshipProjects(data.sponsorshipProjects);
+          if (Array.isArray(data.sponsorshipProposals)) setSponsorshipProposals(data.sponsorshipProposals);
+
+          if (Array.isArray(data.ecoAds)) {
+            const mergedAds = fsSnapshot
+              ? mergeServerAndFirestoreCatalog(
+                  data.ecoAds,
+                  fsSnapshot.ecoAds,
+                  fsSnapshot.tombstones,
+                  'eco_ads',
+                  effectiveDeletedIds
+                ).filter((a) => a.status === 'active' || callerIsSuperAdmin)
+              : data.ecoAds.filter((a: any) => !effectiveDeletedIds.has(String(a?.id || '')));
+            setEcoAds(mergedAds);
+          }
+          if ('adWatchState' in data) {
+            setAdWatchState(data.adWatchState || null);
+          }
+          if ('userAdState' in data) {
+            setUserAdState(data.userAdState || null);
+          }
+
+          if (Array.isArray(data.referrals)) setReferrals(data.referrals);
+          if (Array.isArray(data.broadcasts)) setBroadcasts(data.broadcasts);
+          if (Array.isArray(data.auditLogs)) setAuditLogs(data.auditLogs);
+          if (Array.isArray(data.notifications)) setNotifications(data.notifications);
+          if (Array.isArray(data.studentsLeaderboard)) {
+            setStudentsLeaderboard(data.studentsLeaderboard);
+          } else if (Array.isArray(data.topStudents) && studentsLeaderboardRef.current.length === 0) {
+            setStudentsLeaderboard(data.topStudents);
+          }
+
+          if (Array.isArray(data.homePosts)) {
+            const mergedPosts = fsSnapshot
+              ? mergeServerAndFirestoreCatalog(
+                  data.homePosts,
+                  fsSnapshot.homePosts,
+                  fsSnapshot.tombstones,
+                  'home_posts',
+                  effectiveDeletedIds
+                ).filter((p) => p.status === 'active' || callerIsSuperAdmin || callerRole === 'moderator')
+              : data.homePosts.filter((p: any) => !effectiveDeletedIds.has(String(p?.id || '')));
+            setHomePosts(mergedPosts);
+          }
+
+          if (Array.isArray(data.monthlyAwards)) setMonthlyAwards(data.monthlyAwards);
+          if (data.serverNow) {
+            const parsedNow = Date.parse(String(data.serverNow));
+            if (Number.isFinite(parsedNow)) lastBootstrapServerMsRef.current = parsedNow;
+          }
+          if (data.serverDateKey && /^\d{4}-\d{2}-\d{2}$/.test(String(data.serverDateKey))) {
+            setServerDateKey(String(data.serverDateKey));
+          }
+          if (data.monthlyWheel) {
+            setMonthlyWheelStatus(data.monthlyWheel);
+          }
+          if (data.liveMetrics) {
+            hasServerMetricsRef.current = true;
+            setLiveMetrics(data.liveMetrics);
+            try {
+              localStorage.setItem('ecohero_live_metrics', JSON.stringify(data.liveMetrics));
+            } catch {}
+          }
+          if (Array.isArray(data.ecoMissions)) {
+            const mergedMissions = fsSnapshot
+              ? mergeServerAndFirestoreCatalog(
+                  data.ecoMissions,
+                  fsSnapshot.missions,
+                  fsSnapshot.tombstones,
+                  'eco_missions',
+                  effectiveDeletedIds
+                ).filter((m) => m.status === 'active' || callerCanManageMissions)
+              : data.ecoMissions.filter((m: any) => !effectiveDeletedIds.has(String(m?.id || '')));
+            setEcoMissions(mergedMissions);
+            scheduleIdlePersist('ecohero_eco_missions', mergedMissions);
+          }
+          if (Array.isArray(data.missionSubmissions)) setMissionSubmissions(data.missionSubmissions);
+          if (Array.isArray(data.missionCompletions)) setMissionCompletions(data.missionCompletions);
+          if (typeof data.botUsername === 'string' && data.botUsername.trim()) {
+            setBotUsername(data.botUsername.trim().replace(/^@/, ''));
+          }
+          if (typeof data.verifiedReferralsCount === 'number') {
+            setVerifiedReferralsCount(data.verifiedReferralsCount);
+          }
+          if (Array.isArray(data.dailyMissions)) {
+            setDailyMissions(data.dailyMissions);
+            scheduleIdlePersist('ecohero_daily_missions', data.dailyMissions);
+          }
+          if (Array.isArray(data.dailyMissionSubmissions)) setDailyMissionSubmissions(data.dailyMissionSubmissions);
+          if (Array.isArray(data.dailyMissionCompletions)) setDailyMissionCompletions(data.dailyMissionCompletions);
+          if (data.weeklyChallenge) setWeeklyChallenge(data.weeklyChallenge);
+          if (data.schoolTeamMission) setSchoolTeamMission(data.schoolTeamMission);
+          if (data.championshipMeta) setChampionshipMeta(data.championshipMeta);
+
+          if (data.sessionToken) {
+            saveSessionToken(data.sessionToken);
+          }
+          if (Array.isArray(data.activeSessions)) {
+            setActiveSessions(data.activeSessions);
+          }
+          if (Array.isArray(data.linkedAccounts)) {
+            setLinkedAccounts(data.linkedAccounts);
+          }
+          if (Array.isArray(data.rolePermissions)) {
+            setRolePermissions(data.rolePermissions);
+          }
+
+          if (data.user) {
+            const hasCompleteProfile = Boolean(
+              data.user.isOnboarded ||
+                (data.user.fullName &&
+                  data.user.phoneNumber &&
+                  data.user.schoolName &&
+                  data.user.schoolName !== 'Maktab kiritilmagan')
+            );
+            const mergedUser = {
+              ...userRef.current,
+              ...data.user,
+              isOnboarded: Boolean(data.user.isOnboarded || hasCompleteProfile),
+            };
+            setUser(mergedUser);
+            try {
+              localStorage.setItem('ecohero_user', JSON.stringify(mergedUser));
+            } catch {}
+            if (mergedUser.uid) {
+              localStorage.setItem('ecohero_session_uid', mergedUser.uid);
+            }
+            if (mergedUser.isOnboarded) {
+              localStorage.setItem('ecohero_onboarded', 'true');
+              setOnboardingModalOpen(false);
+            }
+            if (data.user.welcomeBonusClaimed) {
+              localStorage.setItem('ecohero_welcome_bonus_claimed', 'true');
+            }
+            if (!isCriticalPayload) {
+              syncUnifiedAccountToFirestore({
+                user: mergedUser,
+                activeSessions: Array.isArray(data.activeSessions) ? data.activeSessions : undefined,
+                linkedAccounts: Array.isArray(data.linkedAccounts) ? data.linkedAccounts : undefined,
+              }).catch(() => {});
+            }
+          } else {
+            const tg = typeof window !== 'undefined' ? (window as any).Telegram?.WebApp : null;
+            const canSilentRefresh = Boolean(auth?.currentUser || tg?.initData);
+            if (canSilentRefresh && !silentRefreshTriedRef.current) {
+              silentRefreshTriedRef.current = true;
+              refreshSessionToken().then((newTok) => {
+                if (newTok) {
+                  syncBootstrap(undefined, undefined, { scope });
+                }
+              });
+            } else if (!canSilentRefresh && !sessionTokenRef.current && userRef.current.role !== 'student') {
+              setUser(prev => ({
+                ...prev,
+                role: 'student',
+                activeRole: 'student',
+                approvedRoles: ['student'],
+                isVerified: false,
+              }));
+            }
+          }
+        } catch (err) {
+          console.warn('[EcoContext] Bootstrap sync skipped:', err);
+        } finally {
+          setCriticalServerDone(true);
+          setCriticalFirestoreDone(true);
+        }
+      })().finally(() => {
+        if (bootstrapInFlightRef.current?.promise === runner) {
+          bootstrapInFlightRef.current = null;
+        }
+      });
+
+      bootstrapInFlightRef.current = { scope, promise: runner };
+      return runner;
     },
     [apiFetch, saveSessionToken, refreshSessionToken]
   );
@@ -2019,21 +2103,22 @@ export const EcoProvider: React.FC<{ children: React.ReactNode }> = ({ children 
     window.addEventListener('focus', handleVisibilityOrFocus);
     document.addEventListener('visibilitychange', handleVisibilityOrFocus);
 
-    checkServerHealth();
-    fetch(apiUrl('/api/metrics/live'))
-      .then((r) => (r.ok ? r.json() : null))
-      .then((mData) => {
-        if (mData?.success && mData?.liveMetrics) {
-          hasServerMetricsRef.current = true;
-          setLiveMetrics(mData.liveMetrics);
-          try {
-            localStorage.setItem('ecohero_live_metrics', JSON.stringify(mData.liveMetrics));
-          } catch {}
-        }
-      })
-      .catch(() => {});
-    syncBootstrap();
-    flushOfflineQueue();
+    // Phase 1 (Critical): Load fast initial payload first without blocking on full archives
+    if (typeof navigator !== 'undefined' && !navigator.onLine) {
+      setIsServerConnected(false);
+      setCriticalServerDone(true);
+      setCriticalFirestoreDone(true);
+      setFirebaseAuthReady(true);
+      setTelegramAuthReady(true);
+      setBootstrapReady(true);
+    } else {
+      syncBootstrap(undefined, undefined, { scope: 'critical' });
+      // Defer health check & offline queue flush slightly so critical UI renders first
+      window.setTimeout(() => {
+        checkServerHealth();
+        flushOfflineQueue();
+      }, 250);
+    }
 
     return () => {
       window.removeEventListener('popstate', handlePopState);
@@ -2044,76 +2129,88 @@ export const EcoProvider: React.FC<{ children: React.ReactNode }> = ({ children 
     };
   }, [checkServerHealth, syncBootstrap, flushOfflineQueue]);
 
-  // Persist slices locally for fast offline startup
+  // Phase 2 (Background): Load full catalog, schools directory, shop, and history after Home is interactive
   useEffect(() => {
-    localStorage.setItem('ecohero_partners', JSON.stringify(partners));
+    if (!bootstrapReady || backgroundFullSyncedRef.current) return;
+    if (typeof navigator !== 'undefined' && !navigator.onLine) return;
+    backgroundFullSyncedRef.current = true;
+
+    const triggerFull = () => {
+      syncBootstrap(undefined, undefined, { scope: 'full' });
+    };
+
+    const ric = (window as unknown as {
+      requestIdleCallback?: (cb: () => void, opts?: { timeout: number }) => number;
+      cancelIdleCallback?: (id: number) => void;
+    }).requestIdleCallback;
+    if (typeof ric === 'function') {
+      const id = ric(triggerFull, { timeout: 900 });
+      return () => (window as unknown as { cancelIdleCallback?: (id: number) => void }).cancelIdleCallback?.(id);
+    }
+    const timer = globalThis.setTimeout(triggerFull, 350);
+    return () => globalThis.clearTimeout(timer);
+  }, [bootstrapReady, syncBootstrap]);
+
+  // Persist slices locally via idle scheduling so JSON.stringify never stalls startup frames
+  useEffect(() => {
+    scheduleIdlePersist('ecohero_partners', partners);
   }, [partners]);
   useEffect(() => {
-    localStorage.setItem('ecohero_sponsorship_projects', JSON.stringify(sponsorshipProjects));
+    scheduleIdlePersist('ecohero_sponsorship_projects', sponsorshipProjects);
   }, [sponsorshipProjects]);
   useEffect(() => {
-    localStorage.setItem('ecohero_sponsorship_proposals', JSON.stringify(sponsorshipProposals));
+    scheduleIdlePersist('ecohero_sponsorship_proposals', sponsorshipProposals);
   }, [sponsorshipProposals]);
   useEffect(() => {
-    localStorage.setItem('ecohero_eco_ads', JSON.stringify(ecoAds));
+    scheduleIdlePersist('ecohero_eco_ads', ecoAds);
   }, [ecoAds]);
   useEffect(() => {
-    localStorage.setItem('ecohero_shop_orders', JSON.stringify(shopOrders));
+    scheduleIdlePersist('ecohero_shop_orders', shopOrders);
   }, [shopOrders]);
   useEffect(() => {
-    localStorage.setItem('ecohero_shop_items', JSON.stringify(shopItems));
+    scheduleIdlePersist('ecohero_shop_items', shopItems);
   }, [shopItems]);
   useEffect(() => {
-    localStorage.setItem('ecohero_user', JSON.stringify(user));
+    scheduleIdlePersist('ecohero_user', user);
   }, [user]);
   useEffect(() => {
-    localStorage.setItem('ecohero_reports', JSON.stringify(reports));
+    scheduleIdlePersist('ecohero_reports', reports);
   }, [reports]);
   useEffect(() => {
-    localStorage.setItem('ecohero_schools', JSON.stringify(schools));
+    scheduleIdlePersist('ecohero_schools', schools);
   }, [schools]);
   useEffect(() => {
-    localStorage.setItem('ecohero_ambassadors', JSON.stringify(ambassadors));
+    scheduleIdlePersist('ecohero_ambassadors', ambassadors);
   }, [ambassadors]);
   useEffect(() => {
-    localStorage.setItem('ecohero_audit_logs', JSON.stringify(auditLogs));
+    scheduleIdlePersist('ecohero_audit_logs', auditLogs);
   }, [auditLogs]);
   useEffect(() => {
-    localStorage.setItem('ecohero_notifications', JSON.stringify(notifications));
+    scheduleIdlePersist('ecohero_notifications', notifications);
   }, [notifications]);
   useEffect(() => {
-    localStorage.setItem('ecohero_txs', JSON.stringify(transactions));
+    scheduleIdlePersist('ecohero_txs', transactions);
   }, [transactions]);
   useEffect(() => {
-    localStorage.setItem('ecohero_referrals', JSON.stringify(referrals));
+    scheduleIdlePersist('ecohero_referrals', referrals);
   }, [referrals]);
   useEffect(() => {
-    localStorage.setItem('ecohero_broadcasts', JSON.stringify(broadcasts));
+    scheduleIdlePersist('ecohero_broadcasts', broadcasts);
   }, [broadcasts]);
   useEffect(() => {
-    try {
-      localStorage.setItem('ecohero_eco_tasks', JSON.stringify(ecoTasks));
-    } catch {}
+    scheduleIdlePersist('ecohero_eco_tasks', ecoTasks);
   }, [ecoTasks]);
   useEffect(() => {
-    try {
-      localStorage.setItem('ecohero_reward_settings', JSON.stringify(rewardSettings));
-    } catch {}
+    scheduleIdlePersist('ecohero_reward_settings', rewardSettings);
   }, [rewardSettings]);
   useEffect(() => {
-    try {
-      localStorage.setItem('ecohero_home_posts', JSON.stringify(homePosts));
-    } catch {}
+    scheduleIdlePersist('ecohero_home_posts', homePosts);
   }, [homePosts]);
   useEffect(() => {
-    try {
-      localStorage.setItem('ecohero_monthly_awards', JSON.stringify(monthlyAwards));
-    } catch {}
+    scheduleIdlePersist('ecohero_monthly_awards', monthlyAwards);
   }, [monthlyAwards]);
   useEffect(() => {
-    try {
-      localStorage.setItem('ecohero_eco_missions', JSON.stringify(ecoMissions));
-    } catch {}
+    scheduleIdlePersist('ecohero_eco_missions', ecoMissions);
   }, [ecoMissions]);
 
   // Prompt registration automatically for unauthenticated non-Telegram web visitors AFTER initial sync finishes
@@ -2137,14 +2234,33 @@ export const EcoProvider: React.FC<{ children: React.ReactNode }> = ({ children 
     }
   }, [bootstrapReady, telegramAuthReady, user.isOnboarded, user.isVerified, user.fullName, user.phoneNumber, user.schoolName]);
 
-  // Ensure daily popup check never stalls forever if offline/slow network
+  // Complete startup as soon as parallel auth checks and critical data checks settle
   useEffect(() => {
     if (bootstrapReady) return;
-    const fallbackTimer = window.setTimeout(() => {
+    if (firebaseAuthReady && telegramAuthReady && criticalServerDone && criticalFirestoreDone) {
       setBootstrapReady(true);
+    }
+  }, [bootstrapReady, firebaseAuthReady, telegramAuthReady, criticalServerDone, criticalFirestoreDone]);
+
+  // Ensure splash never stalls forever if network is offline or ultra-slow
+  useEffect(() => {
+    if (bootstrapReady) return;
+    const authGuardTimer = window.setTimeout(() => {
+      setFirebaseAuthReady(true);
       setTelegramAuthReady(true);
-    }, 1500);
-    return () => window.clearTimeout(fallbackTimer);
+    }, 900);
+    const hasWarmCache = Boolean(localStorage.getItem('ecohero_user') && localStorage.getItem('ecohero_home_posts'));
+    const fallbackTimer = window.setTimeout(() => {
+      setFirebaseAuthReady(true);
+      setTelegramAuthReady(true);
+      setCriticalServerDone(true);
+      setCriticalFirestoreDone(true);
+      setBootstrapReady(true);
+    }, hasWarmCache ? 1300 : 2100);
+    return () => {
+      window.clearTimeout(authGuardTimer);
+      window.clearTimeout(fallbackTimer);
+    };
   }, [bootstrapReady]);
 
   const openDailyStreakModal = useCallback(() => {
@@ -2273,8 +2389,12 @@ export const EcoProvider: React.FC<{ children: React.ReactNode }> = ({ children 
 
   // Exchange Firebase Auth session for verified server HMAC sessionToken
   useEffect(() => {
-    if (!auth) return;
+    if (!auth) {
+      setFirebaseAuthReady(true);
+      return;
+    }
     const unsub = onAuthStateChanged(auth, async (fbUser) => {
+      setFirebaseAuthReady(true);
       setFirebaseAuthUid(fbUser ? fbUser.uid : null);
       if (!fbUser) return;
       const guard = authExchangeGuardRef.current;
@@ -2286,7 +2406,7 @@ export const EcoProvider: React.FC<{ children: React.ReactNode }> = ({ children 
       try {
         const idToken = await fbUser.getIdToken();
         const sessionController = new AbortController();
-        const sessionTimer = window.setTimeout(() => sessionController.abort(), 7000);
+        const sessionTimer = window.setTimeout(() => sessionController.abort(), 5000);
         const res = await fetch(apiUrl('/api/auth/session'), {
           method: 'POST',
           headers: { 'Content-Type': 'application/json' },
@@ -2304,7 +2424,7 @@ export const EcoProvider: React.FC<{ children: React.ReactNode }> = ({ children 
           saveSessionToken(data.sessionToken);
           if (data.user) {
             setUser(prev => ({ ...prev, ...data.user }));
-            await syncBootstrap(data.user.uid, data.user.telegramId);
+            await syncBootstrap(data.user.uid, data.user.telegramId, { scope: 'critical' });
           }
         }
       } catch {
@@ -2442,7 +2562,7 @@ export const EcoProvider: React.FC<{ children: React.ReactNode }> = ({ children 
       }
 
       const authController = new AbortController();
-      const authTimeout = window.setTimeout(() => authController.abort(), 7000);
+      const authTimeout = window.setTimeout(() => authController.abort(), 4000);
       fetch(apiUrl('/api/telegram/auth-webapp'), {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
@@ -2484,7 +2604,7 @@ export const EcoProvider: React.FC<{ children: React.ReactNode }> = ({ children 
               localStorage.removeItem('ecohero_onboarded');
               setOnboardingModalOpen(true);
             }
-            syncBootstrap(normalizedTgUser.uid, normalizedTgUser.telegramId);
+            syncBootstrap(normalizedTgUser.uid, normalizedTgUser.telegramId, { scope: 'critical' });
             triggerHaptic('success');
           }
         })
@@ -6509,6 +6629,15 @@ export const EcoProvider: React.FC<{ children: React.ReactNode }> = ({ children 
         closeDailyStreakModal,
         syncBootstrap,
         bootstrapReady,
+        startupProgress: (() => {
+          if (bootstrapReady) return 100;
+          let pct = 22;
+          if (firebaseAuthReady) pct += 22;
+          if (telegramAuthReady) pct += 14;
+          if (criticalServerDone) pct += 24;
+          if (criticalFirestoreDone) pct += 14;
+          return Math.min(96, pct);
+        })(),
         updateShopItemPriceAndStock,
         updateShopItem,
         createShopItem,

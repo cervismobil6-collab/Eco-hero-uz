@@ -1,4 +1,4 @@
-import React, { useEffect, useMemo, useRef, useState } from 'react';
+import React, { Suspense, lazy, useEffect, useMemo, useRef, useState } from 'react';
 import {
   ArrowRight,
   Calendar,
@@ -43,7 +43,6 @@ import {
 import { resolveMissionBadgeMeta, resolveMissionPhoto } from '../utils/missionMedia';
 import { getNationalGreeting } from '../config/themes';
 import { NationalPatternBg } from '../components/common/NationalPatternBg';
-import { EcoHero3DBiosphere } from '../components/common/EcoHero3DBiosphere';
 import {
   AnimatedMetricNumber,
   Eco3DSurface,
@@ -51,13 +50,17 @@ import {
 } from '../components/common/Eco3DPrimitives';
 import { ECO_PHOTOS } from '../utils/ecoPhotos';
 import { EcoMission, HomePost, HomePostCategory } from '../types/eco';
-import heroEcoForestImg from '../assets/images/real_forest_canopy_photo_1797137332858.jpg';
-import futuristicEcoCityBg from '../assets/images/real_valley_river_photo_1797137332172.jpg';
-import ecoCoinBadgeImg from '../assets/images/eco_coin_3d_badge_1796305334814.jpg';
-import earthEmblemImg from '../assets/images/mission_photo_earth_1795603120184.jpg';
-import ecoCoinVaultImg from '../assets/images/wallet_ecocoin_vault_1795687842608.jpg';
-import missionPlantingImg from '../assets/images/mission_photo_planting_1795603120304.jpg';
-import ecoKnowledgeDeskPhoto from '../assets/images/eco_knowledge_desk_photo_1795843393217.jpg';
+import heroEcoForestImg from '../assets/images/real_forest_canopy_photo_1797137332858.webp';
+import futuristicEcoCityBg from '../assets/images/real_valley_river_photo_1797137332172.webp';
+import ecoCoinBadgeImg from '../assets/images/eco_coin_3d_badge_1796305334814.webp';
+import earthEmblemImg from '../assets/images/mission_photo_earth_1795603120184.webp';
+import ecoCoinVaultImg from '../assets/images/wallet_ecocoin_vault_1795687842608.webp';
+import missionPlantingImg from '../assets/images/mission_photo_planting_1795603120304.webp';
+import ecoKnowledgeDeskPhoto from '../assets/images/eco_knowledge_desk_photo_1795843393217.webp';
+
+const EcoHero3DBiosphere = lazy(() =>
+  import('../components/common/EcoHero3DBiosphere').then(m => ({ default: m.EcoHero3DBiosphere }))
+);
 
 const UZ_MONTHS = [
   'yanvar',
@@ -949,7 +952,18 @@ export const HomePage: React.FC = () => {
                   aria-hidden="true"
                   className="pointer-events-none absolute inset-6 rounded-full bg-radial from-[#00F5A0]/18 via-emerald-500/5 to-transparent blur-2xl"
                 />
-                <EcoHero3DBiosphere className="w-full h-full" />
+                <Suspense
+                  fallback={
+                    <div
+                      aria-hidden="true"
+                      className="w-[78%] h-[78%] rounded-full bg-gradient-to-br from-[#0B3B2B] via-[#06261C] to-[#03140E] border border-emerald-400/20 flex items-center justify-center shadow-inner"
+                    >
+                      <Globe className="w-12 h-12 text-emerald-400/45 animate-pulse" />
+                    </div>
+                  }
+                >
+                  <EcoHero3DBiosphere className="w-full h-full" />
+                </Suspense>
               </div>
               <EcoMetaLine
                 items={[

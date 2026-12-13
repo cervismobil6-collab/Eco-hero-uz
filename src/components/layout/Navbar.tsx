@@ -35,8 +35,8 @@ import { UserRole } from '../../types/eco';
 import { PWAInstallButton } from '../common/PWAInstallButton';
 import { computeUserStreakState } from '../../utils/streak';
 import { resolveMediaUrl } from '../../utils/api';
-import realisticAvatarImg from '../../assets/images/profile_avatar_realistic_1795605008121.jpg';
-import ecoCoin3dImg from '../../assets/images/eco_coin_3d_badge_1796305334814.jpg';
+import realisticAvatarImg from '../../assets/images/profile_avatar_realistic_1795605008121.webp';
+import ecoCoin3dImg from '../../assets/images/eco_coin_3d_badge_1796305334814.webp';
 
 export const Navbar: React.FC = () => {
   const {

@@ -1,13 +1,13 @@
 import React from 'react';
 import { NationalPatternId } from '../../types/eco';
 import { NationalPatternBg } from './NationalPatternBg';
-import realSplashLandscape from '../../assets/images/real_splash_landscape_1797137331500.jpg';
-import realWoodlandPortrait from '../../assets/images/real_woodland_portrait_1797137331880.jpg';
-import greenCityParkPhoto from '../../assets/images/green_city_park_photo_1795843393037.jpg';
-import realValleyRiverPhoto from '../../assets/images/real_valley_river_photo_1797137332172.jpg';
-import realForestCanopyPhoto from '../../assets/images/real_forest_canopy_photo_1797137332858.jpg';
-import realSplashPortrait from '../../assets/images/real_splash_portrait_1797137330829.jpg';
-import riverSensorBgImg from '../../assets/images/photo_river_sensor_1797134083305.jpg';
+import realSplashLandscape from '../../assets/images/real_splash_landscape_1797137331500.webp';
+import realWoodlandPortrait from '../../assets/images/real_woodland_portrait_1797137331880.webp';
+import greenCityParkPhoto from '../../assets/images/green_city_park_photo_1795843393037.webp';
+import realValleyRiverPhoto from '../../assets/images/real_valley_river_photo_1797137332172.webp';
+import realForestCanopyPhoto from '../../assets/images/real_forest_canopy_photo_1797137332858.webp';
+import realSplashPortrait from '../../assets/images/real_splash_portrait_1797137330829.webp';
+import riverSensorBgImg from '../../assets/images/photo_river_sensor_1797134083305.webp';
 
 interface EcoGlobalBackdropProps {
   activeTab?: string;

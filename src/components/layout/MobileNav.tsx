@@ -2,7 +2,7 @@ import React from 'react';
 import { Home, MapPin, Sparkles, ShieldAlert, ShoppingBag } from 'lucide-react';
 import { motion, AnimatePresence } from 'framer-motion';
 import { useEco } from '../../context/EcoContext';
-import futuristicAiCoreImg from '../../assets/images/futuristic_eco_ai_core_1796305333985.jpg';
+import futuristicAiCoreImg from '../../assets/images/futuristic_eco_ai_core_1796305333985.webp';
 
 export const MobileNav: React.FC = () => {
   const { activeTab, setActiveTab, triggerHaptic, t } = useEco();

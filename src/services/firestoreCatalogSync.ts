@@ -157,82 +157,217 @@ function sanitizeForFirestore(
   return out;
 }
 
-export async function fetchCatalogFromFirestore(): Promise<FirestoreCatalogSnapshot | null> {
-  if (!db) return null;
+const CATALOG_CACHE_KEY = 'ecohero_fs_catalog_cache_v1';
+const CATALOG_CACHE_TTL_MS = 45_000;
 
-  const snapshot: FirestoreCatalogSnapshot = {
-    missions: [],
-    shopItems: [],
-    ecoAds: [],
-    homePosts: [],
-    rewardSettings: null,
-    tombstones: [],
-  };
+let inFlightCriticalFetch: Promise<FirestoreCatalogSnapshot | null> | null = null;
+let inFlightFullFetch: Promise<FirestoreCatalogSnapshot | null> | null = null;
+let memoryCatalogCache: { ts: number; data: FirestoreCatalogSnapshot } | null = null;
 
-  try {
-    const [missionsSnap, shopSnap, adsSnap, postsSnap, settingsSnap, tombsSnap] = await Promise.all([
-      getDocs(query(collection(db, 'eco_missions'), where('status', 'in', ['active', 'paused']))).catch((e) => {
-        handleFirestoreError(e, OperationType.LIST, 'eco_missions');
-        return null;
-      }),
-      getDocs(query(collection(db, 'shopItems'), where('stock', '>=', 0))).catch((e) => {
-        handleFirestoreError(e, OperationType.LIST, 'shopItems');
-        return null;
-      }),
-      getDocs(query(collection(db, 'eco_ads'), where('status', 'in', ['active', 'paused']))).catch((e) => {
-        handleFirestoreError(e, OperationType.LIST, 'eco_ads');
-        return null;
-      }),
-      getDocs(query(collection(db, 'home_posts'), where('status', 'in', ['active', 'paused']))).catch((e) => {
-        handleFirestoreError(e, OperationType.LIST, 'home_posts');
-        return null;
-      }),
-      getDoc(doc(db, 'reward_settings', 'default')).catch((e) => {
-        handleFirestoreError(e, OperationType.GET, 'reward_settings/default');
-        return null;
-      }),
-      getDocs(
-        query(
-          collection(db, 'catalog_tombstones'),
-          where('collectionName', 'in', ['eco_missions', 'shopItems', 'eco_ads', 'home_posts'])
-        )
-      ).catch((e) => {
-        handleFirestoreError(e, OperationType.LIST, 'catalog_tombstones');
-        return null;
-      }),
-    ]);
-
-    if (missionsSnap) {
-      snapshot.missions = missionsSnap.docs.map((d) => normalizeFirestoreValue({ id: d.id, ...d.data() }) as EcoMission);
-    }
-    if (shopSnap) {
-      snapshot.shopItems = shopSnap.docs.map((d) => normalizeFirestoreValue({ id: d.id, ...d.data() }) as ShopItem);
-    }
-    if (adsSnap) {
-      snapshot.ecoAds = adsSnap.docs.map((d) => normalizeFirestoreValue({ id: d.id, ...d.data() }) as EcoAd);
-    }
-    if (postsSnap) {
-      snapshot.homePosts = postsSnap.docs.map((d) => normalizeFirestoreValue({ id: d.id, ...d.data() }) as HomePost);
-    }
-    if (settingsSnap && settingsSnap.exists()) {
-      snapshot.rewardSettings = normalizeFirestoreValue({ id: settingsSnap.id, ...settingsSnap.data() });
-    }
-    if (tombsSnap) {
-      snapshot.tombstones = tombsSnap.docs
-        .map((d) => normalizeFirestoreValue(d.data()))
-        .filter((t) => t?.targetId && t?.collectionName)
-        .map((t) => ({
-          collectionName: String(t.collectionName),
-          targetId: String(t.targetId),
-          deletedAt: String(t.deletedAt || ''),
-        }));
-    }
-
-    return snapshot;
-  } catch (err) {
-    handleFirestoreError(err, OperationType.LIST, 'catalog_snapshot');
-    return null;
+function readFreshCatalogCache(maxAgeMs = CATALOG_CACHE_TTL_MS): FirestoreCatalogSnapshot | null {
+  const now = Date.now();
+  if (memoryCatalogCache && now - memoryCatalogCache.ts < maxAgeMs) {
+    return memoryCatalogCache.data;
   }
+  try {
+    const raw = localStorage.getItem(CATALOG_CACHE_KEY);
+    if (!raw) return null;
+    const parsed = JSON.parse(raw);
+    if (parsed && typeof parsed.ts === 'number' && parsed.data && now - parsed.ts < maxAgeMs) {
+      memoryCatalogCache = { ts: parsed.ts, data: parsed.data as FirestoreCatalogSnapshot };
+      return memoryCatalogCache.data;
+    }
+  } catch {
+    // ignore storage errors
+  }
+  return null;
+}
+
+function writeCatalogCache(snapshot: FirestoreCatalogSnapshot) {
+  const entry = { ts: Date.now(), data: snapshot };
+  memoryCatalogCache = entry;
+  try {
+    localStorage.setItem(CATALOG_CACHE_KEY, JSON.stringify(entry));
+  } catch {
+    // ignore quota errors
+  }
+}
+
+export async function fetchCriticalCatalogFromFirestore(options?: {
+  force?: boolean;
+}): Promise<FirestoreCatalogSnapshot | null> {
+  if (!options?.force) {
+    const cached = readFreshCatalogCache();
+    if (cached) return cached;
+  }
+  if (!db) return null;
+  if (inFlightCriticalFetch) return inFlightCriticalFetch;
+
+  inFlightCriticalFetch = (async () => {
+    const cachedFallback = readFreshCatalogCache(86_400_000);
+    const snapshot: FirestoreCatalogSnapshot = {
+      missions: [],
+      shopItems: cachedFallback?.shopItems || [],
+      ecoAds: [],
+      homePosts: [],
+      rewardSettings: null,
+      tombstones: [],
+    };
+
+    try {
+      const [missionsSnap, adsSnap, postsSnap, settingsSnap, tombsSnap] = await Promise.all([
+        getDocs(query(collection(db, 'eco_missions'), where('status', 'in', ['active', 'paused']))).catch((e) => {
+          handleFirestoreError(e, OperationType.LIST, 'eco_missions');
+          return null;
+        }),
+        getDocs(query(collection(db, 'eco_ads'), where('status', 'in', ['active', 'paused']))).catch((e) => {
+          handleFirestoreError(e, OperationType.LIST, 'eco_ads');
+          return null;
+        }),
+        getDocs(query(collection(db, 'home_posts'), where('status', 'in', ['active', 'paused']))).catch((e) => {
+          handleFirestoreError(e, OperationType.LIST, 'home_posts');
+          return null;
+        }),
+        getDoc(doc(db, 'reward_settings', 'default')).catch((e) => {
+          handleFirestoreError(e, OperationType.GET, 'reward_settings/default');
+          return null;
+        }),
+        getDocs(
+          query(
+            collection(db, 'catalog_tombstones'),
+            where('collectionName', 'in', ['eco_missions', 'shopItems', 'eco_ads', 'home_posts'])
+          )
+        ).catch((e) => {
+          handleFirestoreError(e, OperationType.LIST, 'catalog_tombstones');
+          return null;
+        }),
+      ]);
+
+      if (missionsSnap) {
+        snapshot.missions = missionsSnap.docs.map((d) => normalizeFirestoreValue({ id: d.id, ...d.data() }) as EcoMission);
+      }
+      if (adsSnap) {
+        snapshot.ecoAds = adsSnap.docs.map((d) => normalizeFirestoreValue({ id: d.id, ...d.data() }) as EcoAd);
+      }
+      if (postsSnap) {
+        snapshot.homePosts = postsSnap.docs.map((d) => normalizeFirestoreValue({ id: d.id, ...d.data() }) as HomePost);
+      }
+      if (settingsSnap && settingsSnap.exists()) {
+        snapshot.rewardSettings = normalizeFirestoreValue({ id: settingsSnap.id, ...settingsSnap.data() });
+      }
+      if (tombsSnap) {
+        snapshot.tombstones = tombsSnap.docs
+          .map((d) => normalizeFirestoreValue(d.data()))
+          .filter((t) => t?.targetId && t?.collectionName)
+          .map((t) => ({
+            collectionName: String(t.collectionName),
+            targetId: String(t.targetId),
+            deletedAt: String(t.deletedAt || ''),
+          }));
+      }
+
+      return snapshot;
+    } catch (err) {
+      handleFirestoreError(err, OperationType.LIST, 'catalog_critical_snapshot');
+      return cachedFallback;
+    }
+  })().finally(() => {
+    inFlightCriticalFetch = null;
+  });
+
+  return inFlightCriticalFetch;
+}
+
+export async function fetchCatalogFromFirestore(options?: {
+  force?: boolean;
+}): Promise<FirestoreCatalogSnapshot | null> {
+  if (!options?.force) {
+    const cached = readFreshCatalogCache();
+    if (cached && Array.isArray(cached.shopItems) && cached.shopItems.length > 0) return cached;
+  }
+  if (!db) return null;
+  if (inFlightFullFetch) return inFlightFullFetch;
+
+  inFlightFullFetch = (async () => {
+    const snapshot: FirestoreCatalogSnapshot = {
+      missions: [],
+      shopItems: [],
+      ecoAds: [],
+      homePosts: [],
+      rewardSettings: null,
+      tombstones: [],
+    };
+
+    try {
+      const [missionsSnap, shopSnap, adsSnap, postsSnap, settingsSnap, tombsSnap] = await Promise.all([
+        getDocs(query(collection(db, 'eco_missions'), where('status', 'in', ['active', 'paused']))).catch((e) => {
+          handleFirestoreError(e, OperationType.LIST, 'eco_missions');
+          return null;
+        }),
+        getDocs(query(collection(db, 'shopItems'), where('stock', '>=', 0))).catch((e) => {
+          handleFirestoreError(e, OperationType.LIST, 'shopItems');
+          return null;
+        }),
+        getDocs(query(collection(db, 'eco_ads'), where('status', 'in', ['active', 'paused']))).catch((e) => {
+          handleFirestoreError(e, OperationType.LIST, 'eco_ads');
+          return null;
+        }),
+        getDocs(query(collection(db, 'home_posts'), where('status', 'in', ['active', 'paused']))).catch((e) => {
+          handleFirestoreError(e, OperationType.LIST, 'home_posts');
+          return null;
+        }),
+        getDoc(doc(db, 'reward_settings', 'default')).catch((e) => {
+          handleFirestoreError(e, OperationType.GET, 'reward_settings/default');
+          return null;
+        }),
+        getDocs(
+          query(
+            collection(db, 'catalog_tombstones'),
+            where('collectionName', 'in', ['eco_missions', 'shopItems', 'eco_ads', 'home_posts'])
+          )
+        ).catch((e) => {
+          handleFirestoreError(e, OperationType.LIST, 'catalog_tombstones');
+          return null;
+        }),
+      ]);
+
+      if (missionsSnap) {
+        snapshot.missions = missionsSnap.docs.map((d) => normalizeFirestoreValue({ id: d.id, ...d.data() }) as EcoMission);
+      }
+      if (shopSnap) {
+        snapshot.shopItems = shopSnap.docs.map((d) => normalizeFirestoreValue({ id: d.id, ...d.data() }) as ShopItem);
+      }
+      if (adsSnap) {
+        snapshot.ecoAds = adsSnap.docs.map((d) => normalizeFirestoreValue({ id: d.id, ...d.data() }) as EcoAd);
+      }
+      if (postsSnap) {
+        snapshot.homePosts = postsSnap.docs.map((d) => normalizeFirestoreValue({ id: d.id, ...d.data() }) as HomePost);
+      }
+      if (settingsSnap && settingsSnap.exists()) {
+        snapshot.rewardSettings = normalizeFirestoreValue({ id: settingsSnap.id, ...settingsSnap.data() });
+      }
+      if (tombsSnap) {
+        snapshot.tombstones = tombsSnap.docs
+          .map((d) => normalizeFirestoreValue(d.data()))
+          .filter((t) => t?.targetId && t?.collectionName)
+          .map((t) => ({
+            collectionName: String(t.collectionName),
+            targetId: String(t.targetId),
+            deletedAt: String(t.deletedAt || ''),
+          }));
+      }
+
+      writeCatalogCache(snapshot);
+      return snapshot;
+    } catch (err) {
+      handleFirestoreError(err, OperationType.LIST, 'catalog_snapshot');
+      return null;
+    }
+  })().finally(() => {
+    inFlightFullFetch = null;
+  });
+
+  return inFlightFullFetch;
 }
 
 export async function syncCatalogRecordToFirestore(
