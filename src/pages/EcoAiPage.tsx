@@ -776,7 +776,7 @@ export const EcoAiPage: React.FC = () => {
 
       {/* Left Sidebar (Desktop static, Mobile drawer) */}
       <aside
-        className={`fixed lg:static inset-y-0 left-0 z-[60] lg:z-30 w-72 shrink-0 bg-[#03160E]/95 backdrop-blur-2xl border-r border-[#00F5A0]/24 flex flex-col transition-transform duration-200 ease-out shadow-2xl shadow-black/45 ${
+        className={`fixed lg:static inset-y-0 left-0 z-[60] lg:z-30 w-72 shrink-0 bg-[#032015]/78 backdrop-blur-2xl backdrop-saturate-150 border-r border-[#00F5A0]/28 flex flex-col transition-transform duration-200 ease-out shadow-2xl shadow-black/45 ${
           sidebarOpen ? 'translate-x-0' : '-translate-x-full lg:translate-x-0'
         }`}
       >
@@ -844,8 +844,8 @@ export const EcoAiPage: React.FC = () => {
                 }}
                 className={`group flex items-center justify-between gap-2 px-3 min-h-[42px] rounded-xl text-xs cursor-pointer transition-colors ${
                   isSelected
-                    ? 'bg-[#062619]/92 text-white border border-[#00F5A0]/35 font-bold shadow-xs'
-                    : 'text-emerald-100/70 hover:bg-emerald-400/10 hover:text-white'
+                    ? 'eco-glass-vivid text-white font-bold shadow-xs'
+                    : 'text-emerald-100/75 hover:bg-emerald-400/12 hover:text-white'
                 }`}
               >
                 <span className="truncate flex-1">{sess.title}</span>
@@ -892,7 +892,7 @@ export const EcoAiPage: React.FC = () => {
         )}
 
         {/* Compact Top Hologram Workspace Header */}
-        <header className="h-14 shrink-0 px-3 sm:px-6 border-b border-[#00F5A0]/20 flex items-center justify-between gap-3 bg-[#041A11]/78 backdrop-blur-xl">
+        <header className="h-14 shrink-0 px-3 sm:px-6 border-b border-[#00F5A0]/24 flex items-center justify-between gap-3 bg-[#042216]/68 backdrop-blur-2xl backdrop-saturate-150">
           <div className="flex items-center gap-2 min-w-0">
             <button
               type="button"
@@ -928,7 +928,7 @@ export const EcoAiPage: React.FC = () => {
           </div>
 
           <div className="flex items-center gap-1.5 shrink-0">
-            <div className="hidden md:flex items-center gap-1 p-1 bg-[#03140D]/85 rounded-xl border border-[#00F5A0]/25">
+            <div className="hidden md:flex items-center gap-1 p-1 eco-well rounded-xl">
               {modeTabs.map((t) => (
                 <button
                   key={t.id}
@@ -1174,7 +1174,7 @@ export const EcoAiPage: React.FC = () => {
             </div>
 
             {/* Bottom Composer Dock */}
-            <div className="shrink-0 border-t border-[#00F5A0]/22 bg-[#03160E]/88 backdrop-blur-xl px-3 sm:px-6 pt-2.5 sm:pt-3 pb-[calc(5.75rem+env(safe-area-inset-bottom))] xl:pb-3">
+            <div className="shrink-0 border-t border-[#00F5A0]/24 bg-[#032015]/72 backdrop-blur-2xl backdrop-saturate-150 px-3 sm:px-6 pt-2.5 sm:pt-3 pb-[calc(5.75rem+env(safe-area-inset-bottom))] xl:pb-3">
               <div className="max-w-3xl mx-auto w-full space-y-2">
                 {attachmentError && (
                   <div className="px-3 py-2 rounded-xl bg-rose-500/15 border border-rose-400/35 text-rose-200 text-xs flex items-center justify-between gap-2">
@@ -1194,7 +1194,7 @@ export const EcoAiPage: React.FC = () => {
                     {pendingAttachments.map((att) => (
                       <div
                         key={att.id}
-                        className="flex items-center gap-2 pl-2 pr-1.5 py-1.5 rounded-xl bg-[#03140D]/85 border border-emerald-400/25 text-xs"
+                        className="flex items-center gap-2 pl-2 pr-1.5 py-1.5 rounded-xl eco-glass-subtle text-xs"
                       >
                         {att.previewUrl ? (
                           <img
@@ -1261,7 +1261,7 @@ export const EcoAiPage: React.FC = () => {
                     e.preventDefault();
                     handleSendMessage();
                   }}
-                  className="flex items-end gap-1.5 sm:gap-2 p-1.5 rounded-2xl border border-emerald-400/20 bg-[#03140D]/88 focus-within:border-[#00F5A0]/45 transition-all shadow-md shadow-black/25"
+                  className="flex items-end gap-1.5 sm:gap-2 p-1.5 rounded-2xl eco-glass-panel focus-within:border-[#00F5A0]/55 transition-all"
                 >
                   <button
                     type="button"
@@ -1337,7 +1337,7 @@ export const EcoAiPage: React.FC = () => {
 
         {/* MODE 2: VISION PHOTO SCANNER */}
         {mode === 'scanner' && (
-          <div className="flex-1 overflow-y-auto p-3 sm:p-5 pb-24 xl:pb-5">
+          <div className="flex-1 overflow-y-auto p-2.5 sm:p-4 pb-24 xl:pb-4">
             <div className="max-w-5xl mx-auto grid grid-cols-1 lg:grid-cols-12 gap-3.5">
               <Eco3DSurface variant="vivid" className="lg:col-span-6 rounded-2xl p-3.5 sm:p-4 space-y-3">
                 <EcoSectionHeader
@@ -1355,17 +1355,17 @@ export const EcoAiPage: React.FC = () => {
                   className="w-full px-3 py-2 rounded-xl eco-glass-input text-xs sm:text-sm"
                 />
 
-                <div className="relative rounded-xl overflow-hidden aspect-video border border-emerald-400/20 bg-[#03140D]/90 flex items-center justify-center eco-photo-frame">
+                <div className="relative rounded-xl overflow-hidden aspect-video border border-emerald-400/24 bg-[#031B12]/70 flex items-center justify-center eco-photo-frame">
                   {scanImage ? (
                     <img src={scanImage} className="w-full h-full object-cover" alt="Tanlangan rasm" />
                   ) : (
                     <>
                       <img
                         src={duoEcoScannerImg || ECO_PHOTOS.recyclingHub}
-                        className="absolute inset-0 w-full h-full object-cover opacity-40"
+                        className="absolute inset-0 w-full h-full object-cover opacity-55"
                         alt="Eko skaner namuna"
                       />
-                      <div className="relative z-10 text-center space-y-1.5 text-white bg-[#041B12]/85 backdrop-blur-md px-3.5 py-2.5 rounded-xl border border-emerald-400/25">
+                      <div className="relative z-10 text-center space-y-1.5 text-white eco-glass-modal px-3.5 py-2.5 rounded-xl">
                         <Camera className="w-6 h-6 mx-auto text-[#00F5A0]" />
                         <p className="text-xs font-bold">Rasm tanlash uchun quyidagi tugmani bosing</p>
                       </div>
@@ -1391,7 +1391,7 @@ export const EcoAiPage: React.FC = () => {
                   <button
                     type="button"
                     onClick={() => document.getElementById('scanner-upload')?.click()}
-                    className="absolute bottom-3 right-3 px-3.5 py-2 rounded-xl bg-[#041B12]/90 hover:bg-[#06281A] border border-emerald-400/35 text-white text-xs font-bold flex items-center gap-2 cursor-pointer"
+                    className="absolute bottom-3 right-3 px-3.5 py-2 rounded-xl eco-glass-vivid text-white text-xs font-bold flex items-center gap-2 cursor-pointer"
                   >
                     <Camera className="w-4 h-4 text-[#00F5A0]" />
                     <span>{scanImage ? 'Rasmni almashtirish' : 'Rasm tanlash'}</span>
@@ -1431,7 +1431,7 @@ export const EcoAiPage: React.FC = () => {
 
               <div className="lg:col-span-6">
                 {scanResult ? (
-                  <Eco3DSurface variant="panel" className="rounded-2xl p-5 space-y-4">
+                  <Eco3DSurface variant="panel" className="rounded-2xl p-3.5 sm:p-4 space-y-3">
                     <div className="flex items-start justify-between gap-4 border-b border-emerald-400/20 pb-3.5">
                       <div>
                         <div className="text-[10px] text-[#00F5A0] font-black uppercase tracking-wider">
@@ -1479,7 +1479,7 @@ export const EcoAiPage: React.FC = () => {
 
         {/* MODE 3: YASHIL MAKON TREE PLANNER */}
         {mode === 'trees' && (
-          <div className="flex-1 overflow-y-auto p-3 sm:p-5 pb-24 xl:pb-5">
+          <div className="flex-1 overflow-y-auto p-2.5 sm:p-4 pb-24 xl:pb-4">
             <Eco3DSurface variant="vivid" className="max-w-3xl mx-auto rounded-2xl overflow-hidden">
               <div className="relative h-32 sm:h-36 overflow-hidden">
                 <img
@@ -1588,7 +1588,7 @@ export const EcoAiPage: React.FC = () => {
               </div>
 
               {quizFinished ? (
-                <div className="p-5 bg-[#03140D]/80 rounded-2xl border border-emerald-400/24 space-y-4">
+                <div className="p-5 eco-glass-panel rounded-2xl space-y-4">
                   <div className="text-xl font-black tabular-nums text-white">
                     Natija: {quizScore} / {dailyQuizzes.length} to‘g‘ri
                   </div>
@@ -1613,7 +1613,7 @@ export const EcoAiPage: React.FC = () => {
                 </div>
               ) : (
                 <div
-                  className="relative bg-[#03140D]/88 text-white rounded-2xl p-4 sm:p-5 border border-emerald-400/24 space-y-4 overflow-hidden select-none"
+                  className="relative eco-glass-panel text-white rounded-2xl p-4 sm:p-5 space-y-4 overflow-hidden select-none"
                   style={{ userSelect: 'none', WebkitUserSelect: 'none' }}
                   onCopy={e => e.preventDefault()}
                   onCut={e => e.preventDefault()}
@@ -1686,10 +1686,10 @@ export const EcoAiPage: React.FC = () => {
                                 ? 'bg-emerald-600 border-emerald-400 text-white'
                                 : isSelected
                                 ? 'bg-rose-600 border-rose-400 text-white'
-                                : 'bg-[#052015] border-emerald-400/20 text-emerald-200/60'
+                                : 'eco-well text-emerald-200/60'
                               : isSelected
                               ? 'bg-emerald-500/25 border-[#00F5A0] text-white'
-                              : 'bg-[#052015] border-emerald-400/22 hover:border-emerald-300/60 text-emerald-100'
+                              : 'eco-well hover:border-emerald-300/60 text-emerald-100'
                           }`}
                         >
                           {opt}

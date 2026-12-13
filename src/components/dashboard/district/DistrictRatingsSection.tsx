@@ -120,7 +120,7 @@ export const DistrictRatingsSection: React.FC<DistrictRatingsSectionProps> = ({
             ) : (
               <div className="overflow-x-auto">
                 <table className="w-full text-left text-xs text-emerald-100/85">
-                  <thead className="sticky top-0 bg-[#041B12]/95 backdrop-blur-md text-[10px] font-black uppercase text-emerald-100/75 border-b border-emerald-500/20">
+                  <thead className="sticky top-0 bg-[#042417]/88 backdrop-blur-xl text-[10px] font-black uppercase text-emerald-100/75 border-b border-emerald-500/20">
                     <tr>
                       <th className="px-3 py-2.5">#</th>
                       <th className="px-3 py-2.5">Maktab</th>
@@ -190,7 +190,7 @@ export const DistrictRatingsSection: React.FC<DistrictRatingsSectionProps> = ({
           ) : (
             <div className="overflow-x-auto">
               <table className="w-full text-left text-emerald-100/85">
-                <thead className="sticky top-0 bg-[#041B12]/95 backdrop-blur-md text-[10px] font-black uppercase text-emerald-100/75 border-b border-emerald-500/20">
+                <thead className="sticky top-0 bg-[#042417]/88 backdrop-blur-xl text-[10px] font-black uppercase text-emerald-100/75 border-b border-emerald-500/20">
                   <tr>
                     <th className="px-3 py-2.5">O‘rin</th>
                     <th className="px-3 py-2.5">Tuman / Koordinator</th>
@@ -248,7 +248,7 @@ export const DistrictRatingsSection: React.FC<DistrictRatingsSectionProps> = ({
           ) : (
             <div className="overflow-x-auto">
               <table className="w-full text-left text-emerald-100/85">
-                <thead className="sticky top-0 bg-[#041B12]/95 backdrop-blur-md text-[10px] font-black uppercase text-emerald-100/75 border-b border-emerald-500/20">
+                <thead className="sticky top-0 bg-[#042417]/88 backdrop-blur-xl text-[10px] font-black uppercase text-emerald-100/75 border-b border-emerald-500/20">
                   <tr>
                     <th className="px-3 py-2.5">#</th>
                     <th className="px-3 py-2.5">Koordinator / Tuman</th>

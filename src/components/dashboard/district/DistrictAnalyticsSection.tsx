@@ -169,7 +169,7 @@ export const DistrictAnalyticsSection: React.FC<DistrictAnalyticsSectionProps> =
         <h3 className="text-sm font-black text-white">Maktablar samaradorligi taqqoslanishi ({schools.length})</h3>
         <div className="overflow-x-auto">
           <table className="w-full text-left text-emerald-100/85">
-            <thead className="sticky top-0 bg-[#041B12]/95 backdrop-blur-md text-[10px] font-black uppercase text-emerald-100/75 border-b border-emerald-500/20">
+            <thead className="sticky top-0 bg-[#042417]/88 backdrop-blur-xl text-[10px] font-black uppercase text-emerald-100/75 border-b border-emerald-500/20">
               <tr>
                 <th className="px-3 py-2.5">Maktab</th>
                 <th className="px-3 py-2.5 text-right">O‘quvchi</th>

@@ -18,10 +18,10 @@ export const MobileNav: React.FC = () => {
   const isAiActive = ['ai', 'quiz', 'knowledge', 'innovation'].includes(activeTab);
 
   return (
-    <div className="fixed bottom-2 sm:bottom-3.5 left-3 right-3 sm:left-4 sm:right-4 max-w-md mx-auto z-50 xl:hidden">
+    <div className="fixed bottom-2.5 sm:bottom-4 left-3 right-3 sm:left-4 sm:right-4 max-w-md mx-auto z-50 xl:hidden">
       <nav
         aria-label="Mobil navigatsiya"
-        className="backdrop-blur-2xl border rounded-[24px] px-2 py-1 bg-[#031810]/94 border-[#00F5A0]/30 shadow-[0_18px_40px_-8px_rgba(0,0,0,0.82),inset_0_1px_0_rgba(167,243,208,0.18)]"
+        className="backdrop-blur-2xl backdrop-saturate-145 border rounded-[22px] px-1.5 py-1 bg-[#031F14]/72 border-emerald-300/26 shadow-[0_14px_34px_-10px_rgba(0,0,0,0.62),inset_0_1px_0_rgba(236,253,245,0.18)]"
       >
         <div className="flex items-center justify-between relative">
           {items.map((item) => {
@@ -42,18 +42,18 @@ export const MobileNav: React.FC = () => {
                     setActiveTab(item.id);
                   }}
                   aria-label={item.label}
-                  className="relative -mt-6 group cursor-pointer"
+                  className="relative -mt-5 group cursor-pointer min-w-[50px] flex flex-col items-center"
                 >
                   <motion.div
                     whileTap={{ scale: 0.92 }}
                     style={{
-                      background: 'linear-gradient(135deg, #34f5b0 0%, #059669 100%)',
+                      background: 'linear-gradient(135deg, #22c55e 0%, #059669 100%)',
                       color: '#03150D',
                     }}
-                    className={`relative w-12 h-12 rounded-2xl overflow-hidden flex items-center justify-center border-2 transition-all duration-200 ${
+                    className={`relative w-11 h-11 rounded-2xl overflow-hidden flex items-center justify-center border-2 transition-all duration-200 ${
                       isActive
-                        ? 'border-white shadow-[0_0_28px_rgba(0,245,160,0.72),inset_0_1px_0_rgba(255,255,255,0.65)]'
-                        : 'border-[#00F5A0]/80 shadow-[0_8px_22px_rgba(0,245,160,0.42)]'
+                        ? 'border-white shadow-[0_6px_18px_rgba(16,185,129,0.55),inset_0_1px_0_rgba(255,255,255,0.6)]'
+                        : 'border-emerald-300/70 shadow-[0_6px_16px_rgba(16,185,129,0.32),inset_0_1px_0_rgba(255,255,255,0.35)]'
                     }`}
                   >
                     <img
@@ -62,11 +62,11 @@ export const MobileNav: React.FC = () => {
                       className="absolute inset-0 w-full h-full object-cover opacity-90"
                     />
                     <div className="absolute inset-0 bg-emerald-950/20" />
-                    <Icon className="w-5 h-5 relative z-10 text-[#00F5A0] drop-shadow-[0_0_8px_rgba(0,245,160,0.9)]" />
+                    <Icon className="w-5 h-5 relative z-10 text-[#00F5A0]" />
                   </motion.div>
                   <span
                     style={{ color: '#00F5A0' }}
-                    className="block text-[9px] font-extrabold uppercase tracking-wider mt-0.5"
+                    className="block text-[9px] font-extrabold uppercase tracking-wider mt-0.5 drop-shadow-[0_1px_4px_rgba(0,0,0,0.65)]"
                   >
                     {item.label}
                   </span>

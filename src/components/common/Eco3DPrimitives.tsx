@@ -18,10 +18,10 @@ export interface Eco3DSurfaceProps {
 }
 
 const TONE_CLASSES: Record<EcoSurfaceTone, string> = {
-  panel: 'eco-glass-panel rounded-3xl',
-  vivid: 'eco-glass-vivid rounded-3xl',
-  card: 'eco-glass-card rounded-2xl',
-  subtle: 'eco-glass-subtle rounded-2xl',
+  panel: 'eco-glass-panel rounded-2xl',
+  vivid: 'eco-glass-vivid rounded-2xl',
+  card: 'eco-glass-card rounded-xl',
+  subtle: 'eco-glass-subtle rounded-xl',
 };
 
 export const Eco3DSurface: React.FC<Eco3DSurfaceProps> = ({
@@ -58,10 +58,10 @@ export const Eco3DSurface: React.FC<Eco3DSurfaceProps> = ({
     if (!rect.width || !rect.height) return;
     const nx = (e.clientX - rect.left) / rect.width - 0.5;
     const ny = (e.clientY - rect.top) / rect.height - 0.5;
-    const rx = (-ny * 3.5).toFixed(2);
-    const ry = (nx * 3.5).toFixed(2);
+    const rx = (-ny * 3.0).toFixed(2);
+    const ry = (nx * 3.0).toFixed(2);
     setTiltStyle({
-      transform: `perspective(900px) rotateX(${rx}deg) rotateY(${ry}deg) translateY(-2px)`,
+      transform: `perspective(900px) rotateX(${rx}deg) rotateY(${ry}deg) translateY(-1px)`,
     });
   };
 
@@ -130,22 +130,22 @@ export const EcoSectionHeader: React.FC<EcoSectionHeaderProps> = ({
     if (!icon) return null;
     if (React.isValidElement(icon)) {
       return (
-        <div className="w-9 h-9 rounded-xl eco-well flex items-center justify-center shrink-0">
+        <div className="w-8 h-8 rounded-lg eco-well flex items-center justify-center shrink-0">
           {icon}
         </div>
       );
     }
     const IconComp = icon as React.ComponentType<{ className?: string }>;
     return (
-      <div className="w-9 h-9 rounded-xl eco-well flex items-center justify-center shrink-0">
+      <div className="w-8 h-8 rounded-lg eco-well flex items-center justify-center shrink-0">
         <IconComp className="w-4 h-4 text-[#00F5A0]" />
       </div>
     );
   };
 
   return (
-    <div className={`flex flex-wrap items-center justify-between gap-2.5 ${className}`}>
-      <div className="flex items-center gap-2.5 min-w-0">
+    <div className={`flex flex-wrap items-center justify-between gap-2 ${className}`}>
+      <div className="flex items-center gap-2 min-w-0">
         {renderIcon()}
         <div className="min-w-0">
           {eyebrow && (
@@ -153,11 +153,11 @@ export const EcoSectionHeader: React.FC<EcoSectionHeaderProps> = ({
               {eyebrow}
             </div>
           )}
-          <h3 className="text-sm sm:text-base font-black text-white tracking-tight truncate">
+          <h3 className="text-sm sm:text-[15px] font-black text-white tracking-tight truncate">
             {title}
           </h3>
           {subtitle && (
-            <p className="text-xs text-emerald-100/75 truncate">{subtitle}</p>
+            <p className="text-[11px] text-emerald-100/75 truncate">{subtitle}</p>
           )}
         </div>
       </div>

@@ -289,7 +289,7 @@ export const RegionalAnalyticsSection: React.FC<RegionalAnalyticsSectionProps> =
         <EcoSectionHeader eyebrow="Tumanlar" title="Tumanlar Kesimida Taqqoslash" />
         <div className="overflow-x-auto">
           <table className="w-full text-left border-collapse min-w-[640px]">
-            <thead className="sticky top-0 bg-[#041B12]/95 backdrop-blur-md text-emerald-100/75 border-b border-emerald-500/20">
+            <thead className="sticky top-0 bg-[#042417]/88 backdrop-blur-xl text-emerald-100/75 border-b border-emerald-500/20">
               <tr className="text-[11px] font-bold uppercase">
                 <th className="py-2 pr-3">Tuman / Shahar</th>
                 <th className="py-2 px-3 text-right">Maktab</th>

@@ -139,8 +139,8 @@ export const Navbar: React.FC = () => {
     <header
       className={`sticky top-0 z-50 w-full transition-all duration-300 ${
         scrolled
-          ? 'bg-[#02140D]/95 backdrop-blur-2xl border-b border-[#00F5A0]/24 shadow-[0_14px_38px_-12px_rgba(0,0,0,0.78)]'
-          : 'bg-[#02120B]/78 backdrop-blur-lg border-b border-emerald-400/12'
+          ? 'bg-[#032115]/76 backdrop-blur-2xl backdrop-saturate-150 border-b border-[#34D399]/28 shadow-[0_14px_38px_-12px_rgba(0,0,0,0.62)]'
+          : 'bg-[#032115]/46 backdrop-blur-xl backdrop-saturate-135 border-b border-emerald-300/18'
       }`}
     >
       <div className="max-w-7xl mx-auto px-3 sm:px-6 lg:px-8">
@@ -196,7 +196,7 @@ export const Navbar: React.FC = () => {
           </div>
 
           {/* Desktop 3D Segmented Nav */}
-          <nav className="hidden xl:flex items-center rounded-full p-1 border backdrop-blur-xl bg-[#041D13]/90 border-emerald-400/24 shadow-[0_12px_28px_-10px_rgba(0,0,0,0.65),inset_0_1px_0_rgba(167,243,208,0.14)]">
+          <nav className="hidden xl:flex items-center rounded-full p-1 border backdrop-blur-xl backdrop-saturate-150 bg-[#042819]/60 border-emerald-300/26 shadow-[0_12px_28px_-10px_rgba(0,0,0,0.52),inset_0_1px_0_rgba(236,253,245,0.18)]">
             {navLinks.slice(0, 8).map(link => {
               const Icon = link.icon;
               const isActive =
@@ -244,10 +244,10 @@ export const Navbar: React.FC = () => {
               type="button"
               onClick={openDailyStreakModal}
               aria-label="Kunlik Eko-Streak kalendarini ochish"
-              className={`hidden xl:inline-flex items-center gap-1.5 px-2.5 py-1.5 rounded-full border text-[11px] font-bold transition-all cursor-pointer whitespace-nowrap ${
+              className={`hidden xl:inline-flex items-center gap-1.5 px-2.5 py-1.5 rounded-full border text-[11px] font-bold transition-all cursor-pointer whitespace-nowrap backdrop-blur-md ${
                 streakState.claimedToday
-                  ? 'bg-[#062418]/88 border-emerald-400/30 text-emerald-100 hover:border-emerald-300/60'
-                  : 'bg-[#08281B]/92 border-amber-400/55 text-amber-200 hover:border-amber-300 shadow-[0_0_14px_rgba(251,191,36,0.18)]'
+                  ? 'bg-[#062E1E]/58 border-emerald-300/30 text-emerald-50 hover:border-emerald-300/60'
+                  : 'bg-[#083020]/66 border-amber-400/55 text-amber-200 hover:border-amber-300 shadow-[0_0_14px_rgba(251,191,36,0.18)]'
               }`}
             >
               <Flame className="w-3.5 h-3.5 text-amber-400 fill-amber-400 shrink-0" />
@@ -263,7 +263,7 @@ export const Navbar: React.FC = () => {
               whileHover={{ y: -1 }}
               whileTap={{ scale: 0.96 }}
               onClick={() => setActiveTab('coins')}
-              className={`hidden sm:flex items-center gap-2 pl-1.5 pr-3 py-1 rounded-full border text-xs font-extrabold cursor-pointer transition-colors bg-[#062418]/88 backdrop-blur-md border-amber-400/45 text-amber-300 hover:bg-[#082E1F]/95 shadow-[0_0_16px_rgba(251,191,36,0.16)] ${
+              className={`hidden sm:flex items-center gap-2 pl-1.5 pr-3 py-1 rounded-full border text-xs font-extrabold cursor-pointer transition-colors bg-[#062E1E]/60 backdrop-blur-md border-amber-400/45 text-amber-300 hover:bg-[#083825]/75 shadow-[0_0_16px_rgba(251,191,36,0.18)] ${
                 coinPopping ? 'eco-coin-pop' : ''
               }`}
             >
@@ -280,7 +280,7 @@ export const Navbar: React.FC = () => {
               <button
                 onClick={() => setNotifDropdownOpen(!notifDropdownOpen)}
                 aria-label="Bildirishnomalar"
-                className="p-2 rounded-full border transition-colors relative cursor-pointer bg-[#062418]/85 backdrop-blur-md border-emerald-400/28 text-emerald-100 hover:border-[#00F5A0]/55"
+                className="p-2 rounded-full border transition-colors relative cursor-pointer bg-[#062E1E]/58 backdrop-blur-md border-emerald-300/30 text-emerald-50 hover:border-[#00F5A0]/55"
               >
                 <Bell className="w-4 h-4 sm:w-4.5 sm:h-4.5" />
                 <AnimatePresence>
@@ -301,7 +301,7 @@ export const Navbar: React.FC = () => {
                     initial={{ opacity: 0, y: 10, scale: 0.95 }}
                     animate={{ opacity: 1, y: 0, scale: 1 }}
                     exit={{ opacity: 0, y: 10, scale: 0.95 }}
-                    className="fixed sm:absolute right-3 sm:right-0 left-3 sm:left-auto mt-3 sm:mt-4 sm:w-80 backdrop-blur-xl rounded-3xl shadow-2xl overflow-hidden z-50 bg-[#041B12]/96 border border-emerald-400/32 text-white"
+                    className="fixed sm:absolute right-3 sm:right-0 left-3 sm:left-auto mt-3 sm:mt-4 sm:w-80 eco-glass-modal rounded-3xl overflow-hidden z-50 text-white"
                   >
                     <div className="p-4 border-b border-emerald-400/20 flex items-center justify-between">
                       <h3 className="font-black uppercase tracking-wider text-xs text-white">
@@ -346,7 +346,7 @@ export const Navbar: React.FC = () => {
               <motion.button
                 whileTap={{ scale: 0.95 }}
                 onClick={() => setRoleMenuOpen(!roleMenuOpen)}
-                className="flex items-center gap-1 sm:gap-2 pl-1 pr-2 sm:pr-3 py-1 rounded-full border transition-all cursor-pointer bg-[#062418]/85 backdrop-blur-md border-emerald-400/30 text-emerald-100 hover:border-[#00F5A0]/55"
+                className="flex items-center gap-1 sm:gap-2 pl-1 pr-2 sm:pr-3 py-1 rounded-full border transition-all cursor-pointer bg-[#062E1E]/58 backdrop-blur-md border-emerald-300/32 text-emerald-50 hover:border-[#00F5A0]/55"
               >
                 <div className="w-7 h-7 sm:w-8 sm:h-8 rounded-full overflow-hidden border-2 border-emerald-400/40 bg-[#040D0A]">
                   <img
@@ -374,9 +374,9 @@ export const Navbar: React.FC = () => {
                     initial={{ opacity: 0, y: 10, scale: 0.95 }}
                     animate={{ opacity: 1, y: 0, scale: 1 }}
                     exit={{ opacity: 0, y: 10, scale: 0.95 }}
-                    className="absolute right-0 mt-4 w-64 backdrop-blur-xl rounded-3xl shadow-2xl overflow-hidden z-50 p-2 bg-[#041B12]/96 border border-emerald-400/32 text-white"
+                    className="absolute right-0 mt-4 w-64 eco-glass-modal rounded-3xl overflow-hidden z-50 p-2 text-white"
                   >
-                    <div className="p-3 mb-2 border rounded-2xl bg-[#062519]/92 border-emerald-400/24">
+                    <div className="p-3 mb-2 rounded-2xl eco-well">
                       <div className="font-black text-xs truncate text-white">
                         {user.fullName}
                       </div>
@@ -505,7 +505,7 @@ export const Navbar: React.FC = () => {
             <button
               onClick={toggleTheme}
               aria-label="Mavzuni o'zgartirish"
-              className="p-2 rounded-full border transition-colors cursor-pointer bg-[#062418]/85 backdrop-blur-md border-emerald-400/28 text-emerald-100 hover:border-[#00F5A0]/55"
+              className="p-2 rounded-full border transition-colors cursor-pointer bg-[#062E1E]/58 backdrop-blur-md border-emerald-300/30 text-emerald-50 hover:border-[#00F5A0]/55"
             >
               {theme === 'dark' ? <Sun className="w-4 h-4 sm:w-4.5 sm:h-4.5 text-amber-400" /> : <Moon className="w-4 h-4 sm:w-4.5 sm:h-4.5 text-amber-300" />}
             </button>
@@ -530,8 +530,8 @@ export const Navbar: React.FC = () => {
             aria-label="Kunlik Eko-Streak kalendarini ochish"
             className={`group inline-flex max-w-full items-center gap-1.5 px-3 py-0.5 rounded-full border text-[11px] font-bold transition-all cursor-pointer whitespace-nowrap ${
               streakState.claimedToday
-                ? 'bg-[#062418]/88 backdrop-blur-md border-emerald-400/30 text-emerald-50 hover:border-emerald-300/60 shadow-sm shadow-black/25'
-                : 'bg-[#08281B]/92 backdrop-blur-md border-amber-400/55 text-amber-100 hover:border-amber-300 shadow-sm shadow-black/25'
+                ? 'bg-[#062E1E]/58 backdrop-blur-md border-emerald-300/32 text-emerald-50 hover:border-emerald-300/60 shadow-sm shadow-black/20'
+                : 'bg-[#083020]/68 backdrop-blur-md border-amber-400/55 text-amber-100 hover:border-amber-300 shadow-sm shadow-black/20'
             }`}
           >
             <Flame className="w-3.5 h-3.5 text-amber-400 fill-amber-400 shrink-0" />
@@ -563,13 +563,13 @@ export const Navbar: React.FC = () => {
                 animate={{ opacity: 1 }}
                 exit={{ opacity: 0 }}
                 onClick={() => setMobileMenuOpen(false)}
-                className="fixed inset-0 bg-black/65 backdrop-blur-sm z-[58] xl:hidden"
+                className="fixed inset-0 bg-black/55 backdrop-blur-sm z-[58] xl:hidden"
               />
               <motion.div
                 initial={{ opacity: 0, x: 100 }}
                 animate={{ opacity: 1, x: 0 }}
                 exit={{ opacity: 0, x: 100 }}
-                className="fixed inset-y-0 right-0 w-full max-w-xs bg-[#041A11]/96 backdrop-blur-2xl shadow-2xl z-[60] xl:hidden border-l border-emerald-400/24 text-white"
+                className="fixed inset-y-0 right-0 w-full max-w-xs eco-glass-modal z-[60] xl:hidden border-l border-emerald-300/28 text-white"
               >
                 <div className="flex flex-col h-full p-6">
                   <div className="flex items-center justify-between mb-6">

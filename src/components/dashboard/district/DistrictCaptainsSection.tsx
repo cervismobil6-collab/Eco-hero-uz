@@ -316,7 +316,7 @@ export const DistrictCaptainsSection: React.FC<DistrictCaptainsSectionProps> = (
                   </div>
                   <span
                     className={`px-2 py-0.5 rounded-md text-[10px] font-bold shrink-0 ${
-                      cap.telegramLinked ? 'bg-sky-500/15 text-sky-300' : 'bg-[#03150D]/80 text-emerald-100/60 border border-emerald-500/20'
+                      cap.telegramLinked ? 'bg-sky-500/15 text-sky-300' : 'eco-well text-emerald-100/65'
                     }`}
                   >
                     {cap.telegramLinked ? 'Telegram ✓' : 'Bot ulanmagan'}

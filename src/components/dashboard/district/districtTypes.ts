@@ -60,24 +60,24 @@ export const REPORT_CATEGORY_LABELS: Record<string, string> = {
 export function getReportStatusBadge(status: string): { label: string; cls: string } {
   const s = String(status || '').toLowerCase();
   if (s === 'resolved') {
-    return { label: 'Hal etilgan', cls: 'bg-emerald-500/15 text-emerald-600 dark:text-emerald-400 border-emerald-500/30' };
+    return { label: 'Hal etilgan', cls: 'bg-emerald-500/18 text-[#00F5A0] border-emerald-400/35' };
   }
   if (s === 'verified' || s === 'approved') {
-    return { label: 'Tasdiqlangan', cls: 'bg-sky-500/15 text-sky-600 dark:text-sky-400 border-sky-500/30' };
+    return { label: 'Tasdiqlangan', cls: 'bg-sky-500/18 text-sky-300 border-sky-400/35' };
   }
   if (s === 'in_progress' || s === 'assigned') {
-    return { label: 'Jarayonda', cls: 'bg-indigo-500/15 text-indigo-600 dark:text-indigo-400 border-indigo-500/30' };
+    return { label: 'Jarayonda', cls: 'bg-indigo-500/18 text-indigo-300 border-indigo-400/35' };
   }
   if (s === 'escalated') {
-    return { label: 'Eskalatsiya', cls: 'bg-rose-500/15 text-rose-600 dark:text-rose-400 border-rose-500/30' };
+    return { label: 'Eskalatsiya', cls: 'bg-rose-500/18 text-rose-300 border-rose-400/35' };
   }
   if (s === 'needs_info') {
-    return { label: "Ma'lumot kerak", cls: 'bg-amber-500/15 text-amber-600 dark:text-amber-300 border-amber-500/30' };
+    return { label: "Ma'lumot kerak", cls: 'bg-amber-500/18 text-amber-300 border-amber-400/35' };
   }
   if (s === 'rejected') {
-    return { label: 'Rad etilgan', cls: 'bg-[#03150D]/80 text-emerald-100/65 border-emerald-500/25' };
+    return { label: 'Rad etilgan', cls: 'eco-well text-emerald-100/65' };
   }
-  return { label: 'Kutilmoqda', cls: 'bg-amber-500/15 text-amber-600 dark:text-amber-300 border-amber-500/30' };
+  return { label: 'Kutilmoqda', cls: 'bg-amber-500/18 text-amber-300 border-amber-400/35' };
 }
 
 export function slugifyChatKey(val?: string): string {

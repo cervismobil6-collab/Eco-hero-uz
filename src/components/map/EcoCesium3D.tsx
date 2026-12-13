@@ -18,6 +18,7 @@ import {
   School,
 } from '../../types/eco';
 import { UZBEKISTAN_REGION_VIEWPORTS } from '../../data/uzbekistanGeospatial';
+import { loadCesiumRuntime, resetCesiumLoadCache } from '../../utils/cesiumLoader';
 import type { FlyToTarget } from './EcoMapLibre2D';
 
 interface EcoCesium3DProps {
@@ -40,82 +41,6 @@ interface EcoCesium3DProps {
   onMapClickCoords: (coords: [number, number]) => void;
   onTileFallback: (failedStyle: MapBaseStyleId, reason: string) => void;
   onSwitchTo2D?: () => void;
-}
-
-declare global {
-  interface Window {
-    CESIUM_BASE_URL?: string;
-    Cesium?: typeof CesiumNS;
-  }
-}
-
-const CESIUM_CDN_BASE = 'https://cdn.jsdelivr.net/npm/cesium@1.147.0/Build/Cesium';
-let cesiumLoadPromise: Promise<typeof CesiumNS> | null = null;
-
-function ensureCesiumCss(baseUrl: string) {
-  const existing = document.querySelector<HTMLLinkElement>('link[data-eco-cesium-css="1"]');
-  const targetHref = `${baseUrl}/Widgets/widgets.css`;
-  if (existing) {
-    existing.href = targetHref;
-    return;
-  }
-  const link = document.createElement('link');
-  link.rel = 'stylesheet';
-  link.href = targetHref;
-  link.setAttribute('data-eco-cesium-css', '1');
-  document.head.appendChild(link);
-}
-
-function loadCesiumScriptFromBase(baseUrl: string): Promise<typeof CesiumNS> {
-  return new Promise<typeof CesiumNS>((resolve, reject) => {
-    window.CESIUM_BASE_URL = baseUrl;
-    ensureCesiumCss(baseUrl);
-
-    document
-      .querySelectorAll<HTMLScriptElement>('script[data-eco-cesium-js="1"]')
-      .forEach((el) => el.remove());
-
-    const script = document.createElement('script');
-    script.src = `${baseUrl}/Cesium.js`;
-    script.async = true;
-    script.crossOrigin = 'anonymous';
-    script.setAttribute('data-eco-cesium-js', '1');
-    script.onload = () => {
-      if (window.Cesium) {
-        resolve(window.Cesium);
-      } else {
-        reject(new Error(`${baseUrl}/Cesium.js yuklandi lekin Cesium obyekti topilmadi`));
-      }
-    };
-    script.onerror = () => {
-      reject(new Error(`${baseUrl}/Cesium.js faylini yuklab bo‘lmadi`));
-    };
-    document.head.appendChild(script);
-  });
-}
-
-function loadCesiumRuntime(): Promise<typeof CesiumNS> {
-  if (typeof window === 'undefined') {
-    return Promise.reject(new Error('Browser muhiti talab qilinadi'));
-  }
-  if (window.Cesium) {
-    return Promise.resolve(window.Cesium);
-  }
-  if (cesiumLoadPromise) {
-    return cesiumLoadPromise;
-  }
-
-  cesiumLoadPromise = loadCesiumScriptFromBase('/cesium')
-    .catch((localErr) => {
-      console.warn('[EcoCesium3D] Local /cesium yuklanmadi, CDN zaxiradan yuklanmoqda:', localErr?.message);
-      return loadCesiumScriptFromBase(CESIUM_CDN_BASE);
-    })
-    .catch((cdnErr) => {
-      cesiumLoadPromise = null;
-      throw cdnErr;
-    });
-
-  return cesiumLoadPromise;
 }
 
 function getCategoryHex(category: EcoReport['category']): string {
@@ -1078,18 +1003,18 @@ export const EcoCesium3D: React.FC<EcoCesium3DProps> = ({
 
   if (engineError) {
     return (
-      <div className="w-full h-full flex items-center justify-center p-6 bg-slate-950 text-center">
-        <div className="max-w-md space-y-3.5 bg-slate-900 border border-slate-800 rounded-2xl p-6 shadow-xl">
+      <div className="w-full h-full flex items-center justify-center p-6 bg-[#02120C] text-center">
+        <div className="max-w-md space-y-3.5 eco-glass-panel rounded-2xl p-6 shadow-xl">
           <p className="text-sm font-bold text-white">3D CesiumJS dvigateli ishga tushmadi</p>
-          <p className="text-xs text-slate-400 leading-relaxed">{engineError}</p>
+          <p className="text-xs text-emerald-100/75 leading-relaxed">{engineError}</p>
           <div className="flex items-center justify-center gap-2 pt-1">
             <button
               type="button"
               onClick={() => {
-                cesiumLoadPromise = null;
+                resetCesiumLoadCache();
                 setRetryKey((k) => k + 1);
               }}
-              className="px-4 py-2 rounded-xl bg-emerald-600 hover:bg-emerald-500 text-white text-xs font-semibold cursor-pointer"
+              className="px-4 py-2 rounded-xl eco-btn-neon text-xs cursor-pointer"
             >
               Qayta urinish
             </button>
@@ -1097,7 +1022,7 @@ export const EcoCesium3D: React.FC<EcoCesium3DProps> = ({
               <button
                 type="button"
                 onClick={onSwitchTo2D}
-                className="px-4 py-2 rounded-xl bg-slate-800 hover:bg-slate-700 text-slate-200 text-xs font-semibold cursor-pointer"
+                className="px-4 py-2 rounded-xl eco-glass-subtle hover:border-[#00F5A0]/45 text-emerald-100 text-xs font-semibold cursor-pointer"
               >
                 2D xaritaga qaytish
               </button>
@@ -1112,7 +1037,7 @@ export const EcoCesium3D: React.FC<EcoCesium3DProps> = ({
     baseStyle === 'dark' && !(hasIonSession && cesiumSession?.ionToken && activePreset !== 'free');
 
   return (
-    <div className="w-full h-full relative bg-slate-950 select-none overflow-hidden">
+    <div className="w-full h-full relative bg-[#02120C] select-none overflow-hidden">
       <div
         ref={containerRef}
         className={`w-full h-full ${
@@ -1123,11 +1048,11 @@ export const EcoCesium3D: React.FC<EcoCesium3DProps> = ({
       />
 
       {loadingEngine && (
-        <div className="absolute inset-0 z-20 bg-slate-950/85 backdrop-blur-sm flex flex-col items-center justify-center gap-3 text-white p-4 text-center">
-          <Loader2 className="w-8 h-8 text-emerald-400 animate-spin" />
+        <div className="absolute inset-0 z-20 bg-[#031B12]/80 backdrop-blur-xl flex flex-col items-center justify-center gap-3 text-white p-4 text-center">
+          <Loader2 className="w-8 h-8 text-[#00F5A0] animate-spin" />
           <div>
             <p className="text-sm font-bold">CesiumJS 3D dvigateli yuklanmoqda...</p>
-            <p className="text-xs text-slate-400 mt-0.5">
+            <p className="text-xs text-emerald-100/75 mt-0.5">
               Yuqori aniqlikdagi 3D globus va maktab maketlari tayyorlanmoqda
             </p>
           </div>
@@ -1136,22 +1061,22 @@ export const EcoCesium3D: React.FC<EcoCesium3DProps> = ({
 
       {!loadingEngine && (
         <div className="absolute bottom-16 lg:bottom-4 left-3 lg:left-[21.5rem] z-10 max-w-md flex flex-col gap-1.5 pointer-events-none">
-          <div className="pointer-events-auto px-3 py-2.5 rounded-2xl bg-slate-950/85 backdrop-blur-md border border-white/10 text-[11px] text-slate-200 shadow-xl space-y-2">
+          <div className="pointer-events-auto px-3 py-2.5 rounded-2xl eco-glass-panel text-[11px] text-emerald-100 shadow-xl space-y-2">
             <div className="flex items-start gap-2">
-              <Box className="w-3.5 h-3.5 text-emerald-400 shrink-0 mt-0.5" />
-              <p className="leading-snug text-slate-100">{fallbackNote}</p>
+              <Box className="w-3.5 h-3.5 text-[#00F5A0] shrink-0 mt-0.5" />
+              <p className="leading-snug text-emerald-50">{fallbackNote}</p>
             </div>
 
             <div className="flex items-center gap-2 flex-wrap text-[11px]">
               {hasIonSession && (
-                <div className="inline-flex items-center rounded-lg bg-slate-900 border border-white/10 p-0.5">
+                <div className="inline-flex items-center rounded-lg eco-well p-0.5">
                   <button
                     type="button"
                     onClick={() => setActivePreset('ion_hd')}
-                    className={`px-2 py-1 rounded-md text-[10px] font-semibold transition-colors ${
+                    className={`px-2 py-1 rounded-md text-[10px] font-semibold transition-colors cursor-pointer ${
                       activePreset === 'ion_hd'
-                        ? 'bg-emerald-600 text-white'
-                        : 'text-slate-300 hover:text-white'
+                        ? 'bg-[#00F5A0] text-[#03150D]'
+                        : 'text-emerald-100/75 hover:text-white'
                     }`}
                   >
                     Cesium Ion HD
@@ -1159,10 +1084,10 @@ export const EcoCesium3D: React.FC<EcoCesium3DProps> = ({
                   <button
                     type="button"
                     onClick={() => setActivePreset('google_photorealistic')}
-                    className={`px-2 py-1 rounded-md text-[10px] font-semibold transition-colors ${
+                    className={`px-2 py-1 rounded-md text-[10px] font-semibold transition-colors cursor-pointer ${
                       activePreset === 'google_photorealistic'
-                        ? 'bg-indigo-600 text-white'
-                        : 'text-slate-300 hover:text-white'
+                        ? 'bg-indigo-500 text-white'
+                        : 'text-emerald-100/75 hover:text-white'
                     }`}
                   >
                     Google 3D
@@ -1173,7 +1098,7 @@ export const EcoCesium3D: React.FC<EcoCesium3DProps> = ({
               <button
                 type="button"
                 onClick={handleToggleTilt}
-                className="inline-flex items-center gap-1 px-2 py-1 rounded-lg bg-white/10 hover:bg-white/15 text-emerald-300 font-semibold transition-colors"
+                className="inline-flex items-center gap-1 px-2 py-1 rounded-lg eco-glass-subtle hover:border-[#00F5A0]/45 text-[#00F5A0] font-semibold transition-colors cursor-pointer"
               >
                 <Compass className="w-3 h-3" />
                 {tiltMode === '3d' ? '3D Burchak (-32°)' : 'Yuqoridan (-88°)'}
@@ -1182,10 +1107,10 @@ export const EcoCesium3D: React.FC<EcoCesium3DProps> = ({
               <button
                 type="button"
                 onClick={() => setIsOrbiting((v) => !v)}
-                className={`inline-flex items-center gap-1 px-2 py-1 rounded-lg font-semibold transition-colors ${
+                className={`inline-flex items-center gap-1 px-2 py-1 rounded-lg font-semibold transition-colors cursor-pointer ${
                   isOrbiting
-                    ? 'bg-emerald-600 text-white'
-                    : 'bg-white/10 hover:bg-white/15 text-slate-200'
+                    ? 'bg-[#00F5A0] text-[#03150D]'
+                    : 'eco-glass-subtle hover:border-[#00F5A0]/45 text-emerald-100'
                 }`}
               >
                 <Orbit className="w-3 h-3" />
@@ -1196,7 +1121,7 @@ export const EcoCesium3D: React.FC<EcoCesium3DProps> = ({
                 <button
                   type="button"
                   onClick={onRequestPaid3D}
-                  className="inline-flex items-center gap-1 px-2.5 py-1 rounded-lg bg-amber-500 hover:bg-amber-400 text-slate-950 font-bold transition-colors"
+                  className="inline-flex items-center gap-1 px-2.5 py-1 rounded-lg bg-amber-500 hover:bg-amber-400 text-[#03150D] font-bold transition-colors cursor-pointer"
                 >
                   {photorealistic3DAvailable ? (
                     <Sparkles className="w-3 h-3" />

@@ -90,25 +90,25 @@ export const EcoMonitoringHourlyChart: React.FC<HourlyChartsProps> = ({
   }, [tempPathD, weatherPoints.length, plotW, plotH]);
 
   return (
-    <Eco3DSurface variant="panel" className="rounded-[22px] p-4 sm:p-5 space-y-4">
-      <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+    <Eco3DSurface variant="panel" className="rounded-2xl p-3 sm:p-4 space-y-3">
+      <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2">
         <div>
-          <div className="inline-flex items-center gap-1.5 text-[11px] font-extrabold uppercase tracking-wider text-[#00F5A0]">
+          <div className="inline-flex items-center gap-1 text-[10.5px] font-extrabold uppercase tracking-wider text-[#00F5A0]">
             <BarChart3 className="w-3.5 h-3.5" />
             <span>Keyingi 24 soatlik dinamika</span>
           </div>
-          <h3 className="font-display text-base font-extrabold text-white mt-0.5">
+          <h3 className="font-display text-sm sm:text-base font-extrabold text-white mt-0.5">
             {chartMode === 'weather'
               ? 'Soatlik harorat (°C) va yog‘ingarchilik ehtimoli (%)'
               : 'Soatlik European AQI va PM2.5 (µg/m³) grafigi'}
           </h3>
         </div>
 
-        <div className="inline-flex rounded-xl border border-emerald-400/25 bg-[#041810] p-1 self-start">
+        <div className="inline-flex rounded-xl eco-well p-1 self-start">
           <button
             type="button"
             onClick={() => setChartMode('weather')}
-            className={`px-3 py-1.5 rounded-lg text-xs font-bold cursor-pointer transition-colors whitespace-nowrap ${
+            className={`px-2.5 py-1 rounded-lg text-[11px] font-bold cursor-pointer transition-colors whitespace-nowrap ${
               chartMode === 'weather'
                 ? 'bg-[#00F5A0] text-[#03150D]'
                 : 'text-emerald-100/80 hover:text-white'
@@ -119,7 +119,7 @@ export const EcoMonitoringHourlyChart: React.FC<HourlyChartsProps> = ({
           <button
             type="button"
             onClick={() => setChartMode('air')}
-            className={`px-3 py-1.5 rounded-lg text-xs font-bold cursor-pointer transition-colors whitespace-nowrap ${
+            className={`px-2.5 py-1 rounded-lg text-[11px] font-bold cursor-pointer transition-colors whitespace-nowrap ${
               chartMode === 'air'
                 ? 'bg-[#00F5A0] text-[#03150D]'
                 : 'text-emerald-100/80 hover:text-white'
@@ -132,11 +132,11 @@ export const EcoMonitoringHourlyChart: React.FC<HourlyChartsProps> = ({
 
       {chartMode === 'weather' ? (
         tempStats.hasData ? (
-          <div className="space-y-3">
+          <div className="space-y-2.5">
             <div className="w-full overflow-x-auto pb-1">
               <svg
                 viewBox={`0 0 ${svgWidth} ${svgHeight}`}
-                className="w-full min-w-[560px] h-48"
+                className="w-full min-w-[540px] h-40"
                 role="img"
                 aria-label="24 soatlik ob-havo grafigi"
               >
@@ -267,16 +267,16 @@ export const EcoMonitoringHourlyChart: React.FC<HourlyChartsProps> = ({
             </div>
           </div>
         ) : (
-          <div className="rounded-xl bg-white/5 p-6 text-center text-xs text-emerald-100/75">
+          <div className="rounded-xl eco-well p-6 text-center text-xs text-emerald-100/75">
             24 soatlik ob-havo prognozi uchun ma&apos;lumot mavjud emas.
           </div>
         )
       ) : airStats.hasData ? (
-        <div className="space-y-3">
+        <div className="space-y-2.5">
           <div className="w-full overflow-x-auto pb-1">
             <svg
               viewBox={`0 0 ${svgWidth} ${svgHeight}`}
-              className="w-full min-w-[560px] h-48"
+              className="w-full min-w-[540px] h-40"
               role="img"
               aria-label="24 soatlik havo sifati grafigi"
             >
@@ -368,7 +368,7 @@ export const EcoMonitoringHourlyChart: React.FC<HourlyChartsProps> = ({
           </div>
         </div>
       ) : (
-        <div className="rounded-xl bg-white/5 p-6 text-center text-xs text-emerald-100/75">
+        <div className="rounded-xl eco-well p-6 text-center text-xs text-emerald-100/75">
           24 soatlik havo sifati prognozi uchun ma&apos;lumot mavjud emas.
         </div>
       )}
@@ -396,23 +396,23 @@ export const EcoMonitoringDailyChart: React.FC<{ daily7d: MonitoringWeatherDaily
   const span = Math.max(1, globalMax - globalMin);
 
   return (
-    <Eco3DSurface variant="panel" className="rounded-[22px] p-4 sm:p-5 space-y-4">
+    <Eco3DSurface variant="panel" className="rounded-2xl p-3 sm:p-4 space-y-3">
       <div>
-        <div className="inline-flex items-center gap-1.5 text-[11px] font-extrabold uppercase tracking-wider text-[#00F5A0]">
+        <div className="inline-flex items-center gap-1 text-[10.5px] font-extrabold uppercase tracking-wider text-[#00F5A0]">
           <Calendar className="w-3.5 h-3.5" />
           <span>7 kunlik ob-havo prognozi</span>
         </div>
-        <h3 className="font-display text-base font-extrabold text-white mt-0.5">
+        <h3 className="font-display text-sm sm:text-base font-extrabold text-white mt-0.5">
           Haftalik harorat diapazoni va yog&apos;ingarchilik ehtimoli
         </h3>
       </div>
 
       {daily7d.length === 0 ? (
-        <div className="rounded-xl bg-white/5 p-6 text-center text-xs text-emerald-100/75">
+        <div className="rounded-xl eco-well p-4 text-center text-xs text-emerald-100/75">
           7 kunlik prognoz ma&apos;lumotlari mavjud emas.
         </div>
       ) : (
-        <div className="space-y-2">
+        <div className="space-y-1.5">
           {daily7d.map((day, idx) => {
             const wmo = wmoCodeToUzWeather(day.weatherCode);
             const hasMinMax =
@@ -430,7 +430,7 @@ export const EcoMonitoringDailyChart: React.FC<{ daily7d: MonitoringWeatherDaily
             return (
               <div
                 key={day.date}
-                className="rounded-xl eco-glass-subtle px-3 py-2.5 grid grid-cols-12 items-center gap-2 text-xs"
+                className="rounded-xl eco-glass-subtle px-2.5 py-2 grid grid-cols-12 items-center gap-2 text-xs"
               >
                 <div className="col-span-4 sm:col-span-3 min-w-0">
                   <div className="font-bold text-white truncate">
@@ -450,7 +450,7 @@ export const EcoMonitoringDailyChart: React.FC<{ daily7d: MonitoringWeatherDaily
                       ? `${Math.round(day.temperatureMin)}°`
                       : '—'}
                   </span>
-                  <div className="relative flex-1 h-2 rounded-full bg-white/10 overflow-hidden">
+                  <div className="relative flex-1 h-2 rounded-full bg-emerald-950/60 border border-emerald-400/15 overflow-hidden">
                     {hasMinMax && (
                       <div
                         style={{ left: `${leftPct}%`, width: `${widthPct}%` }}
@@ -531,7 +531,7 @@ export const EcoMonitoringComparisonVisual: React.FC<{
                     {formatNullableMetric(item.europeanAqi, '', 0)} · {meta.shortLabelUz}
                   </span>
                 </div>
-                <div className="h-2.5 rounded-full bg-white/10 overflow-hidden">
+                <div className="h-2.5 rounded-full bg-emerald-950/60 border border-emerald-400/15 overflow-hidden">
                   {typeof item.europeanAqi === 'number' && (
                     <div
                       style={{ width: `${pct}%`, backgroundColor: meta.hexColor }}
@@ -575,7 +575,7 @@ export const EcoMonitoringComparisonVisual: React.FC<{
                     </span>
                   </span>
                 </div>
-                <div className="h-2.5 rounded-full bg-white/10 overflow-hidden">
+                <div className="h-2.5 rounded-full bg-emerald-950/60 border border-emerald-400/15 overflow-hidden">
                   {typeof item.pm25 === 'number' && (
                     <div
                       style={{ width: `${pct}%` }}

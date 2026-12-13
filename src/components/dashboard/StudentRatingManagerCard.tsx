@@ -321,7 +321,7 @@ export const StudentRatingManagerCard: React.FC<StudentRatingManagerCardProps> =
                 <AnimatedMetricNumber value={payload.currentMembersCount} /> / {payload.minMembersThreshold.toLocaleString()} ({pct}%)
               </span>
             </div>
-            <div className="w-full h-2.5 rounded-full bg-[#03150D] border border-emerald-500/20 overflow-hidden">
+            <div className="w-full h-2.5 rounded-full eco-well overflow-hidden">
               <div
                 className={`h-full transition-all duration-300 ${
                   payload.isLiveActive

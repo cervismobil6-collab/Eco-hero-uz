@@ -664,7 +664,7 @@ export const CabinetProfileSettingsPanel: React.FC = () => {
                   </div>
 
                   {/* Google Link Card */}
-                  <div className="p-3 rounded-xl bg-[#03170F]/80 border border-emerald-400/20 flex items-center justify-between gap-3">
+                  <div className="p-3 rounded-xl eco-well flex items-center justify-between gap-3">
                     <div className="min-w-0">
                       <div className="text-xs font-extrabold text-white flex items-center gap-1.5">
                         <span>Google hisobi</span>
@@ -695,7 +695,7 @@ export const CabinetProfileSettingsPanel: React.FC = () => {
                   </div>
 
                   {/* Telegram Link Card */}
-                  <div className="p-3 rounded-xl bg-[#03170F]/80 border border-emerald-400/20 space-y-2.5">
+                  <div className="p-3 rounded-xl eco-well space-y-2.5">
                     <div className="flex items-center justify-between gap-3">
                       <div className="min-w-0">
                         <div className="text-xs font-extrabold text-white flex items-center gap-1.5">
@@ -774,7 +774,7 @@ export const CabinetProfileSettingsPanel: React.FC = () => {
                   </div>
 
                   {/* Phone Link / OTP */}
-                  <div className="p-3 rounded-xl bg-[#03170F]/80 border border-emerald-400/20 space-y-2">
+                  <div className="p-3 rounded-xl eco-well space-y-2">
                     <div className="text-xs font-extrabold text-white flex items-center gap-1.5">
                       <Phone className="w-3.5 h-3.5 text-[#00F5A0]" />
                       <span>Telefon raqamini biriktirish / tasdiqlash</span>
@@ -920,7 +920,7 @@ export const CabinetProfileSettingsPanel: React.FC = () => {
                         return (
                           <div
                             key={sess.id}
-                            className="p-3 rounded-xl bg-[#03170F]/80 border border-emerald-400/20 flex items-center justify-between gap-3"
+                            className="p-3 rounded-xl eco-well flex items-center justify-between gap-3"
                           >
                             <div className="flex items-center gap-2.5 min-w-0">
                               <div className="w-9 h-9 rounded-xl bg-emerald-400/15 text-[#00F5A0] flex items-center justify-center shrink-0">
@@ -1068,7 +1068,7 @@ export const CabinetProfileSettingsPanel: React.FC = () => {
                             className={`p-2.5 rounded-xl border text-left transition-all cursor-pointer flex items-center justify-between gap-2.5 min-h-[48px] ${
                               isSelected
                                 ? ''
-                                : 'bg-[#03170F]/80 border-emerald-400/20 hover:border-emerald-400/45'
+                                : 'eco-glass-subtle hover:border-emerald-400/45'
                             }`}
                           >
                             <div className="min-w-0">
@@ -1152,7 +1152,7 @@ export const CabinetProfileSettingsPanel: React.FC = () => {
                         className={`py-2 px-2 rounded-xl text-[11px] font-bold border cursor-pointer min-h-[42px] transition-colors ${
                           preferredLang === opt.code
                             ? 'bg-emerald-400/20 border-[#00F5A0]/70 text-[#00F5A0]'
-                            : 'bg-[#03170F]/80 border-emerald-400/20 text-emerald-100/75 hover:text-white'
+                            : 'eco-glass-subtle text-emerald-100/75 hover:text-white'
                         }`}
                       >
                         {opt.label}

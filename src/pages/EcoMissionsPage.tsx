@@ -1388,7 +1388,7 @@ export const EcoMissionsPage: React.FC<EcoMissionsPageProps> = ({ mode = 'missio
               </span>
             </div>
             {activeCount > 0 && (
-              <div className="w-20 sm:w-24 h-1.5 rounded-full bg-[#03150c]/90 border border-emerald-400/20 overflow-hidden">
+              <div className="w-20 sm:w-24 h-1.5 rounded-full eco-well overflow-hidden">
                 <div
                   className="relative overflow-hidden eco-progress-sheen h-full rounded-full bg-gradient-to-r from-[#00F5A0] to-emerald-400 transition-all duration-500"
                   style={{ width: `${Math.min(100, Math.round((completedCount / activeCount) * 100))}%` }}

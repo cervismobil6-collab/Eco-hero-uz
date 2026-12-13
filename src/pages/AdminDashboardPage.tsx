@@ -996,7 +996,7 @@ export const AdminDashboardPage: React.FC = () => {
                   onClick={() => heroAvatarInputRef.current?.click()}
                   disabled={uploadingAvatar}
                   title="Profil rasmini almashtirish"
-                  className="absolute -bottom-0.5 -right-0.5 w-8 h-8 rounded-full bg-[#062418] border border-emerald-400/50 text-[#00F5A0] flex items-center justify-center shadow-lg hover:bg-emerald-700/60 transition-colors cursor-pointer"
+                  className="absolute -bottom-0.5 -right-0.5 w-8 h-8 rounded-full eco-glass-vivid border-[#00F5A0]/50 text-[#00F5A0] flex items-center justify-center shadow-lg hover:border-[#00F5A0] transition-colors cursor-pointer"
                 >
                   {uploadingAvatar ? (
                     <Loader2 className="w-3.5 h-3.5 animate-spin text-[#00F5A0]" />
@@ -1042,7 +1042,7 @@ export const AdminDashboardPage: React.FC = () => {
                   </span>
                 </div>
 
-                <div className="w-full h-2 rounded-full bg-[#03130C] border border-emerald-400/15 overflow-hidden">
+                <div className="w-full h-2 rounded-full eco-well overflow-hidden">
                   <div
                     className="relative overflow-hidden eco-progress-sheen h-full rounded-full bg-gradient-to-r from-[#00F5A0] via-emerald-400 to-green-300 transition-all duration-500"
                     style={{ width: `${heroLevelInfo.progressPct}%` }}
@@ -1166,14 +1166,14 @@ export const AdminDashboardPage: React.FC = () => {
             initial={{ opacity: 0, y: 8 }}
             animate={{ opacity: 1, y: 0 }}
             exit={{ opacity: 0, y: -8 }}
-            className="space-y-5"
+            className="space-y-3.5"
           >
             {/* ROLE-SPECIFIC DASHBOARDS */}
             {activeTab === 'student_dashboard' && <StudentDashboardView hideHeroCard />}
 
             {activeTab === 'role_apply' && (
-              <div className="space-y-4">
-                <div className="p-4 sm:p-5 rounded-2xl eco-glass-card space-y-4">
+              <div className="space-y-3.5">
+                <div className="p-3.5 sm:p-4 rounded-2xl eco-glass-card space-y-3">
                   <div>
                     <h2 className="text-lg font-black tracking-tight text-white">Boshqaruv Lavozimiga Ariza Topshirish</h2>
                     <p className="text-xs text-emerald-100/70 mt-1">
@@ -1508,7 +1508,7 @@ export const AdminDashboardPage: React.FC = () => {
                           </div>
                           <div className="p-4 space-y-2.5">
                             <h4 className="text-sm font-black tracking-tight text-white line-clamp-1">{proj.title}</h4>
-                            <div className="w-full h-1.5 bg-[#03130C] rounded-full overflow-hidden">
+                            <div className="w-full h-1.5 eco-well rounded-full overflow-hidden">
                               <div
                                 className="h-full bg-[#00F5A0]"
                                 style={{ width: `${Math.min(100, (proj.raisedAmountUZS / Math.max(1, proj.targetAmountUZS)) * 100)}%` }}
@@ -1730,7 +1730,7 @@ export const AdminDashboardPage: React.FC = () => {
                 </div>
                 <div className="overflow-x-auto">
                   <table className="w-full text-left text-xs">
-                    <thead className="bg-[#03170F]/80">
+                    <thead className="bg-[#042417]/88 backdrop-blur-xl border-b border-emerald-500/20">
                       <tr>
                         <th className="px-4 py-3 text-[10px] font-black text-emerald-100/65 uppercase tracking-wider">Sana / Vaqt</th>
                         <th className="px-4 py-3 text-[10px] font-black text-emerald-100/65 uppercase tracking-wider">Administrator</th>
@@ -1765,8 +1765,8 @@ export const AdminDashboardPage: React.FC = () => {
 
             {/* TELEGRAM BOT & PERMANENT DOMAIN MANAGEMENT */}
             {activeTab === 'telegram' && (
-              <div className="max-w-4xl mx-auto space-y-5">
-                <div className="p-4 sm:p-5 eco-glass-panel rounded-3xl text-white space-y-4">
+              <div className="max-w-4xl mx-auto space-y-3.5">
+                <div className="p-3.5 sm:p-4 eco-glass-panel rounded-2xl text-white space-y-3">
                   <div className="flex flex-col sm:flex-row items-start sm:items-center justify-between gap-3">
                     <div className="flex items-center gap-3.5">
                       <div className="w-12 h-12 rounded-2xl eco-btn-neon flex items-center justify-center shrink-0">
@@ -2184,7 +2184,7 @@ export const AdminDashboardPage: React.FC = () => {
                           </span>
                         )}
                         <div className="absolute top-2.5 left-2.5 flex items-center gap-1.5">
-                          <span className="px-2 py-0.5 rounded-lg bg-[#020B07]/85 text-white text-[10px] font-black uppercase tabular-nums">
+                          <span className="px-2 py-0.5 rounded-lg eco-glass-modal text-white text-[10px] font-black uppercase tabular-nums">
                             {ad.skipAfterSeconds || 15}s
                           </span>
                           {ad.rewardCoins ? (

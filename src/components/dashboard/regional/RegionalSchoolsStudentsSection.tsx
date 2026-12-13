@@ -372,7 +372,7 @@ export const RegionalSchoolsStudentsSection: React.FC<RegionalSchoolsStudentsSec
 
               <div className="hidden md:block overflow-x-auto">
                 <table className="w-full text-left text-xs text-emerald-100/85">
-                  <thead className="sticky top-0 bg-[#041B12]/95 backdrop-blur-md border-b border-emerald-500/20 text-emerald-100/75 text-[10px] font-black uppercase">
+                  <thead className="sticky top-0 bg-[#042417]/88 backdrop-blur-xl border-b border-emerald-500/20 text-emerald-100/75 text-[10px] font-black uppercase">
                     <tr>
                       <th className="py-3 px-3">#</th>
                       <th className="py-3 px-3">Maktab</th>

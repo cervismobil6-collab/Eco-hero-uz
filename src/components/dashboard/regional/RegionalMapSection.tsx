@@ -268,8 +268,8 @@ export const RegionalMapSection: React.FC<RegionalMapSectionProps> = ({
           {mapMode === 'interactive_grid' ? (
             <div className="p-4 space-y-4">
               {/* Interactive Spatial Hub Graph (Pure abstract dark emerald backdrop) */}
-              <div className="relative h-[320px] sm:h-[380px] rounded-2xl bg-[#03140D] border border-emerald-500/25 overflow-hidden">
-                <div className="absolute inset-0 bg-[radial-gradient(circle_at_center,rgba(0,245,160,0.14)_0%,rgba(3,20,13,0.94)_72%)]" />
+              <div className="relative h-[320px] sm:h-[380px] rounded-2xl eco-well overflow-hidden">
+                <div className="absolute inset-0 bg-[radial-gradient(circle_at_center,rgba(0,245,160,0.16)_0%,rgba(2,20,13,0.72)_74%)]" />
 
                 <svg viewBox="0 0 100 100" className="relative w-full h-full select-none">
                   {/* Radial lines from regional core to each district */}
@@ -362,7 +362,7 @@ export const RegionalMapSection: React.FC<RegionalMapSectionProps> = ({
                 </svg>
 
                 {/* Legend */}
-                <div className="absolute bottom-2.5 left-2.5 right-2.5 flex flex-wrap items-center justify-between gap-2 px-3 py-2 rounded-xl bg-[#040D0A]/90 border border-emerald-500/20 text-[10px] text-emerald-100/80">
+                <div className="absolute bottom-2.5 left-2.5 right-2.5 flex flex-wrap items-center justify-between gap-2 px-3 py-2 rounded-xl eco-glass-panel text-[10px] text-emerald-100/85">
                   <div className="flex flex-wrap items-center gap-3">
                     <span className="inline-flex items-center gap-1.5">
                       <span className="w-2.5 h-2.5 rounded-full bg-[#00F5A0]" /> Yuqori faollik

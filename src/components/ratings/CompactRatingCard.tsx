@@ -109,7 +109,7 @@ export const CompactRatingCard: React.FC<CompactRatingCardProps> = ({
         key={`${entry.id}_${entry.rank}`}
         className={`p-2.5 sm:p-3 rounded-2xl border transition-colors ${
           entry.isMe
-            ? 'bg-[#0A2E20]/85 border-[#00F5A0]/70 shadow-[0_0_18px_rgba(0,245,160,0.12)]'
+            ? 'eco-glass-vivid border-[#00F5A0]/70 shadow-[0_0_18px_rgba(0,245,160,0.12)]'
             : entry.rank <= 3
             ? 'eco-glass-subtle border-emerald-500/30'
             : 'eco-glass-subtle'
@@ -160,7 +160,7 @@ export const CompactRatingCard: React.FC<CompactRatingCardProps> = ({
         </div>
 
         {/* Neon compact progress bar */}
-        <div className="mt-2 h-1.5 w-full rounded-full bg-[#092118] overflow-hidden">
+        <div className="mt-2 h-1.5 w-full rounded-full eco-well overflow-hidden">
           <div
             className={`relative overflow-hidden h-full rounded-full transition-all duration-300 ${
               entry.rank === 1

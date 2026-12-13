@@ -857,7 +857,7 @@ export const SiteDesignContentPanel: React.FC = () => {
                         className={`px-2.5 py-1.5 rounded-lg text-[11px] font-bold inline-flex items-center gap-1 border cursor-pointer ${
                           card.visible
                             ? 'bg-emerald-500/15 text-[#00F5A0] border-emerald-500/30'
-                            : 'bg-[#041810]/70 text-emerald-100/60 border-emerald-500/20'
+                            : 'eco-well text-emerald-100/60'
                         }`}
                       >
                         {card.visible ? <Eye className="w-3.5 h-3.5" /> : <EyeOff className="w-3.5 h-3.5" />}

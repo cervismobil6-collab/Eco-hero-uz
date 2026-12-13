@@ -98,27 +98,27 @@ export const EcoImpactPage: React.FC = () => {
   ];
 
   return (
-    <div className="max-w-7xl mx-auto px-3 sm:px-6 lg:px-8 py-4 sm:py-6 pb-24 space-y-5 text-white">
+    <div className="max-w-7xl mx-auto px-3 sm:px-6 lg:px-8 py-3 sm:py-4 pb-24 space-y-3.5 text-white">
       {/* 3D Analytics Hero */}
-      <Eco3DSurface variant="vivid" className="relative overflow-hidden rounded-3xl p-4 sm:p-6">
-        <div className="flex flex-col md:flex-row md:items-center justify-between gap-4">
-          <div className="flex items-start gap-3.5 max-w-2xl">
-            <div className="w-16 h-16 sm:w-20 sm:h-20 rounded-2xl eco-photo-frame shrink-0">
+      <Eco3DSurface variant="vivid" className="relative overflow-hidden rounded-2xl p-3 sm:p-4">
+        <div className="flex flex-col md:flex-row md:items-center justify-between gap-3">
+          <div className="flex items-start gap-3 max-w-2xl">
+            <div className="w-12 h-12 sm:w-14 sm:h-14 rounded-xl eco-photo-frame shrink-0">
               <img
                 src={ECO_PHOTOS.riverSensor}
                 alt="Eco Impact Analitika"
                 className="w-full h-full object-cover"
               />
             </div>
-            <div className="space-y-1 min-w-0">
+            <div className="space-y-0.5 min-w-0">
               <EcoMetaLine
                 items={[data?.scopeLabel || 'Haqiqiy Ekologik Statistika', 'Real-time Baza', `${totals?.schools ?? 0} maktab`]}
                 className="text-[#00F5A0]"
               />
-              <h1 className="font-display text-xl sm:text-3xl font-black tracking-tight text-white">
+              <h1 className="font-display text-lg sm:text-2xl font-black tracking-tight text-white">
                 Eco <span className="text-[#00F5A0]">Impact</span> Analitika
               </h1>
-              <p className="text-xs sm:text-sm text-emerald-100/75 leading-snug">
+              <p className="text-[11px] sm:text-xs text-emerald-100/75 leading-snug">
                 Barcha ko‘rsatkichlar foydalanuvchi rolingiz va vakolat doirangizga mos ravishda yagona bazadan real vaqtda hisoblanadi.
               </p>
             </div>
@@ -180,20 +180,20 @@ export const EcoImpactPage: React.FC = () => {
       </div>
 
       {/* KPI Cards */}
-      <div className="grid grid-cols-2 lg:grid-cols-4 gap-3 sm:gap-4">
+      <div className="grid grid-cols-2 lg:grid-cols-4 gap-2.5 sm:gap-3">
         {statCards.map((stat, idx) => (
           <Eco3DSurface
             key={idx}
             variant="card"
             interactiveTilt
-            className="p-4 sm:p-5 rounded-2xl space-y-2.5"
+            className="p-3 sm:p-3.5 rounded-xl space-y-1.5"
           >
-            <div className={`w-10 h-10 rounded-xl eco-well ${stat.color} flex items-center justify-center`}>
-              <stat.icon className="w-5 h-5" />
+            <div className={`w-8 h-8 rounded-lg eco-well ${stat.color} flex items-center justify-center`}>
+              <stat.icon className="w-4 h-4" />
             </div>
             <div>
-              <div className="text-[11px] font-bold text-emerald-100/70 uppercase tracking-wider">{stat.label}</div>
-              <div className="text-xl sm:text-2xl font-black text-white mt-0.5">
+              <div className="text-[10.5px] font-bold text-emerald-100/70 uppercase tracking-wider">{stat.label}</div>
+              <div className="text-lg sm:text-xl font-black text-white mt-0.5">
                 {loading ? '...' : <AnimatedMetricNumber value={stat.num} suffix={stat.suffix} />}
               </div>
             </div>
@@ -202,22 +202,22 @@ export const EcoImpactPage: React.FC = () => {
       </div>
 
       {/* Main Charts Row */}
-      <div className="grid grid-cols-1 lg:grid-cols-12 gap-4">
+      <div className="grid grid-cols-1 lg:grid-cols-12 gap-3.5">
         {/* Monthly Trend */}
-        <Eco3DSurface variant="panel" className="lg:col-span-7 rounded-2xl p-4 sm:p-5 space-y-4">
+        <Eco3DSurface variant="panel" className="lg:col-span-7 rounded-2xl p-3 sm:p-4 space-y-3">
           <EcoSectionHeader
             eyebrow="Dinamik grafik"
             title="Oylik Faollik Dinamikasi"
             subtitle="Yuborilgan va hal etilgan hisobotlar"
-            icon={<BarChart3 className="w-5 h-5" />}
+            icon={<BarChart3 className="w-4 h-4" />}
           />
 
           {monthlySeries.length === 0 ? (
-            <div className="h-44 flex items-center justify-center text-xs text-emerald-100/65 eco-well rounded-2xl">
+            <div className="h-36 flex items-center justify-center text-xs text-emerald-100/65 eco-well rounded-xl">
               Oylik dinamika uchun ma&apos;lumotlar shakllanmoqda
             </div>
           ) : (
-            <div className="h-48 flex items-end gap-3 px-3 pt-4 pb-2 eco-well rounded-2xl">
+            <div className="h-40 flex items-end gap-2.5 px-3 pt-3 pb-2 eco-well rounded-xl">
               {monthlySeries.map((m, i) => (
                 <div key={i} className="flex-1 flex flex-col items-center gap-2">
                   <div className="w-full h-32 flex items-end justify-center gap-1">
@@ -261,7 +261,7 @@ export const EcoImpactPage: React.FC = () => {
         </Eco3DSurface>
 
         {/* Category Breakdown */}
-        <Eco3DSurface variant="panel" className="lg:col-span-5 rounded-2xl p-4 sm:p-5 space-y-4">
+        <Eco3DSurface variant="panel" className="lg:col-span-5 rounded-2xl p-3 sm:p-4 space-y-3">
           <EcoSectionHeader
             eyebrow="Statistik kesim"
             title="Muammo Toifalari Kesimi"
@@ -298,7 +298,7 @@ export const EcoImpactPage: React.FC = () => {
           </div>
           <div className="overflow-x-auto">
             <table className="w-full text-left text-xs tabular-nums">
-              <thead className="sticky top-0 z-10 bg-[#041B12]/95 backdrop-blur-md text-emerald-100/75 uppercase text-[10px] font-black border-b border-emerald-500/20">
+              <thead className="sticky top-0 z-10 bg-[#042417]/88 backdrop-blur-xl text-emerald-100/75 uppercase text-[10px] font-black border-b border-emerald-500/20">
                 <tr>
                   <th className="py-3 px-4 sm:px-5">Viloyat</th>
                   <th className="py-3 px-4 text-center">Maktablar</th>

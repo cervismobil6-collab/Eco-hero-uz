@@ -136,7 +136,7 @@ const GoogleMonitoringMapInner: React.FC<GoogleInnerProps> = ({
   );
 
   return (
-    <div className="relative w-full h-[360px] sm:h-[420px] rounded-2xl overflow-hidden border border-emerald-400/25 bg-[#04140D]">
+    <div className="relative w-full h-[290px] sm:h-[360px] rounded-2xl overflow-hidden border border-emerald-400/25 bg-[#04140D]">
       <GoogleMapView
         defaultCenter={center}
         defaultZoom={zoom}
@@ -173,8 +173,7 @@ const GoogleMonitoringMapInner: React.FC<GoogleInnerProps> = ({
               onClick={() => onSelectPin('__active__')}
             >
               <div className="relative flex items-center justify-center cursor-pointer">
-                <span className="absolute w-8 h-8 rounded-full bg-[#00F5A0]/30 animate-ping" />
-                <span className="w-4 h-4 rounded-full bg-[#00F5A0] border-2 border-[#03150D] shadow-lg" />
+                <span className="w-4 h-4 rounded-full bg-[#00F5A0] border-2 border-[#03150D] ring-4 ring-[#00F5A0]/35 shadow-lg" />
               </div>
             </AdvancedMarker>
           </>
@@ -211,7 +210,7 @@ const GoogleMonitoringMapInner: React.FC<GoogleInnerProps> = ({
             pixelOffset={[0, -34]}
             onCloseClick={() => onSelectPin(null)}
           >
-            <div className="w-[245px] bg-[#061C13] text-white rounded-xl p-3 border border-emerald-400/35 space-y-2">
+            <div className="w-[245px] eco-glass-modal text-white rounded-xl p-3 space-y-2">
               <div className="flex items-start justify-between gap-2">
                 <div>
                   <div className="text-xs font-extrabold text-white leading-tight">
@@ -229,25 +228,25 @@ const GoogleMonitoringMapInner: React.FC<GoogleInnerProps> = ({
               </div>
 
               <div className="grid grid-cols-2 gap-1.5 text-[11px]">
-                <div className="rounded-lg bg-white/5 px-2 py-1.5">
+                <div className="rounded-lg eco-well px-2 py-1.5">
                   <div className="text-[9.5px] text-emerald-200/70">European AQI</div>
                   <div className="font-mono font-extrabold text-white tabular-nums">
                     {formatNullableMetric(selectedStation.europeanAqi, '', 0)}
                   </div>
                 </div>
-                <div className="rounded-lg bg-white/5 px-2 py-1.5">
+                <div className="rounded-lg eco-well px-2 py-1.5">
                   <div className="text-[9.5px] text-emerald-200/70">US AQI</div>
                   <div className="font-mono font-extrabold text-white tabular-nums">
                     {formatNullableMetric(selectedStation.usAqi, '', 0)}
                   </div>
                 </div>
-                <div className="rounded-lg bg-white/5 px-2 py-1.5">
+                <div className="rounded-lg eco-well px-2 py-1.5">
                   <div className="text-[9.5px] text-emerald-200/70">PM2.5</div>
                   <div className="font-mono font-bold text-emerald-200 tabular-nums">
                     {formatNullableMetric(selectedStation.pm25, 'µg/m³')}
                   </div>
                 </div>
-                <div className="rounded-lg bg-white/5 px-2 py-1.5">
+                <div className="rounded-lg eco-well px-2 py-1.5">
                   <div className="text-[9.5px] text-emerald-200/70">Harorat</div>
                   <div className="font-mono font-bold text-amber-200 tabular-nums">
                     {formatNullableMetric(selectedStation.temperature, '°C')}
@@ -278,8 +277,8 @@ const GoogleMonitoringMapInner: React.FC<GoogleInnerProps> = ({
       </GoogleMapView>
 
       {status === APILoadingStatus.LOADING && (
-        <div className="absolute inset-0 pointer-events-none flex items-center justify-center bg-[#04140D]/60">
-          <div className="px-3.5 py-2 rounded-xl bg-[#071D14] border border-emerald-400/35 flex items-center gap-2 text-xs font-bold text-emerald-100">
+        <div className="absolute inset-0 pointer-events-none flex items-center justify-center bg-[#04140D]/55">
+          <div className="px-3.5 py-2 rounded-xl eco-glass-modal flex items-center gap-2 text-xs font-bold text-emerald-100">
             <Loader2 className="w-4 h-4 animate-spin text-[#00F5A0]" />
             <span>ECO MAP yuklanmoqda...</span>
           </div>
@@ -370,7 +369,7 @@ const FallbackStationCanvas: React.FC<{
               title={`${st.name}: EU AQI ${formatNullableMetric(st.europeanAqi, '', 0)}`}
             >
               {st.isActiveLocation && (
-                <span className="absolute -inset-2 rounded-full bg-[#00F5A0]/30 animate-ping" />
+                <span className="absolute -inset-1.5 rounded-full bg-[#00F5A0]/25 ring-2 ring-[#00F5A0]/50" />
               )}
               <span
                 style={{ backgroundColor: aqiMeta.hexColor }}
@@ -532,18 +531,18 @@ export const EcoMonitoringMap: React.FC<EcoMonitoringMapProps> = ({
   const canRenderGoogleMap = Boolean(googleMapsApiKey && !googleFailedReason);
 
   return (
-    <Eco3DSurface variant="panel" className="rounded-[24px] p-4 sm:p-5 space-y-4">
-      <div className="flex flex-col lg:flex-row lg:items-center justify-between gap-3">
-        <div className="space-y-1">
-          <div className="inline-flex items-center gap-1.5 text-[11px] font-extrabold uppercase tracking-wider text-[#00F5A0]">
+    <Eco3DSurface variant="panel" className="rounded-2xl p-3 sm:p-4 space-y-3">
+      <div className="flex flex-col lg:flex-row lg:items-center justify-between gap-2.5">
+        <div className="space-y-0.5">
+          <div className="inline-flex items-center gap-1 text-[10.5px] font-extrabold uppercase tracking-wider text-[#00F5A0]">
             <Radio className="w-3.5 h-3.5" />
             <span>Interaktiv ECO MAP</span>
           </div>
-          <h3 className="font-display text-base sm:text-lg font-extrabold text-white tracking-tight">
+          <h3 className="font-display text-sm sm:text-base font-extrabold text-white tracking-tight">
             Hududlar kesimidagi havo sifati va kuzatuv nuqtalari
           </h3>
-          <p className="text-xs text-emerald-100/75">
-            Xaritadagi har bir marker real olingan Open-Meteo model natijasini rang va son bilan ko&apos;rsatadi.
+          <p className="text-[11px] text-emerald-100/75">
+            Har bir marker real olingan Open-Meteo model natijasini rang va son bilan ko&apos;rsatadi.
           </p>
         </div>
 
@@ -575,7 +574,7 @@ export const EcoMonitoringMap: React.FC<EcoMonitoringMapProps> = ({
           </button>
 
           {canRenderGoogleMap && (
-            <div className="inline-flex rounded-xl border border-emerald-400/25 bg-[#041810] p-0.5">
+            <div className="inline-flex rounded-xl eco-well p-0.5">
               {(
                 [
                   { id: 'hybrid', label: 'Gibrid' },
@@ -651,13 +650,13 @@ export const EcoMonitoringMap: React.FC<EcoMonitoringMapProps> = ({
           </div>
 
           <div className="flex items-center gap-2.5">
-            <div className="flex-1 rounded-xl bg-white/5 px-3 py-2 border border-white/10">
+            <div className="flex-1 rounded-xl eco-well px-3 py-2">
               <div className="text-[10px] text-emerald-200/75">European AQI</div>
               <div className="font-mono text-sm font-black text-white tabular-nums">
                 {formatNullableMetric(selectedStation.europeanAqi, '', 0)}
               </div>
             </div>
-            <div className="flex-1 rounded-xl bg-white/5 px-3 py-2 border border-white/10">
+            <div className="flex-1 rounded-xl eco-well px-3 py-2">
               <div className="text-[10px] text-emerald-200/75">PM2.5 / Shamol</div>
               <div className="font-mono text-xs font-bold text-emerald-100 tabular-nums flex items-center gap-1">
                 <span>{formatNullableMetric(selectedStation.pm25, 'µg')}</span>

@@ -368,7 +368,7 @@ export const EcoPartnersPage: React.FC = () => {
                           <span>Yig&apos;ilgan mablag&apos;</span>
                           <span>{Math.round((project.raisedAmountUZS / project.targetAmountUZS) * 100)}%</span>
                         </div>
-                        <div className="w-full h-1.5 bg-white/15 rounded-full overflow-hidden">
+                        <div className="w-full h-1.5 bg-emerald-950/55 border border-emerald-400/20 rounded-full overflow-hidden">
                           <motion.div initial={{ width: 0 }} animate={{ width: `${Math.min(100, (project.raisedAmountUZS / project.targetAmountUZS) * 100)}%` }} className="h-full bg-[#00F5A0]" />
                         </div>
                       </div>

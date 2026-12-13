@@ -304,7 +304,7 @@ export const RegionalChampionshipSection: React.FC<RegionalChampionshipSectionPr
 
           <Eco3DSurface tone="card" className="p-4 sm:p-5 overflow-x-auto">
             <table className="w-full text-left border-collapse min-w-[600px]">
-              <thead className="sticky top-0 bg-[#041B12]/95 backdrop-blur-md text-emerald-100/75 border-b border-emerald-500/20">
+              <thead className="sticky top-0 bg-[#042417]/88 backdrop-blur-xl text-emerald-100/75 border-b border-emerald-500/20">
                 <tr className="text-[11px] font-bold uppercase">
                   <th className="py-2.5 pr-3">O‘rin</th>
                   <th className="py-2.5 px-3">Tuman / Shahar</th>
@@ -358,7 +358,7 @@ export const RegionalChampionshipSection: React.FC<RegionalChampionshipSectionPr
       {activeTab === 'schools' && (
         <Eco3DSurface tone="card" className="p-4 sm:p-5 overflow-x-auto">
           <table className="w-full text-left border-collapse min-w-[640px]">
-            <thead className="sticky top-0 bg-[#041B12]/95 backdrop-blur-md text-emerald-100/75 border-b border-emerald-500/20">
+            <thead className="sticky top-0 bg-[#042417]/88 backdrop-blur-xl text-emerald-100/75 border-b border-emerald-500/20">
               <tr className="text-[11px] font-bold uppercase">
                 <th className="py-2.5 pr-3">O‘rin</th>
                 <th className="py-2.5 px-3">Maktab</th>
@@ -415,7 +415,7 @@ export const RegionalChampionshipSection: React.FC<RegionalChampionshipSectionPr
       {activeTab === 'students' && (
         <Eco3DSurface tone="card" className="p-4 sm:p-5 overflow-x-auto">
           <table className="w-full text-left border-collapse min-w-[640px]">
-            <thead className="sticky top-0 bg-[#041B12]/95 backdrop-blur-md text-emerald-100/75 border-b border-emerald-500/20">
+            <thead className="sticky top-0 bg-[#042417]/88 backdrop-blur-xl text-emerald-100/75 border-b border-emerald-500/20">
               <tr className="text-[11px] font-bold uppercase">
                 <th className="py-2.5 pr-3">O‘rin</th>
                 <th className="py-2.5 px-3">O‘quvchi</th>

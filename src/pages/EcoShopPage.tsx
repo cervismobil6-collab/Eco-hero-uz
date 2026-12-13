@@ -597,9 +597,9 @@ export const EcoShopPage: React.FC = () => {
 
   return (
     <div className="min-h-screen text-white pb-6">
-      <div className="max-w-7xl mx-auto px-3 sm:px-4 pt-3 sm:pt-5 space-y-4">
+      <div className="max-w-7xl mx-auto px-3 sm:px-4 pt-2.5 sm:pt-3.5 space-y-3.5">
         {/* Hero Header */}
-        <div className="relative overflow-hidden rounded-3xl eco-glass-vivid p-4 sm:p-6 text-white">
+        <div className="relative overflow-hidden rounded-2xl eco-glass-vivid p-3 sm:p-4 text-white">
           <img
             src={resolveMediaUrl(resolveSiteImage('shopBannerUrl', heroEcoForestImg))}
             alt={t('shop.title')}
@@ -613,11 +613,11 @@ export const EcoShopPage: React.FC = () => {
           />
           <div
             aria-hidden="true"
-            className="pointer-events-none absolute -top-12 -right-12 w-52 h-52 rounded-full bg-radial from-[#00F5A0]/18 via-amber-400/5 to-transparent blur-2xl"
+            className="pointer-events-none absolute -top-12 -right-12 w-44 h-44 rounded-full bg-radial from-[#00F5A0]/14 via-amber-400/5 to-transparent blur-2xl"
           />
-          <div className="relative z-10 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
-            <div className="flex items-center gap-3.5 min-w-0">
-              <div className="relative w-16 h-16 sm:w-20 sm:h-20 rounded-2xl p-[1.5px] bg-gradient-to-tr from-[#00F5A0] to-amber-300 shadow-[0_0_24px_rgba(0,245,160,0.3)] shrink-0">
+          <div className="relative z-10 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+            <div className="flex items-center gap-3 min-w-0">
+              <div className="relative w-12 h-12 sm:w-14 sm:h-14 rounded-xl p-[1.5px] bg-gradient-to-tr from-[#00F5A0] to-amber-300 shrink-0">
                 <img
                   src={resolveMediaUrl(resolveSiteImage('quickGiftLeavesUrl', dailyQuestChestImg))}
                   alt="Eko-Bozor sovg'alari"
@@ -628,32 +628,32 @@ export const EcoShopPage: React.FC = () => {
                       e.currentTarget.src = homeGiftLeavesImg;
                     }
                   }}
-                  className="w-full h-full rounded-[14px] object-cover"
+                  className="w-full h-full rounded-[10px] object-cover"
                 />
               </div>
               <div className="min-w-0">
-                <span className="inline-flex items-center gap-1 text-[11px] font-bold text-[#00F5A0] uppercase tracking-wider">
-                  <Sparkles className="w-3.5 h-3.5" /> Eksklyuziv Eko-Bozor
+                <span className="inline-flex items-center gap-1 text-[10.5px] font-bold text-[#00F5A0] uppercase tracking-wider">
+                  <Sparkles className="w-3 h-3" /> Eksklyuziv Eko-Bozor
                 </span>
-                <h1 className="text-2xl sm:text-3xl font-black tracking-tight leading-tight text-white">
+                <h1 className="text-lg sm:text-2xl font-black tracking-tight leading-tight text-white">
                   {t('shop.title')}
                 </h1>
-                <p className="text-xs text-emerald-100/80 mt-0.5 max-w-xl">
+                <p className="text-[11px] sm:text-xs text-emerald-100/80 mt-0.5 max-w-xl">
                   {t('shop.subtitle')}
                 </p>
               </div>
             </div>
 
-            <div className="flex items-center gap-3 px-4 py-2.5 rounded-2xl eco-glass-subtle border-amber-400/35 shrink-0 shadow-[0_8px_20px_-10px_rgba(251,191,36,0.35)]">
+            <div className="flex items-center gap-2.5 px-3 py-2 rounded-xl eco-glass-subtle border-amber-400/35 shrink-0">
               <img
                 src={ecoCoinBadgeImg}
                 alt="EcoCoin"
-                className="w-10 h-10 rounded-full object-cover border border-amber-300/60 shadow-[0_0_12px_rgba(251,191,36,0.4)] shrink-0"
+                className="w-8 h-8 rounded-full object-cover border border-amber-300/60 shrink-0"
               />
               <div>
-                <div className="text-[10px] text-emerald-200/75 font-bold uppercase tracking-wider">Balansingiz</div>
-                <div className="text-lg font-black text-amber-300 font-mono tabular-nums leading-none">
-                  {user.ecoCoins.toLocaleString()} <span className="text-[11px] font-bold text-emerald-200/75">ECO</span>
+                <div className="text-[9.5px] text-emerald-200/75 font-bold uppercase tracking-wider">Balansingiz</div>
+                <div className="text-base font-black text-amber-300 font-mono tabular-nums leading-none">
+                  {user.ecoCoins.toLocaleString()} <span className="text-[10px] font-bold text-emerald-200/75">ECO</span>
                 </div>
               </div>
             </div>
@@ -662,7 +662,7 @@ export const EcoShopPage: React.FC = () => {
 
         {/* Navigation & Search Bar */}
         <div className="flex flex-col md:flex-row items-stretch md:items-center justify-between gap-3 p-3 eco-glass-card rounded-2xl">
-          <div className="flex items-center gap-1 p-1 bg-[#03140D]/80 rounded-xl border border-emerald-400/20">
+          <div className="flex items-center gap-1 p-1 eco-well rounded-xl">
             <button
               onClick={() => setActiveTabMode('catalog')}
               className={`min-h-[38px] px-4 py-1.5 rounded-lg text-xs transition-all cursor-pointer ${
@@ -735,11 +735,11 @@ export const EcoShopPage: React.FC = () => {
 
         {/* Watch Ads to Earn +100 EcoCoin Service */}
         {(earnCoinAds.length > 0 || user.role === 'super_admin') && (
-          <div className="p-4 sm:p-5 rounded-3xl eco-glass-card border-amber-400/30 space-y-4">
-            <div className="flex flex-col md:flex-row md:items-center justify-between gap-3">
-              <div className="flex items-center gap-3.5">
-                <div className="w-11 h-11 rounded-2xl bg-amber-400 text-[#04110B] flex items-center justify-center shrink-0">
-                  <PlayCircle className="w-6 h-6" />
+          <div className="p-3 sm:p-4 rounded-2xl eco-glass-card border-amber-400/30 space-y-3">
+            <div className="flex flex-col md:flex-row md:items-center justify-between gap-2.5">
+              <div className="flex items-center gap-3">
+                <div className="w-9 h-9 rounded-xl bg-amber-400 text-[#04110B] flex items-center justify-center shrink-0">
+                  <PlayCircle className="w-5 h-5" />
                 </div>
                 <div>
                   <div className="flex flex-wrap items-center gap-2">
@@ -821,7 +821,7 @@ export const EcoShopPage: React.FC = () => {
                             <span>+{ad.rewardCoins || 100} EcoCoin</span>
                           </div>
                           {isLastWatched && (
-                            <span className="px-2 py-0.5 rounded-full bg-[#020B07]/85 border border-emerald-400/20 text-emerald-100 text-[10px] font-bold">
+                            <span className="px-2 py-0.5 rounded-full eco-glass-subtle text-emerald-100 text-[10px] font-bold">
                               Oxirgi ko&lsquo;rilgan
                             </span>
                           )}
@@ -860,7 +860,7 @@ export const EcoShopPage: React.FC = () => {
                           onClick={() => setWatchEarnAd(ad)}
                           className={`flex-1 py-2.5 px-3 rounded-xl font-black text-[11px] uppercase tracking-wider flex items-center justify-center gap-1.5 cursor-pointer transition-all ${
                             isCooldownLocked
-                              ? 'bg-emerald-950/70 border border-emerald-400/20 text-emerald-100/50 cursor-not-allowed'
+                              ? 'eco-well text-emerald-100/50 cursor-not-allowed'
                               : 'bg-gradient-to-r from-amber-400 to-[#00F5A0] hover:brightness-110 disabled:opacity-40 text-[#03150D]'
                           }`}
                         >
@@ -997,7 +997,7 @@ export const EcoShopPage: React.FC = () => {
                               alt={item.title}
                             />
                             <div className="absolute inset-0 bg-gradient-to-t from-black/80 via-transparent to-transparent" />
-                            <span className="absolute top-2 left-2 px-2 py-0.5 rounded-full bg-[#03150D]/85 border border-[#00F5A0]/45 text-[9.5px] font-black uppercase tracking-wider text-[#00F5A0]">
+                            <span className="absolute top-2 left-2 px-2 py-0.5 rounded-full eco-glass-subtle border-[#00F5A0]/45 text-[9.5px] font-black uppercase tracking-wider text-[#00F5A0]">
                               Top tanlov
                             </span>
                             <div className="absolute bottom-2 left-2.5 right-2.5 flex items-center justify-between gap-1 text-[10px] font-semibold text-white/95">
@@ -1012,7 +1012,7 @@ export const EcoShopPage: React.FC = () => {
                                     e.stopPropagation();
                                     openEditGiftModal(item);
                                   }}
-                                  className="w-8 h-8 rounded-lg bg-[#03140D]/85 border border-emerald-400/25 text-white hover:bg-amber-400 hover:text-[#03150D] flex items-center justify-center transition-colors cursor-pointer"
+                                  className="w-8 h-8 rounded-lg eco-glass-subtle text-white hover:bg-amber-400 hover:text-[#03150D] flex items-center justify-center transition-colors cursor-pointer"
                                   title="Tahrirlash"
                                 >
                                   <Edit2 className="w-3.5 h-3.5" />
@@ -1023,7 +1023,7 @@ export const EcoShopPage: React.FC = () => {
                                     e.stopPropagation();
                                     deleteShopItem(item.id);
                                   }}
-                                  className="w-8 h-8 rounded-lg bg-[#03140D]/85 border border-rose-400/30 text-rose-300 hover:bg-rose-500 hover:text-white flex items-center justify-center transition-colors cursor-pointer"
+                                  className="w-8 h-8 rounded-lg eco-glass-subtle border-rose-400/35 text-rose-300 hover:bg-rose-500 hover:text-white flex items-center justify-center transition-colors cursor-pointer"
                                   title="O'chirish"
                                 >
                                   <Trash2 className="w-3.5 h-3.5" />
@@ -1065,7 +1065,7 @@ export const EcoShopPage: React.FC = () => {
                                 disabled={isOutOfStock || !canAfford}
                                 className={`w-full min-h-[40px] sm:min-h-[44px] px-2.5 py-2 rounded-xl text-[11px] transition-all ${
                                   isOutOfStock || !canAfford
-                                    ? 'bg-emerald-950/75 border border-emerald-400/20 text-emerald-100/55 font-bold cursor-not-allowed'
+                                    ? 'eco-well text-emerald-100/55 font-bold cursor-not-allowed'
                                     : 'eco-btn-neon active:scale-[0.98] cursor-pointer'
                                 }`}
                               >
@@ -1137,7 +1137,7 @@ export const EcoShopPage: React.FC = () => {
                                     e.stopPropagation();
                                     openEditGiftModal(item);
                                   }}
-                                  className="w-8 h-8 rounded-lg bg-[#03140D]/85 border border-emerald-400/25 text-white hover:bg-amber-400 hover:text-[#03150D] flex items-center justify-center transition-colors cursor-pointer"
+                                  className="w-8 h-8 rounded-lg eco-glass-subtle text-white hover:bg-amber-400 hover:text-[#03150D] flex items-center justify-center transition-colors cursor-pointer"
                                   title="Sovg'ani tahrirlash"
                                 >
                                   <Edit2 className="w-3.5 h-3.5" />
@@ -1148,7 +1148,7 @@ export const EcoShopPage: React.FC = () => {
                                     e.stopPropagation();
                                     deleteShopItem(item.id);
                                   }}
-                                  className="w-8 h-8 rounded-lg bg-[#03140D]/85 border border-rose-400/30 text-rose-300 hover:bg-rose-500 hover:text-white flex items-center justify-center transition-colors cursor-pointer"
+                                  className="w-8 h-8 rounded-lg eco-glass-subtle border-rose-400/35 text-rose-300 hover:bg-rose-500 hover:text-white flex items-center justify-center transition-colors cursor-pointer"
                                   title="Sovg'ani o'chirish"
                                 >
                                   <Trash2 className="w-3.5 h-3.5" />
@@ -1195,7 +1195,7 @@ export const EcoShopPage: React.FC = () => {
                                 onClick={() => setActiveModalItem(item)}
                                 className={`w-full min-h-[40px] sm:min-h-[44px] px-2.5 py-2 rounded-xl text-[11px] transition-all ${
                                   isOutOfStock || !canAfford
-                                    ? 'bg-emerald-950/75 border border-emerald-400/20 text-emerald-100/55 font-bold cursor-not-allowed'
+                                    ? 'eco-well text-emerald-100/55 font-bold cursor-not-allowed'
                                     : 'eco-btn-neon active:scale-[0.98] cursor-pointer'
                                 }`}
                               >

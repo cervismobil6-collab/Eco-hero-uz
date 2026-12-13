@@ -861,7 +861,7 @@ export const EcoMapPage: React.FC = () => {
               {Object.values(enabledLayers).filter(Boolean).length}/{layerConfigs.length}
             </span>
           </div>
-          <div className="divide-y divide-emerald-400/18 rounded-2xl border border-emerald-400/24 bg-[#03150E]/90 overflow-hidden">
+          <div className="divide-y divide-emerald-400/18 rounded-2xl eco-well overflow-hidden">
             {layerConfigs.map((layer) => {
               const isOn = Boolean(enabledLayers[layer.id]);
               return (
@@ -1177,7 +1177,7 @@ export const EcoMapPage: React.FC = () => {
             />
           </div>
 
-          <div className="flex items-center rounded-xl bg-[#03140D]/90 border border-emerald-400/25 p-1 shrink-0">
+          <div className="flex items-center rounded-xl eco-well p-1 shrink-0">
             <button
               type="button"
               onClick={() => {
@@ -1419,8 +1419,8 @@ export const EcoMapPage: React.FC = () => {
         ) : (
           <Suspense
             fallback={
-              <div className="w-full h-full bg-slate-950 flex flex-col items-center justify-center gap-3 text-white">
-                <Loader2 className="w-8 h-8 text-emerald-400 animate-spin" />
+              <div className="w-full h-full bg-[#031B12]/80 backdrop-blur-xl flex flex-col items-center justify-center gap-3 text-white">
+                <Loader2 className="w-8 h-8 text-[#00F5A0] animate-spin" />
                 <p className="text-sm font-semibold">3D Globus moduli yuklanmoqda...</p>
               </div>
             }
@@ -1514,7 +1514,7 @@ export const EcoMapPage: React.FC = () => {
         <div
           role="group"
           aria-label="Xarita ko‘rinish rejimi"
-          className="absolute top-2.5 right-2.5 sm:top-3 sm:right-3 z-20 inline-flex items-center gap-0.5 p-[3px] rounded-xl bg-[#041610]/82 backdrop-blur-md border border-emerald-400/20 shadow-[0_6px_20px_-4px_rgba(0,0,0,0.45)] max-w-[calc(100%-1.25rem)] overflow-x-auto no-scrollbar"
+          className="absolute top-2.5 right-2.5 sm:top-3 sm:right-3 z-20 inline-flex items-center gap-0.5 p-[3px] rounded-xl eco-glass-panel max-w-[calc(100%-1.25rem)] overflow-x-auto no-scrollbar"
         >
           {(useGoogleMap
             ? ([
@@ -1543,7 +1543,7 @@ export const EcoMapPage: React.FC = () => {
                 }}
                 className={`h-7 sm:h-8 px-2 sm:px-2.5 rounded-lg text-[10px] sm:text-[11px] font-semibold flex items-center gap-1 transition-all cursor-pointer shrink-0 whitespace-nowrap focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-emerald-400 ${
                   active
-                    ? 'bg-emerald-500 text-slate-950 font-bold shadow-[0_2px_10px_rgba(16,185,129,0.35)]'
+                    ? 'bg-[#00F5A0] text-[#03150D] font-bold shadow-[0_2px_10px_rgba(0,245,160,0.35)]'
                     : 'text-emerald-100/80 hover:text-white hover:bg-emerald-500/15'
                 }`}
               >
@@ -1558,7 +1558,7 @@ export const EcoMapPage: React.FC = () => {
         <div
           role="group"
           aria-label="Xarita navigatsiyasi"
-          className="absolute right-2.5 sm:right-3 top-12 sm:top-[52px] z-20 flex flex-col gap-0.5 p-1 rounded-xl bg-[#041610]/82 backdrop-blur-md border border-emerald-400/20 shadow-[0_8px_24px_-6px_rgba(0,0,0,0.5)]"
+          className="absolute right-2.5 sm:right-3 top-12 sm:top-[52px] z-20 flex flex-col gap-0.5 p-1 rounded-xl eco-glass-panel"
         >
           <button
             type="button"
@@ -1627,7 +1627,7 @@ export const EcoMapPage: React.FC = () => {
               title="2.5D burchak"
               className={`w-8 h-8 sm:w-9 sm:h-9 rounded-lg flex items-center justify-center text-[10px] font-bold tracking-tight active:scale-95 transition-all cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-emerald-400 ${
                 isTilted25D
-                  ? 'bg-emerald-500 text-slate-950 shadow-[0_2px_10px_rgba(16,185,129,0.35)]'
+                  ? 'bg-[#00F5A0] text-[#03150D] shadow-[0_2px_10px_rgba(0,245,160,0.35)]'
                   : 'text-emerald-100/90 hover:text-white hover:bg-emerald-500/20'
               }`}
             >
@@ -1695,7 +1695,7 @@ export const EcoMapPage: React.FC = () => {
         <div
           role="group"
           aria-label="Xarita panellari"
-          className="lg:hidden absolute bottom-2.5 left-1/2 -translate-x-1/2 z-20 w-[calc(100%-1.5rem)] max-w-[336px] p-1 rounded-xl bg-[#03160E]/90 backdrop-blur-md border border-[#00F5A0]/28 shadow-[0_10px_28px_-6px_rgba(0,0,0,0.55)] grid grid-cols-3 gap-1"
+          className="lg:hidden absolute bottom-2.5 left-1/2 -translate-x-1/2 z-20 w-[calc(100%-1.5rem)] max-w-[336px] p-1 rounded-xl eco-glass-panel grid grid-cols-3 gap-1"
         >
           <button
             type="button"
@@ -1958,7 +1958,7 @@ export const EcoMapPage: React.FC = () => {
             )}
           </div>
 
-          <div className="px-5 py-3.5 border-t border-emerald-400/22 bg-[#03140D]/92 flex items-center gap-2.5 shrink-0">
+          <div className="px-5 py-3.5 border-t border-emerald-400/22 bg-[#032015]/82 backdrop-blur-xl flex items-center gap-2.5 shrink-0">
             <button
               type="button"
               onClick={() => {

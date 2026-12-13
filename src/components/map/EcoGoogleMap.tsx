@@ -134,7 +134,7 @@ const STATUS_BADGES: Record<string, { label: string; cls: string }> = {
   in_progress: { label: 'Jarayonda', cls: 'bg-indigo-500/20 text-indigo-300 border-indigo-500/35' },
   escalated: { label: 'Nazoratda', cls: 'bg-rose-500/20 text-rose-300 border-rose-500/35' },
   resolved: { label: 'Hal etilgan', cls: 'bg-emerald-500/20 text-emerald-300 border-emerald-500/40' },
-  rejected: { label: 'Rad etilgan', cls: 'bg-slate-500/20 text-slate-300 border-slate-500/35' },
+  rejected: { label: 'Rad etilgan', cls: 'bg-emerald-950/60 text-emerald-100/75 border-emerald-400/25' },
 };
 
 function resolveGoogleMapType(style: MapBaseStyleId): google.maps.MapTypeId | string {
@@ -489,7 +489,7 @@ const GooglePlacesQuickSearch: React.FC<{
           value={queryText}
           onChange={(e) => setQueryText(e.target.value)}
           placeholder="Google Joy / Ko‘cha / Maktab qidirish..."
-          className="w-full min-h-[38px] pl-8 pr-8 rounded-xl bg-[#071812]/90 backdrop-blur-md border border-emerald-500/30 text-xs text-white placeholder:text-emerald-100/50 shadow-lg focus:outline-none focus:border-emerald-400"
+          className="w-full min-h-[38px] pl-8 pr-8 rounded-xl eco-glass-input text-xs shadow-lg"
         />
         {loading ? (
           <Loader2 className="w-3.5 h-3.5 text-emerald-400 animate-spin absolute right-2.5 top-1/2 -translate-y-1/2" />
@@ -511,7 +511,7 @@ const GooglePlacesQuickSearch: React.FC<{
       </div>
 
       {suggestions.length > 0 && (
-        <ul className="mt-1.5 rounded-xl bg-[#071812] border border-emerald-500/30 shadow-2xl overflow-hidden divide-y divide-emerald-500/15">
+        <ul className="mt-1.5 rounded-xl eco-glass-modal overflow-hidden divide-y divide-emerald-500/15">
           {suggestions.map((s, idx) => (
             <li key={idx}>
               <button
@@ -961,8 +961,7 @@ const GoogleMapInner: React.FC<Omit<EcoGoogleMapProps, 'apiKey'>> = ({
               title="Sizning jonli GPS joylashuvingiz"
             >
               <div className="relative flex items-center justify-center">
-                <span className="absolute w-7 h-7 rounded-full bg-sky-400/35 animate-ping" />
-                <span className="w-4 h-4 rounded-full bg-sky-500 border-2 border-white shadow-lg ring-2 ring-emerald-400/60" />
+                <span className="w-4 h-4 rounded-full bg-sky-500 border-2 border-white shadow-lg ring-4 ring-sky-400/40" />
               </div>
             </AdvancedMarker>
           </>
@@ -986,8 +985,8 @@ const GoogleMapInner: React.FC<Omit<EcoGoogleMapProps, 'apiKey'>> = ({
             pixelOffset={[0, -34]}
             onCloseClick={() => setPreviewReportId(null)}
           >
-            <div className="w-[248px] sm:w-[272px] bg-[#071812] text-white rounded-xl overflow-hidden border border-emerald-500/35 shadow-2xl">
-              <div className="relative h-28 w-full bg-[#040D0A] overflow-hidden">
+            <div className="w-[248px] sm:w-[272px] eco-glass-modal text-white rounded-xl overflow-hidden">
+              <div className="relative h-28 w-full bg-[#04140D] overflow-hidden">
                 <img
                   src={previewReport.imageUrl || FALLBACK_REPORT_SVG}
                   alt={previewReport.title}
@@ -1000,7 +999,7 @@ const GoogleMapInner: React.FC<Omit<EcoGoogleMapProps, 'apiKey'>> = ({
                 <span
                   className={`absolute top-2 left-2 px-2 py-0.5 rounded-lg text-[10px] font-bold border backdrop-blur-md ${
                     REPORT_COLOR_MAP[previewReport.category]?.badgeClass ||
-                    'bg-slate-900/80 text-white border-white/20'
+                    'bg-[#042015]/80 text-white border-emerald-400/25'
                   }`}
                 >
                   {REPORT_COLOR_MAP[previewReport.category]?.label || previewReport.category}
@@ -1008,7 +1007,7 @@ const GoogleMapInner: React.FC<Omit<EcoGoogleMapProps, 'apiKey'>> = ({
                 <span
                   className={`absolute bottom-2 right-2 px-2 py-0.5 rounded-lg text-[10px] font-bold border backdrop-blur-md ${
                     STATUS_BADGES[String(previewReport.status).toLowerCase()]?.cls ||
-                    'bg-slate-900/80 text-white border-white/20'
+                    'bg-[#042015]/80 text-white border-emerald-400/25'
                   }`}
                 >
                   {STATUS_BADGES[String(previewReport.status).toLowerCase()]?.label ||
@@ -1054,7 +1053,7 @@ const GoogleMapInner: React.FC<Omit<EcoGoogleMapProps, 'apiKey'>> = ({
               pixelOffset={[0, -24]}
               onCloseClick={() => setPreviewSchoolId(null)}
             >
-              <div className="w-[240px] bg-[#071812] text-white rounded-xl p-3 border border-emerald-500/35 shadow-2xl space-y-1.5">
+              <div className="w-[240px] eco-glass-modal text-white rounded-xl p-3 space-y-1.5">
                 <div className="flex items-center justify-between gap-2">
                   <span className="text-[10px] font-bold uppercase tracking-wider text-emerald-400">
                     Maktab #{previewSchool.number || 'Eko'}
@@ -1113,10 +1112,10 @@ const GoogleMapInner: React.FC<Omit<EcoGoogleMapProps, 'apiKey'>> = ({
                 anchor={searchMarker}
                 onCloseClick={() => setSearchInfoOpen(false)}
               >
-                <div className="max-w-[220px] p-1 text-slate-900">
-                  <p className="text-xs font-bold">{searchedPlace.name}</p>
+                <div className="max-w-[220px] eco-glass-modal rounded-xl p-2 text-white">
+                  <p className="text-xs font-bold text-white">{searchedPlace.name}</p>
                   {searchedPlace.address && (
-                    <p className="text-[11px] text-slate-600 mt-0.5">{searchedPlace.address}</p>
+                    <p className="text-[11px] text-emerald-100/75 mt-0.5">{searchedPlace.address}</p>
                   )}
                 </div>
               </InfoWindow>
@@ -1126,8 +1125,8 @@ const GoogleMapInner: React.FC<Omit<EcoGoogleMapProps, 'apiKey'>> = ({
       </GoogleMapView>
 
       {status === APILoadingStatus.LOADING && (
-        <div className="absolute inset-0 pointer-events-none flex items-center justify-center bg-[#040D0A]/55">
-          <div className="px-4 py-2 rounded-xl bg-[#071812] border border-emerald-500/30 shadow-lg flex items-center gap-2 text-xs font-semibold text-emerald-100">
+        <div className="absolute inset-0 pointer-events-none flex items-center justify-center bg-[#040D0A]/50">
+          <div className="px-4 py-2 rounded-xl eco-glass-modal flex items-center gap-2 text-xs font-semibold text-emerald-100">
             <Loader2 className="w-4 h-4 text-emerald-400 animate-spin" />
             <span>Google Maps HD yuklanmoqda...</span>
           </div>

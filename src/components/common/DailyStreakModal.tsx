@@ -159,7 +159,7 @@ export const DailyStreakModal: React.FC<DailyStreakModalProps> = ({ isOpen, onCl
             exit={{ opacity: 0, y: 24, scale: 0.96 }}
             transition={{ type: 'spring', stiffness: 320, damping: 28 }}
             onClick={(e) => e.stopPropagation()}
-            className="relative w-full sm:max-w-lg max-h-[92dvh] overflow-y-auto rounded-t-[28px] sm:rounded-[28px] eco-glass-vivid border border-[#00F5A0]/45 shadow-[0_24px_80px_rgba(0,245,160,0.24)] text-white p-5 sm:p-6 space-y-4"
+            className="relative w-full sm:max-w-lg max-h-[92dvh] overflow-y-auto rounded-t-[28px] sm:rounded-[28px] eco-glass-modal border border-[#00F5A0]/45 shadow-[0_24px_80px_rgba(0,245,160,0.24)] text-white p-5 sm:p-6 space-y-4"
           >
             {/* Ambient radial glow */}
             <div className="pointer-events-none absolute -top-20 right-0 w-52 h-52 rounded-full bg-[#00F5A0]/14 blur-3xl" />
@@ -197,14 +197,14 @@ export const DailyStreakModal: React.FC<DailyStreakModalProps> = ({ isOpen, onCl
                 type="button"
                 onClick={onClose}
                 aria-label="Yopish"
-                className="min-w-[44px] min-h-[44px] -mr-2 -mt-1 flex items-center justify-center rounded-2xl text-slate-300 hover:text-white hover:bg-emerald-500/15 transition-colors cursor-pointer shrink-0"
+                className="min-w-[44px] min-h-[44px] -mr-2 -mt-1 flex items-center justify-center rounded-2xl text-emerald-100/80 hover:text-white hover:bg-emerald-500/15 transition-colors cursor-pointer shrink-0"
               >
                 <X className="w-5 h-5" />
               </button>
             </div>
 
             {/* Section Tabs: Daily Streak vs Monthly Wheel */}
-            <div className="relative z-10 grid grid-cols-2 gap-1.5 p-1 rounded-2xl bg-[#03110B]/90 border border-emerald-500/25">
+            <div className="relative z-10 grid grid-cols-2 gap-1.5 p-1 rounded-2xl eco-well">
               <button
                 type="button"
                 onClick={() => setActiveTab('daily')}
@@ -239,22 +239,22 @@ export const DailyStreakModal: React.FC<DailyStreakModalProps> = ({ isOpen, onCl
               <div className="relative z-10 space-y-3.5">
                 {/* Streak History & Countdown Strip */}
                 <div className="grid grid-cols-3 gap-2">
-                  <div className="rounded-2xl p-2.5 bg-[#04120C]/85 border border-emerald-500/20 text-center">
-                    <div className="text-[10px] font-bold text-slate-400 uppercase">Joriy</div>
+                  <div className="rounded-2xl p-2.5 eco-well text-center">
+                    <div className="text-[10px] font-bold text-emerald-200/65 uppercase">Joriy</div>
                     <div className="font-mono tabular-nums text-sm font-black text-[#00F5A0] mt-0.5">
                       {streakState.currentStreakDays} kun
                     </div>
                   </div>
-                  <div className="rounded-2xl p-2.5 bg-[#04120C]/85 border border-emerald-500/20 text-center">
-                    <div className="text-[10px] font-bold text-slate-400 uppercase flex items-center justify-center gap-1">
+                  <div className="rounded-2xl p-2.5 eco-well text-center">
+                    <div className="text-[10px] font-bold text-emerald-200/65 uppercase flex items-center justify-center gap-1">
                       <Award className="w-3 h-3 text-amber-300" /> Rekord
                     </div>
                     <div className="font-mono tabular-nums text-sm font-black text-amber-300 mt-0.5">
                       {streakState.bestStreakDays} kun
                     </div>
                   </div>
-                  <div className="rounded-2xl p-2.5 bg-[#04120C]/85 border border-emerald-500/20 text-center">
-                    <div className="text-[10px] font-bold text-slate-400 uppercase flex items-center justify-center gap-1">
+                  <div className="rounded-2xl p-2.5 eco-well text-center">
+                    <div className="text-[10px] font-bold text-emerald-200/65 uppercase flex items-center justify-center gap-1">
                       <History className="w-3 h-3 text-teal-300" /> Oldingi
                     </div>
                     <div className="font-mono tabular-nums text-sm font-black text-teal-300 mt-0.5">
@@ -264,7 +264,7 @@ export const DailyStreakModal: React.FC<DailyStreakModalProps> = ({ isOpen, onCl
                 </div>
 
                 {/* Status + Uzbekistan Midnight Countdown */}
-                <div className="rounded-2xl px-3.5 py-2.5 bg-[#04100B]/90 border border-emerald-500/25 text-xs text-slate-200 space-y-1.5">
+                <div className="rounded-2xl px-3.5 py-2.5 eco-well text-xs text-emerald-50/90 space-y-1.5">
                   <div className="flex items-center justify-between gap-2">
                     {streakState.claimedToday ? (
                       <span className="text-[#00F5A0] font-bold flex items-center gap-1.5">
@@ -311,7 +311,7 @@ export const DailyStreakModal: React.FC<DailyStreakModalProps> = ({ isOpen, onCl
                   <span className="text-[#00F5A0] uppercase tracking-wider">
                     {displayWindow.stageTitle}
                   </span>
-                  <span className="text-slate-400">
+                  <span className="text-emerald-200/65">
                     {displayWindow.startDay}–{displayWindow.endDay} kunlar
                   </span>
                 </div>
@@ -332,14 +332,14 @@ export const DailyStreakModal: React.FC<DailyStreakModalProps> = ({ isOpen, onCl
                           transition={isToday ? { duration: 2.1, repeat: Infinity, ease: 'easeInOut' } : undefined}
                           className={`relative rounded-2xl p-2.5 border transition-all text-center flex flex-col items-center justify-between min-h-[84px] ${
                             isToday
-                              ? 'bg-gradient-to-b from-[#00F5A0]/25 via-emerald-500/15 to-[#061A13] border-[#00F5A0] shadow-[0_0_22px_rgba(0,245,160,0.32)]'
+                              ? 'bg-gradient-to-b from-[#00F5A0]/25 via-emerald-500/15 to-[#062418]/75 border-[#00F5A0] shadow-[0_0_22px_rgba(0,245,160,0.32)]'
                               : isDone
                               ? 'bg-emerald-500/14 border-emerald-400/45 text-emerald-100'
-                              : 'bg-[#04100B]/75 border-emerald-500/15 text-slate-400 opacity-80'
+                              : 'eco-well text-emerald-200/65 opacity-85'
                           }`}
                         >
                           <div className="w-full flex items-center justify-between text-[10px] font-bold">
-                            <span className={isToday ? 'text-[#00F5A0]' : isDone ? 'text-emerald-300' : 'text-slate-400'}>
+                            <span className={isToday ? 'text-[#00F5A0]' : isDone ? 'text-emerald-300' : 'text-emerald-200/65'}>
                               {card.dayNumber}-kun
                             </span>
                             {isDone ? (
@@ -347,13 +347,13 @@ export const DailyStreakModal: React.FC<DailyStreakModalProps> = ({ isOpen, onCl
                             ) : isToday ? (
                               <Sparkles className="w-3.5 h-3.5 text-amber-300 shrink-0" />
                             ) : (
-                              <Lock className="w-3 h-3 text-slate-500 shrink-0" />
+                              <Lock className="w-3 h-3 text-emerald-200/55 shrink-0" />
                             )}
                           </div>
 
                           <div
                             className={`inline-flex items-center gap-1 font-mono tabular-nums text-sm font-black mt-1 ${
-                              isToday ? 'text-white' : isDone ? 'text-[#00F5A0]' : 'text-slate-300'
+                              isToday ? 'text-white' : isDone ? 'text-[#00F5A0]' : 'text-emerald-100/70'
                             }`}
                           >
                             <img
@@ -371,7 +371,7 @@ export const DailyStreakModal: React.FC<DailyStreakModalProps> = ({ isOpen, onCl
                             ) : isToday ? (
                               <span className="text-amber-300 font-bold">Bugun tayyor</span>
                             ) : (
-                              <span className="text-slate-500">Yopiq</span>
+                              <span className="text-emerald-200/55">Yopiq</span>
                             )}
                           </div>
                         </motion.div>
@@ -386,11 +386,11 @@ export const DailyStreakModal: React.FC<DailyStreakModalProps> = ({ isOpen, onCl
                         ? 'bg-gradient-to-r from-[#00F5A0]/25 via-emerald-500/20 to-amber-500/25 border-amber-300/80 shadow-[0_0_24px_rgba(251,191,36,0.25)]'
                         : isSeventhDone
                         ? 'bg-gradient-to-r from-emerald-500/18 to-teal-500/12 border-[#00F5A0]/50'
-                        : 'bg-gradient-to-r from-[#071D15] via-[#061812] to-[#121A10] border-amber-400/25 opacity-90'
+                        : 'eco-glass-subtle border-amber-400/25 opacity-90'
                     }`}
                   >
                     <div className="flex items-center gap-3 min-w-0">
-                      <div className="w-12 h-12 rounded-xl overflow-hidden border border-amber-400/45 bg-[#040D0A] shrink-0 shadow-md">
+                      <div className="w-12 h-12 rounded-xl overflow-hidden border border-amber-400/45 bg-[#041810] shrink-0 shadow-md">
                         <img
                           src={dailyQuestChestImg}
                           alt={`${seventhCard.dayNumber}-kun maxsus sovg'a`}
@@ -401,7 +401,7 @@ export const DailyStreakModal: React.FC<DailyStreakModalProps> = ({ isOpen, onCl
                         <div className="text-xs font-extrabold text-amber-300">
                           {seventhCard.dayNumber}-kun · Haftalik Super Sovg&apos;a
                         </div>
-                        <p className="text-[11px] text-slate-300 truncate mt-0.5">
+                        <p className="text-[11px] text-emerald-100/75 truncate mt-0.5">
                           {isSeventhDone
                             ? 'Haftalik super mukofot olindi!'
                             : isSeventhToday
@@ -428,8 +428,8 @@ export const DailyStreakModal: React.FC<DailyStreakModalProps> = ({ isOpen, onCl
                           </>
                         ) : (
                           <>
-                            <Lock className="w-3 h-3 text-slate-400" />
-                            <span className="text-slate-400">Qulf</span>
+                            <Lock className="w-3 h-3 text-emerald-200/65" />
+                            <span className="text-emerald-200/65">Qulf</span>
                           </>
                         )}
                       </div>
@@ -452,11 +452,11 @@ export const DailyStreakModal: React.FC<DailyStreakModalProps> = ({ isOpen, onCl
                             ? 'bg-amber-500/20 border-amber-300 shadow-[0_0_16px_rgba(251,191,36,0.28)]'
                             : isFClaimed
                             ? 'bg-emerald-500/15 border-[#00F5A0]/45'
-                            : 'bg-[#04110B]/85 border-emerald-500/20'
+                            : 'eco-well'
                         }`}
                       >
                         <div className="flex items-center gap-1.5 min-w-0">
-                          <Trophy className={`w-3.5 h-3.5 shrink-0 ${isFToday || isFClaimed ? 'text-amber-300' : 'text-slate-400'}`} />
+                          <Trophy className={`w-3.5 h-3.5 shrink-0 ${isFToday || isFClaimed ? 'text-amber-300' : 'text-emerald-200/65'}`} />
                           <span className="text-[11px] font-extrabold text-white truncate">
                             {fDay.dayNumber}-kun
                           </span>
@@ -470,7 +470,7 @@ export const DailyStreakModal: React.FC<DailyStreakModalProps> = ({ isOpen, onCl
                 </div>
 
                 {/* Monthly Progress Indicator (Days Checked + Wheel Unlock) */}
-                <div className="rounded-2xl p-3 bg-[#04120C]/90 border border-emerald-500/25 space-y-2">
+                <div className="rounded-2xl p-3 eco-well space-y-2">
                   <div className="flex items-center justify-between text-[11px]">
                     <span className="font-bold text-emerald-100">
                       Oylik faollik ({monthInfo.monthKey})
@@ -479,13 +479,13 @@ export const DailyStreakModal: React.FC<DailyStreakModalProps> = ({ isOpen, onCl
                       {wheelStatus.monthlyActiveDays}/{wheelStatus.requiredDays} kun · Baraban
                     </span>
                   </div>
-                  <div className="w-full h-2 rounded-full bg-[#020A07] overflow-hidden border border-emerald-500/20">
+                  <div className="w-full h-2 rounded-full eco-well overflow-hidden">
                     <div
                       style={{ width: `${wheelStatus.progressPercent}%` }}
                       className="h-full rounded-full bg-gradient-to-r from-[#00F5A0] via-emerald-400 to-amber-300 transition-all duration-500"
                     />
                   </div>
-                  <div className="flex items-center justify-between text-[10px] text-slate-300">
+                  <div className="flex items-center justify-between text-[10px] text-emerald-100/75">
                     <span>
                       Oy kuni: {monthInfo.dayOfMonth}/{monthInfo.daysInMonth}
                     </span>

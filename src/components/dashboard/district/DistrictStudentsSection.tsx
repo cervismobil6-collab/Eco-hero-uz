@@ -180,7 +180,7 @@ export const DistrictStudentsSection: React.FC<DistrictStudentsSectionProps> = (
           <Eco3DSurface tone="card" className="hidden md:block overflow-hidden">
             <div className="overflow-x-auto">
               <table className="w-full text-left text-xs">
-                <thead className="bg-[#041B12]/95 text-[10px] font-black uppercase text-emerald-100/75 border-b border-emerald-500/20">
+                <thead className="bg-[#042417]/88 backdrop-blur-xl text-[10px] font-black uppercase text-emerald-100/75 border-b border-emerald-500/20">
                   <tr>
                     <th className="px-4 py-3">#</th>
                     <th className="px-4 py-3">O‘quvchi</th>

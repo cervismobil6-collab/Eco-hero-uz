@@ -19,8 +19,8 @@ const CodeBlock: React.FC<{ language: string; code: string }> = ({ language, cod
   };
 
   return (
-    <div className="my-3 rounded-xl overflow-hidden border border-emerald-400/25 bg-[#020F0A]/95 text-emerald-50 shadow-md shadow-black/25">
-      <div className="flex items-center justify-between px-3.5 py-2 bg-[#041A11] border-b border-emerald-400/20 text-xs text-emerald-200/75">
+    <div className="my-3 rounded-xl overflow-hidden eco-glass-panel text-emerald-50 shadow-md shadow-black/25">
+      <div className="flex items-center justify-between px-3.5 py-2 bg-[#042216]/75 border-b border-emerald-400/20 text-xs text-emerald-200/75">
         <span className="font-mono text-[#00F5A0]">{language || 'kod'}</span>
         <button
           type="button"
@@ -61,7 +61,7 @@ function renderInlineTokens(text: string): React.ReactNode[] {
       nodes.push(
         <code
           key={keyIdx++}
-          className="px-1.5 py-0.5 rounded-md bg-[#03150D]/90 border border-emerald-400/22 text-[#00F5A0] font-mono text-[13px]"
+          className="px-1.5 py-0.5 rounded-md eco-well text-[#00F5A0] font-mono text-[13px]"
         >
           {token.slice(1, -1)}
         </code>
@@ -168,9 +168,9 @@ function renderMarkdownBlock(block: string, blockKey: string): React.ReactNode {
         i++;
       }
       elements.push(
-        <div key={`${blockKey}_${elKey++}`} className="my-3 overflow-x-auto rounded-xl border border-emerald-400/24 bg-[#03150D]/75">
+        <div key={`${blockKey}_${elKey++}`} className="my-3 overflow-x-auto rounded-xl eco-glass-subtle">
           <table className="w-full text-left text-xs sm:text-sm border-collapse">
-            <thead className="bg-[#052317] text-emerald-100">
+            <thead className="bg-[#05281B]/80 text-emerald-100">
               <tr>
                 {headers.map((h, idx) => (
                   <th key={idx} className="px-3 py-2 font-semibold border-b border-emerald-400/22">
@@ -244,7 +244,7 @@ function renderMarkdownBlock(block: string, blockKey: string): React.ReactNode {
       elements.push(
         <blockquote
           key={`${blockKey}_${elKey++}`}
-          className="my-2.5 px-4 py-2.5 rounded-xl bg-[#03160E]/80 border border-emerald-400/22 text-emerald-100/90 text-sm"
+          className="my-2.5 px-4 py-2.5 rounded-xl eco-well text-emerald-100/90 text-sm"
         >
           {renderInlineTokens(quoteLines.join(' '))}
         </blockquote>

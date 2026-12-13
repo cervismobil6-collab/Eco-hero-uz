@@ -193,33 +193,33 @@ export const EcoMediaPage: React.FC = () => {
 
   return (
     <div className="pb-24 text-white">
-      <div className="max-w-7xl mx-auto px-3 sm:px-4 pt-4 sm:pt-6 space-y-6">
+      <div className="max-w-7xl mx-auto px-3 sm:px-4 pt-3 sm:pt-4 space-y-3.5">
         {/* 3D Eco Media Hero */}
-        <Eco3DSurface variant="vivid" className="relative overflow-hidden rounded-3xl p-4 sm:p-6">
-          <div className="flex flex-col md:flex-row md:items-center justify-between gap-4">
-            <div className="flex items-center gap-3.5 min-w-0">
-              <div className="w-16 h-16 sm:w-20 sm:h-20 rounded-2xl eco-photo-frame shrink-0">
+        <Eco3DSurface variant="vivid" className="relative overflow-hidden rounded-2xl p-3 sm:p-4">
+          <div className="flex flex-col md:flex-row md:items-center justify-between gap-3">
+            <div className="flex items-center gap-3 min-w-0">
+              <div className="w-12 h-12 sm:w-14 sm:h-14 rounded-xl eco-photo-frame shrink-0">
                 <img
                   src={ECO_PHOTOS.mediaCamera}
                   alt="Eco Media"
                   className="w-full h-full object-cover"
                 />
               </div>
-              <div className="min-w-0 space-y-1">
+              <div className="min-w-0 space-y-0.5">
                 <EcoMetaLine items={['Eco Media', 'Foto & Video Faoliyat', `${visibleSubmissions.length} ta material`]} className="text-[#00F5A0]" />
-                <h1 className="font-display text-2xl sm:text-3xl font-black tracking-tight leading-tight text-white">
+                <h1 className="font-display text-lg sm:text-2xl font-black tracking-tight leading-tight text-white">
                   Eco <span className="text-[#00F5A0]">Media</span>
                 </h1>
-                <p className="text-xs text-emerald-100/75 max-w-xl">
+                <p className="text-[11px] sm:text-xs text-emerald-100/75 max-w-xl">
                   Ekologik foto va videolarni yuklang, tasdiqlangach EcoCoin yuting.
                 </p>
               </div>
             </div>
             <button
               onClick={() => setShowUploadPanel(prev => !prev)}
-              className="min-h-[44px] px-5 py-2.5 eco-btn-neon rounded-xl text-xs flex items-center gap-2 w-fit cursor-pointer shrink-0"
+              className="min-h-[40px] px-4 py-2 eco-btn-neon rounded-xl text-xs flex items-center gap-1.5 w-fit cursor-pointer shrink-0"
             >
-              <Upload className="w-4 h-4" />
+              <Upload className="w-3.5 h-3.5" />
               {showUploadPanel ? 'Panelni Yopish' : 'Eko-Faoliyat Yuklash'}
             </button>
           </div>
@@ -227,7 +227,7 @@ export const EcoMediaPage: React.FC = () => {
 
         {/* Upload Activity Media Panel */}
         {showUploadPanel && (
-          <Eco3DSurface variant="panel" className="p-4 sm:p-6 rounded-3xl">
+          <Eco3DSurface variant="panel" className="p-3 sm:p-4 rounded-2xl">
             <form
               onSubmit={handleSubmitActivityMedia}
               className="space-y-4"
@@ -455,7 +455,7 @@ export const EcoMediaPage: React.FC = () => {
                 referrerPolicy="no-referrer"
                 className="w-full h-full object-cover transition-transform duration-700 group-hover:scale-105"
               />
-              <div className="absolute top-2.5 left-2.5 px-2 py-0.5 rounded-lg bg-[#041B12]/90 border border-emerald-500/30 text-[#00F5A0] text-[10px] font-black uppercase">
+              <div className="absolute top-2.5 left-2.5 px-2 py-0.5 rounded-lg eco-glass-subtle border-emerald-400/35 text-[#00F5A0] text-[10px] font-black uppercase">
                 Top Maqola
               </div>
             </div>

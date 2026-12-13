@@ -11,7 +11,7 @@ export const Footer: React.FC = () => {
   const botHandle = `@${(siteSettings.brand?.botUsername || 'Ecoheros_bot').replace(/^@/, '')}`;
   return (
     <footer
-      className="relative z-10 w-full text-emerald-100/85 border-t pt-10 pb-24 xl:pb-10 text-xs bg-[#02120B]/94 backdrop-blur-2xl border-[#00F5A0]/20 shadow-[0_-18px_44px_-16px_rgba(0,0,0,0.8)]"
+      className="relative z-10 w-full text-emerald-100/85 border-t pt-10 pb-24 xl:pb-10 text-xs bg-[#031F14]/70 backdrop-blur-2xl backdrop-saturate-150 border-emerald-300/22 shadow-[0_-18px_44px_-16px_rgba(0,0,0,0.62)]"
     >
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <div className="grid grid-cols-1 md:grid-cols-4 gap-8 mb-8">
@@ -120,7 +120,7 @@ export const Footer: React.FC = () => {
             <p className="text-emerald-100/75 mb-3 leading-relaxed">
               Bot orqali Telegramdan chiqmasdan rasmlarni yuborishingiz va ballaringizni kuzatishingiz mumkin:
             </p>
-            <div className="p-3 bg-[#062418]/90 rounded-xl border border-emerald-400/28 space-y-1">
+            <div className="p-3 eco-well rounded-xl space-y-1">
               <div className="text-[#00F5A0] font-mono font-semibold">{botHandle}</div>
               <div className="text-[11px] text-emerald-100/75">Telegram orqali tezkor xabarnoma</div>
             </div>

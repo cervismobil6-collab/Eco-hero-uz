@@ -319,7 +319,7 @@ export const SchoolDigitalTwinPanel: React.FC<SchoolDigitalTwinPanelProps> = ({
               type="button"
               onClick={() => onOpenPhotoLightbox(activePhotoUrl)}
               aria-label="Rasmni kattalashtirish"
-              className="absolute top-2.5 right-2.5 min-h-[36px] min-w-[36px] px-2.5 rounded-xl bg-[#03150D]/80 hover:bg-[#042216] border border-emerald-400/30 text-white backdrop-blur-sm text-[11px] font-semibold flex items-center gap-1.5 transition-colors cursor-pointer"
+              className="absolute top-2.5 right-2.5 min-h-[36px] min-w-[36px] px-2.5 rounded-xl eco-glass-modal hover:border-[#00F5A0]/50 text-white text-[11px] font-semibold flex items-center gap-1.5 transition-colors cursor-pointer"
             >
               <Maximize2 className="w-3.5 h-3.5 text-[#00F5A0]" />
               Kattalashtirish
@@ -333,7 +333,7 @@ export const SchoolDigitalTwinPanel: React.FC<SchoolDigitalTwinPanelProps> = ({
                   {school.name}
                 </p>
               </div>
-              <span className="text-[11px] font-mono tabular-nums bg-[#03150D]/80 border border-emerald-400/25 px-2 py-0.5 rounded-md shrink-0">
+              <span className="text-[11px] font-mono tabular-nums eco-glass-modal px-2 py-0.5 rounded-md shrink-0">
                 {activePhotoIdx + 1}/{photos.length}
               </span>
             </div>
@@ -510,7 +510,7 @@ export const SchoolDigitalTwinPanel: React.FC<SchoolDigitalTwinPanelProps> = ({
                 type="button"
                 onClick={handleCopyCoords}
                 title="Koordinatalarni nusxalash"
-                className="min-h-[36px] min-w-[36px] flex items-center justify-center rounded-lg border border-emerald-400/28 bg-[#03140D]/80 text-emerald-100 hover:border-[#00F5A0] cursor-pointer"
+                className="min-h-[36px] min-w-[36px] flex items-center justify-center rounded-lg eco-glass-subtle text-emerald-100 hover:border-[#00F5A0] cursor-pointer"
               >
                 {copiedCoords ? (
                   <Check className="w-3.5 h-3.5 text-[#00F5A0]" />
@@ -535,7 +535,7 @@ export const SchoolDigitalTwinPanel: React.FC<SchoolDigitalTwinPanelProps> = ({
               </span>
               <span className="text-xs text-emerald-100/70">/100</span>
             </div>
-            <div className="mt-2 h-1.5 w-full rounded-full bg-[#03140D] overflow-hidden">
+            <div className="mt-2 h-1.5 w-full rounded-full eco-well overflow-hidden">
               <div
                 className="h-full rounded-full bg-gradient-to-r from-[#00F5A0] to-emerald-400 transition-all"
                 style={{ width: `${Math.min(100, Math.max(0, envScore))}%` }}
@@ -635,7 +635,7 @@ export const SchoolDigitalTwinPanel: React.FC<SchoolDigitalTwinPanelProps> = ({
       </div>
 
       {/* Footer Actions */}
-      <div className="px-5 py-3.5 border-t border-emerald-400/22 bg-[#03140D]/92 flex items-center gap-2.5 shrink-0">
+      <div className="px-5 py-3.5 border-t border-emerald-400/22 bg-[#032015]/82 backdrop-blur-xl flex items-center gap-2.5 shrink-0">
         {hasValidCoords && onFocusIn3D && (
           <button
             type="button"
@@ -657,7 +657,7 @@ export const SchoolDigitalTwinPanel: React.FC<SchoolDigitalTwinPanelProps> = ({
             Google Maps da ochish
           </a>
         ) : (
-          <span className="flex-1 min-h-[44px] rounded-xl bg-[#041B12] border border-emerald-400/20 text-emerald-100/60 text-xs font-medium flex items-center justify-center">
+          <span className="flex-1 min-h-[44px] rounded-xl eco-well text-emerald-100/60 text-xs font-medium flex items-center justify-center">
             Koordinata mavjud emas
           </span>
         )}

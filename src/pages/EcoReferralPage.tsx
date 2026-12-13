@@ -176,7 +176,7 @@ export const EcoReferralPage: React.FC = () => {
                   </div>
                 </div>
                 <div className="space-y-1">
-                  <div className="w-full h-2 rounded-full bg-emerald-950/80 overflow-hidden">
+                  <div className="w-full h-2 rounded-full eco-well overflow-hidden">
                     <motion.div
                       initial={{ width: 0 }}
                       animate={{ width: `${progressPercent}%` }}
@@ -408,7 +408,7 @@ export const EcoReferralPage: React.FC = () => {
           ) : (
             <div className="overflow-x-auto">
               <table className="w-full text-left text-xs">
-                <thead className="sticky top-0 z-10 bg-[#041B12]/95 backdrop-blur-md text-[10px] font-black uppercase tracking-wider text-emerald-100/75 border-b border-emerald-500/20">
+                <thead className="sticky top-0 z-10 bg-[#042417]/88 backdrop-blur-xl text-[10px] font-black uppercase tracking-wider text-emerald-100/75 border-b border-emerald-500/20">
                   <tr>
                     <th className="px-4 sm:px-5 py-3">O‘quvchi F.I.Sh</th>
                     <th className="px-4 sm:px-5 py-3">Maktab / Tuman</th>

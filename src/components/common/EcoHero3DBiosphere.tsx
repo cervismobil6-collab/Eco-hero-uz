@@ -119,6 +119,16 @@ export const EcoHero3DBiosphere: React.FC<EcoHero3DBiosphereProps> = ({
       renderer.domElement.style.touchAction = 'pan-y';
       renderer.domElement.style.cursor = interactive ? 'grab' : 'default';
 
+      const handleContextLost = (e: Event) => {
+        e.preventDefault();
+        setWebglFailed(true);
+      };
+      const handleContextRestored = () => {
+        setWebglFailed(false);
+      };
+      renderer.domElement.addEventListener('webglcontextlost', handleContextLost, false);
+      renderer.domElement.addEventListener('webglcontextrestored', handleContextRestored, false);
+
       container.innerHTML = '';
       container.appendChild(renderer.domElement);
 
@@ -230,7 +240,7 @@ export const EcoHero3DBiosphere: React.FC<EcoHero3DBiosphereProps> = ({
       const gridMat = new THREE.LineBasicMaterial({
         color: new THREE.Color('#00f5a0'),
         transparent: true,
-        opacity: 0.09,
+        opacity: 0.06,
         depthWrite: false,
       });
       disposableGeometries.push(gridGeo);

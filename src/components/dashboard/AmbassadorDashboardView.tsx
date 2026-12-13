@@ -957,7 +957,7 @@ export const AmbassadorDashboardView: React.FC = () => {
                       </div>
 
                       {submittingTaskId === task.id && (
-                        <div className="p-3 rounded-xl bg-[#061D14] border border-emerald-500/30 space-y-2.5">
+                        <div className="p-3 rounded-xl eco-well border-emerald-400/35 space-y-2.5">
                           <textarea
                             rows={2}
                             value={completionNote}

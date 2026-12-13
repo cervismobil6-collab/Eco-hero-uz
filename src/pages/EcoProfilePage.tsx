@@ -494,7 +494,7 @@ export const EcoProfilePage: React.FC = () => {
                 onClick={() => fileInputRef.current?.click()}
                 disabled={uploadingAvatar}
                 aria-label="Profil rasmini o'zgartirish"
-                className="absolute -bottom-0.5 -right-0.5 w-8 h-8 rounded-full bg-[#062418] hover:bg-[#0A3524] border border-emerald-400/35 text-white flex items-center justify-center shadow-md transition-transform active:scale-95 cursor-pointer disabled:opacity-60"
+                className="absolute -bottom-0.5 -right-0.5 w-8 h-8 rounded-full eco-glass-vivid text-white flex items-center justify-center shadow-md transition-transform active:scale-95 cursor-pointer disabled:opacity-60"
               >
                 {uploadingAvatar ? (
                   <Loader2 className="w-3.5 h-3.5 animate-spin text-[#00F5A0]" />
@@ -547,7 +547,7 @@ export const EcoProfilePage: React.FC = () => {
                   aria-valuenow={xpIntoLevel}
                   aria-valuemin={0}
                   aria-valuemax={xpRequiredForNextLevel}
-                  className="w-full h-1.5 rounded-full bg-[#03130C] border border-emerald-400/15 overflow-hidden"
+                  className="w-full h-1.5 rounded-full eco-well overflow-hidden"
                 >
                   <div
                     style={{ width: `${xpProgressPct}%` }}
@@ -665,7 +665,7 @@ export const EcoProfilePage: React.FC = () => {
               className={`relative w-12 h-7 rounded-full transition-colors shrink-0 cursor-pointer ${
                 notificationsEnabled
                   ? 'bg-[#00F5A0]'
-                  : 'bg-[#03160E] border border-emerald-400/25'
+                  : 'eco-well'
               }`}
             >
               <span
@@ -802,7 +802,7 @@ export const EcoProfilePage: React.FC = () => {
         >
           <div
             onClick={e => e.stopPropagation()}
-            className="w-full max-w-md rounded-2xl eco-glass-panel p-4 sm:p-5 space-y-4 text-white"
+            className="w-full max-w-md rounded-2xl eco-glass-modal p-4 sm:p-5 space-y-4 text-white"
           >
             <div className="flex items-center justify-between">
               <div>
@@ -923,7 +923,7 @@ export const EcoProfilePage: React.FC = () => {
         >
           <div
             onClick={e => e.stopPropagation()}
-            className="w-full max-w-md rounded-3xl eco-glass-panel p-5 sm:p-6 space-y-5 my-6 text-white"
+            className="w-full max-w-md rounded-3xl eco-glass-modal p-5 sm:p-6 space-y-5 my-6 text-white"
           >
             <div className="flex items-center justify-between">
               <div>
@@ -1001,7 +1001,7 @@ export const EcoProfilePage: React.FC = () => {
                 aria-checked={allowStudentMessages}
                 onClick={handleToggleStudentMessages}
                 className={`relative w-11 h-6 rounded-full transition-colors shrink-0 cursor-pointer ${
-                  allowStudentMessages ? 'bg-[#00F5A0]' : 'bg-[#03160E] border border-emerald-400/25'
+                  allowStudentMessages ? 'bg-[#00F5A0]' : 'eco-well'
                 }`}
               >
                 <span
@@ -1076,7 +1076,7 @@ export const EcoProfilePage: React.FC = () => {
         >
           <div
             onClick={e => e.stopPropagation()}
-            className="w-full max-w-md rounded-3xl eco-glass-panel p-5 sm:p-6 space-y-4 my-6 text-white"
+            className="w-full max-w-md rounded-3xl eco-glass-modal p-5 sm:p-6 space-y-4 my-6 text-white"
           >
             <div className="flex items-center justify-between">
               <div>
@@ -1218,7 +1218,7 @@ export const EcoProfilePage: React.FC = () => {
         >
           <div
             onClick={e => e.stopPropagation()}
-            className="w-full max-w-md max-h-[90vh] overflow-y-auto rounded-3xl eco-glass-panel p-5 sm:p-6 space-y-5 my-4 text-white"
+            className="w-full max-w-md max-h-[90vh] overflow-y-auto rounded-3xl eco-glass-modal p-5 sm:p-6 space-y-5 my-4 text-white"
           >
             <div className="flex items-center justify-between">
               <div>
@@ -1370,7 +1370,7 @@ export const EcoProfilePage: React.FC = () => {
                 aria-checked={hapticsEnabled}
                 onClick={handleToggleHaptics}
                 className={`relative w-11 h-6 rounded-full transition-colors shrink-0 cursor-pointer ${
-                  hapticsEnabled ? 'bg-[#00F5A0]' : 'bg-[#03160E] border border-emerald-400/25'
+                  hapticsEnabled ? 'bg-[#00F5A0]' : 'eco-well'
                 }`}
               >
                 <span
@@ -1392,7 +1392,7 @@ export const EcoProfilePage: React.FC = () => {
         >
           <div
             onClick={e => e.stopPropagation()}
-            className="w-full max-w-sm rounded-3xl eco-glass-panel p-5 sm:p-6 space-y-4 text-white"
+            className="w-full max-w-sm rounded-3xl eco-glass-modal p-5 sm:p-6 space-y-4 text-white"
           >
             <div className="flex items-center justify-between">
               <h2 className="text-lg font-bold text-white">Tilni tanlash</h2>
@@ -1443,7 +1443,7 @@ export const EcoProfilePage: React.FC = () => {
         >
           <div
             onClick={e => e.stopPropagation()}
-            className="w-full max-w-md rounded-3xl eco-glass-panel p-5 sm:p-6 space-y-4 my-6 text-white"
+            className="w-full max-w-md rounded-3xl eco-glass-modal p-5 sm:p-6 space-y-4 my-6 text-white"
           >
             <div className="flex items-center justify-between">
               <div>
@@ -1503,7 +1503,7 @@ export const EcoProfilePage: React.FC = () => {
         >
           <div
             onClick={e => e.stopPropagation()}
-            className="w-full max-w-sm rounded-3xl eco-glass-panel border-rose-500/35 p-5 sm:p-6 space-y-4 text-center text-white"
+            className="w-full max-w-sm rounded-3xl eco-glass-modal border-rose-500/35 p-5 sm:p-6 space-y-4 text-center text-white"
           >
             <div className="w-12 h-12 rounded-2xl bg-rose-500/15 border border-rose-400/30 text-rose-400 flex items-center justify-center mx-auto">
               <LogOut className="w-6 h-6" />

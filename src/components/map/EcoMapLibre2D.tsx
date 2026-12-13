@@ -555,7 +555,7 @@ export const EcoMapLibre2D: React.FC<EcoMapLibre2DProps> = ({
           const btn = document.createElement('button');
           btn.type = 'button';
           btn.className =
-            'group flex items-center gap-1.5 pl-1 pr-2 py-0.5 rounded-full bg-white/95 dark:bg-slate-900/95 border border-indigo-500/60 shadow-md hover:scale-105 transition-transform cursor-pointer';
+            'group flex items-center gap-1.5 pl-1 pr-2 py-0.5 rounded-full bg-[#042417]/88 backdrop-blur-md border border-[#00F5A0]/50 shadow-lg hover:scale-105 transition-transform cursor-pointer';
           btn.title = schoolObj.name;
           btn.onclick = (ev) => {
             ev.stopPropagation();
@@ -573,14 +573,14 @@ export const EcoMapLibre2D: React.FC<EcoMapLibre2DProps> = ({
           img.src = thumb;
           img.alt = shortTitle;
           img.referrerPolicy = 'no-referrer';
-          img.className = 'w-5 h-5 rounded-full object-cover shrink-0 bg-indigo-100';
+          img.className = 'w-5 h-5 rounded-full object-cover shrink-0 bg-emerald-950';
           img.onerror = () => {
             img.src = '/assets/schools/tashkent_campus.jpg';
           };
 
           const span = document.createElement('span');
           span.className =
-            'text-[11px] font-bold text-slate-900 dark:text-white whitespace-nowrap max-w-[110px] truncate';
+            'text-[11px] font-bold text-white whitespace-nowrap max-w-[110px] truncate';
           span.textContent = shortTitle;
 
           btn.appendChild(img);
@@ -849,12 +849,12 @@ export const EcoMapLibre2D: React.FC<EcoMapLibre2DProps> = ({
 
   if (webglError) {
     return (
-      <div className="w-full h-full flex items-center justify-center p-6 bg-slate-100 dark:bg-slate-900 text-center">
-        <div className="max-w-md space-y-2">
-          <p className="text-sm font-bold text-slate-900 dark:text-white">
+      <div className="w-full h-full flex items-center justify-center p-6 bg-[#031910] text-center">
+        <div className="max-w-md space-y-2 eco-glass-card p-6 rounded-2xl">
+          <p className="text-sm font-bold text-white">
             2D Vektor Xarita yuklanmadi
           </p>
-          <p className="text-xs text-slate-600 dark:text-slate-400">{webglError}</p>
+          <p className="text-xs text-emerald-100/75">{webglError}</p>
         </div>
       </div>
     );
@@ -863,7 +863,7 @@ export const EcoMapLibre2D: React.FC<EcoMapLibre2DProps> = ({
   return (
     <div
       ref={containerRef}
-      className={`w-full h-full bg-slate-200 dark:bg-slate-950 relative select-none ${
+      className={`w-full h-full bg-[#031910] relative select-none ${
         baseStyle === 'dark'
           ? '[&_.maplibregl-canvas]:[filter:invert(1)_hue-rotate(180deg)_brightness(0.9)_contrast(0.9)]'
           : ''

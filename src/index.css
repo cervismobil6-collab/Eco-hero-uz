@@ -61,103 +61,122 @@
 }
 
 .eco-glass {
-  background: linear-gradient(155deg, rgba(4, 26, 17, 0.90) 0%, rgba(2, 14, 9, 0.95) 100%);
-  backdrop-filter: blur(16px);
-  -webkit-backdrop-filter: blur(16px);
-  border: 1px solid rgba(52, 211, 153, 0.28);
+  background: linear-gradient(155deg, rgba(6, 36, 24, 0.46) 0%, rgba(3, 19, 12, 0.58) 100%);
+  backdrop-filter: blur(16px) saturate(142%);
+  -webkit-backdrop-filter: blur(16px) saturate(142%);
+  border: 1px solid rgba(110, 231, 183, 0.22);
   box-shadow:
-    0 12px 32px -12px rgba(0, 0, 0, 0.58),
-    inset 0 1px 0 rgba(167, 243, 208, 0.12);
+    0 10px 28px -12px rgba(0, 0, 0, 0.52),
+    inset 0 1px 0 rgba(236, 253, 245, 0.16);
 }
 
 .dark .eco-glass {
-  background: linear-gradient(155deg, rgba(4, 26, 17, 0.92) 0%, rgba(2, 14, 9, 0.96) 100%);
-  border: 1px solid rgba(52, 211, 153, 0.30);
+  background: linear-gradient(155deg, rgba(5, 32, 21, 0.48) 0%, rgba(2, 16, 11, 0.62) 100%);
+  border: 1px solid rgba(110, 231, 183, 0.24);
 }
 
 .eco-surface {
-  background: linear-gradient(160deg, rgba(4, 24, 16, 0.92) 0%, rgba(2, 13, 9, 0.96) 100%);
-  border: 1px solid rgba(52, 211, 153, 0.26);
-  box-shadow: 0 8px 24px -10px rgba(0, 0, 0, 0.45);
+  background: linear-gradient(160deg, rgba(6, 34, 22, 0.48) 0%, rgba(3, 18, 12, 0.62) 100%);
+  backdrop-filter: blur(14px) saturate(138%);
+  -webkit-backdrop-filter: blur(14px) saturate(138%);
+  border: 1px solid rgba(110, 231, 183, 0.20);
+  box-shadow:
+    0 10px 24px -10px rgba(0, 0, 0, 0.48),
+    inset 0 1px 0 rgba(236, 253, 245, 0.14);
 }
 
 .dark .eco-surface {
-  background: linear-gradient(160deg, rgba(4, 24, 16, 0.94) 0%, rgba(2, 13, 9, 0.97) 100%);
-  border: 1px solid rgba(52, 211, 153, 0.28);
-  box-shadow: 0 8px 24px -10px rgba(0, 0, 0, 0.52);
+  background: linear-gradient(160deg, rgba(5, 30, 20, 0.52) 0%, rgba(2, 15, 10, 0.66) 100%);
+  border: 1px solid rgba(110, 231, 183, 0.22);
+  box-shadow:
+    0 10px 24px -10px rgba(0, 0, 0, 0.52),
+    inset 0 1px 0 rgba(236, 253, 245, 0.14);
 }
 
-/* Unified Futuristic Green World Dark Emerald Glassmorphism Tokens */
+/* Unified Dark Emerald Glassmorphism Tokens (clearer glass, toned-down glow) */
 .eco-glass-card {
-  background: linear-gradient(155deg, rgba(4, 28, 19, 0.88) 0%, rgba(2, 16, 11, 0.94) 100%);
-  backdrop-filter: blur(16px);
-  -webkit-backdrop-filter: blur(16px);
-  border: 1px solid rgba(52, 211, 153, 0.30);
+  background: linear-gradient(155deg, rgba(5, 34, 22, 0.42) 0%, rgba(2, 18, 12, 0.56) 100%);
+  backdrop-filter: blur(14px) saturate(140%);
+  -webkit-backdrop-filter: blur(14px) saturate(140%);
+  border: 1px solid rgba(110, 231, 183, 0.22);
   box-shadow:
-    0 16px 38px -14px rgba(0, 0, 0, 0.65),
-    inset 0 1px 0 rgba(167, 243, 208, 0.14);
+    0 12px 30px -14px rgba(0, 0, 0, 0.52),
+    inset 0 1px 0 rgba(236, 253, 245, 0.16);
 }
 
 .eco-glass-panel {
-  background: linear-gradient(160deg, rgba(3, 22, 15, 0.94) 0%, rgba(2, 13, 9, 0.97) 100%);
-  backdrop-filter: blur(20px);
-  -webkit-backdrop-filter: blur(20px);
-  border: 1px solid rgba(0, 245, 160, 0.34);
+  background: linear-gradient(160deg, rgba(4, 30, 19, 0.52) 0%, rgba(2, 16, 10, 0.64) 100%);
+  backdrop-filter: blur(18px) saturate(146%);
+  -webkit-backdrop-filter: blur(18px) saturate(146%);
+  border: 1px solid rgba(110, 231, 183, 0.25);
   box-shadow:
-    0 22px 52px -14px rgba(0, 0, 0, 0.72),
-    0 0 28px -14px rgba(0, 245, 160, 0.24),
-    inset 0 1px 0 rgba(167, 243, 208, 0.16);
+    0 16px 38px -14px rgba(0, 0, 0, 0.58),
+    0 0 16px -12px rgba(16, 185, 129, 0.16),
+    inset 0 1px 0 rgba(236, 253, 245, 0.18);
 }
 
 .eco-glass-vivid {
-  background: linear-gradient(145deg, rgba(6, 38, 25, 0.90) 0%, rgba(3, 19, 13, 0.95) 100%);
-  backdrop-filter: blur(16px);
-  -webkit-backdrop-filter: blur(16px);
-  border: 1px solid rgba(0, 245, 160, 0.38);
+  background: linear-gradient(145deg, rgba(7, 46, 30, 0.48) 0%, rgba(3, 22, 15, 0.62) 100%);
+  backdrop-filter: blur(16px) saturate(146%);
+  -webkit-backdrop-filter: blur(16px) saturate(146%);
+  border: 1px solid rgba(52, 211, 153, 0.28);
   box-shadow:
-    0 16px 40px -12px rgba(0, 0, 0, 0.65),
-    0 0 26px -14px rgba(0, 245, 160, 0.30),
-    inset 0 1px 0 rgba(0, 245, 160, 0.20);
+    0 14px 34px -12px rgba(0, 0, 0, 0.54),
+    0 0 16px -12px rgba(0, 245, 160, 0.18),
+    inset 0 1px 0 rgba(167, 243, 208, 0.20);
 }
 
 .eco-glass-subtle {
-  background: rgba(4, 24, 16, 0.84);
-  backdrop-filter: blur(12px);
-  -webkit-backdrop-filter: blur(12px);
-  border: 1px solid rgba(52, 211, 153, 0.26);
-  box-shadow: inset 0 1px 0 rgba(167, 243, 208, 0.08);
+  background: linear-gradient(155deg, rgba(6, 36, 24, 0.36) 0%, rgba(3, 20, 13, 0.48) 100%);
+  backdrop-filter: blur(10px) saturate(134%);
+  -webkit-backdrop-filter: blur(10px) saturate(134%);
+  border: 1px solid rgba(110, 231, 183, 0.20);
+  box-shadow:
+    0 8px 20px -12px rgba(0, 0, 0, 0.40),
+    inset 0 1px 0 rgba(236, 253, 245, 0.12);
+}
+
+.eco-glass-modal {
+  background: linear-gradient(160deg, rgba(4, 26, 18, 0.80) 0%, rgba(2, 14, 10, 0.88) 100%);
+  backdrop-filter: blur(22px) saturate(148%);
+  -webkit-backdrop-filter: blur(22px) saturate(148%);
+  border: 1px solid rgba(110, 231, 183, 0.28);
+  box-shadow:
+    0 22px 54px -14px rgba(0, 0, 0, 0.72),
+    inset 0 1px 0 rgba(236, 253, 245, 0.18);
 }
 
 .eco-well {
-  background: linear-gradient(160deg, rgba(2, 13, 9, 0.86) 0%, rgba(4, 24, 16, 0.72) 100%);
-  border: 1px solid rgba(52, 211, 153, 0.22);
+  background: linear-gradient(160deg, rgba(2, 16, 11, 0.44) 0%, rgba(4, 26, 17, 0.32) 100%);
+  border: 1px solid rgba(110, 231, 183, 0.18);
   box-shadow:
-    inset 0 2px 6px rgba(0, 0, 0, 0.45),
-    inset 0 1px 0 rgba(167, 243, 208, 0.06);
+    inset 0 2px 5px rgba(0, 0, 0, 0.28),
+    inset 0 1px 0 rgba(236, 253, 245, 0.07);
 }
 
 .eco-photo-frame {
   position: relative;
-  border: 1px solid rgba(52, 211, 153, 0.34);
+  border: 1px solid rgba(110, 231, 183, 0.26);
   box-shadow:
-    0 10px 26px -10px rgba(0, 0, 0, 0.72),
-    0 0 18px -8px rgba(0, 245, 160, 0.25),
-    inset 0 1px 0 rgba(255, 255, 255, 0.14);
+    0 10px 24px -10px rgba(0, 0, 0, 0.56),
+    inset 0 1px 0 rgba(255, 255, 255, 0.15);
 }
 
 .eco-obsidian-card {
-  background: linear-gradient(155deg, rgba(3, 20, 14, 0.94) 0%, rgba(1, 10, 7, 0.97) 100%);
-  backdrop-filter: blur(18px);
-  -webkit-backdrop-filter: blur(18px);
-  border: 1px solid rgba(52, 211, 153, 0.28);
+  background: linear-gradient(155deg, rgba(4, 28, 19, 0.54) 0%, rgba(2, 15, 10, 0.68) 100%);
+  backdrop-filter: blur(16px) saturate(142%);
+  -webkit-backdrop-filter: blur(16px) saturate(142%);
+  border: 1px solid rgba(110, 231, 183, 0.24);
   box-shadow:
-    0 18px 42px -14px rgba(0, 0, 0, 0.7),
-    inset 0 1px 0 rgba(167, 243, 208, 0.10);
+    0 14px 36px -14px rgba(0, 0, 0, 0.56),
+    inset 0 1px 0 rgba(236, 253, 245, 0.14);
 }
 
 .eco-glass-input {
-  background: rgba(2, 16, 11, 0.90);
-  border: 1px solid rgba(52, 211, 153, 0.32);
+  background: rgba(2, 20, 14, 0.52);
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+  border: 1px solid rgba(110, 231, 183, 0.26);
   color: #ffffff;
 }
 
@@ -166,32 +185,32 @@
 }
 
 .eco-glass-input:focus {
-  border-color: rgba(0, 245, 160, 0.75);
-  box-shadow: 0 0 0 3px rgba(0, 245, 160, 0.14);
+  border-color: rgba(52, 211, 153, 0.72);
+  box-shadow: 0 0 0 2px rgba(16, 185, 129, 0.18);
   outline: none;
 }
 
 .eco-divider {
-  border-color: rgba(52, 211, 153, 0.22);
+  border-color: rgba(110, 231, 183, 0.18);
 }
 
 .eco-text-muted {
-  color: rgba(209, 250, 229, 0.78);
+  color: rgba(226, 252, 236, 0.85);
 }
 
 .eco-btn-neon {
   position: relative;
   overflow: hidden;
-  background: linear-gradient(135deg, #00F5A0 0%, #22C55E 100%);
+  background: linear-gradient(135deg, #10f09f 0%, #16a34a 100%);
   color: #03150D;
   font-weight: 800;
-  box-shadow: 0 6px 22px -6px rgba(0, 245, 160, 0.52);
+  box-shadow: 0 4px 14px -5px rgba(16, 185, 129, 0.42);
   transition: transform 0.16s ease, filter 0.16s ease, box-shadow 0.16s ease;
 }
 
 .eco-btn-neon:hover {
-  filter: brightness(1.07);
-  box-shadow: 0 10px 28px -6px rgba(0, 245, 160, 0.66);
+  filter: brightness(1.06);
+  box-shadow: 0 6px 18px -5px rgba(16, 185, 129, 0.54);
 }
 
 .eco-btn-neon:active {

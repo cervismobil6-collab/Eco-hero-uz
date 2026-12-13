@@ -677,7 +677,7 @@ export const TelegramBotCatalogHub: React.FC<TelegramBotCatalogHubProps> = ({
         />
 
         {/* Progress Bar */}
-        <div className="w-full h-2.5 rounded-full bg-[#03150D] overflow-hidden border border-emerald-500/20">
+        <div className="w-full h-2.5 rounded-full eco-well overflow-hidden">
           <div
             className="h-full bg-gradient-to-r from-[#00F5A0] to-[#10B981] transition-all duration-300"
             style={{ width: `${Math.round((connectedCount / TOP_30_BOT_CATALOGS.length) * 100)}%` }}

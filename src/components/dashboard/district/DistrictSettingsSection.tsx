@@ -255,7 +255,7 @@ export const DistrictSettingsSection: React.FC<DistrictSettingsSectionProps> = (
         ) : (
           <div className="overflow-x-auto max-h-80 overflow-y-auto">
             <table className="w-full text-left text-emerald-100/85">
-              <thead className="sticky top-0 bg-[#041B12]/95 backdrop-blur-md text-[10px] font-black uppercase text-emerald-100/75 border-b border-emerald-500/20">
+              <thead className="sticky top-0 bg-[#042417]/88 backdrop-blur-xl text-[10px] font-black uppercase text-emerald-100/75 border-b border-emerald-500/20">
                 <tr>
                   <th className="px-3 py-2.5">Vaqt</th>
                   <th className="px-3 py-2.5">Ijrochi</th>

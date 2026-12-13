@@ -716,7 +716,7 @@ export const SchoolCaptainDashboardView: React.FC = () => {
             {/* Desktop Table */}
             <div className="hidden md:block overflow-x-auto rounded-2xl border border-emerald-500/20">
               <table className="w-full text-left text-xs">
-                <thead className="sticky top-0 z-10 bg-[#041B12]/95 backdrop-blur-md text-emerald-100/75 border-b border-emerald-500/20">
+                <thead className="sticky top-0 z-10 bg-[#042417]/88 backdrop-blur-xl text-emerald-100/75 border-b border-emerald-500/20">
                   <tr>
                     <th className="py-2.5 pl-3 pr-3">O‘rin</th>
                     <th className="py-2.5 px-3">Maktab</th>
@@ -1566,7 +1566,7 @@ export const SchoolCaptainDashboardView: React.FC = () => {
               {/* Desktop Table */}
               <div className="hidden md:block overflow-x-auto max-h-[360px] overflow-y-auto">
                 <table className="w-full text-left text-xs">
-                  <thead className="border-b border-emerald-500/20 text-emerald-100/75 sticky top-0 bg-[#041B12]/95 backdrop-blur-md">
+                  <thead className="border-b border-emerald-500/20 text-emerald-100/75 sticky top-0 bg-[#042417]/88 backdrop-blur-xl">
                     <tr>
                       <th className="py-2 pr-3">O‘quvchi</th>
                       <th className="py-2 px-3">Telegram / Aloqa</th>

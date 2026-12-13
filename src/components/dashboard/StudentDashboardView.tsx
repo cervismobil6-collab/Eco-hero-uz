@@ -419,7 +419,7 @@ export const StudentDashboardView: React.FC<{ hideHeroCard?: boolean }> = ({ hid
               onClick={() => avatarInputRef.current?.click()}
               disabled={uploadingAvatar}
               title="Profil rasmini almashtirish"
-              className="absolute -bottom-0.5 -right-0.5 w-8 h-8 rounded-full bg-[#041B12]/95 border border-emerald-400/50 text-[#00F5A0] flex items-center justify-center shadow-lg hover:bg-emerald-700/60 transition-colors cursor-pointer"
+              className="absolute -bottom-0.5 -right-0.5 w-8 h-8 rounded-full eco-glass-vivid border-[#00F5A0]/50 text-[#00F5A0] flex items-center justify-center shadow-lg hover:border-[#00F5A0] transition-colors cursor-pointer"
             >
               {uploadingAvatar ? (
                 <Loader2 className="w-3.5 h-3.5 animate-spin text-emerald-300" />
@@ -461,7 +461,7 @@ export const StudentDashboardView: React.FC<{ hideHeroCard?: boolean }> = ({ hid
               </span>
             </div>
 
-            <div className="w-full h-2.5 rounded-full bg-[#03150c]/90 border border-emerald-500/25 overflow-hidden">
+            <div className="w-full h-2.5 rounded-full eco-well overflow-hidden">
               <div
                 className="relative overflow-hidden eco-progress-sheen h-full rounded-full bg-gradient-to-r from-[#00F5A0] via-emerald-400 to-green-300 shadow-[0_0_12px_rgba(52,211,153,0.7)] transition-all duration-500"
                 style={{ width: `${levelInfo.progressPct}%` }}

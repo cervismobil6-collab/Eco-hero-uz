@@ -46,7 +46,6 @@ import { NationalPatternBg } from '../components/common/NationalPatternBg';
 import {
   AnimatedMetricNumber,
   Eco3DSurface,
-  EcoMetaLine,
 } from '../components/common/Eco3DPrimitives';
 import { ECO_PHOTOS } from '../utils/ecoPhotos';
 import { EcoMission, HomePost, HomePostCategory } from '../types/eco';
@@ -58,8 +57,8 @@ import ecoCoinVaultImg from '../assets/images/wallet_ecocoin_vault_1795687842608
 import missionPlantingImg from '../assets/images/mission_photo_planting_1795603120304.webp';
 import ecoKnowledgeDeskPhoto from '../assets/images/eco_knowledge_desk_photo_1795843393217.webp';
 
-const EcoHero3DBiosphere = lazy(() =>
-  import('../components/common/EcoHero3DBiosphere').then(m => ({ default: m.EcoHero3DBiosphere }))
+const EcoRealisticEarth3D = lazy(() =>
+  import('../components/common/EcoRealisticEarth3D').then(m => ({ default: m.EcoRealisticEarth3D }))
 );
 
 const UZ_MONTHS = [
@@ -816,33 +815,29 @@ export const HomePage: React.FC = () => {
       initial="hidden"
       animate="visible"
       variants={containerVariants}
-      className="relative w-full max-w-full overflow-x-clip pb-4 sm:pb-6 pt-2 sm:pt-3 space-y-5"
+      className="relative w-full max-w-full overflow-x-clip pb-4 pt-1.5 sm:pt-2.5 space-y-3.5"
     >
-      {/* 3D FUTURISTIC BIOSPHERE HERO COMMAND PANEL */}
+      {/* HERO COMMAND PANEL + REALISTIC INTERACTIVE 3D EARTH */}
       <motion.section
         variants={itemVariants}
         className="max-w-6xl mx-auto px-3 sm:px-6 lg:px-8"
       >
         <Eco3DSurface
           variant="vivid"
-          className="relative overflow-hidden rounded-[28px] p-4 sm:p-6 lg:p-7"
+          className="relative overflow-hidden rounded-2xl p-3 sm:p-4 lg:p-5"
         >
           <NationalPatternBg
             className="absolute inset-0"
             pattern={siteSettings.theme?.nationalPattern || 'atlas'}
-            opacity={0.04}
-          />
-          <div
-            aria-hidden="true"
-            className="pointer-events-none absolute -top-24 -right-16 w-72 h-72 rounded-full bg-radial from-[#00F5A0]/16 via-emerald-500/5 to-transparent blur-2xl"
+            opacity={0.03}
           />
 
-          <div className="relative z-10 grid grid-cols-1 lg:grid-cols-12 items-center gap-5 lg:gap-7">
-            {/* Left Identity, Zero-Pill Telemetry Strip & Primary Actions */}
-            <div className="lg:col-span-7 min-w-0 space-y-4">
-              <div className="space-y-1.5">
-                <div className="flex flex-wrap items-center gap-x-2.5 gap-y-1 text-[11px] font-bold uppercase tracking-[0.16em] text-[#00F5A0]">
-                  <span className="inline-flex items-center gap-1.5">
+          <div className="relative z-10 grid grid-cols-1 lg:grid-cols-12 items-center gap-3.5 lg:gap-5">
+            {/* Left Identity, Compact Telemetry Well & Primary Actions */}
+            <div className="lg:col-span-6 min-w-0 space-y-3">
+              <div className="space-y-1">
+                <div className="flex flex-wrap items-center gap-x-2 gap-y-0.5 text-[10.5px] font-bold uppercase tracking-[0.14em] text-[#00F5A0]">
+                  <span className="inline-flex items-center gap-1">
                     <Sprout className="w-3.5 h-3.5 shrink-0" />
                     {siteSettings.brand?.tagline?.[language] || t('brand.slogan')}
                   </span>
@@ -850,34 +845,34 @@ export const HomePage: React.FC = () => {
                   <span className="text-emerald-100/80 font-mono">LVL {userLevel}</span>
                 </div>
 
-                <h1 className="font-display text-2xl sm:text-3xl lg:text-[34px] font-extrabold text-white tracking-tight leading-[1.12] drop-shadow-[0_3px_14px_rgba(0,0,0,0.55)]">
+                <h1 className="font-display text-xl sm:text-2xl lg:text-[28px] font-extrabold text-white tracking-tight leading-[1.15]">
                   {nationalGreeting.greeting}
                   {firstName ? `, ${firstName}` : ''}!
                 </h1>
-                <p className="text-xs sm:text-sm text-emerald-100/80 leading-relaxed max-w-xl">
+                <p className="text-[11.5px] sm:text-xs text-emerald-100/80 leading-snug max-w-xl">
                   {t('home.heroMotto1')} · {t('home.heroMotto2')}
                 </p>
               </div>
 
-              {/* Clean Recessed 3D Telemetry Well */}
-              <div className="eco-well rounded-2xl p-3 sm:p-3.5 grid grid-cols-3 gap-2 sm:gap-3">
+              {/* Compact Recessed Telemetry Well */}
+              <div className="eco-well rounded-xl p-2 sm:p-2.5 grid grid-cols-3 gap-1.5 sm:gap-2.5">
                 <button
                   type="button"
                   onClick={() => {
                     triggerHaptic('light');
                     setActiveTab('coins');
                   }}
-                  className="text-left group cursor-pointer rounded-xl px-2 py-1 hover:bg-emerald-400/8 transition-colors"
+                  className="text-left group cursor-pointer rounded-lg px-2 py-1 hover:bg-emerald-400/8 transition-colors"
                 >
-                  <div className="flex items-center gap-1.5 text-[10.5px] font-semibold text-emerald-100/70">
+                  <div className="flex items-center gap-1 text-[10px] font-semibold text-emerald-100/70">
                     <img
                       src={ecoCoinBadgeImg}
                       alt=""
-                      className="w-4 h-4 rounded-full object-cover shrink-0 border border-amber-300/50"
+                      className="w-3.5 h-3.5 rounded-full object-cover shrink-0 border border-amber-300/40"
                     />
                     <span>EcoCoin</span>
                   </div>
-                  <div className="text-base sm:text-lg font-black text-amber-300 mt-0.5">
+                  <div className="text-sm sm:text-base font-black text-amber-300 mt-0.5">
                     <AnimatedMetricNumber value={Number(user.ecoCoins || 0)} />
                   </div>
                 </button>
@@ -888,13 +883,13 @@ export const HomePage: React.FC = () => {
                     triggerHaptic('light');
                     setActiveTab('admin');
                   }}
-                  className="text-left group cursor-pointer rounded-xl px-2 py-1 border-l border-emerald-400/15 hover:bg-emerald-400/8 transition-colors"
+                  className="text-left group cursor-pointer rounded-lg px-2 py-1 border-l border-emerald-400/15 hover:bg-emerald-400/8 transition-colors"
                 >
-                  <div className="flex items-center gap-1 text-[10.5px] font-semibold text-emerald-100/70">
+                  <div className="flex items-center gap-1 text-[10px] font-semibold text-emerald-100/70">
                     <Zap className="w-3.5 h-3.5 text-[#00F5A0] shrink-0" />
                     <span>Tajriba</span>
                   </div>
-                  <div className="text-base sm:text-lg font-black text-[#00F5A0] mt-0.5">
+                  <div className="text-sm sm:text-base font-black text-[#00F5A0] mt-0.5">
                     <AnimatedMetricNumber value={userXp} suffix=" XP" />
                   </div>
                 </button>
@@ -905,27 +900,27 @@ export const HomePage: React.FC = () => {
                     triggerHaptic('light');
                     setActiveTab('missions');
                   }}
-                  className="text-left group cursor-pointer rounded-xl px-2 py-1 border-l border-emerald-400/15 hover:bg-emerald-400/8 transition-colors"
+                  className="text-left group cursor-pointer rounded-lg px-2 py-1 border-l border-emerald-400/15 hover:bg-emerald-400/8 transition-colors"
                 >
-                  <div className="flex items-center gap-1 text-[10.5px] font-semibold text-emerald-100/70">
+                  <div className="flex items-center gap-1 text-[10px] font-semibold text-emerald-100/70">
                     <Flame className="w-3.5 h-3.5 text-orange-400 shrink-0" />
                     <span>Streak</span>
                   </div>
-                  <div className="text-base sm:text-lg font-black text-white mt-0.5">
+                  <div className="text-sm sm:text-base font-black text-white mt-0.5">
                     <AnimatedMetricNumber value={Math.max(1, currentStreak)} suffix=" kun" />
                   </div>
                 </button>
               </div>
 
-              {/* Tactile Action Bar */}
-              <div className="flex flex-wrap items-center gap-2.5">
+              {/* Compact Action Bar */}
+              <div className="flex flex-wrap items-center gap-2">
                 <button
                   type="button"
                   onClick={() => {
                     triggerHaptic('medium');
                     setActiveTab('missions');
                   }}
-                  className="min-h-[42px] px-4 py-2 rounded-xl eco-btn-neon text-xs sm:text-[13px] inline-flex items-center gap-2 cursor-pointer"
+                  className="min-h-[40px] px-3.5 py-2 rounded-xl eco-btn-neon text-xs inline-flex items-center gap-1.5 cursor-pointer"
                 >
                   <Target className="w-4 h-4" />
                   <span>Missiyalarni boshlash</span>
@@ -937,7 +932,7 @@ export const HomePage: React.FC = () => {
                     triggerHaptic('light');
                     setActiveTab('map');
                   }}
-                  className="min-h-[42px] px-4 py-2 rounded-xl eco-glass-subtle hover:border-[#00F5A0]/55 text-xs sm:text-[13px] font-bold text-white inline-flex items-center gap-2 cursor-pointer transition-colors"
+                  className="min-h-[40px] px-3.5 py-2 rounded-xl eco-glass-subtle hover:border-[#00F5A0]/50 text-xs font-bold text-white inline-flex items-center gap-1.5 cursor-pointer transition-colors"
                 >
                   <Globe className="w-4 h-4 text-[#00F5A0]" />
                   <span>Ekologik xarita</span>
@@ -945,34 +940,17 @@ export const HomePage: React.FC = () => {
               </div>
             </div>
 
-            {/* Right Interactive 3D Three.js Earth Globe Stage */}
-            <div className="lg:col-span-5 flex flex-col items-center justify-center w-full pt-1 pb-1 lg:py-0">
-              <div className="relative mx-auto w-full max-w-[285px] sm:max-w-[330px] lg:max-w-[355px] aspect-square flex items-center justify-center">
-                <div
-                  aria-hidden="true"
-                  className="pointer-events-none absolute inset-6 rounded-full bg-radial from-[#00F5A0]/18 via-emerald-500/5 to-transparent blur-2xl"
-                />
-                <Suspense
-                  fallback={
-                    <div
-                      aria-hidden="true"
-                      className="w-[78%] h-[78%] rounded-full bg-gradient-to-br from-[#0B3B2B] via-[#06261C] to-[#03140E] border border-emerald-400/20 flex items-center justify-center shadow-inner"
-                    >
-                      <Globe className="w-12 h-12 text-emerald-400/45 animate-pulse" />
-                    </div>
-                  }
-                >
-                  <EcoHero3DBiosphere className="w-full h-full" />
-                </Suspense>
-              </div>
-              <EcoMetaLine
-                items={[
-                  'Andijon',
-                  user.region || "O'zbekiston",
-                  user.schoolName || 'EcoHero Tarmog‘i',
-                ]}
-                className="justify-center mt-1 text-[11px]"
-              />
+            {/* Right Realistic Interactive Cesium 3D Earth Stage */}
+            <div className="lg:col-span-6 w-full min-w-0">
+              <Suspense
+                fallback={
+                  <div className="w-full h-[270px] sm:h-[320px] lg:h-[340px] rounded-2xl bg-[#020806] border border-emerald-300/20 flex items-center justify-center">
+                    <Globe className="w-10 h-10 text-emerald-400/50 animate-pulse" />
+                  </div>
+                }
+              >
+                <EcoRealisticEarth3D className="w-full" />
+              </Suspense>
             </div>
           </div>
         </Eco3DSurface>
@@ -999,34 +977,34 @@ export const HomePage: React.FC = () => {
               setActiveTab('monitoring');
             }
           }}
-          className="w-full rounded-[22px] hover:border-[#00F5A0]/60 p-3.5 sm:p-4 flex items-center justify-between gap-3.5 text-left transition-all cursor-pointer group"
+          className="w-full rounded-2xl hover:border-[#00F5A0]/55 p-2.5 sm:p-3.5 flex items-center justify-between gap-3 text-left transition-all cursor-pointer group"
         >
-          <div className="flex items-center gap-3.5 min-w-0">
-            <div className="relative w-14 h-14 sm:w-16 sm:h-16 rounded-2xl overflow-hidden border border-[#00F5A0]/35 shrink-0 eco-photo-frame">
+          <div className="flex items-center gap-3 min-w-0">
+            <div className="relative w-12 h-12 sm:w-14 sm:h-14 rounded-xl overflow-hidden border border-[#00F5A0]/30 eco-photo-frame shrink-0">
               <img
                 src={ECO_PHOTOS.riverSensor}
                 alt="Eco Monitoring Stansiyasi"
                 className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300"
               />
               <div className="pointer-events-none absolute inset-0 bg-gradient-to-t from-[#03150D]/70 via-transparent to-transparent" />
-              <Activity className="w-4 h-4 text-[#00F5A0] absolute bottom-1.5 right-1.5 drop-shadow" />
+              <Activity className="w-3.5 h-3.5 text-[#00F5A0] absolute bottom-1 right-1" />
             </div>
             <div className="min-w-0 space-y-0.5">
               <div className="flex items-center gap-2">
-                <span className="font-display text-sm sm:text-base font-extrabold text-white truncate">
+                <span className="font-display text-sm sm:text-[15px] font-extrabold text-white truncate">
                   ECO MONITORING
                 </span>
-                <span className="text-[10.5px] font-bold uppercase tracking-wider text-[#00F5A0] whitespace-nowrap">
-                  Ob-havo · Havo sifati
+                <span className="text-[10px] font-bold uppercase tracking-wider text-[#00F5A0] whitespace-nowrap">
+                  Ob-havo · AQI
                 </span>
               </div>
-              <p className="text-xs text-emerald-100/80 line-clamp-1">
-                Hududingiz ob-havosi, PM2.5 / AQI indeksi, sun’iy intellekt tahlili va hududlar solishtirmasi
+              <p className="text-[11px] sm:text-xs text-emerald-100/80 line-clamp-1">
+                Hududingiz ob-havosi, PM2.5 / AQI indeksi, AI tahlil va hududlar solishtirmasi
               </p>
             </div>
           </div>
 
-          <span className="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl eco-btn-neon text-xs shrink-0 whitespace-nowrap group-hover:translate-x-0.5 transition-transform">
+          <span className="inline-flex items-center gap-1 px-3 py-1.5 rounded-xl eco-btn-neon text-xs shrink-0 whitespace-nowrap">
             <span>Ochish</span>
             <ArrowRight className="w-3.5 h-3.5" />
           </span>
@@ -1132,11 +1110,11 @@ export const HomePage: React.FC = () => {
                       key={isTailClone ? `${post.id}__tail_slide` : post.id}
                       data-news-card
                       onClick={() => handleOpenPostReader(post)}
-                      className="w-[78vw] max-w-[335px] sm:w-[330px] lg:w-[calc((100%-2rem)/3)] shrink-0 snap-start rounded-[22px] overflow-hidden eco-glass-vivid eco-pressable hover:border-[#00F5A0]/60 flex flex-col justify-between cursor-pointer"
+                      className="w-[74vw] max-w-[310px] sm:w-[305px] lg:w-[calc((100%-2rem)/3)] shrink-0 snap-start rounded-2xl overflow-hidden eco-glass-vivid eco-pressable hover:border-[#00F5A0]/55 flex flex-col justify-between cursor-pointer"
                     >
                       <div className="min-w-0">
                         {/* Card Media Stage (Video or Photo) */}
-                        <div className="relative h-36 sm:h-42 bg-[#040D0A] overflow-hidden">
+                        <div className="relative h-32 sm:h-36 bg-[#040D0A] overflow-hidden">
                           {post.videoUrl ? (
                             isPlayingInline ? (
                               <video
@@ -1263,26 +1241,26 @@ export const HomePage: React.FC = () => {
                         </div>
 
                         {/* Metadata & Title */}
-                        <div className="p-3.5 sm:p-4 pb-2 space-y-2 min-w-0">
-                          <div className="flex items-center justify-between gap-2 text-[11px] font-semibold text-emerald-100/75 tabular-nums">
-                            <span className="inline-flex items-center gap-1.5">
-                              <Calendar className="w-3.5 h-3.5 text-emerald-400 shrink-0" />
+                        <div className="p-2.5 sm:p-3 pb-1.5 space-y-1 min-w-0">
+                          <div className="flex items-center justify-between gap-2 text-[10.5px] font-semibold text-emerald-100/75 tabular-nums">
+                            <span className="inline-flex items-center gap-1">
+                              <Calendar className="w-3 h-3 text-emerald-400 shrink-0" />
                               <span>{formattedDate}</span>
                             </span>
-                            <span className="truncate max-w-[140px] text-emerald-200/75">
+                            <span className="truncate max-w-[130px] text-emerald-200/75">
                               {post.schoolName || post.authorName || ECOHERO_NEWS_CHANNEL_USERNAME}
                             </span>
                           </div>
 
-                          <h2 className="font-display text-sm sm:text-[15px] font-extrabold text-white leading-snug line-clamp-2">
+                          <h2 className="font-display text-[13px] sm:text-sm font-extrabold text-white leading-snug line-clamp-2">
                             {post.title}
                           </h2>
                         </div>
                       </div>
 
-                      {/* Full-Width Green Read More CTA (only rendered when direct post link exists) */}
+                      {/* Full-Width Read More CTA */}
                       {targetUrl ? (
-                        <div className="px-3.5 sm:px-4 pb-3.5 pt-1.5">
+                        <div className="px-2.5 sm:px-3 pb-2.5 pt-1">
                           <a
                             href={targetUrl}
                             target="_blank"
@@ -1294,15 +1272,15 @@ export const HomePage: React.FC = () => {
                                 openAdTargetUrl(targetUrl);
                               }
                             }}
-                            className="w-full min-h-[40px] px-3 py-2 rounded-xl eco-btn-neon text-xs sm:text-[13px] flex items-center justify-center gap-1.5"
+                            className="w-full min-h-[36px] px-3 py-1.5 rounded-xl eco-btn-neon text-xs flex items-center justify-center gap-1"
                           >
                             <span>{buttonLabel}</span>
-                            <ChevronRight className="w-4 h-4 shrink-0" />
+                            <ChevronRight className="w-3.5 h-3.5 shrink-0" />
                           </a>
                         </div>
                       ) : (
-                        <div className="px-3.5 sm:px-4 pb-3.5 pt-0.5">
-                          <p className="text-[11px] text-emerald-100/75 line-clamp-2 leading-relaxed">
+                        <div className="px-2.5 sm:px-3 pb-2.5 pt-0.5">
+                          <p className="text-[11px] text-emerald-100/75 line-clamp-2 leading-snug">
                             {post.content}
                           </p>
                         </div>
@@ -1338,7 +1316,7 @@ export const HomePage: React.FC = () => {
           </div>
         ) : (
           <div
-            className="rounded-[22px] border border-emerald-400/28 bg-[#052015]/68 backdrop-blur-md shadow-lg shadow-black/25 p-6 flex items-center justify-between gap-4"
+            className="rounded-[22px] eco-glass-card p-6 flex items-center justify-between gap-4"
           >
             <div className="space-y-1">
               <div className="font-display text-sm font-extrabold text-white">
@@ -1387,20 +1365,20 @@ export const HomePage: React.FC = () => {
           </div>
 
           <div
-            className={`grid gap-2.5 sm:gap-3.5 ${
+            className={`grid gap-2 sm:gap-3 ${
               dynamicHomeCards.length >= 3 ? 'grid-cols-2 md:grid-cols-3' : 'grid-cols-2'
             }`}
           >
             {dynamicHomeCards.map(tile => (
               <motion.button
                 key={tile.id}
-                whileHover={{ y: -2 }}
+                whileHover={{ y: -1 }}
                 whileTap={{ scale: 0.985 }}
                 type="button"
                 onClick={tile.onClick}
-                className="relative overflow-hidden rounded-2xl sm:rounded-[20px] eco-glass-vivid hover:border-[#00F5A0]/65 flex flex-col text-left group cursor-pointer transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#00F5A0] min-h-[118px]"
+                className="relative overflow-hidden rounded-xl sm:rounded-2xl eco-glass-vivid hover:border-[#00F5A0]/55 flex flex-col text-left group cursor-pointer transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#00F5A0] min-h-[96px]"
               >
-                <div className="relative w-full h-[76px] sm:h-24 lg:h-28 overflow-hidden bg-gradient-to-br from-[#0B2E20] via-[#072116] to-[#04120C] shrink-0">
+                <div className="relative w-full h-[64px] sm:h-20 overflow-hidden bg-gradient-to-br from-[#0B2E20] via-[#072116] to-[#04120C] shrink-0">
                   <img
                     src={tile.photo}
                     alt={tile.title}
@@ -1413,21 +1391,21 @@ export const HomePage: React.FC = () => {
                     }}
                     className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300"
                   />
-                  <div className="pointer-events-none absolute inset-x-0 bottom-0 h-9 bg-gradient-to-t from-[#041B12]/95 via-[#041B12]/40 to-transparent" />
+                  <div className="pointer-events-none absolute inset-x-0 bottom-0 h-8 bg-gradient-to-t from-[#041B12]/95 via-[#041B12]/40 to-transparent" />
                 </div>
 
-                <div className="flex-1 w-full px-2.5 py-2 sm:px-3.5 sm:py-2.5 flex items-center justify-between gap-2 min-w-0">
+                <div className="flex-1 w-full px-2.5 py-1.5 sm:px-3 sm:py-2 flex items-center justify-between gap-2 min-w-0">
                   <div className="min-w-0 space-y-0.5">
-                    <div className="font-display text-[12px] sm:text-sm lg:text-[15px] font-extrabold text-white leading-tight line-clamp-1">
+                    <div className="font-display text-[12px] sm:text-[13px] font-extrabold text-white leading-tight line-clamp-1">
                       {tile.title}
                     </div>
-                    <div className="text-[10px] sm:text-xs font-medium text-emerald-100/80 leading-tight line-clamp-1">
+                    <div className="text-[10px] sm:text-[11px] font-medium text-emerald-100/80 leading-tight line-clamp-1">
                       {tile.subtitle}
                     </div>
                   </div>
 
                   <span
-                    className="w-6 h-6 sm:w-7 sm:h-7 rounded-full border border-[#00F5A0]/45 bg-[#00F5A0]/14 text-[#00F5A0] flex items-center justify-center shrink-0 group-hover:translate-x-0.5 group-hover:bg-[#00F5A0]/25 transition-all"
+                    className="w-6 h-6 rounded-full border border-[#00F5A0]/40 bg-[#00F5A0]/12 text-[#00F5A0] flex items-center justify-center shrink-0 group-hover:translate-x-0.5 transition-all"
                   >
                     <ChevronRight className="w-3.5 h-3.5" />
                   </span>
@@ -1447,7 +1425,7 @@ export const HomePage: React.FC = () => {
           <div className="flex items-center justify-between gap-2.5">
             <div className="flex items-center gap-2.5 min-w-0">
               <div
-                className="w-8 h-8 sm:w-9 sm:h-9 rounded-xl border border-[#00F5A0]/45 bg-[#062418]/80 backdrop-blur-md text-[#00F5A0] flex items-center justify-center shrink-0 shadow-[0_0_14px_rgba(0,245,160,0.2)]"
+                className="w-8 h-8 sm:w-9 sm:h-9 rounded-xl eco-glass-subtle text-[#00F5A0] flex items-center justify-center shrink-0"
               >
                 <Target className="w-4 h-4 sm:w-5 sm:h-5" />
               </div>
@@ -1471,7 +1449,7 @@ export const HomePage: React.FC = () => {
                       triggerHaptic('light');
                       shiftMissionPrev();
                     }}
-                    className="w-9 h-9 rounded-full bg-[#062418]/75 backdrop-blur-md border border-emerald-400/30 hover:border-emerald-300/60 text-emerald-100 flex items-center justify-center cursor-pointer transition-all"
+                    className="w-9 h-9 rounded-full eco-glass-subtle hover:border-[#00F5A0]/55 text-emerald-100 flex items-center justify-center cursor-pointer transition-all"
                   >
                     <ChevronLeft className="w-4 h-4" />
                   </button>
@@ -1482,7 +1460,7 @@ export const HomePage: React.FC = () => {
                       triggerHaptic('light');
                       shiftMissionNext();
                     }}
-                    className="w-9 h-9 rounded-full bg-[#062418]/75 backdrop-blur-md border border-emerald-400/30 hover:border-emerald-300/60 text-emerald-100 flex items-center justify-center cursor-pointer transition-all"
+                    className="w-9 h-9 rounded-full eco-glass-subtle hover:border-[#00F5A0]/55 text-emerald-100 flex items-center justify-center cursor-pointer transition-all"
                   >
                     <ChevronRight className="w-4 h-4" />
                   </button>
@@ -1495,7 +1473,7 @@ export const HomePage: React.FC = () => {
                   triggerHaptic('light');
                   setActiveTab('missions');
                 }}
-                className="min-h-[36px] px-3 sm:px-3.5 py-1.5 rounded-full bg-[#062418]/75 backdrop-blur-md border border-emerald-400/32 hover:border-emerald-300/60 text-white text-xs font-bold inline-flex items-center gap-1.5 shadow-sm shadow-black/20 cursor-pointer transition-all whitespace-nowrap shrink-0"
+                className="min-h-[36px] px-3 sm:px-3.5 py-1.5 rounded-full eco-glass-subtle hover:border-[#00F5A0]/55 text-white text-xs font-bold inline-flex items-center gap-1.5 shadow-sm shadow-black/20 cursor-pointer transition-all whitespace-nowrap shrink-0"
               >
                 <span>{t('home.missionsAll')}</span>
                 <ArrowRight className="w-3.5 h-3.5 text-emerald-300" />
@@ -1561,10 +1539,10 @@ export const HomePage: React.FC = () => {
                         triggerHaptic('medium');
                         openMissionInTab(mission.id);
                       }}
-                      className="w-[78vw] max-w-[325px] sm:w-[320px] lg:w-[calc((100%-1.75rem)/3)] shrink-0 snap-start rounded-[20px] overflow-hidden eco-glass-vivid eco-pressable hover:border-[#00F5A0]/60 flex flex-col justify-between cursor-pointer"
+                      className="w-[74vw] max-w-[300px] sm:w-[295px] lg:w-[calc((100%-1.75rem)/3)] shrink-0 snap-start rounded-2xl overflow-hidden eco-glass-vivid eco-pressable hover:border-[#00F5A0]/55 flex flex-col justify-between cursor-pointer"
                     >
-                      <div className="p-3 sm:p-3.5 flex gap-3 items-stretch">
-                        <div className="relative w-20 h-20 sm:w-22 sm:h-22 rounded-2xl overflow-hidden border border-[#00F5A0]/35 bg-[#04120C] shrink-0 shadow-sm">
+                      <div className="p-2.5 sm:p-3 flex gap-2.5 items-stretch">
+                        <div className="relative w-16 h-16 sm:w-18 sm:h-18 rounded-xl overflow-hidden border border-[#00F5A0]/30 bg-[#04120C] shrink-0">
                           <img
                             src={resolveMediaUrl(photoSrc)}
                             alt={mission.title}
@@ -1579,50 +1557,50 @@ export const HomePage: React.FC = () => {
                           />
                         </div>
 
-                        <div className="flex-1 min-w-0 space-y-1">
+                        <div className="flex-1 min-w-0 space-y-0.5">
                           <div className="flex items-center justify-between gap-1.5">
                             <span
-                              className={`inline-flex items-center px-2 py-0.5 rounded-full text-[10px] font-bold border truncate ${badge.pillClass}`}
+                              className={`inline-flex items-center px-1.5 py-0.5 rounded-full text-[9.5px] font-bold border truncate ${badge.pillClass}`}
                             >
                               {badge.label}
                             </span>
-                            <span className="inline-flex items-center gap-1 px-1.5 py-0.5 rounded-full bg-amber-500/15 border border-amber-400/35 text-[10.5px] font-mono font-extrabold text-amber-200 tabular-nums shrink-0">
+                            <span className="inline-flex items-center gap-1 px-1.5 py-0.5 rounded-full bg-amber-500/15 border border-amber-400/35 text-[10px] font-mono font-extrabold text-amber-200 tabular-nums shrink-0">
                               <img
                                 src={ecoCoinBadgeImg}
                                 alt="EC"
-                                className="w-3.5 h-3.5 rounded-full object-cover shrink-0"
+                                className="w-3 h-3 rounded-full object-cover shrink-0"
                               />
                               <span>+{mission.rewardCoins} EC</span>
                             </span>
                           </div>
 
-                          <h3 className="font-display text-[13px] sm:text-sm font-extrabold text-white leading-snug line-clamp-1">
+                          <h3 className="font-display text-[12.5px] sm:text-[13px] font-extrabold text-white leading-snug line-clamp-1">
                             {mission.title}
                           </h3>
-                          <p className="text-[11px] text-emerald-100/75 leading-snug line-clamp-2">
+                          <p className="text-[10.5px] text-emerald-100/75 leading-snug line-clamp-2">
                             {mission.description}
                           </p>
                         </div>
                       </div>
 
-                      <div className="px-3 sm:px-3.5 pb-3 pt-0.5 flex items-center justify-between gap-2">
+                      <div className="px-2.5 sm:px-3 pb-2.5 pt-0.5 flex items-center justify-between gap-2">
                         <div className="min-w-0 flex-1 space-y-1">
-                          <span className="inline-flex items-center gap-1 text-[10.5px] font-semibold text-emerald-100/80 truncate tabular-nums">
+                          <span className="inline-flex items-center gap-1 text-[10px] font-semibold text-emerald-100/80 truncate tabular-nums">
                             {isCompleted ? (
                               <span className="text-[#00F5A0] inline-flex items-center gap-1 font-bold">
-                                <CheckCircle2 className="w-3.5 h-3.5" />
+                                <CheckCircle2 className="w-3 h-3" />
                                 Bajarilgan
                               </span>
                             ) : mySub?.status === 'pending' ? (
                               <span className="text-amber-300 inline-flex items-center gap-1 font-bold">
-                                <Clock className="w-3.5 h-3.5" />
+                                <Clock className="w-3 h-3" />
                                 Tekshiruvda
                               </span>
                             ) : (
                               <span>+{mission.rewardCoins * 4} XP mukofot</span>
                             )}
                           </span>
-                          <div className="h-1 w-24 rounded-full bg-[#03140D]/90 overflow-hidden border border-emerald-400/15">
+                          <div className="h-1.5 w-20 rounded-full eco-well overflow-hidden">
                             <div
                               className={`h-full rounded-full ${
                                 isCompleted
@@ -1642,10 +1620,10 @@ export const HomePage: React.FC = () => {
                             triggerHaptic('medium');
                             openMissionInTab(mission.id);
                           }}
-                          className="min-h-[36px] px-3.5 py-1.5 rounded-xl eco-btn-neon text-xs inline-flex items-center gap-1 cursor-pointer shrink-0"
+                          className="min-h-[34px] px-3 py-1 rounded-xl eco-btn-neon text-[11px] inline-flex items-center gap-1 cursor-pointer shrink-0"
                         >
                           <span>{isCompleted ? t('home.missionActionView') : t('home.missionActionDo')}</span>
-                          <ArrowRight className="w-3.5 h-3.5" />
+                          <ArrowRight className="w-3 h-3" />
                         </button>
                       </div>
                     </article>
@@ -1688,7 +1666,7 @@ export const HomePage: React.FC = () => {
         >
           <div className="flex items-center justify-between gap-2.5">
             <div className="flex items-center gap-2.5 min-w-0">
-              <div className="w-8 h-8 sm:w-9 sm:h-9 rounded-xl border border-amber-400/45 bg-[#062418]/85 text-amber-300 flex items-center justify-center shrink-0 shadow-[0_0_14px_rgba(251,191,36,0.18)]">
+              <div className="w-8 h-8 sm:w-9 sm:h-9 rounded-xl eco-glass-subtle border-amber-400/45 text-amber-300 flex items-center justify-center shrink-0">
                 <Trophy className="w-4 h-4 sm:w-5 sm:h-5" />
               </div>
               <div className="min-w-0">
@@ -1828,17 +1806,17 @@ export const HomePage: React.FC = () => {
         variants={itemVariants}
         className="max-w-6xl mx-auto px-3 sm:px-6 lg:px-8"
       >
-        <Eco3DSurface variant="panel" className="rounded-[22px] p-4 sm:p-5 space-y-4">
-          <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
-            <div className="space-y-1 min-w-0">
-              <div className="inline-flex items-center gap-1.5 text-[11px] font-extrabold uppercase tracking-wider text-[#00F5A0]">
+        <Eco3DSurface variant="panel" className="rounded-2xl p-3 sm:p-4 space-y-3">
+          <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2.5">
+            <div className="space-y-0.5 min-w-0">
+              <div className="inline-flex items-center gap-1.5 text-[10.5px] font-extrabold uppercase tracking-wider text-[#00F5A0]">
                 <ShieldCheck className="w-3.5 h-3.5" />
                 <span>EcoHero O&apos;zbekiston Platformasi</span>
               </div>
-              <h2 className="font-display text-base sm:text-lg font-extrabold text-white tracking-tight">
+              <h2 className="font-display text-sm sm:text-base font-extrabold text-white tracking-tight">
                 Tabiatni birgalikda asraymiz!
               </h2>
-              <p className="text-xs text-emerald-100/80 leading-relaxed max-w-2xl">
+              <p className="text-[11px] sm:text-xs text-emerald-100/80 leading-snug max-w-2xl">
                 Har bir kichik ekologik harakat katta o&apos;zgarish keltiradi. Maktablar, eko-elchilar va hamkorlar bir tizimda real natija yaratmoqda.
               </p>
             </div>
@@ -1849,7 +1827,7 @@ export const HomePage: React.FC = () => {
                   triggerHaptic('light');
                   setActiveTab('impact');
                 }}
-                className="min-h-[38px] px-3.5 py-2 rounded-xl eco-glass-subtle hover:border-[#00F5A0]/55 text-xs font-bold text-white cursor-pointer transition-colors"
+                className="min-h-[36px] px-3 py-1.5 rounded-xl eco-glass-subtle hover:border-[#00F5A0]/50 text-xs font-bold text-white cursor-pointer transition-colors"
               >
                 Analitika
               </button>
@@ -1859,7 +1837,7 @@ export const HomePage: React.FC = () => {
                   triggerHaptic('light');
                   setActiveTab('partners');
                 }}
-                className="min-h-[38px] px-3.5 py-2 rounded-xl eco-btn-neon text-xs inline-flex items-center gap-1.5 cursor-pointer"
+                className="min-h-[36px] px-3 py-1.5 rounded-xl eco-btn-neon text-xs inline-flex items-center gap-1.5 cursor-pointer"
               >
                 <span>Hamkorlar ({partners.length})</span>
                 <ArrowRight className="w-3.5 h-3.5" />
@@ -1867,40 +1845,40 @@ export const HomePage: React.FC = () => {
             </div>
           </div>
 
-          <div className="grid grid-cols-2 sm:grid-cols-4 gap-2.5">
-            <div className="eco-well p-3">
-              <div className="flex items-center gap-1.5 text-[10.5px] font-semibold text-emerald-100/75">
-                <Users className="w-3.5 h-3.5 text-[#00F5A0]" />
+          <div className="grid grid-cols-2 sm:grid-cols-4 gap-2">
+            <div className="eco-well p-2.5">
+              <div className="flex items-center gap-1 text-[10px] font-semibold text-emerald-100/75">
+                <Users className="w-3 h-3 text-[#00F5A0]" />
                 <span>Ishtirokchilar</span>
               </div>
-              <div className="font-mono text-base sm:text-lg font-black text-white tabular-nums mt-1">
+              <div className="font-mono text-sm sm:text-base font-black text-white tabular-nums mt-0.5">
                 <AnimatedMetricNumber value={Number(liveMetrics?.totalUsers || studentsLeaderboard.length || 0)} />
               </div>
             </div>
-            <div className="eco-well p-3">
-              <div className="flex items-center gap-1.5 text-[10.5px] font-semibold text-emerald-100/75">
-                <School className="w-3.5 h-3.5 text-sky-400" />
+            <div className="eco-well p-2.5">
+              <div className="flex items-center gap-1 text-[10px] font-semibold text-emerald-100/75">
+                <School className="w-3 h-3 text-sky-400" />
                 <span>Maktablar</span>
               </div>
-              <div className="font-mono text-base sm:text-lg font-black text-white tabular-nums mt-1">
+              <div className="font-mono text-sm sm:text-base font-black text-white tabular-nums mt-0.5">
                 <AnimatedMetricNumber value={Number(liveMetrics?.totalSchools || schools.length || 0)} />
               </div>
             </div>
-            <div className="eco-well p-3">
-              <div className="flex items-center gap-1.5 text-[10.5px] font-semibold text-emerald-100/75">
-                <TreeDeciduous className="w-3.5 h-3.5 text-emerald-400" />
+            <div className="eco-well p-2.5">
+              <div className="flex items-center gap-1 text-[10px] font-semibold text-emerald-100/75">
+                <TreeDeciduous className="w-3 h-3 text-emerald-400" />
                 <span>Ekilgan daraxtlar</span>
               </div>
-              <div className="font-mono text-base sm:text-lg font-black text-[#00F5A0] tabular-nums mt-1">
+              <div className="font-mono text-sm sm:text-base font-black text-[#00F5A0] tabular-nums mt-0.5">
                 <AnimatedMetricNumber value={Number(liveMetrics?.treesPlanted || 0)} />
               </div>
             </div>
-            <div className="eco-well p-3">
-              <div className="flex items-center gap-1.5 text-[10.5px] font-semibold text-emerald-100/75">
-                <CheckCircle2 className="w-3.5 h-3.5 text-amber-300" />
+            <div className="eco-well p-2.5">
+              <div className="flex items-center gap-1 text-[10px] font-semibold text-emerald-100/75">
+                <CheckCircle2 className="w-3 h-3 text-amber-300" />
                 <span>Hal qilingan holatlar</span>
               </div>
-              <div className="font-mono text-base sm:text-lg font-black text-amber-300 tabular-nums mt-1">
+              <div className="font-mono text-sm sm:text-base font-black text-amber-300 tabular-nums mt-0.5">
                 <AnimatedMetricNumber value={Number(liveMetrics?.resolvedReports || 0)} />
               </div>
             </div>
@@ -1912,11 +1890,11 @@ export const HomePage: React.FC = () => {
       {openedPost && (
         <div
           onClick={() => setOpenedPost(null)}
-          className="fixed inset-0 z-[125] flex items-center justify-center p-3 sm:p-4 bg-black/75 backdrop-blur-sm"
+          className="fixed inset-0 z-[125] flex items-center justify-center p-3 sm:p-4 bg-black/60 backdrop-blur-sm"
         >
           <div
             onClick={e => e.stopPropagation()}
-            className="w-full max-w-lg max-h-[90vh] overflow-y-auto rounded-[24px] eco-glass-panel text-white shadow-2xl overflow-hidden"
+            className="w-full max-w-lg max-h-[90vh] overflow-y-auto rounded-[24px] eco-glass-modal text-white overflow-hidden"
           >
             <div className="relative bg-black">
               {openedPost.videoUrl ? (
@@ -2000,8 +1978,8 @@ export const HomePage: React.FC = () => {
 
       {/* Super Admin Inline Post Create / Edit Modal */}
       {isSuperAdmin && postModalOpen && (
-        <div className="fixed inset-0 z-[130] flex items-center justify-center p-4 bg-black/75 backdrop-blur-sm">
-          <div className="w-full max-w-md max-h-[90vh] overflow-y-auto rounded-3xl eco-glass-panel text-white p-5 sm:p-6 space-y-4 shadow-2xl">
+        <div className="fixed inset-0 z-[130] flex items-center justify-center p-4 bg-black/60 backdrop-blur-sm">
+          <div className="w-full max-w-md max-h-[90vh] overflow-y-auto rounded-3xl eco-glass-modal text-white p-5 sm:p-6 space-y-4">
             <div className="flex items-center justify-between">
               <h3 className="text-base font-black uppercase">
                 {editingPost ? "Postni O'zgartirish" : "Yangi Post Qo'shish"}
