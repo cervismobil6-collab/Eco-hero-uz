@@ -1347,14 +1347,10 @@ export const EcoMissionsPage: React.FC<EcoMissionsPageProps> = ({ mode = 'missio
   return (
     <div className="max-w-6xl mx-auto px-3 sm:px-6 lg:px-8 py-3 sm:py-6 pb-28 space-y-3.5 sm:space-y-4">
       {/* 1. 3D Biosphere Missions Header per active section */}
-      <Eco3DSurface variant="vivid" className="p-4 sm:p-5">
-        <div
-          aria-hidden="true"
-          className="pointer-events-none absolute -top-12 -right-10 w-48 h-48 rounded-full bg-[#00F5A0]/15 blur-3xl"
-        />
-        <div className="relative z-10 flex items-center justify-between gap-3">
-          <div className="flex items-center gap-3 sm:gap-4 min-w-0">
-            <div className="eco-photo-frame w-13 h-13 sm:w-16 sm:h-16 rounded-2xl shrink-0">
+      <Eco3DSurface variant="vivid" className="p-3 sm:p-4">
+        <div className="relative z-10 flex items-center justify-between gap-2.5">
+          <div className="flex items-center gap-2.5 sm:gap-3 min-w-0">
+            <div className="eco-photo-frame w-11 h-11 sm:w-13 sm:h-13 rounded-xl shrink-0">
               <img
                 src={isQuizzesMode ? ecoKnowledgeDeskImg : dailyQuestChestImg}
                 onError={e => {
@@ -1373,10 +1369,10 @@ export const EcoMissionsPage: React.FC<EcoMissionsPageProps> = ({ mode = 'missio
                   `${activeCount} faol`,
                 ]}
               />
-              <h1 className="font-display text-lg sm:text-2xl font-extrabold text-white tracking-tight truncate">
+              <h1 className="font-display text-base sm:text-xl font-extrabold text-white tracking-tight truncate">
                 {isQuizzesMode ? 'Eco Bilim' : 'Eco Missiyalar'}
               </h1>
-              <p className="text-[11px] sm:text-xs font-medium text-emerald-100/80 truncate">
+              <p className="text-[11px] font-medium text-emerald-100/80 truncate">
                 {isQuizzesMode
                   ? 'Ekologiya va fanlar bo‘yicha testlar hamda viktorinalar'
                   : 'Tabiat uchun amaliy vazifalarni bajaring va EcoCoin yig‘ing!'}
@@ -1384,15 +1380,15 @@ export const EcoMissionsPage: React.FC<EcoMissionsPageProps> = ({ mode = 'missio
             </div>
           </div>
 
-          <div className="eco-well px-3.5 py-2 rounded-2xl flex flex-col items-end gap-1.5 shrink-0">
-            <div className="flex items-center gap-1.5 text-xs sm:text-sm font-extrabold font-mono tabular-nums text-white">
-              <GraduationCap className="w-4 h-4 text-[#00F5A0] shrink-0" />
+          <div className="eco-well px-3 py-1.5 rounded-xl flex flex-col items-end gap-1 shrink-0">
+            <div className="flex items-center gap-1.5 text-xs font-extrabold font-mono tabular-nums text-white">
+              <GraduationCap className="w-3.5 h-3.5 text-[#00F5A0] shrink-0" />
               <span>
                 <AnimatedMetricNumber value={completedCount} /> / {activeCount}
               </span>
             </div>
             {activeCount > 0 && (
-              <div className="w-24 sm:w-28 h-1.5 rounded-full bg-[#03150c]/90 border border-emerald-400/25 overflow-hidden">
+              <div className="w-20 sm:w-24 h-1.5 rounded-full bg-[#03150c]/90 border border-emerald-400/20 overflow-hidden">
                 <div
                   className="relative overflow-hidden eco-progress-sheen h-full rounded-full bg-gradient-to-r from-[#00F5A0] to-emerald-400 transition-all duration-500"
                   style={{ width: `${Math.min(100, Math.round((completedCount / activeCount) * 100))}%` }}
@@ -1455,7 +1451,7 @@ export const EcoMissionsPage: React.FC<EcoMissionsPageProps> = ({ mode = 'missio
 
       {/* 2. Mode-Specific Filter Bar */}
       {isMissionsMode ? (
-        <div className="grid grid-cols-2 sm:grid-cols-5 gap-1.5 sm:gap-2">
+        <div className="grid grid-cols-2 sm:grid-cols-5 gap-1.5">
           {missionFilterCategories.map(cat => {
             const isActive = pageTab === 'missions' && filterType === cat.id;
             const Icon = cat.icon;
@@ -1468,18 +1464,18 @@ export const EcoMissionsPage: React.FC<EcoMissionsPageProps> = ({ mode = 'missio
                   setPageTab('missions');
                   setFilterType(cat.id);
                 }}
-                className={`min-h-[48px] sm:min-h-[54px] px-2.5 py-2 rounded-2xl flex items-center justify-center gap-1.5 text-center transition-all cursor-pointer ${
+                className={`min-h-[40px] sm:min-h-[44px] px-2.5 py-1.5 rounded-xl flex items-center justify-center gap-1.5 text-center transition-all cursor-pointer ${
                   isActive
-                    ? 'eco-btn-neon border border-emerald-300/70'
-                    : 'eco-glass-card text-white hover:border-emerald-400/55'
+                    ? 'eco-btn-neon border border-emerald-300/50'
+                    : 'eco-glass-card text-white hover:border-emerald-400/35'
                 }`}
               >
                 <Icon
-                  className={`w-4 h-4 shrink-0 ${
+                  className={`w-3.5 h-3.5 shrink-0 ${
                     isActive ? 'text-[#03150D]' : cat.iconColor
                   }`}
                 />
-                <span className="text-[11px] sm:text-xs font-bold leading-tight whitespace-nowrap">
+                <span className="text-[11px] font-bold leading-tight whitespace-nowrap">
                   {cat.label}
                 </span>
               </button>
@@ -1487,9 +1483,9 @@ export const EcoMissionsPage: React.FC<EcoMissionsPageProps> = ({ mode = 'missio
           })}
         </div>
       ) : (
-        <div className="space-y-2">
+        <div className="space-y-1.5">
           {/* Row 1 */}
-          <div className="grid grid-cols-3 sm:grid-cols-6 gap-1.5 sm:gap-2">
+          <div className="grid grid-cols-3 sm:grid-cols-6 gap-1.5">
             {quizRow1Categories.map(cat => {
               const isActive = pageTab === 'missions' && filterType === cat.id;
               const Icon = cat.icon;
@@ -1502,24 +1498,24 @@ export const EcoMissionsPage: React.FC<EcoMissionsPageProps> = ({ mode = 'missio
                     setPageTab('missions');
                     setFilterType(cat.id);
                   }}
-                  className={`min-h-[54px] sm:min-h-[60px] px-2 py-2 rounded-2xl flex flex-col items-center justify-center gap-1 text-center transition-all cursor-pointer ${
+                  className={`min-h-[46px] sm:min-h-[50px] px-2 py-1.5 rounded-xl flex flex-col items-center justify-center gap-0.5 text-center transition-all cursor-pointer ${
                     isActive
-                      ? 'eco-btn-neon border border-emerald-300/70'
-                      : 'eco-glass-card text-white hover:border-emerald-400/55'
+                      ? 'eco-btn-neon border border-emerald-300/50'
+                      : 'eco-glass-card text-white hover:border-emerald-400/35'
                   }`}
                 >
                   {cat.flag ? (
-                    <span className="text-base sm:text-lg leading-none" aria-hidden="true">
+                    <span className="text-sm sm:text-base leading-none" aria-hidden="true">
                       {cat.flag}
                     </span>
                   ) : Icon ? (
                     <Icon
-                      className={`w-4 h-4 sm:w-[18px] sm:h-[18px] shrink-0 ${
+                      className={`w-3.5 h-3.5 sm:w-4 sm:h-4 shrink-0 ${
                         isActive ? 'text-[#03150D]' : cat.iconColor || 'text-[#00F5A0]'
                       }`}
                     />
                   ) : null}
-                  <span className="text-[11px] sm:text-xs font-bold leading-tight truncate w-full">
+                  <span className="text-[10.5px] sm:text-[11px] font-bold leading-tight truncate w-full">
                     {cat.label}
                   </span>
                 </button>
@@ -1528,10 +1524,10 @@ export const EcoMissionsPage: React.FC<EcoMissionsPageProps> = ({ mode = 'missio
           </div>
 
           {/* Row 2 with scroll chevron button */}
-          <div className="flex items-center gap-1.5 sm:gap-2">
+          <div className="flex items-center gap-1.5">
             <div
               ref={row2Ref}
-              className="flex-1 flex items-stretch gap-1.5 sm:gap-2 overflow-x-auto scrollbar-hide pb-0.5"
+              className="flex-1 flex items-stretch gap-1.5 overflow-x-auto scrollbar-hide pb-0.5"
             >
               {quizRow2Categories.map(cat => {
                 const isActive = pageTab === 'missions' && filterType === cat.id;
@@ -1545,18 +1541,18 @@ export const EcoMissionsPage: React.FC<EcoMissionsPageProps> = ({ mode = 'missio
                       setPageTab('missions');
                       setFilterType(cat.id);
                     }}
-                    className={`min-h-[52px] sm:min-h-[56px] min-w-[104px] sm:min-w-[132px] sm:flex-1 px-2.5 py-2 rounded-2xl flex flex-col items-center justify-center gap-1 text-center shrink-0 transition-all cursor-pointer ${
+                    className={`min-h-[44px] sm:min-h-[48px] min-w-[96px] sm:min-w-[120px] sm:flex-1 px-2 py-1.5 rounded-xl flex flex-col items-center justify-center gap-0.5 text-center shrink-0 transition-all cursor-pointer ${
                       isActive
-                        ? 'eco-btn-neon border border-emerald-300/70'
-                        : 'eco-glass-card text-white hover:border-emerald-400/55'
+                        ? 'eco-btn-neon border border-emerald-300/50'
+                        : 'eco-glass-card text-white hover:border-emerald-400/35'
                     }`}
                   >
                     <Icon
-                      className={`w-4 h-4 shrink-0 ${
+                      className={`w-3.5 h-3.5 shrink-0 ${
                         isActive ? 'text-[#03150D]' : cat.iconColor
                       }`}
                     />
-                    <span className="text-[10.5px] sm:text-xs font-bold leading-tight whitespace-nowrap">
+                    <span className="text-[10.5px] sm:text-[11px] font-bold leading-tight whitespace-nowrap">
                       {cat.label}
                     </span>
                   </button>
@@ -1577,7 +1573,7 @@ export const EcoMissionsPage: React.FC<EcoMissionsPageProps> = ({ mode = 'missio
                   }
                 }
               }}
-              className="eco-glass-subtle w-11 h-11 rounded-full text-[#00F5A0] hover:border-emerald-400/60 flex items-center justify-center shrink-0 cursor-pointer transition-all"
+              className="eco-glass-subtle w-9 h-9 rounded-full text-[#00F5A0] hover:border-emerald-400/45 flex items-center justify-center shrink-0 cursor-pointer transition-all"
             >
               <ChevronRight className="w-4 h-4" />
             </button>
@@ -1636,14 +1632,14 @@ export const EcoMissionsPage: React.FC<EcoMissionsPageProps> = ({ mode = 'missio
                   key={mission.id}
                   variant="vivid"
                   interactiveTilt
-                  className={`p-2.5 sm:p-3 flex items-stretch gap-2.5 sm:gap-3.5 ${
+                  className={`p-2 sm:p-2.5 flex items-stretch gap-2.5 ${
                     isFocused
-                      ? '!border-[#00F5A0] ring-2 ring-[#00F5A0]/40'
+                      ? '!border-[#00F5A0]/70 ring-1 ring-[#00F5A0]/35'
                       : mission.status === 'paused'
-                      ? '!border-amber-500/40 opacity-75'
+                      ? '!border-amber-500/35 opacity-75'
                       : isCompleted
-                      ? '!border-emerald-400/65'
-                      : 'hover:border-[#00F5A0]/55'
+                      ? '!border-emerald-400/45'
+                      : 'hover:border-emerald-400/35'
                   }`}
                 >
                   {/* Left Realistic Subject Photo */}
@@ -1947,7 +1943,7 @@ export const EcoMissionsPage: React.FC<EcoMissionsPageProps> = ({ mode = 'missio
               return (
                 <div
                   key={sub.id}
-                  className="eco-glass-card rounded-3xl p-4 sm:p-5 flex flex-col md:flex-row gap-4 justify-between"
+                  className="eco-glass-card rounded-2xl p-3 sm:p-4 flex flex-col md:flex-row gap-3 justify-between"
                 >
                   <div className="flex flex-col sm:flex-row gap-4 flex-1 min-w-0">
                     {sub.mediaUrl ? (
@@ -2747,7 +2743,7 @@ export const EcoMissionsPage: React.FC<EcoMissionsPageProps> = ({ mode = 'missio
       {/* ADMIN CREATE / EDIT MISSION MODAL */}
       {modalOpen && canManageCurrentMode && (
         <div className="fixed inset-0 z-50 bg-[#020806]/85 backdrop-blur-lg flex items-center justify-center p-4 overflow-y-auto">
-          <div className="eco-glass-panel w-full max-w-2xl rounded-3xl p-5 sm:p-7 space-y-5 my-8 max-h-[92vh] overflow-y-auto">
+          <div className="eco-glass-panel w-full max-w-2xl rounded-2xl p-4 sm:p-5 space-y-4 my-6 max-h-[92vh] overflow-y-auto">
             <div className="flex items-center justify-between gap-3">
               <h2 className="text-xl font-black text-white font-display">
                 {editingMissionId ? 'Topshiriq / Testni Tahrirlash' : "Yangi Topshiriq / Test Qo'shish"}

@@ -922,17 +922,17 @@ export const AdminDashboardPage: React.FC = () => {
       </aside>
 
       {/* Content Area */}
-      <main className="flex-1 lg:ml-68 min-h-screen p-4 pb-6 md:p-6 lg:pb-8 space-y-4 max-w-full overflow-x-hidden">
-        <div className="flex flex-col md:flex-row items-start md:items-center justify-between gap-3">
-          <div className="flex items-center gap-3">
+      <main className="flex-1 lg:ml-68 min-h-screen p-3 pb-6 md:p-5 lg:pb-8 space-y-3.5 max-w-full overflow-x-hidden">
+        <div className="flex flex-col md:flex-row items-start md:items-center justify-between gap-2.5">
+          <div className="flex items-center gap-2.5">
             <button
               onClick={() => setIsSidebarOpen(!isSidebarOpen)}
-              className="lg:hidden p-2.5 eco-glass-card rounded-xl text-[#00F5A0] min-h-[44px] min-w-[44px] flex items-center justify-center cursor-pointer"
+              className="lg:hidden p-2 eco-glass-card rounded-xl text-[#00F5A0] min-h-[40px] min-w-[40px] flex items-center justify-center cursor-pointer"
             >
-              {isSidebarOpen ? <X className="w-5 h-5" /> : <Menu className="w-5 h-5" />}
+              {isSidebarOpen ? <X className="w-4 h-4" /> : <Menu className="w-4 h-4" />}
             </button>
             <div className="space-y-0.5">
-              <h1 className="text-xl md:text-2xl font-black tracking-tight text-white">
+              <h1 className="text-lg md:text-xl font-black tracking-tight text-white">
                 {filteredMenu.find(m => m.id === activeTab)?.label || menuItems.find(m => m.id === activeTab)?.label || 'Kabinet'}
               </h1>
               <p className="text-[11px] text-emerald-100/75 font-semibold">
@@ -946,22 +946,22 @@ export const AdminDashboardPage: React.FC = () => {
             </div>
           </div>
 
-          <div className="flex items-center gap-2.5 w-full md:w-auto">
+          <div className="flex items-center gap-2 w-full md:w-auto">
             <div className="relative flex-1 md:flex-none">
-              <Search className="absolute left-3.5 top-1/2 -translate-y-1/2 w-4 h-4 text-emerald-300/60" />
+              <Search className="absolute left-3 top-1/2 -translate-y-1/2 w-3.5 h-3.5 text-emerald-300/60" />
               <input
                 type="text"
                 value={searchQuery}
                 onChange={e => setSearchQuery(e.target.value)}
                 placeholder="Qidiruv..."
-                className="pl-10 pr-4 py-2.5 min-h-[44px] eco-glass-input rounded-xl text-xs font-semibold w-full md:w-60"
+                className="pl-9 pr-3 py-2 min-h-[38px] eco-glass-input rounded-xl text-xs font-semibold w-full md:w-56"
               />
             </div>
             {user.role === 'super_admin' && (
               <button
                 onClick={() => setActiveTab('role_requests')}
                 title="Yangi arizalar"
-                className="px-3 py-2.5 min-h-[44px] eco-glass-card rounded-xl text-[#00F5A0] hover:border-[#00F5A0]/50 inline-flex items-center gap-1.5 cursor-pointer"
+                className="px-2.5 py-2 min-h-[38px] eco-glass-card rounded-xl text-[#00F5A0] hover:border-[#00F5A0]/40 inline-flex items-center gap-1.5 cursor-pointer"
               >
                 <BellRing className="w-4 h-4" />
                 {pendingAppsCount > 0 && (
@@ -975,21 +975,12 @@ export const AdminDashboardPage: React.FC = () => {
         </div>
 
         {/* Unified Kabinet Profile Card (All Roles) */}
-        <Eco3DSurface variant="vivid" className="p-4 sm:p-5 text-white">
-          <div
-            aria-hidden="true"
-            className="pointer-events-none absolute -top-16 -right-12 w-56 h-56 rounded-full bg-[#00F5A0]/12 blur-3xl"
-          />
-          <div
-            aria-hidden="true"
-            className="pointer-events-none absolute -bottom-14 left-12 w-44 h-44 rounded-full bg-emerald-500/10 blur-3xl"
-          />
-
-          <div className="relative z-10 flex flex-col md:flex-row md:items-center gap-4">
-            <div className="flex items-center gap-4 flex-1 min-w-0">
+        <Eco3DSurface variant="vivid" className="p-3 sm:p-4 text-white">
+          <div className="relative z-10 flex flex-col md:flex-row md:items-center gap-3">
+            <div className="flex items-center gap-3 flex-1 min-w-0">
               {/* Avatar */}
               <div className="relative shrink-0">
-                <div className="w-20 h-20 sm:w-22 sm:h-22 rounded-full p-[3px] bg-gradient-to-br from-[#00F5A0] via-emerald-400 to-teal-400 shadow-[0_0_24px_rgba(0,245,160,0.32)]">
+                <div className="w-16 h-16 sm:w-18 sm:h-18 rounded-full p-[2px] bg-gradient-to-br from-[#00F5A0]/80 via-emerald-400/70 to-teal-400/70">
                   <div className="w-full h-full rounded-full overflow-hidden bg-[#04170F] eco-photo-frame">
                     <img
                       src={!avatarFailed && heroAvatarCandidate ? heroAvatarCandidate : ECO_PHOTOS.defaultAvatar}
@@ -1051,9 +1042,9 @@ export const AdminDashboardPage: React.FC = () => {
                   </span>
                 </div>
 
-                <div className="w-full h-2.5 rounded-full bg-[#03130C] border border-emerald-400/20 overflow-hidden">
+                <div className="w-full h-2 rounded-full bg-[#03130C] border border-emerald-400/15 overflow-hidden">
                   <div
-                    className="relative overflow-hidden eco-progress-sheen h-full rounded-full bg-gradient-to-r from-[#00F5A0] via-emerald-400 to-green-300 shadow-[0_0_12px_rgba(0,245,160,0.55)] transition-all duration-500"
+                    className="relative overflow-hidden eco-progress-sheen h-full rounded-full bg-gradient-to-r from-[#00F5A0] via-emerald-400 to-green-300 transition-all duration-500"
                     style={{ width: `${heroLevelInfo.progressPct}%` }}
                   />
                 </div>

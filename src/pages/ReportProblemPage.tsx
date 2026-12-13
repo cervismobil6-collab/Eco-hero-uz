@@ -534,12 +534,12 @@ export const ReportProblemPage: React.FC = () => {
 
   return (
     <div className="pb-24 text-white">
-      <div className="max-w-4xl mx-auto px-3 sm:px-4 py-4 sm:py-6 space-y-4">
+      <div className="max-w-4xl mx-auto px-3 sm:px-4 py-3 sm:py-4 space-y-3">
         {/* Compact 3D Eco Hero Banner */}
-        <Eco3DSurface variant="vivid" className="p-4 sm:p-5">
-          <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
-            <div className="flex items-center gap-3.5 min-w-0">
-              <div className="eco-photo-frame w-14 h-14 sm:w-16 sm:h-16 rounded-2xl shrink-0">
+        <Eco3DSurface variant="vivid" className="p-3 sm:p-4">
+          <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+            <div className="flex items-center gap-3 min-w-0">
+              <div className="eco-photo-frame w-12 h-12 sm:w-14 sm:h-14 rounded-xl shrink-0">
                 <img
                   src={ECO_PHOTOS.riverSensor}
                   alt="Ekologik nazorat"
@@ -548,10 +548,10 @@ export const ReportProblemPage: React.FC = () => {
               </div>
               <div className="min-w-0 space-y-0.5">
                 <EcoMetaLine items={['Ekologik nazorat', 'Gemini AI Tahlil', `+${expectedCoins} ECO`]} />
-                <h1 className="text-xl sm:text-2xl font-black tracking-tight leading-tight text-white">
+                <h1 className="text-lg sm:text-xl font-black tracking-tight leading-tight text-white">
                   Muammo haqida xabar berish
                 </h1>
-                <p className="text-xs text-emerald-100/75 line-clamp-1">
+                <p className="text-[11px] text-emerald-100/75 line-clamp-1">
                   Foto/video yuklang — maktab admini va Eko-Elchi hal qiladi
                 </p>
               </div>
@@ -560,7 +560,7 @@ export const ReportProblemPage: React.FC = () => {
             <div className="inline-flex p-1 rounded-xl eco-well shrink-0">
               <button
                 onClick={() => setViewMode('create')}
-                className={`min-h-[40px] px-3.5 py-1.5 rounded-lg text-xs font-bold cursor-pointer transition-all ${
+                className={`min-h-[36px] px-3 py-1.5 rounded-lg text-xs font-bold cursor-pointer transition-all ${
                   viewMode === 'create'
                     ? 'eco-btn-neon'
                     : 'text-emerald-100/80 hover:text-white'
@@ -570,7 +570,7 @@ export const ReportProblemPage: React.FC = () => {
               </button>
               <button
                 onClick={() => setViewMode('my_reports')}
-                className={`min-h-[40px] px-3.5 py-1.5 rounded-lg text-xs font-bold cursor-pointer transition-all tabular-nums ${
+                className={`min-h-[36px] px-3 py-1.5 rounded-lg text-xs font-bold cursor-pointer transition-all tabular-nums ${
                   viewMode === 'my_reports'
                     ? 'eco-btn-neon'
                     : 'text-emerald-100/80 hover:text-white'
@@ -583,9 +583,9 @@ export const ReportProblemPage: React.FC = () => {
         </Eco3DSurface>
 
       {viewMode === 'my_reports' ? (
-        <div className="space-y-3">
+        <div className="space-y-2.5">
           {myReports.length === 0 ? (
-            <Eco3DSurface variant="card" className="p-8 text-center text-emerald-100/70 text-xs font-bold">
+            <Eco3DSurface variant="card" className="p-6 text-center text-emerald-100/70 text-xs font-bold">
               Siz hali ekologik muammo xabari yubormagansiz
             </Eco3DSurface>
           ) : (
@@ -601,7 +601,7 @@ export const ReportProblemPage: React.FC = () => {
                 <Eco3DSurface
                   key={rep.id}
                   variant="card"
-                  className="p-4 space-y-3"
+                  className="p-3 sm:p-3.5 space-y-2.5"
                 >
                   <div className="flex flex-col sm:flex-row gap-3.5">
                     <div className={`grid gap-2 shrink-0 ${hasAfterEvidence ? 'grid-cols-2 w-full sm:w-64' : 'grid-cols-1 w-full sm:w-40'}`}>
@@ -719,12 +719,12 @@ export const ReportProblemPage: React.FC = () => {
               initial={{ opacity: 0, x: 12 }}
               animate={{ opacity: 1, x: 0 }}
               exit={{ opacity: 0, x: -12 }}
-              className="eco-glass-card rounded-3xl p-4 sm:p-6"
+              className="eco-glass-card rounded-2xl p-3.5 sm:p-4"
             >
               {step === 'media' && (
-                <div className="space-y-4">
-                  <div className="space-y-1">
-                    <h2 className="text-lg font-black text-white tracking-tight">
+                <div className="space-y-3">
+                  <div className="space-y-0.5">
+                    <h2 className="text-base sm:text-lg font-black text-white tracking-tight">
                       Muammo foto yoki videosini yuklang
                     </h2>
                     <p className="text-xs text-emerald-100/70">
@@ -732,7 +732,7 @@ export const ReportProblemPage: React.FC = () => {
                     </p>
                   </div>
 
-                  <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
+                  <div className="grid grid-cols-1 md:grid-cols-2 gap-3">
                     <div className="relative border-2 border-dashed border-emerald-500/35 rounded-2xl aspect-video flex flex-col items-center justify-center gap-2.5 eco-glass-subtle hover:border-[#00F5A0] transition-all cursor-pointer overflow-hidden">
                       <input
                         type="file"

@@ -777,7 +777,7 @@ export const EcoShopPage: React.FC = () => {
                 Hozircha faol mukofotli reklamalar mavjud emas.
               </p>
             ) : (
-              <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-3.5">
+              <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-3">
                 {earnCoinAds.map(ad => {
                   const isLastWatched = Boolean(lastWatchedAdId && ad.id === lastWatchedAdId);
                   const isCooldownLocked = isAdCooldownBlocked;
@@ -792,9 +792,9 @@ export const EcoShopPage: React.FC = () => {
                   return (
                     <div
                       key={ad.id}
-                      className="rounded-2xl eco-glass-subtle overflow-hidden flex flex-col"
+                      className="rounded-xl eco-glass-subtle overflow-hidden flex flex-col"
                     >
-                      <div className="relative h-40 bg-[#02120C] overflow-hidden">
+                      <div className="relative h-32 bg-[#02120C] overflow-hidden">
                         <img
                           src={resolveMediaUrl(ad.imageUrl) || resolveMediaUrl(resolveSiteImage('adDefaultBannerUrl', heroEcoForestImg)) || heroEcoForestImg}
                           alt={ad.title}
@@ -810,29 +810,29 @@ export const EcoShopPage: React.FC = () => {
                         <div className="absolute inset-0 bg-gradient-to-t from-black/85 via-black/25 to-transparent" />
                         {ad.videoUrl && (
                           <div className="absolute inset-0 flex items-center justify-center pointer-events-none">
-                            <div className="w-12 h-12 rounded-full bg-black/55 border border-white/25 text-white flex items-center justify-center shadow-lg">
-                              <PlayCircle className="w-7 h-7" />
+                            <div className="w-10 h-10 rounded-full bg-black/55 border border-white/25 text-white flex items-center justify-center shadow-lg">
+                              <PlayCircle className="w-6 h-6" />
                             </div>
                           </div>
                         )}
-                        <div className="absolute top-3 left-3 flex flex-wrap items-center gap-1.5">
-                          <div className="px-2.5 py-1 rounded-full bg-amber-400 text-[#03150D] text-[10px] font-black uppercase flex items-center gap-1 shadow">
+                        <div className="absolute top-2 left-2 flex flex-wrap items-center gap-1.5">
+                          <div className="px-2 py-0.5 rounded-full bg-amber-400 text-[#03150D] text-[10px] font-black uppercase flex items-center gap-1 shadow">
                             <Coins className="w-3 h-3" />
                             <span>+{ad.rewardCoins || 100} EcoCoin</span>
                           </div>
                           {isLastWatched && (
-                            <span className="px-2 py-1 rounded-full bg-[#020B07]/85 border border-emerald-400/25 text-emerald-100 text-[10px] font-bold">
+                            <span className="px-2 py-0.5 rounded-full bg-[#020B07]/85 border border-emerald-400/20 text-emerald-100 text-[10px] font-bold">
                               Oxirgi ko&lsquo;rilgan
                             </span>
                           )}
                         </div>
                         {ad.videoUrl && (
-                          <div className="absolute top-3 right-3 px-2.5 py-1 rounded-full bg-black/75 text-white text-[10px] font-bold">
+                          <div className="absolute top-2 right-2 px-2 py-0.5 rounded-full bg-black/75 text-white text-[10px] font-bold">
                             VIDEO
                           </div>
                         )}
-                        <div className="absolute bottom-3 left-3 right-3 flex items-center gap-2.5 text-white">
-                          <div className="w-9 h-9 rounded-full overflow-hidden bg-emerald-500/20 border border-white/25 flex items-center justify-center shrink-0">
+                        <div className="absolute bottom-2 left-2.5 right-2.5 flex items-center gap-2 text-white">
+                          <div className="w-8 h-8 rounded-full overflow-hidden bg-emerald-500/20 border border-white/25 flex items-center justify-center shrink-0">
                             {isAdLogoImage(ad.sponsorLogo) ? (
                               <img
                                 src={resolveMediaUrl(ad.sponsorLogo || '')}
@@ -849,11 +849,11 @@ export const EcoShopPage: React.FC = () => {
                           </div>
                           <div className="min-w-0 flex-1">
                             <div className="text-[10px] font-bold uppercase text-emerald-300 truncate">{ad.sponsorName}</div>
-                            <div className="text-sm font-black line-clamp-1">{ad.headline}</div>
+                            <div className="text-xs sm:text-sm font-black line-clamp-1">{ad.headline}</div>
                           </div>
                         </div>
                       </div>
-                      <div className="p-4 flex items-center justify-between gap-2 mt-auto">
+                      <div className="p-3 flex items-center justify-between gap-2 mt-auto">
                         <button
                           type="button"
                           disabled={ad.status !== 'active' || isCooldownLocked}
@@ -942,18 +942,18 @@ export const EcoShopPage: React.FC = () => {
               initial={{ opacity: 0, y: 16 }}
               animate={{ opacity: 1, y: 0 }}
               exit={{ opacity: 0, y: -16 }}
-              className="space-y-6"
+              className="space-y-4"
             >
               {/* Category Filter */}
-              <div className="flex items-center gap-2 overflow-x-auto pb-2 scrollbar-hide">
+              <div className="flex items-center gap-1.5 overflow-x-auto pb-1 scrollbar-hide">
                 {categories.map(cat => (
                   <button
                     key={cat.id}
                     onClick={() => setSelectedCategory(cat.id)}
-                    className={`min-h-[40px] px-4 py-2 rounded-xl text-xs whitespace-nowrap shrink-0 transition-all cursor-pointer ${
+                    className={`min-h-[36px] px-3.5 py-1.5 rounded-xl text-xs whitespace-nowrap shrink-0 transition-all cursor-pointer ${
                       selectedCategory === cat.id
                         ? 'eco-btn-neon'
-                        : 'eco-glass-card text-emerald-100/80 font-bold hover:border-[#00F5A0]/45 hover:text-white'
+                        : 'eco-glass-card text-emerald-100/80 font-bold hover:border-[#00F5A0]/35 hover:text-white'
                     }`}
                   >
                     {cat.label}
@@ -963,9 +963,9 @@ export const EcoShopPage: React.FC = () => {
 
               {/* Featured Section — Compact 2-Column Mobile Grid */}
               {selectedCategory === 'all' && !searchQuery && featuredItems.length > 0 && (
-                <div className="space-y-3.5">
+                <div className="space-y-2.5">
                   <div className="flex items-center justify-between gap-2">
-                    <h2 className="text-lg sm:text-xl font-extrabold tracking-tight text-white">
+                    <h2 className="text-base sm:text-lg font-extrabold tracking-tight text-white">
                       Mashhur sovg&apos;alar
                     </h2>
                     <span className="inline-flex items-center gap-1 text-[#00F5A0] text-xs font-semibold">
@@ -973,16 +973,16 @@ export const EcoShopPage: React.FC = () => {
                       Top tanlov
                     </span>
                   </div>
-                  <div className="grid grid-cols-2 lg:grid-cols-3 gap-2.5 sm:gap-4">
+                  <div className="grid grid-cols-2 lg:grid-cols-3 gap-2.5 sm:gap-3">
                     {featuredItems.map(item => {
                       const isOutOfStock = (item.stock || 0) <= 0;
                       const canAfford = user.ecoCoins >= item.priceCoins;
                       return (
                         <div
                           key={item.id}
-                          className="group flex flex-col h-full rounded-2xl overflow-hidden eco-glass-vivid eco-pressable hover:border-[#00F5A0]/65 transition-all"
+                          className="group flex flex-col h-full rounded-2xl overflow-hidden eco-glass-vivid eco-pressable hover:border-emerald-400/40 transition-all"
                         >
-                          <div className="relative h-28 sm:h-36 w-full overflow-hidden bg-[#02120C] shrink-0">
+                          <div className="relative h-24 sm:h-32 w-full overflow-hidden bg-[#02120C] shrink-0">
                             <img
                               src={resolveMediaUrl(item.imageUrl || resolveSiteImage('shopDefaultItemUrl', homeGiftLeavesImg))}
                               loading="lazy"

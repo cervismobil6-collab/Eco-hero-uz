@@ -462,7 +462,7 @@ export const EcoProfilePage: React.FC = () => {
   };
 
   return (
-    <div className="min-h-screen text-white pb-28 pt-3 sm:pt-5">
+    <div className="min-h-screen text-white pb-24 pt-2.5 sm:pt-4">
       <input
         ref={fileInputRef}
         type="file"
@@ -471,18 +471,13 @@ export const EcoProfilePage: React.FC = () => {
         onChange={handleAvatarSelected}
       />
 
-      <div className="max-w-2xl mx-auto px-3.5 sm:px-4 space-y-4">
+      <div className="max-w-2xl mx-auto px-3 sm:px-4 space-y-3">
         {/* 1. 3D PROFILE HERO CARD */}
-        <Eco3DSurface variant="vivid" className="p-4 sm:p-5">
-          <div
-            aria-hidden="true"
-            className="pointer-events-none absolute -top-12 -right-12 w-44 h-44 rounded-full bg-[#00F5A0]/12 blur-3xl"
-          />
-
-          <div className="relative z-10 flex items-center gap-4 sm:gap-5">
-            {/* Avatar with emerald aura ring */}
+        <Eco3DSurface variant="vivid" className="p-3 sm:p-4">
+          <div className="relative z-10 flex items-center gap-3 sm:gap-4">
+            {/* Avatar with subtle emerald ring */}
             <div className="relative shrink-0">
-              <div className="w-[84px] h-[84px] sm:w-[96px] sm:h-[96px] rounded-full p-[3px] bg-gradient-to-tr from-[#00F5A0] via-[#34D399] to-[#10B981] shadow-[0_0_24px_rgba(0,245,160,0.32)]">
+              <div className="w-[68px] h-[68px] sm:w-[76px] sm:h-[76px] rounded-full p-[2px] bg-gradient-to-tr from-[#00F5A0]/75 via-[#34D399]/70 to-[#10B981]/70">
                 <div className="w-full h-full rounded-full overflow-hidden bg-[#04170F]">
                   <img
                     src={displayAvatar}
@@ -499,27 +494,27 @@ export const EcoProfilePage: React.FC = () => {
                 onClick={() => fileInputRef.current?.click()}
                 disabled={uploadingAvatar}
                 aria-label="Profil rasmini o'zgartirish"
-                className="absolute -bottom-0.5 -right-0.5 w-9 h-9 rounded-full bg-[#062418] hover:bg-[#0A3524] border border-emerald-400/45 text-white flex items-center justify-center shadow-lg transition-transform active:scale-95 cursor-pointer disabled:opacity-60"
+                className="absolute -bottom-0.5 -right-0.5 w-8 h-8 rounded-full bg-[#062418] hover:bg-[#0A3524] border border-emerald-400/35 text-white flex items-center justify-center shadow-md transition-transform active:scale-95 cursor-pointer disabled:opacity-60"
               >
                 {uploadingAvatar ? (
-                  <Loader2 className="w-4 h-4 animate-spin text-[#00F5A0]" />
+                  <Loader2 className="w-3.5 h-3.5 animate-spin text-[#00F5A0]" />
                 ) : (
-                  <Camera className="w-4 h-4 text-[#00F5A0]" />
+                  <Camera className="w-3.5 h-3.5 text-[#00F5A0]" />
                 )}
               </button>
             </div>
 
             {/* Identity + Level + XP */}
-            <div className="flex-1 min-w-0 space-y-2">
+            <div className="flex-1 min-w-0 space-y-1.5">
               <div className="min-w-0">
                 <div className="flex items-center gap-1.5 min-w-0">
-                  <h1 className="text-lg sm:text-xl font-bold tracking-tight text-white truncate">
+                  <h1 className="text-base sm:text-lg font-bold tracking-tight text-white truncate">
                     {user.fullName || 'EcoHero Foydalanuvchisi'}
                   </h1>
                   {(user.isVerified || user.isOnboarded) && (
                     <BadgeCheck
                       aria-label="Tasdiqlangan hisob"
-                      className="w-4 h-4 sm:w-[18px] sm:h-[18px] text-[#00F5A0] shrink-0"
+                      className="w-4 h-4 text-[#00F5A0] shrink-0"
                     />
                   )}
                 </div>
@@ -534,14 +529,14 @@ export const EcoProfilePage: React.FC = () => {
               </div>
 
               {/* Level & XP Ratio inside recessed telemetry well */}
-              <div className="eco-well p-2.5 sm:p-3 rounded-2xl space-y-1.5">
+              <div className="eco-well p-2 sm:p-2.5 rounded-xl space-y-1">
                 <div className="flex items-center justify-between gap-2">
-                  <span className="inline-flex items-center gap-1.5 text-xs font-bold text-emerald-100 shrink-0">
+                  <span className="inline-flex items-center gap-1 text-xs font-bold text-emerald-100 shrink-0">
                     <Crown className="w-3.5 h-3.5 text-amber-400 fill-amber-400" />
                     <span className="tabular-nums">Lv. <AnimatedMetricNumber value={computedLevel} /></span>
                   </span>
 
-                  <span className="text-[11px] sm:text-xs font-mono tabular-nums font-medium text-emerald-100/80 truncate">
+                  <span className="text-[11px] font-mono tabular-nums font-medium text-emerald-100/80 truncate">
                     <AnimatedMetricNumber value={xpIntoLevel} /> / {xpRequiredForNextLevel.toLocaleString()} XP
                   </span>
                 </div>
@@ -552,11 +547,11 @@ export const EcoProfilePage: React.FC = () => {
                   aria-valuenow={xpIntoLevel}
                   aria-valuemin={0}
                   aria-valuemax={xpRequiredForNextLevel}
-                  className="w-full h-2 rounded-full bg-[#03130C] border border-emerald-400/20 overflow-hidden"
+                  className="w-full h-1.5 rounded-full bg-[#03130C] border border-emerald-400/15 overflow-hidden"
                 >
                   <div
                     style={{ width: `${xpProgressPct}%` }}
-                    className="relative overflow-hidden eco-progress-sheen h-full rounded-full bg-gradient-to-r from-[#00F5A0] to-[#22C55E] transition-all duration-500 shadow-[0_0_10px_rgba(0,245,160,0.5)]"
+                    className="relative overflow-hidden eco-progress-sheen h-full rounded-full bg-gradient-to-r from-[#00F5A0] to-[#22C55E] transition-all duration-500"
                   />
                 </div>
               </div>
@@ -570,7 +565,7 @@ export const EcoProfilePage: React.FC = () => {
           <button
             type="button"
             onClick={() => openModalSheet('personal')}
-            className="w-full px-4 py-3.5 sm:px-5 min-h-[56px] flex items-center justify-between gap-3 text-left hover:bg-emerald-400/[0.07] active:bg-emerald-400/12 transition-colors cursor-pointer"
+            className="w-full px-3.5 py-2.5 sm:px-4 min-h-[48px] flex items-center justify-between gap-3 text-left hover:bg-emerald-400/[0.06] active:bg-emerald-400/10 transition-colors cursor-pointer"
           >
             <div className="flex items-center gap-3.5 min-w-0">
               <div className="w-10 h-10 rounded-xl bg-emerald-400/12 border border-emerald-400/25 flex items-center justify-center shrink-0 text-[#00F5A0]">
@@ -592,7 +587,7 @@ export const EcoProfilePage: React.FC = () => {
           <button
             type="button"
             onClick={() => openModalSheet('security')}
-            className="w-full px-4 py-3.5 sm:px-5 min-h-[56px] flex items-center justify-between gap-3 text-left hover:bg-emerald-400/[0.07] active:bg-emerald-400/12 transition-colors cursor-pointer"
+            className="w-full px-3.5 py-2.5 sm:px-4 min-h-[48px] flex items-center justify-between gap-3 text-left hover:bg-emerald-400/[0.06] active:bg-emerald-400/10 transition-colors cursor-pointer"
           >
             <div className="flex items-center gap-3.5 min-w-0">
               <div className="w-10 h-10 rounded-xl bg-emerald-400/12 border border-emerald-400/25 flex items-center justify-center shrink-0 text-[#00F5A0]">
@@ -614,7 +609,7 @@ export const EcoProfilePage: React.FC = () => {
           <button
             type="button"
             onClick={() => openModalSheet('school')}
-            className="w-full px-4 py-3.5 sm:px-5 min-h-[56px] flex items-center justify-between gap-3 text-left hover:bg-emerald-400/[0.07] active:bg-emerald-400/12 transition-colors cursor-pointer"
+            className="w-full px-3.5 py-2.5 sm:px-4 min-h-[48px] flex items-center justify-between gap-3 text-left hover:bg-emerald-400/[0.06] active:bg-emerald-400/10 transition-colors cursor-pointer"
           >
             <div className="flex items-center gap-3.5 min-w-0">
               <div className="w-10 h-10 rounded-xl bg-emerald-400/12 border border-emerald-400/25 flex items-center justify-center shrink-0 text-[#00F5A0]">
@@ -685,7 +680,7 @@ export const EcoProfilePage: React.FC = () => {
           <button
             type="button"
             onClick={() => openModalSheet('appearance')}
-            className="w-full px-4 py-3.5 sm:px-5 min-h-[56px] flex items-center justify-between gap-3 text-left hover:bg-emerald-400/[0.07] active:bg-emerald-400/12 transition-colors cursor-pointer"
+            className="w-full px-3.5 py-2.5 sm:px-4 min-h-[48px] flex items-center justify-between gap-3 text-left hover:bg-emerald-400/[0.06] active:bg-emerald-400/10 transition-colors cursor-pointer"
           >
             <div className="flex items-center gap-3.5 min-w-0">
               <div className="w-10 h-10 rounded-xl bg-emerald-400/12 border border-emerald-400/25 flex items-center justify-center shrink-0 text-[#00F5A0]">
@@ -707,7 +702,7 @@ export const EcoProfilePage: React.FC = () => {
           <button
             type="button"
             onClick={() => openModalSheet('language')}
-            className="w-full px-4 py-3.5 sm:px-5 min-h-[56px] flex items-center justify-between gap-3 text-left hover:bg-emerald-400/[0.07] active:bg-emerald-400/12 transition-colors cursor-pointer"
+            className="w-full px-3.5 py-2.5 sm:px-4 min-h-[48px] flex items-center justify-between gap-3 text-left hover:bg-emerald-400/[0.06] active:bg-emerald-400/10 transition-colors cursor-pointer"
           >
             <div className="flex items-center gap-3.5 min-w-0">
               <div className="w-10 h-10 rounded-xl bg-emerald-400/12 border border-emerald-400/25 flex items-center justify-center shrink-0 text-[#00F5A0]">
@@ -729,7 +724,7 @@ export const EcoProfilePage: React.FC = () => {
           <button
             type="button"
             onClick={() => openModalSheet('support')}
-            className="w-full px-4 py-3.5 sm:px-5 min-h-[56px] flex items-center justify-between gap-3 text-left hover:bg-emerald-400/[0.07] active:bg-emerald-400/12 transition-colors cursor-pointer"
+            className="w-full px-3.5 py-2.5 sm:px-4 min-h-[48px] flex items-center justify-between gap-3 text-left hover:bg-emerald-400/[0.06] active:bg-emerald-400/10 transition-colors cursor-pointer"
           >
             <div className="flex items-center gap-3.5 min-w-0">
               <div className="w-10 h-10 rounded-xl bg-emerald-400/12 border border-emerald-400/25 flex items-center justify-center shrink-0 text-[#00F5A0]">
@@ -807,7 +802,7 @@ export const EcoProfilePage: React.FC = () => {
         >
           <div
             onClick={e => e.stopPropagation()}
-            className="w-full max-w-md rounded-3xl eco-glass-panel p-5 sm:p-6 space-y-5 text-white"
+            className="w-full max-w-md rounded-2xl eco-glass-panel p-4 sm:p-5 space-y-4 text-white"
           >
             <div className="flex items-center justify-between">
               <div>
