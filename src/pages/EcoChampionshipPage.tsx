@@ -30,6 +30,11 @@ import { resolveMediaUrl } from '../utils/api';
 import { useLiveCountdown } from '../utils/countdown';
 import homeChampionshipCupImg from '../assets/images/home_championship_cup_1795602397115.jpg';
 import ecoMedalPodiumImg from '../assets/images/eco_medal_podium_3d_1796305334451.jpg';
+import {
+  AnimatedMetricNumber,
+  Eco3DSurface,
+  EcoMetaLine,
+} from '../components/common/Eco3DPrimitives';
 
 const getInitials = (name: string) =>
   String(name || 'E')
@@ -189,15 +194,15 @@ export const EcoChampionshipPage: React.FC = () => {
 
   return (
     <div className="max-w-7xl mx-auto px-3 sm:px-6 lg:px-8 py-4 sm:py-8 space-y-5 sm:space-y-7 pb-24">
-      {/* 1. Futuristic Vivid Emerald Arena Header */}
-      <section className="relative rounded-3xl overflow-hidden eco-glass-vivid p-4 sm:p-6 text-white">
+      {/* 1. Futuristic 3D Vivid Emerald Arena Header */}
+      <Eco3DSurface variant="vivid" className="p-4 sm:p-6 text-white">
         <div
           aria-hidden="true"
           className="pointer-events-none absolute -top-16 -right-12 w-60 h-60 rounded-full bg-[#00F5A0]/15 blur-3xl"
         />
         <div className="relative z-10 flex flex-col lg:flex-row lg:items-center justify-between gap-4">
           <div className="flex items-center gap-3.5 max-w-2xl">
-            <div className="w-14 h-14 sm:w-16 sm:h-16 rounded-2xl overflow-hidden border border-amber-400/45 shadow-[0_0_24px_rgba(245,158,11,0.28)] shrink-0 bg-[#041B12]">
+            <div className="eco-photo-frame w-14 h-14 sm:w-16 sm:h-16 rounded-2xl shrink-0">
               <img
                 src={homeChampionshipCupImg}
                 alt="Chempionat Kubogi"
@@ -205,10 +210,7 @@ export const EcoChampionshipPage: React.FC = () => {
               />
             </div>
             <div className="space-y-1 min-w-0">
-              <div className="flex items-center gap-1.5 text-xs font-semibold text-[#00F5A0]">
-                <Trophy className="w-3.5 h-3.5 shrink-0" />
-                <span>EcoHero Milliy Chempionati · Jonli</span>
-              </div>
+              <EcoMetaLine items={['EcoHero Milliy Chempionati', 'Jonli']} />
               <h1 className="text-xl sm:text-3xl font-extrabold tracking-tight text-balance text-white">
                 3 Bosqichli Ekologik Liga
               </h1>
@@ -219,9 +221,9 @@ export const EcoChampionshipPage: React.FC = () => {
             </div>
           </div>
 
-          {/* Live Stage Countdown + Real Totals */}
+          {/* Live Stage Countdown + Real Totals in Recessed Telemetry Wells */}
           <div className="grid grid-cols-2 sm:grid-cols-3 gap-2.5 sm:gap-3 shrink-0">
-            <div className="col-span-2 sm:col-span-1 p-3 rounded-2xl eco-glass-subtle text-center">
+            <div className="col-span-2 sm:col-span-1 p-3 rounded-2xl eco-well text-center">
               <div className="flex items-center justify-center gap-1.5 text-[11px] text-emerald-100/70">
                 <Clock className="w-3 h-3 text-[#00F5A0]" />
                 <span>Tugashiga</span>
@@ -233,10 +235,10 @@ export const EcoChampionshipPage: React.FC = () => {
               </div>
               <div className="text-[10px] text-emerald-100/65 mt-0.5">{currentStageSchedule.cycleLabel}</div>
             </div>
-            <div className="p-3 rounded-2xl eco-glass-subtle text-center">
+            <div className="p-3 rounded-2xl eco-well text-center">
               <div className="text-[11px] text-emerald-100/70">Maktablar</div>
               <div className="text-sm sm:text-lg font-extrabold font-mono tabular-nums text-white mt-0.5">
-                {totalSchoolsDisplay.toLocaleString()}
+                <AnimatedMetricNumber value={totalSchoolsDisplay} />
               </div>
               {typeof liveData?.totals?.allPlatformSchools === 'number' &&
                 liveData.totals.allPlatformSchools > totalSchoolsDisplay && (
@@ -245,10 +247,10 @@ export const EcoChampionshipPage: React.FC = () => {
                   </div>
                 )}
             </div>
-            <div className="p-3 rounded-2xl eco-glass-subtle text-center">
+            <div className="p-3 rounded-2xl eco-well text-center">
               <div className="text-[11px] text-emerald-100/70">Qatnashchilar</div>
               <div className="text-sm sm:text-lg font-extrabold font-mono tabular-nums text-amber-400 mt-0.5">
-                {totalStudentsDisplay.toLocaleString()}
+                <AnimatedMetricNumber value={totalStudentsDisplay} />
               </div>
               {typeof liveData?.totals?.allPlatformUsers === 'number' &&
                 liveData.totals.allPlatformUsers > totalStudentsDisplay && (
@@ -259,7 +261,7 @@ export const EcoChampionshipPage: React.FC = () => {
             </div>
           </div>
         </div>
-      </section>
+      </Eco3DSurface>
 
       {/* 2. Interactive 3-Stage Selector with Schedule Cadence */}
       <section className="grid grid-cols-3 gap-2 sm:gap-3">
@@ -323,7 +325,7 @@ export const EcoChampionshipPage: React.FC = () => {
       <section className="grid grid-cols-1 lg:grid-cols-12 gap-5">
         {/* Registered School Territory & Rules Panel */}
         <aside className="lg:col-span-4 space-y-4">
-          <div className="p-4 sm:p-5 rounded-2xl eco-glass-card space-y-4">
+          <Eco3DSurface variant="card" className="p-4 sm:p-5 space-y-4">
             <div className="flex items-center justify-between gap-2 pb-3 border-b border-emerald-500/15">
               <h2 className="text-sm font-extrabold text-white">Sizning maktabingiz hududi</h2>
               <button
@@ -336,7 +338,7 @@ export const EcoChampionshipPage: React.FC = () => {
               </button>
             </div>
 
-            <div className="p-3.5 rounded-xl bg-emerald-500/10 border border-emerald-500/25 space-y-2">
+            <div className="p-3.5 rounded-xl eco-well space-y-2">
               <div className="flex items-center gap-2 text-xs font-extrabold text-[#00F5A0]">
                 <Building2 className="w-4 h-4 shrink-0 text-[#00F5A0]" />
                 <span className="truncate">{registeredSchoolName}</span>
@@ -354,7 +356,7 @@ export const EcoChampionshipPage: React.FC = () => {
             </div>
 
             {/* Stage Eligibility & Schedule Info */}
-            <div className="p-3.5 rounded-xl eco-glass-subtle space-y-2 text-xs">
+            <div className="p-3.5 rounded-xl eco-well space-y-2 text-xs">
               <div className="flex items-center justify-between font-bold text-[#00F5A0]">
                 <span>Bosqich tartibi</span>
                 <span className="font-mono text-[11px]">{currentStageSchedule.cycleLabel}</span>
@@ -375,12 +377,12 @@ export const EcoChampionshipPage: React.FC = () => {
                 </div>
               )}
             </div>
-          </div>
+          </Eco3DSurface>
 
           {/* Real Past Winners Archive Callout */}
-          <div className="p-4 sm:p-5 rounded-2xl eco-glass-vivid border-amber-400/35 space-y-3">
+          <Eco3DSurface variant="vivid" className="p-4 sm:p-5 border-amber-400/35 space-y-3">
             <div className="flex items-center gap-3">
-              <div className="w-11 h-11 rounded-xl overflow-hidden border border-amber-400/50 shadow-md shrink-0 bg-[#041B12]">
+              <div className="eco-photo-frame w-11 h-11 rounded-xl shrink-0">
                 <img
                   src={ecoMedalPodiumImg}
                   alt="G'oliblar arxivi"
@@ -403,7 +405,7 @@ export const EcoChampionshipPage: React.FC = () => {
             >
               Arxivni ko'rish
             </button>
-          </div>
+          </Eco3DSurface>
         </aside>
 
         {/* Right Live Rankings Board */}

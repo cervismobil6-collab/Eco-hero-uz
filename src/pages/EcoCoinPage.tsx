@@ -28,6 +28,12 @@ import {
 import walletEcoCoinVaultImg from '../assets/images/wallet_ecocoin_vault_1795687842608.jpg';
 import ecoCoinBadgeImg from '../assets/images/eco_coin_3d_badge_1796305334814.jpg';
 import ecoMedalPodiumImg from '../assets/images/eco_medal_podium_3d_1796305334451.jpg';
+import {
+  AnimatedMetricNumber,
+  Eco3DSurface,
+  EcoMetaLine,
+  EcoSectionHeader,
+} from '../components/common/Eco3DPrimitives';
 
 export const EcoCoinPage: React.FC = () => {
   const {
@@ -145,163 +151,167 @@ export const EcoCoinPage: React.FC = () => {
       variants={containerVariants}
       className="max-w-7xl mx-auto px-3 sm:px-6 lg:px-8 py-4 sm:py-6 space-y-5"
     >
-      {/* 1. Futuristic Wallet Hero */}
-      <motion.section
-        variants={itemVariants}
-        className="relative overflow-hidden rounded-3xl p-4 sm:p-6 eco-glass-vivid text-white"
-      >
-        <div
-          aria-hidden="true"
-          className="pointer-events-none absolute -top-14 -right-10 w-56 h-56 rounded-full bg-radial from-amber-400/15 via-[#00F5A0]/10 to-transparent blur-2xl"
-        />
-        <div className="relative z-10 flex flex-col md:flex-row md:items-center justify-between gap-4">
-          <div className="flex items-start gap-3.5 max-w-2xl">
-            <div className="w-15 h-15 sm:w-18 sm:h-18 rounded-2xl p-[1.5px] bg-gradient-to-tr from-amber-400 to-[#00F5A0] shadow-[0_0_24px_rgba(251,191,36,0.3)] shrink-0">
-              <img
-                src={walletEcoCoinVaultImg}
-                alt="EcoCoin Hamyon"
-                className="w-full h-full rounded-[14px] object-cover"
-              />
-            </div>
-            <div className="space-y-1 min-w-0">
-              <div className="inline-flex items-center gap-1.5 text-[11px] font-black uppercase tracking-wider text-[#00F5A0]">
-                <Wallet className="w-3.5 h-3.5 text-amber-400" />
-                <span>Eco-Hamyon · Moliyaviy Hisob</span>
+      {/* 1. Futuristic 3D Wallet Hero */}
+      <motion.section variants={itemVariants}>
+        <Eco3DSurface variant="vivid" className="p-4 sm:p-6 text-white">
+          <div
+            aria-hidden="true"
+            className="pointer-events-none absolute -top-14 -right-10 w-56 h-56 rounded-full bg-radial from-amber-400/15 via-[#00F5A0]/10 to-transparent blur-2xl"
+          />
+          <div className="relative z-10 flex flex-col md:flex-row md:items-center justify-between gap-4">
+            <div className="flex items-start gap-3.5 max-w-2xl">
+              <div className="eco-photo-frame w-15 h-15 sm:w-18 sm:h-18 rounded-2xl shrink-0">
+                <img
+                  src={walletEcoCoinVaultImg}
+                  alt="EcoCoin Hamyon"
+                  className="w-full h-full object-cover"
+                />
               </div>
-              <h1 className="text-xl sm:text-3xl font-black text-white tracking-tight">
-                EcoCoin <span className="text-amber-400">Hamyoni</span>
-              </h1>
-              <p className="text-xs sm:text-sm text-emerald-100/80 leading-snug">
-                Atrof-muhitni asrash orqali to‘plagan tangalaringizni boshqaring va sovg‘alarga almashtiring.
-              </p>
+              <div className="space-y-1 min-w-0">
+                <EcoMetaLine items={['Eco-Hamyon', 'Moliyaviy Hisob', 'Tasdiqlangan']} />
+                <h1 className="text-xl sm:text-3xl font-black text-white tracking-tight">
+                  EcoCoin <span className="text-amber-400">Hamyoni</span>
+                </h1>
+                <p className="text-xs sm:text-sm text-emerald-100/80 leading-snug">
+                  Atrof-muhitni asrash orqali to‘plagan tangalaringizni boshqaring va sovg‘alarga almashtiring.
+                </p>
+              </div>
             </div>
-          </div>
 
-          <button
-            onClick={() => setActiveTab('shop')}
-            className="min-h-[44px] px-5 py-2.5 rounded-xl eco-btn-neon text-xs flex items-center justify-center gap-2 cursor-pointer shrink-0"
-          >
-            <ShoppingBag className="w-4 h-4" />
-            <span>Eko Bozorda Ishlatish</span>
-          </button>
-        </div>
+            <button
+              onClick={() => setActiveTab('shop')}
+              className="min-h-[44px] px-5 py-2.5 rounded-xl eco-btn-neon text-xs flex items-center justify-center gap-2 cursor-pointer shrink-0"
+            >
+              <ShoppingBag className="w-4 h-4" />
+              <span>Eko Bozorda Ishlatish</span>
+            </button>
+          </div>
+        </Eco3DSurface>
       </motion.section>
 
       {/* 2. Balance & Stats Grid */}
       <section className="grid grid-cols-1 lg:grid-cols-12 gap-4">
         {/* Main Balance Card */}
         <motion.div variants={itemVariants} className="lg:col-span-6">
-          <div className="h-full p-5 sm:p-6 rounded-3xl eco-glass-vivid text-white flex flex-col justify-between gap-5 relative overflow-hidden">
+          <Eco3DSurface variant="vivid" interactiveTilt className="h-full p-5 sm:p-6 text-white flex flex-col justify-between gap-5">
             <div className="flex items-center justify-between">
               <span className="text-[11px] font-black text-amber-300 uppercase tracking-wider">Joriy balans</span>
-              <img
-                src={ecoCoinBadgeImg}
-                alt="EcoCoin"
-                className="w-10 h-10 rounded-full object-cover border border-amber-300/60 shadow-[0_0_14px_rgba(251,191,36,0.4)]"
-              />
+              <div className="eco-photo-frame w-10 h-10 rounded-full">
+                <img
+                  src={ecoCoinBadgeImg}
+                  alt="EcoCoin"
+                  className="w-full h-full object-cover"
+                />
+              </div>
             </div>
 
             <div className="space-y-1">
               <div className="text-4xl sm:text-6xl font-black text-amber-400 font-mono tabular-nums tracking-tight flex items-baseline gap-2.5">
-                {user.ecoCoins.toLocaleString()}
+                <AnimatedMetricNumber value={user.ecoCoins} />
                 <span className="text-base sm:text-lg font-black text-[#00F5A0]/85 uppercase tracking-wider font-sans">ECO</span>
               </div>
               <p className="text-xs text-emerald-100/75">Platformadagi barcha mukofot va vaucherlar uchun yagona valyuta.</p>
             </div>
 
-            <div className="pt-4 border-t border-emerald-500/20 flex items-center justify-between">
+            <div className="eco-well p-3.5 rounded-2xl flex items-center justify-between">
               <div className="space-y-0.5">
                 <div className="text-[10px] font-bold text-emerald-100/65 uppercase tracking-wider">Jami topilgan</div>
-                <div className="text-base font-black text-[#00F5A0] font-mono tabular-nums">+{user.totalCoinsEarned?.toLocaleString() || '0'} ECO</div>
+                <div className="text-base font-black text-[#00F5A0] font-mono tabular-nums">
+                  +<AnimatedMetricNumber value={user.totalCoinsEarned || 0} /> ECO
+                </div>
               </div>
               <div className="text-right space-y-0.5">
                 <div className="text-[10px] font-bold text-emerald-100/65 uppercase tracking-wider">Holat</div>
                 <div className="text-sm font-black text-[#00F5A0] uppercase">Tasdiqlangan</div>
               </div>
             </div>
-          </div>
+          </Eco3DSurface>
         </motion.div>
 
         {/* Level & Streak Cards */}
         <div className="lg:col-span-6 grid grid-cols-1 sm:grid-cols-2 gap-4">
-          <motion.div variants={itemVariants} className="p-5 rounded-2xl eco-glass-vivid space-y-5 flex flex-col justify-between text-white">
-            <div className="space-y-3">
-              <div className="flex items-center justify-between">
-                <div className="w-10 h-10 rounded-xl overflow-hidden border border-[#00F5A0]/45 shadow-[0_0_14px_rgba(0,245,160,0.3)] shrink-0">
-                  <img
-                    src={ecoMedalPodiumImg}
-                    alt="Daraja"
-                    className="w-full h-full object-cover"
+          <motion.div variants={itemVariants}>
+            <Eco3DSurface variant="vivid" interactiveTilt className="h-full p-5 space-y-5 flex flex-col justify-between text-white">
+              <div className="space-y-3">
+                <div className="flex items-center justify-between">
+                  <div className="eco-photo-frame w-10 h-10 rounded-xl shrink-0">
+                    <img
+                      src={ecoMedalPodiumImg}
+                      alt="Daraja"
+                      className="w-full h-full object-cover"
+                    />
+                  </div>
+                  <span className="text-[10px] font-bold text-emerald-100/65 uppercase tracking-wider">Eco-Daraja</span>
+                </div>
+                <div className="space-y-0.5">
+                  <div className="text-lg sm:text-xl font-black text-white tracking-tight">
+                    {user.badge}
+                  </div>
+                  <p className="text-[11px] text-emerald-100/70 font-semibold">Faol Tabiat Himoyachisi</p>
+                </div>
+              </div>
+
+              <div className="eco-well p-3 rounded-xl space-y-2">
+                <div className="flex justify-between items-end">
+                  <div className="text-[10px] font-bold text-emerald-100/65 uppercase tracking-wider">Keyingi bosqich</div>
+                  <div className="text-xs font-black text-[#00F5A0] font-mono tabular-nums">
+                    {Math.min(Math.round(((user.totalCoinsEarned || 0) / 1500) * 100), 100)}%
+                  </div>
+                </div>
+                <div className="w-full h-2.5 rounded-full bg-[#03150c]/85 border border-emerald-400/20 overflow-hidden">
+                  <motion.div
+                    initial={{ width: 0 }}
+                    animate={{ width: `${Math.min(((user.totalCoinsEarned || 0) / 1500) * 100, 100)}%` }}
+                    className="relative overflow-hidden eco-progress-sheen h-full bg-gradient-to-r from-[#00F5A0] to-[#10B981] rounded-full shadow-[0_0_10px_rgba(0,245,160,0.6)]"
                   />
                 </div>
-                <span className="text-[10px] font-bold text-emerald-100/65 uppercase tracking-wider">Eco-Daraja</span>
               </div>
-              <div className="space-y-0.5">
-                <div className="text-lg sm:text-xl font-black text-white tracking-tight">
-                  {user.badge}
-                </div>
-                <p className="text-[11px] text-emerald-100/70 font-semibold">Faol Tabiat Himoyachisi</p>
-              </div>
-            </div>
-
-            <div className="space-y-2">
-              <div className="flex justify-between items-end">
-                <div className="text-[10px] font-bold text-emerald-100/65 uppercase tracking-wider">Keyingi bosqich</div>
-                <div className="text-xs font-black text-[#00F5A0] font-mono tabular-nums">
-                  {Math.min(Math.round(((user.totalCoinsEarned || 0) / 1500) * 100), 100)}%
-                </div>
-              </div>
-              <div className="w-full h-2.5 rounded-full eco-glass-subtle overflow-hidden">
-                <motion.div
-                  initial={{ width: 0 }}
-                  animate={{ width: `${Math.min(((user.totalCoinsEarned || 0) / 1500) * 100, 100)}%` }}
-                  className="relative overflow-hidden eco-progress-sheen h-full bg-gradient-to-r from-[#00F5A0] to-[#10B981] rounded-full shadow-[0_0_10px_rgba(0,245,160,0.6)]"
-                />
-              </div>
-            </div>
+            </Eco3DSurface>
           </motion.div>
 
-          <motion.div variants={itemVariants} className="p-5 rounded-2xl eco-glass-vivid space-y-4 flex flex-col justify-between relative overflow-hidden text-white">
-            <div className="space-y-3">
-              <div className="flex items-center justify-between">
-                <div className="w-10 h-10 rounded-xl bg-amber-500/15 border border-amber-400/35 flex items-center justify-center text-amber-400">
-                  <Flame className="w-5 h-5" />
+          <motion.div variants={itemVariants}>
+            <Eco3DSurface variant="vivid" interactiveTilt className="h-full p-5 space-y-4 flex flex-col justify-between text-white">
+              <div className="space-y-3">
+                <div className="flex items-center justify-between">
+                  <div className="w-10 h-10 rounded-xl bg-amber-500/15 border border-amber-400/35 flex items-center justify-center text-amber-400">
+                    <Flame className="w-5 h-5" />
+                  </div>
+                  <span className="text-[10px] font-bold text-emerald-100/65 uppercase tracking-wider">
+                    Rekord: {streakState.bestStreakDays} kun
+                  </span>
                 </div>
-                <span className="text-[10px] font-bold text-emerald-100/65 uppercase tracking-wider">
-                  Rekord: {streakState.bestStreakDays} kun
-                </span>
-              </div>
-              <div className="space-y-0.5">
-                <div className="text-3xl font-black text-white font-mono tracking-tight tabular-nums">
-                  {streakState.currentStreakDays} KUN
+                <div className="space-y-0.5">
+                  <div className="text-3xl font-black text-white font-mono tracking-tight tabular-nums">
+                    <AnimatedMetricNumber value={streakState.currentStreakDays} suffix=" KUN" />
+                  </div>
+                  <p className="text-[11px] text-amber-400 font-black uppercase tracking-wider flex items-center gap-1.5">
+                    <Zap className="w-3.5 h-3.5" />
+                    {streakState.claimedToday ? `Keyingi: ${countdownText}` : `Bugun +${streakState.todayReward} ECO`}
+                  </p>
                 </div>
-                <p className="text-[11px] text-amber-400 font-black uppercase tracking-wider flex items-center gap-1.5">
-                  <Zap className="w-3.5 h-3.5" />
-                  {streakState.claimedToday ? `Keyingi: ${countdownText}` : `Bugun +${streakState.todayReward} ECO`}
-                </p>
               </div>
-            </div>
 
-            <div className="space-y-2">
-              <div className="flex items-center justify-between text-[10px] font-bold text-emerald-100/80">
-                <span>Oylik baraban ({wheelStatus.monthlyActiveDays}/{wheelStatus.requiredDays})</span>
-                <span className="font-mono tabular-nums text-[#00F5A0]">{wheelStatus.progressPercent}%</span>
+              <div className="space-y-2">
+                <div className="flex items-center justify-between text-[10px] font-bold text-emerald-100/80">
+                  <span>Oylik baraban ({wheelStatus.monthlyActiveDays}/{wheelStatus.requiredDays})</span>
+                  <span className="font-mono tabular-nums text-[#00F5A0]">{wheelStatus.progressPercent}%</span>
+                </div>
+                <div className="w-full h-2 rounded-full eco-glass-subtle overflow-hidden">
+                  <div
+                    style={{ width: `${wheelStatus.progressPercent}%` }}
+                    className="h-full rounded-full bg-gradient-to-r from-[#00F5A0] to-amber-300"
+                  />
+                </div>
+                <button
+                  type="button"
+                  onClick={openDailyStreakModal}
+                  className="w-full min-h-[38px] px-3 py-1.5 rounded-xl bg-emerald-500/18 hover:bg-emerald-500/28 border border-[#00F5A0]/40 text-xs font-extrabold text-[#00F5A0] flex items-center justify-center gap-1.5 transition-colors cursor-pointer"
+                >
+                  <span>Kunlik Bonus &amp; Oylik Baraban</span>
+                  <ChevronRight className="w-3.5 h-3.5" />
+                </button>
               </div>
-              <div className="w-full h-2 rounded-full eco-glass-subtle overflow-hidden">
-                <div
-                  style={{ width: `${wheelStatus.progressPercent}%` }}
-                  className="h-full rounded-full bg-gradient-to-r from-[#00F5A0] to-amber-300"
-                />
-              </div>
-              <button
-                type="button"
-                onClick={openDailyStreakModal}
-                className="w-full min-h-[38px] px-3 py-1.5 rounded-xl bg-emerald-500/18 hover:bg-emerald-500/28 border border-[#00F5A0]/40 text-xs font-extrabold text-[#00F5A0] flex items-center justify-center gap-1.5 transition-colors cursor-pointer"
-              >
-                <span>Kunlik Bonus &amp; Oylik Baraban</span>
-                <ChevronRight className="w-3.5 h-3.5" />
-              </button>
-            </div>
+            </Eco3DSurface>
           </motion.div>
         </div>
       </section>
@@ -422,21 +432,22 @@ export const EcoCoinPage: React.FC = () => {
 
       {/* 4. Transactions Table */}
       <motion.section variants={itemVariants} className="space-y-3">
-        <div className="flex items-center justify-between px-1 gap-3">
-          <div>
-            <h3 className="text-lg sm:text-xl font-black text-white tracking-tight">Tranzaksiyalar tarixi</h3>
-            <p className="text-[11px] font-semibold text-emerald-100/70">EcoCoin tushumlari va xarajatlar ro‘yxati</p>
-          </div>
-          <button
-            onClick={handleExportHistory}
-            className="min-h-[44px] px-3.5 py-2 rounded-xl eco-glass-subtle flex items-center gap-1.5 text-xs font-black text-[#00F5A0] cursor-pointer shrink-0 hover:border-emerald-400/50"
-          >
-            <span>CSV yuklash</span>
-            <ChevronRight className="w-4 h-4" />
-          </button>
-        </div>
+        <EcoSectionHeader
+          eyebrow="Moliya jurnali"
+          title="Tranzaksiyalar tarixi"
+          subtitle="EcoCoin tushumlari va xarajatlar ro‘yxati"
+          action={
+            <button
+              onClick={handleExportHistory}
+              className="min-h-[40px] px-3.5 py-2 rounded-xl eco-glass-subtle flex items-center gap-1.5 text-xs font-black text-[#00F5A0] cursor-pointer shrink-0 hover:border-emerald-400/50"
+            >
+              <span>CSV yuklash</span>
+              <ChevronRight className="w-4 h-4" />
+            </button>
+          }
+        />
 
-        <div className="rounded-2xl eco-glass-card overflow-hidden">
+        <Eco3DSurface variant="panel" className="overflow-hidden">
           <div className="overflow-x-auto max-h-[520px] overflow-y-auto">
             <table className="w-full text-left text-xs">
               <thead className="sticky top-0 z-10 bg-[#041B12]/95 backdrop-blur-md text-[10px] font-black uppercase tracking-wider text-emerald-100/75 border-b border-emerald-500/20">
@@ -482,14 +493,14 @@ export const EcoCoinPage: React.FC = () => {
               </tbody>
             </table>
           </div>
-        </div>
+        </Eco3DSurface>
       </motion.section>
 
       {/* 5. Referral Teaser */}
       <motion.section variants={itemVariants}>
-        <div className="p-4 sm:p-5 rounded-2xl eco-glass-card flex flex-col lg:flex-row items-center justify-between gap-4 text-center lg:text-left">
+        <Eco3DSurface variant="card" className="p-4 sm:p-5 flex flex-col lg:flex-row items-center justify-between gap-4 text-center lg:text-left">
           <div className="flex flex-col sm:flex-row items-center gap-4">
-            <div className="w-14 h-14 rounded-2xl eco-glass-subtle border-emerald-400/35 text-[#00F5A0] flex items-center justify-center shrink-0">
+            <div className="w-14 h-14 rounded-2xl eco-well text-[#00F5A0] flex items-center justify-center shrink-0">
               <Share2 className="w-7 h-7" />
             </div>
             <div className="space-y-1">
@@ -515,7 +526,7 @@ export const EcoCoinPage: React.FC = () => {
               <span>Referal tizimi</span>
             </button>
           </div>
-        </div>
+        </Eco3DSurface>
       </motion.section>
     </motion.div>
   );

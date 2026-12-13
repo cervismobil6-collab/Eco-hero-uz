@@ -33,7 +33,7 @@ import {
   isAndroidDevice,
   markInterstitialDismissed,
 } from '../utils/adInterstitialController';
-import heroEcoForestImg from '../assets/images/hero_eco_forest_1795179384249.jpg';
+import { ECO_PHOTOS } from '../utils/ecoPhotos';
 
 interface AdPlayerModalProps {
   ad: EcoAd;
@@ -316,7 +316,7 @@ export const AdPlayerModal: React.FC<AdPlayerModalProps> = ({ ad, mode, onComple
   const hasSponsorAvatar = isLogoImage(ad.sponsorLogo) && !logoFailed;
   const rawPosterUrl = resolveMediaUrl(ad.imageUrl);
   const defaultAdPoster =
-    resolveMediaUrl(resolveSiteImage('adDefaultBannerUrl', heroEcoForestImg)) || heroEcoForestImg;
+    resolveMediaUrl(resolveSiteImage('adDefaultBannerUrl', ECO_PHOTOS.heroForest)) || ECO_PHOTOS.heroForest;
   const posterUrl = !posterFailed && rawPosterUrl ? rawPosterUrl : defaultAdPoster;
   const videoUrl = ad.videoUrl ? resolveMediaUrl(ad.videoUrl) : '';
 
@@ -407,7 +407,7 @@ export const AdPlayerModal: React.FC<AdPlayerModalProps> = ({ ad, mode, onComple
               {!videoReady && (
                 <div className="absolute inset-0 z-[2] flex flex-col items-center justify-center gap-2 bg-black/45 pointer-events-none">
                   <Loader2 className="w-8 h-8 text-emerald-400 animate-spin" />
-                  <span className="text-[11px] font-bold text-slate-200">Yuklanmoqda...</span>
+                  <span className="text-[11px] font-bold text-emerald-100">Yuklanmoqda...</span>
                 </div>
               )}
             </>
@@ -479,7 +479,7 @@ export const AdPlayerModal: React.FC<AdPlayerModalProps> = ({ ad, mode, onComple
                 <button
                   type="button"
                   onClick={handleRequestExplicitFullscreen}
-                  className="w-9 h-9 rounded-full bg-black/70 border border-white/15 text-slate-200 hover:text-white flex items-center justify-center cursor-pointer"
+                  className="w-9 h-9 rounded-full bg-black/70 border border-emerald-400/25 text-emerald-100 hover:text-white flex items-center justify-center cursor-pointer"
                   aria-label="To'liq ekran"
                   title="To'liq ekran"
                 >
@@ -494,7 +494,7 @@ export const AdPlayerModal: React.FC<AdPlayerModalProps> = ({ ad, mode, onComple
                 type="button"
                 onClick={mode === 'post_purchase' ? () => onComplete() : handleCloseInterstitial}
                 aria-label="Reklamani yopish"
-                className="w-11 h-11 rounded-full bg-black/80 hover:bg-white/20 border border-white/25 text-white flex items-center justify-center shadow-lg cursor-pointer transition-colors"
+                className="w-11 h-11 rounded-full eco-glass-subtle hover:border-[#00F5A0]/60 text-white flex items-center justify-center shadow-lg cursor-pointer transition-colors"
               >
                 <X className="w-5 h-5" />
               </button>
@@ -508,7 +508,7 @@ export const AdPlayerModal: React.FC<AdPlayerModalProps> = ({ ad, mode, onComple
             onClick={e => e.stopPropagation()}
             className="relative z-10 flex-1 flex items-center justify-center px-4 sm:px-8 py-4 overflow-y-auto"
           >
-            <div className="w-full max-w-md rounded-3xl bg-[#071812]/88 backdrop-blur-xl border border-emerald-400/30 p-4 sm:p-5 shadow-2xl space-y-3.5">
+            <div className="w-full max-w-md rounded-3xl eco-glass-panel p-4 sm:p-5 space-y-3.5">
               <div className="flex items-center justify-between gap-2">
                 <span className="px-2.5 py-1 rounded-lg bg-emerald-500/20 text-[#00F5A0] text-[10px] font-black uppercase tracking-wider">
                   {interactiveSlides[interactiveStep].badge}
@@ -521,8 +521,8 @@ export const AdPlayerModal: React.FC<AdPlayerModalProps> = ({ ad, mode, onComple
                       onClick={() => setInteractiveStep(idx as 0 | 1 | 2)}
                       className={`px-2.5 py-1 rounded-lg text-[10px] font-bold transition-colors cursor-pointer ${
                         interactiveStep === idx
-                          ? 'bg-emerald-500 text-[#04110B]'
-                          : 'bg-white/5 text-slate-300 hover:bg-white/10'
+                          ? 'eco-btn-neon'
+                          : 'eco-glass-subtle text-emerald-100/80 hover:text-white'
                       }`}
                     >
                       {idx + 1}
@@ -535,7 +535,7 @@ export const AdPlayerModal: React.FC<AdPlayerModalProps> = ({ ad, mode, onComple
                 <h4 className="text-base sm:text-lg font-black text-white leading-snug">
                   {interactiveSlides[interactiveStep].title}
                 </h4>
-                <p className="text-xs sm:text-sm text-slate-200 leading-relaxed">
+                <p className="text-xs sm:text-sm text-emerald-100/90 leading-relaxed">
                   {interactiveSlides[interactiveStep].detail}
                 </p>
               </div>
@@ -544,7 +544,7 @@ export const AdPlayerModal: React.FC<AdPlayerModalProps> = ({ ad, mode, onComple
                 <button
                   type="button"
                   onClick={() => setInteractiveStep(prev => ((prev + 1) % 3) as 0 | 1 | 2)}
-                  className="px-3 py-2 rounded-xl bg-white/10 hover:bg-white/15 text-xs font-bold text-white cursor-pointer"
+                  className="px-3 py-2 rounded-xl eco-glass-subtle hover:border-[#00F5A0]/45 text-xs font-bold text-white cursor-pointer"
                 >
                   Keyingi ma&apos;lumot →
                 </button>
@@ -552,7 +552,7 @@ export const AdPlayerModal: React.FC<AdPlayerModalProps> = ({ ad, mode, onComple
                   <button
                     type="button"
                     onClick={handleOpenDestination}
-                    className="px-3.5 py-2 rounded-xl bg-emerald-500 hover:bg-emerald-400 text-[#04110B] text-xs font-black inline-flex items-center gap-1 cursor-pointer"
+                    className="px-3.5 py-2 rounded-xl eco-btn-neon text-xs inline-flex items-center gap-1 cursor-pointer"
                   >
                     <span>Ochish</span>
                     <ArrowUpRight className="w-3.5 h-3.5" />
@@ -623,7 +623,7 @@ export const AdPlayerModal: React.FC<AdPlayerModalProps> = ({ ad, mode, onComple
               {ad.headline}
             </h3>
             {ad.subheadline && (
-              <p className="text-xs sm:text-sm text-slate-200/90 leading-relaxed line-clamp-3">
+              <p className="text-xs sm:text-sm text-emerald-100/90 leading-relaxed line-clamp-3">
                 {ad.subheadline}
               </p>
             )}
@@ -679,7 +679,7 @@ export const AdPlayerModal: React.FC<AdPlayerModalProps> = ({ ad, mode, onComple
                 type="button"
                 disabled={verifyingSub}
                 onClick={() => handleVerifyChannelSubscription(false)}
-                className="sm:w-auto min-h-[48px] px-4 py-3 rounded-2xl bg-white/12 hover:bg-white/20 border border-emerald-400/35 text-emerald-200 font-bold text-xs uppercase tracking-wider flex items-center justify-center gap-2 cursor-pointer disabled:opacity-60"
+                className="sm:w-auto min-h-[48px] px-4 py-3 rounded-2xl eco-glass-subtle hover:border-[#00F5A0]/50 text-emerald-200 font-bold text-xs uppercase tracking-wider flex items-center justify-center gap-2 cursor-pointer disabled:opacity-60"
               >
                 {verifyingSub ? (
                   <Loader2 className="w-4 h-4 animate-spin" />
@@ -694,9 +694,9 @@ export const AdPlayerModal: React.FC<AdPlayerModalProps> = ({ ad, mode, onComple
               <button
                 type="button"
                 onClick={() => onComplete()}
-                className="sm:w-auto min-h-[48px] px-5 py-3 rounded-2xl font-black text-xs uppercase tracking-wider flex items-center justify-center gap-2 bg-white text-[#04110B] hover:bg-emerald-100 cursor-pointer transition-all"
+                className="sm:w-auto min-h-[48px] px-5 py-3 rounded-2xl eco-glass-card hover:border-[#00F5A0]/55 font-black text-xs uppercase tracking-wider flex items-center justify-center gap-2 text-white cursor-pointer transition-all"
               >
-                <SkipForward className="w-4 h-4" />
+                <SkipForward className="w-4 h-4 text-[#00F5A0]" />
                 <span>Vaucherni ko&apos;rish</span>
               </button>
             )}
@@ -723,7 +723,7 @@ export const AdPlayerModal: React.FC<AdPlayerModalProps> = ({ ad, mode, onComple
                 }}
                 className={`sm:w-auto min-h-[48px] px-5 py-3 rounded-2xl font-black text-xs uppercase tracking-wider flex items-center justify-center gap-2 transition-all ${
                   !earnReady || claiming || cooldownBlocked
-                    ? 'bg-white/10 text-slate-300 cursor-not-allowed'
+                    ? 'eco-well text-emerald-100/60 cursor-not-allowed'
                     : 'bg-amber-400 hover:bg-amber-300 text-[#04110B] shadow-lg cursor-pointer'
                 }`}
               >

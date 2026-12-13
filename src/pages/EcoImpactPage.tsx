@@ -14,6 +14,8 @@ import {
 import { useEco } from '../context/EcoContext';
 import { AnalyticsResponse } from '../types/eco';
 import { UZBEKISTAN_REGIONS, UZBEKISTAN_DISTRICTS } from '../data/mockData';
+import { AnimatedMetricNumber, Eco3DSurface, EcoMetaLine, EcoSectionHeader } from '../components/common/Eco3DPrimitives';
+import { ECO_PHOTOS } from '../utils/ecoPhotos';
 
 export const EcoImpactPage: React.FC = () => {
   const { user, fetchAnalytics } = useEco();
@@ -63,49 +65,57 @@ export const EcoImpactPage: React.FC = () => {
   const statCards = [
     {
       label: 'Ekilgan Daraxtlar',
-      value: (totals?.treesPlanted ?? 0).toLocaleString(),
+      num: totals?.treesPlanted ?? 0,
+      suffix: '',
+      displayOverride: null as string | null,
       icon: TreePine,
-      color: 'text-emerald-500',
-      bg: 'bg-emerald-500/10',
+      color: 'text-emerald-400',
     },
     {
       label: 'Hal Etilgan Muammolar',
-      value: `${totals?.reportsResolved ?? 0} / ${totals?.reportsTotal ?? 0}`,
+      num: totals?.reportsResolved ?? 0,
+      suffix: ` / ${totals?.reportsTotal ?? 0}`,
+      displayOverride: null as string | null,
       icon: CheckCircle2,
-      color: 'text-sky-500',
-      bg: 'bg-sky-500/10',
+      color: 'text-sky-400',
     },
     {
       label: 'Tasdiqlangan Medialar',
-      value: (totals?.mediaApproved ?? 0).toLocaleString(),
+      num: totals?.mediaApproved ?? 0,
+      suffix: '',
+      displayOverride: null as string | null,
       icon: Camera,
-      color: 'text-indigo-500',
-      bg: 'bg-indigo-500/10',
+      color: 'text-indigo-400',
     },
     {
       label: 'Jami EcoCoin Aylanma',
-      value: `${(totals?.totalEcoCoins ?? 0).toLocaleString()} ECO`,
+      num: totals?.totalEcoCoins ?? 0,
+      suffix: ' ECO',
+      displayOverride: null as string | null,
       icon: Coins,
-      color: 'text-amber-500',
-      bg: 'bg-amber-500/10',
+      color: 'text-amber-400',
     },
   ];
 
   return (
     <div className="max-w-7xl mx-auto px-3 sm:px-6 lg:px-8 py-4 sm:py-6 pb-24 space-y-5 text-white">
-      {/* Compact Analytics Hero */}
-      <div className="relative overflow-hidden rounded-3xl p-4 sm:p-6 eco-glass-vivid">
+      {/* 3D Analytics Hero */}
+      <Eco3DSurface variant="vivid" className="relative overflow-hidden rounded-3xl p-4 sm:p-6">
         <div className="flex flex-col md:flex-row md:items-center justify-between gap-4">
           <div className="flex items-start gap-3.5 max-w-2xl">
-            <div className="w-14 h-14 sm:w-16 sm:h-16 rounded-2xl eco-glass-subtle border-[#00F5A0]/35 text-[#00F5A0] flex items-center justify-center shrink-0">
-              <Globe className="w-7 h-7 sm:w-8 sm:h-8" />
+            <div className="w-16 h-16 sm:w-20 sm:h-20 rounded-2xl eco-photo-frame shrink-0">
+              <img
+                src={ECO_PHOTOS.riverSensor}
+                alt="Eco Impact Analitika"
+                className="w-full h-full object-cover"
+              />
             </div>
             <div className="space-y-1 min-w-0">
-              <div className="inline-flex items-center gap-1.5 text-[11px] font-black uppercase tracking-wider text-[#00F5A0]">
-                <Globe className="w-3.5 h-3.5" />
-                <span>{data?.scopeLabel || 'Haqiqiy Ekologik Statistika'}</span>
-              </div>
-              <h1 className="text-xl sm:text-3xl font-black tracking-tight text-white">
+              <EcoMetaLine
+                items={[data?.scopeLabel || 'Haqiqiy Ekologik Statistika', 'Real-time Baza', `${totals?.schools ?? 0} maktab`]}
+                className="text-[#00F5A0]"
+              />
+              <h1 className="font-display text-xl sm:text-3xl font-black tracking-tight text-white">
                 Eco <span className="text-[#00F5A0]">Impact</span> Analitika
               </h1>
               <p className="text-xs sm:text-sm text-emerald-100/75 leading-snug">
@@ -114,7 +124,7 @@ export const EcoImpactPage: React.FC = () => {
             </div>
           </div>
         </div>
-      </div>
+      </Eco3DSurface>
 
       {/* Filters */}
       <div className="p-3.5 sm:p-4 eco-glass-card rounded-2xl flex flex-wrap items-center justify-between gap-3">
@@ -172,53 +182,54 @@ export const EcoImpactPage: React.FC = () => {
       {/* KPI Cards */}
       <div className="grid grid-cols-2 lg:grid-cols-4 gap-3 sm:gap-4">
         {statCards.map((stat, idx) => (
-          <div
+          <Eco3DSurface
             key={idx}
-            className="p-4 sm:p-5 eco-glass-card rounded-2xl space-y-2.5"
+            variant="card"
+            interactiveTilt
+            className="p-4 sm:p-5 rounded-2xl space-y-2.5"
           >
-            <div className={`w-10 h-10 rounded-xl ${stat.bg} ${stat.color} flex items-center justify-center`}>
+            <div className={`w-10 h-10 rounded-xl eco-well ${stat.color} flex items-center justify-center`}>
               <stat.icon className="w-5 h-5" />
             </div>
             <div>
               <div className="text-[11px] font-bold text-emerald-100/70 uppercase tracking-wider">{stat.label}</div>
-              <div className="text-xl sm:text-2xl font-black font-mono tabular-nums text-white mt-0.5">
-                {loading ? '...' : stat.value}
+              <div className="text-xl sm:text-2xl font-black text-white mt-0.5">
+                {loading ? '...' : <AnimatedMetricNumber value={stat.num} suffix={stat.suffix} />}
               </div>
             </div>
-          </div>
+          </Eco3DSurface>
         ))}
       </div>
 
       {/* Main Charts Row */}
       <div className="grid grid-cols-1 lg:grid-cols-12 gap-4">
         {/* Monthly Trend */}
-        <div className="lg:col-span-7 eco-glass-card rounded-2xl p-4 sm:p-5 space-y-4">
-          <div className="flex items-center justify-between">
-            <div>
-              <h3 className="text-base sm:text-lg font-black text-white tracking-tight">Oylik Faollik Dinamikasi</h3>
-              <p className="text-xs text-emerald-100/70">Yuborilgan va hal etilgan hisobotlar</p>
-            </div>
-            <BarChart3 className="w-5 h-5 text-[#00F5A0]" />
-          </div>
+        <Eco3DSurface variant="panel" className="lg:col-span-7 rounded-2xl p-4 sm:p-5 space-y-4">
+          <EcoSectionHeader
+            eyebrow="Dinamik grafik"
+            title="Oylik Faollik Dinamikasi"
+            subtitle="Yuborilgan va hal etilgan hisobotlar"
+            icon={<BarChart3 className="w-5 h-5" />}
+          />
 
           {monthlySeries.length === 0 ? (
-            <div className="h-44 flex items-center justify-center text-xs text-emerald-100/65">
+            <div className="h-44 flex items-center justify-center text-xs text-emerald-100/65 eco-well rounded-2xl">
               Oylik dinamika uchun ma&apos;lumotlar shakllanmoqda
             </div>
           ) : (
-            <div className="h-48 flex items-end gap-3 px-2 pt-3">
+            <div className="h-48 flex items-end gap-3 px-3 pt-4 pb-2 eco-well rounded-2xl">
               {monthlySeries.map((m, i) => (
                 <div key={i} className="flex-1 flex flex-col items-center gap-2">
-                  <div className="w-full h-36 flex items-end justify-center gap-1">
+                  <div className="w-full h-32 flex items-end justify-center gap-1">
                     <div
                       title={`Jami hisobotlar: ${m.reports}`}
                       style={{ height: `${Math.max(8, Math.round((m.reports / maxSeriesVal) * 100))}%` }}
-                      className="w-3 bg-emerald-500/30 rounded-t-md"
+                      className="w-3 bg-emerald-500/35 rounded-t-md"
                     />
                     <div
                       title={`Hal etilgan: ${m.resolved}`}
                       style={{ height: `${Math.max(8, Math.round((m.resolved / maxSeriesVal) * 100))}%` }}
-                      className="w-3 bg-[#00F5A0] rounded-t-md"
+                      className="w-3 bg-[#00F5A0] rounded-t-md shadow-[0_0_12px_rgba(0,245,160,0.4)]"
                     />
                   </div>
                   <span className="text-[10px] font-bold text-emerald-100/70 uppercase">{m.label}</span>
@@ -227,42 +238,46 @@ export const EcoImpactPage: React.FC = () => {
             </div>
           )}
 
-          <div className="grid grid-cols-3 gap-3 pt-3 border-t border-emerald-500/20 text-xs tabular-nums">
-            <div>
+          <div className="grid grid-cols-3 gap-3 pt-2 text-xs tabular-nums">
+            <div className="p-3 rounded-xl eco-well">
               <div className="text-emerald-100/70">Maktablar</div>
-              <div className="font-black text-base text-white flex items-center gap-1.5">
-                <SchoolIcon className="w-4 h-4 text-[#00F5A0]" /> {totals?.schools ?? 0}
+              <div className="font-black text-base text-white flex items-center gap-1.5 mt-0.5">
+                <SchoolIcon className="w-4 h-4 text-[#00F5A0]" /> <AnimatedMetricNumber value={totals?.schools ?? 0} />
               </div>
             </div>
-            <div>
+            <div className="p-3 rounded-xl eco-well">
               <div className="text-emerald-100/70">O&apos;quvchilar</div>
-              <div className="font-black text-base text-white flex items-center gap-1.5">
-                <Users className="w-4 h-4 text-sky-400" /> {totals?.students ?? 0}
+              <div className="font-black text-base text-white flex items-center gap-1.5 mt-0.5">
+                <Users className="w-4 h-4 text-sky-400" /> <AnimatedMetricNumber value={totals?.students ?? 0} />
               </div>
             </div>
-            <div>
+            <div className="p-3 rounded-xl eco-well">
               <div className="text-emerald-100/70">Eko-Elchilar</div>
-              <div className="font-black text-base text-white flex items-center gap-1.5">
-                <Trash2 className="w-4 h-4 text-amber-400" /> {totals?.ambassadors ?? 0}
+              <div className="font-black text-base text-white flex items-center gap-1.5 mt-0.5">
+                <Trash2 className="w-4 h-4 text-amber-400" /> <AnimatedMetricNumber value={totals?.ambassadors ?? 0} />
               </div>
             </div>
           </div>
-        </div>
+        </Eco3DSurface>
 
         {/* Category Breakdown */}
-        <div className="lg:col-span-5 eco-glass-card rounded-2xl p-4 sm:p-5 space-y-4">
-          <h3 className="text-base sm:text-lg font-black text-white tracking-tight">Muammo Toifalari Kesimi</h3>
+        <Eco3DSurface variant="panel" className="lg:col-span-5 rounded-2xl p-4 sm:p-5 space-y-4">
+          <EcoSectionHeader
+            eyebrow="Statistik kesim"
+            title="Muammo Toifalari Kesimi"
+            icon={<Globe className="w-5 h-5" />}
+          />
           <div className="space-y-3">
             {categoryBreakdown.length === 0 ? (
-              <div className="text-xs text-emerald-100/65 py-8 text-center">Ma&apos;lumot topilmadi</div>
+              <div className="text-xs text-emerald-100/65 py-8 text-center eco-well rounded-2xl">Ma&apos;lumot topilmadi</div>
             ) : (
               categoryBreakdown.map(cat => (
-                <div key={cat.category} className="space-y-1">
+                <div key={cat.category} className="space-y-1.5 p-2.5 rounded-xl eco-well">
                   <div className="flex justify-between text-xs font-bold tabular-nums text-emerald-100/85">
                     <span>{cat.label}</span>
                     <span className="text-[#00F5A0]">{cat.count} ta</span>
                   </div>
-                  <div className="w-full h-2 eco-glass-subtle rounded-full overflow-hidden">
+                  <div className="w-full h-2 bg-emerald-950/80 rounded-full overflow-hidden">
                     <div
                       className="h-full bg-gradient-to-r from-[#00F5A0] to-[#10B981] rounded-full"
                       style={{ width: `${Math.max(4, Math.round((cat.count / maxCatVal) * 100))}%` }}
@@ -272,7 +287,7 @@ export const EcoImpactPage: React.FC = () => {
               ))
             )}
           </div>
-        </div>
+        </Eco3DSurface>
       </div>
 
       {/* Regional Performance Table */}

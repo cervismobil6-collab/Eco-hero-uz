@@ -35,6 +35,11 @@ import { openAdTargetUrl, parseApiJson, resolveMediaUrl } from '../utils/api';
 import { calculateLevelProgress } from '../utils/level';
 import realisticAvatarImg from '../assets/images/profile_avatar_realistic_1795605008121.jpg';
 import leafEmblemImg from '../assets/images/profile_leaf_emblem_1795605008107.jpg';
+import {
+  AnimatedMetricNumber,
+  Eco3DSurface,
+  EcoMetaLine,
+} from '../components/common/Eco3DPrimitives';
 
 type ActiveSheet =
   | null
@@ -467,11 +472,8 @@ export const EcoProfilePage: React.FC = () => {
       />
 
       <div className="max-w-2xl mx-auto px-3.5 sm:px-4 space-y-4">
-        {/* 1. PROFILE HERO CARD */}
-        <section
-          aria-label="Profil ma'lumotlari"
-          className="relative overflow-hidden rounded-[24px] eco-glass-vivid p-4 sm:p-5"
-        >
+        {/* 1. 3D PROFILE HERO CARD */}
+        <Eco3DSurface variant="vivid" className="p-4 sm:p-5">
           <div
             aria-hidden="true"
             className="pointer-events-none absolute -top-12 -right-12 w-44 h-44 rounded-full bg-[#00F5A0]/12 blur-3xl"
@@ -521,21 +523,26 @@ export const EcoProfilePage: React.FC = () => {
                     />
                   )}
                 </div>
-                <p className="text-xs sm:text-sm text-emerald-100/70 truncate">
-                  @{handleText}
-                </p>
+                <EcoMetaLine
+                  items={[
+                    `@${handleText}`,
+                    user.schoolName && user.schoolName !== 'Maktab kiritilmagan'
+                      ? user.schoolName
+                      : user.region,
+                  ]}
+                />
               </div>
 
-              {/* Level & XP Ratio */}
-              <div className="space-y-1.5">
+              {/* Level & XP Ratio inside recessed telemetry well */}
+              <div className="eco-well p-2.5 sm:p-3 rounded-2xl space-y-1.5">
                 <div className="flex items-center justify-between gap-2">
                   <span className="inline-flex items-center gap-1.5 text-xs font-bold text-emerald-100 shrink-0">
                     <Crown className="w-3.5 h-3.5 text-amber-400 fill-amber-400" />
-                    <span className="tabular-nums">Lv. {computedLevel}</span>
+                    <span className="tabular-nums">Lv. <AnimatedMetricNumber value={computedLevel} /></span>
                   </span>
 
                   <span className="text-[11px] sm:text-xs font-mono tabular-nums font-medium text-emerald-100/80 truncate">
-                    {xpIntoLevel.toLocaleString()} / {xpRequiredForNextLevel.toLocaleString()} XP
+                    <AnimatedMetricNumber value={xpIntoLevel} /> / {xpRequiredForNextLevel.toLocaleString()} XP
                   </span>
                 </div>
 
@@ -555,13 +562,10 @@ export const EcoProfilePage: React.FC = () => {
               </div>
             </div>
           </div>
-        </section>
+        </Eco3DSurface>
 
         {/* 2. PROFILE SETTINGS MENU LIST */}
-        <nav
-          aria-label="Profil menyusi"
-          className="rounded-[24px] eco-glass-card divide-y divide-emerald-400/12 overflow-hidden"
-        >
+        <Eco3DSurface variant="panel" className="divide-y divide-emerald-400/12 overflow-hidden">
           {/* Row 1: Shaxsiy ma'lumotlar */}
           <button
             type="button"
@@ -764,10 +768,10 @@ export const EcoProfilePage: React.FC = () => {
             </div>
             <ChevronRight className="w-4 h-4 text-emerald-200/40 shrink-0" />
           </button>
-        </nav>
+        </Eco3DSurface>
 
         {/* 3. BOTTOM BRAND FOOTER CARD */}
-        <footer className="rounded-[20px] eco-glass-card px-4 py-3 flex items-center justify-between gap-3">
+        <Eco3DSurface variant="card" className="px-4 py-3 flex items-center justify-between gap-3">
           <div className="flex items-center gap-3 min-w-0">
             <img
               src={emblemImgSrc}
@@ -787,10 +791,10 @@ export const EcoProfilePage: React.FC = () => {
               </div>
             </div>
           </div>
-          <span className="text-xs font-mono tabular-nums text-emerald-200/75 shrink-0">
+          <span className="eco-well px-2.5 py-1 rounded-lg text-xs font-mono tabular-nums text-[#00F5A0] shrink-0">
             v2.0.0
           </span>
-        </footer>
+        </Eco3DSurface>
       </div>
 
       {/* ================= WORKING SUB-MODALS FOR EACH MENU ITEM ================= */}

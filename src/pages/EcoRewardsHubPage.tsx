@@ -20,6 +20,13 @@ import { motion, Variants } from 'framer-motion';
 import { useEco } from '../context/EcoContext';
 import dailyQuestChestImg from '../assets/images/daily_quest_chest_1795179383259.jpg';
 import ecoCoinBadgeImg from '../assets/images/eco_coin_3d_badge_1796305334814.jpg';
+import {
+  AnimatedMetricNumber,
+  Eco3DSurface,
+  EcoMetaLine,
+  EcoSectionHeader,
+} from '../components/common/Eco3DPrimitives';
+import { ECO_PHOTOS } from '../utils/ecoPhotos';
 
 export const EcoRewardsHubPage: React.FC = () => {
   const { user, setActiveTab, triggerHaptic, showNotification } = useEco();
@@ -170,109 +177,125 @@ export const EcoRewardsHubPage: React.FC = () => {
       variants={containerVariants}
       className="max-w-7xl mx-auto px-3 sm:px-6 lg:px-8 py-4 sm:py-8 space-y-5 sm:space-y-8 pb-24"
     >
-      {/* Futuristic Rewards Hub Hero */}
-      <motion.section
-        variants={itemVariants}
-        className="relative overflow-hidden p-4 sm:p-6 rounded-3xl eco-glass-vivid text-white"
-      >
-        <div
-          aria-hidden="true"
-          className="pointer-events-none absolute -top-12 -right-12 w-52 h-52 rounded-full bg-radial from-[#00F5A0]/18 via-amber-400/5 to-transparent blur-2xl"
-        />
-        <div className="relative z-10 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
-          <div className="flex items-center gap-3.5 max-w-xl">
-            <div className="w-15 h-15 sm:w-18 sm:h-18 rounded-2xl p-[1.5px] bg-gradient-to-tr from-[#00F5A0] to-amber-300 shadow-[0_0_22px_rgba(0,245,160,0.3)] shrink-0">
-              <img
-                src={dailyQuestChestImg}
-                alt="Mukofotlar markazi"
-                className="w-full h-full rounded-[14px] object-cover"
-              />
-            </div>
-            <div className="space-y-1 min-w-0">
-              <p className="text-xs font-bold text-[#00F5A0]">Mukofotlar markazi · EcoHero</p>
-              <h1 className="text-xl sm:text-3xl font-extrabold tracking-tight text-balance text-white">
-                Asrang, yig&apos;ing va sovrin yuting
-              </h1>
-              <p className="text-xs sm:text-sm text-emerald-100/80 leading-snug">
-                Ekologik vazifalarni bajarib EcoCoin to&apos;plang va maktabingizni chempionatda oldinga olib chiqing.
-              </p>
-            </div>
-          </div>
-
-          <div className="flex flex-wrap items-center gap-3">
-            <div className="px-4 py-2.5 rounded-2xl eco-glass-subtle border-amber-400/35 flex items-center gap-3">
-              <img
-                src={ecoCoinBadgeImg}
-                alt="EcoCoin"
-                className="w-8 h-8 rounded-full object-cover border border-amber-300/60 shrink-0"
-              />
-              <div>
-                <div className="text-[10px] text-[#00F5A0] font-semibold">Balans</div>
-                <div className="text-lg font-extrabold font-mono tabular-nums text-white">
-                  {user.ecoCoins.toLocaleString()} EC
-                </div>
+      {/* Futuristic 3D Rewards Hub Hero */}
+      <motion.section variants={itemVariants}>
+        <Eco3DSurface variant="vivid" className="p-4 sm:p-6 text-white">
+          <div
+            aria-hidden="true"
+            className="pointer-events-none absolute -top-12 -right-12 w-52 h-52 rounded-full bg-radial from-[#00F5A0]/18 via-amber-400/5 to-transparent blur-2xl"
+          />
+          <div className="relative z-10 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+            <div className="flex items-center gap-3.5 max-w-xl">
+              <div className="eco-photo-frame w-15 h-15 sm:w-18 sm:h-18 rounded-2xl shrink-0">
+                <img
+                  src={dailyQuestChestImg}
+                  onError={e => {
+                    e.currentTarget.src = ECO_PHOTOS.shopBottle;
+                  }}
+                  alt="Mukofotlar markazi"
+                  className="w-full h-full object-cover"
+                />
+              </div>
+              <div className="space-y-1 min-w-0">
+                <EcoMetaLine items={['Mukofotlar markazi', 'EcoHero', `${rewardModules.length} yo‘nalish`]} />
+                <h1 className="text-xl sm:text-3xl font-extrabold tracking-tight text-balance text-white">
+                  Asrang, yig&apos;ing va sovrin yuting
+                </h1>
+                <p className="text-xs sm:text-sm text-emerald-100/80 leading-snug">
+                  Ekologik vazifalarni bajarib EcoCoin to&apos;plang va maktabingizni chempionatda oldinga olib chiqing.
+                </p>
               </div>
             </div>
-            <button
-              onClick={() => setActiveTab('shop')}
-              className="min-h-[44px] px-5 py-2.5 rounded-xl eco-btn-neon text-xs flex items-center gap-2 cursor-pointer"
-            >
-              <Gift className="w-4 h-4" />
-              <span>Eko-Bozor</span>
-            </button>
+
+            <div className="flex flex-wrap items-center gap-3">
+              <div className="eco-well px-4 py-2.5 rounded-2xl flex items-center gap-3">
+                <img
+                  src={ecoCoinBadgeImg}
+                  alt="EcoCoin"
+                  className="w-8 h-8 rounded-full object-cover border border-amber-300/60 shrink-0"
+                />
+                <div>
+                  <div className="text-[10px] text-[#00F5A0] font-semibold">Balans</div>
+                  <div className="text-lg font-extrabold font-mono tabular-nums text-white">
+                    <AnimatedMetricNumber value={user.ecoCoins} suffix=" EC" />
+                  </div>
+                </div>
+              </div>
+              <button
+                onClick={() => setActiveTab('shop')}
+                className="min-h-[44px] px-5 py-2.5 rounded-xl eco-btn-neon text-xs flex items-center gap-2 cursor-pointer"
+              >
+                <Gift className="w-4 h-4" />
+                <span>Eko-Bozor</span>
+              </button>
+            </div>
           </div>
-        </div>
+        </Eco3DSurface>
       </motion.section>
 
       {/* Referral Quick Sharing */}
-      <motion.section
-        variants={itemVariants}
-        className="p-4 sm:p-5 rounded-2xl eco-glass-card flex flex-col lg:flex-row lg:items-center justify-between gap-3 text-white"
-      >
-        <div className="flex items-center gap-3">
-          <div className="w-10 h-10 rounded-xl bg-emerald-500/15 border border-emerald-400/25 flex items-center justify-center text-[#00F5A0] shrink-0">
-            <Users className="w-5 h-5" />
+      <motion.section variants={itemVariants}>
+        <Eco3DSurface variant="card" className="p-4 sm:p-5 flex flex-col lg:flex-row lg:items-center justify-between gap-3 text-white">
+          <div className="flex items-center gap-3">
+            <div className="w-10 h-10 rounded-xl eco-well flex items-center justify-center text-[#00F5A0] shrink-0">
+              <Users className="w-5 h-5" />
+            </div>
+            <div>
+              <h3 className="text-sm font-bold text-white">Do&apos;stingizni taklif qiling</h3>
+              <p className="text-xs text-emerald-100/75">Har bir ro&apos;yxatdan o&apos;tgan do&apos;st uchun +100 EcoCoin</p>
+            </div>
           </div>
-          <div>
-            <h3 className="text-sm font-bold text-white">Do'stingizni taklif qiling</h3>
-            <p className="text-xs text-emerald-100/75">Har bir ro'yxatdan o'tgan do'st uchun +100 EcoCoin</p>
+          <div className="flex flex-col sm:flex-row items-stretch sm:items-center gap-2 w-full lg:w-auto">
+            <div className="flex-1 lg:w-64 px-3.5 py-2.5 rounded-xl eco-glass-input text-xs font-mono text-emerald-100/80 truncate flex items-center">
+              {referralLink}
+            </div>
+            <button
+              onClick={handleCopyLink}
+              className="min-h-[44px] px-4 py-2.5 eco-btn-neon text-xs rounded-xl flex items-center justify-center gap-2 shrink-0 cursor-pointer"
+            >
+              {copiedLink ? <Check className="w-4 h-4" /> : <Copy className="w-4 h-4" />}
+              <span>{copiedLink ? 'Nusxalandi' : 'Havolani nusxalash'}</span>
+            </button>
           </div>
-        </div>
-        <div className="flex flex-col sm:flex-row items-stretch sm:items-center gap-2 w-full lg:w-auto">
-          <div className="flex-1 lg:w-64 px-3.5 py-2.5 rounded-xl eco-glass-input text-xs font-mono text-emerald-100/80 truncate flex items-center">
-            {referralLink}
-          </div>
-          <button
-            onClick={handleCopyLink}
-            className="min-h-[44px] px-4 py-2.5 eco-btn-neon text-xs rounded-xl flex items-center justify-center gap-2 shrink-0 cursor-pointer"
-          >
-            {copiedLink ? <Check className="w-4 h-4" /> : <Copy className="w-4 h-4" />}
-            <span>{copiedLink ? 'Nusxalandi' : 'Havolani nusxalash'}</span>
-          </button>
-        </div>
+        </Eco3DSurface>
       </motion.section>
 
-      {/* Compact 2-Column Mobile Grid of Reward Modules */}
+      {/* Compact 2-Column Mobile Grid of 3D Reward Modules */}
       <section className="space-y-3">
-        <div className="flex items-center justify-between">
-          <h2 className="text-lg sm:text-xl font-extrabold text-white">Mukofot yo'nalishlari</h2>
-          <span className="text-xs text-emerald-100/70 tabular-nums">{rewardModules.length} ta modul</span>
-        </div>
+        <EcoSectionHeader
+          eyebrow="Ekotizim"
+          title="Mukofot yo'nalishlari"
+          action={
+            <span className="text-xs text-emerald-100/70 tabular-nums font-mono">
+              {rewardModules.length} ta modul
+            </span>
+          }
+        />
 
         <div className="grid grid-cols-2 lg:grid-cols-3 gap-2.5 sm:gap-4">
           {rewardModules.map((mod) => (
-            <button
+            <Eco3DSurface
               key={mod.id}
-              type="button"
+              variant="vivid"
+              interactiveTilt
+              className="group p-3 sm:p-4 flex flex-col justify-between gap-3 h-full min-h-[44px] cursor-pointer"
+              role="button"
+              tabIndex={0}
               onClick={() => {
                 triggerHaptic('light');
                 setActiveTab(mod.tabKey as any);
               }}
-              className="group text-left p-3 sm:p-4 rounded-2xl eco-glass-vivid eco-pressable hover:border-[#00F5A0]/65 transition-all cursor-pointer flex flex-col justify-between gap-3 h-full min-h-[44px]"
+              onKeyDown={(e) => {
+                if (e.key === 'Enter' || e.key === ' ') {
+                  e.preventDefault();
+                  triggerHaptic('light');
+                  setActiveTab(mod.tabKey as any);
+                }
+              }}
             >
               <div className="space-y-2">
                 <div className="flex items-center justify-between gap-2">
-                  <div className={`w-9 h-9 rounded-xl flex items-center justify-center eco-glass-subtle ${mod.color}`}>
+                  <div className={`w-9 h-9 rounded-xl flex items-center justify-center eco-well ${mod.color}`}>
                     <mod.icon className="w-4.5 h-4.5" />
                   </div>
                   <span className="text-[11px] font-bold font-mono tabular-nums text-amber-400">
@@ -295,31 +318,30 @@ export const EcoRewardsHubPage: React.FC = () => {
                 <span>{mod.actionText}</span>
                 <ChevronRight className="w-4 h-4 group-hover:translate-x-0.5 transition-transform" />
               </div>
-            </button>
+            </Eco3DSurface>
           ))}
         </div>
       </section>
 
       {/* Championship Callout */}
-      <motion.section
-        variants={itemVariants}
-        className="p-5 sm:p-6 rounded-3xl eco-glass-panel text-white flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4"
-      >
-        <div className="flex items-center gap-4">
-          <div className="w-12 h-12 rounded-2xl bg-emerald-500/20 border border-emerald-400/30 flex items-center justify-center shrink-0">
-            <Globe className="w-6 h-6 text-[#00F5A0]" />
+      <motion.section variants={itemVariants}>
+        <Eco3DSurface variant="panel" className="p-5 sm:p-6 text-white flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4">
+          <div className="flex items-center gap-4">
+            <div className="w-12 h-12 rounded-2xl eco-well flex items-center justify-center shrink-0">
+              <Globe className="w-6 h-6 text-[#00F5A0]" />
+            </div>
+            <div>
+              <h4 className="text-base sm:text-lg font-extrabold text-white">3 Bosqichli Liga</h4>
+              <p className="text-xs text-emerald-100/75">Tuman, viloyat va respublika reytinglarida jonli natijalarni kuzating.</p>
+            </div>
           </div>
-          <div>
-            <h4 className="text-base sm:text-lg font-extrabold text-white">3 Bosqichli Liga</h4>
-            <p className="text-xs text-emerald-100/75">Tuman, viloyat va respublika reytinglarida jonli natijalarni kuzating.</p>
-          </div>
-        </div>
-        <button
-          onClick={() => setActiveTab('championship')}
-          className="min-h-[44px] w-full sm:w-auto px-5 py-2.5 eco-btn-neon rounded-xl text-xs cursor-pointer"
-        >
-          Chempionatga o'tish
-        </button>
+          <button
+            onClick={() => setActiveTab('championship')}
+            className="min-h-[44px] w-full sm:w-auto px-5 py-2.5 eco-btn-neon rounded-xl text-xs cursor-pointer"
+          >
+            Chempionatga o&apos;tish
+          </button>
+        </Eco3DSurface>
       </motion.section>
     </motion.div>
   );

@@ -2,6 +2,7 @@ import React, { useMemo, useState } from 'react';
 import { Settings, Lock, History, Search, CheckCircle2, User, Sun, Moon } from 'lucide-react';
 import { AuditLog, DistrictSectionId } from '../../../types/eco';
 import { useEco } from '../../../context/EcoContext';
+import { Eco3DSurface, EcoSectionHeader } from '../../common/Eco3DPrimitives';
 
 interface DistrictSettingsSectionProps {
   auditLogs: AuditLog[];
@@ -107,7 +108,7 @@ export const DistrictSettingsSection: React.FC<DistrictSettingsSectionProps> = (
             </button>
           </div>
 
-          <div className="grid grid-cols-2 gap-2 p-2.5 rounded-xl eco-glass-subtle">
+          <div className="grid grid-cols-2 gap-2 p-2.5 rounded-xl eco-well">
             <div>
               <div className="text-[10px] text-emerald-100/60">Viloyat</div>
               <div className="font-bold text-white">{user.region}</div>
@@ -194,7 +195,7 @@ export const DistrictSettingsSection: React.FC<DistrictSettingsSectionProps> = (
             </button>
           </form>
 
-          <div className="p-4 rounded-2xl eco-glass-card flex items-center justify-between gap-3">
+          <Eco3DSurface tone="card" className="p-4 flex items-center justify-between gap-3">
             <div>
               <div className="font-black text-sm text-white flex items-center gap-1.5">
                 <Settings className="w-4 h-4 text-[#00F5A0]" />
@@ -211,17 +212,18 @@ export const DistrictSettingsSection: React.FC<DistrictSettingsSectionProps> = (
             >
               Sozlash →
             </button>
-          </div>
+          </Eco3DSurface>
         </div>
       </div>
 
       {/* District-Scoped Audit Log */}
-      <div className="p-4 rounded-2xl eco-glass-card space-y-3 text-xs">
+      <Eco3DSurface tone="card" className="p-4 space-y-3 text-xs">
         <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2">
-          <div className="flex items-center gap-2">
-            <History className="w-4 h-4 text-[#00F5A0]" />
-            <h3 className="text-sm font-black text-white">Tuman boshqaruv audit tarixi ({filteredLogs.length})</h3>
-          </div>
+          <EcoSectionHeader
+            eyebrow="Xavfsizlik jurnali"
+            title={`Tuman boshqaruv audit tarixi (${filteredLogs.length})`}
+            icon={History}
+          />
           <div className="flex flex-wrap gap-2">
             <div className="relative">
               <Search className="w-3.5 h-3.5 text-emerald-200/60 absolute left-3 top-1/2 -translate-y-1/2" />
@@ -282,7 +284,7 @@ export const DistrictSettingsSection: React.FC<DistrictSettingsSectionProps> = (
             </table>
           </div>
         )}
-      </div>
+      </Eco3DSurface>
     </div>
   );
 };

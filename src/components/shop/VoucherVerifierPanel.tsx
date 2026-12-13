@@ -16,6 +16,8 @@ import {
 import QRCode from 'qrcode';
 import { useEco } from '../../context/EcoContext';
 import { VoucherCheckResult } from '../../types/eco';
+import { Eco3DSurface, EcoMetaLine, EcoSectionHeader } from '../common/Eco3DPrimitives';
+import { ECO_PHOTOS } from '../../utils/ecoPhotos';
 
 export const VoucherVerifierPanel: React.FC = () => {
   const { user, checkVoucherCode, verifyAndForwardVoucher, shopOrders } = useEco();
@@ -87,25 +89,13 @@ export const VoucherVerifierPanel: React.FC = () => {
 
   return (
     <div className="space-y-4 text-white">
-      <div className="p-4 sm:p-5 rounded-2xl eco-glass-card space-y-4">
-        <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
-          <div className="flex items-center gap-3">
-            <div className="w-11 h-11 rounded-2xl bg-[#00F5A0]/15 border border-[#00F5A0]/30 text-[#00F5A0] flex items-center justify-center shrink-0">
-              <QrCode className="w-5 h-5" />
-            </div>
-            <div>
-              <h3 className="text-base font-black uppercase tracking-tight text-white">
-                Promokod &amp; QR Vaucher Tekshirgich
-              </h3>
-              <p className="text-xs text-emerald-100/75">
-                O&apos;quvchi yutgan sovg&apos;a promokodini yoki QR havolasini tekshiring, bazadan tasdiqlang va Super Adminga yuboring.
-              </p>
-            </div>
-          </div>
-          <span className="self-start sm:self-center px-3 py-1 rounded-xl bg-[#00F5A0]/15 text-[#00F5A0] border border-[#00F5A0]/30 text-[10px] font-black uppercase tracking-wider">
-            {isSuperOrMod ? 'Super Admin / HQ' : 'Maktab Admin Tekshiruvi'}
-          </span>
-        </div>
+      <Eco3DSurface variant="card" className="p-4 sm:p-5 rounded-3xl space-y-4">
+        <EcoSectionHeader
+          eyebrow={isSuperOrMod ? 'Super Admin / HQ' : 'Maktab Admin Tekshiruvi'}
+          title="Promokod & QR Vaucher Tekshirgich"
+          subtitle="O'quvchi yutgan sovg'a promokodini yoki QR havolasini tekshiring, bazadan tasdiqlang va Super Adminga yuboring."
+          icon={<QrCode className="w-5 h-5" />}
+        />
 
         <form onSubmit={e => handleCheck(e)} className="flex flex-col sm:flex-row gap-2.5">
           <div className="flex-1 relative">
@@ -148,11 +138,17 @@ export const VoucherVerifierPanel: React.FC = () => {
             ) : (
               <div className="space-y-4">
                 <div className="flex flex-col md:flex-row gap-4 items-start">
-                  <img
-                    src={result.order.itemImageUrl || '/assets/eco/gift_leaves.jpg'}
-                    alt={result.order.itemTitle}
-                    className="w-20 h-20 rounded-2xl object-cover border border-[#00F5A0]/30 shrink-0"
-                  />
+                  <div className="w-20 h-20 rounded-2xl eco-photo-frame overflow-hidden shrink-0">
+                    <img
+                      src={result.order.itemImageUrl || ECO_PHOTOS.marketGifts}
+                      alt={result.order.itemTitle}
+                      onError={(e) => {
+                        e.currentTarget.onerror = null;
+                        e.currentTarget.src = ECO_PHOTOS.marketGifts;
+                      }}
+                      className="w-full h-full object-cover"
+                    />
+                  </div>
                   <div className="flex-1 space-y-2">
                     <div className="flex flex-wrap items-center gap-2">
                       <span className="px-2.5 py-1 rounded-lg bg-[#00F5A0] text-[#03150D] text-[10px] font-black uppercase flex items-center gap-1">
@@ -251,11 +247,11 @@ export const VoucherVerifierPanel: React.FC = () => {
             )}
           </div>
         )}
-      </div>
+      </Eco3DSurface>
 
       {/* Quick Recent School/Platform Orders List */}
       {pendingOrForwardedOrders.length > 0 && (
-        <div className="p-4 sm:p-5 rounded-2xl eco-glass-card space-y-3">
+        <Eco3DSurface variant="card" className="p-4 sm:p-5 rounded-3xl space-y-3">
           <h4 className="text-xs font-black uppercase tracking-wider text-[#00F5A0]">
             So&apos;nggi Vaucherlar (Tezkor Tekshirish)
           </h4>
@@ -265,20 +261,21 @@ export const VoucherVerifierPanel: React.FC = () => {
                 key={order.id}
                 type="button"
                 onClick={() => handleCheck(undefined, order.voucherCode)}
-                className="text-left p-3.5 rounded-xl eco-glass-subtle hover:border-[#00F5A0]/50 transition-all space-y-1.5 cursor-pointer"
+                className="text-left p-3.5 rounded-xl eco-well hover:border-[#00F5A0]/50 transition-all space-y-1.5 cursor-pointer eco-pressable"
               >
                 <div className="flex items-center justify-between gap-2">
                   <span className="font-mono text-xs font-black text-[#00F5A0]">{order.voucherCode}</span>
                   <span className="text-[10px] font-bold uppercase text-emerald-200/65">{order.status}</span>
                 </div>
                 <div className="text-xs font-bold truncate text-white">{order.itemTitle}</div>
-                <div className="text-[11px] text-emerald-100/70 truncate">
-                  {order.userName} · {order.schoolName}
-                </div>
+                <EcoMetaLine
+                  items={[order.userName, order.schoolName]}
+                  className="text-[11px] text-emerald-100/70"
+                />
               </button>
             ))}
           </div>
-        </div>
+        </Eco3DSurface>
       )}
     </div>
   );

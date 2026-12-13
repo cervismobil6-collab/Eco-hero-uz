@@ -28,6 +28,7 @@ import {
   SchoolCaptainAwardRecord,
 } from '../../types/eco';
 import { CompactRatingCard, CompactRatingEntry } from '../ratings/CompactRatingCard';
+import { AnimatedMetricNumber, Eco3DSurface, EcoMetaLine } from '../common/Eco3DPrimitives';
 
 interface CoordinatorChampionshipPanelProps {
   roleScope: 'school_admin' | 'district_coordinator' | 'regional_coordinator' | 'super_admin';
@@ -275,8 +276,8 @@ export const CoordinatorChampionshipPanel: React.FC<CoordinatorChampionshipPanel
 
   return (
     <div className="space-y-4">
-      {/* Dark Emerald Glass Header Banner */}
-      <div className="rounded-3xl eco-glass-panel p-4 sm:p-5 text-white space-y-4">
+      {/* Vivid 3D Emerald Glass Header Banner */}
+      <Eco3DSurface variant="vivid" className="rounded-3xl p-4 sm:p-5 text-white space-y-4">
         <div className="flex flex-col lg:flex-row lg:items-center justify-between gap-3">
           <div className="space-y-1">
             <div className="inline-flex items-center gap-1.5 text-[11px] font-black uppercase tracking-wider text-[#00F5A0]">
@@ -299,7 +300,7 @@ export const CoordinatorChampionshipPanel: React.FC<CoordinatorChampionshipPanel
 
           <div className="flex flex-wrap items-center gap-2 shrink-0">
             {stageSchedule && (
-              <div className="px-3 py-2 rounded-xl eco-glass-subtle text-xs font-mono tabular-nums">
+              <div className="px-3 py-2 rounded-xl eco-well text-xs font-mono tabular-nums">
                 <div className="text-[10px] text-emerald-100/75 uppercase">{stageSchedule.cycleLabel}</div>
                 <div className="font-black text-[#00F5A0]">
                   <Clock className="w-3.5 h-3.5 inline mr-1" />
@@ -310,7 +311,7 @@ export const CoordinatorChampionshipPanel: React.FC<CoordinatorChampionshipPanel
             <button
               type="button"
               onClick={() => loadData(false)}
-              className="min-h-[44px] px-3.5 py-2 rounded-xl eco-glass-subtle hover:border-[#00F5A0] text-xs font-bold text-[#00F5A0] inline-flex items-center gap-1.5 cursor-pointer"
+              className="min-h-[44px] px-3.5 py-2 rounded-xl eco-well hover:border-[#00F5A0] text-xs font-bold text-[#00F5A0] inline-flex items-center gap-1.5 cursor-pointer"
             >
               <RefreshCw className={`w-3.5 h-3.5 ${loading ? 'animate-spin' : ''}`} />
               <span>Yangilash</span>
@@ -400,7 +401,7 @@ export const CoordinatorChampionshipPanel: React.FC<CoordinatorChampionshipPanel
             )}
           </button>
         </div>
-      </div>
+      </Eco3DSurface>
 
       {/* Real Anti-Cheat Metrics Strip (for Own School or Stage Summary) */}
       {(mySchoolSummary || schoolsList[0]) && !compact && (
@@ -418,14 +419,14 @@ export const CoordinatorChampionshipPanel: React.FC<CoordinatorChampionshipPanel
             ].map((m, idx) => (
               <div
                 key={idx}
-                className="p-3 rounded-2xl eco-glass-card text-white space-y-1"
+                className="p-3 rounded-2xl eco-well text-white space-y-1"
               >
                 <div className="flex items-center gap-1.5 text-[10px] text-emerald-100/75 font-semibold truncate">
                   <m.icon className="w-3 h-3 text-[#00F5A0] shrink-0" />
                   <span className="truncate">{m.label}</span>
                 </div>
-                <div className="text-base font-black font-mono tabular-nums text-[#00F5A0]">
-                  {Number(m.val).toLocaleString()}
+                <div className="text-base font-black text-[#00F5A0]">
+                  <AnimatedMetricNumber value={Number(m.val)} />
                 </div>
               </div>
             ));
@@ -469,9 +470,11 @@ export const CoordinatorChampionshipPanel: React.FC<CoordinatorChampionshipPanel
                   a => a.schoolId === s.id && a.status !== 'rejected'
                 );
                 return (
-                  <div
+                  <Eco3DSurface
                     key={s.id}
-                    className={`p-4 rounded-2xl eco-glass-card text-white space-y-2.5 ${
+                    variant="card"
+                    interactiveTilt
+                    className={`p-4 rounded-2xl text-white space-y-2.5 ${
                       idx === 0
                         ? '!border-amber-400/60 shadow-[0_0_24px_rgba(251,191,36,0.14)]'
                         : idx === 1
@@ -480,7 +483,7 @@ export const CoordinatorChampionshipPanel: React.FC<CoordinatorChampionshipPanel
                     }`}
                   >
                     <div className="flex items-center justify-between gap-2">
-                      <span className="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-lg bg-amber-400/15 text-amber-300 font-mono tabular-nums text-xs font-black">
+                      <span className="inline-flex items-center gap-1 text-amber-300 font-mono tabular-nums text-xs font-black">
                         <Crown className="w-3.5 h-3.5" /> #{s.rank} O‘RIN
                       </span>
                       <span className="font-mono font-black text-[#00F5A0] text-sm tabular-nums">
@@ -489,22 +492,23 @@ export const CoordinatorChampionshipPanel: React.FC<CoordinatorChampionshipPanel
                     </div>
                     <div>
                       <div className="font-black text-sm truncate">{s.name}</div>
-                      <div className="text-[11px] text-emerald-100/75 truncate">
-                        {s.district} · Sardor: {s.captainName || 'Tayinlanmagan'}
-                      </div>
+                      <EcoMetaLine
+                        items={[s.district, `Sardor: ${s.captainName || 'Tayinlanmagan'}`]}
+                        className="text-[11px] text-emerald-100/75 mt-0.5"
+                      />
                     </div>
                     <div className="grid grid-cols-3 gap-1.5 pt-2 border-t border-emerald-500/15 text-center text-[10px]">
-                      <div className="p-1.5 rounded-lg eco-glass-subtle">
+                      <div className="p-1.5 rounded-lg eco-well">
                         <div className="text-emerald-100/75">Faol</div>
                         <div className="font-mono tabular-nums font-bold text-white">{s.activeUsersCount ?? s.studentsCount ?? 0}</div>
                       </div>
-                      <div className="p-1.5 rounded-lg eco-glass-subtle">
+                      <div className="p-1.5 rounded-lg eco-well">
                         <div className="text-emerald-100/75">Test/Missiya</div>
                         <div className="font-mono tabular-nums font-bold text-[#00F5A0]">
                           {(s.completedTestsCount || 0) + (s.completedMissionsCount || 0)}
                         </div>
                       </div>
-                      <div className="p-1.5 rounded-lg eco-glass-subtle">
+                      <div className="p-1.5 rounded-lg eco-well">
                         <div className="text-emerald-100/75">Hisobot</div>
                         <div className="font-mono tabular-nums font-bold text-amber-300">
                           {s.verifiedReportsCount ?? s.resolvedReports ?? 0}
@@ -515,7 +519,7 @@ export const CoordinatorChampionshipPanel: React.FC<CoordinatorChampionshipPanel
                     {roleScope !== 'school_admin' && (
                       <div className="pt-1">
                         {existingAward ? (
-                          <div className="px-3 py-2 min-h-[44px] rounded-xl eco-glass-subtle text-[11px] font-bold flex items-center justify-between">
+                          <div className="px-3 py-2 min-h-[44px] rounded-xl eco-well text-[11px] font-bold flex items-center justify-between">
                             <span className={existingAward.status === 'approved' ? 'text-[#00F5A0]' : 'text-amber-300'}>
                               {existingAward.status === 'approved' ? 'Taqdirlangan ✓' : 'Super Admin kutilmoqda'}
                             </span>
@@ -538,7 +542,7 @@ export const CoordinatorChampionshipPanel: React.FC<CoordinatorChampionshipPanel
                         )}
                       </div>
                     )}
-                  </div>
+                  </Eco3DSurface>
                 );
               })}
             </div>
@@ -585,10 +589,10 @@ export const CoordinatorChampionshipPanel: React.FC<CoordinatorChampionshipPanel
       {/* SUBTAB 4: SCHOOL CAPTAIN AWARDS MANAGEMENT */}
       {subTab === 'awards' && (
         <div className="space-y-4">
-          <div className="p-4 sm:p-5 rounded-3xl eco-glass-card text-white space-y-3">
+          <Eco3DSurface variant="panel" className="p-4 sm:p-5 rounded-3xl text-white space-y-3">
             <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2">
               <div>
-                <h3 className="text-base font-black flex items-center gap-2">
+                <h3 className="font-display text-base font-black flex items-center gap-2">
                   <Crown className="w-4 h-4 text-amber-400" />
                   <span>G‘olib Maktab Sardorlarini Taqdirlash & Tasdiqlash</span>
                 </h3>
@@ -617,7 +621,7 @@ export const CoordinatorChampionshipPanel: React.FC<CoordinatorChampionshipPanel
             </div>
 
             {awards.length === 0 ? (
-              <div className="py-10 text-center text-xs text-emerald-100/75 eco-glass-subtle rounded-2xl">
+              <div className="py-10 text-center text-xs text-emerald-100/75 eco-well rounded-2xl">
                 Hozircha maktab sardori taqdirlash yozuvlari mavjud emas.
               </div>
             ) : (
@@ -625,7 +629,7 @@ export const CoordinatorChampionshipPanel: React.FC<CoordinatorChampionshipPanel
                 {awards.map(aw => (
                   <div
                     key={aw.id}
-                    className="p-3.5 sm:p-4 rounded-2xl eco-glass-subtle flex flex-col lg:flex-row lg:items-center justify-between gap-3 text-xs"
+                    className="p-3.5 sm:p-4 rounded-2xl eco-well flex flex-col lg:flex-row lg:items-center justify-between gap-3 text-xs"
                   >
                     <div className="space-y-1 min-w-0">
                       <div className="flex flex-wrap items-center gap-2">
@@ -704,38 +708,39 @@ export const CoordinatorChampionshipPanel: React.FC<CoordinatorChampionshipPanel
                 ))}
               </div>
             )}
-          </div>
+          </Eco3DSurface>
         </div>
       )}
 
       {/* Proposal Modal */}
       {proposeTarget && (
-        <div className="fixed inset-0 z-50 bg-black/80 backdrop-blur-sm flex items-center justify-center p-4">
+        <div className="fixed inset-0 z-50 bg-black/80 backdrop-blur-md flex items-center justify-center p-4">
           <form
             onSubmit={handleProposeSubmit}
-            className="w-full max-w-md rounded-3xl eco-glass-panel border-[#00F5A0]/40 p-5 sm:p-6 text-white space-y-4"
+            className="w-full max-w-md rounded-3xl eco-glass-panel border-[#00F5A0]/40 p-5 sm:p-6 text-white space-y-4 shadow-[0_28px_72px_rgba(0,0,0,0.75)]"
           >
             <div className="flex items-center justify-between gap-2">
               <div className="flex items-center gap-2">
                 <Crown className="w-5 h-5 text-amber-400" />
-                <h3 className="text-base font-black">Maktab Sardorini Taqdirlashga Taklif</h3>
+                <h3 className="font-display text-base font-black">Maktab Sardorini Taqdirlashga Taklif</h3>
               </div>
               <button
                 type="button"
                 onClick={() => setProposeTarget(null)}
-                className="min-h-[44px] min-w-[44px] px-2.5 rounded-xl eco-glass-subtle text-xs font-bold text-emerald-100/75 hover:text-white cursor-pointer"
+                className="min-h-[44px] min-w-[44px] px-2.5 rounded-xl eco-well text-xs font-bold text-emerald-100/75 hover:text-white cursor-pointer"
               >
                 Yopish
               </button>
             </div>
 
-            <div className="p-3.5 rounded-2xl eco-glass-subtle space-y-1 text-xs">
+            <div className="p-3.5 rounded-2xl eco-well space-y-1 text-xs">
               <div className="font-black text-[#00F5A0]">
                 #{proposeTarget.rank}-o‘rin · {proposeTarget.name}
               </div>
-              <div className="text-emerald-100/75">
-                Sardor: <b>{proposeTarget.captainName || 'Maktab Sardori'}</b> · {proposeTarget.district}
-              </div>
+              <EcoMetaLine
+                items={[`Sardor: ${proposeTarget.captainName || 'Maktab Sardori'}`, proposeTarget.district]}
+                className="text-emerald-100/75"
+              />
               <div className="text-amber-300 font-mono tabular-nums font-bold">
                 Haqiqiy ball: {Number(proposeTarget.realScore ?? proposeTarget.points ?? 0).toLocaleString()}
               </div>

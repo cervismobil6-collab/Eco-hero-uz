@@ -75,7 +75,7 @@ export function getReportStatusBadge(status: string): { label: string; cls: stri
     return { label: "Ma'lumot kerak", cls: 'bg-amber-500/15 text-amber-600 dark:text-amber-300 border-amber-500/30' };
   }
   if (s === 'rejected') {
-    return { label: 'Rad etilgan', cls: 'bg-slate-500/15 text-slate-500 dark:text-slate-400 border-slate-500/30' };
+    return { label: 'Rad etilgan', cls: 'bg-[#03150D]/80 text-emerald-100/65 border-emerald-500/25' };
   }
   return { label: 'Kutilmoqda', cls: 'bg-amber-500/15 text-amber-600 dark:text-amber-300 border-amber-500/30' };
 }

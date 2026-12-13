@@ -39,7 +39,12 @@ import {
   RosterAmbassadorEntry,
   RosterStudentEntry,
 } from '../../types/eco';
-import cabinetCaptainBannerImg from '../../assets/images/cabinet_captain_banner_1795687841413.jpg';
+import {
+  AnimatedMetricNumber,
+  Eco3DSurface,
+  EcoMetaLine,
+} from '../common/Eco3DPrimitives';
+import { ECO_PHOTOS } from '../../utils/ecoPhotos';
 
 export const SchoolCaptainDashboardView: React.FC = () => {
   const {
@@ -341,35 +346,39 @@ export const SchoolCaptainDashboardView: React.FC = () => {
 
   return (
     <div className="space-y-4">
-      {/* Compact Duolingo Dark-Emerald Hero Header */}
-      <div className="p-4 sm:p-5 rounded-3xl eco-glass-panel text-white flex flex-col lg:flex-row lg:items-center justify-between gap-4">
+      {/* Compact Dark-Emerald 3D Hero Header */}
+      <Eco3DSurface variant="vivid" className="p-4 sm:p-5 text-white flex flex-col lg:flex-row lg:items-center justify-between gap-4">
         <div className="flex items-center gap-3.5 min-w-0">
-          <img
-            src={cabinetCaptainBannerImg}
-            alt="Maktab Sardori Kabineti"
-            referrerPolicy="no-referrer"
-            className="w-14 h-14 sm:w-16 sm:h-16 rounded-2xl object-cover border border-emerald-400/40 shrink-0 shadow-md"
-          />
+          <div className="w-14 h-14 sm:w-16 sm:h-16 rounded-2xl overflow-hidden eco-photo-frame border border-emerald-400/40 shrink-0 shadow-md">
+            <img
+              src={ECO_PHOTOS.captainBanner}
+              alt="Maktab Sardori Kabineti"
+              referrerPolicy="no-referrer"
+              className="w-full h-full object-cover"
+            />
+          </div>
           <div className="min-w-0">
-            <div className="text-[11px] font-bold text-[#00F5A0] uppercase tracking-wider truncate">
-              Maktab Sardori Kabineti · {mySchool?.district || user.district}
-            </div>
+            <EcoMetaLine
+              items={['Maktab Sardori Kabineti', mySchool?.district || user.district]}
+              className="text-[11px] font-bold text-[#00F5A0] uppercase tracking-wider truncate"
+            />
             <h2 className="text-lg sm:text-2xl font-extrabold tracking-tight text-white truncate">
               {mySchool?.name || user.schoolName}
             </h2>
-            <p className="text-xs text-emerald-100/75 truncate">
-              {mySchool?.region || user.region} · Sardor: {user.fullName}
-            </p>
+            <EcoMetaLine
+              items={[mySchool?.region || user.region, `Sardor: ${user.fullName}`]}
+              className="text-xs text-emerald-100/75 truncate"
+            />
           </div>
         </div>
         <div className="grid grid-cols-2 gap-2.5 shrink-0">
-          <div className="px-3.5 py-2.5 rounded-2xl eco-glass-subtle">
-            <div className="text-lg sm:text-xl font-black font-mono tabular-nums text-[#00F5A0]">
-              {(mySchoolRating?.realScore ?? mySchool?.totalCoins ?? 0).toLocaleString()}
+          <div className="px-3.5 py-2.5 rounded-2xl eco-well">
+            <div className="text-lg sm:text-xl font-black text-[#00F5A0]">
+              <AnimatedMetricNumber value={mySchoolRating?.realScore ?? mySchool?.totalCoins ?? 0} />
             </div>
             <div className="text-[10px] font-semibold text-emerald-100/70">Maktab real bali</div>
           </div>
-          <div className="px-3.5 py-2.5 rounded-2xl eco-glass-subtle !border-amber-500/30">
+          <div className="px-3.5 py-2.5 rounded-2xl eco-well !border-amber-500/30">
             <div className="text-lg sm:text-xl font-black font-mono tabular-nums text-amber-400">
               #{mySchoolRating?.rank || mySchool?.ratingRank || 1}
               {districtDetails?.totalSchoolsInDistrict ? ` / ${districtDetails.totalSchoolsInDistrict}` : ''}
@@ -377,28 +386,32 @@ export const SchoolCaptainDashboardView: React.FC = () => {
             <div className="text-[10px] font-semibold text-emerald-100/70">Tuman reytingi</div>
           </div>
         </div>
-      </div>
+      </Eco3DSurface>
 
       {/* Compact KPI Row */}
       <div className="grid grid-cols-2 lg:grid-cols-4 gap-3">
-        <div className="p-3.5 rounded-2xl eco-glass-card space-y-0.5">
+        <div className="p-3.5 rounded-2xl eco-well space-y-0.5">
           <div className="text-[11px] font-medium text-emerald-100/70">O‘quvchilar (Jonli)</div>
-          <div className="text-xl font-black font-mono tabular-nums text-white">
-            {exactRegisteredStudentsCount} ta
+          <div className="text-xl font-black text-white">
+            <AnimatedMetricNumber value={exactRegisteredStudentsCount} suffix=" ta" />
           </div>
         </div>
-        <div className="p-3.5 rounded-2xl eco-glass-card space-y-0.5">
+        <div className="p-3.5 rounded-2xl eco-well space-y-0.5">
           <div className="text-[11px] font-medium text-emerald-100/70">Maktab Eko-Elchilari</div>
-          <div className="text-xl font-black font-mono tabular-nums text-[#00F5A0]">{schoolAmbassadors.length}</div>
+          <div className="text-xl font-black text-[#00F5A0]">
+            <AnimatedMetricNumber value={schoolAmbassadors.length} />
+          </div>
         </div>
-        <div className="p-3.5 rounded-2xl eco-glass-card space-y-0.5">
+        <div className="p-3.5 rounded-2xl eco-well space-y-0.5">
           <div className="text-[11px] font-medium text-emerald-100/70">Kelgan elchi arizalari</div>
-          <div className="text-xl font-black font-mono tabular-nums text-amber-400">{incomingAmbassadorApplications.length}</div>
+          <div className="text-xl font-black text-amber-400">
+            <AnimatedMetricNumber value={incomingAmbassadorApplications.length} />
+          </div>
         </div>
-        <div className="p-3.5 rounded-2xl eco-glass-card space-y-0.5">
+        <div className="p-3.5 rounded-2xl eco-well space-y-0.5">
           <div className="text-[11px] font-medium text-emerald-100/70">Oy oxirigacha qoldi</div>
-          <div className="text-xl font-black font-mono tabular-nums text-emerald-300">
-            {districtDetails?.daysRemainingInMonth ?? 15} kun
+          <div className="text-xl font-black text-emerald-300">
+            <AnimatedMetricNumber value={districtDetails?.daysRemainingInMonth ?? 15} suffix=" kun" />
           </div>
         </div>
       </div>
@@ -427,7 +440,7 @@ export const SchoolCaptainDashboardView: React.FC = () => {
               {tab.badge > 0 && (
                 <span
                   className={`px-1.5 py-0.5 rounded-full text-[10px] font-black font-mono tabular-nums ${
-                    active ? 'bg-[#03150D] text-[#00F5A0]' : 'bg-amber-500 text-slate-950'
+                    active ? 'bg-[#03150D] text-[#00F5A0]' : 'bg-amber-400 text-[#03150D]'
                   }`}
                 >
                   {tab.badge}
@@ -455,7 +468,7 @@ export const SchoolCaptainDashboardView: React.FC = () => {
               <CheckCircle2 className="w-4 h-4 text-emerald-500" />
               <span>Bugungi Missiyalarni Tekshirish</span>
               {pendingDailySubmissions.length > 0 && (
-                <span className="px-2 py-0.5 rounded-full bg-emerald-500 text-slate-950 text-[11px] font-black font-mono tabular-nums">
+                <span className="px-2 py-0.5 rounded-full bg-[#00F5A0] text-[#03150D] text-[11px] font-black font-mono tabular-nums">
                   {pendingDailySubmissions.length} ta kutilmoqda
                 </span>
               )}

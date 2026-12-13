@@ -130,15 +130,15 @@ export const RoleSwitcherModal: React.FC = () => {
           initial={{ opacity: 0, scale: 0.95, y: 12 }}
           animate={{ opacity: 1, scale: 1, y: 0 }}
           exit={{ opacity: 0, scale: 0.95, y: 12 }}
-          className="w-full max-w-md rounded-3xl eco-glass-panel border-[#00F5A0]/30 overflow-hidden text-white"
+          className="w-full max-w-md rounded-3xl eco-glass-panel border-[#00F5A0]/35 overflow-hidden text-white shadow-[0_28px_72px_rgba(0,0,0,0.75)]"
         >
           <div className="p-5 border-b border-emerald-500/20 flex items-center justify-between gap-3">
             <div className="flex items-center gap-3 min-w-0">
-              <div className="w-10 h-10 rounded-2xl bg-emerald-500/15 border border-[#00F5A0]/35 flex items-center justify-center text-[#00F5A0] shrink-0">
+              <div className="w-10 h-10 rounded-2xl eco-well border-[#00F5A0]/35 flex items-center justify-center text-[#00F5A0] shrink-0">
                 <UserCheck className="w-5 h-5" />
               </div>
               <div className="min-w-0">
-                <h2 className="text-base font-black text-white truncate">
+                <h2 className="font-display text-base font-black text-white truncate">
                   Rolni almashtirish
                 </h2>
                 <p className="text-[11px] text-emerald-100/75 truncate tabular-nums">
@@ -150,7 +150,7 @@ export const RoleSwitcherModal: React.FC = () => {
               type="button"
               onClick={closeRoleSwitcher}
               aria-label="Yopish"
-              className="p-2 rounded-xl text-emerald-100/75 hover:text-white eco-glass-subtle cursor-pointer min-h-[44px] min-w-[44px] flex items-center justify-center"
+              className="p-2 rounded-xl text-emerald-100/75 hover:text-white eco-well cursor-pointer min-h-[44px] min-w-[44px] flex items-center justify-center transition-colors"
             >
               <X className="w-4 h-4" />
             </button>
@@ -170,10 +170,10 @@ export const RoleSwitcherModal: React.FC = () => {
                   type="button"
                   disabled={switchingTo !== null}
                   onClick={() => handleSelectRole(roleKey)}
-                  className={`w-full p-3.5 rounded-2xl border text-left transition-all flex items-center gap-3 cursor-pointer min-h-[56px] ${
+                  className={`w-full p-3.5 rounded-2xl border text-left transition-all flex items-center gap-3 cursor-pointer min-h-[56px] eco-pressable ${
                     isCurrent
-                      ? 'bg-gradient-to-r from-[#00F5A0]/20 to-emerald-500/15 border-[#00F5A0]/60'
-                      : 'eco-glass-subtle hover:border-[#00F5A0]/45'
+                      ? 'bg-gradient-to-r from-[#00F5A0]/20 to-emerald-500/15 border-[#00F5A0]/60 shadow-[0_8px_24px_-8px_rgba(0,245,160,0.3)]'
+                      : 'eco-well hover:border-[#00F5A0]/45'
                   }`}
                 >
                   <div
@@ -187,8 +187,8 @@ export const RoleSwitcherModal: React.FC = () => {
                         {serverMeta?.labelUz || meta.label}
                       </span>
                       {isCurrent && (
-                        <span className="px-2 py-0.5 rounded-md bg-[#00F5A0] text-[#03150D] text-[9px] font-black uppercase tracking-wider">
-                          Faol
+                        <span className="text-[10px] font-black uppercase tracking-wider text-[#00F5A0]">
+                          · Faol
                         </span>
                       )}
                     </div>
@@ -200,7 +200,7 @@ export const RoleSwitcherModal: React.FC = () => {
                     {isBusy ? (
                       <Loader2 className="w-4 h-4 animate-spin text-[#00F5A0]" />
                     ) : isCurrent ? (
-                      <div className="w-7 h-7 rounded-full bg-[#00F5A0] text-[#03150D] flex items-center justify-center">
+                      <div className="w-7 h-7 rounded-xl bg-[#00F5A0] text-[#03150D] flex items-center justify-center">
                         <Check className="w-4 h-4 stroke-[3]" />
                       </div>
                     ) : null}
@@ -210,7 +210,7 @@ export const RoleSwitcherModal: React.FC = () => {
             })}
           </div>
 
-          <div className="p-4 border-t border-emerald-500/20 bg-emerald-950/35 flex items-center justify-between gap-2">
+          <div className="p-4 border-t border-emerald-500/20 eco-well rounded-none flex items-center justify-between gap-2">
             <span className="text-[11px] text-emerald-100/75 font-medium">
               Rol o‘zgarganda hech bir vakolat o‘chirilmaydi
             </span>

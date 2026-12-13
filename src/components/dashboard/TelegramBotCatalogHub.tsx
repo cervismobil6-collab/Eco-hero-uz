@@ -21,6 +21,12 @@ import {
   buildCatalogSubmissionText,
   formatBotFatherCommandsText,
 } from '../../data/botCatalogPack';
+import {
+  AnimatedMetricNumber,
+  Eco3DSurface,
+  EcoMetaLine,
+  EcoSectionHeader,
+} from '../common/Eco3DPrimitives';
 
 interface CatalogSubmissionRecord {
   submitted: boolean;
@@ -231,43 +237,37 @@ export const TelegramBotCatalogHub: React.FC<TelegramBotCatalogHubProps> = ({
   return (
     <div className="space-y-5">
       {/* SECTION A: @BOTFATHER PROFILE & AUTO SYNC */}
-      <div className="p-4 sm:p-5 eco-glass-card rounded-2xl space-y-4">
-        <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
-          <div className="flex items-center gap-3">
-            <div className="w-10 h-10 rounded-xl bg-[#00F5A0]/15 border border-[#00F5A0]/30 text-[#00F5A0] flex items-center justify-center shrink-0">
-              <Sparkles className="w-5 h-5" />
+      <Eco3DSurface variant="panel" className="p-4 sm:p-5 rounded-3xl space-y-4">
+        <EcoSectionHeader
+          eyebrow="Telegram Ekotizimi"
+          title="@BotFather Profili va Qidiruv Kataloglari To‘plami"
+          subtitle="Bot nomi, /setabouttext, /setdescription, /setcommands va rasmlar — 1 klik bilan sinxronlash"
+          icon={<Sparkles className="w-5 h-5" />}
+          action={
+            <div className="flex flex-wrap items-center gap-2">
+              {lastSyncedAt && (
+                <EcoMetaLine
+                  items={[`Oxirgi sinxron: ${new Date(lastSyncedAt).toLocaleString('uz-UZ')}`]}
+                  className="text-emerald-300"
+                />
+              )}
+              <button
+                type="button"
+                onClick={loadCatalogPack}
+                disabled={loadingPack}
+                className="px-3 py-1.5 min-h-[40px] rounded-xl eco-well eco-pressable text-white text-xs font-bold flex items-center gap-1.5 cursor-pointer disabled:opacity-50"
+              >
+                <RefreshCw className={`w-3.5 h-3.5 text-[#00F5A0] ${loadingPack ? 'animate-spin' : ''}`} />
+                <span>Yangilash</span>
+              </button>
             </div>
-            <div>
-              <h3 className="text-sm font-black tracking-tight text-white">
-                @BotFather Profili va Qidiruv Kataloglari To‘plami
-              </h3>
-              <p className="text-xs text-emerald-100/75">
-                Bot nomi, /setabouttext, /setdescription, /setcommands va rasmlar — 1 klik bilan sinxronlash
-              </p>
-            </div>
-          </div>
-          <div className="flex flex-wrap items-center gap-2">
-            {lastSyncedAt && (
-              <span className="px-2.5 py-1 rounded-lg bg-emerald-500/15 border border-emerald-500/30 text-emerald-300 text-[11px] font-bold">
-                Oxirgi sinxron: {new Date(lastSyncedAt).toLocaleString('uz-UZ')}
-              </span>
-            )}
-            <button
-              type="button"
-              onClick={loadCatalogPack}
-              disabled={loadingPack}
-              className="px-3 py-1.5 min-h-[40px] rounded-xl eco-glass-subtle text-white text-xs font-bold flex items-center gap-1.5 cursor-pointer disabled:opacity-50"
-            >
-              <RefreshCw className={`w-3.5 h-3.5 text-[#00F5A0] ${loadingPack ? 'animate-spin' : ''}`} />
-              <span>Yangilash</span>
-            </button>
-          </div>
-        </div>
+          }
+        />
 
         {/* Visual Assets for /setuserpic & Banner */}
         <div className="grid grid-cols-1 md:grid-cols-2 gap-3">
-          <div className="p-3.5 rounded-2xl eco-glass-subtle flex items-center gap-3.5">
-            <div className="w-16 h-16 rounded-2xl overflow-hidden bg-[#03150D] border border-emerald-500/30 shrink-0 flex items-center justify-center">
+          <div className="p-3.5 rounded-2xl eco-well flex items-center gap-3.5">
+            <div className="w-16 h-16 rounded-2xl eco-photo-frame overflow-hidden shrink-0 flex items-center justify-center">
               {!avatarImgError ? (
                 <img
                   src={BOT_PROFILE_SEO_PACK.avatarPath}
@@ -288,7 +288,7 @@ export const TelegramBotCatalogHub: React.FC<TelegramBotCatalogHubProps> = ({
               <a
                 href={BOT_PROFILE_SEO_PACK.avatarPath}
                 download="ecohero-bot-avatar-512.png"
-                className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg eco-btn-neon text-[11px]"
+                className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg eco-btn-neon eco-pressable text-[11px]"
               >
                 <Download className="w-3.5 h-3.5" />
                 <span>Yuklab olish (/setuserpic)</span>
@@ -296,8 +296,8 @@ export const TelegramBotCatalogHub: React.FC<TelegramBotCatalogHubProps> = ({
             </div>
           </div>
 
-          <div className="p-3.5 rounded-2xl eco-glass-subtle flex items-center gap-3.5">
-            <div className="w-24 h-16 rounded-xl overflow-hidden bg-[#03150D] border border-emerald-500/30 shrink-0 flex items-center justify-center">
+          <div className="p-3.5 rounded-2xl eco-well flex items-center gap-3.5">
+            <div className="w-24 h-16 rounded-xl eco-photo-frame overflow-hidden shrink-0 flex items-center justify-center">
               {!coverImgError ? (
                 <img
                   src={BOT_PROFILE_SEO_PACK.coverPath}
@@ -333,7 +333,7 @@ export const TelegramBotCatalogHub: React.FC<TelegramBotCatalogHubProps> = ({
             type="button"
             onClick={handleSyncBotFatherProfile}
             disabled={syncingBotFather}
-            className="w-full py-3 px-4 min-h-[46px] eco-btn-neon active:translate-y-[1px] rounded-xl text-xs flex items-center justify-center gap-2 cursor-pointer disabled:opacity-50"
+            className="w-full py-3 px-4 min-h-[46px] eco-btn-neon eco-pressable rounded-xl text-xs flex items-center justify-center gap-2 cursor-pointer disabled:opacity-50"
           >
             <RefreshCw className={`w-4 h-4 ${syncingBotFather ? 'animate-spin' : ''}`} />
             <span>
@@ -380,7 +380,7 @@ export const TelegramBotCatalogHub: React.FC<TelegramBotCatalogHubProps> = ({
           )}
 
           {indexNowLastPingAt && indexNowResults && (
-            <div className="p-2.5 rounded-xl eco-glass-subtle text-[11px] flex flex-wrap items-center gap-2">
+            <div className="p-2.5 rounded-xl eco-well text-[11px] flex flex-wrap items-center gap-2">
               <span className="font-bold text-emerald-100/75">Avto Qidiruv Ping:</span>
               {(indexNowResults.indexnow_global || indexNowResults.bing_webmaster) && (
                 <span
@@ -422,7 +422,7 @@ export const TelegramBotCatalogHub: React.FC<TelegramBotCatalogHubProps> = ({
         {/* Ready-to-copy @BotFather texts */}
         <div className="grid grid-cols-1 lg:grid-cols-2 gap-3">
           {/* Short Description (/setabouttext) */}
-          <div className="p-3.5 rounded-xl eco-glass-subtle space-y-2">
+          <div className="p-3.5 rounded-2xl eco-well space-y-2">
             <div className="flex items-center justify-between gap-2">
               <div className="flex items-center gap-2">
                 <span className="text-xs font-black text-white">Qisqa matn (/setabouttext)</span>
@@ -451,7 +451,7 @@ export const TelegramBotCatalogHub: React.FC<TelegramBotCatalogHubProps> = ({
           </div>
 
           {/* Bot Name + Public Links */}
-          <div className="p-3.5 rounded-xl eco-glass-subtle space-y-2">
+          <div className="p-3.5 rounded-2xl eco-well space-y-2">
             <div className="flex items-center justify-between gap-2">
               <span className="text-xs font-black text-white">Bot Nomi (/setname) &amp; Katalog JSON</span>
               <button
@@ -535,7 +535,7 @@ export const TelegramBotCatalogHub: React.FC<TelegramBotCatalogHubProps> = ({
           </div>
 
           {/* Full Description (/setdescription) */}
-          <div className="p-3.5 rounded-xl eco-glass-subtle space-y-2">
+          <div className="p-3.5 rounded-2xl eco-well space-y-2">
             <div className="flex items-center justify-between gap-2">
               <div className="flex items-center gap-2">
                 <span className="text-xs font-black text-white">Bot Tavsifi (/setdescription)</span>
@@ -564,7 +564,7 @@ export const TelegramBotCatalogHub: React.FC<TelegramBotCatalogHubProps> = ({
           </div>
 
           {/* Commands (/setcommands) */}
-          <div className="p-3.5 rounded-xl eco-glass-subtle space-y-2">
+          <div className="p-3.5 rounded-2xl eco-well space-y-2">
             <div className="flex items-center justify-between gap-2">
               <div className="flex items-center gap-2">
                 <Terminal className="w-3.5 h-3.5 text-[#00F5A0]" />
@@ -591,32 +591,27 @@ export const TelegramBotCatalogHub: React.FC<TelegramBotCatalogHubProps> = ({
             </pre>
           </div>
         </div>
-      </div>
+      </Eco3DSurface>
 
       {/* SECTION B: SEARCH & CATALOG DISCOVERY VERIFIER */}
-      <div className="p-4 sm:p-5 eco-glass-card rounded-2xl space-y-3.5">
-        <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
-          <div className="flex items-center gap-3">
-            <div className="w-10 h-10 rounded-xl bg-sky-500/15 border border-sky-400/30 text-sky-300 flex items-center justify-center shrink-0">
-              <Globe className="w-5 h-5" />
-            </div>
-            <div>
-              <h3 className="text-sm font-black tracking-tight text-white">Qidiruv &amp; Katalog SEO Tekshiruvi</h3>
-              <p className="text-xs text-emerald-100/75">
-                Google, Yandex, Bing va Telegram kataloglari uchun barcha texnik fayllar va jonli bot holatini tekshirish
-              </p>
-            </div>
-          </div>
-          <button
-            type="button"
-            onClick={handleVerifySeoDiscovery}
-            disabled={verifyingSeo}
-            className="px-4 py-2.5 min-h-[44px] rounded-xl bg-sky-500 hover:bg-sky-400 text-[#03150D] text-xs font-black flex items-center justify-center gap-2 cursor-pointer disabled:opacity-50 shrink-0"
-          >
-            <Search className={`w-4 h-4 ${verifyingSeo ? 'animate-pulse' : ''}`} />
-            <span>{verifyingSeo ? 'Tekshirilmoqda...' : 'Qidiruv & Katalog Tayyorligini Tekshirish'}</span>
-          </button>
-        </div>
+      <Eco3DSurface variant="panel" className="p-4 sm:p-5 rounded-3xl space-y-3.5">
+        <EcoSectionHeader
+          eyebrow="Indekslash Nazorati"
+          title="Qidiruv & Katalog SEO Tekshiruvi"
+          subtitle="Google, Yandex, Bing va Telegram kataloglari uchun texnik fayllar va jonli bot holatini tekshirish"
+          icon={<Globe className="w-5 h-5" />}
+          action={
+            <button
+              type="button"
+              onClick={handleVerifySeoDiscovery}
+              disabled={verifyingSeo}
+              className="px-4 py-2.5 min-h-[44px] rounded-xl eco-pressable bg-sky-500 hover:bg-sky-400 text-[#03150D] text-xs font-black flex items-center justify-center gap-2 cursor-pointer disabled:opacity-50 shrink-0"
+            >
+              <Search className={`w-4 h-4 ${verifyingSeo ? 'animate-pulse' : ''}`} />
+              <span>{verifyingSeo ? 'Tekshirilmoqda...' : 'Qidiruv & Katalog Tayyorligini Tekshirish'}</span>
+            </button>
+          }
+        />
 
         {seoChecks && (
           <div className="space-y-3 pt-1">
@@ -647,7 +642,7 @@ export const TelegramBotCatalogHub: React.FC<TelegramBotCatalogHubProps> = ({
             </div>
 
             {seoChecks.telegramLiveProfile && (
-              <div className="p-3.5 rounded-xl bg-emerald-500/10 border border-emerald-500/25 text-xs space-y-1">
+              <div className="p-3.5 rounded-2xl eco-well border border-emerald-500/25 text-xs space-y-1">
                 <div className="font-black text-[#00F5A0]">
                   Telegram Bot Jonli Profil Holati (@{botUsername}):
                 </div>
@@ -665,23 +660,21 @@ export const TelegramBotCatalogHub: React.FC<TelegramBotCatalogHubProps> = ({
             )}
           </div>
         )}
-      </div>
+      </Eco3DSurface>
 
       {/* SECTION C: TOP 30 CATALOGS & SEARCH DIRECTORIES */}
-      <div className="p-4 sm:p-5 eco-glass-card rounded-2xl space-y-4">
-        <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
-          <div>
-            <h3 className="text-sm font-black tracking-tight text-white">
-              30 ta Tekshirilgan Haqiqiy Katalog va Qidiruv Tizimlari
-            </h3>
-            <p className="text-xs text-emerald-100/75">
-              Barcha 30 ta manzil jonli tekshirilgan (404 yo‘q): «Avto API» lar server orqali ulanadi, Telegram bot va veb kataloglar esa tayyor to‘plam bilan ochiladi
-            </p>
-          </div>
-          <div className="px-3 py-1.5 rounded-xl bg-emerald-500/15 border border-emerald-500/30 text-[#00F5A0] text-xs font-black tabular-nums self-start sm:self-auto">
-            {connectedCount} / {TOP_30_BOT_CATALOGS.length} ulandi
-          </div>
-        </div>
+      <Eco3DSurface variant="panel" className="p-4 sm:p-5 rounded-3xl space-y-4">
+        <EcoSectionHeader
+          eyebrow="Global Indekslash"
+          title="30 ta Tekshirilgan Haqiqiy Katalog va Qidiruv Tizimlari"
+          subtitle="Barcha 30 ta manzil jonli tekshirilgan: Avto API lar server orqali ulanadi, Telegram bot va veb kataloglar tayyor to‘plam bilan ochiladi"
+          icon={<Bot className="w-5 h-5" />}
+          action={
+            <div className="px-3 py-1.5 rounded-xl eco-well text-[#00F5A0] text-xs font-black tabular-nums shrink-0">
+              <AnimatedMetricNumber value={connectedCount} /> / {TOP_30_BOT_CATALOGS.length} ulandi
+            </div>
+          }
+        />
 
         {/* Progress Bar */}
         <div className="w-full h-2.5 rounded-full bg-[#03150D] overflow-hidden border border-emerald-500/20">
@@ -713,10 +706,10 @@ export const TelegramBotCatalogHub: React.FC<TelegramBotCatalogHubProps> = ({
                 key={tab.id}
                 type="button"
                 onClick={() => setCatalogFilter(tab.id as any)}
-                className={`px-3 py-1.5 min-h-[40px] rounded-xl text-xs font-bold transition-colors cursor-pointer ${
+                className={`px-3 py-1.5 min-h-[40px] rounded-xl eco-pressable text-xs font-bold transition-colors cursor-pointer ${
                   catalogFilter === tab.id
                     ? 'eco-btn-neon'
-                    : 'eco-glass-subtle text-emerald-100/80 hover:text-white'
+                    : 'eco-well text-emerald-100/80 hover:text-white'
                 }`}
               >
                 {tab.label}
@@ -737,7 +730,7 @@ export const TelegramBotCatalogHub: React.FC<TelegramBotCatalogHubProps> = ({
         </div>
 
         {/* 30 Catalog Cards Grid */}
-        <div className="grid grid-cols-1 md:grid-cols-2 gap-3">
+        <div className="grid grid-cols-1 md:grid-cols-2 gap-3.5">
           {filteredCatalogs.map(catalog => {
             const sub = catalogSubmissions[catalog.id];
             const isConnected = Boolean(sub?.submitted);
@@ -745,40 +738,32 @@ export const TelegramBotCatalogHub: React.FC<TelegramBotCatalogHubProps> = ({
             const packText = buildCatalogSubmissionText(catalog, botUsername, cleanOrigin);
 
             return (
-              <div
+              <Eco3DSurface
                 key={catalog.id}
-                className={`p-3.5 rounded-2xl transition-colors space-y-2.5 ${
-                  isConnected
-                    ? 'eco-glass-subtle border border-[#00F5A0]/40'
-                    : 'eco-glass-subtle'
+                variant="card"
+                interactiveTilt
+                className={`p-4 rounded-2xl transition-colors space-y-2.5 ${
+                  isConnected ? 'border-[#00F5A0]/45' : ''
                 }`}
               >
                 <div className="flex items-start justify-between gap-2">
-                  <div className="min-w-0">
-                    <div className="flex items-center gap-2 flex-wrap">
-                      <span className="px-2 py-0.5 rounded-md bg-emerald-500/15 text-[#00F5A0] text-[10px] font-black tabular-nums">
-                        #{catalog.rank}
-                      </span>
-                      <h4 className="text-sm font-black text-white truncate">{catalog.name}</h4>
-                      <span
-                        className={`px-2 py-0.5 rounded-md text-[10px] font-bold ${
-                          catalog.supportsAutoPing
-                            ? 'bg-emerald-500/20 text-[#00F5A0] border border-emerald-500/30'
-                            : catalog.isTelegramBotLink
-                            ? 'bg-sky-500/20 text-sky-300 border border-sky-400/30'
-                            : 'bg-white/10 text-emerald-100/80'
-                        }`}
-                      >
-                        {catalog.badge}
-                      </span>
-                    </div>
-                    <p className="text-xs text-emerald-100/80 mt-1 leading-snug">
+                  <div className="min-w-0 space-y-1">
+                    <EcoMetaLine
+                      items={[
+                        `#${catalog.rank}`,
+                        catalog.badge,
+                        catalog.supportsAutoPing ? 'Avto Ping' : null,
+                      ]}
+                      className={catalog.supportsAutoPing ? 'text-[#00F5A0]' : 'text-emerald-200/80'}
+                    />
+                    <h4 className="text-sm font-black text-white truncate">{catalog.name}</h4>
+                    <p className="text-xs text-emerald-100/80 leading-snug">
                       {catalog.descriptionUz}
                     </p>
                   </div>
                 </div>
 
-                <p className="text-[11px] text-emerald-100/70 bg-[#03150D]/70 p-2.5 rounded-xl border border-emerald-500/15">
+                <p className="text-[11px] text-emerald-100/75 eco-well p-2.5 rounded-xl">
                   <b className="text-[#00F5A0]">Yo‘riqnoma:</b> {catalog.howToConnectUz}
                 </p>
 
@@ -810,21 +795,21 @@ export const TelegramBotCatalogHub: React.FC<TelegramBotCatalogHubProps> = ({
                     type="button"
                     disabled={isToggling}
                     onClick={() => handleToggleCatalogConnected(catalog)}
-                    className={`ml-auto px-3 py-1.5 min-h-[38px] rounded-xl text-[11px] font-black flex items-center gap-1.5 cursor-pointer disabled:opacity-50 ${
+                    className={`ml-auto px-3 py-1.5 min-h-[38px] rounded-xl eco-pressable text-[11px] font-black flex items-center gap-1.5 cursor-pointer disabled:opacity-50 ${
                       isConnected
                         ? 'eco-btn-neon'
-                        : 'bg-white/10 text-emerald-100 hover:bg-emerald-500/20'
+                        : 'eco-well text-emerald-100 hover:text-white'
                     }`}
                   >
                     <CheckCircle2 className="w-3.5 h-3.5" />
                     <span>{isConnected ? 'Ulandi' : 'Ulanmagan'}</span>
                   </button>
                 </div>
-              </div>
+              </Eco3DSurface>
             );
           })}
         </div>
-      </div>
+      </Eco3DSurface>
     </div>
   );
 };

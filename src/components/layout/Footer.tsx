@@ -11,7 +11,7 @@ export const Footer: React.FC = () => {
   const botHandle = `@${(siteSettings.brand?.botUsername || 'Ecoheros_bot').replace(/^@/, '')}`;
   return (
     <footer
-      className="relative z-10 w-full text-emerald-100/85 border-t pt-10 pb-24 xl:pb-10 text-xs bg-[#02140D]/92 backdrop-blur-xl border-[#00F5A0]/24"
+      className="relative z-10 w-full text-emerald-100/85 border-t pt-10 pb-24 xl:pb-10 text-xs bg-[#02120B]/94 backdrop-blur-2xl border-[#00F5A0]/20 shadow-[0_-18px_44px_-16px_rgba(0,0,0,0.8)]"
     >
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <div className="grid grid-cols-1 md:grid-cols-4 gap-8 mb-8">
@@ -57,6 +57,11 @@ export const Footer: React.FC = () => {
               <li>
                 <button onClick={() => setActiveTab('map')} className="hover:text-[#00F5A0] transition-colors cursor-pointer">
                   Ekologik muammolar xaritasi
+                </button>
+              </li>
+              <li>
+                <button onClick={() => setActiveTab('monitoring')} className="hover:text-[#00F5A0] transition-colors cursor-pointer">
+                  ECO Monitoring (Ob-havo va Havo Sifati)
                 </button>
               </li>
               <li>

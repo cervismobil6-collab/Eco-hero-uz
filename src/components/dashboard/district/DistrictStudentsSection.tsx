@@ -2,6 +2,7 @@ import React, { useMemo, useState } from 'react';
 import { Search, GraduationCap, Edit2, X, CheckCircle2, Coins, FileText, Trees } from 'lucide-react';
 import { RosterStudentEntry, School } from '../../../types/eco';
 import { useEco } from '../../../context/EcoContext';
+import { AnimatedMetricNumber, Eco3DSurface, EcoSectionHeader } from '../../common/Eco3DPrimitives';
 
 interface DistrictStudentsSectionProps {
   students: RosterStudentEntry[];
@@ -76,16 +77,15 @@ export const DistrictStudentsSection: React.FC<DistrictStudentsSectionProps> = (
 
   return (
     <div className="space-y-4">
-      <div className="p-4 rounded-2xl eco-glass-card space-y-3">
+      <Eco3DSurface tone="panel" className="p-4 space-y-3">
         <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2">
-          <div>
-            <h2 className="text-base font-black">Tuman o‘quvchilari ({filtered.length})</h2>
-            <p className="text-xs text-emerald-100/75">
-              Ro‘yxatdan o‘tgan o‘quvchilar faolligi, sinf va maktab biriktiruvi
-            </p>
-          </div>
-          <div className="px-3 py-1.5 rounded-xl bg-emerald-500/10 border border-emerald-500/25 text-xs font-black text-emerald-500 font-mono tabular-nums self-start sm:self-center">
-            Jami balans: {totalCoins.toLocaleString()} ECO
+          <EcoSectionHeader
+            eyebrow="Kadrlar va o‘quvchilar"
+            title={`Tuman o‘quvchilari (${filtered.length})`}
+            icon={GraduationCap}
+          />
+          <div className="px-3.5 py-2 rounded-xl eco-well border border-emerald-500/30 text-xs font-black text-[#00F5A0] font-mono tabular-nums self-start sm:self-center">
+            Jami balans: <AnimatedMetricNumber value={totalCoins} /> ECO
           </div>
         </div>
 
@@ -125,20 +125,21 @@ export const DistrictStudentsSection: React.FC<DistrictStudentsSectionProps> = (
             <option value="name" className="bg-[#041B12] text-white">Ism (A–Z)</option>
           </select>
         </div>
-      </div>
+      </Eco3DSurface>
 
       {filtered.length === 0 ? (
-        <div className="p-10 rounded-2xl eco-glass-card text-center text-xs text-slate-400">
+        <Eco3DSurface tone="card" className="p-10 text-center text-xs text-emerald-100/60">
           O‘quvchilar topilmadi.
-        </div>
+        </Eco3DSurface>
       ) : (
         <>
           {/* Mobile Cards */}
           <div className="md:hidden space-y-2.5">
             {filtered.map((st, idx) => (
-              <div
+              <Eco3DSurface
                 key={st.uid}
-                className="p-3.5 rounded-2xl eco-glass-card space-y-2.5 text-xs"
+                tone="card"
+                className="p-3.5 space-y-2.5 text-xs"
               >
                 <div className="flex items-start justify-between gap-2">
                   <div className="min-w-0">
@@ -171,12 +172,12 @@ export const DistrictStudentsSection: React.FC<DistrictStudentsSectionProps> = (
                     <Edit2 className="w-3 h-3" /> Tahrirlash
                   </button>
                 </div>
-              </div>
+              </Eco3DSurface>
             ))}
           </div>
 
           {/* Desktop Table */}
-          <div className="hidden md:block rounded-2xl eco-glass-card overflow-hidden">
+          <Eco3DSurface tone="card" className="hidden md:block overflow-hidden">
             <div className="overflow-x-auto">
               <table className="w-full text-left text-xs">
                 <thead className="bg-[#041B12]/95 text-[10px] font-black uppercase text-emerald-100/75 border-b border-emerald-500/20">
@@ -193,25 +194,25 @@ export const DistrictStudentsSection: React.FC<DistrictStudentsSectionProps> = (
                 <tbody className="divide-y divide-emerald-500/15">
                   {filtered.map((st, idx) => (
                     <tr key={st.uid} className="hover:bg-emerald-500/10">
-                      <td className="px-4 py-3 font-mono text-slate-400 tabular-nums">{idx + 1}</td>
+                      <td className="px-4 py-3 font-mono text-emerald-100/60 tabular-nums">{idx + 1}</td>
                       <td className="px-4 py-3">
                         <div className="font-bold text-white flex items-center gap-1.5">
-                          <GraduationCap className="w-3.5 h-3.5 text-emerald-500 shrink-0" />
+                          <GraduationCap className="w-3.5 h-3.5 text-[#00F5A0] shrink-0" />
                           <span>{st.fullName}</span>
                         </div>
-                        <div className="text-[11px] text-slate-400">
+                        <div className="text-[11px] text-emerald-100/60">
                           {st.telegramUsername ? `@${st.telegramUsername.replace(/^@/, '')}` : st.badge}
                         </div>
                       </td>
                       <td className="px-4 py-3">
-                        <div className="font-semibold">{st.schoolName}</div>
-                        <div className="text-[11px] text-slate-400">Sinf: {st.grade || '—'}</div>
+                        <div className="font-semibold text-white">{st.schoolName}</div>
+                        <div className="text-[11px] text-emerald-100/60">Sinf: {st.grade || '—'}</div>
                       </td>
                       <td className="px-4 py-3 text-right font-mono tabular-nums">{st.reportsCount}</td>
                       <td className="px-4 py-3 text-right font-mono tabular-nums">{st.treesPlanted}</td>
-                      <td className="px-4 py-3 text-right font-mono font-black text-emerald-500 tabular-nums">
+                      <td className="px-4 py-3 text-right font-mono font-black text-[#00F5A0] tabular-nums">
                         <span className="inline-flex items-center gap-1">
-                          <Coins className="w-3 h-3 text-amber-400" />
+                          <Coins className="w-3 h-3 text-amber-300" />
                           {st.ecoCoins.toLocaleString()}
                         </span>
                       </td>
@@ -219,7 +220,7 @@ export const DistrictStudentsSection: React.FC<DistrictStudentsSectionProps> = (
                         <button
                           type="button"
                           onClick={() => openEdit(st)}
-                          className="px-3 py-1.5 min-h-[34px] rounded-lg bg-emerald-500/15 text-emerald-500 hover:bg-emerald-500 hover:text-[#04110B] font-bold inline-flex items-center gap-1 cursor-pointer transition-colors"
+                          className="px-3 py-1.5 min-h-[34px] rounded-lg bg-emerald-500/15 text-[#00F5A0] hover:bg-[#00F5A0] hover:text-[#04110B] font-bold inline-flex items-center gap-1 cursor-pointer transition-colors"
                         >
                           <Edit2 className="w-3 h-3" />
                           <span>Tahrirlash</span>
@@ -230,7 +231,7 @@ export const DistrictStudentsSection: React.FC<DistrictStudentsSectionProps> = (
                 </tbody>
               </table>
             </div>
-          </div>
+          </Eco3DSurface>
         </>
       )}
 

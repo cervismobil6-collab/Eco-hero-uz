@@ -15,6 +15,8 @@ import { motion } from 'framer-motion';
 import confetti from 'canvas-confetti';
 import { PublicVoucherInfo } from '../types/eco';
 import { apiUrl, parseApiJson } from '../utils/api';
+import { Eco3DSurface, EcoMetaLine } from '../components/common/Eco3DPrimitives';
+import { ECO_PHOTOS } from '../utils/ecoPhotos';
 
 interface VoucherPublicPageProps {
   voucherCode: string;
@@ -94,99 +96,103 @@ export const VoucherPublicPage: React.FC<VoucherPublicPageProps> = ({ voucherCod
       <motion.div
         initial={{ opacity: 0, y: 16, scale: 0.97 }}
         animate={{ opacity: 1, y: 0, scale: 1 }}
-        className="max-w-lg w-full rounded-3xl eco-glass-vivid overflow-hidden"
+        className="max-w-lg w-full"
       >
-        {/* Hero Gift Photo */}
-        <div className="relative h-56 sm:h-64 bg-[#02120C] overflow-hidden">
-          <img src={info.itemImageUrl} alt={info.itemTitle} className="w-full h-full object-cover" />
-          <div className="absolute inset-0 bg-gradient-to-t from-[#041810] via-[#041810]/35 to-black/30" />
+        <Eco3DSurface variant="vivid" className="rounded-3xl overflow-hidden">
+          {/* Hero Gift Photo */}
+          <div className="relative h-56 sm:h-64 bg-[#02120C] overflow-hidden">
+            <img
+              src={info.itemImageUrl || ECO_PHOTOS.marketGifts}
+              onError={(e) => { e.currentTarget.src = ECO_PHOTOS.marketGifts; }}
+              alt={info.itemTitle}
+              className="w-full h-full object-cover"
+            />
+            <div className="absolute inset-0 bg-gradient-to-t from-[#041810] via-[#041810]/35 to-black/30" />
 
-          <div className="absolute top-4 left-4 inline-flex items-center gap-1.5 px-3 py-1 rounded-lg bg-[#00F5A0] text-[#03150D] text-[10px] font-black uppercase tracking-wider shadow-md">
-            <ShieldCheck className="w-3.5 h-3.5" />
-            <span>EcoHero Rasmiy Yutuq</span>
+            <div className="absolute top-4 left-4 inline-flex items-center gap-1.5 px-3 py-1 rounded-lg bg-[#00F5A0] text-[#03150D] text-[10px] font-black uppercase tracking-wider shadow-md">
+              <ShieldCheck className="w-3.5 h-3.5" />
+              <span>EcoHero Rasmiy Yutuq</span>
+            </div>
+
+            <div className="absolute bottom-4 left-5 right-5 flex items-end justify-between gap-3">
+              <div>
+                <EcoMetaLine items={[info.sponsorName, 'Tasdiqlangan Sovg‘a']} className="text-[#00F5A0]" />
+                <h1 className="font-display text-xl sm:text-2xl font-black tracking-tight text-white leading-tight mt-0.5">
+                  {info.itemTitle}
+                </h1>
+              </div>
+              <div className="w-11 h-11 rounded-xl eco-well border border-amber-400/40 text-amber-300 flex items-center justify-center shrink-0">
+                <Gift className="w-5 h-5" />
+              </div>
+            </div>
           </div>
 
-          <div className="absolute bottom-4 left-5 right-5 flex items-end justify-between gap-3">
-            <div>
-              <p className="text-[11px] font-black uppercase tracking-wider text-[#00F5A0]">
-                {info.sponsorName}
+          {/* Celebratory Team Greeting */}
+          <div className="p-5 sm:p-6 space-y-4">
+            <div className="p-4 rounded-2xl eco-well border border-[#00F5A0]/30 space-y-2">
+              <div className="flex items-center gap-1.5 text-[#00F5A0] text-[11px] font-black uppercase tracking-wider">
+                <Sparkles className="w-4 h-4 text-amber-300" />
+                <span>ECO HERO Jamoasidan Tabriknoma</span>
+              </div>
+              <p className="text-sm font-bold text-white leading-relaxed">
+                Hurmatli <span className="text-[#00F5A0]">{info.winnerName}</span>, tabiatni asrash yo&apos;lidagi
+                fidokorona harakatlaringiz uchun chin qalbdan tabriklaymiz!
               </p>
-              <h1 className="text-xl sm:text-2xl font-black tracking-tight text-white leading-tight mt-0.5">
-                {info.itemTitle}
-              </h1>
+              <p className="text-xs text-emerald-100/80 leading-relaxed">
+                Siz yig&apos;gan EcoCoinlar va ekologik faolligingiz yurtimizni yanada yashil va toza qilishga xizmat
+                qilmoqda. Yanada ko&apos;proq daraxt eking, ekologik vazifalarni bajaring va yangi qimmatbaho
+                sovg&apos;alarni qo&apos;lga kiriting — siz haqiqiy <b className="text-[#00F5A0]">EcoHero</b>siz!
+              </p>
             </div>
-            <div className="w-11 h-11 rounded-xl bg-amber-400/20 border border-amber-400/40 text-amber-300 flex items-center justify-center shrink-0">
-              <Gift className="w-5 h-5" />
-            </div>
-          </div>
-        </div>
 
-        {/* Celebratory Team Greeting */}
-        <div className="p-5 sm:p-6 space-y-4">
-          <div className="p-4 rounded-2xl eco-glass-subtle border border-[#00F5A0]/30 space-y-2">
-            <div className="flex items-center gap-1.5 text-[#00F5A0] text-[11px] font-black uppercase tracking-wider">
-              <Sparkles className="w-4 h-4 text-amber-300" />
-              <span>ECO HERO Jamoasidan Tabriknoma</span>
-            </div>
-            <p className="text-sm font-bold text-white leading-relaxed">
-              Hurmatli <span className="text-[#00F5A0]">{info.winnerName}</span>, tabiatni asrash yo&apos;lidagi
-              fidokorona harakatlaringiz uchun chin qalbdan tabriklaymiz!
-            </p>
-            <p className="text-xs text-emerald-100/80 leading-relaxed">
-              Siz yig&apos;gan EcoCoinlar va ekologik faolligingiz yurtimizni yanada yashil va toza qilishga xizmat
-              qilmoqda. Yanada ko&apos;proq daraxt eking, ekologik vazifalarni bajaring va yangi qimmatbaho
-              sovg&apos;alarni qo&apos;lga kiriting — siz haqiqiy <b className="text-[#00F5A0]">EcoHero</b>siz!
-            </p>
-          </div>
-
-          {/* Winner & Verification Metadata */}
-          <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 text-xs">
-            <div className="p-3.5 rounded-xl eco-glass-subtle space-y-1">
-              <span className="text-[10px] font-black uppercase tracking-wider text-emerald-200/65">G&apos;olib O&apos;quvchi</span>
-              <div className="font-bold text-white text-sm flex items-center gap-1.5">
-                <Award className="w-4 h-4 text-amber-300 shrink-0" />
-                <span>{info.winnerName}</span>
+            {/* Winner & Verification Metadata */}
+            <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 text-xs">
+              <div className="p-3.5 rounded-xl eco-well space-y-1">
+                <span className="text-[10px] font-black uppercase tracking-wider text-emerald-200/65">G&apos;olib O&apos;quvchi</span>
+                <div className="font-bold text-white text-sm flex items-center gap-1.5">
+                  <Award className="w-4 h-4 text-amber-300 shrink-0" />
+                  <span>{info.winnerName}</span>
+                </div>
+              </div>
+              <div className="p-3.5 rounded-xl eco-well space-y-1">
+                <span className="text-[10px] font-black uppercase tracking-wider text-emerald-200/65">Maktab</span>
+                <div className="font-bold text-white text-sm flex items-center gap-1.5">
+                  <SchoolIcon className="w-4 h-4 text-[#00F5A0] shrink-0" />
+                  <span className="truncate">{info.schoolName}</span>
+                </div>
               </div>
             </div>
-            <div className="p-3.5 rounded-xl eco-glass-subtle space-y-1">
-              <span className="text-[10px] font-black uppercase tracking-wider text-emerald-200/65">Maktab</span>
-              <div className="font-bold text-white text-sm flex items-center gap-1.5">
-                <SchoolIcon className="w-4 h-4 text-[#00F5A0] shrink-0" />
-                <span className="truncate">{info.schoolName}</span>
+
+            {/* Authentic Promo Code & Status */}
+            <div className="p-4 rounded-2xl eco-well border border-dashed border-[#00F5A0]/40 flex flex-col sm:flex-row items-center justify-between gap-3">
+              <div>
+                <span className="text-[10px] font-black uppercase tracking-wider text-emerald-200/65 block">
+                  Tasdiqlangan Promokod
+                </span>
+                <span className="text-xl font-black font-mono text-[#00F5A0] tracking-wider">
+                  {info.voucherCode}
+                </span>
+              </div>
+              <div className="flex flex-col items-center sm:items-end gap-1">
+                <span
+                  className={`px-3 py-1 rounded-lg text-[10px] font-black uppercase tracking-wider flex items-center gap-1.5 ${
+                    info.status === 'delivered'
+                      ? 'bg-[#00F5A0]/20 text-[#00F5A0] border border-[#00F5A0]/35'
+                      : 'bg-amber-400/20 text-amber-300 border border-amber-400/35'
+                  }`}
+                >
+                  <CheckCircle2 className="w-3.5 h-3.5" />
+                  {info.status === 'delivered'
+                    ? 'Topshirilgan'
+                    : info.verifiedBySchoolAdmin
+                    ? 'Maktab admini tasdiqlagan'
+                    : 'Topshirish kutilmoqda'}
+                </span>
+                <span className="text-[10px] text-emerald-200/65 tabular-nums">
+                  {new Date(info.createdAt).toLocaleDateString('uz-UZ')}
+                </span>
               </div>
             </div>
-          </div>
-
-          {/* Authentic Promo Code & Status */}
-          <div className="p-4 rounded-2xl eco-glass-subtle border border-dashed border-[#00F5A0]/40 flex flex-col sm:flex-row items-center justify-between gap-3">
-            <div>
-              <span className="text-[10px] font-black uppercase tracking-wider text-emerald-200/65 block">
-                Tasdiqlangan Promokod
-              </span>
-              <span className="text-xl font-black font-mono text-[#00F5A0] tracking-wider">
-                {info.voucherCode}
-              </span>
-            </div>
-            <div className="flex flex-col items-center sm:items-end gap-1">
-              <span
-                className={`px-3 py-1 rounded-lg text-[10px] font-black uppercase tracking-wider flex items-center gap-1.5 ${
-                  info.status === 'delivered'
-                    ? 'bg-[#00F5A0]/20 text-[#00F5A0] border border-[#00F5A0]/35'
-                    : 'bg-amber-400/20 text-amber-300 border border-amber-400/35'
-                }`}
-              >
-                <CheckCircle2 className="w-3.5 h-3.5" />
-                {info.status === 'delivered'
-                  ? 'Topshirilgan'
-                  : info.verifiedBySchoolAdmin
-                  ? 'Maktab admini tasdiqlagan'
-                  : 'Topshirish kutilmoqda'}
-              </span>
-              <span className="text-[10px] text-emerald-200/65 tabular-nums">
-                {new Date(info.createdAt).toLocaleDateString('uz-UZ')}
-              </span>
-            </div>
-          </div>
 
           <div className="flex flex-col sm:flex-row gap-3">
             <button
@@ -206,7 +212,8 @@ export const VoucherPublicPage: React.FC<VoucherPublicPageProps> = ({ voucherCod
               Bosh Sahifa
             </button>
           </div>
-        </div>
+          </div>
+        </Eco3DSurface>
       </motion.div>
     </div>
   );

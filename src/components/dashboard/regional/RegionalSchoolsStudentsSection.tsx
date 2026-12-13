@@ -19,7 +19,8 @@ import {
   School,
 } from '../../../types/eco';
 import { UZBEKISTAN_DISTRICTS } from '../../../data/mockData';
-import realisticAvatarImg from '../../../assets/images/profile_avatar_realistic_1795605008121.jpg';
+import { ECO_PHOTOS } from '../../../utils/ecoPhotos';
+import { Eco3DSurface } from '../../common/Eco3DPrimitives';
 
 interface RegionalSchoolsStudentsSectionProps {
   region: string;
@@ -229,7 +230,7 @@ export const RegionalSchoolsStudentsSection: React.FC<RegionalSchoolsStudentsSec
   return (
     <div className="space-y-4">
       {/* Sub-tabs */}
-      <div className="flex flex-wrap items-center justify-between gap-2 p-1.5 rounded-2xl eco-glass-card">
+      <Eco3DSurface tone="panel" className="flex flex-wrap items-center justify-between gap-2 p-1.5">
         <div className="flex flex-wrap gap-1.5 flex-1">
           {[
             { id: 'schools' as const, label: `Maktablar (${schools.length})`, icon: Building2 },
@@ -276,7 +277,7 @@ export const RegionalSchoolsStudentsSection: React.FC<RegionalSchoolsStudentsSec
             </button>
           )}
         </div>
-      </div>
+      </Eco3DSurface>
 
       {/* Filter Bar */}
       <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-2.5">
@@ -328,7 +329,7 @@ export const RegionalSchoolsStudentsSection: React.FC<RegionalSchoolsStudentsSec
 
       {/* Schools Tab */}
       {subTab === 'schools' && (
-        <div className="p-4 sm:p-5 rounded-2xl eco-glass-card">
+        <Eco3DSurface tone="card" className="p-4 sm:p-5">
           {filteredSchools.length === 0 ? (
             <p className="py-10 text-center text-xs text-emerald-100/60">Tanlangan filtr bo‘yicha maktablar topilmadi.</p>
           ) : (
@@ -337,7 +338,7 @@ export const RegionalSchoolsStudentsSection: React.FC<RegionalSchoolsStudentsSec
                 {filteredSchools.map((s, idx) => (
                   <div
                     key={s.id}
-                    className="p-3.5 rounded-2xl eco-glass-subtle space-y-2 text-xs"
+                    className="p-3.5 rounded-2xl eco-well space-y-2 text-xs"
                   >
                     <div className="flex items-start justify-between gap-2">
                       <div className="min-w-0">
@@ -423,13 +424,13 @@ export const RegionalSchoolsStudentsSection: React.FC<RegionalSchoolsStudentsSec
               </div>
             </>
           )}
-        </div>
+        </Eco3DSurface>
       )}
 
       {/* Captains & Ambassadors Tab */}
       {subTab === 'leaders' && (
         <div className="grid grid-cols-1 lg:grid-cols-2 gap-4">
-          <div className="p-4 sm:p-5 rounded-2xl eco-glass-card space-y-3">
+          <Eco3DSurface tone="card" className="p-4 sm:p-5 space-y-3">
             <h3 className="text-sm font-extrabold text-white flex items-center gap-2">
               <ShieldCheck className="w-4 h-4 text-[#00F5A0]" />
               <span>Maktab Sardorlari ({filteredCaptains.length})</span>
@@ -441,11 +442,11 @@ export const RegionalSchoolsStudentsSection: React.FC<RegionalSchoolsStudentsSec
                 {filteredCaptains.map(c => (
                   <div
                     key={c.uid}
-                    className="p-3 rounded-xl eco-glass-subtle flex items-center justify-between gap-2 text-xs"
+                    className="p-3 rounded-xl eco-well flex items-center justify-between gap-2 text-xs"
                   >
                     <div className="flex items-center gap-2.5 min-w-0">
                       <img
-                        src={c.avatarUrl || realisticAvatarImg}
+                        src={c.avatarUrl || ECO_PHOTOS.defaultAvatar}
                         alt={c.fullName}
                         referrerPolicy="no-referrer"
                         className="w-9 h-9 rounded-full object-cover border border-emerald-500/30 shrink-0"
@@ -465,9 +466,9 @@ export const RegionalSchoolsStudentsSection: React.FC<RegionalSchoolsStudentsSec
                 ))}
               </div>
             )}
-          </div>
+          </Eco3DSurface>
 
-          <div className="p-4 sm:p-5 rounded-2xl eco-glass-card space-y-3">
+          <Eco3DSurface tone="card" className="p-4 sm:p-5 space-y-3">
             <h3 className="text-sm font-extrabold text-white flex items-center gap-2">
               <Users className="w-4 h-4 text-sky-400" />
               <span>Eco Elchilar ({filteredAmbassadors.length})</span>
@@ -479,11 +480,11 @@ export const RegionalSchoolsStudentsSection: React.FC<RegionalSchoolsStudentsSec
                 {filteredAmbassadors.map(a => (
                   <div
                     key={a.id}
-                    className="p-3 rounded-xl eco-glass-subtle flex items-center justify-between gap-2 text-xs"
+                    className="p-3 rounded-xl eco-well flex items-center justify-between gap-2 text-xs"
                   >
                     <div className="flex items-center gap-2.5 min-w-0">
                       <img
-                        src={a.avatarUrl || realisticAvatarImg}
+                        src={a.avatarUrl || ECO_PHOTOS.defaultAvatar}
                         alt={a.fullName}
                         referrerPolicy="no-referrer"
                         className="w-9 h-9 rounded-full object-cover border border-sky-500/30 shrink-0"
@@ -505,13 +506,13 @@ export const RegionalSchoolsStudentsSection: React.FC<RegionalSchoolsStudentsSec
                 ))}
               </div>
             )}
-          </div>
+          </Eco3DSurface>
         </div>
       )}
 
       {/* Students Activity Tab */}
       {subTab === 'students' && (
-        <div className="p-4 sm:p-5 rounded-2xl eco-glass-card space-y-3">
+        <Eco3DSurface tone="card" className="p-4 sm:p-5 space-y-3">
           <h3 className="text-sm font-extrabold text-white">
             Viloyatdagi faol o‘quvchilar ({filteredStudents.length})
           </h3>
@@ -522,12 +523,12 @@ export const RegionalSchoolsStudentsSection: React.FC<RegionalSchoolsStudentsSec
               {filteredStudents.slice(0, 60).map((st, idx) => (
                 <div
                   key={st.uid}
-                  className="p-3 rounded-xl eco-glass-subtle flex items-center justify-between gap-2 text-xs"
+                  className="p-3 rounded-xl eco-well flex items-center justify-between gap-2 text-xs"
                 >
                   <div className="flex items-center gap-2.5 min-w-0">
                     <span className="font-mono text-[11px] text-emerald-100/55 tabular-nums">#{idx + 1}</span>
                     <img
-                      src={st.avatarUrl || realisticAvatarImg}
+                      src={st.avatarUrl || ECO_PHOTOS.defaultAvatar}
                       alt={st.fullName}
                       referrerPolicy="no-referrer"
                       className="w-8 h-8 rounded-full object-cover border border-emerald-500/30 shrink-0"
@@ -549,7 +550,7 @@ export const RegionalSchoolsStudentsSection: React.FC<RegionalSchoolsStudentsSec
               ))}
             </div>
           )}
-        </div>
+        </Eco3DSurface>
       )}
 
       {/* Create School Modal */}

@@ -20,7 +20,13 @@ import {
   RegionalCommandSummaryResponse,
   RegionalSectionId,
 } from '../../../types/eco';
-import realisticAvatarImg from '../../../assets/images/profile_avatar_realistic_1795605008121.jpg';
+import {
+  AnimatedMetricNumber,
+  Eco3DSurface,
+  EcoMetaLine,
+  EcoSectionHeader,
+} from '../../common/Eco3DPrimitives';
+import { ECO_PHOTOS } from '../../../utils/ecoPhotos';
 
 interface RegionalOverviewSectionProps {
   region: string;
@@ -146,24 +152,36 @@ export const RegionalOverviewSection: React.FC<RegionalOverviewSectionProps> = (
 
   return (
     <div className="space-y-4">
-      {/* Command Hero Banner */}
-      <div className="relative overflow-hidden rounded-3xl eco-glass-panel text-white shadow-xl">
-        <div className="relative p-4 sm:p-6 flex flex-col lg:flex-row lg:items-center justify-between gap-4">
-          <div className="space-y-1.5 max-w-2xl">
-            <div className="text-[11px] font-black uppercase tracking-widest text-[#00F5A0]">
-              Regional Command Center · Viloyat Boshqaruvi
+      {/* 3D Regional Command Hero Banner */}
+      <Eco3DSurface tone="vivid" className="p-4 sm:p-6">
+        <div className="flex flex-col lg:flex-row lg:items-center justify-between gap-4">
+          <div className="flex items-start sm:items-center gap-3.5 max-w-2xl">
+            <div className="w-14 h-14 sm:w-16 sm:h-16 rounded-2xl eco-photo-frame shrink-0 overflow-hidden">
+              <img
+                src={ECO_PHOTOS.regionalCommand}
+                alt={region}
+                className="w-full h-full object-cover"
+              />
             </div>
-            <h2 className="text-xl sm:text-2xl font-black tracking-tight text-white">{region}</h2>
-            <p className="text-xs sm:text-sm text-emerald-100/80 leading-relaxed">
-              Tuman koordinatorlari, maktablar, ekologik nazorat, viloyat xaritasi va AI strategik tahlil yagona boshqaruv markazida.
-            </p>
+            <div className="space-y-1 min-w-0">
+              <EcoMetaLine
+                items={[
+                  { label: 'Regional Command Center', accent: true },
+                  { label: 'Viloyat Boshqaruvi' },
+                ]}
+              />
+              <h2 className="text-xl sm:text-2xl font-black tracking-tight text-white truncate">{region}</h2>
+              <p className="text-xs sm:text-sm text-emerald-100/80 leading-relaxed">
+                Tuman koordinatorlari, maktablar, ekologik nazorat, viloyat xaritasi va AI strategik tahlil yagona boshqaruv markazida.
+              </p>
+            </div>
           </div>
 
           <div className="flex flex-wrap items-center gap-2.5 shrink-0">
             <button
               type="button"
               onClick={() => onNavigate('regional_ai_analyst')}
-              className="min-h-[44px] px-4 py-2.5 rounded-xl eco-glass-subtle hover:border-emerald-400/50 text-emerald-200 text-xs font-extrabold inline-flex items-center gap-2 cursor-pointer transition-colors"
+              className="min-h-[44px] px-4 py-2.5 rounded-xl eco-well hover:border-[#00F5A0]/50 text-emerald-100 text-xs font-extrabold inline-flex items-center gap-2 cursor-pointer transition-colors"
             >
               <Sparkles className="w-4 h-4 text-[#00F5A0]" />
               <span>AI Tahlilchidan so‘rash</span>
@@ -171,23 +189,24 @@ export const RegionalOverviewSection: React.FC<RegionalOverviewSectionProps> = (
             <button
               type="button"
               onClick={() => onNavigate('regional_announcements')}
-              className="min-h-[44px] px-4 py-2.5 rounded-xl eco-btn-neon text-xs inline-flex items-center gap-2 cursor-pointer"
+              className="min-h-[44px] px-4 py-2.5 rounded-xl eco-btn-neon eco-pressable text-xs inline-flex items-center gap-2 cursor-pointer"
             >
               <Inbox className="w-4 h-4" />
               <span>Tumanlarga e&apos;lon yuborish</span>
             </button>
           </div>
         </div>
-      </div>
+      </Eco3DSurface>
 
       {/* Compact 6-Card KPI Strip */}
       <div className="grid grid-cols-2 md:grid-cols-3 xl:grid-cols-6 gap-2.5">
         {kpiCards.map(card => (
-          <button
+          <Eco3DSurface
             key={card.label}
-            type="button"
+            tone="card"
+            interactiveTilt
             onClick={() => onNavigate(card.target)}
-            className="p-3.5 rounded-2xl eco-glass-card hover:border-emerald-400/60 transition-all text-left space-y-1 cursor-pointer min-h-[44px]"
+            className="p-3.5 text-left space-y-1 cursor-pointer min-h-[44px]"
           >
             <div className="flex items-center justify-between gap-2 text-[11px] font-semibold text-emerald-100/70">
               <span className="truncate">{card.label}</span>
@@ -199,7 +218,7 @@ export const RegionalOverviewSection: React.FC<RegionalOverviewSectionProps> = (
             <div className="text-[11px] text-emerald-100/60 truncate tabular-nums">
               {card.sub}
             </div>
-          </button>
+          </Eco3DSurface>
         ))}
       </div>
 
@@ -242,21 +261,22 @@ export const RegionalOverviewSection: React.FC<RegionalOverviewSectionProps> = (
 
       {/* Most Active Districts + Unread Notifications & Recent Activity */}
       <div className="grid grid-cols-1 lg:grid-cols-12 gap-4">
-        <div className="lg:col-span-7 p-4 sm:p-5 rounded-2xl eco-glass-card space-y-3.5">
-          <div className="flex items-center justify-between gap-2">
-            <h3 className="text-sm sm:text-base font-extrabold text-white flex items-center gap-2">
-              <Trophy className="w-4 h-4 text-amber-400" />
-              <span>Eng faol tumanlar</span>
-            </h3>
-            <button
-              type="button"
-              onClick={() => onNavigate('regional_map')}
-              className="text-xs font-bold text-[#00F5A0] hover:underline inline-flex items-center gap-1 cursor-pointer min-h-[36px]"
-            >
-              <span>Xaritada ko‘rish</span>
-              <ArrowRight className="w-3.5 h-3.5" />
-            </button>
-          </div>
+        <Eco3DSurface tone="card" className="lg:col-span-7 p-4 sm:p-5 space-y-3.5">
+          <EcoSectionHeader
+            eyebrow="Hududlar poygasi"
+            title="Eng faol tumanlar"
+            icon={Trophy}
+            action={
+              <button
+                type="button"
+                onClick={() => onNavigate('regional_map')}
+                className="text-xs font-bold text-[#00F5A0] hover:underline inline-flex items-center gap-1 cursor-pointer min-h-[36px]"
+              >
+                <span>Xaritada ko‘rish</span>
+                <ArrowRight className="w-3.5 h-3.5" />
+              </button>
+            }
+          />
 
           {topDistricts.length === 0 ? (
             <p className="py-8 text-center text-xs text-emerald-100/60">Tumanlar bo‘yicha ma’lumotlar yuklanmoqda...</p>
@@ -270,7 +290,7 @@ export const RegionalOverviewSection: React.FC<RegionalOverviewSectionProps> = (
                       <div className="flex items-center gap-2 min-w-0">
                         <span className="font-mono tabular-nums font-black text-emerald-100/60">#{idx + 1}</span>
                         <img
-                          src={d.coordinator?.avatarUrl || realisticAvatarImg}
+                          src={d.coordinator?.avatarUrl || ECO_PHOTOS.defaultAvatar}
                           alt={d.coordinator?.fullName || d.district}
                           referrerPolicy="no-referrer"
                           className="w-6 h-6 rounded-full object-cover border border-emerald-500/30 shrink-0"
@@ -284,10 +304,12 @@ export const RegionalOverviewSection: React.FC<RegionalOverviewSectionProps> = (
                       </div>
                       <span className="font-mono tabular-nums text-[11px] text-emerald-100/65 shrink-0">
                         {d.schoolsCount} maktab · {d.resolvedReports} hal ·{' '}
-                        <b className="text-[#00F5A0]">{d.totalCoins.toLocaleString()} ECO</b>
+                        <b className="text-[#00F5A0]">
+                          <AnimatedMetricNumber value={d.totalCoins} /> ECO
+                        </b>
                       </span>
                     </div>
-                    <div className="h-2 rounded-full eco-glass-subtle overflow-hidden">
+                    <div className="h-2 rounded-full eco-well overflow-hidden">
                       <div
                         className="h-full rounded-full bg-gradient-to-r from-[#00F5A0] to-[#10B981]"
                         style={{ width: `${pct}%` }}
@@ -298,17 +320,16 @@ export const RegionalOverviewSection: React.FC<RegionalOverviewSectionProps> = (
               })}
             </div>
           )}
-        </div>
+        </Eco3DSurface>
 
         <div className="lg:col-span-5 space-y-4">
           {/* Unread Notifications */}
-          <div className="p-4 sm:p-5 rounded-2xl eco-glass-card space-y-3">
-            <div className="flex items-center justify-between">
-              <h3 className="text-sm font-extrabold text-white flex items-center gap-2">
-                <Bell className="w-4 h-4 text-[#00F5A0]" />
-                <span>Muhim bildirishnomalar ({unreadNotifs.length})</span>
-              </h3>
-            </div>
+          <Eco3DSurface tone="card" className="p-4 sm:p-5 space-y-3">
+            <EcoSectionHeader
+              eyebrow="Xabarlar"
+              title={`Muhim bildirishnomalar (${unreadNotifs.length})`}
+              icon={Bell}
+            />
             {unreadNotifs.length === 0 ? (
               <p className="py-4 text-center text-xs text-emerald-100/60">Yangi bildirishnomalar yo‘q.</p>
             ) : (
@@ -316,7 +337,7 @@ export const RegionalOverviewSection: React.FC<RegionalOverviewSectionProps> = (
                 {unreadNotifs.slice(0, 5).map(n => (
                   <div
                     key={n.id}
-                    className="p-3 rounded-xl eco-glass-subtle flex items-start justify-between gap-2 text-xs"
+                    className="p-3 rounded-xl eco-well flex items-start justify-between gap-2 text-xs"
                   >
                     <div className="min-w-0 space-y-0.5">
                       <div className="font-bold text-white truncate">{n.title}</div>
@@ -333,14 +354,15 @@ export const RegionalOverviewSection: React.FC<RegionalOverviewSectionProps> = (
                 ))}
               </div>
             )}
-          </div>
+          </Eco3DSurface>
 
           {/* Recent Regional Audit / Activity */}
-          <div className="p-4 sm:p-5 rounded-2xl eco-glass-card space-y-3">
-            <h3 className="text-sm font-extrabold text-white flex items-center gap-2">
-              <Clock className="w-4 h-4 text-sky-400" />
-              <span>So‘nggi viloyat faoliyatlari</span>
-            </h3>
+          <Eco3DSurface tone="card" className="p-4 sm:p-5 space-y-3">
+            <EcoSectionHeader
+              eyebrow="Jurnal"
+              title="So‘nggi viloyat faoliyatlari"
+              icon={Clock}
+            />
             {logsToDisplay.length === 0 ? (
               <p className="py-4 text-center text-xs text-emerald-100/60">So‘nggi amallar qayd etilmagan.</p>
             ) : (
@@ -348,7 +370,7 @@ export const RegionalOverviewSection: React.FC<RegionalOverviewSectionProps> = (
                 {logsToDisplay.slice(0, 8).map(log => (
                   <div
                     key={log.id}
-                    className="p-2.5 rounded-xl eco-glass-subtle text-xs flex items-start justify-between gap-2"
+                    className="p-2.5 rounded-xl eco-well text-xs flex items-start justify-between gap-2"
                   >
                     <div className="min-w-0">
                       <div className="font-bold text-white truncate">
@@ -366,7 +388,7 @@ export const RegionalOverviewSection: React.FC<RegionalOverviewSectionProps> = (
                 ))}
               </div>
             )}
-          </div>
+          </Eco3DSurface>
         </div>
       </div>
     </div>

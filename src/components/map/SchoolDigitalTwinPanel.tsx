@@ -20,6 +20,7 @@ import {
   Compass,
 } from 'lucide-react';
 import { School, UserRole } from '../../types/eco';
+import { ECO_PHOTOS } from '../../utils/ecoPhotos';
 
 interface SchoolDigitalTwinPanelProps {
   school: School;
@@ -43,36 +44,32 @@ const DIGITAL_TWIN_EDIT_ROLES: UserRole[] = [
   'super_admin',
 ];
 
-const FALLBACK_SCHOOL_SVG =
-  'data:image/svg+xml;utf8,' +
-  encodeURIComponent(
-    `<svg xmlns="http://www.w3.org/2000/svg" width="400" height="220" viewBox="0 0 400 220"><defs><linearGradient id="g" x1="0" x2="1" y1="0" y2="1"><stop offset="0%" stop-color="#065f46"/><stop offset="100%" stop-color="#0f172a"/></linearGradient></defs><rect width="400" height="220" fill="url(#g)"/><text x="50%" y="50%" dominant-baseline="middle" text-anchor="middle" fill="#a7f3d0" font-family="sans-serif" font-size="16" font-weight="600">EcoHero Maktab Pasporti</text></svg>`
-  );
+const FALLBACK_SCHOOL_PHOTO = ECO_PHOTOS.tashkentSchool;
 
 function getDefaultSchoolPhotos(school: School): string[] {
   const id = String(school.id || '').toLowerCase();
   const region = String(school.region || '').toLowerCase();
-  let primary = '/assets/schools/tashkent_campus.jpg';
+  let primary: string = ECO_PHOTOS.tashkentSchool;
   if (id.includes('samarkand') || region.includes('samarqand')) {
-    primary = '/assets/schools/samarkand_campus.jpg';
+    primary = ECO_PHOTOS.samarkandSchool;
   } else if (
     id.includes('margilan') ||
     region.includes('farg') ||
     region.includes('andijon') ||
     region.includes('namangan')
   ) {
-    primary = '/assets/schools/fergana_campus.jpg';
+    primary = ECO_PHOTOS.ferganaSchool;
   } else if (
     id.includes('bukhara') ||
     region.includes('buxoro') ||
     region.includes('xorazm') ||
     region.includes('navoiy')
   ) {
-    primary = '/assets/schools/bukhara_campus.jpg';
+    primary = ECO_PHOTOS.bukharaSchool;
   } else if (id.includes('urgench')) {
-    primary = '/assets/schools/eco_courtyard.jpg';
+    primary = ECO_PHOTOS.schoolCourtyard;
   }
-  return [primary, '/assets/schools/eco_courtyard.jpg'];
+  return [primary, ECO_PHOTOS.schoolCourtyard];
 }
 
 export const SchoolDigitalTwinPanel: React.FC<SchoolDigitalTwinPanelProps> = ({
@@ -168,7 +165,7 @@ export const SchoolDigitalTwinPanel: React.FC<SchoolDigitalTwinPanelProps> = ({
     return Array.from(new Set(merged)).slice(0, 6);
   }, [school]);
 
-  const activePhotoUrl = photos[Math.min(activePhotoIdx, photos.length - 1)] || FALLBACK_SCHOOL_SVG;
+  const activePhotoUrl = photos[Math.min(activePhotoIdx, photos.length - 1)] || FALLBACK_SCHOOL_PHOTO;
 
   const handleCopyCoords = async () => {
     if (!hasValidCoords) return;
@@ -313,7 +310,7 @@ export const SchoolDigitalTwinPanel: React.FC<SchoolDigitalTwinPanelProps> = ({
               alt={`${school.name} binosi`}
               referrerPolicy="no-referrer"
               onError={(e) => {
-                e.currentTarget.src = FALLBACK_SCHOOL_SVG;
+                e.currentTarget.src = FALLBACK_SCHOOL_PHOTO;
               }}
               className="w-full h-full object-cover group-hover:scale-[1.03] transition-transform duration-300"
             />
@@ -360,7 +357,7 @@ export const SchoolDigitalTwinPanel: React.FC<SchoolDigitalTwinPanelProps> = ({
                     alt={`${school.name} ko'rinish ${idx + 1}`}
                     referrerPolicy="no-referrer"
                     onError={(e) => {
-                      e.currentTarget.src = FALLBACK_SCHOOL_SVG;
+                      e.currentTarget.src = FALLBACK_SCHOOL_PHOTO;
                     }}
                     className="w-full h-full object-cover"
                   />
@@ -488,7 +485,7 @@ export const SchoolDigitalTwinPanel: React.FC<SchoolDigitalTwinPanelProps> = ({
         )}
 
         {/* Coordinates & Address Block */}
-        <div className="p-3.5 rounded-2xl eco-glass-subtle space-y-2">
+        <div className="p-3.5 eco-well space-y-2">
           <div className="flex items-start justify-between gap-2">
             <div className="flex items-start gap-2 min-w-0">
               <MapPin className="w-4 h-4 text-[#00F5A0] shrink-0 mt-0.5" />
@@ -527,7 +524,7 @@ export const SchoolDigitalTwinPanel: React.FC<SchoolDigitalTwinPanelProps> = ({
 
         {/* Environmental Score & Green Area */}
         <div className="grid grid-cols-2 gap-3">
-          <div className="p-3.5 rounded-2xl bg-emerald-950/60 border border-[#00F5A0]/28">
+          <div className="p-3.5 eco-well">
             <div className="flex items-center justify-between text-[#00F5A0] mb-1">
               <span className="text-[11px] font-semibold">Eko-ball</span>
               <Sparkles className="w-3.5 h-3.5" />
@@ -546,7 +543,7 @@ export const SchoolDigitalTwinPanel: React.FC<SchoolDigitalTwinPanelProps> = ({
             </div>
           </div>
 
-          <div className="p-3.5 rounded-2xl eco-glass-subtle">
+          <div className="p-3.5 eco-well">
             <div className="flex items-center justify-between text-emerald-100/80 mb-1">
               <span className="text-[11px] font-semibold">Yashil hudud</span>
               <TreePine className="w-3.5 h-3.5 text-[#00F5A0]" />
@@ -563,7 +560,7 @@ export const SchoolDigitalTwinPanel: React.FC<SchoolDigitalTwinPanelProps> = ({
         </div>
 
         {/* Eco-Report Statistics */}
-        <div className="p-4 rounded-2xl eco-glass-subtle space-y-3">
+        <div className="p-4 eco-well space-y-3">
           <div className="flex items-center justify-between">
             <span className="text-xs font-semibold text-emerald-100/80">
               Eko-ariza statistikasi

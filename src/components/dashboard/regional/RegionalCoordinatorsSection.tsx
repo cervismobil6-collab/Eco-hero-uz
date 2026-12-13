@@ -24,7 +24,8 @@ import {
 import { UZBEKISTAN_DISTRICTS, UZBEKISTAN_REGIONS } from '../../../data/mockData';
 import { EcoTelegramChatPanel } from '../../chat/EcoTelegramChatPanel';
 import { slugifyRegionalKey } from './regionalTypes';
-import realisticAvatarImg from '../../../assets/images/profile_avatar_realistic_1795605008121.jpg';
+import { ECO_PHOTOS } from '../../../utils/ecoPhotos';
+import { Eco3DSurface } from '../../common/Eco3DPrimitives';
 
 const APP_ROLE_LABELS: Record<string, string> = {
   district_coordinator: 'Tuman Koordinatori',
@@ -201,7 +202,7 @@ export const RegionalCoordinatorsSection: React.FC<RegionalCoordinatorsSectionPr
   return (
     <div className="space-y-4">
       {/* Sub-tabs */}
-      <div className="flex flex-wrap gap-2 p-1.5 rounded-2xl eco-glass-card">
+      <Eco3DSurface tone="panel" className="flex flex-wrap gap-2 p-1.5">
         {[
           { id: 'directory' as const, label: `Tumanlar & Koordinatorlar (${coordinators.length})` },
           { id: 'applications' as const, label: `Yangi arizalar (${pendingApps.length})` },
@@ -221,7 +222,7 @@ export const RegionalCoordinatorsSection: React.FC<RegionalCoordinatorsSectionPr
             {t.label}
           </button>
         ))}
-      </div>
+      </Eco3DSurface>
 
       {subTab === 'directory' && (
         <div className="space-y-3.5">
@@ -256,15 +257,17 @@ export const RegionalCoordinatorsSection: React.FC<RegionalCoordinatorsSectionPr
                 r => r.district?.toLowerCase() === d.district.toLowerCase()
               ).length;
               return (
-                <div
+                <Eco3DSurface
                   key={d.district}
-                  className="p-4 rounded-2xl eco-glass-card space-y-3 flex flex-col justify-between"
+                  tone="card"
+                  interactiveTilt
+                  className="p-4 space-y-3 flex flex-col justify-between"
                 >
                   <div className="space-y-2.5">
                     <div className="flex items-start justify-between gap-2">
                       <div className="flex items-center gap-2.5 min-w-0">
                         <img
-                          src={d.coordinator?.avatarUrl || realisticAvatarImg}
+                          src={d.coordinator?.avatarUrl || ECO_PHOTOS.defaultAvatar}
                           alt={d.coordinator?.fullName || d.district}
                           referrerPolicy="no-referrer"
                           className="w-10 h-10 rounded-full object-cover border border-emerald-500/35 shrink-0"
@@ -288,7 +291,7 @@ export const RegionalCoordinatorsSection: React.FC<RegionalCoordinatorsSectionPr
                       <span
                         className={`w-2.5 h-2.5 rounded-full shrink-0 mt-1.5 ${
                           !d.coordinator
-                            ? 'bg-slate-400'
+                            ? 'bg-emerald-100/40'
                             : d.coordinator.status === 'suspended'
                             ? 'bg-rose-500'
                             : 'bg-[#00F5A0]'
@@ -304,7 +307,7 @@ export const RegionalCoordinatorsSection: React.FC<RegionalCoordinatorsSectionPr
                     </div>
 
                     {/* Compact district telemetry row */}
-                    <div className="grid grid-cols-4 gap-1.5 p-2.5 rounded-xl eco-glass-subtle text-center">
+                    <div className="grid grid-cols-4 gap-1.5 p-2.5 rounded-xl eco-well text-center">
                       <div>
                         <div className="text-[10px] text-emerald-100/60">Maktab</div>
                         <div className="text-xs font-black font-mono tabular-nums text-white">{d.schoolsCount}</div>
@@ -368,7 +371,7 @@ export const RegionalCoordinatorsSection: React.FC<RegionalCoordinatorsSectionPr
                       </button>
                     )}
                   </div>
-                </div>
+                </Eco3DSurface>
               );
             })}
           </div>
@@ -376,7 +379,7 @@ export const RegionalCoordinatorsSection: React.FC<RegionalCoordinatorsSectionPr
       )}
 
       {subTab === 'applications' && (
-        <div className="p-4 sm:p-5 rounded-2xl eco-glass-card space-y-3.5">
+        <Eco3DSurface tone="card" className="p-4 sm:p-5 space-y-3.5">
           <div className="flex items-center gap-2">
             <Inbox className="w-5 h-5 text-sky-400" />
             <div>
@@ -457,7 +460,7 @@ export const RegionalCoordinatorsSection: React.FC<RegionalCoordinatorsSectionPr
               ))}
             </div>
           )}
-        </div>
+        </Eco3DSurface>
       )}
 
       {subTab === 'appoint' && (

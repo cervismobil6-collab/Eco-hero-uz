@@ -15,6 +15,7 @@ import { EcoReport, MediaSubmission, School } from '../../../types/eco';
 import { useEco } from '../../../context/EcoContext';
 import { resolveMediaUrl } from '../../../utils/api';
 import { REPORT_CATEGORY_LABELS, getReportStatusBadge } from './districtTypes';
+import { Eco3DSurface, EcoSectionHeader } from '../../common/Eco3DPrimitives';
 
 interface DistrictReportsSectionProps {
   reports: EcoReport[];
@@ -133,15 +134,14 @@ export const DistrictReportsSection: React.FC<DistrictReportsSectionProps> = ({
 
   return (
     <div className="space-y-4">
-      <div className="p-4 rounded-2xl eco-glass-card space-y-3">
+      <Eco3DSurface tone="panel" className="p-4 space-y-3">
         <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
-          <div>
-            <h2 className="text-base font-black text-white">Ekologik hisobotlar va Media</h2>
-            <p className="text-xs text-emerald-100/70">
-              Muammolarni tasdiqlash, maktab sardoriga yo‘naltirish, eskalatsiya va eko-media ko‘rigi
-            </p>
-          </div>
-          <div className="flex items-center gap-1.5 eco-glass-subtle p-1 rounded-xl self-start">
+          <EcoSectionHeader
+            eyebrow="Ekologik nazorat"
+            title="Ekologik hisobotlar va Media"
+            icon={FileWarning}
+          />
+          <div className="flex items-center gap-1.5 eco-well p-1 rounded-xl self-start">
             <button
               type="button"
               onClick={() => setViewMode('reports')}
@@ -237,22 +237,23 @@ export const DistrictReportsSection: React.FC<DistrictReportsSectionProps> = ({
             </select>
           )}
         </div>
-      </div>
+      </Eco3DSurface>
 
       {viewMode === 'reports' ? (
         filteredReports.length === 0 ? (
-          <div className="p-10 rounded-2xl eco-glass-card text-center text-xs text-emerald-100/65">
+          <Eco3DSurface tone="card" className="p-10 text-center text-xs text-emerald-100/65">
             Tumanda ekologik hisobotlar topilmadi.
-          </div>
+          </Eco3DSurface>
         ) : (
           <div className="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-3 gap-3.5">
             {filteredReports.map(rep => {
               const badge = getReportStatusBadge(rep.status);
               const isFinal = ['resolved', 'rejected'].includes(String(rep.status).toLowerCase());
               return (
-                <div
+                <Eco3DSurface
                   key={rep.id}
-                  className="rounded-2xl eco-glass-card overflow-hidden flex flex-col text-xs"
+                  tone="card"
+                  className="overflow-hidden flex flex-col text-xs"
                 >
                   <div className="relative aspect-video bg-[#03130C]">
                     {rep.videoUrl ? (
@@ -308,23 +309,24 @@ export const DistrictReportsSection: React.FC<DistrictReportsSectionProps> = ({
                       {isFinal ? 'Tafsilotlar' : 'Ko‘rib chiqish va chora'}
                     </button>
                   </div>
-                </div>
+                </Eco3DSurface>
               );
             })}
           </div>
         )
       ) : filteredMedia.length === 0 ? (
-        <div className="p-10 rounded-2xl eco-glass-card text-center text-xs text-emerald-100/65">
+        <Eco3DSurface tone="card" className="p-10 text-center text-xs text-emerald-100/65">
           Tumanda eko-media loyihalar topilmadi.
-        </div>
+        </Eco3DSurface>
       ) : (
         <div className="grid grid-cols-1 md:grid-cols-2 gap-3.5">
           {filteredMedia.map(sub => {
             const isPending = sub.status === 'PENDING' || sub.status === 'NEEDS_REVISION';
             return (
-              <div
+              <Eco3DSurface
                 key={sub.id}
-                className="rounded-2xl eco-glass-card overflow-hidden flex flex-col text-xs"
+                tone="card"
+                className="overflow-hidden flex flex-col text-xs"
               >
                 <div className="relative aspect-video bg-[#03130C]">
                   {sub.mediaType === 'video' ? (
@@ -397,7 +399,7 @@ export const DistrictReportsSection: React.FC<DistrictReportsSectionProps> = ({
                     </div>
                   )}
                 </div>
-              </div>
+              </Eco3DSurface>
             );
           })}
         </div>

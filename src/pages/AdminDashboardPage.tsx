@@ -76,9 +76,12 @@ import { HomePostsManagerPanel } from '../components/dashboard/HomePostsManagerP
 import { DailyMissionsManagerPanel } from '../components/dashboard/DailyMissionsManagerPanel';
 import { TelegramBotCatalogHub } from '../components/dashboard/TelegramBotCatalogHub';
 import { SiteDesignContentPanel } from '../components/dashboard/SiteDesignContentPanel';
-import heroEcoForestImg from '../assets/images/hero_eco_forest_1795179384249.jpg';
-import realisticAvatarImg from '../assets/images/profile_avatar_realistic_1795605008121.jpg';
-import homeGiftLeavesImg from '../assets/images/home_gift_leaves_1795602395449.jpg';
+import {
+  AnimatedMetricNumber,
+  Eco3DSurface,
+  EcoMetaLine,
+} from '../components/common/Eco3DPrimitives';
+import { ECO_PHOTOS } from '../utils/ecoPhotos';
 
 function getDefaultTabForRole(role: string): string {
   switch (role) {
@@ -215,7 +218,7 @@ export const AdminDashboardPage: React.FC = () => {
   const [newShopStock, setNewShopStock] = useState('20');
   const [newShopCategory, setNewShopCategory] = useState<'accessories' | 'stationery' | 'eco_home' | 'education'>('accessories');
   const [newShopSponsor, setNewShopSponsor] = useState('ECO HERO');
-  const [newShopImageUrl, setNewShopImageUrl] = useState('/assets/eco/gift_leaves.jpg');
+  const [newShopImageUrl, setNewShopImageUrl] = useState<string>(ECO_PHOTOS.marketGifts);
   const [newShopGate, setNewShopGate] = useState<ShopRedemptionGate>({
     mode: 'none',
     adId: 'auto',
@@ -235,7 +238,7 @@ export const AdminDashboardPage: React.FC = () => {
   const [newAdClickOpensLink, setNewAdClickOpensLink] = useState(true);
   const [newAdPlacement, setNewAdPlacement] = useState<'home_top' | 'shop_top' | 'post_purchase' | 'earn_coins'>('post_purchase');
   const [newAdType, setNewAdType] = useState<'banner' | 'video' | 'interactive'>('banner');
-  const [newAdImageUrl, setNewAdImageUrl] = useState('/assets/schools/eco_courtyard.jpg');
+  const [newAdImageUrl, setNewAdImageUrl] = useState<string>(ECO_PHOTOS.schoolCourtyard);
   const [newAdVideoUrl, setNewAdVideoUrl] = useState('');
   const [newAdRewardCoins, setNewAdRewardCoins] = useState('100');
   const [newAdSkipSeconds, setNewAdSkipSeconds] = useState('15');
@@ -253,7 +256,7 @@ export const AdminDashboardPage: React.FC = () => {
     setNewShopStock('20');
     setNewShopCategory('accessories');
     setNewShopSponsor('ECO HERO');
-    setNewShopImageUrl('/assets/eco/gift_leaves.jpg');
+    setNewShopImageUrl(ECO_PHOTOS.marketGifts);
     setNewShopGate({ mode: 'none', adId: 'auto', requiredSubscriptions: [] });
     setShowShopCreateModal(true);
   };
@@ -293,7 +296,7 @@ export const AdminDashboardPage: React.FC = () => {
     setNewAdClickOpensLink(true);
     setNewAdPlacement('earn_coins');
     setNewAdType('banner');
-    setNewAdImageUrl('/assets/schools/eco_courtyard.jpg');
+    setNewAdImageUrl(ECO_PHOTOS.schoolCourtyard);
     setNewAdVideoUrl('');
     setNewAdRewardCoins('100');
     setNewAdSkipSeconds('15');
@@ -859,16 +862,16 @@ export const AdminDashboardPage: React.FC = () => {
             ))}
           </nav>
 
-          <div className="p-3.5 eco-glass-subtle rounded-2xl space-y-2.5">
+          <div className="p-3.5 eco-well rounded-2xl space-y-2.5">
             <div className="flex items-center gap-2.5">
-              <div className="w-10 h-10 rounded-full border-2 border-[#00F5A0]/75 overflow-hidden bg-[#04170F] shrink-0">
+              <div className="w-10 h-10 rounded-full border-2 border-[#00F5A0]/75 overflow-hidden bg-[#04170F] shrink-0 eco-photo-frame">
                 <img
                   src={
                     user.profileImage && !user.profileImage.includes('dicebear.com')
                       ? user.profileImage
                       : user.avatarUrl && !user.avatarUrl.includes('dicebear.com')
                       ? user.avatarUrl
-                      : realisticAvatarImg
+                      : ECO_PHOTOS.defaultAvatar
                   }
                   alt={user.fullName}
                   referrerPolicy="no-referrer"
@@ -972,10 +975,7 @@ export const AdminDashboardPage: React.FC = () => {
         </div>
 
         {/* Unified Kabinet Profile Card (All Roles) */}
-        <section
-          aria-label="Kabinet Profil Kartasi"
-          className="relative rounded-[26px] eco-glass-vivid overflow-hidden p-4 sm:p-5 text-white"
-        >
+        <Eco3DSurface variant="vivid" className="p-4 sm:p-5 text-white">
           <div
             aria-hidden="true"
             className="pointer-events-none absolute -top-16 -right-12 w-56 h-56 rounded-full bg-[#00F5A0]/12 blur-3xl"
@@ -990,9 +990,9 @@ export const AdminDashboardPage: React.FC = () => {
               {/* Avatar */}
               <div className="relative shrink-0">
                 <div className="w-20 h-20 sm:w-22 sm:h-22 rounded-full p-[3px] bg-gradient-to-br from-[#00F5A0] via-emerald-400 to-teal-400 shadow-[0_0_24px_rgba(0,245,160,0.32)]">
-                  <div className="w-full h-full rounded-full overflow-hidden bg-[#04170F]">
+                  <div className="w-full h-full rounded-full overflow-hidden bg-[#04170F] eco-photo-frame">
                     <img
-                      src={!avatarFailed && heroAvatarCandidate ? heroAvatarCandidate : realisticAvatarImg}
+                      src={!avatarFailed && heroAvatarCandidate ? heroAvatarCandidate : ECO_PHOTOS.defaultAvatar}
                       alt={user.fullName}
                       referrerPolicy="no-referrer"
                       onError={() => setAvatarFailed(true)}
@@ -1088,79 +1088,79 @@ export const AdminDashboardPage: React.FC = () => {
               </button>
             </div>
           </div>
-        </section>
+        </Eco3DSurface>
 
         {user.role === 'super_admin' && (
           <section
             aria-label="Jonli platforma ko'rsatkichlari"
             className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 gap-2.5"
           >
-            <div className="p-3.5 rounded-2xl eco-glass-card space-y-0.5">
+            <div className="p-3.5 rounded-2xl eco-well space-y-0.5">
               <div className="text-[11px] font-semibold text-emerald-100/80">
                 Bot foydalanuvchilari
               </div>
-              <div className="text-xl font-black font-mono tabular-nums text-[#00F5A0]">
-                {liveMetrics.botUsersCount.toLocaleString()}
+              <div className="text-xl font-black text-[#00F5A0]">
+                <AnimatedMetricNumber value={liveMetrics.botUsersCount} />
               </div>
               <div className="text-[10px] text-emerald-100/75 tabular-nums">
                 Jami: {liveMetrics.totalUsers}
               </div>
             </div>
 
-            <div className="p-3.5 rounded-2xl eco-glass-card space-y-0.5">
+            <div className="p-3.5 rounded-2xl eco-well space-y-0.5">
               <div className="text-[11px] font-semibold text-emerald-100/80">
                 Maktablar
               </div>
-              <div className="text-xl font-black font-mono tabular-nums text-white">
-                {(liveMetrics.totalSchools || schools.length).toLocaleString()}
+              <div className="text-xl font-black text-white">
+                <AnimatedMetricNumber value={liveMetrics.totalSchools || schools.length} />
               </div>
               <div className="text-[10px] text-emerald-100/75 tabular-nums">
                 Sardorlar: {liveMetrics.schoolCaptainsCount}
               </div>
             </div>
 
-            <div className="p-3.5 rounded-2xl eco-glass-card space-y-0.5">
+            <div className="p-3.5 rounded-2xl eco-well space-y-0.5">
               <div className="text-[11px] font-semibold text-emerald-100/80">
                 Tumanlar
               </div>
-              <div className="text-xl font-black font-mono tabular-nums text-white">
-                {liveMetrics.totalDistricts.toLocaleString()}
+              <div className="text-xl font-black text-white">
+                <AnimatedMetricNumber value={liveMetrics.totalDistricts} />
               </div>
               <div className="text-[10px] text-emerald-100/75 tabular-nums">
                 Viloyatlar: {liveMetrics.totalRegions}
               </div>
             </div>
 
-            <div className="p-3.5 rounded-2xl eco-glass-card space-y-0.5">
+            <div className="p-3.5 rounded-2xl eco-well space-y-0.5">
               <div className="text-[11px] font-semibold text-emerald-100/80">
                 Eko-Elchilar
               </div>
-              <div className="text-xl font-black font-mono tabular-nums text-white">
-                {liveMetrics.activeAmbassadors.toLocaleString()}
+              <div className="text-xl font-black text-white">
+                <AnimatedMetricNumber value={liveMetrics.activeAmbassadors} />
               </div>
               <div className="text-[10px] text-emerald-100/75 tabular-nums">
                 Ko&apos;chatlar: {liveMetrics.treesPlanted}
               </div>
             </div>
 
-            <div className="p-3.5 rounded-2xl eco-glass-card space-y-0.5">
+            <div className="p-3.5 rounded-2xl eco-well space-y-0.5">
               <div className="text-[11px] font-semibold text-emerald-100/80">
                 Ekologik holatlar
               </div>
-              <div className="text-xl font-black font-mono tabular-nums text-white">
-                {liveMetrics.totalReports.toLocaleString()}
+              <div className="text-xl font-black text-white">
+                <AnimatedMetricNumber value={liveMetrics.totalReports} />
               </div>
               <div className="text-[10px] text-emerald-100/75 tabular-nums">
                 Hal etilgan: {liveMetrics.resolvedReports}
               </div>
             </div>
 
-            <div className="p-3.5 rounded-2xl eco-glass-card space-y-0.5">
+            <div className="p-3.5 rounded-2xl eco-well space-y-0.5">
               <div className="text-[11px] font-semibold text-emerald-100/80">
                 Buyurtmalar
               </div>
-              <div className="text-xl font-black font-mono tabular-nums text-amber-300">
-                {(liveMetrics.shopOrdersCount || shopOrders.length).toLocaleString()}
+              <div className="text-xl font-black text-amber-300">
+                <AnimatedMetricNumber value={liveMetrics.shopOrdersCount || shopOrders.length} />
               </div>
               <div className="text-[10px] text-emerald-100/75 tabular-nums">
                 Arizalar: {liveMetrics.pendingApplicationsCount}
@@ -1442,13 +1442,15 @@ export const AdminDashboardPage: React.FC = () => {
             {/* SPONSOR DASHBOARD */}
             {activeTab === 'sponsor_dashboard' && (
               <div className="space-y-5">
-                <div className="p-4 sm:p-5 rounded-3xl eco-glass-panel text-white flex flex-col md:flex-row items-center justify-between gap-4">
+                <Eco3DSurface variant="vivid" className="p-4 sm:p-5 text-white flex flex-col md:flex-row items-center justify-between gap-4">
                   <div className="flex items-center gap-3.5">
-                    <img
-                      src={homeGiftLeavesImg}
-                      alt="Homiy Kabineti"
-                      className="w-14 h-14 rounded-2xl object-cover border border-emerald-400/35 shrink-0"
-                    />
+                    <div className="w-14 h-14 rounded-2xl overflow-hidden eco-photo-frame border border-emerald-400/35 shrink-0">
+                      <img
+                        src={ECO_PHOTOS.marketGifts}
+                        alt="Homiy Kabineti"
+                        className="w-full h-full object-cover"
+                      />
+                    </div>
                     <div>
                       <h2 className="text-xl md:text-2xl font-black tracking-tight">Homiy Kabineti</h2>
                       <p className="text-xs font-semibold text-amber-300">
@@ -1470,27 +1472,31 @@ export const AdminDashboardPage: React.FC = () => {
                       Yangi Homiylik Taklifi +
                     </button>
                   </div>
-                </div>
+                </Eco3DSurface>
 
                 <div className="grid grid-cols-2 lg:grid-cols-4 gap-3">
-                  <div className="p-4 rounded-2xl eco-glass-card space-y-1">
+                  <div className="p-4 rounded-2xl eco-well space-y-1">
                     <div className="text-xs text-emerald-100/70">Homiylik loyihalari</div>
-                    <div className="text-2xl font-black font-mono tabular-nums text-white">{sponsorshipProjects.length}</div>
-                  </div>
-                  <div className="p-4 rounded-2xl eco-glass-card space-y-1">
-                    <div className="text-xs text-emerald-100/70">Faol ADS kampaniyalar</div>
-                    <div className="text-2xl font-black font-mono tabular-nums text-[#00F5A0]">
-                      {ecoAds.filter(a => a.status === 'active').length}
+                    <div className="text-2xl font-black text-white">
+                      <AnimatedMetricNumber value={sponsorshipProjects.length} />
                     </div>
                   </div>
-                  <div className="p-4 rounded-2xl eco-glass-card space-y-1">
-                    <div className="text-xs text-emerald-100/70">Sovg‘a buyurtmalari</div>
-                    <div className="text-2xl font-black font-mono tabular-nums text-amber-300">{shopOrders.length}</div>
+                  <div className="p-4 rounded-2xl eco-well space-y-1">
+                    <div className="text-xs text-emerald-100/70">Faol ADS kampaniyalar</div>
+                    <div className="text-2xl font-black text-[#00F5A0]">
+                      <AnimatedMetricNumber value={ecoAds.filter(a => a.status === 'active').length} />
+                    </div>
                   </div>
-                  <div className="p-4 rounded-2xl eco-glass-card space-y-1">
+                  <div className="p-4 rounded-2xl eco-well space-y-1">
+                    <div className="text-xs text-emerald-100/70">Sovg‘a buyurtmalari</div>
+                    <div className="text-2xl font-black text-amber-300">
+                      <AnimatedMetricNumber value={shopOrders.length} />
+                    </div>
+                  </div>
+                  <div className="p-4 rounded-2xl eco-well space-y-1">
                     <div className="text-xs text-emerald-100/70">Do‘kon zaxirasi</div>
-                    <div className="text-2xl font-black font-mono tabular-nums text-sky-300">
-                      {shopItems.reduce((sum, it) => sum + (it.stock || 0), 0)} ta
+                    <div className="text-2xl font-black text-sky-300">
+                      <AnimatedMetricNumber value={shopItems.reduce((sum, it) => sum + (it.stock || 0), 0)} suffix=" ta" />
                     </div>
                   </div>
                 </div>
@@ -1500,8 +1506,8 @@ export const AdminDashboardPage: React.FC = () => {
                     <h3 className="text-base font-black tracking-tight text-white">Faol Homiylik Loyihalari</h3>
                     <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
                       {sponsorshipProjects.slice(0, 4).map(proj => (
-                        <div key={proj.id} className="eco-glass-card rounded-2xl overflow-hidden">
-                          <div className="h-32 relative">
+                        <Eco3DSurface variant="card" interactiveTilt key={proj.id} className="overflow-hidden">
+                          <div className="h-32 relative eco-photo-frame">
                             <img src={proj.imageUrl} className="w-full h-full object-cover" alt={proj.title} />
                             <div className="absolute inset-0 bg-black/45 flex items-center justify-center">
                               <span className="px-3 py-1 bg-emerald-600 text-white rounded-lg text-[10px] font-black uppercase tracking-wider">
@@ -1517,12 +1523,12 @@ export const AdminDashboardPage: React.FC = () => {
                                 style={{ width: `${Math.min(100, (proj.raisedAmountUZS / Math.max(1, proj.targetAmountUZS)) * 100)}%` }}
                               />
                             </div>
-                            <div className="flex justify-between text-[10px] font-bold text-emerald-100/65 uppercase tabular-nums">
-                              <span>Ta'sir: {proj.treesPlantedOrImpact}</span>
-                              <span className="text-[#00F5A0]">{proj.schoolsBenefited} maktab</span>
-                            </div>
+                            <EcoMetaLine
+                              items={[`Ta'sir: ${proj.treesPlantedOrImpact}`, `${proj.schoolsBenefited} maktab`]}
+                              className="text-[10px] font-bold text-emerald-100/75 uppercase tabular-nums"
+                            />
                           </div>
-                        </div>
+                        </Eco3DSurface>
                       ))}
                     </div>
                   </div>
@@ -1532,7 +1538,7 @@ export const AdminDashboardPage: React.FC = () => {
                       <div className="space-y-3">
                         {shopItems.slice(0, 4).map(item => (
                           <div key={item.id} className="flex items-center gap-3">
-                            <img src={resolveMediaUrl(item.imageUrl) || homeGiftLeavesImg} className="w-10 h-10 rounded-xl object-cover" alt={item.title} />
+                            <img src={resolveMediaUrl(item.imageUrl) || ECO_PHOTOS.marketGifts} className="w-10 h-10 rounded-xl object-cover" alt={item.title} />
                             <div className="flex-1 min-w-0">
                               <div className="text-xs font-bold text-white truncate">{item.title}</div>
                               <div className="text-[10px] font-semibold text-emerald-100/65 tabular-nums">Zaxira: {item.stock} ta</div>
@@ -1653,13 +1659,15 @@ export const AdminDashboardPage: React.FC = () => {
             {/* SHOP MANAGEMENT */}
             {activeTab === 'shop_management' && (
               <div className="space-y-4">
-                <div className="p-4 sm:p-5 eco-glass-panel rounded-3xl text-white flex flex-col md:flex-row items-center justify-between gap-4">
+                <Eco3DSurface variant="vivid" className="p-4 sm:p-5 text-white flex flex-col md:flex-row items-center justify-between gap-4">
                   <div className="flex items-center gap-3.5">
-                    <img
-                      src={homeGiftLeavesImg}
-                      alt="Eko-Bozor"
-                      className="w-14 h-14 rounded-2xl object-cover border border-emerald-400/35 shrink-0"
-                    />
+                    <div className="w-14 h-14 rounded-2xl overflow-hidden eco-photo-frame border border-emerald-400/35 shrink-0">
+                      <img
+                        src={ECO_PHOTOS.marketGifts}
+                        alt="Eko-Bozor"
+                        className="w-full h-full object-cover"
+                      />
+                    </div>
                     <div className="space-y-0.5">
                       <h2 className="text-xl md:text-2xl font-black tracking-tight">Eko-Bozor Boshqaruvi</h2>
                       <p className="text-xs font-semibold text-emerald-200/80">Sovg'alar katalogini yangilang va zaxirani nazorat qiling</p>
@@ -1671,13 +1679,13 @@ export const AdminDashboardPage: React.FC = () => {
                   >
                     + Yangi Sovg'a
                   </button>
-                </div>
+                </Eco3DSurface>
 
                 <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-4">
                   {shopItems.map(item => (
-                    <div key={item.id} className="eco-glass-card rounded-2xl overflow-hidden">
-                      <div className="relative aspect-square">
-                        <img src={resolveMediaUrl(item.imageUrl) || homeGiftLeavesImg} className="w-full h-full object-cover" alt={item.title} />
+                    <Eco3DSurface variant="card" interactiveTilt key={item.id} className="overflow-hidden">
+                      <div className="relative aspect-square eco-photo-frame">
+                        <img src={resolveMediaUrl(item.imageUrl) || ECO_PHOTOS.marketGifts} className="w-full h-full object-cover" alt={item.title} />
                         <div className="absolute top-2.5 right-2.5 px-2.5 py-1 bg-amber-400 text-[#03150D] rounded-lg text-xs font-black font-mono tabular-nums">
                           {item.priceCoins} ECO
                         </div>
@@ -1714,7 +1722,7 @@ export const AdminDashboardPage: React.FC = () => {
                           </button>
                         </div>
                       </div>
-                    </div>
+                    </Eco3DSurface>
                   ))}
                 </div>
               </div>
@@ -2169,13 +2177,13 @@ export const AdminDashboardPage: React.FC = () => {
                 <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
                   {ecoAds.map(ad => (
                     <div key={ad.id} className="p-4 eco-glass-card rounded-2xl space-y-3">
-                      <div className="relative aspect-video rounded-xl overflow-hidden bg-[#03130C]">
+                      <div className="relative aspect-video rounded-xl overflow-hidden bg-[#03130C] eco-photo-frame">
                         <img
-                          src={resolveMediaUrl(ad.imageUrl) || heroEcoForestImg}
+                          src={resolveMediaUrl(ad.imageUrl) || ECO_PHOTOS.heroForest}
                           alt={ad.title}
                           loading="lazy"
                           onError={e => {
-                            e.currentTarget.src = heroEcoForestImg;
+                            e.currentTarget.src = ECO_PHOTOS.heroForest;
                           }}
                           className="w-full h-full object-cover"
                         />
@@ -2185,7 +2193,7 @@ export const AdminDashboardPage: React.FC = () => {
                           </span>
                         )}
                         <div className="absolute top-2.5 left-2.5 flex items-center gap-1.5">
-                          <span className="px-2 py-0.5 rounded-lg bg-slate-950/75 text-white text-[10px] font-black uppercase tabular-nums">
+                          <span className="px-2 py-0.5 rounded-lg bg-[#020B07]/85 text-white text-[10px] font-black uppercase tabular-nums">
                             {ad.skipAfterSeconds || 15}s
                           </span>
                           {ad.rewardCoins ? (
@@ -2430,7 +2438,7 @@ export const AdminDashboardPage: React.FC = () => {
                     sponsorName: newShopSponsor.trim() || 'ECO HERO',
                     imageUrl:
                       newShopImageUrl.trim() ||
-                      '/assets/eco/gift_leaves.jpg',
+                      ECO_PHOTOS.marketGifts,
                     redemptionGate: newShopGate,
                   };
                   if (editingShopItem) {
@@ -2609,7 +2617,7 @@ export const AdminDashboardPage: React.FC = () => {
                   {newAdImageUrl && (
                     <button
                       type="button"
-                      onClick={() => setNewAdImageUrl('/assets/schools/eco_courtyard.jpg')}
+                      onClick={() => setNewAdImageUrl(ECO_PHOTOS.schoolCourtyard)}
                       className="text-[10px] font-bold text-emerald-100/65 hover:text-[#00F5A0] cursor-pointer"
                     >
                       Standart rasm
@@ -2618,9 +2626,9 @@ export const AdminDashboardPage: React.FC = () => {
                 </div>
                 <div className="relative w-full aspect-video rounded-xl overflow-hidden bg-[#03130C] border border-emerald-400/20">
                   <img
-                    src={resolveMediaUrl(newAdImageUrl) || heroEcoForestImg}
+                    src={resolveMediaUrl(newAdImageUrl) || ECO_PHOTOS.heroForest}
                     onError={e => {
-                      e.currentTarget.src = heroEcoForestImg;
+                      e.currentTarget.src = ECO_PHOTOS.heroForest;
                     }}
                     alt="Reklama ekran rasmi"
                     className="w-full h-full object-cover"
@@ -2652,7 +2660,7 @@ export const AdminDashboardPage: React.FC = () => {
                   <div className="space-y-1.5 pt-1">
                     <video
                       src={resolveMediaUrl(newAdVideoUrl)}
-                      poster={resolveMediaUrl(newAdImageUrl) || heroEcoForestImg}
+                      poster={resolveMediaUrl(newAdImageUrl) || ECO_PHOTOS.heroForest}
                       controls
                       playsInline
                       className="w-full max-h-36 rounded-2xl bg-black object-contain"
@@ -2792,7 +2800,7 @@ export const AdminDashboardPage: React.FC = () => {
                       placement: newAdPlacement,
                       headline: newAdHeadline.trim() || newAdTitle.trim(),
                       subheadline: newAdSubheadline.trim(),
-                      imageUrl: newAdImageUrl.trim() || '/assets/schools/eco_courtyard.jpg',
+                      imageUrl: newAdImageUrl.trim() || ECO_PHOTOS.schoolCourtyard,
                       videoUrl: newAdVideoUrl.trim() || undefined,
                       ctaText: newAdCtaText.trim() || "QO'SHILISH",
                       ctaUrl: newAdUrl.trim() || 'https://t.me/Ecoheros_bot',
@@ -2817,7 +2825,7 @@ export const AdminDashboardPage: React.FC = () => {
                         (newAdPlacement === 'earn_coins'
                           ? `Reklama ko‘rib +${cleanReward} EcoCoin oling!`
                           : 'Ekologik hamkorlik dasturi'),
-                      imageUrl: newAdImageUrl.trim() || '/assets/schools/eco_courtyard.jpg',
+                      imageUrl: newAdImageUrl.trim() || ECO_PHOTOS.schoolCourtyard,
                       videoUrl: newAdVideoUrl.trim() ? newAdVideoUrl.trim() : undefined,
                       ctaText: newAdCtaText.trim() || "QO'SHILISH",
                       ctaUrl: newAdUrl.trim() || 'https://t.me/Ecoheros_bot',

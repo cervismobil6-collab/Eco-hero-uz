@@ -3,6 +3,7 @@ import { Inbox, Search, CheckCircle2, XCircle, AlertCircle } from 'lucide-react'
 import { RegistrationApplication } from '../../../types/eco';
 import { useEco } from '../../../context/EcoContext';
 import { ROLE_LABELS_UZ } from './districtTypes';
+import { Eco3DSurface, EcoSectionHeader } from '../../common/Eco3DPrimitives';
 
 interface DistrictApplicationsSectionProps {
   applications: RegistrationApplication[];
@@ -56,19 +57,15 @@ export const DistrictApplicationsSection: React.FC<DistrictApplicationsSectionPr
 
   return (
     <div className="space-y-4">
-      <div className="p-4 rounded-2xl eco-glass-card space-y-3">
+      <Eco3DSurface tone="panel" className="p-4 space-y-3">
         <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2">
-          <div>
-            <h2 className="text-base font-black text-white flex items-center gap-2">
-              <Inbox className="w-4 h-4 text-amber-400" />
-              <span>Arizalar va tasdiqlash ({filtered.length})</span>
-            </h2>
-            <p className="text-xs text-emerald-100/70">
-              Tumandagi Maktab Sardori va Eco Elchi lavozimlariga kelgan arizalar
-            </p>
-          </div>
+          <EcoSectionHeader
+            eyebrow="Kadrlar tanlovi"
+            title={`Arizalar va tasdiqlash (${filtered.length})`}
+            icon={Inbox}
+          />
           {queueCount > 0 && (
-            <span className="px-3 py-1 rounded-xl bg-amber-500/15 border border-amber-500/30 text-amber-300 text-xs font-black tabular-nums self-start sm:self-center">
+            <span className="px-3 py-1.5 rounded-xl eco-well border border-amber-400/35 text-amber-300 text-xs font-black tabular-nums self-start sm:self-center">
               {queueCount} ta navbatda
             </span>
           )}
@@ -105,20 +102,21 @@ export const DistrictApplicationsSection: React.FC<DistrictApplicationsSectionPr
             <option value="ambassador" className="bg-[#041B12] text-white">Eco Elchi</option>
           </select>
         </div>
-      </div>
+      </Eco3DSurface>
 
       {filtered.length === 0 ? (
-        <div className="p-10 rounded-2xl eco-glass-card text-center text-xs text-emerald-100/65">
+        <Eco3DSurface tone="card" className="p-10 text-center text-xs text-emerald-100/65">
           Tanlangan filtr bo‘yicha arizalar topilmadi.
-        </div>
+        </Eco3DSurface>
       ) : (
         <div className="space-y-3">
           {filtered.map(app => {
             const isQueue = ['pending', 'needs_info'].includes(app.status);
             return (
-              <div
+              <Eco3DSurface
                 key={app.id}
-                className="p-4 rounded-2xl eco-glass-card space-y-3 text-xs"
+                tone="card"
+                className="p-4 space-y-3 text-xs"
               >
                 <div className="flex flex-col sm:flex-row sm:items-start justify-between gap-2">
                   <div className="space-y-0.5 min-w-0">
@@ -152,7 +150,7 @@ export const DistrictApplicationsSection: React.FC<DistrictApplicationsSectionPr
                   </div>
                 </div>
 
-                <div className="p-3 rounded-xl eco-glass-subtle text-emerald-100/80 leading-relaxed">
+                <div className="p-3 rounded-xl eco-well text-emerald-100/80 leading-relaxed">
                   {app.verificationDetails}
                 </div>
 
@@ -200,7 +198,7 @@ export const DistrictApplicationsSection: React.FC<DistrictApplicationsSectionPr
                     </div>
                   </div>
                 )}
-              </div>
+              </Eco3DSurface>
             );
           })}
         </div>

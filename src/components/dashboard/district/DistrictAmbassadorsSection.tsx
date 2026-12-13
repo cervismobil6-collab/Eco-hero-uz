@@ -2,6 +2,7 @@ import React, { useEffect, useMemo, useState } from 'react';
 import { Users, Search, UserPlus, PauseCircle, PlayCircle, UserX, Trophy, Award } from 'lucide-react';
 import { DistrictAmbassadorRating, RosterAmbassadorEntry, School } from '../../../types/eco';
 import { useEco } from '../../../context/EcoContext';
+import { AnimatedMetricNumber, Eco3DSurface, EcoSectionHeader } from '../../common/Eco3DPrimitives';
 
 interface DistrictAmbassadorsSectionProps {
   schools: School[];
@@ -109,21 +110,17 @@ export const DistrictAmbassadorsSection: React.FC<DistrictAmbassadorsSectionProp
 
   return (
     <div className="space-y-4">
-      <div className="p-4 rounded-2xl eco-glass-card space-y-3">
+      <Eco3DSurface tone="panel" className="p-4 space-y-3">
         <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
-          <div>
-            <h2 className="text-base font-black text-white flex items-center gap-2">
-              <Users className="w-4 h-4 text-[#00F5A0]" />
-              <span>Tuman Eco Elchilari ({filtered.length})</span>
-            </h2>
-            <p className="text-xs text-emerald-100/70">
-              Eco Elchilarni tayinlash, faoliyat reytingi va vakolat holatini boshqarish
-            </p>
-          </div>
+          <EcoSectionHeader
+            eyebrow="Maktab elchilari"
+            title={`Tuman Eco Elchilari (${filtered.length})`}
+            icon={Users}
+          />
           <button
             type="button"
             onClick={() => setShowAppoint(v => !v)}
-            className="px-4 py-2.5 min-h-[44px] eco-btn-neon rounded-xl text-xs flex items-center gap-1.5 cursor-pointer self-start sm:self-center"
+            className="px-4 py-2.5 min-h-[44px] eco-btn-neon eco-pressable rounded-xl text-xs flex items-center gap-1.5 cursor-pointer self-start sm:self-center"
           >
             <UserPlus className="w-4 h-4" />
             <span>{showAppoint ? 'Yopish' : 'Eco Elchi tayinlash'}</span>
@@ -174,7 +171,7 @@ export const DistrictAmbassadorsSection: React.FC<DistrictAmbassadorsSectionProp
             <option value="name" className="bg-[#041B12] text-white">Ism (A–Z)</option>
           </select>
         </div>
-      </div>
+      </Eco3DSurface>
 
       {showAppoint && (
         <form
@@ -237,22 +234,20 @@ export const DistrictAmbassadorsSection: React.FC<DistrictAmbassadorsSectionProp
       )}
 
       {filtered.length === 0 ? (
-        <div className="p-10 rounded-2xl eco-glass-card text-center text-xs text-emerald-100/65">
+        <Eco3DSurface tone="card" className="p-10 text-center text-xs text-emerald-100/65">
           Eco Elchilar topilmadi.
-        </div>
+        </Eco3DSurface>
       ) : (
         <div className="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-3 gap-3">
           {filtered.map((amb, idx) => {
             const rating = ratingById.get(amb.id) || ratingById.get(amb.uid);
             const isTop3 = rating ? rating.isTop3 : idx < 3 && amb.status === 'active';
             return (
-              <div
+              <Eco3DSurface
                 key={amb.id}
-                className={`p-4 rounded-2xl eco-glass-card flex flex-col justify-between gap-3 text-xs ${
-                  isTop3
-                    ? 'bg-gradient-to-br from-amber-500/15 via-[#052015]/80 to-[#041810]/85 !border-amber-500/45'
-                    : ''
-                }`}
+                tone={isTop3 ? 'vivid' : 'card'}
+                interactiveTilt
+                className="p-4 flex flex-col justify-between gap-3 text-xs"
               >
                 <div className="space-y-2.5">
                   <div className="flex items-start justify-between gap-2">
@@ -260,7 +255,7 @@ export const DistrictAmbassadorsSection: React.FC<DistrictAmbassadorsSectionProp
                       <div
                         className={`w-9 h-9 rounded-xl flex items-center justify-center font-mono font-black tabular-nums shrink-0 ${
                           isTop3
-                            ? 'bg-amber-500 text-[#04110B]'
+                            ? 'bg-amber-400 text-[#04110B]'
                             : 'bg-emerald-500/15 text-[#00F5A0]'
                         }`}
                       >
@@ -284,21 +279,25 @@ export const DistrictAmbassadorsSection: React.FC<DistrictAmbassadorsSectionProp
                     </span>
                   </div>
 
-                  <div className="grid grid-cols-3 gap-2 p-2.5 rounded-xl eco-glass-subtle font-mono tabular-nums">
+                  <div className="grid grid-cols-3 gap-2 p-2.5 rounded-xl eco-well font-mono tabular-nums">
                     <div>
                       <div className="text-[10px] font-sans text-emerald-100/60">Ball</div>
-                      <div className="font-black text-amber-400 flex items-center gap-1">
+                      <div className="font-black text-amber-300 flex items-center gap-1">
                         <Award className="w-3 h-3" />
-                        {(rating?.realScore ?? amb.verifiedActivitiesCount * 100 + amb.ecoCoins).toLocaleString()}
+                        <AnimatedMetricNumber value={rating?.realScore ?? amb.verifiedActivitiesCount * 100 + amb.ecoCoins} />
                       </div>
                     </div>
                     <div>
                       <div className="text-[10px] font-sans text-emerald-100/60">Faoliyat</div>
-                      <div className="font-black text-white">{amb.verifiedActivitiesCount}</div>
+                      <div className="font-black text-white">
+                        <AnimatedMetricNumber value={amb.verifiedActivitiesCount} />
+                      </div>
                     </div>
                     <div>
                       <div className="text-[10px] font-sans text-emerald-100/60">EcoCoin</div>
-                      <div className="font-black text-[#00F5A0]">{amb.ecoCoins.toLocaleString()}</div>
+                      <div className="font-black text-[#00F5A0]">
+                        <AnimatedMetricNumber value={amb.ecoCoins} />
+                      </div>
                     </div>
                   </div>
                 </div>
@@ -360,7 +359,7 @@ export const DistrictAmbassadorsSection: React.FC<DistrictAmbassadorsSectionProp
                     )}
                   </div>
                 )}
-              </div>
+              </Eco3DSurface>
             );
           })}
         </div>

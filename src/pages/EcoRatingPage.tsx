@@ -28,6 +28,11 @@ import {
 import { StudentCabinetRatingsPanel } from '../components/ratings/StudentCabinetRatingsPanel';
 import { CompactRatingCard, CompactRatingEntry } from '../components/ratings/CompactRatingCard';
 import ecoMedalPodiumImg from '../assets/images/eco_medal_podium_3d_1796305334451.jpg';
+import {
+  AnimatedMetricNumber,
+  Eco3DSurface,
+  EcoMetaLine,
+} from '../components/common/Eco3DPrimitives';
 
 export const EcoRatingPage: React.FC = () => {
   const {
@@ -384,11 +389,11 @@ export const EcoRatingPage: React.FC = () => {
   return (
     <div className="max-w-7xl mx-auto px-3 sm:px-6 lg:px-8 py-4 sm:py-6 space-y-5 pb-24">
       {/* Page Header */}
-      <div className="relative overflow-hidden rounded-3xl p-4 sm:p-6 eco-glass-vivid">
+      <Eco3DSurface variant="vivid" className="p-4 sm:p-6">
         <div className="pointer-events-none absolute -right-16 -top-16 w-64 h-64 rounded-full bg-[#00F5A0]/14 blur-3xl" />
         <div className="relative z-10 flex flex-col md:flex-row md:items-center justify-between gap-4">
           <div className="flex items-start gap-3.5 max-w-2xl">
-            <div className="w-14 h-14 sm:w-16 sm:h-16 rounded-2xl overflow-hidden border border-amber-400/45 shadow-[0_0_24px_rgba(245,158,11,0.28)] shrink-0 bg-[#041B12]">
+            <div className="eco-photo-frame w-14 h-14 sm:w-16 sm:h-16 rounded-2xl shrink-0">
               <img
                 src={ecoMedalPodiumImg}
                 alt="EcoHero Reyting"
@@ -396,16 +401,16 @@ export const EcoRatingPage: React.FC = () => {
               />
             </div>
             <div className="space-y-1 min-w-0">
-              <div className="flex items-center gap-2 text-[#00F5A0] font-mono text-[11px] font-bold tracking-wider uppercase">
-                <Trophy className="w-3.5 h-3.5 text-amber-400 shrink-0" />
-                <span>
-                  {isStudentOnly
-                    ? 'O‘quvchi Musobaqalari · Maktab & Tuman'
+              <EcoMetaLine
+                items={[
+                  isStudentOnly
+                    ? 'O‘quvchi Musobaqalari'
                     : isAmbassadorOnly
-                    ? 'Eco Elchilar Reytingi · Tuman Kesimi'
-                    : 'EcoHero Musobaqalar · Jonli Reyting'}
-                </span>
-              </div>
+                    ? 'Eco Elchilar Reytingi'
+                    : 'EcoHero Musobaqalar',
+                  'Jonli Reyting',
+                ]}
+              />
               <h1 className="font-display text-xl sm:text-3xl font-black text-white tracking-tight">
                 {isStudentOnly
                   ? 'Maktab va Tuman O‘quvchilar Reytingi'
@@ -480,7 +485,7 @@ export const EcoRatingPage: React.FC = () => {
           )}
 
           {/* Period Switcher */}
-          <div className="flex items-center gap-1 eco-glass-subtle p-1 rounded-xl">
+          <div className="flex items-center gap-1 eco-well p-1 rounded-xl">
             {([
               { id: 'monthly', label: 'Oylik' },
               { id: 'quarterly', label: 'Choraklik' },
@@ -503,7 +508,7 @@ export const EcoRatingPage: React.FC = () => {
             ))}
           </div>
         </div>
-      </div>
+      </Eco3DSurface>
 
       {/* STRICT STUDENT VIEW: ONLY 2 Compact Dark/Neon Cards + Personal Monthly Goal Panel */}
       {isStudentOnly && (
@@ -603,9 +608,9 @@ export const EcoRatingPage: React.FC = () => {
             />
           )}
 
-          {/* Illuminated Top 3 Podium */}
+          {/* Illuminated 3D Top 3 Podium */}
           {top3.length >= 1 && (
-            <div className="relative rounded-3xl p-4 sm:p-6 eco-glass-vivid overflow-hidden">
+            <Eco3DSurface variant="vivid" className="p-4 sm:p-6">
               <div className="pointer-events-none absolute inset-x-0 top-0 h-40 bg-[radial-gradient(ellipse_at_top,rgba(0,245,160,0.18),transparent_70%)]" />
 
               <div className="grid grid-cols-1 md:grid-cols-3 gap-4 items-end pt-3 relative z-10">
@@ -627,7 +632,7 @@ export const EcoRatingPage: React.FC = () => {
                             className="w-16 h-16 rounded-2xl object-cover border-2 border-emerald-300 shadow-lg bg-[#041B12]"
                           />
                         ) : (
-                          <div className="w-16 h-16 rounded-2xl eco-glass-subtle border-2 border-emerald-300 flex items-center justify-center text-emerald-300 font-black text-xl">
+                          <div className="w-16 h-16 rounded-2xl eco-well border-2 border-emerald-300 flex items-center justify-center text-emerald-300 font-black text-xl">
                             {title2.charAt(0).toUpperCase()}
                           </div>
                         )}
@@ -639,10 +644,10 @@ export const EcoRatingPage: React.FC = () => {
                         <div className="font-display font-extrabold text-white text-base truncate">{title2}</div>
                         <div className="text-xs text-emerald-100/70 truncate">{getItemSub(top3[1])}</div>
                       </div>
-                      <div className="p-3 rounded-2xl eco-glass-subtle">
+                      <div className="p-3 rounded-2xl eco-well">
                         <div className="text-[10px] uppercase tracking-wider text-emerald-100/70 font-bold">Ball / EcoCoin</div>
                         <div className="text-xl font-black font-mono text-white tabular-nums">
-                          {Number(getScoreValue(top3[1])).toLocaleString()}
+                          <AnimatedMetricNumber value={Number(getScoreValue(top3[1]))} />
                         </div>
                       </div>
                     </motion.div>
@@ -671,7 +676,7 @@ export const EcoRatingPage: React.FC = () => {
                             className="w-20 h-20 rounded-2xl object-cover border-2 border-amber-400 shadow-xl bg-[#041B12]"
                           />
                         ) : (
-                          <div className="w-20 h-20 rounded-2xl eco-glass-subtle border-2 border-amber-400 flex items-center justify-center text-amber-300">
+                          <div className="w-20 h-20 rounded-2xl eco-well border-2 border-amber-400 flex items-center justify-center text-amber-300">
                             <Trophy className="w-9 h-9" />
                           </div>
                         )}
@@ -683,10 +688,10 @@ export const EcoRatingPage: React.FC = () => {
                         <div className="font-display font-black text-white text-lg truncate">{title1}</div>
                         <div className="text-xs text-[#00F5A0] truncate">{getItemSub(top3[0])}</div>
                       </div>
-                      <div className="p-3.5 rounded-2xl eco-glass-subtle border-amber-400/35">
+                      <div className="p-3.5 rounded-2xl eco-well border border-amber-400/35">
                         <div className="text-[10px] uppercase tracking-wider text-amber-300 font-bold">Umumiy Ball</div>
                         <div className="text-2xl font-black font-mono text-amber-400 tabular-nums">
-                          {Number(getScoreValue(top3[0])).toLocaleString()} ECO
+                          <AnimatedMetricNumber value={Number(getScoreValue(top3[0]))} suffix=" ECO" />
                         </div>
                       </div>
                     </motion.div>
@@ -711,7 +716,7 @@ export const EcoRatingPage: React.FC = () => {
                             className="w-16 h-16 rounded-2xl object-cover border-2 border-amber-500 shadow-lg bg-[#041B12]"
                           />
                         ) : (
-                          <div className="w-16 h-16 rounded-2xl eco-glass-subtle border-2 border-amber-500 flex items-center justify-center text-amber-400 font-black text-xl">
+                          <div className="w-16 h-16 rounded-2xl eco-well border-2 border-amber-500 flex items-center justify-center text-amber-400 font-black text-xl">
                             {title3.charAt(0).toUpperCase()}
                           </div>
                         )}
@@ -723,17 +728,17 @@ export const EcoRatingPage: React.FC = () => {
                         <div className="font-display font-extrabold text-white text-base truncate">{title3}</div>
                         <div className="text-xs text-emerald-100/70 truncate">{getItemSub(top3[2])}</div>
                       </div>
-                      <div className="p-3 rounded-2xl eco-glass-subtle border-amber-500/20">
+                      <div className="p-3 rounded-2xl eco-well border border-amber-500/20">
                         <div className="text-[10px] uppercase tracking-wider text-emerald-100/70 font-bold">Ball / EcoCoin</div>
                         <div className="text-xl font-black font-mono text-amber-400 tabular-nums">
-                          {Number(getScoreValue(top3[2])).toLocaleString()}
+                          <AnimatedMetricNumber value={Number(getScoreValue(top3[2]))} />
                         </div>
                       </div>
                     </motion.div>
                   );
                 })()}
               </div>
-            </div>
+            </Eco3DSurface>
           )}
 
           {/* Filter and Search Bar */}

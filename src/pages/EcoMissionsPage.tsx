@@ -73,6 +73,12 @@ import {
 import dailyQuestChestImg from '../assets/images/daily_quest_chest_1795179383259.jpg';
 import ecoKnowledgeDeskImg from '../assets/images/eco_knowledge_desk_photo_1795843393217.jpg';
 import ecoCoinBadgeImg from '../assets/images/eco_coin_3d_badge_1796305334814.jpg';
+import {
+  AnimatedMetricNumber,
+  Eco3DSurface,
+  EcoMetaLine,
+} from '../components/common/Eco3DPrimitives';
+import { ECO_PHOTOS } from '../utils/ecoPhotos';
 
 type MissionFilter =
   | 'all'
@@ -1340,26 +1346,33 @@ export const EcoMissionsPage: React.FC<EcoMissionsPageProps> = ({ mode = 'missio
 
   return (
     <div className="max-w-6xl mx-auto px-3 sm:px-6 lg:px-8 py-3 sm:py-6 pb-28 space-y-3.5 sm:space-y-4">
-      {/* 1. Futuristic Green World Header per active section */}
-      <div className="relative overflow-hidden rounded-[24px] eco-glass-vivid p-4 sm:p-5">
+      {/* 1. 3D Biosphere Missions Header per active section */}
+      <Eco3DSurface variant="vivid" className="p-4 sm:p-5">
         <div
           aria-hidden="true"
           className="pointer-events-none absolute -top-12 -right-10 w-48 h-48 rounded-full bg-[#00F5A0]/15 blur-3xl"
         />
         <div className="relative z-10 flex items-center justify-between gap-3">
-          <div className="flex items-center gap-3 sm:gap-3.5 min-w-0">
-            <div className="w-12 h-12 sm:w-14 sm:h-14 rounded-2xl overflow-hidden border border-[#00F5A0]/40 shadow-[0_0_20px_rgba(0,245,160,0.22)] shrink-0 bg-[#041B12]">
+          <div className="flex items-center gap-3 sm:gap-4 min-w-0">
+            <div className="eco-photo-frame w-13 h-13 sm:w-16 sm:h-16 rounded-2xl shrink-0">
               <img
                 src={isQuizzesMode ? ecoKnowledgeDeskImg : dailyQuestChestImg}
+                onError={e => {
+                  e.currentTarget.src = isQuizzesMode
+                    ? ECO_PHOTOS.tashkentSchool
+                    : ECO_PHOTOS.youthPlanting;
+                }}
                 alt={isQuizzesMode ? 'Eco Bilim' : 'Eco Missiyalar'}
                 className="w-full h-full object-cover"
               />
             </div>
-            <div className="min-w-0">
-              <div className="inline-flex items-center gap-1.5 text-[10px] font-black uppercase tracking-wider text-[#00F5A0]">
-                {isQuizzesMode ? <BookOpen className="w-3 h-3" /> : <Target className="w-3 h-3" />}
-                <span>{isQuizzesMode ? 'Bilim & Viktorinalar' : 'Amaliy Eco Vazifalar'}</span>
-              </div>
+            <div className="min-w-0 space-y-0.5">
+              <EcoMetaLine
+                items={[
+                  isQuizzesMode ? 'Bilim & Viktorinalar' : 'Amaliy Eco Vazifalar',
+                  `${activeCount} faol`,
+                ]}
+              />
               <h1 className="font-display text-lg sm:text-2xl font-extrabold text-white tracking-tight truncate">
                 {isQuizzesMode ? 'Eco Bilim' : 'Eco Missiyalar'}
               </h1>
@@ -1371,11 +1384,11 @@ export const EcoMissionsPage: React.FC<EcoMissionsPageProps> = ({ mode = 'missio
             </div>
           </div>
 
-          <div className="flex flex-col items-end gap-1.5 shrink-0">
-            <div className="eco-glass-subtle px-3 sm:px-4 py-1.5 sm:py-2 rounded-full border-[#00F5A0]/30 flex items-center gap-1.5 text-xs sm:text-sm font-extrabold font-mono tabular-nums text-white">
+          <div className="eco-well px-3.5 py-2 rounded-2xl flex flex-col items-end gap-1.5 shrink-0">
+            <div className="flex items-center gap-1.5 text-xs sm:text-sm font-extrabold font-mono tabular-nums text-white">
               <GraduationCap className="w-4 h-4 text-[#00F5A0] shrink-0" />
               <span>
-                {completedCount} / {activeCount}
+                <AnimatedMetricNumber value={completedCount} /> / {activeCount}
               </span>
             </div>
             {activeCount > 0 && (
@@ -1388,7 +1401,7 @@ export const EcoMissionsPage: React.FC<EcoMissionsPageProps> = ({ mode = 'missio
             )}
           </div>
         </div>
-      </div>
+      </Eco3DSurface>
 
       {/* Super Admin / Coordinator quick action strip */}
       {(canManageCurrentMode || canReviewSubmissionsInPage) && (
@@ -1619,15 +1632,17 @@ export const EcoMissionsPage: React.FC<EcoMissionsPageProps> = ({ mode = 'missio
                   : mission.durationLabel || (mission.type === 'channel_subscribe' ? '1 daqiqa' : '3 kun');
 
               return (
-                <div
+                <Eco3DSurface
                   key={mission.id}
-                  className={`eco-glass-vivid eco-pressable relative rounded-2xl p-2.5 sm:p-3 flex items-stretch gap-2.5 sm:gap-3.5 transition-all ${
+                  variant="vivid"
+                  interactiveTilt
+                  className={`p-2.5 sm:p-3 flex items-stretch gap-2.5 sm:gap-3.5 ${
                     isFocused
-                      ? 'border-[#00F5A0] ring-2 ring-[#00F5A0]/40'
+                      ? '!border-[#00F5A0] ring-2 ring-[#00F5A0]/40'
                       : mission.status === 'paused'
-                      ? 'border-amber-500/40 opacity-75'
+                      ? '!border-amber-500/40 opacity-75'
                       : isCompleted
-                      ? 'border-emerald-400/65'
+                      ? '!border-emerald-400/65'
                       : 'hover:border-[#00F5A0]/55'
                   }`}
                 >
@@ -1639,17 +1654,7 @@ export const EcoMissionsPage: React.FC<EcoMissionsPageProps> = ({ mode = 'missio
                     <div className="space-y-1">
                       {/* Top Meta Strip + Optional Admin Controls */}
                       <div className="flex items-center justify-between gap-2">
-                        <div className="flex items-center gap-2 min-w-0">
-                          <span
-                            className={`inline-flex items-center px-2 py-0.5 rounded-full text-[10px] font-bold border shrink-0 ${badge.pillClass}`}
-                          >
-                            {badge.label}
-                          </span>
-                          <span className="inline-flex items-center gap-1 text-[11px] font-semibold text-emerald-100/75 tabular-nums truncate">
-                            <Clock className="w-3 h-3 shrink-0 opacity-80" />
-                            <span>{metaDurationText}</span>
-                          </span>
-                        </div>
+                        <EcoMetaLine items={[badge.label, metaDurationText]} />
 
                         {canManageCurrentMode && (
                           <div className="flex items-center gap-0.5 shrink-0">
@@ -1814,8 +1819,8 @@ export const EcoMissionsPage: React.FC<EcoMissionsPageProps> = ({ mode = 'missio
 
                     {/* Bottom Reward + CTA Row */}
                     <div className="flex items-center justify-between gap-2 pt-1">
-                      <div className="flex items-center gap-2 font-mono tabular-nums text-[11px] sm:text-xs font-extrabold whitespace-nowrap">
-                        <span className="inline-flex items-center gap-1.5 px-2 py-0.5 rounded-full bg-amber-400/12 border border-amber-400/30 text-amber-300">
+                      <div className="eco-well px-2.5 py-1 rounded-xl flex items-center gap-2 font-mono tabular-nums text-[11px] sm:text-xs font-extrabold whitespace-nowrap">
+                        <span className="inline-flex items-center gap-1 text-amber-300">
                           <img
                             src={ecoCoinBadgeImg}
                             alt=""
@@ -1824,6 +1829,7 @@ export const EcoMissionsPage: React.FC<EcoMissionsPageProps> = ({ mode = 'missio
                           />
                           <span>+{mission.rewardCoins}</span>
                         </span>
+                        <span className="text-emerald-100/35">·</span>
                         <span className="inline-flex items-center gap-1 text-violet-300">
                           <Star className="w-3.5 h-3.5 fill-current shrink-0" />
                           <span>+{rewardXp} XP</span>
@@ -1914,7 +1920,7 @@ export const EcoMissionsPage: React.FC<EcoMissionsPageProps> = ({ mode = 'missio
                       )}
                     </div>
                   </div>
-                </div>
+                </Eco3DSurface>
               );
             })}
           </div>

@@ -29,6 +29,8 @@ import {
   EcoChatMessage,
   RosterStudentEntry,
 } from '../../types/eco';
+import { Eco3DSurface } from '../common/Eco3DPrimitives';
+import { ECO_PHOTOS } from '../../utils/ecoPhotos';
 
 interface EcoTelegramChatPanelProps {
   defaultChannelId?: string;
@@ -362,18 +364,14 @@ export const EcoTelegramChatPanel: React.FC<EcoTelegramChatPanelProps> = ({
     activeThread.permissionStatus !== 'approved';
 
   return (
-    <div className="rounded-3xl eco-glass-card overflow-hidden text-white">
+    <Eco3DSurface variant="panel" className="rounded-3xl overflow-hidden text-white">
       {/* Top Toolbar */}
-      <div className="px-4 py-3.5 border-b border-emerald-500/20 flex flex-wrap items-center justify-between gap-3 bg-emerald-500/[0.05]">
+      <div className="px-4 py-3.5 border-b border-emerald-500/20 flex flex-wrap items-center justify-between gap-3 eco-well rounded-none border-x-0 border-t-0">
         <div className="min-w-0">
-          <div className="flex items-center gap-2.5">
-            <h3 className="text-sm sm:text-base font-black text-white truncate">{title}</h3>
-            <span className="inline-flex items-center gap-1.5 text-[11px] font-mono tabular-nums text-emerald-200/80 shrink-0">
-              <span
-                className={`w-2 h-2 rounded-full ${wsConnected ? 'bg-[#00F5A0]' : 'bg-amber-400'}`}
-                aria-hidden="true"
-              />
-              <span>{wsConnected ? 'Jonli WS' : 'Ulanmoqda'}</span>
+          <div className="flex items-center gap-2.5 flex-wrap">
+            <h3 className="font-display text-sm sm:text-base font-black text-white truncate">{title}</h3>
+            <span className={`text-[11px] font-mono tabular-nums font-semibold shrink-0 ${wsConnected ? 'text-[#00F5A0]' : 'text-amber-300'}`}>
+              · {wsConnected ? 'Jonli WS' : 'Ulanmoqda'}
             </span>
           </div>
           <p className="text-[11px] text-emerald-100/75">
@@ -604,7 +602,7 @@ export const EcoTelegramChatPanel: React.FC<EcoTelegramChatPanelProps> = ({
                         : 'hover:bg-emerald-500/10'
                     }`}
                   >
-                    <div className="w-10 h-10 rounded-full eco-glass-subtle flex items-center justify-center shrink-0 overflow-hidden">
+                    <div className="w-10 h-10 rounded-full eco-well flex items-center justify-center shrink-0 overflow-hidden">
                       {thread.viaBot ? (
                         <Bot className="w-5 h-5 text-sky-400" />
                       ) : thread.isGroup ? (
@@ -614,6 +612,10 @@ export const EcoTelegramChatPanel: React.FC<EcoTelegramChatPanelProps> = ({
                           src={thread.recipientAvatar}
                           alt={thread.title}
                           referrerPolicy="no-referrer"
+                          onError={(e) => {
+                            e.currentTarget.onerror = null;
+                            e.currentTarget.src = ECO_PHOTOS.defaultAvatar;
+                          }}
                           className="w-full h-full object-cover"
                         />
                       ) : (
@@ -1022,7 +1024,7 @@ export const EcoTelegramChatPanel: React.FC<EcoTelegramChatPanelProps> = ({
       {lightboxImage && (
         <div
           onClick={() => setLightboxImage(null)}
-          className="fixed inset-0 z-50 bg-black/80 backdrop-blur-sm flex items-center justify-center p-4"
+          className="fixed inset-0 z-50 bg-black/80 backdrop-blur-md flex items-center justify-center p-4"
         >
           <div className="relative max-w-3xl max-h-[85vh]">
             <button
@@ -1037,11 +1039,11 @@ export const EcoTelegramChatPanel: React.FC<EcoTelegramChatPanelProps> = ({
               src={lightboxImage}
               alt="Katta ko‘rinish"
               referrerPolicy="no-referrer"
-              className="max-h-[80vh] rounded-2xl object-contain"
+              className="max-h-[80vh] rounded-2xl object-contain eco-photo-frame"
             />
           </div>
         </div>
       )}
-    </div>
+    </Eco3DSurface>
   );
 };

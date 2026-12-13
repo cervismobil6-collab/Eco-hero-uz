@@ -11,6 +11,8 @@ import {
 } from 'lucide-react';
 import { useEco } from '../../context/EcoContext';
 import { UZBEKISTAN_REGIONS, UZBEKISTAN_DISTRICTS } from '../../data/mockData';
+import { Eco3DSurface, EcoMetaLine } from '../common/Eco3DPrimitives';
+import { ECO_PHOTOS } from '../../utils/ecoPhotos';
 
 interface AuthModalProps {
   isOpen: boolean;
@@ -133,44 +135,56 @@ export const AuthModal: React.FC<AuthModalProps> = ({ isOpen, onClose }) => {
 
   return (
     <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/80 backdrop-blur-md overflow-y-auto">
-      <div className="w-full max-w-md rounded-3xl eco-glass-panel border-[#00F5A0]/30 p-5 sm:p-6 space-y-5 my-6 relative text-white">
-
+      <Eco3DSurface
+        variant="panel"
+        className="w-full max-w-md rounded-3xl border-[#00F5A0]/35 p-5 sm:p-6 space-y-5 my-6 relative text-white shadow-[0_28px_72px_rgba(0,0,0,0.75)]"
+      >
         {/* Close button */}
         <button
           onClick={onClose}
-          className="absolute top-4 right-4 min-w-[44px] min-h-[44px] rounded-xl text-emerald-100/75 hover:text-white eco-glass-subtle flex items-center justify-center cursor-pointer"
+          className="absolute top-4 right-4 min-w-[44px] min-h-[44px] rounded-xl text-emerald-100/75 hover:text-white eco-well flex items-center justify-center cursor-pointer transition-colors"
           aria-label="Yopish"
         >
           <X className="w-4 h-4" />
         </button>
 
         {/* Modal Header */}
-        <div className="space-y-1 pr-10">
-          <span className="text-[10px] font-black text-[#00F5A0] uppercase tracking-wider">
-            ECO HERO YAGONA ACCOUNT TIZIMI
-          </span>
-          <h2 className="text-xl font-black text-white">
-            {mode === 'login'
-              ? 'Tizimga Kirish'
-              : mode === 'phone'
-              ? 'Telefon Orqali Kirish'
-              : mode === 'telegram'
-              ? 'Telegram Orqali Kirish'
-              : "Eko-Qahramon Bo'lish"}
-          </h2>
-          <p className="text-xs text-emerald-100/75">
-            {mode === 'login'
-              ? 'Email, telefon raqam yoki @username orqali yagona hisobingizga kiring'
-              : mode === 'phone'
-              ? 'Telegramga ulangan telefon raqamingizga bir martalik kod oling'
-              : mode === 'telegram'
-              ? 'Telegram botdagi hisobingiz va balansingizni Web / PWA ilovaga ulang'
-              : "O'zbekiston yoshlari ekologik ekotizimida ro'yxatdan o'ting"}
-          </p>
+        <div className="flex items-start gap-3.5 pr-12">
+          <div className="w-12 h-12 rounded-2xl eco-photo-frame shrink-0 overflow-hidden">
+            <img
+              src={ECO_PHOTOS.heroForest}
+              alt="EcoHero"
+              className="w-full h-full object-cover"
+            />
+          </div>
+          <div className="space-y-1 min-w-0">
+            <EcoMetaLine
+              items={['ECO HERO', 'Yagona Account Tizimi']}
+              className="text-[10px] font-black uppercase tracking-wider text-[#00F5A0]"
+            />
+            <h2 className="font-display text-xl font-black text-white tracking-tight">
+              {mode === 'login'
+                ? 'Tizimga Kirish'
+                : mode === 'phone'
+                ? 'Telefon Orqali Kirish'
+                : mode === 'telegram'
+                ? 'Telegram Orqali Kirish'
+                : "Eko-Qahramon Bo'lish"}
+            </h2>
+            <p className="text-xs text-emerald-100/75 leading-relaxed">
+              {mode === 'login'
+                ? 'Email, telefon raqam yoki @username orqali yagona hisobingizga kiring'
+                : mode === 'phone'
+                ? 'Telegramga ulangan telefon raqamingizga bir martalik kod oling'
+                : mode === 'telegram'
+                ? 'Telegram botdagi hisobingiz va balansingizni Web / PWA ilovaga ulang'
+                : "O'zbekiston yoshlari ekologik ekotizimida ro'yxatdan o'ting"}
+            </p>
+          </div>
         </div>
 
         {/* Tab Switcher */}
-        <div className="grid grid-cols-4 rounded-xl eco-glass-subtle p-1 text-[11px] font-bold gap-1">
+        <div className="grid grid-cols-4 rounded-xl eco-well p-1 text-[11px] font-bold gap-1">
           {[
             { id: 'login' as const, label: 'Kirish' },
             { id: 'phone' as const, label: 'Telefon' },
@@ -276,7 +290,7 @@ export const AuthModal: React.FC<AuthModalProps> = ({ isOpen, onClose }) => {
                 </div>
               </div>
 
-              <p className="text-[11px] text-emerald-100/85 bg-emerald-500/15 border border-emerald-500/25 rounded-xl px-3 py-2">
+              <p className="text-[11px] text-emerald-100/85 eco-well rounded-xl px-3 py-2.5">
                 Yangi hisoblar &quot;O&apos;quvchi&quot; maqomida ochiladi. Agar email yoki raqam avval ro&apos;yxatdan o&apos;tgan bo&apos;lsa, yagona hisobingizga ulanadi.
               </p>
 
@@ -404,7 +418,7 @@ export const AuthModal: React.FC<AuthModalProps> = ({ isOpen, onClose }) => {
             </div>
           ) : mode === 'telegram' ? (
             <div className="space-y-3">
-              <div className="p-3.5 rounded-2xl bg-emerald-500/15 border border-emerald-500/30 text-xs text-emerald-100 space-y-1.5">
+              <div className="p-3.5 rounded-2xl eco-well text-xs text-emerald-100 space-y-1.5">
                 <p className="font-bold text-[#00F5A0]">
                   Bot va Web / PWA yagona xotirasini ulash:
                 </p>
@@ -492,12 +506,12 @@ export const AuthModal: React.FC<AuthModalProps> = ({ isOpen, onClose }) => {
             type="button"
             disabled={loading}
             onClick={handleGoogleSignIn}
-            className="w-full py-2.5 eco-glass-subtle hover:border-[#00F5A0]/50 text-white font-bold text-xs rounded-xl transition-all cursor-pointer disabled:opacity-50 min-h-[44px]"
+            className="w-full py-2.5 eco-well hover:border-[#00F5A0]/50 text-white font-bold text-xs rounded-xl transition-all cursor-pointer disabled:opacity-50 min-h-[44px]"
           >
             Google akkaunt bilan kirish
           </button>
         </form>
-      </div>
+      </Eco3DSurface>
     </div>
   );
 };

@@ -50,7 +50,13 @@ import {
   syncEcoReportToFirestore,
   uploadEvidenceToFirebaseStorage,
 } from '../../services/firebase';
-import crestImg from '../../assets/images/eco_trophy_crest_1795179383102.jpg';
+import {
+  AnimatedMetricNumber,
+  Eco3DSurface,
+  EcoMetaLine,
+  EcoSectionHeader,
+} from '../common/Eco3DPrimitives';
+import { ECO_PHOTOS } from '../../utils/ecoPhotos';
 
 type AmbassadorTab = 'boshqaruv' | 'muammolar' | 'faoliyatim' | 'reyting' | 'yutuqlar';
 type ProblemFilter = 'all' | 'actionable' | 'final_review' | 'resolved' | 'mine';
@@ -549,7 +555,7 @@ export const AmbassadorDashboardView: React.FC = () => {
         <div className="flex items-center justify-between text-[10px] font-bold uppercase tracking-wider">
           <span className={tone === 'before' ? 'text-amber-300' : 'text-emerald-300'}>{label}</span>
           {tone === 'before' && (
-            <span className="inline-flex items-center gap-1 text-slate-400 font-medium normal-case">
+            <span className="inline-flex items-center gap-1 text-emerald-200/70 font-medium normal-case">
               <Lock className="w-2.5 h-2.5" /> O‘zgarmas
             </span>
           )}
@@ -597,39 +603,44 @@ export const AmbassadorDashboardView: React.FC = () => {
   return (
     <div className="space-y-5 text-emerald-50">
       {/* HERO IDENTITY BANNER — Dark Emerald Eco-Elchi Showcase */}
-      <div className="relative overflow-hidden rounded-3xl eco-glass-panel p-5 md:p-7">
+      <Eco3DSurface variant="vivid" className="p-5 md:p-7">
         <div className="relative z-10 flex flex-col lg:flex-row lg:items-center justify-between gap-5">
           <div className="flex items-start sm:items-center gap-4 min-w-0">
             <div className="relative shrink-0">
-              <img
-                src={crestImg}
-                alt="Eco-Elchi nishoni"
-                referrerPolicy="no-referrer"
-                className="w-16 h-16 md:w-20 md:h-20 rounded-2xl object-cover border-2 border-emerald-400/60 shadow-lg shadow-emerald-500/20"
-              />
-              <span className="absolute -bottom-1.5 -right-1.5 w-6 h-6 rounded-full bg-emerald-500 text-slate-950 flex items-center justify-center border-2 border-[#051811]">
+              <div className="w-16 h-16 md:w-20 md:h-20 rounded-2xl overflow-hidden eco-photo-frame border-2 border-emerald-400/60 shadow-lg shadow-emerald-500/20">
+                <img
+                  src={ECO_PHOTOS.trophyCrest}
+                  alt="Eco-Elchi nishoni"
+                  referrerPolicy="no-referrer"
+                  className="w-full h-full object-cover"
+                />
+              </div>
+              <span className="absolute -bottom-1.5 -right-1.5 w-6 h-6 rounded-full bg-[#00F5A0] text-[#03150D] flex items-center justify-center border-2 border-[#051811]">
                 <ShieldCheck className="w-3.5 h-3.5" />
               </span>
             </div>
 
             <div className="min-w-0 space-y-1.5">
-              <div className="flex flex-wrap items-center gap-2">
-                <span className="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-lg bg-emerald-500/20 border border-emerald-400/35 text-emerald-300 text-[11px] font-bold">
-                  <ShieldCheck className="w-3 h-3" /> Tasdiqlangan Eco-Elchi
-                </span>
-                <span className="text-[11px] text-emerald-200/75 truncate">
-                  {user.region} · {districtDetails?.district || user.district}
-                </span>
-              </div>
+              <EcoMetaLine
+                items={[
+                  'Tasdiqlangan Eco-Elchi',
+                  user.region,
+                  districtDetails?.district || user.district,
+                ]}
+                className="text-[11px] font-bold text-[#00F5A0]"
+              />
 
               <h2 className="text-xl md:text-2xl font-black tracking-tight text-white truncate">
                 {user.fullName}
               </h2>
 
-              <p className="text-xs text-emerald-100/80 font-medium truncate">
-                {user.schoolName}
-                {user.schoolNumber ? ` · №${user.schoolNumber}-maktab` : ''}
-              </p>
+              <EcoMetaLine
+                items={[
+                  user.schoolName,
+                  user.schoolNumber ? `№${user.schoolNumber}-maktab` : undefined,
+                ]}
+                className="text-xs text-emerald-100/80 font-medium truncate"
+              />
 
               {/* Level & XP Bar */}
               <div className="pt-1 max-w-md space-y-1">
@@ -643,7 +654,7 @@ export const AmbassadorDashboardView: React.FC = () => {
                 </div>
                 <div className="h-2 rounded-full bg-black/50 border border-emerald-500/25 overflow-hidden">
                   <div
-                    className="h-full rounded-full bg-gradient-to-r from-emerald-500 via-teal-400 to-lime-400 transition-all duration-500"
+                    className="h-full rounded-full bg-gradient-to-r from-[#00F5A0] via-emerald-400 to-lime-400 transition-all duration-500"
                     style={{ width: `${levelInfo.progressPct}%` }}
                   />
                 </div>
@@ -652,11 +663,11 @@ export const AmbassadorDashboardView: React.FC = () => {
           </div>
 
           <div className="flex flex-col sm:flex-row lg:flex-col items-stretch sm:items-center lg:items-end gap-3 shrink-0">
-            <div className="flex items-center gap-4 px-4 py-2.5 rounded-2xl eco-glass-subtle">
+            <div className="flex items-center gap-4 px-4 py-2.5 rounded-2xl eco-well">
               <div>
                 <div className="text-[10px] uppercase tracking-wider text-emerald-100/75 font-semibold">EcoCoin</div>
-                <div className="text-lg font-black font-mono tabular-nums text-amber-400">
-                  {(user.ecoCoins || 0).toLocaleString()} ECO
+                <div className="text-lg font-black text-amber-400">
+                  <AnimatedMetricNumber value={user.ecoCoins || 0} suffix=" ECO" />
                 </div>
               </div>
               <div className="w-px h-8 bg-emerald-500/20" />
@@ -691,7 +702,7 @@ export const AmbassadorDashboardView: React.FC = () => {
             </div>
           </div>
         </div>
-      </div>
+      </Eco3DSurface>
 
       {/* 5-SECTION NAVIGATION TABS */}
       <div className="grid grid-cols-2 sm:grid-cols-5 gap-2 p-1.5 rounded-2xl eco-glass-card">
@@ -722,7 +733,7 @@ export const AmbassadorDashboardView: React.FC = () => {
               {'badge' in tab && typeof tab.badge === 'number' && tab.badge > 0 && (
                 <span
                   className={`px-1.5 py-0.5 rounded-md text-[10px] font-black font-mono tabular-nums ${
-                    active ? 'bg-slate-950 text-emerald-300' : 'bg-amber-500 text-slate-950'
+                    active ? 'bg-[#03150D] text-[#00F5A0]' : 'bg-amber-400 text-[#03150D]'
                   }`}
                 >
                   {tab.badge}
@@ -738,50 +749,50 @@ export const AmbassadorDashboardView: React.FC = () => {
         <div className="space-y-5">
           {/* 4 Core KPI Cards */}
           <div className="grid grid-cols-2 lg:grid-cols-4 gap-3.5">
-            <div className="p-4 rounded-2xl eco-glass-card space-y-1">
+            <div className="p-4 rounded-2xl eco-well space-y-1">
               <div className="text-[11px] text-emerald-200/70 flex items-center gap-1.5">
                 <CheckCircle2 className="w-3.5 h-3.5 text-emerald-400" />
                 <span>Hal etilgan muammolar</span>
               </div>
-              <div className="text-2xl font-black font-mono tabular-nums text-emerald-400">
-                {myResolvedCount} ta
+              <div className="text-2xl font-black text-[#00F5A0]">
+                <AnimatedMetricNumber value={myResolvedCount} suffix=" ta" />
               </div>
               <div className="text-[10px] text-emerald-200/55">Maktab admini tasdiqlagan</div>
             </div>
 
-            <div className="p-4 rounded-2xl eco-glass-card space-y-1">
+            <div className="p-4 rounded-2xl eco-well space-y-1">
               <div className="text-[11px] text-emerald-200/70 flex items-center gap-1.5">
                 <AlertTriangle className="w-3.5 h-3.5 text-amber-400" />
                 <span>Kutilayotgan / Jarayonda</span>
               </div>
-              <div className="text-2xl font-black font-mono tabular-nums text-amber-400">
-                {pendingReportsCount} ta
+              <div className="text-2xl font-black text-amber-400">
+                <AnimatedMetricNumber value={pendingReportsCount} suffix=" ta" />
               </div>
               <div className="text-[10px] text-emerald-200/55">
                 {openActionReports.length} ta ijroga tayyor · {finalReviewReports.length} ta yakuniy tekshiruvda
               </div>
             </div>
 
-            <div className="p-4 rounded-2xl eco-glass-card space-y-1">
+            <div className="p-4 rounded-2xl eco-well space-y-1">
               <div className="text-[11px] text-emerald-200/70 flex items-center gap-1.5">
                 <Flame className="w-3.5 h-3.5 text-sky-400" />
                 <span>Oylik faollik ({monthPrefix})</span>
               </div>
-              <div className="text-2xl font-black font-mono tabular-nums text-sky-400">
-                {monthlyStats.monthlyResolved + monthlyStats.monthlyMedia + monthlyStats.monthlyTasks} ta
+              <div className="text-2xl font-black text-sky-400">
+                <AnimatedMetricNumber value={monthlyStats.monthlyResolved + monthlyStats.monthlyMedia + monthlyStats.monthlyTasks} suffix=" ta" />
               </div>
               <div className="text-[10px] text-emerald-200/55">
                 {monthlyStats.monthlyResolved} hal · {monthlyStats.monthlyMedia} media · {monthlyStats.monthlyTasks} vazifa
               </div>
             </div>
 
-            <div className="p-4 rounded-2xl eco-glass-card space-y-1">
+            <div className="p-4 rounded-2xl eco-well space-y-1">
               <div className="text-[11px] text-emerald-200/70 flex items-center gap-1.5">
                 <Zap className="w-3.5 h-3.5 text-lime-400" />
                 <span>Jami Ekologik XP</span>
               </div>
-              <div className="text-2xl font-black font-mono tabular-nums text-white">
-                {(user.ecoXP || 0).toLocaleString()} XP
+              <div className="text-2xl font-black text-white">
+                <AnimatedMetricNumber value={user.ecoXP || 0} suffix=" XP" />
               </div>
               <div className="text-[10px] text-emerald-200/55">
                 Keyingi darajagacha {levelInfo.xpRemainingForNextLevel.toLocaleString()} XP
@@ -877,7 +888,7 @@ export const AmbassadorDashboardView: React.FC = () => {
                             setProblemFilter('actionable');
                             setResolvingReportId(rep.id);
                           }}
-                          className="px-3 py-2 rounded-xl bg-emerald-500 hover:bg-emerald-400 text-slate-950 text-xs font-extrabold shrink-0 cursor-pointer"
+                          className="px-3 py-2 rounded-xl eco-btn-neon text-xs shrink-0 cursor-pointer"
                         >
                           Keyingi rasm yuklash
                         </button>
@@ -919,7 +930,7 @@ export const AmbassadorDashboardView: React.FC = () => {
                             <button
                               type="button"
                               onClick={() => updateEcoTask(task.id, { status: 'in_progress' })}
-                              className="px-2.5 py-1.5 rounded-lg bg-sky-500 text-slate-950 text-[11px] font-bold flex items-center gap-1 cursor-pointer"
+                              className="px-2.5 py-1.5 rounded-lg bg-sky-400 hover:bg-sky-300 text-[#03150D] text-[11px] font-bold flex items-center gap-1 cursor-pointer"
                             >
                               <Play className="w-3 h-3" /> Boshlash
                             </button>
@@ -932,7 +943,7 @@ export const AmbassadorDashboardView: React.FC = () => {
                                 setCompletionNote(task.completionNote || '');
                                 setEvidenceUrl(task.evidenceUrl || '');
                               }}
-                              className="px-2.5 py-1.5 rounded-lg bg-emerald-500 text-slate-950 text-[11px] font-bold cursor-pointer"
+                              className="px-2.5 py-1.5 rounded-lg eco-btn-neon text-[11px] cursor-pointer"
                             >
                               Dalil
                             </button>
@@ -952,7 +963,7 @@ export const AmbassadorDashboardView: React.FC = () => {
                             value={completionNote}
                             onChange={e => setCompletionNote(e.target.value)}
                             placeholder="Bajarilgan ish natijasi..."
-                            className="w-full px-3 py-2 rounded-lg bg-black/40 border border-emerald-500/30 text-xs text-white outline-none"
+                            className="w-full px-3 py-2 rounded-lg eco-glass-input text-xs text-white outline-none"
                           />
                           <div className="flex flex-wrap items-center justify-between gap-2">
                             <label className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg border border-emerald-500/35 text-[11px] font-semibold text-emerald-200 cursor-pointer">
@@ -971,7 +982,7 @@ export const AmbassadorDashboardView: React.FC = () => {
                               <button
                                 type="button"
                                 onClick={() => handleSubmitTaskEvidence(task.id, task.relatedReportId)}
-                                className="px-3 py-1.5 rounded-lg bg-emerald-500 text-slate-950 text-[11px] font-extrabold cursor-pointer"
+                                className="px-3 py-1.5 rounded-lg eco-btn-neon text-[11px] cursor-pointer"
                               >
                                 Yuborish
                               </button>
@@ -1016,8 +1027,8 @@ export const AmbassadorDashboardView: React.FC = () => {
                   onClick={() => setProblemFilter(f.id)}
                   className={`px-3 py-1.5 rounded-xl text-xs font-bold transition-colors cursor-pointer ${
                     problemFilter === f.id
-                      ? 'bg-emerald-500 text-slate-950'
-                      : 'bg-black/30 text-emerald-200/80 border border-emerald-500/20 hover:border-emerald-400/50'
+                      ? 'eco-btn-neon'
+                      : 'eco-glass-subtle text-emerald-200/80 hover:border-emerald-400/50'
                   }`}
                 >
                   {f.label}
@@ -1028,7 +1039,7 @@ export const AmbassadorDashboardView: React.FC = () => {
             <button
               type="button"
               onClick={() => setShowReportForm(prev => !prev)}
-              className="px-3.5 py-2 rounded-xl bg-emerald-500 hover:bg-emerald-400 text-slate-950 text-xs font-extrabold inline-flex items-center gap-1.5 shrink-0 cursor-pointer"
+              className="px-3.5 py-2 rounded-xl eco-btn-neon text-xs inline-flex items-center gap-1.5 shrink-0 cursor-pointer"
             >
               <Plus className="w-4 h-4" />
               <span>{showReportForm ? 'Formani yopish' : 'Yangi muammo xabar qilish'}</span>
@@ -1166,7 +1177,7 @@ export const AmbassadorDashboardView: React.FC = () => {
                 <button
                   type="submit"
                   disabled={submittingReport || uploadingRepMedia || (!repPhotoUrl && !repVideoUrl)}
-                  className="px-5 py-2.5 rounded-xl bg-emerald-500 hover:bg-emerald-400 disabled:opacity-50 text-slate-950 text-xs font-black inline-flex items-center gap-1.5 cursor-pointer"
+                  className="px-5 py-2.5 rounded-xl eco-btn-neon disabled:opacity-50 text-xs inline-flex items-center gap-1.5 cursor-pointer"
                 >
                   {submittingReport ? <Loader2 className="w-4 h-4 animate-spin" /> : <Send className="w-4 h-4" />}
                   <span>Yuborish</span>
@@ -1194,9 +1205,10 @@ export const AmbassadorDashboardView: React.FC = () => {
                 const isExpanded = resolvingReportId === rep.id;
 
                 return (
-                  <div
+                  <Eco3DSurface
+                    variant="card"
                     key={rep.id}
-                    className={`p-5 rounded-2xl eco-glass-card space-y-4 ${
+                    className={`p-5 space-y-4 ${
                       isReupload
                         ? '!border-orange-500/50'
                         : isReportFinalReviewStatus(rep.status)
@@ -1213,19 +1225,20 @@ export const AmbassadorDashboardView: React.FC = () => {
                             <span className={`w-1.5 h-1.5 rounded-full ${badge.dotClass}`} />
                             {badge.label}
                           </span>
-                          <span className="px-2 py-0.5 rounded-md bg-white/5 border border-emerald-500/20 text-[10px] font-semibold text-emerald-200">
+                          <span className="px-2 py-0.5 rounded-md eco-well text-[10px] font-semibold text-emerald-200">
                             {getProblemCategoryLabel(rep.category)}
                           </span>
                         </div>
                         <p className="text-xs text-emerald-100/80">{rep.captainInstructions || rep.description}</p>
-                        <div className="flex flex-wrap items-center gap-3 text-[11px] text-emerald-200/60 font-mono">
-                          <span>O‘quvchi: {rep.reporterName}</span>
-                          <span>· {rep.address || `${rep.region}, ${rep.district}`}</span>
-                          <span>· {new Date(rep.createdAt).toLocaleDateString('uz-UZ')}</span>
-                          {rep.lat && rep.lng ? (
-                            <span>· GPS: {rep.lat.toFixed(4)}, {rep.lng.toFixed(4)}</span>
-                          ) : null}
-                        </div>
+                        <EcoMetaLine
+                          items={[
+                            `O‘quvchi: ${rep.reporterName}`,
+                            rep.address || `${rep.region}, ${rep.district}`,
+                            new Date(rep.createdAt).toLocaleDateString('uz-UZ'),
+                            rep.lat && rep.lng ? `GPS: ${rep.lat.toFixed(4)}, ${rep.lng.toFixed(4)}` : undefined,
+                          ]}
+                          className="text-[11px] text-emerald-200/65 font-mono"
+                        />
                       </div>
 
                       <div className="flex flex-wrap items-center gap-2 shrink-0">
@@ -1234,7 +1247,7 @@ export const AmbassadorDashboardView: React.FC = () => {
                             type="button"
                             disabled={startingProgressId === rep.id}
                             onClick={() => handleStartProgress(rep.id)}
-                            className="px-3 py-2 rounded-xl bg-sky-500 hover:bg-sky-400 text-slate-950 text-xs font-extrabold inline-flex items-center gap-1.5 cursor-pointer"
+                            className="px-3 py-2 rounded-xl bg-sky-400 hover:bg-sky-300 text-[#03150D] text-xs font-extrabold inline-flex items-center gap-1.5 cursor-pointer"
                           >
                             {startingProgressId === rep.id ? (
                               <Loader2 className="w-3.5 h-3.5 animate-spin" />
@@ -1257,7 +1270,7 @@ export const AmbassadorDashboardView: React.FC = () => {
                                 setResolutionNote(rep.resolutionDescription || '');
                               }
                             }}
-                            className="px-3.5 py-2 rounded-xl bg-emerald-500 hover:bg-emerald-400 text-slate-950 text-xs font-extrabold cursor-pointer"
+                            className="px-3.5 py-2 rounded-xl eco-btn-neon text-xs cursor-pointer"
                           >
                             {isExpanded ? 'Yopish' : isReupload ? 'Qayta dalil yuklash' : 'Keyingi holatni yuklash'}
                           </button>
@@ -1387,7 +1400,7 @@ export const AmbassadorDashboardView: React.FC = () => {
                             (!afterImgUrl && !afterVideoUrl)
                           }
                           onClick={() => handleSubmitAfterEvidence(rep)}
-                          className="w-full py-2.5 rounded-xl bg-emerald-500 hover:bg-emerald-400 disabled:opacity-50 text-slate-950 text-xs font-black uppercase tracking-wider flex items-center justify-center gap-2 cursor-pointer"
+                          className="w-full py-2.5 rounded-xl eco-btn-neon disabled:opacity-50 text-xs uppercase tracking-wider flex items-center justify-center gap-2 cursor-pointer"
                         >
                           {submittingResolutionId === rep.id ? (
                             <>
@@ -1403,7 +1416,7 @@ export const AmbassadorDashboardView: React.FC = () => {
                         </button>
                       </div>
                     )}
-                  </div>
+                  </Eco3DSurface>
                 );
               })}
             </div>
@@ -1529,13 +1542,13 @@ export const AmbassadorDashboardView: React.FC = () => {
               </p>
             </div>
 
-            <div className="inline-flex p-1 rounded-xl bg-black/45 border border-emerald-500/25 shrink-0">
+            <div className="inline-flex p-1 rounded-xl eco-well shrink-0">
               <button
                 type="button"
                 onClick={() => setRankingMode('monthly')}
                 className={`px-3 py-1.5 rounded-lg text-xs font-bold cursor-pointer transition-colors ${
                   rankingMode === 'monthly'
-                    ? 'bg-emerald-500 text-slate-950'
+                    ? 'eco-btn-neon'
                     : 'text-emerald-200/75 hover:text-white'
                 }`}
               >
@@ -1546,7 +1559,7 @@ export const AmbassadorDashboardView: React.FC = () => {
                 onClick={() => setRankingMode('overall')}
                 className={`px-3 py-1.5 rounded-lg text-xs font-bold cursor-pointer transition-colors ${
                   rankingMode === 'overall'
-                    ? 'bg-emerald-500 text-slate-950'
+                    ? 'eco-btn-neon'
                     : 'text-emerald-200/75 hover:text-white'
                 }`}
               >
@@ -1561,7 +1574,7 @@ export const AmbassadorDashboardView: React.FC = () => {
               <div className="space-y-1">
                 <div className="text-xs font-black text-white flex flex-wrap items-center gap-2">
                   <span>Sizning o‘rningiz ({rankingMode === 'monthly' ? 'Oylik' : 'Umumiy'}):</span>
-                  <span className="px-2.5 py-0.5 rounded-lg bg-emerald-500 text-slate-950 font-mono font-black">
+                  <span className="px-2.5 py-0.5 rounded-lg bg-[#00F5A0] text-[#03150D] font-mono font-black">
                     #{myAmbRating.rank} / {totalAmb}
                   </span>
                   {myAmbRating.rank > 10 && (
@@ -1593,7 +1606,7 @@ export const AmbassadorDashboardView: React.FC = () => {
                     idx === 0
                       ? 'bg-amber-500/15 border-amber-400/55'
                       : idx === 1
-                      ? 'bg-slate-400/10 border-slate-400/40'
+                      ? 'eco-well border-emerald-400/40'
                       : 'bg-orange-500/15 border-orange-400/40'
                   }`}
                 >
@@ -1731,7 +1744,7 @@ export const AmbassadorDashboardView: React.FC = () => {
               <button
                 type="button"
                 onClick={() => setLightboxMedia(null)}
-                className="min-w-[36px] min-h-[36px] p-1.5 rounded-lg eco-glass-subtle text-white hover:bg-white/15 cursor-pointer flex items-center justify-center"
+                className="min-w-[36px] min-h-[36px] p-1.5 rounded-lg eco-glass-subtle text-white hover:border-[#00F5A0]/50 cursor-pointer flex items-center justify-center"
               >
                 <X className="w-4 h-4" />
               </button>

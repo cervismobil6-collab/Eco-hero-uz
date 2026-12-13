@@ -23,7 +23,8 @@ import {
 } from '../../../types/eco';
 import { EcoMapLibre2D, FlyToTarget } from '../../map/EcoMapLibre2D';
 import { getDistrictApproxCoords, REGION_COORDINATES } from './regionalTypes';
-import realisticAvatarImg from '../../../assets/images/profile_avatar_realistic_1795605008121.jpg';
+import { ECO_PHOTOS } from '../../../utils/ecoPhotos';
+import { Eco3DSurface, EcoMetaLine } from '../../common/Eco3DPrimitives';
 
 const DEFAULT_OSM_PROVIDER: MapImageryProvider = {
   id: 'street',
@@ -184,21 +185,32 @@ export const RegionalMapSection: React.FC<RegionalMapSectionProps> = ({
 
   return (
     <div className="space-y-4">
-      {/* Glassmorphism Header Banner (No background photo) */}
-      <div className="rounded-2xl eco-glass-panel text-white p-4 sm:p-5 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
-        <div className="space-y-0.5">
-          <div className="text-[11px] font-black uppercase tracking-wider text-[#00F5A0]">
-            Hududiy Ekologik Xarita · {region}
+      <Eco3DSurface tone="vivid" className="p-4 sm:p-5 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+        <div className="flex items-center gap-3.5 min-w-0">
+          <div className="w-12 h-12 sm:w-14 sm:h-14 rounded-2xl eco-photo-frame shrink-0 overflow-hidden">
+            <img
+              src={ECO_PHOTOS.regionalMap}
+              alt={region}
+              className="w-full h-full object-cover"
+            />
           </div>
-          <h3 className="text-base sm:text-lg font-extrabold text-white">
-            Tuman va shaharlar faolligi hamda ekologik muammolar xaritasi
-          </h3>
-          <p className="text-xs text-emerald-100/75">
-            Istalgan tumanni bosing — maktablar, muammolar soni va koordinator statistikasi darhol ochiladi.
-          </p>
+          <div className="space-y-0.5 min-w-0">
+            <EcoMetaLine
+              items={[
+                { label: 'Hududiy Ekologik Xarita', accent: true },
+                { label: region },
+              ]}
+            />
+            <h3 className="text-base sm:text-lg font-extrabold text-white truncate">
+              Tuman va shaharlar faolligi hamda ekologik muammolar xaritasi
+            </h3>
+            <p className="text-xs text-emerald-100/75">
+              Istalgan tumanni bosing — maktablar, muammolar soni va koordinator statistikasi darhol ochiladi.
+            </p>
+          </div>
         </div>
 
-        <div className="flex items-center gap-1.5 eco-glass-subtle p-1 rounded-xl shrink-0">
+        <div className="flex items-center gap-1.5 eco-well p-1 rounded-xl shrink-0">
           <button
             type="button"
             onClick={() => setMapMode('interactive_grid')}
@@ -224,7 +236,7 @@ export const RegionalMapSection: React.FC<RegionalMapSectionProps> = ({
             <span>Jonli 2D Xarita</span>
           </button>
         </div>
-      </div>
+      </Eco3DSurface>
 
       {/* Filter Bar */}
       <div className="flex flex-wrap items-center gap-2">
@@ -252,7 +264,7 @@ export const RegionalMapSection: React.FC<RegionalMapSectionProps> = ({
 
       {/* Main Split: Interactive Map Canvas + District Telemetry Drawer */}
       <div className="grid grid-cols-1 lg:grid-cols-12 gap-4">
-        <div className="lg:col-span-7 rounded-2xl eco-glass-card overflow-hidden">
+        <Eco3DSurface tone="card" className="lg:col-span-7 overflow-hidden">
           {mapMode === 'interactive_grid' ? (
             <div className="p-4 space-y-4">
               {/* Interactive Spatial Hub Graph (Pure abstract dark emerald backdrop) */}
@@ -350,7 +362,7 @@ export const RegionalMapSection: React.FC<RegionalMapSectionProps> = ({
                 </svg>
 
                 {/* Legend */}
-                <div className="absolute bottom-2.5 left-2.5 right-2.5 flex flex-wrap items-center justify-between gap-2 px-3 py-2 rounded-xl bg-[#040D0A]/90 border border-emerald-500/20 text-[10px] text-slate-300">
+                <div className="absolute bottom-2.5 left-2.5 right-2.5 flex flex-wrap items-center justify-between gap-2 px-3 py-2 rounded-xl bg-[#040D0A]/90 border border-emerald-500/20 text-[10px] text-emerald-100/80">
                   <div className="flex flex-wrap items-center gap-3">
                     <span className="inline-flex items-center gap-1.5">
                       <span className="w-2.5 h-2.5 rounded-full bg-[#00F5A0]" /> Yuqori faollik
@@ -444,10 +456,10 @@ export const RegionalMapSection: React.FC<RegionalMapSectionProps> = ({
               />
             </div>
           )}
-        </div>
+        </Eco3DSurface>
 
         {/* District Detail Telemetry Drawer */}
-        <div className="lg:col-span-5 p-4 sm:p-5 rounded-2xl eco-glass-card space-y-4">
+        <Eco3DSurface tone="card" className="lg:col-span-5 p-4 sm:p-5 space-y-4">
           {!selectedDistrict ? (
             <div className="py-12 text-center text-xs text-emerald-100/65">
               Xaritadan tuman yoki shaharni tanlang.
@@ -485,9 +497,9 @@ export const RegionalMapSection: React.FC<RegionalMapSectionProps> = ({
               </div>
 
               {/* Coordinator Info */}
-              <div className="p-3 rounded-xl eco-glass-subtle flex items-center gap-3">
+              <div className="p-3 rounded-xl eco-well flex items-center gap-3">
                 <img
-                  src={selectedDistrict.coordinator?.avatarUrl || realisticAvatarImg}
+                  src={selectedDistrict.coordinator?.avatarUrl || ECO_PHOTOS.defaultAvatar}
                   alt={selectedDistrict.coordinator?.fullName || selectedDistrict.district}
                   referrerPolicy="no-referrer"
                   className="w-10 h-10 rounded-full object-cover border border-emerald-500/40 shrink-0"
@@ -513,7 +525,7 @@ export const RegionalMapSection: React.FC<RegionalMapSectionProps> = ({
 
               {/* Metrics Grid */}
               <div className="grid grid-cols-2 gap-2.5 text-xs">
-                <div className="p-3 rounded-xl eco-glass-subtle space-y-0.5">
+                <div className="p-3 rounded-xl eco-well space-y-0.5">
                   <div className="text-[11px] text-emerald-100/70 flex items-center gap-1">
                     <Building2 className="w-3.5 h-3.5 text-[#00F5A0]" />
                     <span>Maktablar</span>
@@ -622,7 +634,7 @@ export const RegionalMapSection: React.FC<RegionalMapSectionProps> = ({
               </div>
             </>
           )}
-        </div>
+        </Eco3DSurface>
       </div>
     </div>
   );

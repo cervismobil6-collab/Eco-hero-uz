@@ -28,6 +28,8 @@ import {
 import { motion, AnimatePresence } from 'framer-motion';
 import { useEco } from '../context/EcoContext';
 import { EcoPartner } from '../types/eco';
+import { AnimatedMetricNumber, Eco3DSurface, EcoMetaLine } from '../components/common/Eco3DPrimitives';
+import { ECO_PHOTOS } from '../utils/ecoPhotos';
 
 export const EcoPartnersPage: React.FC = () => {
   const {
@@ -102,36 +104,44 @@ export const EcoPartnersPage: React.FC = () => {
   return (
     <div className="pb-24 text-white">
       <div className="max-w-7xl mx-auto px-3 sm:px-6 pt-4 sm:pt-6 space-y-5">
-        {/* Compact Dark-Emerald Glass Hero */}
-        <div className="relative overflow-hidden rounded-3xl eco-glass-panel p-5 sm:p-6">
-          <div className="pointer-events-none absolute -right-12 -top-12 w-56 h-56 rounded-full bg-[#00F5A0]/10 blur-3xl" />
+        {/* 3D Partners Hero */}
+        <Eco3DSurface variant="vivid" className="relative overflow-hidden rounded-3xl p-5 sm:p-6">
           <div className="relative z-10 flex flex-col md:flex-row md:items-center justify-between gap-4">
-            <div className="space-y-2 max-w-2xl">
-              <div className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-lg bg-emerald-500/15 border border-emerald-400/30 text-[#00F5A0] text-[10px] font-black uppercase tracking-wider">
-                <HeartHandshake className="w-3.5 h-3.5" /> Hamkorlik Tarmog'i
+            <div className="flex items-start gap-3.5 max-w-2xl">
+              <div className="w-16 h-16 sm:w-20 sm:h-20 rounded-2xl eco-photo-frame shrink-0">
+                <img
+                  src={ECO_PHOTOS.samarkandSchool}
+                  alt="Eco Hamkorlar"
+                  className="w-full h-full object-cover"
+                />
               </div>
-              <h1 className="text-2xl sm:text-3xl font-black tracking-tight leading-tight text-white">
-                Eco <span className="text-[#00F5A0]">Hamkorlar</span> va Homiylar
-              </h1>
-              <p className="text-xs sm:text-sm text-emerald-100/75 font-medium leading-relaxed">
-                O'zbekiston yoshlarining ekologik tashabbuslarini qo'llab-quvvatlovchi davlat idoralari va korporativ homiylar ekotizimi.
-              </p>
+              <div className="space-y-1.5 min-w-0">
+                <EcoMetaLine items={["Hamkorlik Tarmog'i", `${partners.length} tasdiqlangan hamkor`, 'Homiylik ekotizimi']} className="text-[#00F5A0]" />
+                <h1 className="font-display text-2xl sm:text-3xl font-black tracking-tight leading-tight text-white">
+                  Eco <span className="text-[#00F5A0]">Hamkorlar</span> va Homiylar
+                </h1>
+                <p className="text-xs sm:text-sm text-emerald-100/75 font-medium leading-relaxed">
+                  O&apos;zbekiston yoshlarining ekologik tashabbuslarini qo&apos;llab-quvvatlovchi davlat idoralari va korporativ homiylar ekotizimi.
+                </p>
+              </div>
             </div>
 
             <div className="flex flex-wrap items-center gap-3 shrink-0">
-              <div className="flex items-center gap-2 px-3.5 py-2.5 min-h-[44px] eco-glass-subtle rounded-xl">
+              <div className="flex items-center gap-2 px-3.5 py-2.5 min-h-[44px] eco-well rounded-xl">
                 <Building2 className="w-4 h-4 text-[#00F5A0]" />
-                <span className="text-xs font-black text-white tabular-nums">{partners.length} Tasdiqlangan Hamkor</span>
+                <span className="text-xs font-black text-white">
+                  <AnimatedMetricNumber value={partners.length} /> Tasdiqlangan Hamkor
+                </span>
               </div>
               <button
                 onClick={() => setActiveTab('apply')}
                 className="px-5 py-2.5 eco-btn-neon rounded-xl text-xs uppercase tracking-wider min-h-[44px] cursor-pointer"
               >
-                Homiy Bo'lish
+                Homiy Bo&apos;lish
               </button>
             </div>
           </div>
-        </div>
+        </Eco3DSurface>
 
         {/* Compact Navigation & Search Bar */}
         <div className="flex flex-col md:flex-row items-stretch md:items-center justify-between gap-3 p-3 eco-glass-card rounded-2xl">
@@ -201,40 +211,45 @@ export const EcoPartnersPage: React.FC = () => {
                     initial={{ opacity: 0, scale: 0.97 }}
                     animate={{ opacity: 1, scale: 1 }}
                     transition={{ delay: idx * 0.04 }}
-                    className="group eco-glass-card rounded-2xl p-5 hover:border-emerald-400/45 transition-all flex flex-col justify-between h-full"
                   >
-                    <div className="space-y-3.5">
-                      <div className="flex justify-between items-start gap-2">
-                        <div className="w-12 h-12 rounded-xl bg-emerald-500/15 border border-emerald-500/25 flex items-center justify-center text-[#00F5A0] font-black text-base shrink-0">
-                          {partner.logoText}
+                    <Eco3DSurface
+                      variant="card"
+                      interactiveTilt
+                      className="group rounded-2xl p-5 hover:border-emerald-400/45 transition-all flex flex-col justify-between h-full"
+                    >
+                      <div className="space-y-3.5">
+                        <div className="flex justify-between items-start gap-2">
+                          <div className="w-12 h-12 rounded-xl eco-well flex items-center justify-center text-[#00F5A0] font-black text-base shrink-0">
+                            {partner.logoText}
+                          </div>
+                          <span className="text-[11px] font-bold text-[#00F5A0] uppercase tracking-wider">
+                            {partner.category}
+                          </span>
                         </div>
-                        <div className="px-2.5 py-1 rounded-lg bg-emerald-500/15 border border-emerald-500/25 text-[#00F5A0] text-[10px] font-black uppercase tracking-wider">
-                          {partner.category}
+                        <div className="space-y-1.5">
+                          <h3 className="text-base font-black text-white tracking-tight leading-snug">{partner.name}</h3>
+                          <p className="text-xs text-emerald-100/75 font-medium leading-relaxed line-clamp-3">
+                            {partner.description}
+                          </p>
                         </div>
                       </div>
-                      <div className="space-y-1.5">
-                        <h3 className="text-base font-black text-white tracking-tight leading-snug">{partner.name}</h3>
-                        <p className="text-xs text-emerald-100/75 font-medium leading-relaxed line-clamp-3">
-                          {partner.description}
-                        </p>
-                      </div>
-                    </div>
 
-                    <div className="mt-4 pt-3.5 border-t border-emerald-500/20 flex justify-between items-center gap-3">
-                      <div>
-                        <span className="text-[10px] font-black text-emerald-100/65 uppercase tracking-wider block">Grant Fondi</span>
-                        <div className="text-sm font-black text-[#00F5A0] tabular-nums">
-                          {(partner.totalDonationUZS || 0).toLocaleString()} UZS
+                      <div className="mt-4 pt-3.5 border-t border-emerald-500/20 flex justify-between items-center gap-3">
+                        <div className="px-3 py-1.5 rounded-xl eco-well">
+                          <span className="text-[10px] font-black text-emerald-100/65 uppercase tracking-wider block">Grant Fondi</span>
+                          <div className="text-sm font-black text-[#00F5A0]">
+                            <AnimatedMetricNumber value={partner.totalDonationUZS || 0} suffix=" UZS" />
+                          </div>
                         </div>
+                        <button
+                          onClick={() => setSelectedPartnerDetail(partner)}
+                          className="min-h-[44px] min-w-[44px] flex items-center justify-center eco-glass-subtle text-white rounded-xl hover:bg-[#00F5A0] hover:text-[#03150D] hover:border-[#00F5A0] transition-all cursor-pointer"
+                          aria-label="Hamkor tafsilotlari"
+                        >
+                          <ArrowRight className="w-4 h-4" />
+                        </button>
                       </div>
-                      <button
-                        onClick={() => setSelectedPartnerDetail(partner)}
-                        className="min-h-[44px] min-w-[44px] flex items-center justify-center eco-glass-subtle text-white rounded-xl hover:bg-[#00F5A0] hover:text-[#03150D] hover:border-[#00F5A0] transition-all cursor-pointer"
-                        aria-label="Hamkor tafsilotlari"
-                      >
-                        <ArrowRight className="w-4 h-4" />
-                      </button>
-                    </div>
+                    </Eco3DSurface>
                   </motion.div>
                 ))}
               </div>
@@ -332,9 +347,15 @@ export const EcoPartnersPage: React.FC = () => {
               className="grid grid-cols-1 md:grid-cols-2 gap-4"
             >
               {sponsorshipProjects.map(project => (
-                <div key={project.id} className="group eco-glass-card rounded-3xl overflow-hidden flex flex-col">
+                <Eco3DSurface key={project.id} variant="card" interactiveTilt className="group rounded-3xl overflow-hidden flex flex-col">
                   <div className="relative h-48 overflow-hidden bg-[#041B12]">
-                    <img src={project.imageUrl} referrerPolicy="no-referrer" className="w-full h-full object-cover transition-transform duration-500 group-hover:scale-105" alt={project.title} />
+                    <img
+                      src={project.imageUrl}
+                      onError={(e) => { e.currentTarget.src = ECO_PHOTOS.greenPark; }}
+                      referrerPolicy="no-referrer"
+                      className="w-full h-full object-cover transition-transform duration-500 group-hover:scale-105"
+                      alt={project.title}
+                    />
                     <div className="absolute inset-0 bg-gradient-to-t from-[#03150D]/90 via-[#03150D]/35 to-transparent" />
                     <div className="absolute top-3.5 left-3.5 flex flex-wrap gap-1.5">
                       <div className="px-2.5 py-1 rounded-lg bg-emerald-600 text-white text-[10px] font-black uppercase tracking-wider">{project.category}</div>
@@ -344,7 +365,7 @@ export const EcoPartnersPage: React.FC = () => {
                       <h3 className="text-base sm:text-lg font-black text-white tracking-tight leading-snug">{project.title}</h3>
                       <div className="space-y-1">
                         <div className="flex justify-between text-[10px] font-black text-emerald-200/80 uppercase tracking-wider tabular-nums">
-                          <span>Yig'ilgan mablag'</span>
+                          <span>Yig&apos;ilgan mablag&apos;</span>
                           <span>{Math.round((project.raisedAmountUZS / project.targetAmountUZS) * 100)}%</span>
                         </div>
                         <div className="w-full h-1.5 bg-white/15 rounded-full overflow-hidden">
@@ -357,7 +378,7 @@ export const EcoPartnersPage: React.FC = () => {
                     <p className="text-xs text-emerald-100/80 font-medium leading-relaxed flex-1">
                       {project.description}
                     </p>
-                    <div className="grid grid-cols-2 gap-3 py-3 border-y border-emerald-500/20">
+                    <div className="grid grid-cols-2 gap-3 p-3 rounded-2xl eco-well">
                       <div>
                         <div className="text-[10px] font-black text-emerald-100/65 uppercase tracking-wider">Maktablar</div>
                         <div className="text-sm font-black text-white tabular-nums">{project.schoolsBenefited}</div>
@@ -369,12 +390,12 @@ export const EcoPartnersPage: React.FC = () => {
                     </div>
                     <button
                       onClick={() => setActiveTab('apply')}
-                      className="w-full py-2.5 eco-glass-subtle text-white rounded-xl text-xs font-black uppercase tracking-wider hover:bg-[#00F5A0] hover:text-[#03150D] hover:border-[#00F5A0] transition-all min-h-[44px] cursor-pointer"
+                      className="w-full py-2.5 eco-btn-neon rounded-xl text-xs uppercase tracking-wider min-h-[44px] cursor-pointer"
                     >
-                      Loyihani Qo'llab-quvvatlash
+                      Loyihani Qo&apos;llab-quvvatlash
                     </button>
                   </div>
-                </div>
+                </Eco3DSurface>
               ))}
             </motion.div>
           )}

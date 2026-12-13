@@ -14,6 +14,7 @@ import {
 } from 'lucide-react';
 import { EcoReport, RosterAmbassadorEntry, RosterCaptainEntry, School } from '../../../types/eco';
 import { useEco } from '../../../context/EcoContext';
+import { AnimatedMetricNumber, Eco3DSurface, EcoSectionHeader } from '../../common/Eco3DPrimitives';
 
 interface DistrictSchoolsSectionProps {
   region: string;
@@ -156,18 +157,17 @@ export const DistrictSchoolsSection: React.FC<DistrictSchoolsSectionProps> = ({
   return (
     <div className="space-y-4">
       {/* Toolbar */}
-      <div className="p-4 rounded-2xl eco-glass-card space-y-3">
+      <Eco3DSurface tone="panel" className="p-4 space-y-3">
         <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
-          <div>
-            <h2 className="text-base font-black">Tuman maktablari ({filtered.length})</h2>
-            <p className="text-xs text-emerald-100/75">
-              {region} · {district} hududidagi maktablar katalogi va tahrirlash
-            </p>
-          </div>
+          <EcoSectionHeader
+            eyebrow={`${region} · ${district}`}
+            title={`Tuman maktablari (${filtered.length})`}
+            icon={Building2}
+          />
           <button
             type="button"
             onClick={() => setShowAddModal(true)}
-            className="px-4 py-2.5 min-h-[44px] bg-gradient-to-r from-[#00F5A0] to-[#10B981] text-[#04110B] border-b-[3px] border-emerald-700 rounded-xl text-xs font-black flex items-center justify-center gap-1.5 cursor-pointer shrink-0"
+            className="px-4 py-2.5 min-h-[44px] eco-btn-neon eco-pressable rounded-xl text-xs font-black flex items-center justify-center gap-1.5 cursor-pointer shrink-0"
           >
             <Plus className="w-4 h-4" />
             <span>Maktab qo‘shish</span>
@@ -207,13 +207,13 @@ export const DistrictSchoolsSection: React.FC<DistrictSchoolsSectionProps> = ({
             <option value="name" className="bg-[#041B12] text-white">Nomi (A–Z)</option>
           </select>
         </div>
-      </div>
+      </Eco3DSurface>
 
       {/* Schools Grid */}
       {filtered.length === 0 ? (
-        <div className="p-10 rounded-2xl eco-glass-card text-center text-xs text-slate-400">
+        <Eco3DSurface tone="card" className="p-10 text-center text-xs text-emerald-100/60">
           Mos maktab topilmadi.
-        </div>
+        </Eco3DSurface>
       ) : (
         <div className="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-3 gap-3">
           {filtered.map(s => {
@@ -221,9 +221,11 @@ export const DistrictSchoolsSection: React.FC<DistrictSchoolsSectionProps> = ({
             const ambs = getSchoolAmbassadors(s);
             const repCount = getSchoolReportsCount(s);
             return (
-              <div
+              <Eco3DSurface
                 key={s.id}
-                className="p-4 rounded-2xl eco-glass-card flex flex-col justify-between gap-3"
+                tone="card"
+                interactiveTilt
+                className="p-4 flex flex-col justify-between gap-3"
               >
                 <div className="space-y-2.5">
                   <div className="flex items-start justify-between gap-2">
@@ -249,26 +251,30 @@ export const DistrictSchoolsSection: React.FC<DistrictSchoolsSectionProps> = ({
                     </span>
                   </div>
 
-                  <div className="grid grid-cols-3 gap-2 p-2.5 rounded-xl eco-glass-subtle text-[11px] font-mono tabular-nums">
+                  <div className="grid grid-cols-3 gap-2 p-2.5 rounded-xl eco-well text-[11px] font-mono tabular-nums">
                     <div>
                       <div className="text-emerald-100/65 font-sans flex items-center gap-1">
                         <Users className="w-3 h-3" /> O‘quvchi
                       </div>
                       <div className="font-black text-white">
-                        {s.registeredStudentsCount || s.studentsCount || 0}
+                        <AnimatedMetricNumber value={s.registeredStudentsCount || s.studentsCount || 0} />
                       </div>
                     </div>
                     <div>
                       <div className="text-emerald-100/65 font-sans flex items-center gap-1">
                         <Coins className="w-3 h-3 text-amber-300" /> EcoCoin
                       </div>
-                      <div className="font-black text-[#00F5A0]">{(s.totalCoins || 0).toLocaleString()}</div>
+                      <div className="font-black text-[#00F5A0]">
+                        <AnimatedMetricNumber value={s.totalCoins || 0} />
+                      </div>
                     </div>
                     <div>
                       <div className="text-emerald-100/65 font-sans flex items-center gap-1">
                         <Trees className="w-3 h-3 text-[#00F5A0]" /> Daraxt
                       </div>
-                      <div className="font-black text-white">{s.treesPlanted || 0}</div>
+                      <div className="font-black text-white">
+                        <AnimatedMetricNumber value={s.treesPlanted || 0} />
+                      </div>
                     </div>
                   </div>
 
@@ -305,7 +311,7 @@ export const DistrictSchoolsSection: React.FC<DistrictSchoolsSectionProps> = ({
                     <span>Tahrirlash</span>
                   </button>
                 </div>
-              </div>
+              </Eco3DSurface>
             );
           })}
         </div>

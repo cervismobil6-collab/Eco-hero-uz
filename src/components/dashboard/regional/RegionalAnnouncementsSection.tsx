@@ -17,6 +17,7 @@ import {
 } from '../../../types/eco';
 import { EcoTelegramChatPanel } from '../../chat/EcoTelegramChatPanel';
 import { slugifyRegionalKey } from './regionalTypes';
+import { Eco3DSurface, EcoSectionHeader } from '../../common/Eco3DPrimitives';
 
 interface RegionalAnnouncementsSectionProps {
   region: string;
@@ -97,7 +98,7 @@ export const RegionalAnnouncementsSection: React.FC<RegionalAnnouncementsSection
   return (
     <div className="space-y-4">
       {/* Sub-Tabs */}
-      <div className="flex flex-wrap gap-2">
+      <Eco3DSurface tone="panel" className="flex flex-wrap gap-2 p-1.5">
         {[
           { id: 'compose' as const, label: "E'lon Yuborish & Bosh Sahifa", icon: Megaphone, badge: 0 },
           { id: 'inbox' as const, label: 'Viloyat Bildirishnomalari', icon: Bell, badge: unreadCount },
@@ -109,8 +110,8 @@ export const RegionalAnnouncementsSection: React.FC<RegionalAnnouncementsSection
             onClick={() => setSubTab(t.id)}
             className={`px-4 py-2.5 min-h-[44px] rounded-xl text-xs font-extrabold inline-flex items-center gap-2 transition-all cursor-pointer ${
               subTab === t.id
-                ? 'eco-btn-neon'
-                : 'eco-glass-subtle text-emerald-100/75 hover:text-white'
+                ? 'eco-btn-neon eco-pressable'
+                : 'eco-well text-emerald-100/75 hover:text-white'
             }`}
           >
             <t.icon className="w-4 h-4 shrink-0" />
@@ -122,22 +123,18 @@ export const RegionalAnnouncementsSection: React.FC<RegionalAnnouncementsSection
             )}
           </button>
         ))}
-      </div>
+      </Eco3DSurface>
 
       {subTab === 'compose' && (
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-4">
           {/* Compose Form */}
-          <form
-            onSubmit={handleSubmit}
-            className="lg:col-span-7 p-4 sm:p-5 rounded-2xl eco-glass-card space-y-4"
-          >
-            <div className="flex items-center justify-between gap-2">
-              <div className="flex items-center gap-2">
-                <Megaphone className="w-5 h-5 text-[#00F5A0]" />
-                <h3 className="text-base font-black text-white">Viloyat E&apos;lonini Yaratish</h3>
-              </div>
-              <span className="text-[11px] font-semibold text-emerald-100/70">{region}</span>
-            </div>
+          <Eco3DSurface tone="card" className="lg:col-span-7 p-4 sm:p-5">
+            <form onSubmit={handleSubmit} className="space-y-4">
+              <EcoSectionHeader
+                eyebrow={region}
+                title="Viloyat E'lonini Yaratish"
+                icon={Megaphone}
+              />
 
             {/* Target Mode */}
             <div className="grid grid-cols-2 gap-2.5">
@@ -147,7 +144,7 @@ export const RegionalAnnouncementsSection: React.FC<RegionalAnnouncementsSection
                 className={`p-3 rounded-xl border text-left transition-all cursor-pointer min-h-[54px] ${
                   targetMode === 'all_districts'
                     ? 'bg-emerald-500/20 border-[#00F5A0]/50 text-[#00F5A0]'
-                    : 'eco-glass-subtle text-emerald-100/75 hover:text-white'
+                    : 'eco-well text-emerald-100/75 hover:text-white'
                 }`}
               >
                 <div className="flex items-center gap-1.5 text-xs font-black">
@@ -162,7 +159,7 @@ export const RegionalAnnouncementsSection: React.FC<RegionalAnnouncementsSection
                 className={`p-3 rounded-xl border text-left transition-all cursor-pointer min-h-[54px] ${
                   targetMode === 'selected_districts'
                     ? 'bg-emerald-500/20 border-[#00F5A0]/50 text-[#00F5A0]'
-                    : 'eco-glass-subtle text-emerald-100/75 hover:text-white'
+                    : 'eco-well text-emerald-100/75 hover:text-white'
                 }`}
               >
                 <div className="flex items-center gap-1.5 text-xs font-black">
@@ -174,7 +171,7 @@ export const RegionalAnnouncementsSection: React.FC<RegionalAnnouncementsSection
             </div>
 
             {targetMode === 'selected_districts' && (
-              <div className="p-3 rounded-2xl eco-glass-subtle space-y-2">
+              <div className="p-3 rounded-2xl eco-well space-y-2">
                 <div className="flex items-center justify-between text-[11px] font-bold text-emerald-100/75">
                   <span>Tumanlarni tanlang:</span>
                   <button
@@ -287,25 +284,32 @@ export const RegionalAnnouncementsSection: React.FC<RegionalAnnouncementsSection
             <button
               type="submit"
               disabled={sending || (targetMode === 'selected_districts' && selectedDistricts.length === 0)}
-              className="w-full py-3 min-h-[44px] rounded-xl eco-btn-neon text-xs font-black inline-flex items-center justify-center gap-2 cursor-pointer disabled:opacity-50"
+              className="w-full py-3 min-h-[44px] rounded-xl eco-btn-neon eco-pressable text-xs font-black inline-flex items-center justify-center gap-2 cursor-pointer disabled:opacity-50"
             >
               <Send className="w-4 h-4" />
               <span>{sending ? 'Yuborilmoqda...' : "E'lonni Nashr Qilish"}</span>
             </button>
-          </form>
+            </form>
+          </Eco3DSurface>
 
           {/* Sent Announcements History */}
-          <div className="lg:col-span-5 p-4 sm:p-5 rounded-2xl eco-glass-card space-y-3">
-            <div className="flex items-center justify-between">
-              <h3 className="text-sm font-black text-white">Yuborilgan Viloyat E&apos;lonlari</h3>
-              <span className="text-xs font-mono tabular-nums text-emerald-100/70">{announcements.length} ta</span>
-            </div>
+          <Eco3DSurface tone="card" className="lg:col-span-5 p-4 sm:p-5 space-y-3">
+            <EcoSectionHeader
+              eyebrow="Arxiv"
+              title="Yuborilgan Viloyat E'lonlari"
+              icon={Megaphone}
+              action={
+                <span className="text-xs font-mono tabular-nums text-emerald-100/70">
+                  {announcements.length} ta
+                </span>
+              }
+            />
 
             <div className="space-y-2.5 max-h-[540px] overflow-y-auto pr-1">
               {announcements.map(ann => (
                 <div
                   key={ann.id}
-                  className="p-3.5 rounded-xl eco-glass-subtle space-y-1.5"
+                  className="p-3.5 rounded-xl eco-well space-y-1.5"
                 >
                   <div className="flex items-start justify-between gap-2">
                     <div className="font-black text-xs text-white flex items-center gap-1.5">
@@ -337,23 +341,29 @@ export const RegionalAnnouncementsSection: React.FC<RegionalAnnouncementsSection
                 </div>
               )}
             </div>
-          </div>
+          </Eco3DSurface>
         </div>
       )}
 
       {subTab === 'inbox' && (
-        <div className="p-4 sm:p-5 rounded-2xl eco-glass-card space-y-3">
-          <div className="flex items-center justify-between">
-            <h3 className="text-sm font-black text-white">Bildirishnomalar Markazi</h3>
-            <span className="text-xs text-emerald-100/70 tabular-nums">O‘qilmagan: {unreadCount}</span>
-          </div>
+        <Eco3DSurface tone="card" className="p-4 sm:p-5 space-y-3">
+          <EcoSectionHeader
+            eyebrow="Xabarlar"
+            title="Bildirishnomalar Markazi"
+            icon={Bell}
+            action={
+              <span className="text-xs text-emerald-100/70 tabular-nums">
+                O‘qilmagan: {unreadCount}
+              </span>
+            }
+          />
           <div className="space-y-2">
             {notifications.map(n => (
               <div
                 key={n.id}
                 className={`p-3.5 rounded-xl border flex items-start justify-between gap-3 ${
                   n.read
-                    ? 'eco-glass-subtle opacity-75'
+                    ? 'eco-well opacity-75'
                     : 'bg-emerald-500/10 border-[#00F5A0]/35'
                 }`}
               >
@@ -380,7 +390,7 @@ export const RegionalAnnouncementsSection: React.FC<RegionalAnnouncementsSection
               <div className="py-10 text-center text-xs text-emerald-100/60">Bildirishnomalar yo‘q</div>
             )}
           </div>
-        </div>
+        </Eco3DSurface>
       )}
 
       {subTab === 'chat' && (

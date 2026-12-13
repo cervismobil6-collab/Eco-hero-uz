@@ -12,6 +12,12 @@ import {
 } from 'lucide-react';
 import { useEco } from '../../context/EcoContext';
 import { StudentRatingScopePayload } from '../../types/eco';
+import {
+  AnimatedMetricNumber,
+  Eco3DSurface,
+  EcoMetaLine,
+  EcoSectionHeader,
+} from '../common/Eco3DPrimitives';
 
 interface StudentRatingManagerCardProps {
   mode: 'school' | 'district';
@@ -201,84 +207,80 @@ export const StudentRatingManagerCard: React.FC<StudentRatingManagerCardProps> =
     : 0;
 
   return (
-    <div className="p-4 sm:p-5 rounded-2xl eco-glass-card space-y-4">
+    <Eco3DSurface variant="panel" className="p-4 sm:p-5 rounded-3xl space-y-4">
       {/* Header + Activation Toggle */}
-      <div className="flex flex-col lg:flex-row lg:items-center justify-between gap-3">
-        <div className="space-y-1">
-          <h3 className="text-base font-black text-white flex items-center gap-2">
-            <Trophy className="w-4 h-4 text-amber-400" />
-            <span>
-              {mode === 'school'
-                ? "Maktab O'quvchilari Reytingini Boshqarish (1-O'ringa Sovg'a)"
-                : "Tuman O'quvchilari Oylik Reytingi (TOP-3 Qimmatbaho Sovg'alar)"}
-            </span>
-          </h3>
-          <p className="text-xs text-emerald-100/75">
-            {mode === 'school'
-              ? "Reyting avtomatik yoqilmaydi: kamida 50 ta o'quvchi qo'shilgach Maktab Sardori yoqadi va eng faol 1-o'quvchi taqdirlanadi."
-              : "1 oy davomida tumandagi eng faol 3 ta o'quvchiga qimmatbaho sovg'alar beriladi. Kamida 500 ta ishtirokchi yig'ilgach yoqiladi."}
-          </p>
-        </div>
+      <EcoSectionHeader
+        eyebrow={mode === 'school' ? 'Maktab Ichki Musobaqasi' : 'Tuman Oylik Chempionati'}
+        title={
+          mode === 'school'
+            ? "Maktab O'quvchilari Reytingini Boshqarish (1-O'ringa Sovg'a)"
+            : "Tuman O'quvchilari Oylik Reytingi (TOP-3 Qimmatbaho Sovg'alar)"
+        }
+        subtitle={
+          mode === 'school'
+            ? "Kamida 50 ta o'quvchi qo'shilgach Maktab Sardori yoqadi va eng faol 1-o'quvchi taqdirlanadi."
+            : "1 oy davomida tumandagi eng faol 3 ta o'quvchiga qimmatbaho sovg'alar beriladi (500+ a'zo)."
+        }
+        icon={<Trophy className="w-5 h-5" />}
+        action={
+          <div className="flex flex-wrap items-center gap-2 shrink-0">
+            <button
+              type="button"
+              disabled={toggling || !payload || (!payload.enabled && !payload.canActivate)}
+              onClick={handleToggle}
+              className={`min-h-[44px] px-4 py-2 rounded-xl eco-pressable text-xs font-bold inline-flex items-center gap-2 transition-colors cursor-pointer disabled:opacity-50 disabled:cursor-not-allowed ${
+                payload?.isLiveActive
+                  ? 'bg-emerald-500/25 hover:bg-emerald-500/35 text-[#00F5A0] border border-[#00F5A0]/40'
+                  : payload?.canActivate
+                  ? 'eco-btn-neon'
+                  : 'eco-well text-emerald-100/60'
+              }`}
+            >
+              {payload?.isLiveActive || payload?.canActivate ? (
+                <Power className="w-4 h-4" />
+              ) : (
+                <Lock className="w-4 h-4" />
+              )}
+              <span className="tabular-nums">
+                {toggling
+                  ? 'Saqlanmoqda...'
+                  : payload?.enabled
+                  ? 'Reyting Yoqilgan (O‘chirish)'
+                  : payload?.canActivate
+                  ? 'Reytingni Jonli Yoqish'
+                  : `Yoqish (${payload?.currentMembersCount ?? 0} / ${payload?.minMembersThreshold ?? (mode === 'school' ? 50 : 500)})`}
+              </span>
+            </button>
 
-        <div className="flex flex-wrap items-center gap-2 shrink-0">
-          <button
-            type="button"
-            disabled={toggling || !payload || (!payload.enabled && !payload.canActivate)}
-            onClick={handleToggle}
-            className={`min-h-[44px] px-4 py-2 rounded-xl text-xs font-bold inline-flex items-center gap-2 transition-colors cursor-pointer disabled:opacity-50 disabled:cursor-not-allowed ${
-              payload?.isLiveActive
-                ? 'bg-emerald-500/25 hover:bg-emerald-500/35 text-[#00F5A0] border border-[#00F5A0]/40'
-                : payload?.canActivate
-                ? 'eco-btn-neon'
-                : 'eco-glass-subtle text-emerald-100/60'
-            }`}
-          >
-            {payload?.isLiveActive ? (
-              <Power className="w-4 h-4" />
-            ) : payload?.canActivate ? (
-              <Power className="w-4 h-4" />
-            ) : (
-              <Lock className="w-4 h-4" />
-            )}
-            <span className="tabular-nums">
-              {toggling
-                ? 'Saqlanmoqda...'
-                : payload?.enabled
-                ? 'Reyting Yoqilgan (O‘chirish)'
-                : payload?.canActivate
-                ? 'Reytingni Jonli Yoqish'
-                : `Yoqish (${payload?.currentMembersCount ?? 0} / ${payload?.minMembersThreshold ?? (mode === 'school' ? 50 : 500)})`}
-            </span>
-          </button>
-
-          <button
-            type="button"
-            disabled={
-              awarding ||
-              !payload?.isLiveActive ||
-              Boolean(payload?.alreadyAwardedThisMonth) ||
-              previewRows.length === 0
-            }
-            onClick={handleAwardClick}
-            className="min-h-[44px] px-4 py-2 rounded-xl bg-amber-400 hover:bg-amber-300 disabled:opacity-50 disabled:cursor-not-allowed text-[#03150D] text-xs font-black border-b-2 border-amber-600 inline-flex items-center gap-1.5 cursor-pointer transition-colors"
-          >
-            <Gift className="w-4 h-4" />
-            <span>
-              {awarding
-                ? 'Yuborilmoqda...'
-                : payload?.alreadyAwardedThisMonth
-                ? 'Bu oy taqdirlangan'
-                : mode === 'school'
-                ? "1-O'rinni Taqdirlash"
-                : 'TOP-3 O‘quvchini Taqdirlash'}
-            </span>
-          </button>
-        </div>
-      </div>
+            <button
+              type="button"
+              disabled={
+                awarding ||
+                !payload?.isLiveActive ||
+                Boolean(payload?.alreadyAwardedThisMonth) ||
+                previewRows.length === 0
+              }
+              onClick={handleAwardClick}
+              className="min-h-[44px] px-4 py-2 rounded-xl eco-pressable bg-amber-400 hover:bg-amber-300 disabled:opacity-50 disabled:cursor-not-allowed text-[#03150D] text-xs font-black border-b-2 border-amber-600 inline-flex items-center gap-1.5 cursor-pointer transition-colors"
+            >
+              <Gift className="w-4 h-4" />
+              <span>
+                {awarding
+                  ? 'Yuborilmoqda...'
+                  : payload?.alreadyAwardedThisMonth
+                  ? 'Bu oy taqdirlangan'
+                  : mode === 'school'
+                  ? "1-O'rinni Taqdirlash"
+                  : 'TOP-3 O‘quvchini Taqdirlash'}
+              </span>
+            </button>
+          </div>
+        }
+      />
 
       {/* Early Award Inline Confirmation (No window.confirm) */}
       {confirmEarlyAward && payload && (
-        <div className="p-3.5 rounded-xl bg-amber-500/15 border border-amber-400/40 flex flex-col sm:flex-row sm:items-center justify-between gap-3 text-xs">
+        <div className="p-3.5 rounded-2xl bg-amber-500/15 border border-amber-400/40 flex flex-col sm:flex-row sm:items-center justify-between gap-3 text-xs">
           <div className="text-emerald-50">
             Oy yakuniga hali <b className="font-mono tabular-nums text-amber-300">{payload.daysRemainingInMonth}</b> kun qoldi ({payload.lastDayDateLabel}).{' '}
             Hozirgi yetakchilarni <b className="text-white">{payload.periodLabel}</b> oyi g‘oliblari sifatida tasdiqlaysizmi?
@@ -287,14 +289,14 @@ export const StudentRatingManagerCard: React.FC<StudentRatingManagerCardProps> =
             <button
               type="button"
               onClick={() => setConfirmEarlyAward(false)}
-              className="min-h-[44px] px-3 py-1.5 rounded-lg eco-glass-subtle text-emerald-100 font-semibold cursor-pointer"
+              className="min-h-[44px] px-3 py-1.5 rounded-xl eco-well eco-pressable text-emerald-100 font-semibold cursor-pointer"
             >
               Bekor qilish
             </button>
             <button
               type="button"
               onClick={executeAward}
-              className="min-h-[44px] px-3.5 py-1.5 rounded-lg bg-amber-400 hover:bg-amber-300 text-[#03150D] font-black cursor-pointer"
+              className="min-h-[44px] px-3.5 py-1.5 rounded-xl eco-pressable bg-amber-400 hover:bg-amber-300 text-[#03150D] font-black cursor-pointer"
             >
               Ha, Taqdirlash
             </button>
@@ -307,7 +309,7 @@ export const StudentRatingManagerCard: React.FC<StudentRatingManagerCardProps> =
       ) : payload ? (
         <>
           {/* Threshold Progress Strip */}
-          <div className="p-3.5 rounded-xl eco-glass-subtle space-y-2">
+          <div className="p-4 rounded-2xl eco-well space-y-2.5">
             <div className="flex flex-wrap items-center justify-between gap-2 text-xs">
               <span className="font-semibold text-emerald-100 inline-flex items-center gap-1.5">
                 <Users className="w-4 h-4 text-[#00F5A0]" />
@@ -316,7 +318,7 @@ export const StudentRatingManagerCard: React.FC<StudentRatingManagerCardProps> =
                   : `${payload.district} ishtirokchilari qamrovi`}
               </span>
               <span className="font-mono tabular-nums font-black text-white">
-                {payload.currentMembersCount} / {payload.minMembersThreshold} ({pct}%)
+                <AnimatedMetricNumber value={payload.currentMembersCount} /> / {payload.minMembersThreshold.toLocaleString()} ({pct}%)
               </span>
             </div>
             <div className="w-full h-2.5 rounded-full bg-[#03150D] border border-emerald-500/20 overflow-hidden">
@@ -342,15 +344,13 @@ export const StudentRatingManagerCard: React.FC<StudentRatingManagerCardProps> =
                     : `Hali faol emas · Yana ${Math.max(0, payload.minMembersThreshold - payload.currentMembersCount)} ta a'zo kerak`}
                 </b>
               </span>
-              <span className="font-mono tabular-nums">
-                {payload.periodLabel} · Oy oxirigacha {payload.daysRemainingInMonth} kun
-              </span>
+              <EcoMetaLine items={[payload.periodLabel, `Oy oxirigacha ${payload.daysRemainingInMonth} kun`]} />
             </div>
           </div>
 
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-4">
             {/* Prize & Threshold Configuration Form */}
-            <form onSubmit={handleSaveSettings} className="lg:col-span-5 space-y-3 text-xs">
+            <form onSubmit={handleSaveSettings} className="lg:col-span-5 p-4 rounded-2xl eco-well space-y-3 text-xs">
               <div className="font-bold text-white">
                 {mode === 'school' ? "Maktab sovg'asi va chegara sozlamalari" : "Tuman TOP-3 sovg'alari va chegara"}
               </div>
@@ -483,7 +483,7 @@ export const StudentRatingManagerCard: React.FC<StudentRatingManagerCardProps> =
               <button
                 type="submit"
                 disabled={saving}
-                className="w-full min-h-[44px] py-2.5 rounded-xl eco-btn-neon active:translate-y-[1px] text-xs inline-flex items-center justify-center gap-1.5 cursor-pointer disabled:opacity-50"
+                className="w-full min-h-[44px] py-2.5 rounded-xl eco-btn-neon eco-pressable text-xs inline-flex items-center justify-center gap-1.5 cursor-pointer disabled:opacity-50"
               >
                 <Save className="w-3.5 h-3.5" />
                 <span>{saving ? 'Saqlanmoqda...' : 'Sozlamalarni Saqlash'}</span>
@@ -500,16 +500,16 @@ export const StudentRatingManagerCard: React.FC<StudentRatingManagerCardProps> =
                   </span>
                 </span>
                 <span className="font-mono tabular-nums text-[11px] text-emerald-100/70">
-                  Jami: {payload.totalParticipants} o‘quvchi
+                  Jami: <AnimatedMetricNumber value={payload.totalParticipants} suffix=" o‘quvchi" />
                 </span>
               </div>
 
               {previewRows.length === 0 ? (
-                <div className="py-10 text-center text-xs text-emerald-100/65 eco-glass-subtle border border-dashed border-emerald-500/25 rounded-xl">
+                <div className="py-10 text-center text-xs text-emerald-100/65 eco-well border border-dashed border-emerald-500/25 rounded-2xl">
                   Hozircha bu hududda ro‘yxatdan o‘tgan o‘quvchilar yo‘q.
                 </div>
               ) : (
-                <div className="eco-glass-subtle rounded-xl divide-y divide-emerald-500/15 max-h-[340px] overflow-y-auto">
+                <div className="eco-well rounded-2xl divide-y divide-emerald-500/15 max-h-[340px] overflow-y-auto">
                   {previewRows.map(st => {
                     const isWinnerZone = mode === 'school' ? st.rank === 1 : st.rank <= 3;
                     return (
@@ -529,10 +529,13 @@ export const StudentRatingManagerCard: React.FC<StudentRatingManagerCardProps> =
                           </span>
                           <div className="min-w-0">
                             <div className="font-bold text-white truncate">{st.fullName}</div>
-                            <div className="text-[11px] text-emerald-100/70 truncate">
-                              {mode === 'district' ? `${st.schoolName || 'Maktab'} · ` : ''}
-                              {st.grade || "O'quvchi"} · {st.monthlyActivitiesCount} faollik
-                            </div>
+                            <EcoMetaLine
+                              items={[
+                                mode === 'district' ? st.schoolName || 'Maktab' : null,
+                                st.grade || "O'quvchi",
+                                `${st.monthlyActivitiesCount} faollik`,
+                              ]}
+                            />
                           </div>
                         </div>
                         <div className="text-right font-mono tabular-nums shrink-0">
@@ -547,7 +550,7 @@ export const StudentRatingManagerCard: React.FC<StudentRatingManagerCardProps> =
 
               {/* Recent Winners History */}
               {payload.recentWinners && payload.recentWinners.length > 0 && (
-                <div className="p-3.5 rounded-xl bg-emerald-500/10 border border-emerald-500/25 space-y-2 text-xs">
+                <div className="p-3.5 rounded-2xl eco-well border border-emerald-500/25 space-y-2 text-xs">
                   <div className="font-bold text-[#00F5A0] flex items-center gap-1.5">
                     <CheckCircle2 className="w-3.5 h-3.5" />
                     <span>Taqdirlangan g‘oliblar ({payload.recentWinners[0].periodLabel})</span>
@@ -582,6 +585,7 @@ export const StudentRatingManagerCard: React.FC<StudentRatingManagerCardProps> =
           </div>
         </>
       ) : null}
-    </div>
+    </Eco3DSurface>
   );
 };
+

@@ -42,6 +42,7 @@ import { EcoAdBanner } from '../components/EcoAdBanner';
 import { AdPlayerModal } from '../components/AdPlayerModal';
 import { GiftGateConfigEditor } from '../components/shop/GiftGateConfigEditor';
 import { isInsideTelegramWebApp, normalizeAdTargetUrl, resolveMediaUrl, openAdTargetUrl } from '../utils/api';
+import { ECO_PHOTOS } from '../utils/ecoPhotos';
 import heroEcoForestImg from '../assets/images/hero_eco_forest_1795179384249.jpg';
 import homeGiftLeavesImg from '../assets/images/home_gift_leaves_1795602395449.jpg';
 import ecoCoinBadgeImg from '../assets/images/eco_coin_3d_badge_1796305334814.jpg';
@@ -112,7 +113,7 @@ export const EcoShopPage: React.FC = () => {
   const [giftStock, setGiftStock] = useState('20');
   const [giftCategory, setGiftCategory] = useState<ShopItem['category']>('accessories');
   const [giftSponsor, setGiftSponsor] = useState('ECO HERO');
-  const [giftImageUrl, setGiftImageUrl] = useState('/assets/eco/gift_leaves.jpg');
+  const [giftImageUrl, setGiftImageUrl] = useState<string>(ECO_PHOTOS.marketGifts);
   const [giftGate, setGiftGate] = useState<ShopRedemptionGate>({
     mode: 'none',
     adId: 'auto',
@@ -131,7 +132,7 @@ export const EcoShopPage: React.FC = () => {
   const [adSponsorLogoInput, setAdSponsorLogoInput] = useState('');
   const [adHeadlineInput, setAdHeadlineInput] = useState('');
   const [adSubheadlineInput, setAdSubheadlineInput] = useState('');
-  const [adImageInput, setAdImageInput] = useState('/assets/schools/eco_courtyard.jpg');
+  const [adImageInput, setAdImageInput] = useState<string>(ECO_PHOTOS.schoolCourtyard);
   const [adVideoInput, setAdVideoInput] = useState('');
   const [adCtaTextInput, setAdCtaTextInput] = useState("QO'SHILISH");
   const [adCtaInput, setAdCtaInput] = useState('https://t.me/Ecoheros_bot');
@@ -302,7 +303,7 @@ export const EcoShopPage: React.FC = () => {
     setGiftStock('20');
     setGiftCategory('accessories');
     setGiftSponsor('ECO HERO');
-    setGiftImageUrl('/assets/eco/gift_leaves.jpg');
+    setGiftImageUrl(ECO_PHOTOS.marketGifts);
     setGiftGate({ mode: 'none', adId: 'auto', requiredSubscriptions: [] });
     setShowCreateModal(true);
   };
@@ -340,7 +341,7 @@ export const EcoShopPage: React.FC = () => {
         stock: Math.max(0, Number(giftStock) || 10),
         category: giftCategory,
         sponsorName: giftSponsor.trim() || 'ECO HERO',
-        imageUrl: giftImageUrl.trim() || '/assets/eco/gift_leaves.jpg',
+        imageUrl: giftImageUrl.trim() || ECO_PHOTOS.marketGifts,
         redemptionGate: giftGate,
       };
       if (editingItem) {
@@ -365,7 +366,7 @@ export const EcoShopPage: React.FC = () => {
     setAdSponsorLogoInput('');
     setAdHeadlineInput('');
     setAdSubheadlineInput('');
-    setAdImageInput('/assets/schools/eco_courtyard.jpg');
+    setAdImageInput(ECO_PHOTOS.schoolCourtyard);
     setAdVideoInput('');
     setAdCtaTextInput("QO'SHILISH");
     setAdCtaInput('https://t.me/Ecoheros_bot');
@@ -429,7 +430,7 @@ export const EcoShopPage: React.FC = () => {
         placement: adPlacementChoice,
         headline: adHeadlineInput.trim() || adTitleInput.trim(),
         subheadline: adSubheadlineInput.trim(),
-        imageUrl: adImageInput.trim() || '/assets/schools/eco_courtyard.jpg',
+        imageUrl: adImageInput.trim() || ECO_PHOTOS.schoolCourtyard,
         videoUrl: adVideoInput.trim() || undefined,
         ctaText: adCtaTextInput.trim() || "QO'SHILISH",
         ctaUrl: adCtaInput.trim() || 'https://t.me/Ecoheros_bot',
@@ -459,7 +460,7 @@ export const EcoShopPage: React.FC = () => {
         (adPlacementChoice === 'earn_coins'
           ? `Reklama ko‘rib +${cleanReward} EcoCoin oling!`
           : 'Rasmiy hamkor taklifi'),
-      imageUrl: adImageInput.trim() || '/assets/schools/eco_courtyard.jpg',
+      imageUrl: adImageInput.trim() || ECO_PHOTOS.schoolCourtyard,
       videoUrl: adVideoInput.trim() || undefined,
       ctaText: adCtaTextInput.trim() || "QO'SHILISH",
       ctaUrl: adCtaInput.trim() || 'https://t.me/Ecoheros_bot',
@@ -815,12 +816,12 @@ export const EcoShopPage: React.FC = () => {
                           </div>
                         )}
                         <div className="absolute top-3 left-3 flex flex-wrap items-center gap-1.5">
-                          <div className="px-2.5 py-1 rounded-full bg-amber-500 text-slate-950 text-[10px] font-black uppercase flex items-center gap-1 shadow">
+                          <div className="px-2.5 py-1 rounded-full bg-amber-400 text-[#03150D] text-[10px] font-black uppercase flex items-center gap-1 shadow">
                             <Coins className="w-3 h-3" />
                             <span>+{ad.rewardCoins || 100} EcoCoin</span>
                           </div>
                           {isLastWatched && (
-                            <span className="px-2 py-1 rounded-full bg-slate-950/80 border border-white/15 text-slate-200 text-[10px] font-bold">
+                            <span className="px-2 py-1 rounded-full bg-[#020B07]/85 border border-emerald-400/25 text-emerald-100 text-[10px] font-bold">
                               Oxirgi ko&lsquo;rilgan
                             </span>
                           )}
@@ -1883,7 +1884,7 @@ export const EcoShopPage: React.FC = () => {
                   {adImageInput && (
                     <button
                       type="button"
-                      onClick={() => setAdImageInput('/assets/schools/eco_courtyard.jpg')}
+                      onClick={() => setAdImageInput(ECO_PHOTOS.schoolCourtyard)}
                       className="text-[10px] font-bold text-emerald-200/70 hover:text-[#00F5A0] cursor-pointer"
                     >
                       Standart rasm

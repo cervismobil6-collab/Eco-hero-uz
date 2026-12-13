@@ -4,6 +4,7 @@ import { DistrictLeaderboardDetailsResponse, MonthlyAwardRecord } from '../../..
 import { useEco } from '../../../context/EcoContext';
 import { VoucherVerifierPanel } from '../../shop/VoucherVerifierPanel';
 import { StudentRatingManagerCard } from '../StudentRatingManagerCard';
+import { Eco3DSurface, EcoSectionHeader } from '../../common/Eco3DPrimitives';
 
 interface DistrictRewardsSectionProps {
   region: string;
@@ -51,10 +52,10 @@ export const DistrictRewardsSection: React.FC<DistrictRewardsSectionProps> = ({
   return (
     <div className="space-y-4">
       {/* Month-end School & Ambassador TOP-3 Award Card */}
-      <div className="p-4 sm:p-5 rounded-2xl eco-glass-panel text-white space-y-4">
+      <Eco3DSurface tone="vivid" className="p-4 sm:p-5 text-white space-y-4">
         <div className="flex flex-col md:flex-row md:items-center justify-between gap-3">
           <div className="space-y-1">
-            <div className="flex items-center gap-1.5 text-[11px] font-bold uppercase text-amber-400">
+            <div className="flex items-center gap-1.5 text-[11px] font-bold uppercase text-amber-300">
               <Calendar className="w-3.5 h-3.5" />
               <span>Oy yakuni TOP-3 taqdirlash · {districtDetails?.periodLabel || 'Joriy oy'}</span>
             </div>
@@ -93,7 +94,7 @@ export const DistrictRewardsSection: React.FC<DistrictRewardsSectionProps> = ({
                 <button
                   type="button"
                   onClick={() => setConfirmEarly(true)}
-                  className="px-4 py-2.5 min-h-[44px] rounded-xl bg-amber-500 text-[#04110B] text-xs font-black flex items-center gap-1.5 cursor-pointer"
+                  className="px-4 py-2.5 min-h-[44px] eco-btn-neon eco-pressable rounded-xl text-xs font-black flex items-center gap-1.5 cursor-pointer"
                 >
                   <Sparkles className="w-4 h-4" />
                   <span>TOP-3 mukofotini berish</span>
@@ -102,7 +103,7 @@ export const DistrictRewardsSection: React.FC<DistrictRewardsSectionProps> = ({
             </div>
           )}
         </div>
-      </div>
+      </Eco3DSurface>
 
       {/* Voucher / Promo Verifier strictly scoped to District */}
       <div className="space-y-2">
@@ -117,11 +118,12 @@ export const DistrictRewardsSection: React.FC<DistrictRewardsSectionProps> = ({
       <StudentRatingManagerCard mode="district" region={region} district={district} />
 
       {/* District Monthly Award History */}
-      <div className="p-4 rounded-2xl eco-glass-card space-y-3 text-xs">
-        <div className="flex items-center gap-2">
-          <Gift className="w-4 h-4 text-amber-400" />
-          <h3 className="text-sm font-black text-white">Tuman oylik mukofotlar tarixi ({awardHistory.length})</h3>
-        </div>
+      <Eco3DSurface tone="card" className="p-4 space-y-3 text-xs">
+        <EcoSectionHeader
+          eyebrow="Arxiv"
+          title={`Tuman oylik mukofotlar tarixi (${awardHistory.length})`}
+          icon={Gift}
+        />
         {awardHistory.length === 0 ? (
           <div className="py-6 text-center text-emerald-100/60">Hali oylik mukofotlar tarqatilmagan.</div>
         ) : (
@@ -129,7 +131,7 @@ export const DistrictRewardsSection: React.FC<DistrictRewardsSectionProps> = ({
             {awardHistory.map(aw => (
               <div
                 key={aw.id}
-                className="p-3.5 rounded-xl eco-glass-subtle space-y-2.5"
+                className="p-3.5 rounded-xl eco-well space-y-2.5"
               >
                 <div className="flex flex-wrap items-center justify-between gap-2">
                   <div className="font-black text-white">{aw.periodLabel || aw.periodKey}</div>
@@ -145,7 +147,7 @@ export const DistrictRewardsSection: React.FC<DistrictRewardsSectionProps> = ({
                       {aw.topSchools.map(s => (
                         <div
                           key={s.id}
-                          className="p-2.5 rounded-lg eco-glass-card space-y-1"
+                          className="p-2.5 rounded-lg eco-glass-subtle space-y-1"
                         >
                           <div className="font-bold text-white truncate">#{s.rank} · {s.name}</div>
                           <div className="flex items-center justify-between text-[11px] font-mono tabular-nums">
@@ -174,7 +176,7 @@ export const DistrictRewardsSection: React.FC<DistrictRewardsSectionProps> = ({
                       {aw.topAmbassadors.map(a => (
                         <div
                           key={a.id}
-                          className="p-2.5 rounded-lg eco-glass-card space-y-1"
+                          className="p-2.5 rounded-lg eco-glass-subtle space-y-1"
                         >
                           <div className="font-bold text-white truncate">#{a.rank} · {a.fullName}</div>
                           <div className="flex items-center justify-between text-[11px] font-mono tabular-nums">
@@ -199,7 +201,7 @@ export const DistrictRewardsSection: React.FC<DistrictRewardsSectionProps> = ({
             ))}
           </div>
         )}
-      </div>
+      </Eco3DSurface>
     </div>
   );
 };

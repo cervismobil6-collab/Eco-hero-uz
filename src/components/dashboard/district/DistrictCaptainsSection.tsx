@@ -12,6 +12,7 @@ import {
 } from 'lucide-react';
 import { RosterCaptainEntry, School } from '../../../types/eco';
 import { useEco } from '../../../context/EcoContext';
+import { AnimatedMetricNumber, Eco3DSurface, EcoSectionHeader } from '../../common/Eco3DPrimitives';
 
 interface DistrictCaptainsSectionProps {
   region: string;
@@ -146,27 +147,26 @@ export const DistrictCaptainsSection: React.FC<DistrictCaptainsSectionProps> = (
 
   return (
     <div className="space-y-4">
-      <div className="p-4 rounded-2xl eco-glass-card space-y-3">
+      <Eco3DSurface tone="panel" className="p-4 space-y-3">
         <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
-          <div>
-            <h2 className="text-base font-black">Maktab sardorlari ({filtered.length})</h2>
-            <p className="text-xs text-emerald-100/75">
-              Har bir maktabning sardorini tayinlash, qayta biriktirish va tezkor aloqa
-            </p>
-          </div>
+          <EcoSectionHeader
+            eyebrow={`${region} · ${district}`}
+            title={`Maktab sardorlari (${filtered.length})`}
+            icon={ShieldCheck}
+          />
           <div className="flex flex-wrap gap-2">
             <button
               type="button"
               onClick={() => onOpenCaptainChat(undefined, district)}
-              className="px-3.5 py-2.5 min-h-[42px] rounded-xl eco-glass-subtle hover:border-emerald-400/50 text-emerald-100 text-xs font-bold flex items-center gap-1.5 cursor-pointer hover:border-emerald-400"
+              className="px-3.5 py-2.5 min-h-[42px] rounded-xl eco-well hover:border-[#00F5A0]/50 text-emerald-100 text-xs font-bold flex items-center gap-1.5 cursor-pointer"
             >
-              <Send className="w-3.5 h-3.5 text-emerald-500" />
+              <Send className="w-3.5 h-3.5 text-[#00F5A0]" />
               <span>Umumiy guruh</span>
             </button>
             <button
               type="button"
               onClick={() => setShowAppointForm(v => !v)}
-              className="px-4 py-2.5 min-h-[42px] bg-gradient-to-r from-[#00F5A0] to-[#10B981] text-[#04110B] border-b-[3px] border-emerald-700 rounded-xl text-xs font-black flex items-center gap-1.5 cursor-pointer"
+              className="px-4 py-2.5 min-h-[42px] eco-btn-neon eco-pressable rounded-xl text-xs font-black flex items-center gap-1.5 cursor-pointer"
             >
               <UserPlus className="w-4 h-4" />
               <span>{showAppointForm ? 'Yopish' : 'Sardor tayinlash'}</span>
@@ -176,7 +176,7 @@ export const DistrictCaptainsSection: React.FC<DistrictCaptainsSectionProps> = (
 
         <div className="grid grid-cols-1 sm:grid-cols-2 gap-2">
           <div className="relative">
-            <Search className="w-4 h-4 text-slate-400 absolute left-3 top-1/2 -translate-y-1/2" />
+            <Search className="w-4 h-4 text-emerald-200/60 absolute left-3 top-1/2 -translate-y-1/2" />
             <input
               type="text"
               value={search}
@@ -195,7 +195,7 @@ export const DistrictCaptainsSection: React.FC<DistrictCaptainsSectionProps> = (
             <option value="name" className="bg-[#041B12] text-white">Ism (A–Z)</option>
           </select>
         </div>
-      </div>
+      </Eco3DSurface>
 
       {/* Inline Appoint Captain Drawer */}
       {showAppointForm && (
@@ -281,7 +281,7 @@ export const DistrictCaptainsSection: React.FC<DistrictCaptainsSectionProps> = (
             <button
               type="submit"
               disabled={submitting}
-              className="px-5 py-2.5 min-h-[42px] bg-gradient-to-r from-[#00F5A0] to-[#10B981] text-[#04110B] border-b-[3px] border-emerald-700 rounded-xl font-black cursor-pointer disabled:opacity-50"
+              className="px-5 py-2.5 min-h-[42px] eco-btn-neon eco-pressable rounded-xl font-black cursor-pointer disabled:opacity-50"
             >
               {submitting ? 'Tayinlanmoqda...' : 'Sardorni tasdiqlash'}
             </button>
@@ -291,20 +291,22 @@ export const DistrictCaptainsSection: React.FC<DistrictCaptainsSectionProps> = (
 
       {/* Captains Grid */}
       {filtered.length === 0 ? (
-        <div className="p-10 rounded-2xl eco-glass-card text-center text-xs text-slate-400">
+        <Eco3DSurface tone="card" className="p-10 text-center text-xs text-emerald-100/60">
           Tumanda hozircha maktab sardorlari topilmadi.
-        </div>
+        </Eco3DSurface>
       ) : (
         <div className="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-3 gap-3">
           {filtered.map(cap => (
-            <div
+            <Eco3DSurface
               key={cap.uid}
-              className="p-4 rounded-2xl eco-glass-card flex flex-col justify-between gap-3 text-xs"
+              tone="card"
+              interactiveTilt
+              className="p-4 flex flex-col justify-between gap-3 text-xs"
             >
               <div className="space-y-2">
                 <div className="flex items-start justify-between gap-2">
                   <div className="flex items-center gap-2.5 min-w-0">
-                    <div className="w-9 h-9 rounded-xl bg-emerald-500/15 text-emerald-500 flex items-center justify-center shrink-0">
+                    <div className="w-9 h-9 rounded-xl bg-emerald-500/15 text-[#00F5A0] flex items-center justify-center shrink-0">
                       <ShieldCheck className="w-4 h-4" />
                     </div>
                     <div className="min-w-0">
@@ -314,21 +316,25 @@ export const DistrictCaptainsSection: React.FC<DistrictCaptainsSectionProps> = (
                   </div>
                   <span
                     className={`px-2 py-0.5 rounded-md text-[10px] font-bold shrink-0 ${
-                      cap.telegramLinked ? 'bg-sky-500/15 text-sky-300' : 'bg-white/10 text-emerald-100/60'
+                      cap.telegramLinked ? 'bg-sky-500/15 text-sky-300' : 'bg-[#03150D]/80 text-emerald-100/60 border border-emerald-500/20'
                     }`}
                   >
                     {cap.telegramLinked ? 'Telegram ✓' : 'Bot ulanmagan'}
                   </span>
                 </div>
 
-                <div className="grid grid-cols-2 gap-2 p-2.5 rounded-xl eco-glass-subtle font-mono tabular-nums">
+                <div className="grid grid-cols-2 gap-2 p-2.5 rounded-xl eco-well font-mono tabular-nums">
                   <div>
                     <div className="text-[10px] font-sans text-emerald-100/65">O‘quvchilar</div>
-                    <div className="font-black text-white">{cap.studentsCount}</div>
+                    <div className="font-black text-white">
+                      <AnimatedMetricNumber value={cap.studentsCount} />
+                    </div>
                   </div>
                   <div>
                     <div className="text-[10px] font-sans text-emerald-100/65">EcoCoin</div>
-                    <div className="font-black text-[#00F5A0]">{cap.ecoCoins.toLocaleString()}</div>
+                    <div className="font-black text-[#00F5A0]">
+                      <AnimatedMetricNumber value={cap.ecoCoins} />
+                    </div>
                   </div>
                 </div>
 
@@ -393,7 +399,7 @@ export const DistrictCaptainsSection: React.FC<DistrictCaptainsSectionProps> = (
                   </button>
                 </div>
               )}
-            </div>
+            </Eco3DSurface>
           ))}
         </div>
       )}
@@ -430,7 +436,7 @@ export const DistrictCaptainsSection: React.FC<DistrictCaptainsSectionProps> = (
               <button
                 type="submit"
                 disabled={busyUid === reassignCaptain.uid}
-                className="w-full py-3 min-h-[44px] bg-gradient-to-r from-[#00F5A0] to-[#10B981] text-[#04110B] border-b-[3px] border-emerald-700 rounded-xl font-black cursor-pointer disabled:opacity-50 flex items-center justify-center gap-1.5"
+                className="w-full py-3 min-h-[44px] eco-btn-neon eco-pressable rounded-xl font-black cursor-pointer disabled:opacity-50 flex items-center justify-center gap-1.5"
               >
                 <CheckCircle2 className="w-4 h-4" />
                 <span>{busyUid === reassignCaptain.uid ? 'Saqlanmoqda...' : 'Biriktirishni saqlash'}</span>

@@ -17,6 +17,7 @@ import {
 import { useEco } from '../../context/EcoContext';
 import { UserRole } from '../../types/eco';
 import { UZBEKISTAN_REGIONS, UZBEKISTAN_DISTRICTS } from '../../data/mockData';
+import { Eco3DSurface, EcoMetaLine } from '../common/Eco3DPrimitives';
 
 interface RoleRequestModalProps {
   isOpen: boolean;
@@ -170,10 +171,13 @@ export const RoleRequestModal: React.FC<RoleRequestModalProps> = ({
 
   return (
     <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/80 backdrop-blur-md overflow-y-auto">
-      <div className="w-full max-w-2xl rounded-3xl eco-glass-panel border-[#00F5A0]/30 p-5 sm:p-6 space-y-4 relative my-6 text-white">
+      <Eco3DSurface
+        variant="panel"
+        className="w-full max-w-2xl rounded-3xl border-[#00F5A0]/35 p-5 sm:p-6 space-y-4 relative my-6 text-white shadow-[0_28px_72px_rgba(0,0,0,0.75)]"
+      >
         <button
           onClick={handleClose}
-          className="absolute top-4 right-4 min-w-[44px] min-h-[44px] p-2 rounded-xl text-emerald-100/75 hover:text-white eco-glass-subtle flex items-center justify-center transition-colors cursor-pointer"
+          className="absolute top-4 right-4 min-w-[44px] min-h-[44px] p-2 rounded-xl text-emerald-100/75 hover:text-white eco-well flex items-center justify-center transition-colors cursor-pointer"
           aria-label="Yopish"
         >
           <X className="w-4 h-4" />
@@ -182,14 +186,15 @@ export const RoleRequestModal: React.FC<RoleRequestModalProps> = ({
         {!submitted ? (
           <>
             <div className="flex items-start gap-3.5 pr-12">
-              <div className="w-11 h-11 rounded-2xl bg-amber-500/15 border border-amber-400/35 text-amber-400 flex items-center justify-center shrink-0">
+              <div className="w-11 h-11 rounded-2xl eco-well border-amber-400/35 text-amber-400 flex items-center justify-center shrink-0">
                 <Lock className="w-5 h-5" />
               </div>
               <div className="space-y-1">
-                <span className="text-[10px] font-black uppercase tracking-wider text-amber-300">
-                  Rasmiy Lavozim Arizasi · Ierarxik Tasdiqlash
-                </span>
-                <h3 className="text-lg font-black text-white leading-tight">
+                <EcoMetaLine
+                  items={['Rasmiy Lavozim Arizasi', 'Ierarxik Tasdiqlash']}
+                  className="text-[10px] font-black uppercase tracking-wider text-amber-300"
+                />
+                <h3 className="font-display text-lg font-black text-white leading-tight">
                   {meta.title} Lavozimiga Ariza Topshirish
                 </h3>
                 <p className="text-xs text-emerald-100/75">
@@ -199,7 +204,7 @@ export const RoleRequestModal: React.FC<RoleRequestModalProps> = ({
             </div>
 
             {myApps.length > 0 && (
-              <div className="p-3 rounded-2xl eco-glass-subtle space-y-2">
+              <div className="p-3.5 rounded-2xl eco-well space-y-2">
                 <div className="text-[10px] font-black uppercase tracking-wider text-emerald-100/75 flex items-center gap-1.5">
                   <Clock className="w-3.5 h-3.5 text-[#00F5A0]" /> So‘nggi arizalaringiz holati
                 </div>
@@ -228,7 +233,7 @@ export const RoleRequestModal: React.FC<RoleRequestModalProps> = ({
               </div>
             )}
 
-            <div className="p-3.5 rounded-2xl eco-glass-subtle flex flex-col sm:flex-row sm:items-center gap-3">
+            <div className="p-3.5 rounded-2xl eco-well flex flex-col sm:flex-row sm:items-center gap-3">
               <div className="flex items-center gap-3 flex-1 min-w-0">
                 <div className={`p-2.5 rounded-xl eco-glass-card ${meta.color} shrink-0`}>
                   <RoleIcon className="w-5 h-5" />
@@ -428,7 +433,7 @@ export const RoleRequestModal: React.FC<RoleRequestModalProps> = ({
             </button>
           </div>
         )}
-      </div>
+      </Eco3DSurface>
     </div>
   );
 };

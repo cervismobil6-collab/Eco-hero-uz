@@ -18,7 +18,13 @@ import {
 } from '../../../types/eco';
 import { VoucherVerifierPanel } from '../../shop/VoucherVerifierPanel';
 import { CoordinatorChampionshipPanel } from '../../championship/CoordinatorChampionshipPanel';
-import realisticAvatarImg from '../../../assets/images/profile_avatar_realistic_1795605008121.jpg';
+import { ECO_PHOTOS } from '../../../utils/ecoPhotos';
+import {
+  AnimatedMetricNumber,
+  Eco3DSurface,
+  EcoMetaLine,
+  EcoSectionHeader,
+} from '../../common/Eco3DPrimitives';
 
 interface RegionalChampionshipSectionProps {
   region: string;
@@ -146,38 +152,49 @@ export const RegionalChampionshipSection: React.FC<RegionalChampionshipSectionPr
 
   return (
     <div className="space-y-4">
-      {/* Glassmorphism Championship Header (No background photo) */}
-      <div className="rounded-3xl eco-glass-panel text-white p-4 sm:p-6 flex flex-col lg:flex-row lg:items-center justify-between gap-4">
-        <div className="space-y-1">
-          <div className="inline-flex items-center gap-2 text-xs font-bold text-[#00F5A0]">
-            <Trophy className="w-4 h-4 text-amber-300" />
-            <span>{region} — Viloyat Ekologik Chempionati</span>
+      {/* 3D Championship Header */}
+      <Eco3DSurface tone="vivid" className="text-white p-4 sm:p-6 flex flex-col lg:flex-row lg:items-center justify-between gap-4">
+        <div className="flex items-center gap-3.5 min-w-0">
+          <div className="w-14 h-14 sm:w-16 sm:h-16 rounded-2xl eco-photo-frame shrink-0 overflow-hidden">
+            <img
+              src={ECO_PHOTOS.trophyCrest}
+              alt={`${region} Chempionati`}
+              className="w-full h-full object-cover"
+            />
           </div>
-          <h2 className="text-xl sm:text-2xl font-black tracking-tight text-white">
-            Tumanlar, Maktablar va O‘quvchilar Bellashuvi
-          </h2>
-          <p className="text-xs text-emerald-100/80 max-w-2xl">
-            Oylik va yillik ko‘rsatkichlar bo‘yicha yetakchilarni aniqlang, rasmiy g‘oliblarni taqdirlang va sovrin vaucherlarini boshqaring.
-          </p>
+          <div className="space-y-1 min-w-0">
+            <EcoMetaLine
+              items={[
+                { label: region, accent: true },
+                { label: 'Viloyat Ekologik Chempionati' },
+              ]}
+            />
+            <h2 className="text-lg sm:text-2xl font-black tracking-tight text-white truncate">
+              Tumanlar, Maktablar va O‘quvchilar Bellashuvi
+            </h2>
+            <p className="text-xs text-emerald-100/80 max-w-2xl">
+              Oylik va yillik ko‘rsatkichlar bo‘yicha yetakchilarni aniqlang, rasmiy g‘oliblarni taqdirlang va sovrin vaucherlarini boshqaring.
+            </p>
+          </div>
         </div>
 
-        <div className="flex items-center gap-2 shrink-0">
+        <div className="flex items-center gap-1.5 eco-well p-1 rounded-xl shrink-0 self-start lg:self-center">
           {(['monthly', 'yearly'] as const).map(p => (
             <button
               key={p}
               type="button"
               onClick={() => setPeriodType(p)}
-              className={`px-4 py-2.5 min-h-[44px] rounded-xl text-xs font-black transition-all cursor-pointer ${
+              className={`px-4 py-2 min-h-[44px] rounded-lg text-xs font-black transition-all cursor-pointer ${
                 periodType === p
-                  ? 'eco-btn-neon'
-                  : 'eco-glass-subtle text-emerald-100/80 hover:text-white'
+                  ? 'eco-btn-neon eco-pressable'
+                  : 'text-emerald-100/80 hover:text-white'
               }`}
             >
               {p === 'monthly' ? 'Oylik Natija' : 'Yillik Natija'}
             </button>
           ))}
         </div>
-      </div>
+      </Eco3DSurface>
 
       {/* Sub-Navigation + Search */}
       <div className="flex flex-col md:flex-row md:items-center justify-between gap-3">
@@ -231,13 +248,11 @@ export const RegionalChampionshipSection: React.FC<RegionalChampionshipSectionPr
           {rankedDistricts.length > 0 && (
             <div className="grid grid-cols-1 md:grid-cols-3 gap-3">
               {rankedDistricts.slice(0, 3).map((d, idx) => (
-                <div
+                <Eco3DSurface
                   key={d.district}
-                  className={`p-4 rounded-2xl border space-y-2.5 ${
-                    idx === 0
-                      ? 'eco-glass-panel border-amber-400/40 bg-gradient-to-br from-amber-500/15 to-emerald-500/10'
-                      : 'eco-glass-card'
-                  }`}
+                  tone={idx === 0 ? 'vivid' : 'card'}
+                  interactiveTilt
+                  className={`p-4 space-y-2.5 ${idx === 0 ? '!border-amber-400/45' : ''}`}
                 >
                   <div className="flex items-center justify-between">
                     <span className="text-lg font-black font-mono tabular-nums text-amber-300">#{idx + 1}</span>
@@ -262,28 +277,32 @@ export const RegionalChampionshipSection: React.FC<RegionalChampionshipSectionPr
                       Koordinator: {d.coordinator?.fullName || 'Tayinlanmagan'}
                     </div>
                   </div>
-                  <div className="grid grid-cols-3 gap-2 pt-2 border-t border-emerald-500/15 text-center">
+                  <div className="grid grid-cols-3 gap-2 p-2.5 rounded-xl eco-well text-center">
                     <div>
                       <div className="text-[10px] text-emerald-100/60">Ball</div>
                       <div className="text-xs font-black font-mono tabular-nums text-[#00F5A0]">
-                        {d.champScore.toLocaleString()}
+                        <AnimatedMetricNumber value={d.champScore} />
                       </div>
                     </div>
                     <div>
                       <div className="text-[10px] text-emerald-100/60">Maktab</div>
-                      <div className="text-xs font-black font-mono tabular-nums text-white">{d.schoolsCount}</div>
+                      <div className="text-xs font-black font-mono tabular-nums text-white">
+                        <AnimatedMetricNumber value={d.schoolsCount} />
+                      </div>
                     </div>
                     <div>
                       <div className="text-[10px] text-emerald-100/60">Hal etildi</div>
-                      <div className="text-xs font-black font-mono tabular-nums text-sky-300">{d.resolvedReports}</div>
+                      <div className="text-xs font-black font-mono tabular-nums text-sky-300">
+                        <AnimatedMetricNumber value={d.resolvedReports} />
+                      </div>
                     </div>
                   </div>
-                </div>
+                </Eco3DSurface>
               ))}
             </div>
           )}
 
-          <div className="p-4 rounded-2xl eco-glass-card overflow-x-auto">
+          <Eco3DSurface tone="card" className="p-4 sm:p-5 overflow-x-auto">
             <table className="w-full text-left border-collapse min-w-[600px]">
               <thead className="sticky top-0 bg-[#041B12]/95 backdrop-blur-md text-emerald-100/75 border-b border-emerald-500/20">
                 <tr className="text-[11px] font-bold uppercase">
@@ -331,13 +350,13 @@ export const RegionalChampionshipSection: React.FC<RegionalChampionshipSectionPr
                 ))}
               </tbody>
             </table>
-          </div>
+          </Eco3DSurface>
         </div>
       )}
 
       {/* SCHOOLS LEADERBOARD */}
       {activeTab === 'schools' && (
-        <div className="p-4 rounded-2xl eco-glass-card overflow-x-auto">
+        <Eco3DSurface tone="card" className="p-4 sm:p-5 overflow-x-auto">
           <table className="w-full text-left border-collapse min-w-[640px]">
             <thead className="sticky top-0 bg-[#041B12]/95 backdrop-blur-md text-emerald-100/75 border-b border-emerald-500/20">
               <tr className="text-[11px] font-bold uppercase">
@@ -389,12 +408,12 @@ export const RegionalChampionshipSection: React.FC<RegionalChampionshipSectionPr
               )}
             </tbody>
           </table>
-        </div>
+        </Eco3DSurface>
       )}
 
       {/* STUDENTS LEADERBOARD */}
       {activeTab === 'students' && (
-        <div className="p-4 rounded-2xl eco-glass-card overflow-x-auto">
+        <Eco3DSurface tone="card" className="p-4 sm:p-5 overflow-x-auto">
           <table className="w-full text-left border-collapse min-w-[640px]">
             <thead className="sticky top-0 bg-[#041B12]/95 backdrop-blur-md text-emerald-100/75 border-b border-emerald-500/20">
               <tr className="text-[11px] font-bold uppercase">
@@ -416,7 +435,7 @@ export const RegionalChampionshipSection: React.FC<RegionalChampionshipSectionPr
                         src={
                           st.avatarUrl && !st.avatarUrl.includes('dicebear.com')
                             ? st.avatarUrl
-                            : realisticAvatarImg
+                            : ECO_PHOTOS.defaultAvatar
                         }
                         alt={st.fullName}
                         referrerPolicy="no-referrer"
@@ -464,26 +483,29 @@ export const RegionalChampionshipSection: React.FC<RegionalChampionshipSectionPr
               )}
             </tbody>
           </table>
-        </div>
+        </Eco3DSurface>
       )}
 
       {/* AWARDS & VOUCHER VERIFIER */}
       {activeTab === 'awards' && (
         <div className="grid grid-cols-1 lg:grid-cols-2 gap-4">
-          <div className="p-4 sm:p-5 rounded-2xl eco-glass-card space-y-3">
-            <div className="flex items-center justify-between">
-              <div className="flex items-center gap-2">
-                <Award className="w-5 h-5 text-amber-300" />
-                <h3 className="text-sm font-black text-white">Taqdirlangan G‘oliblar Tarixi</h3>
-              </div>
-              <span className="text-xs font-mono tabular-nums text-emerald-100/70">{regionalAwardHistory.length} ta</span>
-            </div>
+          <Eco3DSurface tone="card" className="p-4 sm:p-5 space-y-3">
+            <EcoSectionHeader
+              eyebrow="Arxiv"
+              title="Taqdirlangan G‘oliblar Tarixi"
+              icon={Award}
+              action={
+                <span className="text-xs font-mono tabular-nums text-emerald-100/70">
+                  {regionalAwardHistory.length} ta
+                </span>
+              }
+            />
 
             <div className="space-y-2.5 max-h-[520px] overflow-y-auto pr-1">
               {regionalAwardHistory.map(aw => (
                 <div
                   key={aw.id}
-                  className="p-3.5 rounded-xl eco-glass-subtle space-y-1.5"
+                  className="p-3.5 rounded-xl eco-well space-y-1.5"
                 >
                   <div className="flex items-center justify-between gap-2">
                     <span className="text-xs font-black text-[#00F5A0]">{aw.periodLabel}</span>
@@ -524,47 +546,46 @@ export const RegionalChampionshipSection: React.FC<RegionalChampionshipSectionPr
                 </div>
               )}
             </div>
-          </div>
+          </Eco3DSurface>
 
-          <div className="p-4 sm:p-5 rounded-2xl eco-glass-card space-y-3">
-            <div className="flex items-center gap-2">
-              <QrCode className="w-5 h-5 text-[#00F5A0]" />
-              <h3 className="text-sm font-black text-white">Sovg‘a Vaucherlarini Tekshirish</h3>
-            </div>
+          <Eco3DSurface tone="card" className="p-4 sm:p-5 space-y-3">
+            <EcoSectionHeader
+              eyebrow="QR Tekshiruv"
+              title="Sovg‘a Vaucherlarini Tekshirish"
+              icon={QrCode}
+            />
             <VoucherVerifierPanel />
-          </div>
+          </Eco3DSurface>
         </div>
       )}
 
       {/* AWARD MODAL */}
       {awardModalTarget && (
         <div className="fixed inset-0 z-50 bg-black/75 backdrop-blur-md flex items-center justify-center p-4">
-          <form
-            onSubmit={handleConfirmAward}
-            className="w-full max-w-md eco-glass-panel rounded-3xl p-5 space-y-4 shadow-2xl"
-          >
-            <div className="flex items-center justify-between">
-              <div className="flex items-center gap-2">
-                <Trophy className="w-5 h-5 text-amber-300" />
-                <h3 className="text-base font-black text-white">G‘olibni Taqdirlash</h3>
+          <Eco3DSurface tone="panel" className="w-full max-w-md p-5 shadow-2xl">
+            <form onSubmit={handleConfirmAward} className="space-y-4">
+              <div className="flex items-center justify-between">
+                <div className="flex items-center gap-2">
+                  <Trophy className="w-5 h-5 text-amber-300" />
+                  <h3 className="text-base font-black text-white">G‘olibni Taqdirlash</h3>
+                </div>
+                <button
+                  type="button"
+                  onClick={() => setAwardModalTarget(null)}
+                  className="min-h-[44px] px-3 rounded-xl text-xs font-bold text-emerald-100/75 hover:text-white cursor-pointer"
+                >
+                  Yopish
+                </button>
               </div>
-              <button
-                type="button"
-                onClick={() => setAwardModalTarget(null)}
-                className="min-h-[44px] px-3 rounded-xl text-xs font-bold text-emerald-100/75 hover:text-white cursor-pointer"
-              >
-                Yopish
-              </button>
-            </div>
 
-            <div className="p-3.5 rounded-2xl eco-glass-subtle space-y-1">
-              <div className="text-xs font-black text-[#00F5A0]">
-                #{awardModalTarget.rank}-o‘rin · {awardModalTarget.targetName}
+              <div className="p-3.5 rounded-2xl eco-well space-y-1">
+                <div className="text-xs font-black text-[#00F5A0]">
+                  #{awardModalTarget.rank}-o‘rin · {awardModalTarget.targetName}
+                </div>
+                <div className="text-[11px] text-emerald-100/70">
+                  {awardModalTarget.district || region} · {periodType === 'monthly' ? 'Oylik Chempionat' : 'Yillik Chempionat'}
+                </div>
               </div>
-              <div className="text-[11px] text-emerald-100/70">
-                {awardModalTarget.district || region} · {periodType === 'monthly' ? 'Oylik Chempionat' : 'Yillik Chempionat'}
-              </div>
-            </div>
 
             <div className="space-y-3">
               <div className="space-y-1">
@@ -602,13 +623,14 @@ export const RegionalChampionshipSection: React.FC<RegionalChampionshipSectionPr
               <button
                 type="submit"
                 disabled={awarding}
-                className="flex-1 py-2.5 min-h-[44px] rounded-xl eco-btn-neon text-xs font-black inline-flex items-center justify-center gap-1.5 cursor-pointer disabled:opacity-50"
+                className="flex-1 py-2.5 min-h-[44px] rounded-xl eco-btn-neon eco-pressable text-xs font-black inline-flex items-center justify-center gap-1.5 cursor-pointer disabled:opacity-50"
               >
                 <CheckCircle2 className="w-4 h-4" />
                 <span>{awarding ? 'Saqlanmoqda...' : 'Tasdiqlash & Promo Kod'}</span>
               </button>
             </div>
           </form>
+          </Eco3DSurface>
         </div>
       )}
     </div>

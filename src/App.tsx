@@ -28,6 +28,7 @@ const EcoRewardsHubPage = lazy(() => import('./pages/EcoRewardsHubPage').then(m 
 const EcoMissionsPage = lazy(() => import('./pages/EcoMissionsPage').then(m => ({ default: m.EcoMissionsPage })));
 const EcoChampionshipPage = lazy(() => import('./pages/EcoChampionshipPage').then(m => ({ default: m.EcoChampionshipPage })));
 const EcoImpactPage = lazy(() => import('./pages/EcoImpactPage').then(m => ({ default: m.EcoImpactPage })));
+const EcoMonitoringPage = lazy(() => import('./pages/EcoMonitoringPage').then(m => ({ default: m.EcoMonitoringPage })));
 const VoucherPublicPage = lazy(() => import('./pages/VoucherPublicPage').then(m => ({ default: m.VoucherPublicPage })));
 
 import { GlobalErrorBoundary } from './components/common/GlobalErrorBoundary';
@@ -50,17 +51,17 @@ function getVoucherCodeFromLocation(): string | null {
   return null;
 }
 
-// Ultra-Smooth Dark Emerald Glass Shimmer Skeleton
+// Ultra-Smooth 3D Dark Emerald Glass Shimmer Skeleton
 const PageSkeletonLoader: React.FC = () => {
   return (
     <div className="max-w-7xl mx-auto px-4 py-8 space-y-6">
-      <div className="h-36 rounded-3xl eco-glass-card p-6 flex items-center justify-between">
+      <div className="h-36 rounded-3xl eco-glass-panel p-6 flex items-center justify-between">
         <div className="space-y-3 w-2/3">
           <div className="h-3.5 w-36 eco-skeleton rounded-full" />
           <div className="h-8 w-64 eco-skeleton rounded-2xl" />
           <div className="h-3 w-48 eco-skeleton rounded-full" />
         </div>
-        <div className="w-12 h-12 rounded-2xl bg-emerald-500/15 border border-emerald-400/25 flex items-center justify-center">
+        <div className="w-12 h-12 rounded-2xl eco-well flex items-center justify-center">
           <Loader2 className="w-6 h-6 text-[#00F5A0] animate-spin" />
         </div>
       </div>
@@ -84,7 +85,7 @@ const PageSkeletonLoader: React.FC = () => {
       </div>
 
       <div className="h-72 rounded-3xl eco-glass-card p-8 flex flex-col items-center justify-center text-center space-y-3">
-        <div className="w-12 h-12 rounded-2xl bg-emerald-500/15 border border-emerald-400/25 flex items-center justify-center text-[#00F5A0]">
+        <div className="w-12 h-12 rounded-2xl eco-well flex items-center justify-center text-[#00F5A0]">
           <Sparkles className="w-6 h-6" />
         </div>
         <div className="h-4 w-44 eco-skeleton rounded-full" />
@@ -297,6 +298,15 @@ const AppContent: React.FC = () => {
         return (
           <Suspense fallback={<PageSkeletonLoader />}>
             <EcoImpactPage />
+          </Suspense>
+        );
+      case 'monitoring':
+      case 'eco_monitoring':
+      case 'eco-monitoring':
+      case 'eco_intelligence':
+        return (
+          <Suspense fallback={<PageSkeletonLoader />}>
+            <EcoMonitoringPage />
           </Suspense>
         );
       case 'profile':

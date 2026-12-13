@@ -16,6 +16,8 @@ import {
 } from 'lucide-react';
 import { useEco } from '../../context/EcoContext';
 import { UZBEKISTAN_REGIONS, UZBEKISTAN_DISTRICTS } from '../../data/mockData';
+import { Eco3DSurface, EcoMetaLine } from '../common/Eco3DPrimitives';
+import { ECO_PHOTOS } from '../../utils/ecoPhotos';
 
 interface OnboardingModalProps {
   isOpen: boolean;
@@ -246,13 +248,15 @@ export const OnboardingModal: React.FC<OnboardingModalProps> = ({
 
   return (
     <div className="fixed inset-0 z-50 flex items-center justify-center p-3 sm:p-4 bg-black/80 backdrop-blur-md overflow-y-auto">
-      <div className="w-full max-w-lg rounded-3xl eco-glass-panel border-[#00F5A0]/30 p-5 sm:p-6 my-6 relative text-white">
-
+      <Eco3DSurface
+        variant="panel"
+        className="w-full max-w-lg rounded-3xl border-[#00F5A0]/35 p-5 sm:p-6 my-6 relative text-white shadow-[0_28px_72px_rgba(0,0,0,0.75)]"
+      >
         {/* Close button (allowed in edit mode or when already onboarded) */}
         {(isEditMode || user.isOnboarded) && (
           <button
             onClick={onClose}
-            className="absolute top-4 right-4 min-w-[44px] min-h-[44px] rounded-xl text-emerald-100/75 hover:text-white eco-glass-subtle flex items-center justify-center transition-colors cursor-pointer"
+            className="absolute top-4 right-4 min-w-[44px] min-h-[44px] rounded-xl text-emerald-100/75 hover:text-white eco-well flex items-center justify-center transition-colors cursor-pointer"
             aria-label="Yopish"
           >
             <X className="w-4 h-4" />
@@ -260,39 +264,48 @@ export const OnboardingModal: React.FC<OnboardingModalProps> = ({
         )}
 
         {/* Header */}
-        <div className="space-y-1.5 pr-10">
-          <div className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-emerald-500/15 border border-[#00F5A0]/30 text-[#00F5A0] text-[11px] font-bold tracking-wide">
-            <Sparkles className="w-3.5 h-3.5" />
-            <span>{isEditMode ? "PROFILNI TAHRIRLASH" : "BIRINCHI KIRISH: RO'YXATDAN O'TISH"}</span>
+        <div className="flex items-start gap-3.5 pr-10">
+          <div className="w-12 h-12 rounded-2xl eco-photo-frame shrink-0 overflow-hidden">
+            <img
+              src={ECO_PHOTOS.earthSprout}
+              alt="EcoHero"
+              className="w-full h-full object-cover"
+            />
           </div>
+          <div className="space-y-1 min-w-0">
+            <div className="inline-flex items-center gap-1.5 text-[10.5px] font-black uppercase tracking-[0.14em] text-[#00F5A0]">
+              <Sparkles className="w-3.5 h-3.5 shrink-0" />
+              <span>{isEditMode ? "PROFILNI TAHRIRLASH" : "BIRINCHI KIRISH · RO'YXATDAN O'TISH"}</span>
+            </div>
 
-          <h2 className="text-xl sm:text-2xl font-black text-white tracking-tight">
-            {isEditMode ? "Shaxsiy Ma'lumotlarni Yangilash" : "ECO HERO Ekotizimiga Xush Kelibsiz!"}
-          </h2>
+            <h2 className="font-display text-xl sm:text-2xl font-black text-white tracking-tight">
+              {isEditMode ? "Shaxsiy Ma'lumotlarni Yangilash" : "ECO HERO Ekotizimiga Xush Kelibsiz!"}
+            </h2>
 
-          <p className="text-xs text-emerald-100/75 leading-relaxed">
-            {isEditMode
-              ? "Maktab, sinf va aloqa ma'lumotlaringizni to'g'irlang."
-              : "Platformadan to'liq foydalanish va sovg'alarga ega bo'lish uchun profilingizni to'ldiring."}
-          </p>
+            <p className="text-xs text-emerald-100/75 leading-relaxed">
+              {isEditMode
+                ? "Maktab, sinf va aloqa ma'lumotlaringizni to'g'irlang."
+                : "Platformadan to'liq foydalanish va sovg'alarga ega bo'lish uchun profilingizni to'ldiring."}
+            </p>
+          </div>
         </div>
 
-        {/* Telegram Detection Pill */}
+        {/* Telegram Detection Well */}
         {telegramDetectedId && (
-          <div className="mt-3 p-2.5 rounded-2xl bg-sky-950/50 border border-sky-400/35 flex items-center justify-between text-xs text-sky-200">
-            <div className="flex items-center gap-2">
-              <span className="w-2 h-2 rounded-full bg-sky-400" />
-              <span className="font-semibold">Telegram orqali aniqlandi:</span>
-              <span className="font-mono">{telegramDetectedUsername || `ID: ${telegramDetectedId}`}</span>
-            </div>
-            <span className="text-[10px] bg-sky-500/20 border border-sky-400/30 px-2 py-0.5 rounded-md font-bold text-sky-300">
-              Tasdiqlangan
-            </span>
+          <div className="mt-3 p-3 rounded-2xl eco-well border-sky-400/30 flex items-center justify-between gap-2 text-xs text-sky-200">
+            <EcoMetaLine
+              items={[
+                'Telegram aniqlandi',
+                telegramDetectedUsername || `ID: ${telegramDetectedId}`,
+                'Tasdiqlangan',
+              ]}
+              className="text-sky-200 font-semibold"
+            />
           </div>
         )}
 
         {/* Privacy Notice Banner */}
-        <div className="mt-4 p-3.5 rounded-2xl eco-glass-subtle text-xs text-emerald-100 space-y-1">
+        <div className="mt-4 p-3.5 rounded-2xl eco-well text-xs text-emerald-100 space-y-1">
           <div className="flex items-center gap-1.5 font-bold text-[#00F5A0] text-xs">
             <ShieldCheck className="w-4 h-4 shrink-0 text-[#00F5A0]" />
             <span>Maxfiylik va Bolalar Xavfsizligi Kafolati</span>
@@ -554,7 +567,7 @@ export const OnboardingModal: React.FC<OnboardingModalProps> = ({
           )}
         </div>
 
-      </div>
+      </Eco3DSurface>
     </div>
   );
 };

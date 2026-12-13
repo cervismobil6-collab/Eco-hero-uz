@@ -21,6 +21,12 @@ import { useEco } from '../../context/EcoContext';
 import { UZBEKISTAN_REGIONS, UZBEKISTAN_DISTRICTS } from '../../data/mockData';
 import { MediaCategory, RewardSettings, RosterCoordinatorEntry, UserRole } from '../../types/eco';
 import { CoordinatorChampionshipPanel } from '../championship/CoordinatorChampionshipPanel';
+import {
+  AnimatedMetricNumber,
+  Eco3DSurface,
+  EcoMetaLine,
+  EcoSectionHeader,
+} from '../common/Eco3DPrimitives';
 
 interface SuperAdminModerationViewProps {
   section: 'applications' | 'media_moderation' | 'problem_workflow' | 'reward_settings' | 'role_management' | 'championship_awards';
@@ -203,46 +209,51 @@ export const SuperAdminModerationView: React.FC<SuperAdminModerationViewProps> =
 
     return (
       <div className="space-y-4">
-        <div className="p-4 sm:p-5 rounded-3xl eco-glass-panel text-white space-y-1.5">
-          <div className="flex items-center gap-2 text-[11px] font-black uppercase tracking-wider text-amber-400">
-            <ShieldCheck className="w-4 h-4" />
-            <span>Super Admin Tasdiqlash Markazi</span>
-          </div>
-          <h3 className="text-base sm:text-lg font-black text-white">
-            Maktab Sardori, Eko-Elchi va Koordinatorlik Arizalari ({pendingApps.length} ta navbatda)
-          </h3>
-          <p className="text-xs text-slate-300">
-            Ariza tasdiqlansa nomzod avtomatik ravishda tanlangan maktabga va lavozimga biriktiriladi hamda Telegram xabar oladi.
-          </p>
-        </div>
+        <Eco3DSurface variant="vivid" className="p-4 sm:p-5 rounded-3xl text-white">
+          <EcoSectionHeader
+            eyebrow="Super Admin Tasdiqlash Markazi"
+            title="Maktab Sardori, Eko-Elchi va Koordinatorlik Arizalari"
+            subtitle="Ariza tasdiqlansa nomzod avtomatik ravishda tanlangan maktabga va lavozimga biriktiriladi hamda Telegram xabar oladi."
+            icon={<ShieldCheck className="w-5 h-5" />}
+            action={
+              <span className="px-3 py-1.5 rounded-xl eco-well text-xs font-black text-amber-300">
+                <AnimatedMetricNumber value={pendingApps.length} suffix=" ta navbatda" />
+              </span>
+            }
+          />
+        </Eco3DSurface>
 
         <div className="space-y-3">
           {pendingApps.length === 0 ? (
-            <div className="p-10 text-center rounded-2xl eco-glass-card text-xs text-emerald-100/70">
+            <Eco3DSurface variant="panel" className="p-10 text-center rounded-3xl text-xs text-emerald-100/70">
               Hozircha ko‘rib chiqilishi kutilayotgan yangi arizalar yo‘q.
-            </div>
+            </Eco3DSurface>
           ) : (
             pendingApps.map(app => (
-              <div
+              <Eco3DSurface
                 key={app.id}
-                className="p-4 sm:p-5 rounded-2xl eco-glass-card space-y-3"
+                variant="card"
+                interactiveTilt
+                className="p-4 sm:p-5 rounded-3xl space-y-3"
               >
                 <div className="flex flex-col lg:flex-row lg:items-start justify-between gap-4">
                   <div className="space-y-1.5">
                     <div className="flex flex-wrap items-center gap-2 text-xs">
                       <span className="text-sm sm:text-base font-black text-white">{app.fullName}</span>
-                      <span className="text-emerald-200/50">·</span>
-                      <span className="font-bold text-[#00F5A0]">{app.requestedRoleName || app.requestedRole}</span>
-                      <span className="text-emerald-200/50">·</span>
-                      <span className="text-amber-400 font-bold">{app.status}</span>
                     </div>
-                    <div className="text-xs text-emerald-100/80">
-                      Maktab: <b className="text-white">#{app.schoolNumber} {app.officialSchoolName}</b> · {app.region}, {app.district}
-                    </div>
+                    <EcoMetaLine
+                      items={[
+                        app.requestedRoleName || app.requestedRole,
+                        app.status,
+                        `#${app.schoolNumber} ${app.officialSchoolName}`,
+                        `${app.region}, ${app.district}`,
+                      ]}
+                      className="text-emerald-200/80"
+                    />
                     <div className="text-xs text-emerald-100/65 font-mono tabular-nums">
                       Telegram ID: {app.telegramId || '—'} · Aloqa: {app.contactInfo}
                     </div>
-                    <div className="text-xs text-emerald-100/80 pt-0.5">
+                    <div className="text-xs text-emerald-100/80 pt-0.5 eco-well px-3 py-2 rounded-xl">
                       Tasdiqlovchi ma’lumot: {app.verificationDetails}
                     </div>
                   </div>
@@ -258,33 +269,33 @@ export const SuperAdminModerationView: React.FC<SuperAdminModerationViewProps> =
                     <div className="flex gap-2">
                       <button
                         onClick={() => reviewApplication(app.id, 'approve', appNotes[app.id])}
-                        className="flex-1 min-h-[44px] py-2 px-3 rounded-xl eco-btn-neon text-xs flex items-center justify-center gap-1 cursor-pointer"
+                        className="flex-1 min-h-[44px] py-2 px-3 rounded-xl eco-btn-neon eco-pressable text-xs flex items-center justify-center gap-1 cursor-pointer"
                       >
                         <CheckCircle2 className="w-3.5 h-3.5" /> Tasdiqlash
                       </button>
                       <button
                         onClick={() => reviewApplication(app.id, 'request_info', appNotes[app.id] || "Qo'shimcha hujjat yuklang")}
-                        className="min-h-[44px] py-2 px-3 rounded-xl bg-amber-500/15 hover:bg-amber-500/25 border border-amber-500/30 text-amber-300 text-xs font-bold flex items-center gap-1 cursor-pointer"
+                        className="min-h-[44px] py-2 px-3 rounded-xl eco-pressable bg-amber-500/15 hover:bg-amber-500/25 border border-amber-500/30 text-amber-300 text-xs font-bold flex items-center gap-1 cursor-pointer"
                       >
                         <MessageSquare className="w-3.5 h-3.5" /> So‘rash
                       </button>
                       <button
                         onClick={() => reviewApplication(app.id, 'reject', appNotes[app.id] || 'Talablarga mos kelmadi')}
-                        className="min-h-[44px] py-2 px-3 rounded-xl bg-rose-500/15 hover:bg-rose-500/25 border border-rose-500/30 text-rose-400 text-xs font-bold flex items-center gap-1 cursor-pointer"
+                        className="min-h-[44px] py-2 px-3 rounded-xl eco-pressable bg-rose-500/15 hover:bg-rose-500/25 border border-rose-500/30 text-rose-400 text-xs font-bold flex items-center gap-1 cursor-pointer"
                       >
                         <XCircle className="w-3.5 h-3.5" /> Rad
                       </button>
                     </div>
                   </div>
                 </div>
-              </div>
+              </Eco3DSurface>
             ))
           )}
         </div>
 
         {/* Legacy Role Requests */}
         {roleRequests.filter(r => r.status === 'pending').length > 0 && (
-          <div className="p-4 sm:p-5 rounded-2xl eco-glass-card space-y-3">
+          <Eco3DSurface variant="panel" className="p-4 sm:p-5 rounded-3xl space-y-3">
             <h4 className="text-sm font-black text-white">Tezkor rol so‘rovlari</h4>
             <div className="divide-y divide-emerald-500/15">
               {roleRequests
@@ -313,12 +324,12 @@ export const SuperAdminModerationView: React.FC<SuperAdminModerationViewProps> =
                     </div>
                   </div>
                 ))}
-            </div>
-          </div>
+              </div>
+          </Eco3DSurface>
         )}
 
         {historyApps.length > 0 && (
-          <div className="p-4 sm:p-5 rounded-2xl eco-glass-card space-y-3">
+          <Eco3DSurface variant="panel" className="p-4 sm:p-5 rounded-3xl space-y-3">
             <h4 className="text-sm font-black text-white">Ko‘rib chiqilgan arizalar tarixi</h4>
             <div className="divide-y divide-emerald-500/15">
               {historyApps.slice(0, 8).map(h => (
@@ -332,7 +343,7 @@ export const SuperAdminModerationView: React.FC<SuperAdminModerationViewProps> =
                 </div>
               ))}
             </div>
-          </div>
+          </Eco3DSurface>
         )}
       </div>
     );
@@ -343,23 +354,32 @@ export const SuperAdminModerationView: React.FC<SuperAdminModerationViewProps> =
 
     return (
       <div className="space-y-4">
-        <div className="p-4 sm:p-5 rounded-3xl eco-glass-panel text-white">
-          <h3 className="text-base sm:text-lg font-black text-white flex items-center gap-2">
-            <Camera className="w-5 h-5 text-[#00F5A0]" />
-            <span>Ekologik Foto va Video Moderatsiyasi ({mediaSubmissions.filter(m => m.status === 'PENDING').length} ta kutilmoqda)</span>
-          </h3>
-          <p className="text-xs text-emerald-100/75 mt-1">
-            Faqat haqiqiy, takrorlanmagan ekologik dalillar tasdiqlanganda tizim sozlamalariga muvofiq EcoCoin avtomatik beriladi.
-          </p>
-        </div>
+        <Eco3DSurface variant="vivid" className="p-4 sm:p-5 rounded-3xl text-white">
+          <EcoSectionHeader
+            eyebrow="Ekologik Dalillar"
+            title="Ekologik Foto va Video Moderatsiyasi"
+            subtitle="Faqat haqiqiy, takrorlanmagan ekologik dalillar tasdiqlanganda tizim sozlamalariga muvofiq EcoCoin avtomatik beriladi."
+            icon={<Camera className="w-5 h-5" />}
+            action={
+              <span className="px-3 py-1.5 rounded-xl eco-well text-xs font-black text-[#00F5A0]">
+                <AnimatedMetricNumber
+                  value={mediaSubmissions.filter(m => m.status === 'PENDING').length}
+                  suffix=" ta kutilmoqda"
+                />
+              </span>
+            }
+          />
+        </Eco3DSurface>
 
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
           {orderedMedia.map(sub => (
-            <div
+            <Eco3DSurface
               key={sub.id}
-              className="rounded-2xl eco-glass-card overflow-hidden flex flex-col"
+              variant="card"
+              interactiveTilt
+              className="rounded-3xl overflow-hidden flex flex-col"
             >
-              <div className="aspect-video bg-black/40 relative">
+              <div className="aspect-video bg-black/40 eco-photo-frame relative">
                 {sub.mediaType === 'video' ? (
                   <video src={sub.mediaUrl} controls className="w-full h-full object-cover" />
                 ) : (
@@ -447,7 +467,7 @@ export const SuperAdminModerationView: React.FC<SuperAdminModerationViewProps> =
                   </div>
                 )}
               </div>
-            </div>
+            </Eco3DSurface>
           ))}
         </div>
       </div>
@@ -457,22 +477,29 @@ export const SuperAdminModerationView: React.FC<SuperAdminModerationViewProps> =
   if (section === 'problem_workflow') {
     return (
       <div className="space-y-4">
-        <div className="p-4 sm:p-5 rounded-3xl eco-glass-panel text-white">
-          <h3 className="text-base sm:text-lg font-black text-white">
-            6-Bosqichli Ekologik Muammolar Nazorati va Yakuniy Tasdiqlash
-          </h3>
-          <p className="text-xs text-emerald-100/75 mt-1">
-            Yangi hisobotlarni tasdiqlab Maktab Sardoriga yo‘naltiring, xavfli holatlarni esa mutasaddilarga eskalatsiya qiling.
-          </p>
-        </div>
+        <Eco3DSurface variant="vivid" className="p-4 sm:p-5 rounded-3xl text-white">
+          <EcoSectionHeader
+            eyebrow="Muammolar Nazorati"
+            title="6-Bosqichli Ekologik Muammolar Nazorati va Yakuniy Tasdiqlash"
+            subtitle="Yangi hisobotlarni tasdiqlab Maktab Sardoriga yo‘naltiring, xavfli holatlarni esa mutasaddilarga eskalatsiya qiling."
+            icon={<AlertTriangle className="w-5 h-5" />}
+            action={
+              <span className="px-3 py-1.5 rounded-xl eco-well text-xs font-black text-[#00F5A0]">
+                <AnimatedMetricNumber value={reports.length} suffix=" ta hisobot" />
+              </span>
+            }
+          />
+        </Eco3DSurface>
 
         <div className="space-y-3">
           {reports.map(rep => (
-            <div
+            <Eco3DSurface
               key={rep.id}
-              className="p-4 sm:p-5 rounded-2xl eco-glass-card flex flex-col lg:flex-row gap-4"
+              variant="card"
+              interactiveTilt
+              className="p-4 sm:p-5 rounded-3xl flex flex-col lg:flex-row gap-4"
             >
-              <div className="w-full lg:w-52 aspect-video rounded-xl overflow-hidden bg-black/40 border border-emerald-500/20 shrink-0">
+              <div className="w-full lg:w-52 aspect-video rounded-xl overflow-hidden eco-photo-frame bg-black/40 shrink-0">
                 {rep.videoUrl && !rep.imageUrl ? (
                   <video src={rep.videoUrl} controls className="w-full h-full object-cover" />
                 ) : (
@@ -529,7 +556,7 @@ export const SuperAdminModerationView: React.FC<SuperAdminModerationViewProps> =
                     <>
                       <button
                         onClick={() => advanceReportWorkflow(rep.id, 'final_verify', { note: reportNotes[rep.id] })}
-                        className="min-h-[44px] px-3 py-1.5 rounded-xl bg-emerald-600 hover:bg-emerald-500 text-white text-xs font-bold cursor-pointer"
+                        className="min-h-[44px] px-3 py-1.5 rounded-xl eco-btn-neon eco-pressable text-xs font-bold cursor-pointer"
                       >
                         Yakuniy hal etildi (Resolved)
                       </button>
@@ -540,7 +567,7 @@ export const SuperAdminModerationView: React.FC<SuperAdminModerationViewProps> =
                             note: reportNotes[rep.id] || 'Davlat organiga oshirildi',
                           })
                         }
-                        className="min-h-[44px] px-3 py-1.5 rounded-xl bg-rose-600 hover:bg-rose-500 text-white text-xs font-bold flex items-center gap-1 cursor-pointer"
+                        className="min-h-[44px] px-3 py-1.5 rounded-xl eco-pressable bg-rose-600 hover:bg-rose-500 text-white text-xs font-bold flex items-center gap-1 cursor-pointer"
                       >
                         <AlertTriangle className="w-3.5 h-3.5" /> Eskalatsiya
                       </button>
@@ -548,7 +575,7 @@ export const SuperAdminModerationView: React.FC<SuperAdminModerationViewProps> =
                   )}
                 </div>
               </div>
-            </div>
+            </Eco3DSurface>
           ))}
         </div>
       </div>
@@ -576,14 +603,13 @@ export const SuperAdminModerationView: React.FC<SuperAdminModerationViewProps> =
 
     return (
       <div className="grid grid-cols-1 lg:grid-cols-12 gap-4">
-        <div className="lg:col-span-7 p-4 sm:p-5 rounded-2xl eco-glass-card space-y-4">
-          <div>
-            <h3 className="text-base sm:text-lg font-black text-white flex items-center gap-2">
-              <Coins className="w-5 h-5 text-amber-400" />
-              <span>Smart EcoCoin Mukofot Mezonlari</span>
-            </h3>
-            <p className="text-xs text-emerald-100/70">Barcha mukofotlar markazlashgan tarzda shu sozlamalardan olinadi.</p>
-          </div>
+        <Eco3DSurface variant="panel" className="lg:col-span-7 p-4 sm:p-5 rounded-3xl space-y-4">
+          <EcoSectionHeader
+            eyebrow="Iqtisodiy Tizim"
+            title="Smart EcoCoin Mukofot Mezonlari"
+            subtitle="Barcha mukofotlar markazlashgan tarzda shu sozlamalardan olinadi."
+            icon={<Coins className="w-5 h-5" />}
+          />
           <form onSubmit={handleSaveRewards} className="grid grid-cols-1 sm:grid-cols-2 gap-3">
             {fields.map(f => (
               <div key={f.key}>
@@ -608,10 +634,10 @@ export const SuperAdminModerationView: React.FC<SuperAdminModerationViewProps> =
               </button>
             </div>
           </form>
-        </div>
+        </Eco3DSurface>
 
         <div className="lg:col-span-5 space-y-4">
-          <div className="p-4 sm:p-5 rounded-2xl eco-glass-card space-y-3">
+          <Eco3DSurface variant="panel" className="p-4 sm:p-5 rounded-3xl space-y-3">
             <h3 className="text-base font-black text-white">Qo‘lda EcoCoin Tuzatish (Audit bilan)</h3>
             <form onSubmit={handleAdjustCoins} className="space-y-3">
               <div>
@@ -652,14 +678,14 @@ export const SuperAdminModerationView: React.FC<SuperAdminModerationViewProps> =
               </div>
               <button
                 type="submit"
-                className="w-full min-h-[44px] py-2.5 rounded-xl eco-btn-neon text-xs cursor-pointer"
+                className="w-full min-h-[44px] py-2.5 rounded-xl eco-btn-neon eco-pressable text-xs cursor-pointer"
               >
                 Balansni yangilash
               </button>
             </form>
-          </div>
+          </Eco3DSurface>
 
-          <div className="p-4 sm:p-5 rounded-2xl eco-glass-card space-y-3">
+          <Eco3DSurface variant="panel" className="p-4 sm:p-5 rounded-3xl space-y-3">
             <h4 className="text-sm font-black text-white flex items-center gap-2">
               <History className="w-4 h-4 text-[#00F5A0]" /> So‘nggi tanga tuzatishlari
             </h4>
@@ -674,7 +700,7 @@ export const SuperAdminModerationView: React.FC<SuperAdminModerationViewProps> =
                   </div>
                 ))}
             </div>
-          </div>
+          </Eco3DSurface>
         </div>
       </div>
     );
@@ -687,19 +713,16 @@ export const SuperAdminModerationView: React.FC<SuperAdminModerationViewProps> =
     <div className="space-y-4">
       {/* Super Admin: Direct Add Regional / District Coordinator */}
       <div className="grid grid-cols-1 lg:grid-cols-12 gap-4">
-        <div className="lg:col-span-5 p-4 sm:p-5 rounded-2xl eco-glass-card space-y-4">
-          <div>
-            <h3 className="text-base sm:text-lg font-black text-white flex items-center gap-2">
-              <UserPlus className="w-5 h-5 text-[#00F5A0]" />
-              <span>Yangi Viloyat / Tuman Koordinatorini Qo‘shish</span>
-            </h3>
-            <p className="text-xs text-emerald-100/70 mt-1">
-              Yangi koordinatorni to‘g‘ridan-to‘g‘ri yarating yoki mavjud foydalanuvchini hudud rahbarligiga tayinlang.
-            </p>
-          </div>
+        <Eco3DSurface variant="panel" className="lg:col-span-5 p-4 sm:p-5 rounded-3xl space-y-4">
+          <EcoSectionHeader
+            eyebrow="Hududiy Boshqaruv"
+            title="Yangi Viloyat / Tuman Koordinatorini Qo‘shish"
+            subtitle="Yangi koordinatorni to‘g‘ridan-to‘g‘ri yarating yoki mavjud foydalanuvchini hudud rahbarligiga tayinlang."
+            icon={<UserPlus className="w-5 h-5" />}
+          />
 
           <form onSubmit={handleCreateCoordinator} className="space-y-3">
-            <div className="grid grid-cols-2 gap-2 p-1 rounded-xl eco-glass-subtle">
+            <div className="grid grid-cols-2 gap-2 p-1 rounded-xl eco-well">
               <button
                 type="button"
                 onClick={() => setCoordRoleType('district_coordinator')}
@@ -835,17 +858,15 @@ export const SuperAdminModerationView: React.FC<SuperAdminModerationViewProps> =
               </span>
             </button>
           </form>
-        </div>
+        </Eco3DSurface>
 
-        <div className="lg:col-span-7 p-4 sm:p-5 rounded-2xl eco-glass-card space-y-4">
+        <Eco3DSurface variant="panel" className="lg:col-span-7 p-4 sm:p-5 rounded-3xl space-y-4">
           <div className="flex items-center justify-between gap-2 flex-wrap">
             <h3 className="text-base font-black text-white flex items-center gap-2">
               <MapPin className="w-4 h-4 text-[#00F5A0]" />
               <span>Faol Viloyat va Tuman Koordinatorlari</span>
             </h3>
-            <span className="text-xs font-mono tabular-nums text-emerald-200/75">
-              {regionalCoordsList.length} viloyat · {districtCoordsList.length} tuman
-            </span>
+            <EcoMetaLine items={[`${regionalCoordsList.length} viloyat`, `${districtCoordsList.length} tuman`]} />
           </div>
 
           <div className="space-y-4 max-h-[380px] overflow-y-auto pr-1">
@@ -860,11 +881,11 @@ export const SuperAdminModerationView: React.FC<SuperAdminModerationViewProps> =
                   {regionalCoordsList.map(c => (
                     <div
                       key={c.uid}
-                      className="p-3 rounded-xl eco-glass-subtle border border-amber-400/25 space-y-1 text-xs"
+                      className="p-3 rounded-2xl eco-well border border-amber-400/25 space-y-1 text-xs"
                     >
                       <div className="flex items-center justify-between gap-2">
                         <span className="font-bold text-white truncate">{c.fullName}</span>
-                        <span className="text-[10px] font-black px-2 py-0.5 rounded bg-amber-400 text-[#03150D] shrink-0">
+                        <span className="text-[10px] font-black text-amber-300 shrink-0">
                           Viloyat
                         </span>
                       </div>
@@ -896,11 +917,11 @@ export const SuperAdminModerationView: React.FC<SuperAdminModerationViewProps> =
                   {districtCoordsList.map(c => (
                     <div
                       key={c.uid}
-                      className="p-3 rounded-xl eco-glass-subtle border border-emerald-500/25 space-y-1 text-xs"
+                      className="p-3 rounded-2xl eco-well border border-emerald-500/25 space-y-1 text-xs"
                     >
                       <div className="flex items-center justify-between gap-2">
                         <span className="font-bold text-white truncate">{c.fullName}</span>
-                        <span className="text-[10px] font-black px-2 py-0.5 rounded bg-[#00F5A0] text-[#03150D] shrink-0">
+                        <span className="text-[10px] font-black text-[#00F5A0] shrink-0">
                           Tuman
                         </span>
                       </div>
@@ -926,16 +947,17 @@ export const SuperAdminModerationView: React.FC<SuperAdminModerationViewProps> =
               )}
             </div>
           </div>
-        </div>
+        </Eco3DSurface>
       </div>
 
       {/* Existing Role Assignment / Revocation for Registered Users */}
       <div className="grid grid-cols-1 lg:grid-cols-12 gap-4">
-        <div className="lg:col-span-5 p-4 sm:p-5 rounded-2xl eco-glass-card space-y-4">
-          <h3 className="text-base sm:text-lg font-black text-white flex items-center gap-2">
-            <Users className="w-5 h-5 text-[#00F5A0]" />
-            <span>Mavjud Foydalanuvchi Lavozimini O‘zgartirish</span>
-          </h3>
+        <Eco3DSurface variant="panel" className="lg:col-span-5 p-4 sm:p-5 rounded-3xl space-y-4">
+          <EcoSectionHeader
+            eyebrow="Rol Tahrirlash"
+            title="Mavjud Foydalanuvchi Lavozimini O‘zgartirish"
+            icon={<Users className="w-5 h-5" />}
+          />
           <form onSubmit={handleRoleManage} className="space-y-3">
             <div>
               <label className="block text-xs font-semibold text-emerald-100/80 mb-1">Foydalanuvchi</label>
@@ -1000,14 +1022,14 @@ export const SuperAdminModerationView: React.FC<SuperAdminModerationViewProps> =
             </div>
             <button
               type="submit"
-              className="w-full min-h-[44px] py-2.5 rounded-xl eco-btn-neon text-xs cursor-pointer"
+              className="w-full min-h-[44px] py-2.5 rounded-xl eco-btn-neon eco-pressable text-xs cursor-pointer"
             >
               {revokeRole ? 'Rolni bekor qilish va saqlash' : 'Rolni yangilash va saqlash'}
             </button>
           </form>
-        </div>
+        </Eco3DSurface>
 
-        <div className="lg:col-span-7 p-4 sm:p-5 rounded-2xl eco-glass-card space-y-4">
+        <Eco3DSurface variant="panel" className="lg:col-span-7 p-4 sm:p-5 rounded-3xl space-y-4">
           <h3 className="text-base font-black text-white">Foydalanuvchilar va tasdiqlangan rollar</h3>
           <div className="overflow-x-auto">
             <table className="w-full text-left text-xs">
@@ -1033,7 +1055,7 @@ export const SuperAdminModerationView: React.FC<SuperAdminModerationViewProps> =
               </tbody>
             </table>
           </div>
-        </div>
+        </Eco3DSurface>
       </div>
     </div>
   );

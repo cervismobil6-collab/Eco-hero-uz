@@ -15,6 +15,7 @@ import { EcoMission, MissionSubmission } from '../../../types/eco';
 import { resolveMediaUrl } from '../../../utils/api';
 import { resolveEcoSubcategoryLabel } from '../../../utils/missionMedia';
 import { useEco } from '../../../context/EcoContext';
+import { AnimatedMetricNumber, Eco3DSurface } from '../../common/Eco3DPrimitives';
 
 interface DistrictMissionReviewsSectionProps {
   district: string;
@@ -93,34 +94,34 @@ export const DistrictMissionReviewsSection: React.FC<DistrictMissionReviewsSecti
     <div className="space-y-4">
       {/* Compact Stats Row */}
       <div className="grid grid-cols-2 sm:grid-cols-4 gap-2.5">
-        <div className="p-3.5 rounded-2xl eco-glass-card !border-amber-500/35 space-y-1">
-          <div className="text-[11px] font-bold text-amber-400">Tekshiruvda</div>
+        <div className="p-3.5 rounded-2xl eco-well border border-amber-400/35 space-y-1">
+          <div className="text-[11px] font-bold text-amber-300">Tekshiruvda</div>
           <div className="text-xl font-black font-mono tabular-nums text-white">
-            {counts.pending}
+            <AnimatedMetricNumber value={counts.pending} />
           </div>
         </div>
-        <div className="p-3.5 rounded-2xl eco-glass-card !border-emerald-500/35 space-y-1">
+        <div className="p-3.5 rounded-2xl eco-well border border-emerald-500/35 space-y-1">
           <div className="text-[11px] font-bold text-[#00F5A0]">Tasdiqlangan</div>
           <div className="text-xl font-black font-mono tabular-nums text-white">
-            {counts.approved}
+            <AnimatedMetricNumber value={counts.approved} />
           </div>
         </div>
-        <div className="p-3.5 rounded-2xl eco-glass-card !border-rose-500/35 space-y-1">
-          <div className="text-[11px] font-bold text-rose-400">Rad etilgan</div>
+        <div className="p-3.5 rounded-2xl eco-well border border-rose-500/35 space-y-1">
+          <div className="text-[11px] font-bold text-rose-300">Rad etilgan</div>
           <div className="text-xl font-black font-mono tabular-nums text-white">
-            {counts.rejected}
+            <AnimatedMetricNumber value={counts.rejected} />
           </div>
         </div>
-        <div className="p-3.5 rounded-2xl eco-glass-card space-y-1">
-          <div className="text-[11px] font-bold text-emerald-200/75">Jami dalillar</div>
+        <div className="p-3.5 rounded-2xl eco-well space-y-1">
+          <div className="text-[11px] font-bold text-emerald-100/75">Jami dalillar</div>
           <div className="text-xl font-black font-mono tabular-nums text-white">
-            {counts.total}
+            <AnimatedMetricNumber value={counts.total} />
           </div>
         </div>
       </div>
 
       {/* Filters + Search */}
-      <div className="flex flex-col sm:flex-row items-stretch sm:items-center justify-between gap-2.5 p-3 rounded-2xl eco-glass-card">
+      <Eco3DSurface tone="panel" className="flex flex-col sm:flex-row items-stretch sm:items-center justify-between gap-2.5 p-3">
         <div className="flex flex-wrap items-center gap-1.5">
           {(
             [
@@ -155,11 +156,11 @@ export const DistrictMissionReviewsSection: React.FC<DistrictMissionReviewsSecti
             className="w-full min-h-[44px] pl-9 pr-3 py-1.5 rounded-xl eco-glass-input text-xs outline-none"
           />
         </div>
-      </div>
+      </Eco3DSurface>
 
       {/* Submissions List */}
       {filtered.length === 0 ? (
-        <div className="p-10 rounded-3xl eco-glass-card text-center space-y-2">
+        <Eco3DSurface tone="card" className="p-10 text-center space-y-2">
           <Target className="w-10 h-10 text-[#00F5A0] mx-auto" />
           <div className="text-sm font-black text-white">
             {district} tumani bo‘yicha missiya dalillari topilmadi
@@ -167,7 +168,7 @@ export const DistrictMissionReviewsSection: React.FC<DistrictMissionReviewsSecti
           <p className="text-xs text-emerald-100/65">
             O‘quvchilar ekologik missiyalarga rasm yoki video yuborganda bu yerda ko‘rinadi.
           </p>
-        </div>
+        </Eco3DSurface>
       ) : (
         <div className="space-y-3">
           {filtered.map(sub => {
@@ -178,9 +179,10 @@ export const DistrictMissionReviewsSection: React.FC<DistrictMissionReviewsSecti
             const isBusy = busyId === sub.id;
 
             return (
-              <div
+              <Eco3DSurface
                 key={sub.id}
-                className="p-4 sm:p-5 rounded-3xl eco-glass-card flex flex-col lg:flex-row gap-4 justify-between"
+                tone="card"
+                className="p-4 sm:p-5 flex flex-col lg:flex-row gap-4 justify-between"
               >
                 <div className="flex flex-col sm:flex-row gap-4 flex-1 min-w-0">
                   {sub.mediaUrl ? (
@@ -266,7 +268,7 @@ export const DistrictMissionReviewsSection: React.FC<DistrictMissionReviewsSecti
                     </div>
 
                     {sub.proofText && (
-                      <p className="text-xs text-emerald-100/85 eco-glass-subtle p-3 rounded-xl leading-relaxed">
+                      <p className="text-xs text-emerald-100/85 eco-well p-3 rounded-xl leading-relaxed">
                         {sub.proofText}
                       </p>
                     )}
@@ -327,7 +329,7 @@ export const DistrictMissionReviewsSection: React.FC<DistrictMissionReviewsSecti
                     </div>
                   </div>
                 )}
-              </div>
+              </Eco3DSurface>
             );
           })}
         </div>
@@ -348,7 +350,7 @@ export const DistrictMissionReviewsSection: React.FC<DistrictMissionReviewsSecti
               <button
                 type="button"
                 onClick={() => setPreviewUrl(null)}
-                className="min-w-[44px] min-h-[44px] flex items-center justify-center rounded-xl bg-white/10 text-emerald-100 cursor-pointer"
+                className="min-w-[44px] min-h-[44px] flex items-center justify-center rounded-xl eco-glass-subtle text-emerald-100 hover:text-white cursor-pointer"
               >
                 <XCircle className="w-4 h-4" />
               </button>

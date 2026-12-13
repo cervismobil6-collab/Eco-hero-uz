@@ -37,7 +37,8 @@ import { NATIONAL_THEME_PRESETS } from '../../config/themes';
 import { SiteThemeId } from '../../types/eco';
 import { UZBEKISTAN_DISTRICTS, UZBEKISTAN_REGIONS } from '../../data/mockData';
 import { openAdTargetUrl, parseApiJson, resolveMediaUrl } from '../../utils/api';
-import realisticAvatarImg from '../../assets/images/profile_avatar_realistic_1795605008121.jpg';
+import { ECO_PHOTOS } from '../../utils/ecoPhotos';
+import { Eco3DSurface, EcoMetaLine } from '../common/Eco3DPrimitives';
 
 type PanelTab = 'personal' | 'security' | 'preferences';
 
@@ -170,7 +171,7 @@ export const CabinetProfileSettingsPanel: React.FC = () => {
 
   const avatarCandidate = resolveMediaUrl(user.profileImage || user.avatarUrl || '');
   const defaultAvatarFallback =
-    resolveMediaUrl(resolveSiteImage('defaultAvatarUrl', realisticAvatarImg)) || realisticAvatarImg;
+    resolveMediaUrl(resolveSiteImage('defaultAvatarUrl', ECO_PHOTOS.defaultAvatar)) || ECO_PHOTOS.defaultAvatar;
   const isGoogleLinked =
     Boolean(user.linkedProviders?.includes('google')) ||
     linkedAccounts.some((a) => a.provider === 'google') ||
@@ -447,15 +448,17 @@ export const CabinetProfileSettingsPanel: React.FC = () => {
             {activeTab === 'personal' && (
               <form onSubmit={handleSavePersonal} className="space-y-4">
                 {/* Avatar Upload */}
-                <div className="flex items-center gap-4 p-3.5 rounded-2xl eco-glass-subtle">
+                <div className="flex items-center gap-4 p-3.5 rounded-2xl eco-well">
                   <div className="relative shrink-0">
-                    <img
-                      src={!avatarFailed && avatarCandidate ? avatarCandidate : defaultAvatarFallback}
-                      alt={user.fullName}
-                      onError={() => setAvatarFailed(true)}
-                      referrerPolicy="no-referrer"
-                      className="w-16 h-16 rounded-2xl object-cover border-2 border-emerald-400/50"
-                    />
+                    <div className="w-16 h-16 rounded-2xl eco-photo-frame overflow-hidden">
+                      <img
+                        src={!avatarFailed && avatarCandidate ? avatarCandidate : defaultAvatarFallback}
+                        alt={user.fullName}
+                        onError={() => setAvatarFailed(true)}
+                        referrerPolicy="no-referrer"
+                        className="w-full h-full object-cover"
+                      />
+                    </div>
                     <button
                       type="button"
                       disabled={uploadingAvatar}
@@ -927,15 +930,19 @@ export const CabinetProfileSettingsPanel: React.FC = () => {
                                 <div className="text-xs font-extrabold text-white flex items-center gap-1.5 truncate">
                                   <span className="truncate">{sess.deviceName}</span>
                                   {sess.isCurrent && (
-                                    <span className="px-1.5 py-0.5 rounded bg-emerald-400/15 text-[#00F5A0] text-[9px] font-black">
-                                      JORIY
+                                    <span className="text-[#00F5A0] text-[10px] font-black">
+                                      · JORIY
                                     </span>
                                   )}
                                 </div>
-                                <div className="text-[10px] text-emerald-100/65 truncate">
-                                  {sess.platform.toUpperCase()} · {sess.loginMethod}
-                                  {sess.ipMasked ? ` · ${sess.ipMasked}` : ''}
-                                </div>
+                                <EcoMetaLine
+                                  items={[
+                                    sess.platform.toUpperCase(),
+                                    sess.loginMethod,
+                                    sess.ipMasked || null,
+                                  ]}
+                                  className="text-[10px]"
+                                />
                               </div>
                             </div>
                             {!sess.isCurrent && (

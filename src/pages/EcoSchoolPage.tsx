@@ -15,6 +15,8 @@ import { motion, AnimatePresence } from 'framer-motion';
 import { useEco } from '../context/EcoContext';
 import { UZBEKISTAN_REGIONS, UZBEKISTAN_DISTRICTS } from '../data/mockData';
 import { resolveMediaUrl } from '../utils/api';
+import { AnimatedMetricNumber, Eco3DSurface, EcoMetaLine, EcoSectionHeader } from '../components/common/Eco3DPrimitives';
+import { ECO_PHOTOS } from '../utils/ecoPhotos';
 
 export const EcoSchoolPage: React.FC = () => {
   const {
@@ -107,19 +109,23 @@ export const EcoSchoolPage: React.FC = () => {
   return (
     <div className="pb-24 text-white">
       <div className="max-w-7xl mx-auto px-3 sm:px-4 py-4 sm:py-6 space-y-5">
-        {/* Compact Duolingo Header */}
-        <div className="relative overflow-hidden rounded-3xl eco-glass-vivid p-4 sm:p-6 text-white">
+        {/* 3D School Network Hero */}
+        <Eco3DSurface variant="vivid" className="relative overflow-hidden rounded-3xl p-4 sm:p-6 text-white">
           <div className="flex flex-col lg:flex-row lg:items-center justify-between gap-4">
             <div className="flex items-center gap-3.5 min-w-0">
-              <div className="w-14 h-14 sm:w-16 sm:h-16 rounded-2xl eco-glass-subtle border-emerald-400/35 text-[#00F5A0] flex items-center justify-center shrink-0">
-                <SchoolIcon className="w-7 h-7 sm:w-8 sm:h-8" />
+              <div className="w-16 h-16 sm:w-20 sm:h-20 rounded-2xl eco-photo-frame shrink-0">
+                <img
+                  src={ECO_PHOTOS.tashkentSchool}
+                  alt="Eco Schools"
+                  className="w-full h-full object-cover"
+                />
               </div>
-              <div className="min-w-0">
-                <span className="inline-flex items-center gap-1.5 text-[11px] font-bold text-[#00F5A0] uppercase tracking-wider">
-                  <SchoolIcon className="w-3.5 h-3.5" /> Maktablar Tarmog&apos;i
-                </span>
-                <h1 className="text-2xl sm:text-3xl font-black tracking-tight leading-tight text-white">Eko-Maktablar</h1>
-                <p className="text-xs text-emerald-100/80 mt-0.5 max-w-2xl">
+              <div className="min-w-0 space-y-1">
+                <EcoMetaLine items={["Maktablar Tarmog'i", `${schools.length} ta maktab`, 'Real-time reyting']} className="text-[#00F5A0]" />
+                <h1 className="font-display text-2xl sm:text-3xl font-black tracking-tight leading-tight text-white">
+                  Eko-<span className="text-[#00F5A0]">Maktablar</span>
+                </h1>
+                <p className="text-xs text-emerald-100/80 max-w-2xl">
                   O&apos;zbekiston maktablari ECO HERO tarmog&apos;ida bellashadi. Maktabingiz reytingini ko&apos;taring!
                 </p>
               </div>
@@ -142,7 +148,7 @@ export const EcoSchoolPage: React.FC = () => {
               )}
             </div>
           </div>
-        </div>
+        </Eco3DSurface>
 
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-5 items-start">
           {/* Left: Directory Sidebar */}
@@ -201,26 +207,20 @@ export const EcoSchoolPage: React.FC = () => {
                   className="eco-glass-card rounded-3xl overflow-hidden"
                 >
                   <div className="p-4 sm:p-6 border-b border-emerald-500/20 bg-gradient-to-br from-emerald-950/60 to-transparent flex items-center gap-4">
-                    {selectedSchool.logoUrl ? (
+                    <div className="w-16 h-16 sm:w-20 sm:h-20 rounded-2xl eco-photo-frame shrink-0">
                       <img
-                        src={resolveMediaUrl(selectedSchool.logoUrl)}
+                        src={selectedSchool.logoUrl ? resolveMediaUrl(selectedSchool.logoUrl) : ECO_PHOTOS.schoolCourtyard}
                         referrerPolicy="no-referrer"
                         onError={(e) => {
-                          e.currentTarget.style.display = 'none';
+                          e.currentTarget.src = ECO_PHOTOS.schoolCourtyard;
                         }}
-                        className="w-14 h-14 sm:w-16 sm:h-16 rounded-2xl object-cover border border-emerald-400/35 shrink-0"
+                        className="w-full h-full object-cover"
                         alt={selectedSchool.name}
                       />
-                    ) : (
-                      <div className="w-14 h-14 sm:w-16 sm:h-16 rounded-2xl eco-glass-subtle border-emerald-400/35 text-[#00F5A0] flex items-center justify-center shrink-0">
-                        <SchoolIcon className="w-7 h-7" />
-                      </div>
-                    )}
+                    </div>
                     <div className="space-y-1.5 min-w-0">
-                      <span className="inline-block px-2.5 py-0.5 bg-emerald-500/15 border border-emerald-400/30 text-[#00F5A0] rounded-lg text-[10px] font-bold">
-                        {selectedSchool.region} · {selectedSchool.district}
-                      </span>
-                      <h2 className="text-xl sm:text-3xl font-black text-white tracking-tight leading-tight truncate">
+                      <EcoMetaLine items={[selectedSchool.region, selectedSchool.district, `#${selectedSchool.ratingRank} O‘rin`]} className="text-[#00F5A0]" />
+                      <h2 className="font-display text-xl sm:text-3xl font-black text-white tracking-tight leading-tight truncate">
                         {selectedSchool.name}
                       </h2>
                     </div>
@@ -239,18 +239,18 @@ export const EcoSchoolPage: React.FC = () => {
                         },
                         { label: 'Tozalashlar', val: selectedSchool.cleanupsCompleted || 0, icon: Target, color: 'text-[#00F5A0]' },
                       ].map(m => (
-                        <div key={m.label} className="p-3 rounded-2xl eco-glass-subtle space-y-1">
+                        <div key={m.label} className="p-3.5 rounded-2xl eco-well space-y-1">
                           <div className="text-[10px] font-bold text-emerald-100/70 flex items-center gap-1.5">
                             <m.icon className={`w-3.5 h-3.5 ${m.color}`} /> {m.label}
                           </div>
-                          <div className="text-xl font-black text-white font-mono tabular-nums tracking-tight">
-                            {m.val.toLocaleString()}
+                          <div className="text-xl font-black text-white tracking-tight">
+                            <AnimatedMetricNumber value={m.val} />
                           </div>
                         </div>
                       ))}
                     </div>
 
-                    <div className="p-4 eco-glass-subtle rounded-2xl flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4">
+                    <div className="p-4 eco-well rounded-2xl flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4">
                       <div className="flex items-center gap-3.5">
                         <div className="w-12 h-12 rounded-2xl bg-emerald-500/15 border border-emerald-500/30 text-[#00F5A0] flex items-center justify-center shrink-0">
                           <Award className="w-6 h-6" />

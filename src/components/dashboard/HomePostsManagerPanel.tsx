@@ -23,6 +23,13 @@ import {
   resolveNewsTelegramPostUrl,
   validateEcoHerouzPostInput,
 } from '../../utils/telegramNews';
+import { ECO_PHOTOS } from '../../utils/ecoPhotos';
+import {
+  AnimatedMetricNumber,
+  Eco3DSurface,
+  EcoMetaLine,
+  EcoSectionHeader,
+} from '../common/Eco3DPrimitives';
 
 const CATEGORY_LABELS: Record<HomePostCategory, string> = {
   bot_news: 'Bot yangiligi',
@@ -52,7 +59,7 @@ export const HomePostsManagerPanel: React.FC = () => {
   const [ctaText, setCtaText] = useState('');
   const [ctaUrl, setCtaUrl] = useState('');
   const [telegramPostInput, setTelegramPostInput] = useState('');
-  const [imageUrl, setImageUrl] = useState('/assets/schools/eco_courtyard.jpg');
+  const [imageUrl, setImageUrl] = useState<string>(ECO_PHOTOS.schoolCourtyard);
   const [videoUrl, setVideoUrl] = useState('');
   const [isPinned, setIsPinned] = useState(false);
   const [isSaving, setIsSaving] = useState(false);
@@ -165,7 +172,7 @@ export const HomePostsManagerPanel: React.FC = () => {
       title: title.trim(),
       content: content.trim(),
       category,
-      imageUrl: imageUrl.trim() || '/assets/schools/eco_courtyard.jpg',
+      imageUrl: imageUrl.trim() || ECO_PHOTOS.schoolCourtyard,
       videoUrl: videoUrl.trim() || undefined,
       ctaText: ctaText.trim() || undefined,
       ctaUrl: ctaUrl.trim() || undefined,
@@ -229,25 +236,22 @@ export const HomePostsManagerPanel: React.FC = () => {
   };
 
   return (
-    <div className="p-4 sm:p-5 rounded-2xl eco-glass-card space-y-4">
-      <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2.5">
-        <div>
-          <h3 className="text-base font-black text-white flex items-center gap-2">
-            <Megaphone className="w-4 h-4 text-[#00F5A0]" />
-            <span>Asosiy Sahifa Postlari Boshqaruvi</span>
-          </h3>
-          <p className="text-xs text-emerald-100/75">
-            Botdagi yangiliklar, sayt havolalari, Telegram kanal reklamalari va maktab e’lonlarini bosh sahifaga joylashtiring va tahrirlang.
-          </p>
-        </div>
-        <span className="text-xs font-mono tabular-nums text-[#00F5A0] font-bold shrink-0">
-          {managedPosts.length} ta post
-        </span>
-      </div>
+    <Eco3DSurface variant="panel" className="p-4 sm:p-5 rounded-3xl space-y-4">
+      <EcoSectionHeader
+        eyebrow="Nashriyot va Yangiliklar"
+        title="Asosiy Sahifa Postlari Boshqaruvi"
+        subtitle="Botdagi yangiliklar, sayt havolalari, Telegram kanal reklamalari va maktab e’lonlarini bosh sahifaga joylashtiring."
+        icon={<Megaphone className="w-5 h-5" />}
+        action={
+          <span className="px-3 py-1.5 rounded-xl eco-well text-xs font-black text-[#00F5A0]">
+            <AnimatedMetricNumber value={managedPosts.length} suffix=" ta post" />
+          </span>
+        }
+      />
 
       <div className="grid grid-cols-1 lg:grid-cols-12 gap-4">
         {/* Create Post Form */}
-        <form onSubmit={handleSubmit} className="lg:col-span-5 space-y-3 p-4 rounded-xl eco-glass-subtle">
+        <form onSubmit={handleSubmit} className="lg:col-span-5 space-y-3 p-4 rounded-2xl eco-well">
           <div className="text-xs font-bold uppercase tracking-wider text-emerald-300 flex items-center gap-1.5">
             <Plus className="w-3.5 h-3.5 text-[#00F5A0]" />
             <span>Yangi post qo‘shish</span>
@@ -292,7 +296,7 @@ export const HomePostsManagerPanel: React.FC = () => {
             />
           </div>
 
-          <div className="space-y-1.5 p-3 rounded-xl eco-glass-subtle border border-emerald-500/20">
+          <div className="space-y-1.5 p-3 rounded-xl eco-well border border-emerald-500/20">
             <label className="flex items-center justify-between gap-2 text-[11px] font-semibold text-emerald-300">
               <span className="flex items-center gap-1.5">
                 <Send className="w-3.5 h-3.5 text-[#00F5A0]" />
@@ -352,7 +356,7 @@ export const HomePostsManagerPanel: React.FC = () => {
                 type="text"
                 value={imageUrl}
                 onChange={e => setImageUrl(e.target.value)}
-                placeholder="/assets/schools/eco_courtyard.jpg"
+                placeholder="https://... yoki rasm yuklang"
                 className="flex-1 min-w-0 min-h-[42px] px-3 py-2 rounded-xl eco-glass-input text-xs font-mono outline-none"
               />
               <label className="min-h-[42px] px-3 py-2 rounded-xl eco-glass-subtle hover:border-[#00F5A0]/45 text-white text-xs font-semibold flex items-center gap-1.5 cursor-pointer shrink-0">
@@ -406,21 +410,21 @@ export const HomePostsManagerPanel: React.FC = () => {
           <button
             type="submit"
             disabled={isSaving}
-            className="w-full min-h-[44px] py-2.5 rounded-xl eco-btn-neon disabled:opacity-50 text-xs active:translate-y-[1px] cursor-pointer transition-all"
+            className="w-full min-h-[44px] py-2.5 rounded-xl eco-btn-neon eco-pressable disabled:opacity-50 text-xs cursor-pointer transition-all"
           >
             {isSaving ? 'Joylashtirilmoqda...' : 'Asosiy sahifaga chiqarish'}
           </button>
         </form>
 
         {/* Managed Posts List */}
-        <div className="lg:col-span-7 divide-y divide-emerald-500/15 max-h-[520px] overflow-y-auto pr-1">
+        <div className="lg:col-span-7 space-y-2.5 max-h-[540px] overflow-y-auto pr-1">
           {managedPosts.length === 0 ? (
-            <div className="py-12 text-center text-xs text-emerald-100/65">
+            <div className="py-12 text-center text-xs text-emerald-100/65 eco-well rounded-2xl border border-dashed border-emerald-500/25">
               Hozircha siz boshqarayotgan postlar yo‘q. Chap tarafdan yangi post qo‘shing.
             </div>
           ) : (
             managedPosts.map(post => (
-              <div key={post.id} className="py-3.5 first:pt-0 space-y-2.5">
+              <div key={post.id} className="p-3.5 rounded-2xl eco-well space-y-2.5">
                 {editingId === post.id ? (
                   <div className="p-3 rounded-xl eco-glass-subtle space-y-2.5">
                     <input
@@ -552,7 +556,7 @@ export const HomePostsManagerPanel: React.FC = () => {
                       <h4 className="text-sm font-bold text-white leading-snug">{post.title}</h4>
                       <p className="text-xs text-emerald-100/70 line-clamp-2">{post.content}</p>
                       <div className="flex flex-wrap items-center gap-3 text-[11px] text-emerald-100/60 pt-0.5">
-                        <span>{post.authorName}{post.schoolName ? ` · ${post.schoolName}` : ''}</span>
+                        <EcoMetaLine items={[post.authorName, post.schoolName]} />
                         {(() => {
                           const tgUrl = resolveNewsTelegramPostUrl(post);
                           const displayUrl =
@@ -630,6 +634,6 @@ export const HomePostsManagerPanel: React.FC = () => {
           )}
         </div>
       </div>
-    </div>
+    </Eco3DSurface>
   );
 };

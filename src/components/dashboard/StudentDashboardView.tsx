@@ -28,10 +28,13 @@ import { EcoTelegramChatPanel } from '../chat/EcoTelegramChatPanel';
 import { calculateLevelProgress } from '../../utils/level';
 import { resolveMediaUrl } from '../../utils/api';
 import { DailyMission } from '../../types/eco';
-import realisticAvatarImg from '../../assets/images/profile_avatar_realistic_1795605008121.jpg';
-import leafEmblemImg from '../../assets/images/profile_leaf_emblem_1795605008107.jpg';
-import ecoCoinBadgeImg from '../../assets/images/eco_coin_3d_badge_1796305334814.jpg';
-import ecoMedalPodiumImg from '../../assets/images/eco_medal_podium_3d_1796305334451.jpg';
+import {
+  AnimatedMetricNumber,
+  Eco3DSurface,
+  EcoMetaLine,
+  EcoSectionHeader,
+} from '../common/Eco3DPrimitives';
+import { ECO_PHOTOS } from '../../utils/ecoPhotos';
 
 export const StudentDashboardView: React.FC<{ hideHeroCard?: boolean }> = ({ hideHeroCard = false }) => {
   const {
@@ -366,7 +369,7 @@ export const StudentDashboardView: React.FC<{ hideHeroCard?: boolean }> = ({ hid
     <div className="max-w-3xl mx-auto space-y-4 pb-8">
       {/* Unregistered Reminder Banner */}
       {!isFullyOnboarded && (
-        <div className="p-3.5 rounded-2xl bg-amber-500/10 border border-amber-400/35 flex flex-wrap items-center justify-between gap-3">
+        <Eco3DSurface variant="subtle" className="p-3.5 rounded-2xl border-amber-400/35 flex flex-wrap items-center justify-between gap-3">
           <div className="flex items-center gap-2.5 text-xs text-amber-200 font-semibold">
             <ShieldAlert className="w-4 h-4 text-amber-400 shrink-0" />
             <span>
@@ -376,16 +379,16 @@ export const StudentDashboardView: React.FC<{ hideHeroCard?: boolean }> = ({ hid
           <button
             type="button"
             onClick={() => openOnboardingModal()}
-            className="px-3.5 py-1.5 rounded-xl bg-emerald-500 hover:bg-emerald-400 text-slate-950 text-xs font-extrabold cursor-pointer transition-colors"
+            className="px-3.5 py-2 rounded-xl eco-btn-neon text-xs cursor-pointer"
           >
             Ro‘yxatdan o‘tish
           </button>
-        </div>
+        </Eco3DSurface>
       )}
 
       {/* 1. HERO PROFILE CARD */}
       {!hideHeroCard && (
-      <div className="relative rounded-[26px] eco-glass-vivid overflow-hidden p-5">
+      <Eco3DSurface variant="vivid" className="p-5">
         <div
           aria-hidden="true"
           className="pointer-events-none absolute -top-10 -right-10 w-44 h-44 rounded-full bg-[#00F5A0]/18 blur-3xl"
@@ -394,9 +397,9 @@ export const StudentDashboardView: React.FC<{ hideHeroCard?: boolean }> = ({ hid
           {/* Circular Glowing Avatar + Camera Button */}
           <div className="relative shrink-0">
             <div className="w-20 h-20 sm:w-24 sm:h-24 rounded-full p-[3px] bg-gradient-to-br from-emerald-300 via-emerald-500 to-teal-400 shadow-[0_0_24px_rgba(16,185,129,0.5)]">
-              <div className="w-full h-full rounded-full overflow-hidden bg-[#041B12]">
+              <div className="w-full h-full rounded-full overflow-hidden bg-[#041B12] eco-photo-frame">
                 <img
-                  src={!avatarFailed && avatarCandidate ? avatarCandidate : resolveMediaUrl(resolveSiteImage('defaultAvatarUrl', realisticAvatarImg))}
+                  src={!avatarFailed && avatarCandidate ? avatarCandidate : resolveMediaUrl(resolveSiteImage('defaultAvatarUrl', ECO_PHOTOS.defaultAvatar))}
                   alt={user.fullName}
                   referrerPolicy="no-referrer"
                   onError={(e) => {
@@ -404,7 +407,7 @@ export const StudentDashboardView: React.FC<{ hideHeroCard?: boolean }> = ({ hid
                       setAvatarFailed(true);
                     } else if (!e.currentTarget.dataset.fallbackUsed) {
                       e.currentTarget.dataset.fallbackUsed = '1';
-                      e.currentTarget.src = realisticAvatarImg;
+                      e.currentTarget.src = ECO_PHOTOS.defaultAvatar;
                     }
                   }}
                   className="w-full h-full object-cover"
@@ -416,7 +419,7 @@ export const StudentDashboardView: React.FC<{ hideHeroCard?: boolean }> = ({ hid
               onClick={() => avatarInputRef.current?.click()}
               disabled={uploadingAvatar}
               title="Profil rasmini almashtirish"
-              className="absolute -bottom-0.5 -right-0.5 w-8 h-8 rounded-full bg-slate-950/90 border border-emerald-400/50 text-white flex items-center justify-center shadow-lg hover:bg-emerald-600 transition-colors cursor-pointer"
+              className="absolute -bottom-0.5 -right-0.5 w-8 h-8 rounded-full bg-[#041B12]/95 border border-emerald-400/50 text-[#00F5A0] flex items-center justify-center shadow-lg hover:bg-emerald-700/60 transition-colors cursor-pointer"
             >
               {uploadingAvatar ? (
                 <Loader2 className="w-3.5 h-3.5 animate-spin text-emerald-300" />
@@ -440,15 +443,16 @@ export const StudentDashboardView: React.FC<{ hideHeroCard?: boolean }> = ({ hid
                 <h2 className="text-lg sm:text-xl font-extrabold text-white tracking-tight truncate">
                   {user.fullName || 'EcoHero O‘quvchi'}
                 </h2>
-                <BadgeCheck className="w-4.5 h-4.5 text-emerald-400 shrink-0" />
+                <BadgeCheck className="w-4 h-4 text-[#00F5A0] shrink-0" />
               </div>
-              <p className="text-xs text-emerald-100/75 font-medium truncate">
-                {handleDisplay} · {user.schoolName || 'Maktab kiritilmagan'}
-              </p>
+              <EcoMetaLine
+                items={[handleDisplay, user.schoolName || 'Maktab kiritilmagan']}
+                className="text-xs text-emerald-100/75 font-medium truncate"
+              />
             </div>
 
             <div className="flex items-center justify-between gap-2 pt-0.5">
-              <span className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full eco-glass-subtle text-xs font-extrabold text-white">
+              <span className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full eco-well text-xs font-extrabold text-white">
                 <Crown className="w-3.5 h-3.5 text-amber-400 fill-amber-400" />
                 <span>Lv. {levelInfo.level}</span>
               </span>
@@ -465,34 +469,34 @@ export const StudentDashboardView: React.FC<{ hideHeroCard?: boolean }> = ({ hid
             </div>
           </div>
         </div>
-      </div>
+      </Eco3DSurface>
       )}
 
       {/* 2. 3-COLUMN QUICK STATS ROW */}
       <div className="grid grid-cols-3 gap-2.5 sm:gap-3">
-        <div className="p-3.5 rounded-2xl eco-glass-vivid eco-pressable flex items-center gap-2.5">
-          <div className="w-10 h-10 rounded-full overflow-hidden ring-2 ring-amber-400/45 shadow-[0_0_16px_rgba(245,158,11,0.35)] shrink-0 bg-[#041B12]">
+        <div className="p-3.5 rounded-2xl eco-well eco-pressable flex items-center gap-2.5">
+          <div className="w-10 h-10 rounded-full overflow-hidden ring-2 ring-amber-400/45 shadow-[0_0_16px_rgba(245,158,11,0.35)] shrink-0 bg-[#041B12] eco-photo-frame">
             <img
-              src={ecoCoinBadgeImg}
+              src={ECO_PHOTOS.coinBadge}
               alt="EcoCoin"
               className="w-full h-full object-cover"
             />
           </div>
           <div className="min-w-0">
-            <div className="text-base sm:text-lg font-black font-mono tabular-nums text-white leading-tight truncate">
-              {(user.ecoCoins || 0).toLocaleString()}
+            <div className="text-base sm:text-lg font-black text-white leading-tight truncate">
+              <AnimatedMetricNumber value={user.ecoCoins || 0} />
             </div>
             <div className="text-[11px] text-emerald-100/75 font-medium">EcoCoin</div>
           </div>
         </div>
 
-        <div className="p-3.5 rounded-2xl eco-glass-vivid eco-pressable flex items-center gap-2.5">
+        <div className="p-3.5 rounded-2xl eco-well eco-pressable flex items-center gap-2.5">
           <div className="w-10 h-10 rounded-full bg-gradient-to-br from-amber-300 to-orange-500 flex items-center justify-center shadow-[0_0_16px_rgba(251,191,36,0.3)] shrink-0">
-            <Star className="w-5 h-5 text-slate-950 fill-slate-950" />
+            <Star className="w-5 h-5 text-[#03150D] fill-[#03150D]" />
           </div>
           <div className="min-w-0">
-            <div className="text-base sm:text-lg font-black font-mono tabular-nums text-white leading-tight truncate">
-              {levelInfo.totalXp.toLocaleString()}
+            <div className="text-base sm:text-lg font-black text-white leading-tight truncate">
+              <AnimatedMetricNumber value={levelInfo.totalXp} />
             </div>
             <div className="text-[11px] text-emerald-100/75 font-medium">XP</div>
           </div>
@@ -501,18 +505,18 @@ export const StudentDashboardView: React.FC<{ hideHeroCard?: boolean }> = ({ hid
         <button
           type="button"
           onClick={() => setActiveTab('rating')}
-          className="p-3.5 rounded-2xl eco-glass-vivid eco-pressable hover:border-[#00F5A0]/60 flex items-center gap-2.5 text-left transition-colors cursor-pointer min-h-[44px]"
+          className="p-3.5 rounded-2xl eco-well eco-pressable hover:border-[#00F5A0]/60 flex items-center gap-2.5 text-left transition-colors cursor-pointer min-h-[44px]"
         >
-          <div className="w-10 h-10 rounded-full overflow-hidden ring-2 ring-amber-400/45 shadow-[0_0_16px_rgba(245,158,11,0.3)] shrink-0 bg-[#041B12]">
+          <div className="w-10 h-10 rounded-full overflow-hidden ring-2 ring-amber-400/45 shadow-[0_0_16px_rgba(245,158,11,0.3)] shrink-0 bg-[#041B12] eco-photo-frame">
             <img
-              src={ecoMedalPodiumImg}
+              src={ECO_PHOTOS.medalPodium}
               alt="Reyting"
               className="w-full h-full object-cover"
             />
           </div>
           <div className="min-w-0">
-            <div className="text-base sm:text-lg font-black font-mono tabular-nums text-white leading-tight truncate">
-              #{myStudentRank}
+            <div className="text-base sm:text-lg font-black text-white leading-tight truncate">
+              <AnimatedMetricNumber value={myStudentRank} prefix="#" />
             </div>
             <div className="text-[11px] text-emerald-100/75 font-medium">Reyting</div>
           </div>
@@ -520,18 +524,18 @@ export const StudentDashboardView: React.FC<{ hideHeroCard?: boolean }> = ({ hid
       </div>
 
       {/* 3. BUGUNGI MISSIYALAR BANNER CARD */}
-      <div className="relative rounded-[22px] eco-glass-vivid overflow-hidden p-4">
+      <Eco3DSurface variant="vivid" className="p-4">
         <div className="relative z-10 flex items-center justify-between gap-3">
           <div className="flex items-center gap-3.5 min-w-0">
-            <div className="w-12 h-12 rounded-full p-0.5 bg-gradient-to-br from-emerald-300 to-emerald-600 shadow-[0_0_20px_rgba(16,185,129,0.45)] shrink-0 overflow-hidden">
+            <div className="w-12 h-12 rounded-full p-0.5 bg-gradient-to-br from-emerald-300 to-emerald-600 shadow-[0_0_20px_rgba(16,185,129,0.45)] shrink-0 overflow-hidden eco-photo-frame">
               <img
-                src={resolveMediaUrl(resolveSiteImage('profileEmblemUrl', leafEmblemImg))}
+                src={resolveMediaUrl(resolveSiteImage('profileEmblemUrl', ECO_PHOTOS.earthSprout))}
                 alt="Bugungi missiyalar"
                 referrerPolicy="no-referrer"
                 onError={(e) => {
                   if (!e.currentTarget.dataset.fallbackUsed) {
                     e.currentTarget.dataset.fallbackUsed = '1';
-                    e.currentTarget.src = leafEmblemImg;
+                    e.currentTarget.src = ECO_PHOTOS.earthSprout;
                   }
                 }}
                 className="w-full h-full object-cover rounded-full"
@@ -564,7 +568,7 @@ export const StudentDashboardView: React.FC<{ hideHeroCard?: boolean }> = ({ hid
             <ArrowRight className="w-4 h-4" />
           </button>
         </div>
-      </div>
+      </Eco3DSurface>
 
       {/* 4. 2x2 ACTION GRID */}
       <div className="grid grid-cols-2 gap-3">
@@ -642,72 +646,72 @@ export const StudentDashboardView: React.FC<{ hideHeroCard?: boolean }> = ({ hid
       </div>
 
       {/* 5. MENING NATIJALARIM CARD */}
-      <div className="p-4 sm:p-5 rounded-[24px] eco-glass-card space-y-4">
-        <div className="flex items-center justify-between gap-2">
-          <div className="flex items-center gap-2">
-            <BarChart3 className="w-5 h-5 text-[#00F5A0]" />
-            <h3 className="text-base font-extrabold text-white tracking-tight">Mening Natijalarim</h3>
-          </div>
-          <button
-            type="button"
-            onClick={() => openDetails(detailTab === 'none' ? 'reports' : 'none' as any)}
-            className="text-xs font-bold text-[#00F5A0] hover:text-emerald-300 inline-flex items-center gap-1 cursor-pointer min-h-[36px]"
-          >
-            <span>{detailTab === 'none' ? 'Batafsil' : 'Yopish'}</span>
-            <ArrowRight className="w-3.5 h-3.5" />
-          </button>
-        </div>
+      <Eco3DSurface variant="panel" className="p-4 sm:p-5 space-y-4">
+        <EcoSectionHeader
+          title="Mening Natijalarim"
+          icon={<BarChart3 className="w-5 h-5 text-[#00F5A0]" />}
+          action={
+            <button
+              type="button"
+              onClick={() => openDetails(detailTab === 'none' ? 'reports' : ('none' as any))}
+              className="text-xs font-bold text-[#00F5A0] hover:text-emerald-300 inline-flex items-center gap-1 cursor-pointer min-h-[36px]"
+            >
+              <span>{detailTab === 'none' ? 'Batafsil' : 'Yopish'}</span>
+              <ArrowRight className="w-3.5 h-3.5" />
+            </button>
+          }
+        />
 
         <div className="grid grid-cols-2 sm:grid-cols-4 gap-2.5">
-          <div className="p-3 rounded-2xl eco-glass-subtle text-center space-y-1">
+          <div className="p-3 rounded-2xl eco-well text-center space-y-1">
             <div className="w-7 h-7 mx-auto rounded-full bg-emerald-500/20 text-[#00F5A0] flex items-center justify-center">
               <CheckCircle2 className="w-4 h-4" />
             </div>
             <div className="text-[11px] text-emerald-100/75 font-medium leading-tight">
               Bajarilgan Topshiriqlar
             </div>
-            <div className="text-xl font-black font-mono tabular-nums text-white">
-              {completedTasksCount}
+            <div className="text-xl font-black text-white">
+              <AnimatedMetricNumber value={completedTasksCount} />
             </div>
           </div>
 
-          <div className="p-3 rounded-2xl eco-glass-subtle text-center space-y-1">
+          <div className="p-3 rounded-2xl eco-well text-center space-y-1">
             <div className="w-7 h-7 mx-auto rounded-full bg-amber-500/20 text-amber-400 flex items-center justify-center">
               <Trophy className="w-4 h-4" />
             </div>
             <div className="text-[11px] text-emerald-100/75 font-medium leading-tight">
               Yechilgan Testlar
             </div>
-            <div className="text-xl font-black font-mono tabular-nums text-white">
-              {solvedTestsCount}
+            <div className="text-xl font-black text-white">
+              <AnimatedMetricNumber value={solvedTestsCount} />
             </div>
           </div>
 
-          <div className="p-3 rounded-2xl eco-glass-subtle text-center space-y-1">
+          <div className="p-3 rounded-2xl eco-well text-center space-y-1">
             <div className="w-7 h-7 mx-auto rounded-full bg-teal-500/20 text-teal-300 flex items-center justify-center">
               <Leaf className="w-4 h-4" />
             </div>
             <div className="text-[11px] text-emerald-100/75 font-medium leading-tight">
               Ekologik Faoliyat
             </div>
-            <div className="text-xl font-black font-mono tabular-nums text-white">
-              {activityPercentage}%
+            <div className="text-xl font-black text-white">
+              <AnimatedMetricNumber value={activityPercentage} suffix="%" />
             </div>
           </div>
 
-          <div className="p-3 rounded-2xl eco-glass-subtle text-center space-y-1">
+          <div className="p-3 rounded-2xl eco-well text-center space-y-1">
             <div className="w-7 h-7 mx-auto rounded-full bg-emerald-500/20 text-[#00F5A0] flex items-center justify-center">
               <Calendar className="w-4 h-4" />
             </div>
             <div className="text-[11px] text-emerald-100/75 font-medium leading-tight">
               Ketma-ket Kirishlar
             </div>
-            <div className="text-xl font-black font-mono tabular-nums text-white">
-              {user.streakDays || 1} kun
+            <div className="text-xl font-black text-white">
+              <AnimatedMetricNumber value={user.streakDays || 1} suffix=" kun" />
             </div>
           </div>
         </div>
-      </div>
+      </Eco3DSurface>
 
       {/* 5.5 MENING MISSIYALARIM TABBED PANEL */}
       <div className="p-4 sm:p-5 rounded-[24px] eco-glass-card space-y-4">
@@ -1047,8 +1051,8 @@ export const StudentDashboardView: React.FC<{ hideHeroCard?: boolean }> = ({ hid
           >
             <div className="flex items-center justify-between gap-3">
               <div className="flex items-center gap-3">
-                <div className="w-10 h-10 rounded-full p-0.5 bg-gradient-to-br from-emerald-400 to-green-600 overflow-hidden shrink-0">
-                  <img src={leafEmblemImg} alt="" referrerPolicy="no-referrer" className="w-full h-full object-cover rounded-full" />
+                <div className="w-10 h-10 rounded-full p-0.5 bg-gradient-to-br from-emerald-400 to-green-600 overflow-hidden shrink-0 eco-photo-frame">
+                  <img src={ECO_PHOTOS.earthSprout} alt="" referrerPolicy="no-referrer" className="w-full h-full object-cover rounded-full" />
                 </div>
                 <div>
                   <h3 className="text-lg font-extrabold tracking-tight">Bugungi Missiyalar</h3>
@@ -1063,7 +1067,7 @@ export const StudentDashboardView: React.FC<{ hideHeroCard?: boolean }> = ({ hid
                   setMissionsModalOpen(false);
                   setSelectedMission(null);
                 }}
-                className="p-2.5 rounded-xl bg-white/5 hover:bg-white/10 text-emerald-100 cursor-pointer min-h-[44px] min-w-[44px] flex items-center justify-center"
+                className="p-2.5 rounded-xl eco-glass-subtle hover:border-[#00F5A0]/50 text-emerald-100 cursor-pointer min-h-[44px] min-w-[44px] flex items-center justify-center"
               >
                 <X className="w-5 h-5" />
               </button>
@@ -1165,7 +1169,7 @@ export const StudentDashboardView: React.FC<{ hideHeroCard?: boolean }> = ({ hid
                       setProofPhotoUrl('');
                       setProofComment('');
                     }}
-                    className="min-h-[44px] px-4 py-2.5 rounded-xl eco-glass-subtle hover:bg-white/10 text-xs font-bold text-emerald-100 cursor-pointer"
+                    className="min-h-[44px] px-4 py-2.5 rounded-xl eco-glass-subtle hover:border-[#00F5A0]/45 text-xs font-bold text-emerald-100 cursor-pointer"
                   >
                     Orqaga
                   </button>
@@ -1269,9 +1273,9 @@ export const StudentDashboardView: React.FC<{ hideHeroCard?: boolean }> = ({ hid
           >
             <div className="flex items-center justify-between">
               <div className="flex items-center gap-3">
-                <div className="w-10 h-10 rounded-2xl overflow-hidden ring-2 ring-amber-400/50 shadow-[0_0_16px_rgba(245,158,11,0.35)] shrink-0 bg-[#041B12]">
+                <div className="w-10 h-10 rounded-2xl overflow-hidden ring-2 ring-amber-400/50 shadow-[0_0_16px_rgba(245,158,11,0.35)] shrink-0 bg-[#041B12] eco-photo-frame">
                   <img
-                    src={ecoMedalPodiumImg}
+                    src={ECO_PHOTOS.medalPodium}
                     alt="Yutuqlar"
                     className="w-full h-full object-cover"
                   />
@@ -1281,7 +1285,7 @@ export const StudentDashboardView: React.FC<{ hideHeroCard?: boolean }> = ({ hid
               <button
                 type="button"
                 onClick={() => setAchievementsModalOpen(false)}
-                className="p-2.5 rounded-xl bg-white/5 hover:bg-white/10 text-emerald-100 cursor-pointer min-h-[44px] min-w-[44px] flex items-center justify-center"
+                className="p-2.5 rounded-xl eco-glass-subtle hover:border-[#00F5A0]/50 text-emerald-100 cursor-pointer min-h-[44px] min-w-[44px] flex items-center justify-center"
               >
                 <X className="w-5 h-5" />
               </button>

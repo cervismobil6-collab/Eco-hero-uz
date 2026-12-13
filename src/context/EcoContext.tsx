@@ -973,6 +973,10 @@ const VALID_TABS = new Set([
   'creator',
   'recycle',
   'ambassador',
+  'monitoring',
+  'eco_monitoring',
+  'eco-monitoring',
+  'eco_intelligence',
 ]);
 
 export const EcoProvider: React.FC<{ children: React.ReactNode }> = ({ children }) => {

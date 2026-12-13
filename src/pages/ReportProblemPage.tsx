@@ -27,6 +27,11 @@ import {
   getProblemCategoryLabel,
   getReportStatusBadge,
 } from '../utils/reportStatus';
+import {
+  Eco3DSurface,
+  EcoMetaLine,
+} from '../components/common/Eco3DPrimitives';
+import { ECO_PHOTOS } from '../utils/ecoPhotos';
 
 type ReportStep = 'media' | 'details' | 'location' | 'preview';
 
@@ -92,12 +97,12 @@ export const ReportProblemPage: React.FC = () => {
   const samplePhotos = [
     {
       label: 'Plastik Chiqindi',
-      url: '/assets/eco/clean_nature.jpg',
+      url: ECO_PHOTOS.recyclingHub,
       category: 'waste' as ProblemCategory,
     },
     {
       label: 'Ifloslangan Suv',
-      url: '/assets/eco/mission_planting.jpg',
+      url: ECO_PHOTOS.riverSensor,
       category: 'water' as ProblemCategory,
     },
   ];
@@ -196,7 +201,7 @@ export const ReportProblemPage: React.FC = () => {
       } else {
         setImageBase64(null);
         setVideoUrl(base64String);
-        setImageUrl('/assets/eco/clean_nature.jpg');
+        setImageUrl(ECO_PHOTOS.recyclingHub);
       }
 
       if (typeof navigator !== 'undefined' && navigator.onLine) {
@@ -530,27 +535,29 @@ export const ReportProblemPage: React.FC = () => {
   return (
     <div className="pb-24 text-white">
       <div className="max-w-4xl mx-auto px-3 sm:px-4 py-4 sm:py-6 space-y-4">
-        {/* Compact Hero Banner */}
-        <div className="relative overflow-hidden rounded-3xl eco-glass-panel p-4 sm:p-5">
+        {/* Compact 3D Eco Hero Banner */}
+        <Eco3DSurface variant="vivid" className="p-4 sm:p-5">
           <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
             <div className="flex items-center gap-3.5 min-w-0">
-              <div className="w-14 h-14 sm:w-16 sm:h-16 rounded-2xl eco-glass-subtle border-[#00F5A0]/35 text-[#00F5A0] flex items-center justify-center shrink-0">
-                <Camera className="w-7 h-7 sm:w-8 sm:h-8" />
+              <div className="eco-photo-frame w-14 h-14 sm:w-16 sm:h-16 rounded-2xl shrink-0">
+                <img
+                  src={ECO_PHOTOS.riverSensor}
+                  alt="Ekologik nazorat"
+                  className="w-full h-full object-cover"
+                />
               </div>
-              <div className="min-w-0">
-                <span className="text-[11px] font-bold text-[#00F5A0] uppercase tracking-wider block">
-                  Ekologik nazorat
-                </span>
+              <div className="min-w-0 space-y-0.5">
+                <EcoMetaLine items={['Ekologik nazorat', 'Gemini AI Tahlil', `+${expectedCoins} ECO`]} />
                 <h1 className="text-xl sm:text-2xl font-black tracking-tight leading-tight text-white">
                   Muammo haqida xabar berish
                 </h1>
-                <p className="text-xs text-emerald-100/75 mt-0.5 line-clamp-1">
+                <p className="text-xs text-emerald-100/75 line-clamp-1">
                   Foto/video yuklang — maktab admini va Eko-Elchi hal qiladi
                 </p>
               </div>
             </div>
 
-            <div className="inline-flex p-1 rounded-xl eco-glass-subtle shrink-0">
+            <div className="inline-flex p-1 rounded-xl eco-well shrink-0">
               <button
                 onClick={() => setViewMode('create')}
                 className={`min-h-[40px] px-3.5 py-1.5 rounded-lg text-xs font-bold cursor-pointer transition-all ${
@@ -573,14 +580,14 @@ export const ReportProblemPage: React.FC = () => {
               </button>
             </div>
           </div>
-        </div>
+        </Eco3DSurface>
 
       {viewMode === 'my_reports' ? (
         <div className="space-y-3">
           {myReports.length === 0 ? (
-            <div className="p-8 text-center eco-glass-card rounded-2xl text-emerald-100/70 text-xs font-bold">
+            <Eco3DSurface variant="card" className="p-8 text-center text-emerald-100/70 text-xs font-bold">
               Siz hali ekologik muammo xabari yubormagansiz
-            </div>
+            </Eco3DSurface>
           ) : (
             myReports.map(rep => {
               const statusMeta = getReportStatusBadge(rep.status);
@@ -591,9 +598,10 @@ export const ReportProblemPage: React.FC = () => {
               const hasAfterEvidence = Boolean(afterImg || afterVid);
 
               return (
-                <div
+                <Eco3DSurface
                   key={rep.id}
-                  className="p-4 eco-glass-card rounded-2xl space-y-3"
+                  variant="card"
+                  className="p-4 space-y-3"
                 >
                   <div className="flex flex-col sm:flex-row gap-3.5">
                     <div className={`grid gap-2 shrink-0 ${hasAfterEvidence ? 'grid-cols-2 w-full sm:w-64' : 'grid-cols-1 w-full sm:w-40'}`}>
@@ -668,7 +676,7 @@ export const ReportProblemPage: React.FC = () => {
                       )}
                     </div>
                   </div>
-                </div>
+                </Eco3DSurface>
               );
             })
           )}

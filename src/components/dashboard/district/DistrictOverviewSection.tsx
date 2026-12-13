@@ -26,6 +26,13 @@ import {
   RosterCaptainEntry,
   School,
 } from '../../../types/eco';
+import {
+  AnimatedMetricNumber,
+  Eco3DSurface,
+  EcoMetaLine,
+  EcoSectionHeader,
+} from '../../common/Eco3DPrimitives';
+import { ECO_PHOTOS } from '../../../utils/ecoPhotos';
 
 interface DistrictOverviewSectionProps {
   region: string;
@@ -96,50 +103,65 @@ export const DistrictOverviewSection: React.FC<DistrictOverviewSectionProps> = (
     },
   ].filter(Boolean) as { id: string; title: string; desc: string; section: DistrictSectionId; tone: 'amber' | 'rose' | 'sky' }[];
 
-  const quickNavCards: { id: DistrictSectionId; label: string; count: string | number; icon: typeof Building2; accent: string }[] = [
-    { id: 'district_schools', label: 'Maktablar', count: schools.length, icon: Building2, accent: 'text-emerald-400' },
-    { id: 'district_students', label: 'O‘quvchilar', count: totalStudents.toLocaleString(), icon: GraduationCap, accent: 'text-sky-400' },
-    { id: 'district_captains', label: 'Sardorlar', count: captains.length, icon: ShieldCheck, accent: 'text-indigo-400' },
-    { id: 'district_ambassadors', label: 'Eco Elchilar', count: ambassadorsCount, icon: Users, accent: 'text-teal-400' },
+  const quickNavCards: { id: DistrictSectionId; label: string; count: number; icon: typeof Building2; accent: string }[] = [
+    { id: 'district_schools', label: 'Maktablar', count: schools.length, icon: Building2, accent: 'text-[#00F5A0]' },
+    { id: 'district_students', label: 'O‘quvchilar', count: totalStudents, icon: GraduationCap, accent: 'text-sky-300' },
+    { id: 'district_captains', label: 'Sardorlar', count: captains.length, icon: ShieldCheck, accent: 'text-indigo-300' },
+    { id: 'district_ambassadors', label: 'Eco Elchilar', count: ambassadorsCount, icon: Users, accent: 'text-teal-300' },
   ];
 
   const myGrowth = userGrowth?.myDistrictRank;
 
   return (
     <div className="space-y-4">
-      {/* Compact Header Strip */}
-      <div className="p-4 sm:p-5 rounded-2xl eco-glass-panel text-white flex flex-col sm:flex-row sm:items-center justify-between gap-3">
-        <div className="space-y-1 min-w-0">
-          <div className="text-[11px] font-bold uppercase tracking-wider text-[#00F5A0]">
-            Tuman Boshqaruv Markazi · {region}
+      {/* 3D District Command Hero */}
+      <Eco3DSurface tone="vivid" className="p-4 sm:p-5">
+        <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+          <div className="flex items-center gap-3.5 min-w-0">
+            <div className="w-14 h-14 sm:w-16 sm:h-16 rounded-2xl eco-photo-frame shrink-0 overflow-hidden">
+              <img
+                src={ECO_PHOTOS.districtCommand}
+                alt={district}
+                className="w-full h-full object-cover"
+              />
+            </div>
+            <div className="space-y-1 min-w-0">
+              <EcoMetaLine
+                items={[
+                  { label: 'Tuman Markazi', accent: true },
+                  { label: region },
+                  ...(myGrowth ? [{ label: `Reyting #${myGrowth.rank}`, accent: true }] : []),
+                ]}
+              />
+              <h2 className="text-lg sm:text-xl font-black tracking-tight text-white truncate">{district}</h2>
+              <p className="text-xs text-emerald-100/80">
+                Maktablar, kadrlar, ekologik hisobotlar va reytinglar yagona tizimda.
+              </p>
+            </div>
           </div>
-          <h2 className="text-lg sm:text-xl font-black tracking-tight text-white truncate">{district}</h2>
-          <p className="text-xs text-emerald-100/75">
-            Maktablar, kadrlar, ekologik hisobotlar va reytinglar yagona tizimda.
-          </p>
-        </div>
 
-        <div className="flex flex-wrap items-center gap-2 shrink-0">
-          {myGrowth && (
+          <div className="flex flex-wrap items-center gap-2 shrink-0">
+            {myGrowth && (
+              <button
+                type="button"
+                onClick={() => onNavigate('district_ratings')}
+                className="px-3.5 py-2 min-h-[44px] rounded-xl eco-well border border-amber-400/35 text-amber-300 text-xs font-bold flex items-center gap-1.5 hover:border-amber-300/60 transition-colors cursor-pointer tabular-nums"
+              >
+                <Trophy className="w-3.5 h-3.5 text-amber-300" />
+                <span>Tumanlar reytingi: #{myGrowth.rank}</span>
+              </button>
+            )}
             <button
               type="button"
-              onClick={() => onNavigate('district_ratings')}
-              className="px-3.5 py-2 min-h-[44px] rounded-xl bg-amber-500/15 border border-amber-500/35 text-amber-300 text-xs font-bold flex items-center gap-1.5 hover:bg-amber-500/25 transition-colors cursor-pointer tabular-nums"
+              onClick={() => onNavigate('district_announcements')}
+              className="px-4 py-2 min-h-[44px] rounded-xl eco-btn-neon eco-pressable text-xs flex items-center gap-1.5 cursor-pointer"
             >
-              <Trophy className="w-3.5 h-3.5 text-amber-400" />
-              <span>Tumanlar reytingi: #{myGrowth.rank}</span>
+              <Sparkles className="w-3.5 h-3.5" />
+              <span>E'lon yuborish</span>
             </button>
-          )}
-          <button
-            type="button"
-            onClick={() => onNavigate('district_announcements')}
-            className="px-4 py-2 min-h-[44px] rounded-xl eco-btn-neon text-xs flex items-center gap-1.5 cursor-pointer"
-          >
-            <Sparkles className="w-3.5 h-3.5" />
-            <span>E'lon yuborish</span>
-          </button>
+          </div>
         </div>
-      </div>
+      </Eco3DSurface>
 
       {/* Prominent Urgent Alerts */}
       {urgentItems.length > 0 && (
@@ -149,7 +171,7 @@ export const DistrictOverviewSection: React.FC<DistrictOverviewSectionProps> = (
               key={item.id}
               type="button"
               onClick={() => onNavigate(item.section)}
-              className={`p-3.5 rounded-2xl border text-left transition-all flex items-start justify-between gap-2.5 cursor-pointer min-h-[44px] ${
+              className={`p-3.5 rounded-2xl border text-left transition-all flex items-start justify-between gap-2.5 cursor-pointer min-h-[44px] eco-pressable ${
                 item.tone === 'rose'
                   ? 'bg-rose-500/10 border-rose-500/35 hover:bg-rose-500/15'
                   : item.tone === 'amber'
@@ -164,8 +186,8 @@ export const DistrictOverviewSection: React.FC<DistrictOverviewSectionProps> = (
                       item.tone === 'rose'
                         ? 'text-rose-400'
                         : item.tone === 'amber'
-                        ? 'text-amber-400'
-                        : 'text-sky-400'
+                        ? 'text-amber-300'
+                        : 'text-sky-300'
                     }`}
                   />
                   <span className="truncate">{item.title}</span>
@@ -178,57 +200,57 @@ export const DistrictOverviewSection: React.FC<DistrictOverviewSectionProps> = (
         </div>
       )}
 
-      {/* Compact KPI Grid (4 primary cards + 4 quick-jump mini tiles) */}
+      {/* Compact KPI Grid */}
       <div className="grid grid-cols-2 lg:grid-cols-4 gap-2.5">
-        <div className="p-3.5 rounded-2xl eco-glass-card space-y-1">
+        <div className="p-3.5 rounded-2xl eco-well space-y-1">
           <div className="flex items-center justify-between text-[11px] font-semibold text-emerald-100/75">
             <span>Jami EcoCoin</span>
-            <Trophy className="w-3.5 h-3.5 text-amber-400" />
+            <Trophy className="w-3.5 h-3.5 text-amber-300" />
           </div>
-          <div className="text-xl font-black font-mono tabular-nums text-emerald-600 dark:text-emerald-400">
-            {totalDistrictCoins.toLocaleString()}
+          <div className="text-xl font-black font-mono tabular-nums text-[#00F5A0]">
+            <AnimatedMetricNumber value={totalDistrictCoins} />
           </div>
-          <div className="text-[10px] text-slate-400 tabular-nums">
+          <div className="text-[10px] text-emerald-100/60 tabular-nums">
             {schools.length} ta maktab jamg‘armasi
           </div>
         </div>
 
-        <div className="p-3.5 rounded-2xl eco-glass-card space-y-1">
+        <div className="p-3.5 rounded-2xl eco-well space-y-1">
           <div className="flex items-center justify-between text-[11px] font-semibold text-emerald-100/75">
             <span>Hal etilgan muammo</span>
-            <CheckCircle2 className="w-3.5 h-3.5 text-emerald-500" />
+            <CheckCircle2 className="w-3.5 h-3.5 text-[#00F5A0]" />
           </div>
           <div className="text-xl font-black font-mono tabular-nums text-white">
-            {resolvedReports.length}{' '}
-            <span className="text-xs font-semibold text-slate-400">/ {reports.length}</span>
+            <AnimatedMetricNumber value={resolvedReports.length} />{' '}
+            <span className="text-xs font-semibold text-emerald-100/60">/ {reports.length}</span>
           </div>
-          <div className="text-[10px] text-slate-400 tabular-nums">
+          <div className="text-[10px] text-emerald-100/60 tabular-nums">
             Kutilmoqda: {pendingReports.length}
           </div>
         </div>
 
-        <div className="p-3.5 rounded-2xl eco-glass-card space-y-1">
+        <div className="p-3.5 rounded-2xl eco-well space-y-1">
           <div className="flex items-center justify-between text-[11px] font-semibold text-emerald-100/75">
             <span>Arizalar navbati</span>
-            <Inbox className="w-3.5 h-3.5 text-amber-400" />
+            <Inbox className="w-3.5 h-3.5 text-amber-300" />
           </div>
-          <div className="text-xl font-black font-mono tabular-nums text-amber-500">
-            {pendingApps.length}
+          <div className="text-xl font-black font-mono tabular-nums text-amber-300">
+            <AnimatedMetricNumber value={pendingApps.length} />
           </div>
-          <div className="text-[10px] text-slate-400 tabular-nums">
+          <div className="text-[10px] text-emerald-100/60 tabular-nums">
             Media kutilmoqda: {pendingMedia.length}
           </div>
         </div>
 
-        <div className="p-3.5 rounded-2xl eco-glass-card space-y-1">
+        <div className="p-3.5 rounded-2xl eco-well space-y-1">
           <div className="flex items-center justify-between text-[11px] font-semibold text-emerald-100/75">
             <span>Oy yakunigacha</span>
-            <Clock className="w-3.5 h-3.5 text-sky-400" />
+            <Clock className="w-3.5 h-3.5 text-sky-300" />
           </div>
           <div className="text-xl font-black font-mono tabular-nums text-white">
-            {districtDetails?.daysRemainingInMonth ?? 0} kun
+            <AnimatedMetricNumber value={districtDetails?.daysRemainingInMonth ?? 0} /> kun
           </div>
-          <div className="text-[10px] text-slate-400 truncate">
+          <div className="text-[10px] text-emerald-100/60 truncate">
             {districtDetails?.alreadyAwardedThisMonth ? 'Mukofot berilgan ✓' : 'TOP-3 taqdirlash'}
           </div>
         </div>
@@ -237,64 +259,71 @@ export const DistrictOverviewSection: React.FC<DistrictOverviewSectionProps> = (
       {/* Quick Section Access */}
       <div className="grid grid-cols-2 md:grid-cols-4 gap-2.5">
         {quickNavCards.map(card => (
-          <button
+          <Eco3DSurface
             key={card.id}
-            type="button"
+            tone="card"
+            interactiveTilt
             onClick={() => onNavigate(card.id)}
-            className="p-3.5 rounded-2xl eco-glass-card hover:border-emerald-400/60 transition-all text-left flex items-center justify-between gap-2 cursor-pointer min-h-[64px]"
+            className="p-3.5 text-left flex items-center justify-between gap-2 cursor-pointer min-h-[64px]"
           >
             <div>
               <div className="text-[11px] font-bold text-emerald-100/75">{card.label}</div>
-              <div className="text-lg font-black font-mono tabular-nums text-white">{card.count}</div>
+              <div className="text-lg font-black font-mono tabular-nums text-white">
+                <AnimatedMetricNumber value={card.count} />
+              </div>
             </div>
-            <div className="w-9 h-9 rounded-xl eco-glass-subtle flex items-center justify-center shrink-0">
+            <div className="w-9 h-9 rounded-xl eco-well flex items-center justify-center shrink-0">
               <card.icon className={`w-4 h-4 ${card.accent}`} />
             </div>
-          </button>
+          </Eco3DSurface>
         ))}
       </div>
 
       {/* Unread Notifications + Recent District Audit Activity */}
       <div className="grid grid-cols-1 lg:grid-cols-2 gap-4">
         {/* Notifications */}
-        <div className="p-4 rounded-2xl eco-glass-card space-y-3">
-          <div className="flex items-center justify-between gap-2">
-            <div className="flex items-center gap-2">
-              <Bell className="w-4 h-4 text-emerald-400" />
-              <h3 className="text-sm font-black">Bildirishnomalar</h3>
-              {unreadNotifs.length > 0 && (
-                <span className="px-2 py-0.5 rounded-md bg-emerald-500/15 text-emerald-500 text-[10px] font-black tabular-nums">
-                  {unreadNotifs.length} yangi
-                </span>
-              )}
-            </div>
-            {unreadNotifs.length > 0 && (
-              <button
-                type="button"
-                onClick={() => onMarkNotificationRead('__all__')}
-                className="text-[11px] font-bold text-emerald-500 hover:underline cursor-pointer"
-              >
-                Barchasini o‘qish
-              </button>
-            )}
-          </div>
+        <Eco3DSurface tone="card" className="p-4 space-y-3">
+          <EcoSectionHeader
+            eyebrow="Aloqa oqimi"
+            title={`Bildirishnomalar${unreadNotifs.length > 0 ? ` (${unreadNotifs.length})` : ''}`}
+            icon={Bell}
+            action={
+              unreadNotifs.length > 0 ? (
+                <button
+                  type="button"
+                  onClick={() => onMarkNotificationRead('__all__')}
+                  className="text-[11px] font-bold text-[#00F5A0] hover:underline cursor-pointer"
+                >
+                  Barchasini o‘qish
+                </button>
+              ) : undefined
+            }
+          />
           {notifications.length === 0 ? (
-            <div className="py-6 text-center text-xs text-slate-400">Hozircha bildirishnomalar yo‘q.</div>
+            <div className="py-6 text-center text-xs text-emerald-100/60">Hozircha bildirishnomalar yo‘q.</div>
           ) : (
             <div className="space-y-2 max-h-60 overflow-y-auto">
               {notifications.slice(0, 6).map(n => (
                 <div
                   key={n.id}
+                  role="button"
+                  tabIndex={0}
                   onClick={() => !n.read && onMarkNotificationRead(n.id)}
+                  onKeyDown={e => {
+                    if ((e.key === 'Enter' || e.key === ' ') && !n.read) {
+                      e.preventDefault();
+                      onMarkNotificationRead(n.id);
+                    }
+                  }}
                   className={`p-3 rounded-xl border text-xs transition-colors cursor-pointer ${
                     n.read
-                      ? 'eco-glass-subtle opacity-80'
+                      ? 'eco-well opacity-80'
                       : 'bg-emerald-500/10 border-emerald-500/35'
                   }`}
                 >
                   <div className="flex items-center justify-between gap-2">
                     <span className="font-bold text-white truncate">{n.title}</span>
-                    <span className="text-[10px] text-slate-400 shrink-0 tabular-nums">
+                    <span className="text-[10px] text-emerald-100/60 shrink-0 tabular-nums">
                       {new Date(n.createdAt).toLocaleDateString('uz-UZ')}
                     </span>
                   </div>
@@ -303,47 +332,49 @@ export const DistrictOverviewSection: React.FC<DistrictOverviewSectionProps> = (
               ))}
             </div>
           )}
-        </div>
+        </Eco3DSurface>
 
         {/* Recent Activity Feed */}
-        <div className="p-4 rounded-2xl eco-glass-card space-y-3">
-          <div className="flex items-center justify-between gap-2">
-            <div className="flex items-center gap-2">
-              <FileWarning className="w-4 h-4 text-sky-400" />
-              <h3 className="text-sm font-black">So‘nggi tuman amallari</h3>
-            </div>
-            <button
-              type="button"
-              onClick={() => onNavigate('district_settings')}
-              className="text-[11px] font-bold text-emerald-500 hover:underline cursor-pointer"
-            >
-              Audit jurnali →
-            </button>
-          </div>
+        <Eco3DSurface tone="card" className="p-4 space-y-3">
+          <EcoSectionHeader
+            eyebrow="Monitoring"
+            title="So‘nggi tuman amallari"
+            icon={FileWarning}
+            action={
+              <button
+                type="button"
+                onClick={() => onNavigate('district_settings')}
+                className="text-[11px] font-bold text-[#00F5A0] hover:underline cursor-pointer"
+              >
+                Audit jurnali →
+              </button>
+            }
+          />
           {auditLogs.length === 0 ? (
-            <div className="py-6 text-center text-xs text-slate-400">Hozircha audit yozuvlari mavjud emas.</div>
+            <div className="py-6 text-center text-xs text-emerald-100/60">Hozircha audit yozuvlari mavjud emas.</div>
           ) : (
             <div className="space-y-2 max-h-60 overflow-y-auto">
               {auditLogs.slice(0, 6).map((log, idx) => (
                 <div
                   key={log.id || idx}
-                  className="p-2.5 rounded-xl eco-glass-subtle flex items-center justify-between gap-2 text-xs"
+                  className="p-2.5 rounded-xl eco-well flex items-center justify-between gap-2 text-xs"
                 >
                   <div className="min-w-0">
                     <div className="font-bold text-white truncate">{log.action}</div>
-                    <div className="text-[11px] text-slate-500 truncate">
+                    <div className="text-[11px] text-emerald-100/60 truncate">
                       {log.actorName} · {log.targetCollection}
                     </div>
                   </div>
-                  <span className="text-[10px] font-mono text-slate-400 shrink-0 tabular-nums">
+                  <span className="text-[10px] font-mono text-emerald-100/60 shrink-0 tabular-nums">
                     {new Date(log.timestamp).toLocaleTimeString('uz-UZ', { hour: '2-digit', minute: '2-digit' })}
                   </span>
                 </div>
               ))}
             </div>
           )}
-        </div>
+        </Eco3DSurface>
       </div>
     </div>
   );
 };
+

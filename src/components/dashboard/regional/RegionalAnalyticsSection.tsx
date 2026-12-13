@@ -13,6 +13,11 @@ import {
   RegionalAnalyticsPeriodResponse,
   RegionalDistrictSummary,
 } from '../../../types/eco';
+import {
+  AnimatedMetricNumber,
+  Eco3DSurface,
+  EcoSectionHeader,
+} from '../../common/Eco3DPrimitives';
 
 interface RegionalAnalyticsSectionProps {
   region: string;
@@ -115,7 +120,7 @@ export const RegionalAnalyticsSection: React.FC<RegionalAnalyticsSectionProps> =
   return (
     <div className="space-y-4">
       {/* Controls Bar */}
-      <div className="p-4 rounded-2xl eco-glass-card flex flex-col lg:flex-row lg:items-center justify-between gap-3">
+      <Eco3DSurface tone="panel" className="p-4 flex flex-col lg:flex-row lg:items-center justify-between gap-3">
         <div className="flex flex-wrap items-center gap-2">
           {(['daily', 'weekly', 'monthly', 'yearly'] as const).map(p => (
             <button
@@ -124,8 +129,8 @@ export const RegionalAnalyticsSection: React.FC<RegionalAnalyticsSectionProps> =
               onClick={() => setPeriod(p)}
               className={`px-3.5 py-2 min-h-[44px] rounded-xl text-xs font-extrabold transition-all cursor-pointer ${
                 period === p
-                  ? 'eco-btn-neon'
-                  : 'eco-glass-subtle text-emerald-100/75 hover:text-white'
+                  ? 'eco-btn-neon eco-pressable'
+                  : 'eco-well text-emerald-100/75 hover:text-white'
               }`}
             >
               {PERIOD_LABELS[p]}
@@ -151,7 +156,7 @@ export const RegionalAnalyticsSection: React.FC<RegionalAnalyticsSectionProps> =
             type="button"
             onClick={loadAnalytics}
             disabled={loading}
-            className="px-3.5 py-2 min-h-[44px] rounded-xl eco-glass-subtle text-xs font-bold text-emerald-100/85 hover:text-white inline-flex items-center gap-1.5 cursor-pointer"
+            className="px-3.5 py-2 min-h-[44px] rounded-xl eco-well text-xs font-bold text-emerald-100/85 hover:text-white inline-flex items-center gap-1.5 cursor-pointer"
           >
             <RefreshCw className={`w-3.5 h-3.5 ${loading ? 'animate-spin' : ''}`} />
             <span>Yangilash</span>
@@ -174,54 +179,55 @@ export const RegionalAnalyticsSection: React.FC<RegionalAnalyticsSectionProps> =
             <span>JSON Eksport</span>
           </button>
         </div>
-      </div>
+      </Eco3DSurface>
 
       {/* KPI Strip */}
       <div className="grid grid-cols-2 md:grid-cols-5 gap-3">
         {[
-          { label: 'Maktablar', val: data?.totals.schools ?? 0, icon: Building2, cls: 'text-[#00F5A0]' },
-          { label: 'O‘quvchilar', val: data?.totals.students ?? 0, icon: Users, cls: 'text-sky-300' },
+          { label: 'Maktablar', num: data?.totals.schools ?? 0, icon: Building2, cls: 'text-[#00F5A0]' },
+          { label: 'O‘quvchilar', num: data?.totals.students ?? 0, icon: Users, cls: 'text-sky-300' },
           {
             label: 'Hal etilgan / Jami',
-            val: `${data?.totals.reportsResolved ?? 0} / ${data?.totals.reportsTotal ?? 0}`,
+            text: `${data?.totals.reportsResolved ?? 0} / ${data?.totals.reportsTotal ?? 0}`,
             icon: CheckCircle2,
             cls: 'text-[#00F5A0]',
           },
-          { label: 'Daraxtlar', val: data?.totals.treesPlanted ?? 0, icon: TreePine, cls: 'text-emerald-300' },
-          { label: 'EcoCoin', val: (data?.totals.totalEcoCoins ?? 0).toLocaleString(), icon: Coins, cls: 'text-amber-300' },
+          { label: 'Daraxtlar', num: data?.totals.treesPlanted ?? 0, icon: TreePine, cls: 'text-emerald-300' },
+          { label: 'EcoCoin', num: data?.totals.totalEcoCoins ?? 0, icon: Coins, cls: 'text-amber-300' },
         ].map(k => (
           <div
             key={k.label}
-            className="p-3.5 rounded-2xl eco-glass-card space-y-1"
+            className="p-3.5 rounded-2xl eco-well space-y-1"
           >
             <div className="flex items-center justify-between text-[11px] text-emerald-100/70">
               <span>{k.label}</span>
               <k.icon className={`w-4 h-4 ${k.cls}`} />
             </div>
-            <div className={`text-lg font-black font-mono tabular-nums ${k.cls}`}>{k.val}</div>
+            <div className={`text-lg font-black font-mono tabular-nums ${k.cls}`}>
+              {'text' in k && k.text !== undefined ? k.text : <AnimatedMetricNumber value={k.num ?? 0} />}
+            </div>
           </div>
         ))}
       </div>
 
       {/* Time-Series Bar Chart + Category Breakdown */}
       <div className="grid grid-cols-1 lg:grid-cols-12 gap-4">
-        <div className="lg:col-span-8 p-4 sm:p-5 rounded-2xl eco-glass-card space-y-4">
-          <div className="flex items-center justify-between flex-wrap gap-2">
-            <div className="flex items-center gap-2">
-              <BarChart3 className="w-4 h-4 text-[#00F5A0]" />
-              <h3 className="text-sm font-black text-white">
-                {PERIOD_LABELS[period]} Dinamika: Kelib tushgan va Hal etilgan muammolar
-              </h3>
-            </div>
-            <div className="flex items-center gap-3 text-[11px] font-bold">
-              <span className="inline-flex items-center gap-1 text-sky-300">
-                <span className="w-2.5 h-2.5 rounded-sm bg-sky-400" /> Muammolar
-              </span>
-              <span className="inline-flex items-center gap-1 text-[#00F5A0]">
-                <span className="w-2.5 h-2.5 rounded-sm bg-[#00F5A0]" /> Hal etilgan
-              </span>
-            </div>
-          </div>
+        <Eco3DSurface tone="card" className="lg:col-span-8 p-4 sm:p-5 space-y-4">
+          <EcoSectionHeader
+            eyebrow="Statistika"
+            title={`${PERIOD_LABELS[period]} Dinamika: Kelib tushgan va Hal etilgan muammolar`}
+            icon={BarChart3}
+            action={
+              <div className="flex items-center gap-3 text-[11px] font-bold">
+                <span className="inline-flex items-center gap-1 text-sky-300">
+                  <span className="w-2.5 h-2.5 rounded-sm bg-sky-400" /> Muammolar
+                </span>
+                <span className="inline-flex items-center gap-1 text-[#00F5A0]">
+                  <span className="w-2.5 h-2.5 rounded-sm bg-[#00F5A0]" /> Hal etilgan
+                </span>
+              </div>
+            }
+          />
 
           <div className="grid grid-cols-4 sm:grid-cols-7 gap-2 items-end h-44 pt-4">
             {series.map(pt => (
@@ -244,10 +250,10 @@ export const RegionalAnalyticsSection: React.FC<RegionalAnalyticsSectionProps> =
               </div>
             ))}
           </div>
-        </div>
+        </Eco3DSurface>
 
-        <div className="lg:col-span-4 p-4 sm:p-5 rounded-2xl eco-glass-card space-y-3">
-          <h3 className="text-sm font-black text-white">Muammo Yo‘nalishlari</h3>
+        <Eco3DSurface tone="card" className="lg:col-span-4 p-4 sm:p-5 space-y-3">
+          <EcoSectionHeader eyebrow="Tuzilma" title="Muammo Yo‘nalishlari" />
           <div className="space-y-2.5">
             {(data?.categoryBreakdown || []).map(cat => {
               const total = Math.max(1, data?.totals.reportsTotal || 1);
@@ -275,12 +281,12 @@ export const RegionalAnalyticsSection: React.FC<RegionalAnalyticsSectionProps> =
               </div>
             )}
           </div>
-        </div>
+        </Eco3DSurface>
       </div>
 
       {/* District Comparison Table */}
-      <div className="p-4 sm:p-5 rounded-2xl eco-glass-card space-y-3">
-        <h3 className="text-sm font-black text-white">Tumanlar Kesimida Taqqoslash</h3>
+      <Eco3DSurface tone="card" className="p-4 sm:p-5 space-y-3">
+        <EcoSectionHeader eyebrow="Tumanlar" title="Tumanlar Kesimida Taqqoslash" />
         <div className="overflow-x-auto">
           <table className="w-full text-left border-collapse min-w-[640px]">
             <thead className="sticky top-0 bg-[#041B12]/95 backdrop-blur-md text-emerald-100/75 border-b border-emerald-500/20">
@@ -323,7 +329,7 @@ export const RegionalAnalyticsSection: React.FC<RegionalAnalyticsSectionProps> =
             </tbody>
           </table>
         </div>
-      </div>
+      </Eco3DSurface>
     </div>
   );
 };

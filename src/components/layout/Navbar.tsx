@@ -27,6 +27,7 @@ import {
   Flame,
   ChevronRight,
   BookOpen,
+  Activity,
 } from 'lucide-react';
 import { motion, AnimatePresence } from 'framer-motion';
 import { useEco } from '../../context/EcoContext';
@@ -113,6 +114,7 @@ export const Navbar: React.FC = () => {
     { id: 'shop', label: t('nav.shop'), icon: ShoppingBag },
     { id: 'admin', label: t('nav.admin'), icon: ShieldAlert },
     { id: 'impact', label: 'Analitika', icon: BarChart3 },
+    { id: 'monitoring', label: 'Eco Monitoring', icon: Activity },
     { id: 'ai', label: t('nav.ai'), icon: Sparkles },
     { id: 'rewards', label: 'Mukofotlar', icon: Trophy },
     ...(canViewChampionship ? [{ id: 'championship', label: 'Battle', icon: Trophy }] : []),
@@ -137,8 +139,8 @@ export const Navbar: React.FC = () => {
     <header
       className={`sticky top-0 z-50 w-full transition-all duration-300 ${
         scrolled
-          ? 'bg-[#031910]/94 backdrop-blur-xl border-b border-[#00F5A0]/28 shadow-[0_10px_32px_-10px_rgba(0,0,0,0.68)]'
-          : 'bg-[#02140D]/72 backdrop-blur-md border-b border-emerald-400/12'
+          ? 'bg-[#02140D]/95 backdrop-blur-2xl border-b border-[#00F5A0]/24 shadow-[0_14px_38px_-12px_rgba(0,0,0,0.78)]'
+          : 'bg-[#02120B]/78 backdrop-blur-lg border-b border-emerald-400/12'
       }`}
     >
       <div className="max-w-7xl mx-auto px-3 sm:px-6 lg:px-8">
@@ -153,11 +155,13 @@ export const Navbar: React.FC = () => {
               <div className="relative shrink-0">
                 <div
                   style={{
-                    backgroundColor: hasCustomLogo ? 'rgba(5, 32, 21, 0.90)' : '#00F5A0',
+                    background: hasCustomLogo
+                      ? 'rgba(5, 32, 21, 0.90)'
+                      : 'linear-gradient(135deg, #34f5b0 0%, #059669 100%)',
                     color: '#03150D',
-                    borderColor: 'rgba(52, 211, 153, 0.35)',
+                    borderColor: 'rgba(167, 243, 208, 0.45)',
                   }}
-                  className="w-9 h-9 sm:w-10 sm:h-10 rounded-xl sm:rounded-2xl border flex items-center justify-center overflow-hidden shadow-[0_0_16px_rgba(0,245,160,0.22)] group-hover:scale-105 transition-transform"
+                  className="w-9 h-9 sm:w-10 sm:h-10 rounded-xl sm:rounded-2xl border flex items-center justify-center overflow-hidden shadow-[0_6px_20px_-4px_rgba(0,245,160,0.40),inset_0_1px_0_rgba(255,255,255,0.45)] group-hover:scale-105 transition-transform"
                 >
                   {hasCustomLogo ? (
                     <img
@@ -171,7 +175,7 @@ export const Navbar: React.FC = () => {
                 </div>
               </div>
               <div className="flex flex-col min-w-0 text-left">
-                <span className="font-display font-extrabold text-base sm:text-lg tracking-tight leading-none whitespace-nowrap text-white drop-shadow-[0_1px_6px_rgba(0,0,0,0.45)]">
+                <span className="font-display font-extrabold text-base sm:text-[19px] tracking-tight leading-none whitespace-nowrap text-white drop-shadow-[0_2px_8px_rgba(0,0,0,0.5)]">
                   {brandName.toLowerCase() === 'ecohero' ? (
                     <>
                       Eco<span style={{ color: '#00F5A0' }}>Hero</span>
@@ -180,24 +184,27 @@ export const Navbar: React.FC = () => {
                     brandName
                   )}
                 </span>
-                <span
-                  style={{ color: '#A7F3D0' }}
-                  className="text-[9px] sm:text-[10px] font-bold uppercase tracking-widest mt-0.5 whitespace-nowrap opacity-90"
-                >
-                  {brandSubtitle}
-                </span>
+                {brandSubtitle && (
+                  <span
+                    className="xl:hidden text-[9px] font-bold uppercase tracking-[0.2em] mt-0.5 whitespace-nowrap text-emerald-200/75"
+                  >
+                    {brandSubtitle}
+                  </span>
+                )}
               </div>
             </button>
           </div>
 
-          {/* Desktop Nav */}
-          <nav className="hidden xl:flex items-center rounded-full p-1 border backdrop-blur-md bg-[#041E14]/88 border-emerald-400/28 shadow-lg shadow-black/30">
+          {/* Desktop 3D Segmented Nav */}
+          <nav className="hidden xl:flex items-center rounded-full p-1 border backdrop-blur-xl bg-[#041D13]/90 border-emerald-400/24 shadow-[0_12px_28px_-10px_rgba(0,0,0,0.65),inset_0_1px_0_rgba(167,243,208,0.14)]">
             {navLinks.slice(0, 8).map(link => {
               const Icon = link.icon;
               const isActive =
                 activeTab === link.id ||
                 (link.id === 'missions' && activeTab === 'tasks') ||
-                (link.id === 'eco_bilim' && ['bilim', 'eco_tests'].includes(activeTab));
+                (link.id === 'eco_bilim' && ['bilim', 'eco_tests'].includes(activeTab)) ||
+                (link.id === 'monitoring' &&
+                  ['eco_monitoring', 'eco-monitoring', 'eco_intelligence'].includes(activeTab));
               return (
                 <button
                   key={link.id}
@@ -206,17 +213,18 @@ export const Navbar: React.FC = () => {
                   className={`relative flex items-center gap-1.5 px-3 py-1.5 text-xs font-bold rounded-full transition-colors whitespace-nowrap shrink-0 cursor-pointer ${
                     isActive
                       ? ''
-                      : 'text-emerald-100/85 hover:text-white'
+                      : 'text-emerald-100/80 hover:text-white'
                   }`}
                 >
                   {isActive && (
                     <motion.div
                       layoutId="nav-pill"
                       style={{
-                        background: 'linear-gradient(135deg, #00F5A0 0%, #22C55E 100%)',
+                        background: 'linear-gradient(135deg, #34f5b0 0%, #00e58f 55%, #10b981 100%)',
+                        boxShadow: '0 4px 14px -3px rgba(0, 245, 160, 0.55), inset 0 1px 0 rgba(255,255,255,0.55)',
                       }}
-                      className="absolute inset-0 rounded-full shadow-xs"
-                      transition={{ type: 'spring', duration: 0.45 }}
+                      className="absolute inset-0 rounded-full"
+                      transition={{ type: 'spring', stiffness: 360, damping: 30 }}
                     />
                   )}
                   <span className="relative z-10 flex items-center gap-1.5 whitespace-nowrap">

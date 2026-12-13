@@ -90,7 +90,7 @@ export const GiftGateConfigEditor: React.FC<GiftGateConfigEditorProps> = ({
   };
 
   return (
-    <div className="p-3.5 rounded-2xl eco-glass-subtle space-y-3 text-white">
+    <div className="p-3.5 rounded-2xl eco-well space-y-3 text-white">
       <div className="flex items-center justify-between gap-2">
         <span className="text-[11px] font-bold text-emerald-100 flex items-center gap-1.5">
           <ShieldCheck className="w-3.5 h-3.5 text-[#00F5A0]" />
@@ -168,7 +168,7 @@ export const GiftGateConfigEditor: React.FC<GiftGateConfigEditorProps> = ({
               {subs.map(sub => (
                 <div
                   key={sub.id}
-                  className="flex items-center justify-between gap-2 px-3 py-2 rounded-xl eco-glass-input"
+                  className="flex items-center justify-between gap-2 px-3 py-2 rounded-xl eco-glass-subtle"
                 >
                   <div className="flex items-center gap-2 min-w-0">
                     {renderPlatformIcon(sub.platform)}

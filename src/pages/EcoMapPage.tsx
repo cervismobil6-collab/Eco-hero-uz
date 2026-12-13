@@ -67,6 +67,8 @@ import {
   REPORT_COLOR_MAP,
 } from '../components/map/EcoGoogleMap';
 import { SchoolDigitalTwinPanel } from '../components/map/SchoolDigitalTwinPanel';
+import { EcoMetaLine } from '../components/common/Eco3DPrimitives';
+import { ECO_PHOTOS } from '../utils/ecoPhotos';
 
 const LazyEcoCesium3D = lazy(() => import('../components/map/EcoCesium3D'));
 
@@ -162,11 +164,7 @@ const STATUS_LABELS: Record<string, { label: string; tone: string }> = {
   rejected: { label: 'Rad etilgan', tone: 'text-emerald-100/80 bg-[#041B12]/90 border border-emerald-400/25' },
 };
 
-const FALLBACK_REPORT_SVG =
-  'data:image/svg+xml;utf8,' +
-  encodeURIComponent(
-    `<svg xmlns="http://www.w3.org/2000/svg" width="400" height="220" viewBox="0 0 400 220"><defs><linearGradient id="g" x1="0" x2="1" y1="0" y2="1"><stop offset="0%" stop-color="#1e293b"/><stop offset="100%" stop-color="#0f172a"/></linearGradient></defs><rect width="400" height="220" fill="url(#g)"/><text x="50%" y="50%" dominant-baseline="middle" text-anchor="middle" fill="#94a3b8" font-family="sans-serif" font-size="14">Rasm mavjud emas</text></svg>`
-  );
+const FALLBACK_REPORT_PHOTO = ECO_PHOTOS.recyclingHub;
 
 export const EcoMapPage: React.FC = () => {
   const {
@@ -1886,7 +1884,7 @@ export const EcoMapPage: React.FC = () => {
                   alt={activeReportMatch.title}
                   referrerPolicy="no-referrer"
                   onError={(e) => {
-                    e.currentTarget.src = FALLBACK_REPORT_SVG;
+                    e.currentTarget.src = FALLBACK_REPORT_PHOTO;
                   }}
                   className="w-full h-full object-cover"
                 />
@@ -1897,7 +1895,7 @@ export const EcoMapPage: React.FC = () => {
               {activeReportMatch.description}
             </p>
 
-            <div className="p-3.5 rounded-2xl eco-glass-subtle space-y-1.5 text-xs">
+            <div className="p-3.5 eco-well space-y-1.5 text-xs">
               <p className="font-semibold text-white flex items-center gap-1.5">
                 <MapPin className="w-3.5 h-3.5 text-[#00F5A0]" />
                 {activeReportMatch.address || activeReportMatch.district}

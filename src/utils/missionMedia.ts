@@ -1,6 +1,6 @@
 import { EcoMission, EcoMissionSubcategory } from '../types/eco';
 import { DEFAULT_SITE_IMAGES } from '../config/siteSettingsDefaults';
-import plantingPhoto from '../assets/images/mission_photo_planting_1795603120304.jpg';
+import plantingPhoto from '../assets/images/photo_youth_planting_1797134083352.jpg';
 import earthPhoto from '../assets/images/mission_photo_earth_1795603120184.jpg';
 import englishPhoto from '../assets/images/mission_photo_english_1795603120960.jpg';
 import booksPhoto from '../assets/images/mission_photo_books_1795603120993.jpg';
@@ -8,7 +8,7 @@ import biologyPhoto from '../assets/images/mission_photo_biology_1795603144271.j
 import mathPhoto from '../assets/images/mission_photo_math_1795603145270.jpg';
 import logicPhoto from '../assets/images/mission_photo_logic_1795603145582.jpg';
 import russianPhoto from '../assets/images/mission_photo_russian_1795603145306.jpg';
-import ecologyPhoto from '../assets/images/mission_photo_ecology_1795603146094.jpg';
+import ecologyPhoto from '../assets/images/photo_recycling_hub_1797134083399.jpg';
 import cleanNaturePhoto from '../assets/images/report_clean_nature_1795687843689.jpg';
 import marketGiftsPhoto from '../assets/images/market_eco_gifts_photo_1795843392666.jpg';
 import schoolChampPhoto from '../assets/images/school_championship_photo_1795843393072.jpg';

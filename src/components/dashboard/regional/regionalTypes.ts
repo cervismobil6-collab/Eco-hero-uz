@@ -85,7 +85,7 @@ export function getRegionalStatusLabel(status: string): { label: string; dotCls:
     return { label: "Ma'lumot kerak", dotCls: 'bg-amber-500', textCls: 'text-amber-600 dark:text-amber-400' };
   }
   if (s === 'rejected') {
-    return { label: 'Rad etilgan', dotCls: 'bg-slate-400', textCls: 'text-slate-500 dark:text-slate-400' };
+    return { label: 'Rad etilgan', dotCls: 'bg-emerald-100/45', textCls: 'text-emerald-100/60' };
   }
   return { label: 'Kutilmoqda', dotCls: 'bg-amber-500', textCls: 'text-amber-600 dark:text-amber-400' };
 }

@@ -3,6 +3,7 @@ import { Trophy, Crown, Lock, School as SchoolIcon, TrendingUp, Award } from 'lu
 import { DistrictLeaderboardDetailsResponse, DistrictUserGrowthResponse } from '../../../types/eco';
 import { StudentRatingManagerCard } from '../StudentRatingManagerCard';
 import { CoordinatorChampionshipPanel } from '../../championship/CoordinatorChampionshipPanel';
+import { AnimatedMetricNumber, Eco3DSurface } from '../../common/Eco3DPrimitives';
 
 interface DistrictRatingsSectionProps {
   region: string;
@@ -34,7 +35,7 @@ export const DistrictRatingsSection: React.FC<DistrictRatingsSectionProps> = ({
   return (
     <div className="space-y-4">
       {/* Sub-view switcher inside unified ratings section */}
-      <div className="p-3 rounded-2xl eco-glass-card flex flex-wrap gap-2">
+      <Eco3DSurface tone="panel" className="p-3 flex flex-wrap gap-2">
         {[
           { id: 'championship', label: 'Chempionat & Sardor Taqdirlash', icon: Crown },
           { id: 'schools', label: 'Maktablar TOP-3 & Reyting', icon: SchoolIcon },
@@ -56,7 +57,7 @@ export const DistrictRatingsSection: React.FC<DistrictRatingsSectionProps> = ({
             <span>{t.label}</span>
           </button>
         ))}
-      </div>
+      </Eco3DSurface>
 
       {/* 0. Anti-Cheat District Championship & School Captain Awards */}
       {subTab === 'championship' && (
@@ -73,36 +74,40 @@ export const DistrictRatingsSection: React.FC<DistrictRatingsSectionProps> = ({
           {top3Schools.length > 0 && (
             <div className="grid grid-cols-1 md:grid-cols-3 gap-3">
               {top3Schools.map((s, idx) => (
-                <div
+                <Eco3DSurface
                   key={s.id}
-                  className={`p-4 rounded-2xl eco-glass-card space-y-2 ${
+                  tone={idx === 0 ? 'vivid' : 'card'}
+                  interactiveTilt
+                  className={`p-4 space-y-2 ${
                     idx === 0
-                      ? 'bg-amber-500/15 !border-amber-500/45'
+                      ? 'border-amber-400/45'
                       : idx === 1
-                      ? 'bg-slate-400/10 !border-slate-300/35'
-                      : 'bg-orange-500/15 !border-orange-500/40'
+                      ? 'border-emerald-300/35'
+                      : 'border-orange-400/40'
                   }`}
                 >
                   <div className="flex items-center justify-between">
-                    <span className="px-2.5 py-0.5 rounded-lg bg-white/10 font-mono text-xs font-black text-white tabular-nums">
+                    <span className="px-2.5 py-0.5 rounded-lg eco-well font-mono text-xs font-black text-white tabular-nums">
                       #{s.rank} O‘RIN
                     </span>
-                    <Crown className={`w-4 h-4 ${idx === 0 ? 'text-amber-400' : idx === 1 ? 'text-slate-300' : 'text-orange-400'}`} />
+                    <Crown className={`w-4 h-4 ${idx === 0 ? 'text-amber-300' : idx === 1 ? 'text-emerald-200' : 'text-orange-300'}`} />
                   </div>
                   <div className="text-sm font-black text-white truncate">{s.name}</div>
                   <div className="text-[11px] text-emerald-100/70 truncate">
                     Sardor: {s.captainName || s.ambassadorName || '—'}
                   </div>
-                  <div className="flex items-center justify-between pt-2 border-t border-white/10 text-xs font-mono tabular-nums text-emerald-100/85">
+                  <div className="flex items-center justify-between pt-2 border-t border-emerald-500/20 text-xs font-mono tabular-nums text-emerald-100/85">
                     <span>{s.registeredStudentsCount} o‘quvchi</span>
-                    <span className="font-black text-[#00F5A0]">{s.realScore.toLocaleString()} ball</span>
+                    <span className="font-black text-[#00F5A0]">
+                      <AnimatedMetricNumber value={s.realScore} /> ball
+                    </span>
                   </div>
-                </div>
+                </Eco3DSurface>
               ))}
             </div>
           )}
 
-          <div className="p-4 rounded-2xl eco-glass-card space-y-3">
+          <Eco3DSurface tone="card" className="p-4 space-y-3">
             <div className="flex items-center justify-between">
               <h3 className="text-sm font-black text-white">Tumandagi barcha maktablar reytingi ({schoolRatings.length})</h3>
               <span className="text-xs font-mono text-[#00F5A0] tabular-nums">{districtDetails?.periodLabel || ''}</span>
@@ -145,13 +150,13 @@ export const DistrictRatingsSection: React.FC<DistrictRatingsSectionProps> = ({
                 </table>
               </div>
             )}
-          </div>
+          </Eco3DSurface>
         </div>
       )}
 
       {/* 2. Exclusive District Coordinators TOP-3 User-Growth Race */}
       {subTab === 'growth_race' && (
-        <div className="p-4 rounded-2xl eco-glass-card !border-amber-500/40 space-y-4 text-xs">
+        <Eco3DSurface tone="vivid" className="p-4 border-amber-400/40 space-y-4 text-xs">
           <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
             <div className="space-y-1">
               <div className="flex items-center gap-1.5 text-[11px] font-bold text-amber-400">
@@ -222,7 +227,7 @@ export const DistrictRatingsSection: React.FC<DistrictRatingsSectionProps> = ({
               </table>
             </div>
           )}
-        </div>
+        </Eco3DSurface>
       )}
 
       {/* 3. District Student Monthly Rating & Config */}
@@ -232,7 +237,7 @@ export const DistrictRatingsSection: React.FC<DistrictRatingsSectionProps> = ({
 
       {/* 4. District Coordinators Leaderboard */}
       {subTab === 'coordinators' && (
-        <div className="p-4 rounded-2xl eco-glass-card space-y-3 text-xs">
+        <Eco3DSurface tone="card" className="p-4 space-y-3 text-xs">
           <h3 className="text-sm font-black text-white">Tuman Koordinatorlari reytingi</h3>
           {lbLoading && leaders.length === 0 ? (
             <div className="py-8 text-center text-emerald-100/60">Yuklanmoqda...</div>
@@ -269,7 +274,7 @@ export const DistrictRatingsSection: React.FC<DistrictRatingsSectionProps> = ({
               </table>
             </div>
           )}
-        </div>
+        </Eco3DSurface>
       )}
     </div>
   );

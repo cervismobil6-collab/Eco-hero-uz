@@ -2,6 +2,7 @@ import React, { useEffect, useState } from 'react';
 import { Trophy, School as SchoolIcon, MapPin, Gift, Lock, Crown, Users, ArrowRight } from 'lucide-react';
 import { useEco } from '../../context/EcoContext';
 import { StudentRatingEntry, StudentRatingScopePayload, StudentRatingsCabinetResponse } from '../../types/eco';
+import { Eco3DSurface, EcoMetaLine, EcoSectionHeader } from '../common/Eco3DPrimitives';
 
 interface StudentCabinetRatingsPanelProps {
   compact?: boolean;
@@ -114,40 +115,37 @@ export const StudentCabinetRatingsPanel: React.FC<StudentCabinetRatingsPanelProp
   };
 
   return (
-    <section className="eco-glass-card rounded-3xl overflow-hidden text-white">
+    <Eco3DSurface variant="panel" className="rounded-3xl overflow-hidden text-white">
       {/* Header & Summary Strip */}
       <div className="p-5 sm:p-6 border-b border-emerald-500/20 space-y-5">
-        <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
-          <div className="space-y-1">
-            <h2 className="font-display text-lg font-extrabold text-white flex items-center gap-2">
-              <Trophy className="w-5 h-5 text-amber-400 shrink-0" />
-              <span>Jonli Oylik Reytinglarim (Maktab & Tuman)</span>
-            </h2>
-            <p className="text-xs text-emerald-100/75">
-              {current?.periodLabel || 'Joriy oy'} · Top-10 yetakchilar va ularning ortidan sizning aniq o‘rningiz
-            </p>
-          </div>
-          {onOpenFullRatings && (
-            <button
-              type="button"
-              onClick={onOpenFullRatings}
-              className="min-h-[44px] inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl eco-glass-subtle hover:border-[#00F5A0]/50 text-xs font-semibold text-[#00F5A0] whitespace-nowrap shrink-0 cursor-pointer"
-            >
-              <span>Barcha reytinglar</span>
-              <ArrowRight className="w-3.5 h-3.5" />
-            </button>
-          )}
-        </div>
+        <EcoSectionHeader
+          eyebrow={current?.periodLabel || 'Joriy oy'}
+          title="Jonli Oylik Reytinglarim (Maktab & Tuman)"
+          subtitle="Top-10 yetakchilar va ularning ortidan sizning aniq o'rningiz"
+          icon={<Trophy className="w-5 h-5 text-amber-400" />}
+          action={
+            onOpenFullRatings && (
+              <button
+                type="button"
+                onClick={onOpenFullRatings}
+                className="min-h-[42px] inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl eco-well hover:border-[#00F5A0]/50 text-xs font-semibold text-[#00F5A0] whitespace-nowrap shrink-0 cursor-pointer"
+              >
+                <span>Barcha reytinglar</span>
+                <ArrowRight className="w-3.5 h-3.5" />
+              </button>
+            )
+          }
+        />
 
         {/* Dual Rank Summary Row */}
         <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
           <button
             type="button"
             onClick={() => setActiveScope('school')}
-            className={`text-left p-4 rounded-2xl border transition-colors cursor-pointer min-h-[76px] ${
+            className={`text-left p-4 rounded-2xl border transition-all cursor-pointer min-h-[76px] eco-pressable ${
               activeScope === 'school'
-                ? 'border-[#00F5A0]/60 bg-emerald-500/15'
-                : 'eco-glass-subtle hover:border-emerald-500/40'
+                ? 'border-[#00F5A0]/60 bg-emerald-500/15 shadow-[0_10px_28px_-10px_rgba(0,245,160,0.32)]'
+                : 'eco-well hover:border-emerald-500/40'
             }`}
           >
             <div className="flex items-center justify-between gap-2 text-xs text-emerald-100/75">
@@ -172,10 +170,10 @@ export const StudentCabinetRatingsPanel: React.FC<StudentCabinetRatingsPanelProp
           <button
             type="button"
             onClick={() => setActiveScope('district')}
-            className={`text-left p-4 rounded-2xl border transition-colors cursor-pointer min-h-[76px] ${
+            className={`text-left p-4 rounded-2xl border transition-all cursor-pointer min-h-[76px] eco-pressable ${
               activeScope === 'district'
-                ? 'border-amber-400/60 bg-amber-500/10'
-                : 'eco-glass-subtle hover:border-emerald-500/40'
+                ? 'border-amber-400/60 bg-amber-500/10 shadow-[0_10px_28px_-10px_rgba(251,191,36,0.28)]'
+                : 'eco-well hover:border-emerald-500/40'
             }`}
           >
             <div className="flex items-center justify-between gap-2 text-xs text-emerald-100/75">
@@ -199,11 +197,11 @@ export const StudentCabinetRatingsPanel: React.FC<StudentCabinetRatingsPanelProp
         </div>
 
         {/* Segmented Control */}
-        <div className="flex items-center gap-1.5 p-1 eco-glass-subtle rounded-xl w-full sm:w-fit">
+        <div className="flex items-center gap-1.5 p-1 eco-well rounded-xl w-full sm:w-fit">
           <button
             type="button"
             onClick={() => setActiveScope('school')}
-            className={`flex-1 sm:flex-initial min-h-[44px] px-4 py-2 rounded-lg text-xs font-semibold whitespace-nowrap shrink-0 transition-colors cursor-pointer ${
+            className={`flex-1 sm:flex-initial min-h-[42px] px-4 py-2 rounded-lg text-xs font-semibold whitespace-nowrap shrink-0 transition-colors cursor-pointer ${
               activeScope === 'school'
                 ? 'eco-btn-neon'
                 : 'text-emerald-100/75 hover:text-white'
@@ -316,7 +314,7 @@ export const StudentCabinetRatingsPanel: React.FC<StudentCabinetRatingsPanelProp
       ) : (
         <div>
           {/* Active Prize Banner Strip */}
-          <div className="px-5 py-3 eco-glass-subtle border-x-0 border-t-0 flex flex-col lg:flex-row lg:items-center justify-between gap-2 text-xs">
+          <div className="px-5 py-3 eco-well rounded-none border-x-0 border-t-0 flex flex-col lg:flex-row lg:items-center justify-between gap-2 text-xs">
             <div className="flex flex-wrap items-center gap-x-4 gap-y-1">
               <span className="font-bold text-white inline-flex items-center gap-1.5">
                 <Crown className="w-3.5 h-3.5 text-amber-400" />
@@ -360,11 +358,14 @@ export const StudentCabinetRatingsPanel: React.FC<StudentCabinetRatingsPanelProp
 
           {/* Bottom Personal Position Summary */}
           {current.myEntry && (
-            <div className="px-5 py-3 border-t border-emerald-500/15 bg-emerald-950/35 flex flex-wrap items-center justify-between gap-2 text-xs">
-              <span className="text-emerald-100/80">
-                Jami ishtirokchilar: <b className="font-mono tabular-nums text-white">{current.totalParticipants}</b> · Sizning o‘rningiz:{' '}
-                <b className="font-mono tabular-nums text-[#00F5A0]">#{current.myRank}</b>
-              </span>
+            <div className="px-5 py-3 border-t border-emerald-500/15 eco-well rounded-none flex flex-wrap items-center justify-between gap-2 text-xs">
+              <EcoMetaLine
+                items={[
+                  `Jami ishtirokchilar: ${current.totalParticipants}`,
+                  `Sizning o'rningiz: #${current.myRank}`,
+                ]}
+                className="text-emerald-100/85 font-semibold"
+              />
               <span className="font-mono tabular-nums font-semibold text-amber-300">
                 {current.scope === 'school'
                   ? current.myRank === 1
@@ -406,6 +407,6 @@ export const StudentCabinetRatingsPanel: React.FC<StudentCabinetRatingsPanelProp
           )}
         </div>
       )}
-    </section>
+    </Eco3DSurface>
   );
 };

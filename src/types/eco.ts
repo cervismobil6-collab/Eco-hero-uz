@@ -1880,3 +1880,144 @@ export interface SiteSettingsConfig {
   updatedByName?: string;
 }
 
+export type MonitoringAqiLevelId =
+  | 'good'
+  | 'moderate'
+  | 'sensitive'
+  | 'unhealthy'
+  | 'very_unhealthy'
+  | 'hazardous'
+  | 'unknown';
+
+export interface MonitoringLocationOption {
+  id: string;
+  name: string;
+  region: string;
+  district?: string;
+  lat: number;
+  lng: number;
+  isDefaultHub?: boolean;
+}
+
+export interface MonitoringWeatherCurrent {
+  temperature: number | null;
+  apparentTemperature: number | null;
+  humidity: number | null;
+  windSpeed: number | null;
+  windDirection: number | null;
+  precipitationProbability: number | null;
+  cloudCover: number | null;
+  uvIndex: number | null;
+  weatherCode: number | null;
+  isDay: boolean | null;
+  time: string | null;
+}
+
+export interface MonitoringWeatherHourlyPoint {
+  time: string;
+  temperature: number | null;
+  humidity: number | null;
+  precipitationProbability: number | null;
+  windSpeed: number | null;
+  cloudCover: number | null;
+  uvIndex: number | null;
+  weatherCode: number | null;
+}
+
+export interface MonitoringWeatherDailyPoint {
+  date: string;
+  weatherCode: number | null;
+  temperatureMax: number | null;
+  temperatureMin: number | null;
+  precipitationProbabilityMax: number | null;
+  windSpeedMax: number | null;
+  uvIndexMax: number | null;
+}
+
+export interface MonitoringAirQualityCurrent {
+  europeanAqi: number | null;
+  usAqi: number | null;
+  pm25: number | null;
+  pm10: number | null;
+  nitrogenDioxide: number | null;
+  ozone: number | null;
+  carbonMonoxide: number | null;
+  sulphurDioxide: number | null;
+  time: string | null;
+}
+
+export interface MonitoringAirQualityHourlyPoint {
+  time: string;
+  europeanAqi: number | null;
+  usAqi: number | null;
+  pm25: number | null;
+  pm10: number | null;
+}
+
+export interface MonitoringSnapshotResponse {
+  success: boolean;
+  location: {
+    id?: string;
+    name: string;
+    region: string;
+    lat: number;
+    lng: number;
+    sourceMode: 'gps' | 'manual';
+  };
+  weather: {
+    current: MonitoringWeatherCurrent;
+    hourly24h: MonitoringWeatherHourlyPoint[];
+    daily7d: MonitoringWeatherDailyPoint[];
+    timezone: string;
+    sourceLabel: string;
+  };
+  airQuality: {
+    current: MonitoringAirQualityCurrent;
+    hourly24h: MonitoringAirQualityHourlyPoint[];
+    timezone: string;
+    sourceLabel: string;
+    isModelEstimate: boolean;
+  };
+  fetchedAt: string;
+  cached: boolean;
+  cacheTtlMinutes: number;
+  error?: string;
+}
+
+export interface MonitoringCompareRegionItem {
+  id: string;
+  name: string;
+  region: string;
+  lat: number;
+  lng: number;
+  europeanAqi: number | null;
+  usAqi: number | null;
+  pm25: number | null;
+  pm10: number | null;
+  temperature: number | null;
+  humidity: number | null;
+  windSpeed: number | null;
+  weatherCode: number | null;
+  fetchedAt: string;
+  error?: string;
+}
+
+export interface MonitoringCompareResponse {
+  success: boolean;
+  items: MonitoringCompareRegionItem[];
+  fetchedAt: string;
+  cachedCount: number;
+  sourceLabel: string;
+}
+
+export interface MonitoringAiAnalysisResult {
+  summaryUz: string;
+  airVerdictUz: string;
+  possibleDriversUz: string[];
+  recommendationsUz: string[];
+  sensitiveGroupsAdviceUz: string;
+  disclaimerUz: string;
+  modelUsed?: string;
+  generatedAt: string;
+}
+

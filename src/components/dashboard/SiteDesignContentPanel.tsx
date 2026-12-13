@@ -29,7 +29,6 @@ import {
 } from '../../types/eco';
 import {
   DEFAULT_SITE_IMAGES,
-  DEFAULT_SITE_SETTINGS,
   SITE_IMAGE_SLOTS,
   SiteImageSlotMeta,
   mergeSiteSettings,
@@ -37,6 +36,12 @@ import {
 import { NATIONAL_THEME_PRESETS, NATIONAL_PATTERN_OPTIONS } from '../../config/themes';
 import { DEFAULT_TRANSLATIONS, TRANSLATION_KEY_META } from '../../i18n/translations';
 import { resolveMediaUrl } from '../../utils/api';
+import { ECO_PHOTOS } from '../../utils/ecoPhotos';
+import {
+  Eco3DSurface,
+  EcoMetaLine,
+  EcoSectionHeader,
+} from '../common/Eco3DPrimitives';
 
 type AdminDesignTab = 'images' | 'themes' | 'cards' | 'texts';
 
@@ -239,7 +244,7 @@ export const SiteDesignContentPanel: React.FC = () => {
       title: { uz: 'Yangi bo‘lim', ru: 'Новый раздел', en: 'New section' },
       subtitle: { uz: 'Qisqacha izoh', ru: 'Краткое описание', en: 'Short description' },
       actionLabel: { uz: 'Ochish', ru: 'Открыть', en: 'Open' },
-      imageUrl: '/assets/eco/eco_forest.jpg',
+      imageUrl: ECO_PHOTOS.heroForest,
       targetTab: 'missions',
       visible: true,
       order: sortedCards.length,
@@ -266,52 +271,44 @@ export const SiteDesignContentPanel: React.FC = () => {
   return (
     <div className="space-y-5">
       {/* Top Header & Save Bar */}
-      <div className="p-4 sm:p-5 rounded-2xl eco-glass-panel flex flex-col lg:flex-row lg:items-center lg:justify-between gap-4">
-        <div>
-          <div className="flex items-center gap-2">
-            <span className="inline-flex items-center justify-center w-8 h-8 rounded-xl bg-emerald-500/15 text-[#00F5A0] border border-emerald-500/25">
-              <Palette className="w-4 h-4" />
-            </span>
-            <h2 className="text-lg sm:text-xl font-black text-white tracking-tight">
-              Dizayn va kontent
-            </h2>
-            {hasChanges && (
-              <span className="px-2 py-0.5 text-[11px] font-bold rounded-lg bg-amber-500/15 text-amber-300 border border-amber-500/30">
-                Saqlanmagan o‘zgarishlar
-              </span>
-            )}
-          </div>
-          <p className="text-xs sm:text-sm text-emerald-100/75 mt-1">
-            Rasmlar, logotip, rang mavzulari, bosh sahifa kartalari va matnlarni kodga tegmasdan jonli boshqaring.
-          </p>
-        </div>
+      <Eco3DSurface variant="vivid" className="p-4 sm:p-5 rounded-3xl">
+        <EcoSectionHeader
+          eyebrow="Platforma Brendi va Dizayn Markazi"
+          title="Dizayn va kontent"
+          subtitle="Rasmlar, logotip, rang mavzulari, bosh sahifa kartalari va matnlarni kodga tegmasdan jonli boshqaring."
+          icon={<Palette className="w-5 h-5" />}
+          action={
+            <div className="flex flex-wrap items-center gap-2.5">
+              {hasChanges && (
+                <EcoMetaLine items={['Saqlanmagan o‘zgarishlar']} className="text-amber-300 font-bold" />
+              )}
+              <button
+                type="button"
+                onClick={handleReset}
+                disabled={resetting || saving}
+                className={`min-h-[44px] px-3.5 py-2.5 rounded-xl eco-pressable text-xs font-bold border inline-flex items-center gap-1.5 transition-colors cursor-pointer ${
+                  confirmReset
+                    ? 'bg-rose-600 text-white border-rose-600'
+                    : 'eco-well text-emerald-100 hover:border-emerald-400/50'
+                }`}
+              >
+                {resetting ? <Loader2 className="w-3.5 h-3.5 animate-spin" /> : <RotateCcw className="w-3.5 h-3.5" />}
+                {confirmReset ? 'Tasdiqlash: Standartga qaytarish' : 'Standart holatga qaytarish'}
+              </button>
 
-        <div className="flex flex-wrap items-center gap-2.5">
-          <button
-            type="button"
-            onClick={handleReset}
-            disabled={resetting || saving}
-            className={`min-h-[44px] px-3.5 py-2.5 rounded-xl text-xs font-bold border inline-flex items-center gap-1.5 transition-colors cursor-pointer ${
-              confirmReset
-                ? 'bg-rose-600 text-white border-rose-600'
-                : 'eco-glass-subtle text-emerald-100 hover:border-emerald-400/50'
-            }`}
-          >
-            {resetting ? <Loader2 className="w-3.5 h-3.5 animate-spin" /> : <RotateCcw className="w-3.5 h-3.5" />}
-            {confirmReset ? 'Tasdiqlash: Standartga qaytarish' : 'Standart holatga qaytarish'}
-          </button>
-
-          <button
-            type="button"
-            onClick={handleSave}
-            disabled={saving}
-            className="min-h-[44px] px-4 py-2.5 rounded-xl text-xs font-bold eco-btn-neon inline-flex items-center gap-1.5 hover:opacity-95 disabled:opacity-60 cursor-pointer"
-          >
-            {saving ? <Loader2 className="w-3.5 h-3.5 animate-spin" /> : <Save className="w-3.5 h-3.5" />}
-            {saving ? 'Saqlanmoqda...' : 'Saqlash'}
-          </button>
-        </div>
-      </div>
+              <button
+                type="button"
+                onClick={handleSave}
+                disabled={saving}
+                className="min-h-[44px] px-4 py-2.5 rounded-xl text-xs font-bold eco-btn-neon eco-pressable inline-flex items-center gap-1.5 hover:opacity-95 disabled:opacity-60 cursor-pointer"
+              >
+                {saving ? <Loader2 className="w-3.5 h-3.5 animate-spin" /> : <Save className="w-3.5 h-3.5" />}
+                {saving ? 'Saqlanmoqda...' : 'Saqlash'}
+              </button>
+            </div>
+          }
+        />
+      </Eco3DSurface>
 
       {/* Sub-navigation Tabs */}
       <div className="flex flex-wrap gap-2">
@@ -328,10 +325,10 @@ export const SiteDesignContentPanel: React.FC = () => {
               key={tab.id}
               type="button"
               onClick={() => setSubTab(tab.id)}
-              className={`min-h-[44px] px-3.5 py-2 rounded-xl text-xs sm:text-sm font-bold inline-flex items-center gap-2 transition-colors cursor-pointer ${
+              className={`min-h-[44px] px-3.5 py-2 rounded-xl eco-pressable text-xs sm:text-sm font-bold inline-flex items-center gap-2 transition-colors cursor-pointer ${
                 active
                   ? 'eco-btn-neon'
-                  : 'eco-glass-subtle text-emerald-100/80 hover:text-white'
+                  : 'eco-well text-emerald-100/80 hover:text-white'
               }`}
             >
               <Icon className="w-4 h-4" />
@@ -344,33 +341,31 @@ export const SiteDesignContentPanel: React.FC = () => {
       {/* TAB 1: IMAGES & MEDIA */}
       {subTab === 'images' && (
         <div className="space-y-6">
-          <div className="p-4 sm:p-5 rounded-2xl eco-glass-card space-y-4">
-            <div className="flex flex-wrap items-center justify-between gap-3">
-              <div>
-                <h3 className="text-base font-black text-white">
-                  Ilova va Botning asosiy rasmlari
-                </h3>
-                <p className="text-xs text-emerald-100/70">
-                  Yuklangan barcha rasmlar serverning /data/uploads papkasiga saqlanadi va barcha qurilmalarda ko‘rinadi.
-                </p>
-              </div>
-              <div className="flex flex-wrap gap-1.5">
-                {(Object.keys(GROUP_LABELS) as (SiteImageSlotMeta['group'] | 'all')[]).map((g) => (
-                  <button
-                    key={g}
-                    type="button"
-                    onClick={() => setImageGroupFilter(g)}
-                    className={`px-2.5 py-1.5 rounded-lg text-[11px] font-bold border cursor-pointer ${
-                      imageGroupFilter === g
-                        ? 'bg-emerald-600 text-white border-emerald-600'
-                        : 'eco-glass-subtle text-emerald-100/80 hover:text-white'
-                    }`}
-                  >
-                    {GROUP_LABELS[g]}
-                  </button>
-                ))}
-              </div>
-            </div>
+          <Eco3DSurface variant="panel" className="p-4 sm:p-5 rounded-3xl space-y-4">
+            <EcoSectionHeader
+              eyebrow="Media Kutubxonasi"
+              title="Ilova va Botning asosiy rasmlari"
+              subtitle="Yuklangan barcha rasmlar serverning /data/uploads papkasiga saqlanadi va barcha qurilmalarda ko‘rinadi."
+              icon={<ImageIcon className="w-5 h-5" />}
+              action={
+                <div className="flex flex-wrap gap-1.5">
+                  {(Object.keys(GROUP_LABELS) as (SiteImageSlotMeta['group'] | 'all')[]).map((g) => (
+                    <button
+                      key={g}
+                      type="button"
+                      onClick={() => setImageGroupFilter(g)}
+                      className={`px-2.5 py-1.5 rounded-lg text-[11px] font-bold border cursor-pointer ${
+                        imageGroupFilter === g
+                          ? 'eco-btn-neon border-transparent'
+                          : 'eco-well text-emerald-100/80 hover:text-white'
+                      }`}
+                    >
+                      {GROUP_LABELS[g]}
+                    </button>
+                  ))}
+                </div>
+              }
+            />
 
             <div className="grid grid-cols-1 md:grid-cols-2 gap-3.5">
               {filteredSlots.map((slot) => {
@@ -381,9 +376,9 @@ export const SiteDesignContentPanel: React.FC = () => {
                 return (
                   <div
                     key={slot.key}
-                    className="p-3.5 rounded-xl eco-glass-subtle flex gap-3 items-start"
+                    className="p-3.5 rounded-2xl eco-well flex gap-3 items-start"
                   >
-                    <div className="w-20 h-20 rounded-xl eco-glass-subtle overflow-hidden shrink-0 flex items-center justify-center">
+                    <div className="w-20 h-20 rounded-xl eco-photo-frame overflow-hidden shrink-0 flex items-center justify-center">
                       {previewSrc ? (
                         <img
                           src={previewSrc}
@@ -391,7 +386,7 @@ export const SiteDesignContentPanel: React.FC = () => {
                           className="w-full h-full object-cover"
                         />
                       ) : (
-                        <ImageIcon className="w-6 h-6 text-slate-400" />
+                        <ImageIcon className="w-6 h-6 text-emerald-200/50" />
                       )}
                     </div>
 
@@ -419,7 +414,7 @@ export const SiteDesignContentPanel: React.FC = () => {
                       />
 
                       <div className="flex items-center gap-2">
-                        <label className="px-2.5 py-1.5 rounded-lg text-[11px] font-bold bg-emerald-600 text-white hover:bg-emerald-700 inline-flex items-center gap-1.5 cursor-pointer">
+                        <label className="px-2.5 py-1.5 rounded-lg text-[11px] font-bold eco-btn-neon inline-flex items-center gap-1.5 cursor-pointer">
                           {isUploading ? (
                             <Loader2 className="w-3.5 h-3.5 animate-spin" />
                           ) : (
@@ -459,41 +454,39 @@ export const SiteDesignContentPanel: React.FC = () => {
                 );
               })}
             </div>
-          </div>
+          </Eco3DSurface>
 
           {/* Quick-edit existing catalog items' images */}
-          <div className="p-4 sm:p-5 rounded-2xl eco-glass-card space-y-4">
-            <div className="flex flex-wrap items-center justify-between gap-3">
-              <div>
-                <h3 className="text-base font-black text-white">
-                  Mavjud mahsulot, missiya, post va reklama rasmlari
-                </h3>
-                <p className="text-xs text-emerald-100/70">
-                  Har bir bo‘limdagi alohida kartochkalarning surati yuklanishi bilan darhol bazada yangilanadi.
-                </p>
-              </div>
-              <div className="flex flex-wrap gap-1.5">
-                {[
-                  { id: 'shop' as const, label: `Eco Bozor (${shopItems.length})` },
-                  { id: 'missions' as const, label: `Missiyalar (${ecoMissions.length})` },
-                  { id: 'posts' as const, label: `Yangiliklar (${homePosts.length})` },
-                  { id: 'ads' as const, label: `Reklamalar (${ecoAds.length})` },
-                ].map((et) => (
-                  <button
-                    key={et.id}
-                    type="button"
-                    onClick={() => setEntityImageType(et.id)}
-                    className={`px-3 py-1.5 rounded-lg text-xs font-bold border cursor-pointer ${
-                      entityImageType === et.id
-                        ? 'bg-emerald-600 text-white border-emerald-600'
-                        : 'eco-glass-subtle text-emerald-100/80 hover:text-white'
-                    }`}
-                  >
-                    {et.label}
-                  </button>
-                ))}
-              </div>
-            </div>
+          <Eco3DSurface variant="panel" className="p-4 sm:p-5 rounded-3xl space-y-4">
+            <EcoSectionHeader
+              eyebrow="Jonli Almashtirish"
+              title="Mavjud mahsulot, missiya, post va reklama rasmlari"
+              subtitle="Har bir bo‘limdagi alohida kartochkalarning surati yuklanishi bilan darhol bazada yangilanadi."
+              icon={<Sparkles className="w-5 h-5" />}
+              action={
+                <div className="flex flex-wrap gap-1.5">
+                  {[
+                    { id: 'shop' as const, label: `Eco Bozor (${shopItems.length})` },
+                    { id: 'missions' as const, label: `Missiyalar (${ecoMissions.length})` },
+                    { id: 'posts' as const, label: `Yangiliklar (${homePosts.length})` },
+                    { id: 'ads' as const, label: `Reklamalar (${ecoAds.length})` },
+                  ].map((et) => (
+                    <button
+                      key={et.id}
+                      type="button"
+                      onClick={() => setEntityImageType(et.id)}
+                      className={`px-3 py-1.5 rounded-lg text-xs font-bold border cursor-pointer ${
+                        entityImageType === et.id
+                          ? 'eco-btn-neon border-transparent'
+                          : 'eco-well text-emerald-100/80 hover:text-white'
+                      }`}
+                    >
+                      {et.label}
+                    </button>
+                  ))}
+                </div>
+              }
+            />
 
             <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-3">
               {(entityImageType === 'shop'
@@ -508,19 +501,19 @@ export const SiteDesignContentPanel: React.FC = () => {
                 return (
                   <div
                     key={entry.id}
-                    className="p-3 rounded-xl eco-glass-subtle flex items-center gap-3"
+                    className="p-3 rounded-2xl eco-well flex items-center gap-3"
                   >
-                    <div className="w-14 h-14 rounded-lg eco-glass-subtle overflow-hidden shrink-0 flex items-center justify-center">
+                    <div className="w-14 h-14 rounded-xl eco-photo-frame overflow-hidden shrink-0 flex items-center justify-center">
                       {entry.img ? (
                         <img src={resolveMediaUrl(entry.img)} alt={entry.title} className="w-full h-full object-cover" />
                       ) : (
-                        <ImageIcon className="w-5 h-5 text-slate-400" />
+                        <ImageIcon className="w-5 h-5 text-emerald-200/50" />
                       )}
                     </div>
                     <div className="flex-1 min-w-0">
                       <div className="text-xs font-bold text-white truncate">{entry.title}</div>
                       <div className="text-[11px] text-emerald-100/70 truncate mb-1.5">{entry.meta}</div>
-                      <label className="px-2.5 py-1 rounded-lg text-[11px] font-bold bg-emerald-600 text-white hover:bg-emerald-700 inline-flex items-center gap-1 cursor-pointer">
+                      <label className="px-2.5 py-1 rounded-lg text-[11px] font-bold eco-btn-neon inline-flex items-center gap-1 cursor-pointer">
                         {isUp ? <Loader2 className="w-3 h-3 animate-spin" /> : <Upload className="w-3 h-3" />}
                         Almashtirish
                         <input
@@ -540,7 +533,7 @@ export const SiteDesignContentPanel: React.FC = () => {
                 );
               })}
             </div>
-          </div>
+          </Eco3DSurface>
         </div>
       )}
 
@@ -548,7 +541,7 @@ export const SiteDesignContentPanel: React.FC = () => {
       {subTab === 'themes' && (
         <div className="space-y-5">
           {/* 7 National Theme Presets */}
-          <div className="p-4 sm:p-5 rounded-2xl eco-glass-card space-y-4">
+          <Eco3DSurface variant="panel" className="p-4 sm:p-5 rounded-3xl space-y-4">
             <div className="flex flex-wrap items-center justify-between gap-2">
               <div>
                 <h3 className="text-base font-black text-white">
@@ -583,10 +576,10 @@ export const SiteDesignContentPanel: React.FC = () => {
                     key={presetId}
                     type="button"
                     onClick={() => selectThemePreset(presetId)}
-                    className={`p-3.5 rounded-xl border text-left transition-all cursor-pointer ${
+                    className={`p-3.5 rounded-2xl border text-left transition-all cursor-pointer eco-pressable ${
                       isSelected
                         ? 'border-[#00F5A0]/60 bg-emerald-500/15 ring-1 ring-emerald-400/40'
-                        : 'eco-glass-subtle hover:border-emerald-400/40'
+                        : 'eco-well hover:border-emerald-400/40'
                     }`}
                   >
                     <div className="flex items-center justify-between gap-2 mb-2">
@@ -607,11 +600,11 @@ export const SiteDesignContentPanel: React.FC = () => {
                 );
               })}
             </div>
-          </div>
+          </Eco3DSurface>
 
           {/* Custom Colors & National Pattern */}
           <div className="grid grid-cols-1 lg:grid-cols-2 gap-5">
-            <div className="p-4 sm:p-5 rounded-2xl eco-glass-card space-y-4">
+            <Eco3DSurface variant="panel" className="p-4 sm:p-5 rounded-3xl space-y-4">
               <div className="flex items-center justify-between">
                 <div>
                   <h3 className="text-base font-black text-white">Maxsus rang sozlamalari</h3>
@@ -627,7 +620,7 @@ export const SiteDesignContentPanel: React.FC = () => {
                       theme: { ...prev.theme, customColors: {} },
                     }))
                   }
-                  className="text-xs font-bold text-emerald-700 dark:text-emerald-400 hover:underline inline-flex items-center gap-1 cursor-pointer"
+                  className="text-xs font-bold text-[#00F5A0] hover:underline inline-flex items-center gap-1 cursor-pointer"
                 >
                   <RefreshCw className="w-3.5 h-3.5" />
                   Tozalash
@@ -694,9 +687,9 @@ export const SiteDesignContentPanel: React.FC = () => {
                   );
                 })}
               </div>
-            </div>
+            </Eco3DSurface>
 
-            <div className="p-4 sm:p-5 rounded-2xl eco-glass-card space-y-4">
+            <Eco3DSurface variant="panel" className="p-4 sm:p-5 rounded-3xl space-y-4">
               <div>
                 <h3 className="text-base font-black text-white">Milliy naqsh va brend</h3>
                 <p className="text-xs text-emerald-100/70">
@@ -720,7 +713,7 @@ export const SiteDesignContentPanel: React.FC = () => {
                       className={`p-2.5 rounded-xl border text-left cursor-pointer ${
                         active
                           ? 'border-[#00F5A0]/60 bg-emerald-500/15'
-                          : 'eco-glass-subtle'
+                          : 'eco-well'
                       }`}
                     >
                       <div className="text-xs font-bold text-white">{p.label.uz}</div>
@@ -747,7 +740,7 @@ export const SiteDesignContentPanel: React.FC = () => {
                       theme: { ...prev.theme, patternOpacity: Number(e.target.value) },
                     }))
                   }
-                  className="w-full accent-emerald-600"
+                  className="w-full accent-[#00F5A0]"
                 />
               </div>
 
@@ -809,32 +802,30 @@ export const SiteDesignContentPanel: React.FC = () => {
                   />
                 </div>
               </div>
-            </div>
+            </Eco3DSurface>
           </div>
         </div>
       )}
 
       {/* TAB 3: HOME CARDS */}
       {subTab === 'cards' && (
-        <div className="p-4 sm:p-5 rounded-2xl eco-glass-card space-y-4">
-          <div className="flex flex-wrap items-center justify-between gap-3">
-            <div>
-              <h3 className="text-base font-black text-white">
-                Bosh sahifa tezkor kartalari
-              </h3>
-              <p className="text-xs text-emerald-100/70">
-                Kartalarni qo‘shing, tartibini o‘zgartiring, rasm va havolasini tahrirlang.
-              </p>
-            </div>
-            <button
-              type="button"
-              onClick={addHomeCard}
-              className="px-3.5 py-2 rounded-xl text-xs font-bold eco-btn-primary inline-flex items-center gap-1.5 cursor-pointer"
-            >
-              <Plus className="w-4 h-4" />
-              Yangi karta qo‘shish
-            </button>
-          </div>
+        <Eco3DSurface variant="panel" className="p-4 sm:p-5 rounded-3xl space-y-4">
+          <EcoSectionHeader
+            eyebrow="Navigatsiya Bloklari"
+            title="Bosh sahifa tezkor kartalari"
+            subtitle="Kartalarni qo‘shing, tartibini o‘zgartiring, rasm va havolasini tahrirlang."
+            icon={<LayoutGrid className="w-5 h-5" />}
+            action={
+              <button
+                type="button"
+                onClick={addHomeCard}
+                className="px-3.5 py-2 min-h-[42px] rounded-xl text-xs font-bold eco-btn-neon eco-pressable inline-flex items-center gap-1.5 cursor-pointer"
+              >
+                <Plus className="w-4 h-4" />
+                Yangi karta qo‘shish
+              </button>
+            }
+          />
 
           <div className="space-y-4">
             {sortedCards.map((card, index) => {
@@ -842,11 +833,11 @@ export const SiteDesignContentPanel: React.FC = () => {
               return (
                 <div
                   key={card.id}
-                  className="p-4 rounded-xl eco-glass-subtle space-y-3"
+                  className="p-4 rounded-2xl eco-well space-y-3"
                 >
                   <div className="flex flex-wrap items-center justify-between gap-2">
                     <div className="flex items-center gap-2">
-                      <span className="px-2 py-0.5 rounded-md text-[11px] font-bold bg-white/10 text-emerald-100/85 tabular-nums">
+                      <span className="text-xs font-mono font-black text-[#00F5A0] tabular-nums">
                         #{index + 1}
                       </span>
                       <span className="text-sm font-black text-white">{card.title.uz}</span>
@@ -866,7 +857,7 @@ export const SiteDesignContentPanel: React.FC = () => {
                         className={`px-2.5 py-1.5 rounded-lg text-[11px] font-bold inline-flex items-center gap-1 border cursor-pointer ${
                           card.visible
                             ? 'bg-emerald-500/15 text-[#00F5A0] border-emerald-500/30'
-                            : 'bg-white/5 text-emerald-100/60 border-white/15'
+                            : 'bg-[#041810]/70 text-emerald-100/60 border-emerald-500/20'
                         }`}
                       >
                         {card.visible ? <Eye className="w-3.5 h-3.5" /> : <EyeOff className="w-3.5 h-3.5" />}
@@ -899,7 +890,7 @@ export const SiteDesignContentPanel: React.FC = () => {
                             homeCards: prev.homeCards.filter((c) => c.id !== card.id),
                           }))
                         }
-                        className="p-1.5 rounded-lg border border-rose-200 dark:border-rose-500/30 text-rose-600 hover:bg-rose-50 dark:hover:bg-rose-500/10 cursor-pointer"
+                        className="p-1.5 rounded-lg border border-rose-500/30 bg-rose-500/10 text-rose-400 hover:bg-rose-500/20 cursor-pointer"
                         title="O'chirish"
                       >
                         <Trash2 className="w-3.5 h-3.5" />
@@ -909,7 +900,7 @@ export const SiteDesignContentPanel: React.FC = () => {
 
                   <div className="grid grid-cols-1 lg:grid-cols-[150px_1fr] gap-4">
                     <div className="space-y-2">
-                      <div className="aspect-[4/3] rounded-xl overflow-hidden eco-glass-subtle">
+                      <div className="aspect-[4/3] rounded-xl overflow-hidden eco-photo-frame">
                         <img
                           src={resolveMediaUrl(card.imageUrl)}
                           alt={card.title.uz}
@@ -917,7 +908,7 @@ export const SiteDesignContentPanel: React.FC = () => {
                           className="w-full h-full object-cover"
                         />
                       </div>
-                      <label className="w-full px-2.5 py-1.5 rounded-lg text-[11px] font-bold bg-emerald-600 text-white hover:bg-emerald-700 inline-flex items-center justify-center gap-1.5 cursor-pointer">
+                      <label className="w-full px-2.5 py-1.5 rounded-lg text-[11px] font-bold eco-btn-neon inline-flex items-center justify-center gap-1.5 cursor-pointer">
                         {isUploading ? <Loader2 className="w-3.5 h-3.5 animate-spin" /> : <Upload className="w-3.5 h-3.5" />}
                         Rasm yuklash
                         <input
@@ -1036,43 +1027,40 @@ export const SiteDesignContentPanel: React.FC = () => {
               );
             })}
           </div>
-        </div>
+        </Eco3DSurface>
       )}
 
       {/* TAB 4: TEXTS & TRANSLATIONS */}
       {subTab === 'texts' && (
-        <div className="p-4 sm:p-5 rounded-2xl eco-glass-card space-y-4">
-          <div className="flex flex-wrap items-center justify-between gap-3">
-            <div>
-              <h3 className="text-base font-black text-white">
-                Ilova matnlari va tarjimalar
-              </h3>
-              <p className="text-xs text-emerald-100/70">
-                Har bir til uchun sarlavha, tugma va shiorlarni tahrirlang. Bo‘sh qoldirilsa standart matn chiqadi.
-              </p>
-            </div>
-
-            <div className="flex items-center gap-1.5">
-              {[
-                { id: 'uz' as const, label: "O'zbekcha" },
-                { id: 'ru' as const, label: 'Русский' },
-                { id: 'en' as const, label: 'English' },
-              ].map((l) => (
-                <button
-                  key={l.id}
-                  type="button"
-                  onClick={() => setTextLang(l.id)}
-                  className={`px-3 py-1.5 rounded-lg text-xs font-bold border cursor-pointer ${
-                    textLang === l.id
-                      ? 'bg-emerald-600 text-white border-emerald-600'
-                      : 'eco-glass-subtle text-emerald-100/80 hover:text-white'
-                  }`}
-                >
-                  {l.label}
-                </button>
-              ))}
-            </div>
-          </div>
+        <Eco3DSurface variant="panel" className="p-4 sm:p-5 rounded-3xl space-y-4">
+          <EcoSectionHeader
+            eyebrow="Ko‘p tilli tizim"
+            title="Ilova matnlari va tarjimalar"
+            subtitle="Har bir til uchun sarlavha, tugma va shiorlarni tahrirlang. Bo‘sh qoldirilsa standart matn chiqadi."
+            icon={<Type className="w-5 h-5" />}
+            action={
+              <div className="flex items-center gap-1.5">
+                {[
+                  { id: 'uz' as const, label: "O'zbekcha" },
+                  { id: 'ru' as const, label: 'Русский' },
+                  { id: 'en' as const, label: 'English' },
+                ].map((l) => (
+                  <button
+                    key={l.id}
+                    type="button"
+                    onClick={() => setTextLang(l.id)}
+                    className={`px-3 py-1.5 rounded-lg text-xs font-bold border cursor-pointer ${
+                      textLang === l.id
+                        ? 'eco-btn-neon border-transparent'
+                        : 'eco-well text-emerald-100/80 hover:text-white'
+                    }`}
+                  >
+                    {l.label}
+                  </button>
+                ))}
+              </div>
+            }
+          />
 
           <div className="flex flex-col sm:flex-row gap-2.5">
             <div className="relative flex-1">
@@ -1108,7 +1096,7 @@ export const SiteDesignContentPanel: React.FC = () => {
               return (
                 <div
                   key={item.key}
-                  className="p-3 rounded-xl eco-glass-subtle space-y-1.5"
+                  className="p-3 rounded-2xl eco-well space-y-1.5"
                 >
                   <div className="flex flex-wrap items-center justify-between gap-2">
                     <span className="text-xs font-bold text-white">{item.label}</span>
@@ -1160,7 +1148,7 @@ export const SiteDesignContentPanel: React.FC = () => {
               );
             })}
           </div>
-        </div>
+        </Eco3DSurface>
       )}
     </div>
   );

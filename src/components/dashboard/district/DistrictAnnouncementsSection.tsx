@@ -3,6 +3,7 @@ import { Megaphone, Send, Bell, MessageSquare, CheckCheck, AlertTriangle } from 
 import { DistrictAnnouncementRecord, Notification, School } from '../../../types/eco';
 import { useEco } from '../../../context/EcoContext';
 import { EcoTelegramChatPanel } from '../../chat/EcoTelegramChatPanel';
+import { Eco3DSurface, EcoSectionHeader } from '../../common/Eco3DPrimitives';
 
 interface DistrictAnnouncementsSectionProps {
   district: string;
@@ -59,7 +60,7 @@ export const DistrictAnnouncementsSection: React.FC<DistrictAnnouncementsSection
 
   return (
     <div className="space-y-4">
-      <div className="p-3 rounded-2xl eco-glass-card flex flex-wrap items-center justify-between gap-2">
+      <Eco3DSurface tone="panel" className="p-3 flex flex-wrap items-center justify-between gap-2">
         <div className="flex flex-wrap gap-2">
           <button
             type="button"
@@ -86,7 +87,7 @@ export const DistrictAnnouncementsSection: React.FC<DistrictAnnouncementsSection
             <span>Sardorlar & Viloyat bilan Chat</span>
           </button>
         </div>
-      </div>
+      </Eco3DSurface>
 
       {view === 'chat' ? (
         <EcoTelegramChatPanel
@@ -193,28 +194,24 @@ export const DistrictAnnouncementsSection: React.FC<DistrictAnnouncementsSection
 
           {/* Right Column: Sent Announcements + Inbox Notifications */}
           <div className="space-y-4">
-            <div className="p-4 rounded-2xl eco-glass-card space-y-3 text-xs">
-              <div className="flex items-center justify-between">
-                <div className="flex items-center gap-2">
-                  <Bell className="w-4 h-4 text-[#00F5A0]" />
-                  <h3 className="text-sm font-black text-white">Sizning bildirishnomalaringiz</h3>
-                  {unreadCount > 0 && (
-                    <span className="px-2 py-0.5 rounded-md bg-emerald-500/15 text-[#00F5A0] text-[10px] font-black tabular-nums">
-                      {unreadCount}
-                    </span>
-                  )}
-                </div>
-                {unreadCount > 0 && (
-                  <button
-                    type="button"
-                    onClick={() => markNotificationRead('__all__')}
-                    className="text-[11px] font-bold text-[#00F5A0] inline-flex items-center gap-1 cursor-pointer min-h-[36px]"
-                  >
-                    <CheckCheck className="w-3.5 h-3.5" />
-                    <span>Barchasini o‘qish</span>
-                  </button>
-                )}
-              </div>
+            <Eco3DSurface tone="card" className="p-4 space-y-3 text-xs">
+              <EcoSectionHeader
+                eyebrow="Kiruvchi oqim"
+                title={`Sizning bildirishnomalaringiz${unreadCount > 0 ? ` (${unreadCount})` : ''}`}
+                icon={Bell}
+                action={
+                  unreadCount > 0 ? (
+                    <button
+                      type="button"
+                      onClick={() => markNotificationRead('__all__')}
+                      className="text-[11px] font-bold text-[#00F5A0] inline-flex items-center gap-1 cursor-pointer min-h-[36px]"
+                    >
+                      <CheckCheck className="w-3.5 h-3.5" />
+                      <span>Barchasini o‘qish</span>
+                    </button>
+                  ) : undefined
+                }
+              />
               {notifications.length === 0 ? (
                 <div className="py-5 text-center text-emerald-100/60">Bildirishnomalar yo‘q.</div>
               ) : (
@@ -222,10 +219,18 @@ export const DistrictAnnouncementsSection: React.FC<DistrictAnnouncementsSection
                   {notifications.slice(0, 12).map(n => (
                     <div
                       key={n.id}
+                      role="button"
+                      tabIndex={0}
                       onClick={() => !n.read && markNotificationRead(n.id)}
+                      onKeyDown={e => {
+                        if ((e.key === 'Enter' || e.key === ' ') && !n.read) {
+                          e.preventDefault();
+                          markNotificationRead(n.id);
+                        }
+                      }}
                       className={`p-3 rounded-xl border cursor-pointer ${
                         n.read
-                          ? 'eco-glass-subtle opacity-75'
+                          ? 'eco-well opacity-75'
                           : 'bg-emerald-500/15 border-emerald-500/35'
                       }`}
                     >
@@ -240,10 +245,14 @@ export const DistrictAnnouncementsSection: React.FC<DistrictAnnouncementsSection
                   ))}
                 </div>
               )}
-            </div>
+            </Eco3DSurface>
 
-            <div className="p-4 rounded-2xl eco-glass-card space-y-3 text-xs">
-              <h3 className="text-sm font-black text-white">Yuborilgan tuman e'lonlari ({announcements.length})</h3>
+            <Eco3DSurface tone="card" className="p-4 space-y-3 text-xs">
+              <EcoSectionHeader
+                eyebrow="Tuman arxivi"
+                title={`Yuborilgan tuman e'lonlari (${announcements.length})`}
+                icon={Megaphone}
+              />
               {announcements.length === 0 ? (
                 <div className="py-5 text-center text-emerald-100/60">Hali tuman e'lonlari yuborilmagan.</div>
               ) : (
@@ -251,7 +260,7 @@ export const DistrictAnnouncementsSection: React.FC<DistrictAnnouncementsSection
                   {announcements.map(ann => (
                     <div
                       key={ann.id}
-                      className="p-3 rounded-xl eco-glass-subtle space-y-1"
+                      className="p-3 rounded-xl eco-well space-y-1"
                     >
                       <div className="flex items-center justify-between gap-2">
                         <div className="font-black text-white flex items-center gap-1.5">
@@ -271,7 +280,7 @@ export const DistrictAnnouncementsSection: React.FC<DistrictAnnouncementsSection
                   ))}
                 </div>
               )}
-            </div>
+            </Eco3DSurface>
           </div>
         </div>
       )}

@@ -27,6 +27,7 @@ import {
   Video,
   X,
   Zap,
+  Activity,
 } from 'lucide-react';
 import { motion, Variants } from 'framer-motion';
 import { useEco } from '../context/EcoContext';
@@ -42,6 +43,13 @@ import {
 import { resolveMissionBadgeMeta, resolveMissionPhoto } from '../utils/missionMedia';
 import { getNationalGreeting } from '../config/themes';
 import { NationalPatternBg } from '../components/common/NationalPatternBg';
+import { EcoHero3DBiosphere } from '../components/common/EcoHero3DBiosphere';
+import {
+  AnimatedMetricNumber,
+  Eco3DSurface,
+  EcoMetaLine,
+} from '../components/common/Eco3DPrimitives';
+import { ECO_PHOTOS } from '../utils/ecoPhotos';
 import { EcoMission, HomePost, HomePostCategory } from '../types/eco';
 import heroEcoForestImg from '../assets/images/hero_eco_forest_1795179384249.jpg';
 import futuristicEcoCityBg from '../assets/images/futuristic_eco_city_bg_1796305332736.jpg';
@@ -796,93 +804,218 @@ export const HomePage: React.FC = () => {
     [studentsLeaderboard]
   );
 
+  const userLevel = Math.max(1, Math.floor(Math.sqrt(Number(user.totalCoinsEarned || user.ecoCoins || 0) / 80)) + 1);
+  const currentStreak = Number(user.streakDays || user.activityStats?.streakDays || 0);
+  const userXp = Number(user.totalCoinsEarned || user.ecoCoins || 0) * 4;
+
   return (
     <motion.div
       initial="hidden"
       animate="visible"
       variants={containerVariants}
-      className="relative w-full max-w-full overflow-x-clip pb-4 sm:pb-6 pt-1.5 sm:pt-2 space-y-4"
+      className="relative w-full max-w-full overflow-x-clip pb-4 sm:pb-6 pt-2 sm:pt-3 space-y-5"
     >
-      {/* MILLIY SALOMLASHUV VA SHIOR KARTASI */}
+      {/* 3D FUTURISTIC BIOSPHERE HERO COMMAND PANEL */}
       <motion.section
         variants={itemVariants}
         className="max-w-6xl mx-auto px-3 sm:px-6 lg:px-8"
       >
-        <div
-          className="relative overflow-hidden rounded-[24px] eco-glass-vivid p-4 sm:p-5 lg:p-6"
+        <Eco3DSurface
+          variant="vivid"
+          className="relative overflow-hidden rounded-[28px] p-4 sm:p-6 lg:p-7"
         >
           <NationalPatternBg
             className="absolute inset-0"
             pattern={siteSettings.theme?.nationalPattern || 'atlas'}
-            opacity={0.055}
+            opacity={0.04}
           />
           <div
             aria-hidden="true"
-            className="pointer-events-none absolute -top-16 -right-12 w-56 h-56 rounded-full bg-radial from-[#00F5A0]/20 via-emerald-400/5 to-transparent blur-xl"
+            className="pointer-events-none absolute -top-24 -right-16 w-72 h-72 rounded-full bg-radial from-[#00F5A0]/16 via-emerald-500/5 to-transparent blur-2xl"
           />
-          <div className="relative z-10 flex items-center justify-between gap-4">
-            <div className="min-w-0 space-y-2">
-              <div className="flex flex-wrap items-center gap-2">
-                <span
-                  className="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-lg border border-[#00F5A0]/40 bg-emerald-500/18 text-emerald-100 text-[11px] font-bold shadow-xs"
-                >
-                  <Sprout className="w-3.5 h-3.5 shrink-0 text-[#00F5A0]" />
-                  <span>{siteSettings.brand?.tagline?.[language] || t('brand.slogan')}</span>
-                </span>
 
+          <div className="relative z-10 grid grid-cols-1 lg:grid-cols-12 items-center gap-5 lg:gap-7">
+            {/* Left Identity, Zero-Pill Telemetry Strip & Primary Actions */}
+            <div className="lg:col-span-7 min-w-0 space-y-4">
+              <div className="space-y-1.5">
+                <div className="flex flex-wrap items-center gap-x-2.5 gap-y-1 text-[11px] font-bold uppercase tracking-[0.16em] text-[#00F5A0]">
+                  <span className="inline-flex items-center gap-1.5">
+                    <Sprout className="w-3.5 h-3.5 shrink-0" />
+                    {siteSettings.brand?.tagline?.[language] || t('brand.slogan')}
+                  </span>
+                  <span className="text-emerald-300/35">·</span>
+                  <span className="text-emerald-100/80 font-mono">LVL {userLevel}</span>
+                </div>
+
+                <h1 className="font-display text-2xl sm:text-3xl lg:text-[34px] font-extrabold text-white tracking-tight leading-[1.12] drop-shadow-[0_3px_14px_rgba(0,0,0,0.55)]">
+                  {nationalGreeting.greeting}
+                  {firstName ? `, ${firstName}` : ''}!
+                </h1>
+                <p className="text-xs sm:text-sm text-emerald-100/80 leading-relaxed max-w-xl">
+                  {t('home.heroMotto1')} · {t('home.heroMotto2')}
+                </p>
+              </div>
+
+              {/* Clean Recessed 3D Telemetry Well */}
+              <div className="eco-well rounded-2xl p-3 sm:p-3.5 grid grid-cols-3 gap-2 sm:gap-3">
                 <button
                   type="button"
                   onClick={() => {
                     triggerHaptic('light');
                     setActiveTab('coins');
                   }}
-                  className="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-lg border border-amber-400/40 bg-amber-500/15 hover:bg-amber-500/25 text-amber-200 text-[11px] font-extrabold tabular-nums transition-colors cursor-pointer"
+                  className="text-left group cursor-pointer rounded-xl px-2 py-1 hover:bg-emerald-400/8 transition-colors"
                 >
-                  <img
-                    src={ecoCoinBadgeImg}
-                    alt="EcoCoin"
-                    className="w-3.5 h-3.5 rounded-full object-cover shrink-0"
-                  />
-                  <span>{Number(user.ecoCoins || 0).toLocaleString()} EC</span>
+                  <div className="flex items-center gap-1.5 text-[10.5px] font-semibold text-emerald-100/70">
+                    <img
+                      src={ecoCoinBadgeImg}
+                      alt=""
+                      className="w-4 h-4 rounded-full object-cover shrink-0 border border-amber-300/50"
+                    />
+                    <span>EcoCoin</span>
+                  </div>
+                  <div className="text-base sm:text-lg font-black text-amber-300 mt-0.5">
+                    <AnimatedMetricNumber value={Number(user.ecoCoins || 0)} />
+                  </div>
                 </button>
 
-                {Number(user.streakDays || user.activityStats?.streakDays || 0) > 0 && (
-                  <span className="inline-flex items-center gap-1 px-2 py-0.5 rounded-lg border border-orange-400/35 bg-orange-500/15 text-orange-200 text-[11px] font-bold tabular-nums">
-                    <Flame className="w-3 h-3 text-orange-400 shrink-0" />
-                    <span>{Number(user.streakDays || user.activityStats?.streakDays || 0)} kun</span>
-                  </span>
-                )}
+                <button
+                  type="button"
+                  onClick={() => {
+                    triggerHaptic('light');
+                    setActiveTab('admin');
+                  }}
+                  className="text-left group cursor-pointer rounded-xl px-2 py-1 border-l border-emerald-400/15 hover:bg-emerald-400/8 transition-colors"
+                >
+                  <div className="flex items-center gap-1 text-[10.5px] font-semibold text-emerald-100/70">
+                    <Zap className="w-3.5 h-3.5 text-[#00F5A0] shrink-0" />
+                    <span>Tajriba</span>
+                  </div>
+                  <div className="text-base sm:text-lg font-black text-[#00F5A0] mt-0.5">
+                    <AnimatedMetricNumber value={userXp} suffix=" XP" />
+                  </div>
+                </button>
+
+                <button
+                  type="button"
+                  onClick={() => {
+                    triggerHaptic('light');
+                    setActiveTab('missions');
+                  }}
+                  className="text-left group cursor-pointer rounded-xl px-2 py-1 border-l border-emerald-400/15 hover:bg-emerald-400/8 transition-colors"
+                >
+                  <div className="flex items-center gap-1 text-[10.5px] font-semibold text-emerald-100/70">
+                    <Flame className="w-3.5 h-3.5 text-orange-400 shrink-0" />
+                    <span>Streak</span>
+                  </div>
+                  <div className="text-base sm:text-lg font-black text-white mt-0.5">
+                    <AnimatedMetricNumber value={Math.max(1, currentStreak)} suffix=" kun" />
+                  </div>
+                </button>
               </div>
 
-              <h2 className="font-display text-lg sm:text-2xl font-extrabold text-white tracking-tight leading-snug drop-shadow-[0_2px_10px_rgba(0,0,0,0.45)]">
-                {nationalGreeting.greeting}
-                {firstName ? `, ${firstName}` : ''}!
-              </h2>
-              <p className="text-xs sm:text-sm text-emerald-100/85 leading-relaxed max-w-2xl">
-                {t('home.heroMotto1')} · {t('home.heroMotto2')}
-              </p>
+              {/* Tactile Action Bar */}
+              <div className="flex flex-wrap items-center gap-2.5">
+                <button
+                  type="button"
+                  onClick={() => {
+                    triggerHaptic('medium');
+                    setActiveTab('missions');
+                  }}
+                  className="min-h-[42px] px-4 py-2 rounded-xl eco-btn-neon text-xs sm:text-[13px] inline-flex items-center gap-2 cursor-pointer"
+                >
+                  <Target className="w-4 h-4" />
+                  <span>Missiyalarni boshlash</span>
+                  <ArrowRight className="w-3.5 h-3.5" />
+                </button>
+                <button
+                  type="button"
+                  onClick={() => {
+                    triggerHaptic('light');
+                    setActiveTab('map');
+                  }}
+                  className="min-h-[42px] px-4 py-2 rounded-xl eco-glass-subtle hover:border-[#00F5A0]/55 text-xs sm:text-[13px] font-bold text-white inline-flex items-center gap-2 cursor-pointer transition-colors"
+                >
+                  <Globe className="w-4 h-4 text-[#00F5A0]" />
+                  <span>Ekologik xarita</span>
+                </button>
+              </div>
             </div>
 
-            <div className="hidden sm:block relative w-32 h-22 md:w-40 md:h-26 rounded-2xl overflow-hidden border border-[#00F5A0]/40 shrink-0 shadow-[0_10px_24px_-10px_rgba(0,245,160,0.4)]">
-              <img
-                src={heroBannerSrc}
-                alt={siteSettings.brand?.appName || 'EcoHero'}
-                referrerPolicy="no-referrer"
-                onError={e => {
-                  if (e.currentTarget.dataset.fallbackUsed) return;
-                  e.currentTarget.dataset.fallbackUsed = '1';
-                  e.currentTarget.src = heroEcoForestImg;
-                }}
-                className="w-full h-full object-cover"
+            {/* Right Interactive 3D Three.js Biosphere Stage */}
+            <div className="lg:col-span-5 flex flex-col items-center justify-center">
+              <div className="relative w-full max-w-[260px] sm:max-w-[290px] aspect-square flex items-center justify-center">
+                <div
+                  aria-hidden="true"
+                  className="pointer-events-none absolute inset-4 rounded-full bg-radial from-[#00F5A0]/22 via-emerald-500/6 to-transparent blur-2xl"
+                />
+                <EcoHero3DBiosphere className="w-full h-full" />
+              </div>
+              <EcoMetaLine
+                items={[
+                  user.region || "O'zbekiston",
+                  user.schoolName || 'EcoHero Tarmog‘i',
+                ]}
+                className="justify-center -mt-2 text-[11px]"
               />
-              <div className="pointer-events-none absolute inset-0 bg-gradient-to-t from-[#03160E]/75 via-transparent to-transparent" />
-              <span className="pointer-events-none absolute bottom-1.5 right-1.5 inline-flex items-center gap-1 px-1.5 py-0.5 rounded-md bg-[#03160E]/85 border border-[#00F5A0]/35 text-[9.5px] font-bold text-[#00F5A0]">
-                <Sparkles className="w-2.5 h-2.5" />
-                EcoWorld
-              </span>
             </div>
           </div>
-        </div>
+        </Eco3DSurface>
+      </motion.section>
+
+      {/* ECO MONITORING REAL-TIME ENVIRONMENTAL LAUNCH */}
+      <motion.section
+        variants={itemVariants}
+        className="max-w-6xl mx-auto px-3 sm:px-6 lg:px-8"
+      >
+        <Eco3DSurface
+          variant="panel"
+          interactiveTilt
+          onClick={() => {
+            triggerHaptic('medium');
+            setActiveTab('monitoring');
+          }}
+          role="button"
+          tabIndex={0}
+          onKeyDown={e => {
+            if (e.key === 'Enter' || e.key === ' ') {
+              e.preventDefault();
+              triggerHaptic('medium');
+              setActiveTab('monitoring');
+            }
+          }}
+          className="w-full rounded-[22px] hover:border-[#00F5A0]/60 p-3.5 sm:p-4 flex items-center justify-between gap-3.5 text-left transition-all cursor-pointer group"
+        >
+          <div className="flex items-center gap-3.5 min-w-0">
+            <div className="relative w-14 h-14 sm:w-16 sm:h-16 rounded-2xl overflow-hidden border border-[#00F5A0]/35 shrink-0 eco-photo-frame">
+              <img
+                src={ECO_PHOTOS.riverSensor}
+                alt="Eco Monitoring Stansiyasi"
+                className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300"
+              />
+              <div className="pointer-events-none absolute inset-0 bg-gradient-to-t from-[#03150D]/70 via-transparent to-transparent" />
+              <Activity className="w-4 h-4 text-[#00F5A0] absolute bottom-1.5 right-1.5 drop-shadow" />
+            </div>
+            <div className="min-w-0 space-y-0.5">
+              <div className="flex items-center gap-2">
+                <span className="font-display text-sm sm:text-base font-extrabold text-white truncate">
+                  ECO MONITORING
+                </span>
+                <span className="text-[10.5px] font-bold uppercase tracking-wider text-[#00F5A0] whitespace-nowrap">
+                  Ob-havo · Havo sifati
+                </span>
+              </div>
+              <p className="text-xs text-emerald-100/80 line-clamp-1">
+                Hududingiz ob-havosi, PM2.5 / AQI indeksi, sun’iy intellekt tahlili va hududlar solishtirmasi
+              </p>
+            </div>
+          </div>
+
+          <span className="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl eco-btn-neon text-xs shrink-0 whitespace-nowrap group-hover:translate-x-0.5 transition-transform">
+            <span>Ochish</span>
+            <ArrowRight className="w-3.5 h-3.5" />
+          </span>
+        </Eco3DSurface>
       </motion.section>
 
       {/* SECTION 1: EKOLOGIK YANGILIKLAR */}
@@ -1568,7 +1701,7 @@ export const HomePage: React.FC = () => {
 
           <div className="grid grid-cols-1 md:grid-cols-2 gap-3">
             {/* Top Schools Card */}
-            <div className="rounded-[20px] eco-glass-card p-3.5 sm:p-4 space-y-2.5">
+            <Eco3DSurface variant="panel" className="rounded-[20px] p-3.5 sm:p-4 space-y-2.5">
               <div className="flex items-center justify-between">
                 <span className="inline-flex items-center gap-1.5 text-xs font-extrabold uppercase tracking-wider text-[#00F5A0]">
                   <School className="w-3.5 h-3.5" />
@@ -1586,7 +1719,7 @@ export const HomePage: React.FC = () => {
                         triggerHaptic('light');
                         setActiveTab('rating');
                       }}
-                      className="w-full flex items-center justify-between gap-2.5 px-3 py-2 rounded-xl eco-glass-subtle hover:border-[#00F5A0]/45 transition-colors text-left cursor-pointer"
+                      className="w-full flex items-center justify-between gap-2.5 px-3 py-2 eco-well hover:border-[#00F5A0]/45 transition-colors text-left cursor-pointer"
                     >
                       <div className="flex items-center gap-2.5 min-w-0">
                         <span
@@ -1608,7 +1741,7 @@ export const HomePage: React.FC = () => {
                         </div>
                       </div>
                       <span className="text-xs font-mono font-extrabold text-amber-300 tabular-nums shrink-0">
-                        {Number(sc.totalCoins || 0).toLocaleString()} EC
+                        <AnimatedMetricNumber value={Number(sc.totalCoins || 0)} suffix=" EC" />
                       </span>
                     </button>
                   ))
@@ -1616,10 +1749,10 @@ export const HomePage: React.FC = () => {
                   <div className="text-xs text-emerald-100/70 py-3 text-center">Maktablar ma&apos;lumoti yuklanmoqda</div>
                 )}
               </div>
-            </div>
+            </Eco3DSurface>
 
             {/* Top Students Card */}
-            <div className="rounded-[20px] eco-glass-card p-3.5 sm:p-4 space-y-2.5">
+            <Eco3DSurface variant="panel" className="rounded-[20px] p-3.5 sm:p-4 space-y-2.5">
               <div className="flex items-center justify-between">
                 <span className="inline-flex items-center gap-1.5 text-xs font-extrabold uppercase tracking-wider text-amber-300">
                   <Users className="w-3.5 h-3.5" />
@@ -1637,7 +1770,7 @@ export const HomePage: React.FC = () => {
                         triggerHaptic('light');
                         setActiveTab('rating');
                       }}
-                      className="w-full flex items-center justify-between gap-2.5 px-3 py-2 rounded-xl eco-glass-subtle hover:border-[#00F5A0]/45 transition-colors text-left cursor-pointer"
+                      className="w-full flex items-center justify-between gap-2.5 px-3 py-2 eco-well hover:border-[#00F5A0]/45 transition-colors text-left cursor-pointer"
                     >
                       <div className="flex items-center gap-2.5 min-w-0">
                         <span
@@ -1659,7 +1792,7 @@ export const HomePage: React.FC = () => {
                         </div>
                       </div>
                       <span className="text-xs font-mono font-extrabold text-[#00F5A0] tabular-nums shrink-0">
-                        {Number(st.ecoCoins || 0).toLocaleString()} EC
+                        <AnimatedMetricNumber value={Number(st.ecoCoins || 0)} suffix=" EC" />
                       </span>
                     </button>
                   ))
@@ -1667,7 +1800,7 @@ export const HomePage: React.FC = () => {
                   <div className="text-xs text-emerald-100/70 py-3 text-center">Yetakchilar ro&apos;yxati shakllanmoqda</div>
                 )}
               </div>
-            </div>
+            </Eco3DSurface>
           </div>
         </motion.section>
       )}
@@ -1680,7 +1813,7 @@ export const HomePage: React.FC = () => {
         variants={itemVariants}
         className="max-w-6xl mx-auto px-3 sm:px-6 lg:px-8"
       >
-        <div className="rounded-[22px] eco-glass-panel p-4 sm:p-5 space-y-4">
+        <Eco3DSurface variant="panel" className="rounded-[22px] p-4 sm:p-5 space-y-4">
           <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
             <div className="space-y-1 min-w-0">
               <div className="inline-flex items-center gap-1.5 text-[11px] font-extrabold uppercase tracking-wider text-[#00F5A0]">
@@ -1720,44 +1853,44 @@ export const HomePage: React.FC = () => {
           </div>
 
           <div className="grid grid-cols-2 sm:grid-cols-4 gap-2.5">
-            <div className="rounded-xl eco-glass-subtle p-3">
+            <div className="eco-well p-3">
               <div className="flex items-center gap-1.5 text-[10.5px] font-semibold text-emerald-100/75">
                 <Users className="w-3.5 h-3.5 text-[#00F5A0]" />
                 <span>Ishtirokchilar</span>
               </div>
               <div className="font-mono text-base sm:text-lg font-black text-white tabular-nums mt-1">
-                {Number(liveMetrics?.totalUsers || studentsLeaderboard.length || 0).toLocaleString()}
+                <AnimatedMetricNumber value={Number(liveMetrics?.totalUsers || studentsLeaderboard.length || 0)} />
               </div>
             </div>
-            <div className="rounded-xl eco-glass-subtle p-3">
+            <div className="eco-well p-3">
               <div className="flex items-center gap-1.5 text-[10.5px] font-semibold text-emerald-100/75">
                 <School className="w-3.5 h-3.5 text-sky-400" />
                 <span>Maktablar</span>
               </div>
               <div className="font-mono text-base sm:text-lg font-black text-white tabular-nums mt-1">
-                {Number(liveMetrics?.totalSchools || schools.length || 0).toLocaleString()}
+                <AnimatedMetricNumber value={Number(liveMetrics?.totalSchools || schools.length || 0)} />
               </div>
             </div>
-            <div className="rounded-xl eco-glass-subtle p-3">
+            <div className="eco-well p-3">
               <div className="flex items-center gap-1.5 text-[10.5px] font-semibold text-emerald-100/75">
                 <TreeDeciduous className="w-3.5 h-3.5 text-emerald-400" />
                 <span>Ekilgan daraxtlar</span>
               </div>
               <div className="font-mono text-base sm:text-lg font-black text-[#00F5A0] tabular-nums mt-1">
-                {Number(liveMetrics?.treesPlanted || 0).toLocaleString()}
+                <AnimatedMetricNumber value={Number(liveMetrics?.treesPlanted || 0)} />
               </div>
             </div>
-            <div className="rounded-xl eco-glass-subtle p-3">
+            <div className="eco-well p-3">
               <div className="flex items-center gap-1.5 text-[10.5px] font-semibold text-emerald-100/75">
                 <CheckCircle2 className="w-3.5 h-3.5 text-amber-300" />
                 <span>Hal qilingan holatlar</span>
               </div>
               <div className="font-mono text-base sm:text-lg font-black text-amber-300 tabular-nums mt-1">
-                {Number(liveMetrics?.resolvedReports || 0).toLocaleString()}
+                <AnimatedMetricNumber value={Number(liveMetrics?.resolvedReports || 0)} />
               </div>
             </div>
           </div>
-        </div>
+        </Eco3DSurface>
       </motion.section>
 
       {/* Post Reader & Video Viewer Modal (pauses auto-rotation while open) */}

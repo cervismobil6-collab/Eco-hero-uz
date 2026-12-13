@@ -1,6 +1,7 @@
 import React from 'react';
 import { BarChart3, Download, CheckCircle2, Trees, Coins, Users } from 'lucide-react';
 import { AnalyticsResponse, School } from '../../../types/eco';
+import { AnimatedMetricNumber, Eco3DSurface, EcoSectionHeader } from '../../common/Eco3DPrimitives';
 
 interface DistrictAnalyticsSectionProps {
   region: string;
@@ -47,70 +48,68 @@ export const DistrictAnalyticsSection: React.FC<DistrictAnalyticsSectionProps> =
 
   return (
     <div className="space-y-4">
-      <div className="p-4 rounded-2xl eco-glass-card flex flex-col sm:flex-row sm:items-center justify-between gap-3">
-        <div>
-          <h2 className="text-base font-black text-white flex items-center gap-2">
-            <BarChart3 className="w-4 h-4 text-[#00F5A0]" />
-            <span>Tuman statistikasi va tahlil</span>
-          </h2>
-          <p className="text-xs text-emerald-100/70">
-            {analytics?.scopeLabel || `${region}, ${district}`} bo‘yicha real ko‘rsatkichlar
-          </p>
-        </div>
+      <Eco3DSurface tone="panel" className="p-4 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+        <EcoSectionHeader
+          eyebrow={analytics?.scopeLabel || `${region}, ${district}`}
+          title="Tuman statistikasi va tahlil"
+          icon={BarChart3}
+        />
         <button
           type="button"
           onClick={handleExportCsv}
-          className="px-4 py-2.5 min-h-[44px] eco-glass-subtle hover:border-emerald-400 rounded-xl text-xs font-black text-white flex items-center gap-1.5 cursor-pointer self-start sm:self-center"
+          className="px-4 py-2.5 min-h-[44px] eco-well hover:border-[#00F5A0]/50 rounded-xl text-xs font-black text-white flex items-center gap-1.5 cursor-pointer self-start sm:self-center"
         >
           <Download className="w-4 h-4 text-[#00F5A0]" />
           <span>CSV Yuklab olish</span>
         </button>
-      </div>
+      </Eco3DSurface>
 
       {/* Compact Totals */}
       <div className="grid grid-cols-2 lg:grid-cols-4 gap-2.5">
-        <div className="p-3.5 rounded-2xl eco-glass-card space-y-1">
+        <div className="p-3.5 rounded-2xl eco-well space-y-1">
           <div className="flex items-center justify-between text-[11px] text-emerald-100/65">
             <span>Faol o‘quvchilar</span>
-            <Users className="w-3.5 h-3.5 text-sky-400" />
+            <Users className="w-3.5 h-3.5 text-sky-300" />
           </div>
           <div className="text-xl font-black font-mono tabular-nums text-white">
-            {(totals?.students ?? schools.reduce((s, sc) => s + (sc.registeredStudentsCount || sc.studentsCount || 0), 0)).toLocaleString()}
+            <AnimatedMetricNumber
+              value={totals?.students ?? schools.reduce((s, sc) => s + (sc.registeredStudentsCount || sc.studentsCount || 0), 0)}
+            />
           </div>
         </div>
-        <div className="p-3.5 rounded-2xl eco-glass-card space-y-1">
+        <div className="p-3.5 rounded-2xl eco-well space-y-1">
           <div className="flex items-center justify-between text-[11px] text-emerald-100/65">
             <span>Hal etilgan hisobot</span>
             <CheckCircle2 className="w-3.5 h-3.5 text-[#00F5A0]" />
           </div>
           <div className="text-xl font-black font-mono tabular-nums text-[#00F5A0]">
-            {totals?.reportsResolved ?? 0}{' '}
+            <AnimatedMetricNumber value={totals?.reportsResolved ?? 0} />{' '}
             <span className="text-xs text-emerald-100/60">/ {totals?.reportsTotal ?? 0}</span>
           </div>
         </div>
-        <div className="p-3.5 rounded-2xl eco-glass-card space-y-1">
+        <div className="p-3.5 rounded-2xl eco-well space-y-1">
           <div className="flex items-center justify-between text-[11px] text-emerald-100/65">
             <span>Ekilgan daraxtlar</span>
             <Trees className="w-3.5 h-3.5 text-[#00F5A0]" />
           </div>
           <div className="text-xl font-black font-mono tabular-nums text-white">
-            {(totals?.treesPlanted ?? schools.reduce((s, sc) => s + (sc.treesPlanted || 0), 0)).toLocaleString()}
+            <AnimatedMetricNumber value={totals?.treesPlanted ?? schools.reduce((s, sc) => s + (sc.treesPlanted || 0), 0)} />
           </div>
         </div>
-        <div className="p-3.5 rounded-2xl eco-glass-card space-y-1">
+        <div className="p-3.5 rounded-2xl eco-well space-y-1">
           <div className="flex items-center justify-between text-[11px] text-emerald-100/65">
             <span>Tuman EcoCoin</span>
-            <Coins className="w-3.5 h-3.5 text-amber-400" />
+            <Coins className="w-3.5 h-3.5 text-amber-300" />
           </div>
-          <div className="text-xl font-black font-mono tabular-nums text-amber-400">
-            {(totals?.totalEcoCoins ?? schools.reduce((s, sc) => s + (sc.totalCoins || 0), 0)).toLocaleString()}
+          <div className="text-xl font-black font-mono tabular-nums text-amber-300">
+            <AnimatedMetricNumber value={totals?.totalEcoCoins ?? schools.reduce((s, sc) => s + (sc.totalCoins || 0), 0)} />
           </div>
         </div>
       </div>
 
       {/* 6-Month Series + Category Breakdown */}
       <div className="grid grid-cols-1 lg:grid-cols-2 gap-4 text-xs">
-        <div className="p-4 rounded-2xl eco-glass-card space-y-3">
+        <Eco3DSurface tone="card" className="p-4 space-y-3">
           <h3 className="text-sm font-black text-white">So‘nggi 6 oylik dinamika</h3>
           {monthlySeries.length === 0 ? (
             <div className="py-6 text-center text-emerald-100/60">Ma'lumotlar yuklanmoqda...</div>
@@ -138,9 +137,9 @@ export const DistrictAnalyticsSection: React.FC<DistrictAnalyticsSectionProps> =
               ))}
             </div>
           )}
-        </div>
+        </Eco3DSurface>
 
-        <div className="p-4 rounded-2xl eco-glass-card space-y-3">
+        <Eco3DSurface tone="card" className="p-4 space-y-3">
           <h3 className="text-sm font-black text-white">Muammo toifalari kesimi</h3>
           {categoryBreakdown.length === 0 ? (
             <div className="py-6 text-center text-emerald-100/60">Toifalar bo‘yicha hisobotlar yo‘q.</div>
@@ -162,11 +161,11 @@ export const DistrictAnalyticsSection: React.FC<DistrictAnalyticsSectionProps> =
               ))}
             </div>
           )}
-        </div>
+        </Eco3DSurface>
       </div>
 
       {/* School Comparison Table */}
-      <div className="p-4 rounded-2xl eco-glass-card space-y-3 text-xs">
+      <Eco3DSurface tone="card" className="p-4 space-y-3 text-xs">
         <h3 className="text-sm font-black text-white">Maktablar samaradorligi taqqoslanishi ({schools.length})</h3>
         <div className="overflow-x-auto">
           <table className="w-full text-left text-emerald-100/85">
@@ -196,7 +195,7 @@ export const DistrictAnalyticsSection: React.FC<DistrictAnalyticsSectionProps> =
             </tbody>
           </table>
         </div>
-      </div>
+      </Eco3DSurface>
     </div>
   );
 };

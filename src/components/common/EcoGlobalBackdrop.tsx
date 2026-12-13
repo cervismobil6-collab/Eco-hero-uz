@@ -7,6 +7,7 @@ import futuristicCityBgImg from '../../assets/images/futuristic_eco_city_bg_1796
 import valleyRiverBgImg from '../../assets/images/futuristic_valley_river_bg_1796305333000.jpg';
 import heroForestBgImg from '../../assets/images/hero_eco_forest_1795179384249.jpg';
 import kabinetEarthBgImg from '../../assets/images/kabinet_earth_sprout_1795606728116.jpg';
+import riverSensorBgImg from '../../assets/images/photo_river_sensor_1797134083305.jpg';
 
 interface EcoGlobalBackdropProps {
   activeTab?: string;
@@ -14,10 +15,13 @@ interface EcoGlobalBackdropProps {
   patternOpacity?: number;
 }
 
-type SceneVariant = 'home' | 'ai' | 'shop' | 'valley' | 'cabinet';
+type SceneVariant = 'home' | 'ai' | 'shop' | 'valley' | 'cabinet' | 'monitoring';
 
 function resolveSceneVariant(activeTab?: string): SceneVariant {
   const tab = String(activeTab || 'home').toLowerCase();
+  if (['monitoring', 'eco_monitoring', 'eco-monitoring', 'eco_intelligence'].includes(tab)) {
+    return 'monitoring';
+  }
   if (['ai', 'quiz', 'knowledge', 'innovation'].includes(tab)) return 'ai';
   if (['shop', 'coins', 'coin', 'rewards', 'eco_rewards', 'partners'].includes(tab)) return 'shop';
   if (
@@ -63,31 +67,37 @@ const SCENE_CONFIG: Record<
     desktopSrc: homeWorldLandscapeImg,
     mobileSrc: homeWorldPortraitImg,
     scrimGradient:
-      'linear-gradient(180deg, rgba(2, 16, 11, 0.74) 0%, rgba(2, 18, 12, 0.72) 46%, rgba(1, 12, 8, 0.86) 100%)',
-    topGlowColor: 'rgba(0, 245, 160, 0.11)',
+      'linear-gradient(180deg, rgba(2, 14, 10, 0.72) 0%, rgba(2, 16, 11, 0.74) 48%, rgba(1, 10, 7, 0.90) 100%)',
+    topGlowColor: 'rgba(0, 245, 160, 0.13)',
+  },
+  monitoring: {
+    desktopSrc: riverSensorBgImg,
+    scrimGradient:
+      'linear-gradient(180deg, rgba(2, 14, 11, 0.76) 0%, rgba(2, 17, 13, 0.78) 48%, rgba(1, 10, 8, 0.92) 100%)',
+    topGlowColor: 'rgba(56, 189, 248, 0.12)',
   },
   ai: {
     desktopSrc: futuristicCityBgImg,
     scrimGradient:
-      'linear-gradient(180deg, rgba(2, 16, 11, 0.78) 0%, rgba(2, 19, 13, 0.76) 46%, rgba(1, 11, 8, 0.88) 100%)',
-    topGlowColor: 'rgba(0, 245, 160, 0.14)',
+      'linear-gradient(180deg, rgba(2, 14, 10, 0.76) 0%, rgba(2, 17, 12, 0.78) 46%, rgba(1, 10, 7, 0.92) 100%)',
+    topGlowColor: 'rgba(0, 245, 160, 0.15)',
   },
   shop: {
     desktopSrc: heroForestBgImg,
     scrimGradient:
-      'linear-gradient(180deg, rgba(2, 16, 11, 0.76) 0%, rgba(2, 19, 12, 0.74) 48%, rgba(1, 12, 8, 0.88) 100%)',
-    topGlowColor: 'rgba(251, 191, 36, 0.08)',
+      'linear-gradient(180deg, rgba(2, 14, 10, 0.76) 0%, rgba(2, 17, 12, 0.76) 48%, rgba(1, 10, 7, 0.90) 100%)',
+    topGlowColor: 'rgba(251, 191, 36, 0.10)',
   },
   valley: {
     desktopSrc: valleyRiverBgImg,
     scrimGradient:
-      'linear-gradient(180deg, rgba(2, 16, 11, 0.76) 0%, rgba(2, 19, 12, 0.74) 48%, rgba(1, 12, 8, 0.88) 100%)',
-    topGlowColor: 'rgba(16, 185, 129, 0.11)',
+      'linear-gradient(180deg, rgba(2, 14, 10, 0.74) 0%, rgba(2, 16, 11, 0.76) 48%, rgba(1, 10, 7, 0.90) 100%)',
+    topGlowColor: 'rgba(16, 185, 129, 0.12)',
   },
   cabinet: {
     desktopSrc: kabinetEarthBgImg,
     scrimGradient:
-      'linear-gradient(180deg, rgba(2, 16, 11, 0.78) 0%, rgba(2, 18, 12, 0.76) 50%, rgba(1, 11, 8, 0.88) 100%)',
+      'linear-gradient(180deg, rgba(2, 14, 10, 0.78) 0%, rgba(2, 16, 11, 0.78) 50%, rgba(1, 10, 7, 0.92) 100%)',
     topGlowColor: 'rgba(0, 245, 160, 0.12)',
   },
 };

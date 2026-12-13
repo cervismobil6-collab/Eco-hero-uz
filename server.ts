@@ -515,6 +515,7 @@ app.use('/api/auth/login-user', authRateLimiter);
 app.use('/api/auth/telegram-magic-login', authRateLimiter);
 app.use('/api/telegram/auth-webapp', authRateLimiter);
 app.use('/api/ai', aiRateLimiter);
+app.use('/api/monitoring/ai-analysis', aiRateLimiter);
 app.use('/api', apiGeneralLimiter);
 
 // Shared Gemini Client using @google/genai standard pattern & telemetry header
@@ -5218,6 +5219,605 @@ app.get('/api/map/config', (_req, res) => {
       cacheTtlMs: 60000,
     },
   });
+});
+
+// ==========================================
+// ECO MONITORING (Open-Meteo Weather & Air Quality + Gemini Eco AI)
+// ==========================================
+const MONITORING_CACHE_TTL_MS = 12 * 60 * 1000; // 12 minutes
+
+interface ServerMonitoringLocationDef {
+  id: string;
+  name: string;
+  region: string;
+  lat: number;
+  lng: number;
+}
+
+const SERVER_MONITORING_LOCATIONS: ServerMonitoringLocationDef[] = [
+  { id: 'toshkent_sh', name: 'Toshkent shahri', region: 'Toshkent shahri', lat: 41.3111, lng: 69.2797 },
+  { id: 'andijon_sh', name: 'Andijon shahri', region: 'Andijon viloyati', lat: 40.7821, lng: 72.3442 },
+  { id: 'asaka_tum', name: 'Asaka tumani', region: 'Andijon viloyati', lat: 40.6415, lng: 72.2387 },
+  { id: 'shahrixon_tum', name: 'Shahrixon tumani', region: 'Andijon viloyati', lat: 40.7133, lng: 72.0571 },
+  { id: 'xonobod_sh', name: 'Xonobod shahri', region: 'Andijon viloyati', lat: 40.8086, lng: 72.9511 },
+  { id: 'fargona_sh', name: "Farg'ona shahri", region: "Farg'ona viloyati", lat: 40.3864, lng: 71.7864 },
+  { id: 'qoqon_sh', name: "Qo'qon shahri", region: "Farg'ona viloyati", lat: 40.5286, lng: 70.9425 },
+  { id: 'namangan_sh', name: 'Namangan shahri', region: 'Namangan viloyati', lat: 40.9983, lng: 71.6726 },
+  { id: 'samarqand_sh', name: 'Samarqand shahri', region: 'Samarqand viloyati', lat: 39.6542, lng: 66.9597 },
+  { id: 'buxoro_sh', name: 'Buxoro shahri', region: 'Buxoro viloyati', lat: 39.7747, lng: 64.4286 },
+  { id: 'navoiy_sh', name: 'Navoiy shahri', region: 'Navoiy viloyati', lat: 40.1039, lng: 65.3688 },
+  { id: 'qarshi_sh', name: 'Qarshi shahri', region: 'Qashqadaryo viloyati', lat: 38.8606, lng: 65.7891 },
+  { id: 'termiz_sh', name: 'Termiz shahri', region: 'Surxondaryo viloyati', lat: 37.2242, lng: 67.2783 },
+  { id: 'jizzax_sh', name: 'Jizzax shahri', region: 'Jizzax viloyati', lat: 40.1158, lng: 67.8422 },
+  { id: 'guliston_sh', name: 'Guliston shahri', region: 'Sirdaryo viloyati', lat: 40.4897, lng: 68.7842 },
+  { id: 'nurafshon_sh', name: 'Nurafshon / Chirchiq', region: 'Toshkent viloyati', lat: 41.0281, lng: 69.3422 },
+  { id: 'olmaliq_sh', name: 'Olmaliq shahri', region: 'Toshkent viloyati', lat: 40.8447, lng: 69.5983 },
+  { id: 'urganch_sh', name: 'Urganch shahri', region: 'Xorazm viloyati', lat: 41.5503, lng: 60.6314 },
+  { id: 'nukus_sh', name: 'Nukus shahri', region: "Qoraqalpog'iston Respublikasi", lat: 42.4619, lng: 59.6166 },
+  { id: 'moynoq_tum', name: "Mo'ynoq tumani", region: "Qoraqalpog'iston Respublikasi", lat: 43.7683, lng: 59.0214 },
+];
+
+const monitoringDataCache = new Map<string, { expiresAt: number; payload: any }>();
+const monitoringReverseGeoCache = new Map<string, { expiresAt: number; name: string; region: string }>();
+
+function toNullableMetric(value: unknown): number | null {
+  if (typeof value === 'number' && Number.isFinite(value)) return value;
+  return null;
+}
+
+function findNearestServerLocation(lat: number, lng: number): ServerMonitoringLocationDef {
+  let best = SERVER_MONITORING_LOCATIONS[0];
+  let bestDist = Infinity;
+  for (const loc of SERVER_MONITORING_LOCATIONS) {
+    const dLat = lat - loc.lat;
+    const dLng = lng - loc.lng;
+    const dist = dLat * dLat + dLng * dLng;
+    if (dist < bestDist) {
+      bestDist = dist;
+      best = loc;
+    }
+  }
+  return best;
+}
+
+async function resolveApproxLocationLabel(
+  lat: number,
+  lng: number
+): Promise<{ name: string; region: string }> {
+  const nearest = findNearestServerLocation(lat, lng);
+  const gridKey = `${lat.toFixed(2)}_${lng.toFixed(2)}`;
+  const cached = monitoringReverseGeoCache.get(gridKey);
+  if (cached && cached.expiresAt > Date.now()) {
+    return { name: cached.name, region: cached.region };
+  }
+
+  try {
+    const controller = new AbortController();
+    const timer = setTimeout(() => controller.abort(), 2400);
+    const url = `https://nominatim.openstreetmap.org/reverse?format=jsonv2&lat=${lat.toFixed(3)}&lon=${lng.toFixed(3)}&zoom=12&accept-language=uz`;
+    const geoRes = await fetch(url, {
+      signal: controller.signal,
+      headers: {
+        'User-Agent': 'EcoHeroUz-Monitoring/1.0',
+        Accept: 'application/json',
+      },
+    }).finally(() => clearTimeout(timer));
+
+    if (geoRes.ok) {
+      const geoJson: any = await geoRes.json();
+      const addr = geoJson?.address || {};
+      const cityOrDistrict =
+        addr.city ||
+        addr.town ||
+        addr.county ||
+        addr.district ||
+        addr.suburb ||
+        addr.village ||
+        nearest.name;
+      const state = addr.state || addr.region || nearest.region;
+      const resolved = {
+        name: String(cityOrDistrict || nearest.name).trim(),
+        region: String(state || nearest.region).trim(),
+      };
+      if (monitoringReverseGeoCache.size > 250) {
+        monitoringReverseGeoCache.clear();
+      }
+      monitoringReverseGeoCache.set(gridKey, {
+        expiresAt: Date.now() + 60 * 60 * 1000,
+        ...resolved,
+      });
+      return resolved;
+    }
+  } catch {
+    // Fallback to nearest Uzbekistan hub
+  }
+
+  return { name: nearest.name, region: nearest.region };
+}
+
+function getTashkentCurrentHourPrefix(): string {
+  try {
+    const parts = new Intl.DateTimeFormat('en-CA', {
+      timeZone: 'Asia/Tashkent',
+      year: 'numeric',
+      month: '2-digit',
+      day: '2-digit',
+      hour: '2-digit',
+      hour12: false,
+    }).formatToParts(new Date());
+    const map: Record<string, string> = {};
+    for (const p of parts) {
+      map[p.type] = p.value;
+    }
+    const hour = map.hour === '24' ? '00' : map.hour || '00';
+    return `${map.year}-${map.month}-${map.day}T${hour}:00`;
+  } catch {
+    return '';
+  }
+}
+
+function sliceNext24HourIndices(times: string[]): number[] {
+  if (!Array.isArray(times) || times.length === 0) return [];
+  const currentPrefix = getTashkentCurrentHourPrefix();
+  let startIdx = 0;
+  if (currentPrefix) {
+    const exactOrNext = times.findIndex(t => t >= currentPrefix);
+    if (exactOrNext >= 0) startIdx = exactOrNext;
+  }
+  const indices: number[] = [];
+  for (let i = startIdx; i < Math.min(times.length, startIdx + 24); i += 1) {
+    indices.push(i);
+  }
+  return indices;
+}
+
+async function fetchOpenMeteoBundle(
+  lat: number,
+  lng: number,
+  forceRefresh = false
+): Promise<{
+  weather: any;
+  airQuality: any;
+  fetchedAt: string;
+  cached: boolean;
+}> {
+  const cacheKey = `${lat.toFixed(2)}_${lng.toFixed(2)}`;
+  const now = Date.now();
+  if (!forceRefresh) {
+    const hit = monitoringDataCache.get(cacheKey);
+    if (hit && hit.expiresAt > now) {
+      return {
+        ...hit.payload,
+        cached: true,
+      };
+    }
+  }
+
+  const weatherParams = new URLSearchParams({
+    latitude: lat.toFixed(4),
+    longitude: lng.toFixed(4),
+    current: [
+      'temperature_2m',
+      'relative_humidity_2m',
+      'apparent_temperature',
+      'is_day',
+      'weather_code',
+      'cloud_cover',
+      'wind_speed_10m',
+      'wind_direction_10m',
+      'precipitation_probability',
+      'uv_index',
+    ].join(','),
+    hourly: [
+      'temperature_2m',
+      'relative_humidity_2m',
+      'precipitation_probability',
+      'weather_code',
+      'cloud_cover',
+      'wind_speed_10m',
+      'uv_index',
+    ].join(','),
+    daily: [
+      'weather_code',
+      'temperature_2m_max',
+      'temperature_2m_min',
+      'uv_index_max',
+      'precipitation_probability_max',
+      'wind_speed_10m_max',
+    ].join(','),
+    timezone: 'Asia/Tashkent',
+    forecast_days: '7',
+  });
+
+  const airParams = new URLSearchParams({
+    latitude: lat.toFixed(4),
+    longitude: lng.toFixed(4),
+    current: [
+      'european_aqi',
+      'us_aqi',
+      'pm10',
+      'pm2_5',
+      'carbon_monoxide',
+      'nitrogen_dioxide',
+      'sulphur_dioxide',
+      'ozone',
+    ].join(','),
+    hourly: ['pm10', 'pm2_5', 'european_aqi', 'us_aqi'].join(','),
+    timezone: 'Asia/Tashkent',
+    forecast_days: '2',
+  });
+
+  const fetchJsonWithTimeout = async (url: string) => {
+    const controller = new AbortController();
+    const timer = setTimeout(() => controller.abort(), 9000);
+    try {
+      const resp = await fetch(url, {
+        signal: controller.signal,
+        headers: { Accept: 'application/json' },
+      });
+      if (!resp.ok) {
+        throw new Error(`Open-Meteo HTTP ${resp.status}`);
+      }
+      return await resp.json();
+    } finally {
+      clearTimeout(timer);
+    }
+  };
+
+  const [weatherSettled, airSettled] = await Promise.allSettled([
+    fetchJsonWithTimeout(`https://api.open-meteo.com/v1/forecast?${weatherParams.toString()}`),
+    fetchJsonWithTimeout(`https://air-quality-api.open-meteo.com/v1/air-quality?${airParams.toString()}`),
+  ]);
+
+  if (weatherSettled.status === 'rejected' && airSettled.status === 'rejected') {
+    throw new Error("Open-Meteo xizmatidan ma'lumot olib bo'lmadi. Birozdan so'ng qayta urinib ko'ring.");
+  }
+
+  const wJson: any = weatherSettled.status === 'fulfilled' ? weatherSettled.value : null;
+  const aJson: any = airSettled.status === 'fulfilled' ? airSettled.value : null;
+
+  const wCurrent = wJson?.current || {};
+  const wHourly = wJson?.hourly || {};
+  const wHourlyTimes: string[] = Array.isArray(wHourly.time) ? wHourly.time : [];
+  const wHourIndices = sliceNext24HourIndices(wHourlyTimes);
+  const wDaily = wJson?.daily || {};
+  const wDailyDates: string[] = Array.isArray(wDaily.time) ? wDaily.time : [];
+
+  const currentHourIdx = wHourIndices[0] ?? 0;
+  const precipFallback =
+    Array.isArray(wHourly.precipitation_probability)
+      ? toNullableMetric(wHourly.precipitation_probability[currentHourIdx])
+      : null;
+  const uvFallback =
+    Array.isArray(wHourly.uv_index) ? toNullableMetric(wHourly.uv_index[currentHourIdx]) : null;
+
+  const weather = {
+    current: {
+      temperature: toNullableMetric(wCurrent.temperature_2m),
+      apparentTemperature: toNullableMetric(wCurrent.apparent_temperature),
+      humidity: toNullableMetric(wCurrent.relative_humidity_2m),
+      windSpeed: toNullableMetric(wCurrent.wind_speed_10m),
+      windDirection: toNullableMetric(wCurrent.wind_direction_10m),
+      precipitationProbability:
+        toNullableMetric(wCurrent.precipitation_probability) ?? precipFallback,
+      cloudCover: toNullableMetric(wCurrent.cloud_cover),
+      uvIndex: toNullableMetric(wCurrent.uv_index) ?? uvFallback,
+      weatherCode: toNullableMetric(wCurrent.weather_code),
+      isDay: typeof wCurrent.is_day === 'number' ? wCurrent.is_day === 1 : null,
+      time: typeof wCurrent.time === 'string' ? wCurrent.time : null,
+    },
+    hourly24h: wHourIndices.map(idx => ({
+      time: wHourlyTimes[idx],
+      temperature: toNullableMetric(wHourly.temperature_2m?.[idx]),
+      humidity: toNullableMetric(wHourly.relative_humidity_2m?.[idx]),
+      precipitationProbability: toNullableMetric(wHourly.precipitation_probability?.[idx]),
+      windSpeed: toNullableMetric(wHourly.wind_speed_10m?.[idx]),
+      cloudCover: toNullableMetric(wHourly.cloud_cover?.[idx]),
+      uvIndex: toNullableMetric(wHourly.uv_index?.[idx]),
+      weatherCode: toNullableMetric(wHourly.weather_code?.[idx]),
+    })),
+    daily7d: wDailyDates.slice(0, 7).map((date, idx) => ({
+      date,
+      weatherCode: toNullableMetric(wDaily.weather_code?.[idx]),
+      temperatureMax: toNullableMetric(wDaily.temperature_2m_max?.[idx]),
+      temperatureMin: toNullableMetric(wDaily.temperature_2m_min?.[idx]),
+      precipitationProbabilityMax: toNullableMetric(wDaily.precipitation_probability_max?.[idx]),
+      windSpeedMax: toNullableMetric(wDaily.wind_speed_10m_max?.[idx]),
+      uvIndexMax: toNullableMetric(wDaily.uv_index_max?.[idx]),
+    })),
+    timezone: String(wJson?.timezone || 'Asia/Tashkent'),
+    sourceLabel: 'Open-Meteo Weather API (model tahlili)',
+  };
+
+  const aCurrent = aJson?.current || {};
+  const aHourly = aJson?.hourly || {};
+  const aHourlyTimes: string[] = Array.isArray(aHourly.time) ? aHourly.time : [];
+  const aHourIndices = sliceNext24HourIndices(aHourlyTimes);
+
+  const airQuality = {
+    current: {
+      europeanAqi: toNullableMetric(aCurrent.european_aqi),
+      usAqi: toNullableMetric(aCurrent.us_aqi),
+      pm25: toNullableMetric(aCurrent.pm2_5),
+      pm10: toNullableMetric(aCurrent.pm10),
+      nitrogenDioxide: toNullableMetric(aCurrent.nitrogen_dioxide),
+      ozone: toNullableMetric(aCurrent.ozone),
+      carbonMonoxide: toNullableMetric(aCurrent.carbon_monoxide),
+      sulphurDioxide: toNullableMetric(aCurrent.sulphur_dioxide),
+      time: typeof aCurrent.time === 'string' ? aCurrent.time : null,
+    },
+    hourly24h: aHourIndices.map(idx => ({
+      time: aHourlyTimes[idx],
+      europeanAqi: toNullableMetric(aHourly.european_aqi?.[idx]),
+      usAqi: toNullableMetric(aHourly.us_aqi?.[idx]),
+      pm25: toNullableMetric(aHourly.pm2_5?.[idx]),
+      pm10: toNullableMetric(aHourly.pm10?.[idx]),
+    })),
+    timezone: String(aJson?.timezone || 'Asia/Tashkent'),
+    sourceLabel: 'Open-Meteo Air Quality API (CAMS model tahlili)',
+    isModelEstimate: true,
+  };
+
+  const fetchedAt = new Date().toISOString();
+  const payload = { weather, airQuality, fetchedAt };
+
+  if (monitoringDataCache.size > 300) {
+    monitoringDataCache.clear();
+  }
+  monitoringDataCache.set(cacheKey, {
+    expiresAt: now + MONITORING_CACHE_TTL_MS,
+    payload,
+  });
+
+  return {
+    ...payload,
+    cached: false,
+  };
+}
+
+app.get('/api/monitoring/snapshot', async (req, res) => {
+  try {
+    const rawLat = Number(req.query.lat);
+    const rawLng = Number(req.query.lng);
+    if (!Number.isFinite(rawLat) || !Number.isFinite(rawLng) || rawLat < -90 || rawLat > 90 || rawLng < -180 || rawLng > 180) {
+      return res.status(400).json({
+        success: false,
+        error: "Joylashuv koordinatalari noto'g'ri kiritilgan.",
+      });
+    }
+
+    const sourceMode = req.query.sourceMode === 'gps' ? 'gps' : 'manual';
+    const locationId = typeof req.query.locationId === 'string' ? req.query.locationId.trim() : undefined;
+    const requestedName = typeof req.query.locationName === 'string' ? req.query.locationName.trim() : '';
+    const requestedRegion = typeof req.query.region === 'string' ? req.query.region.trim() : '';
+    const forceRefresh = req.query.refresh === '1';
+
+    const matchedPreset = locationId
+      ? SERVER_MONITORING_LOCATIONS.find(l => l.id === locationId)
+      : undefined;
+
+    const [bundle, resolvedLabel] = await Promise.all([
+      fetchOpenMeteoBundle(rawLat, rawLng, forceRefresh),
+      requestedName && requestedRegion
+        ? Promise.resolve({ name: requestedName, region: requestedRegion })
+        : matchedPreset
+        ? Promise.resolve({ name: matchedPreset.name, region: matchedPreset.region })
+        : resolveApproxLocationLabel(rawLat, rawLng),
+    ]);
+
+    // Privacy guard: return rounded coordinates when GPS mode is active so raw exact GPS is never echoed/logged
+    const responseLat = sourceMode === 'gps' ? Math.round(rawLat * 100) / 100 : rawLat;
+    const responseLng = sourceMode === 'gps' ? Math.round(rawLng * 100) / 100 : rawLng;
+
+    return res.json({
+      success: true,
+      location: {
+        id: matchedPreset?.id || locationId,
+        name: resolvedLabel.name,
+        region: resolvedLabel.region,
+        lat: responseLat,
+        lng: responseLng,
+        sourceMode,
+      },
+      weather: bundle.weather,
+      airQuality: bundle.airQuality,
+      fetchedAt: bundle.fetchedAt,
+      cached: bundle.cached,
+      cacheTtlMinutes: 12,
+    });
+  } catch (err: any) {
+    console.error('Monitoring snapshot error:', err?.message || err);
+    return res.status(502).json({
+      success: false,
+      error: err?.message || "Ekologik monitoring ma'lumotlarini yuklashda xatolik yuz berdi.",
+    });
+  }
+});
+
+app.get('/api/monitoring/compare', async (req, res) => {
+  try {
+    const rawIds = typeof req.query.ids === 'string' ? req.query.ids : '';
+    const requestedIds = rawIds
+      .split(',')
+      .map(s => s.trim())
+      .filter(Boolean);
+    const forceRefresh = req.query.refresh === '1';
+
+    const uniqueLocations: ServerMonitoringLocationDef[] = [];
+    const seen = new Set<string>();
+    for (const id of requestedIds) {
+      const found = SERVER_MONITORING_LOCATIONS.find(l => l.id === id);
+      if (found && !seen.has(found.id)) {
+        seen.add(found.id);
+        uniqueLocations.push(found);
+      }
+      if (uniqueLocations.length >= 6) break;
+    }
+
+    if (uniqueLocations.length === 0) {
+      uniqueLocations.push(
+        ...SERVER_MONITORING_LOCATIONS.filter(l =>
+          ['toshkent_sh', 'andijon_sh', 'asaka_tum', 'samarqand_sh'].includes(l.id)
+        )
+      );
+    }
+
+    let cachedCount = 0;
+    const items = await Promise.all(
+      uniqueLocations.map(async loc => {
+        try {
+          const bundle = await fetchOpenMeteoBundle(loc.lat, loc.lng, forceRefresh);
+          if (bundle.cached) cachedCount += 1;
+          return {
+            id: loc.id,
+            name: loc.name,
+            region: loc.region,
+            lat: loc.lat,
+            lng: loc.lng,
+            europeanAqi: bundle.airQuality.current.europeanAqi,
+            usAqi: bundle.airQuality.current.usAqi,
+            pm25: bundle.airQuality.current.pm25,
+            pm10: bundle.airQuality.current.pm10,
+            temperature: bundle.weather.current.temperature,
+            humidity: bundle.weather.current.humidity,
+            windSpeed: bundle.weather.current.windSpeed,
+            weatherCode: bundle.weather.current.weatherCode,
+            fetchedAt: bundle.fetchedAt,
+          };
+        } catch (err: any) {
+          return {
+            id: loc.id,
+            name: loc.name,
+            region: loc.region,
+            lat: loc.lat,
+            lng: loc.lng,
+            europeanAqi: null,
+            usAqi: null,
+            pm25: null,
+            pm10: null,
+            temperature: null,
+            humidity: null,
+            windSpeed: null,
+            weatherCode: null,
+            fetchedAt: new Date().toISOString(),
+            error: err?.message || "Ma'lumot olinmadi",
+          };
+        }
+      })
+    );
+
+    return res.json({
+      success: true,
+      items,
+      fetchedAt: new Date().toISOString(),
+      cachedCount,
+      sourceLabel: 'Open-Meteo Weather & Air Quality API (model tahlili)',
+    });
+  } catch (err: any) {
+    console.error('Monitoring compare error:', err?.message || err);
+    return res.status(502).json({
+      success: false,
+      error: err?.message || "Hududlarni taqqoslash ma'lumotlarini olishda xatolik.",
+    });
+  }
+});
+
+app.post('/api/monitoring/ai-analysis', async (req: AuthenticatedRequest, res) => {
+  try {
+    if (!(process.env.GEMINI_API_KEY || '').trim()) {
+      return res.status(503).json({
+        success: false,
+        error: "GEMINI_API_KEY serverda sozlanmagan. AI tahlili uchun server kalitini ulang.",
+      });
+    }
+
+    const { locationName, region, weatherCurrent, airQualityCurrent, fetchedAt } = req.body || {};
+    if (!weatherCurrent && !airQualityCurrent) {
+      return res.status(400).json({
+        success: false,
+        error: "Tahlil qilish uchun ob-havo va havo sifati ma'lumotlari yuborilmadi.",
+      });
+    }
+
+    const systemInstruction = `Siz EcoHero O'zbekiston platformasining ekologik tahlilchisi (ECO AI) siz.
+Vazifangiz: foydalanuvchiga taqdim etilgan REAL Open-Meteo ob-havo va havo sifati ko'rsatkichlari asosida tushunarli O'zbek tilida ekologik tahlil tayyorlash.
+
+QAT'IY QOIDALAR:
+1. Faqat berilgan JSON qiymatlarga tayaning. Hech qachon yo'q yoki null qiymatlarni o'ylab topmang (agar null bo'lsa "ma'lumot mavjud emas" deb hisoblang).
+2. European AQI (0-100+) va US AQI (0-500) standartlarini aslo aralashtirmang.
+3. Ifloslanish sabablarini ehtimoliy omil sifatida yozing ("ehtimol", "bo'lishi mumkin" shaklida), qat'iy tasdiqlanmagan da'vo qilmang.
+4. Olingan ma'lumotlar Open-Meteo model tahlili ekanini eslatib o'ting (mahalliy stansiya datchigi emas).
+5. Faqat toza JSON qaytaring, quyidagi maydonlar bilan:
+{
+  "summaryUz": "2-3 gapdan iborat joriy ob-havo va havo sifati umumiy xulosasi",
+  "airVerdictUz": "1 gapda asosiy havo holati bahosi",
+  "possibleDriversUz": ["ehtimoliy sabab 1", "ehtimoliy sabab 2", "ehtimoliy sabab 3"],
+  "recommendationsUz": ["amaliy tavsiya 1", "amaliy tavsiya 2", "amaliy tavsiya 3", "amaliy tavsiya 4"],
+  "sensitiveGroupsAdviceUz": "bolalar, keksalar va nafas yo'li sezgir kishilar uchun qisqa maslahat",
+  "disclaimerUz": "Ushbu tahlil Open-Meteo atmosfera modeli ma'lumotlariga asoslangan bo'lib, mahalliy jismoniy datchik o'lchovi emas."
+}`;
+
+    const userPrompt = JSON.stringify(
+      {
+        locationName: String(locationName || "O'zbekiston"),
+        region: String(region || "O'zbekiston"),
+        fetchedAt: fetchedAt || new Date().toISOString(),
+        weatherCurrent: weatherCurrent || {},
+        airQualityCurrent: airQualityCurrent || {},
+      },
+      null,
+      2
+    );
+
+    const response = await generateContentWithModelFallback(
+      {
+        contents: [
+          {
+            role: 'user',
+            parts: [{ text: `Quyidagi real ekologik ko'rsatkichlarni tahlil qiling:\n${userPrompt}` }],
+          },
+        ],
+        config: {
+          systemInstruction,
+          responseMimeType: 'application/json',
+          thinkingConfig: { thinkingLevel: ThinkingLevel.LOW },
+        },
+      },
+      25000
+    );
+
+    const parsed = parseModelJsonResponse(response.text);
+    return res.json({
+      success: true,
+      analysis: {
+        summaryUz: String(parsed?.summaryUz || "Joriy ekologik ko'rsatkichlar bo'yicha tahlil tayyorlandi."),
+        airVerdictUz: String(parsed?.airVerdictUz || "Havo sifati monitoring ko'rsatkichlari baholandi."),
+        possibleDriversUz: Array.isArray(parsed?.possibleDriversUz)
+          ? parsed.possibleDriversUz.map((x: any) => String(x)).slice(0, 4)
+          : [],
+        recommendationsUz: Array.isArray(parsed?.recommendationsUz)
+          ? parsed.recommendationsUz.map((x: any) => String(x)).slice(0, 5)
+          : [],
+        sensitiveGroupsAdviceUz: String(
+          parsed?.sensitiveGroupsAdviceUz ||
+            "Sezgir guruhlar ochiq havodagi faollikni havo sifati darajasiga qarab rejalashtirishi tavsiya etiladi."
+        ),
+        disclaimerUz: String(
+          parsed?.disclaimerUz ||
+            "Ushbu tahlil Open-Meteo atmosfera modeli ma'lumotlariga asoslangan bo'lib, mahalliy jismoniy datchik o'lchovi emas."
+        ),
+        modelUsed: shouldUseLiteDirectly() ? 'gemini-3.1-flash-lite' : 'gemini-4-hydrogen',
+        generatedAt: new Date().toISOString(),
+      },
+    });
+  } catch (error: any) {
+    const formatted = formatGeminiError(error);
+    console.error('Monitoring AI analysis error:', error?.message || error);
+    return res.status(formatted.statusCode).json({
+      success: false,
+      error: formatted.message,
+    });
+  }
 });
 
 // Rate/quota-limited Cesium paid provider authorization endpoint (never auto-activated)
