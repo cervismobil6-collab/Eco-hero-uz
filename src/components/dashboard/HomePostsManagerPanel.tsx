@@ -243,7 +243,7 @@ export const HomePostsManagerPanel: React.FC = () => {
         subtitle="Botdagi yangiliklar, sayt havolalari, Telegram kanal reklamalari va maktab e’lonlarini bosh sahifaga joylashtiring."
         icon={<Megaphone className="w-5 h-5" />}
         action={
-          <span className="px-3 py-1.5 rounded-xl eco-well text-xs font-black text-[#00F5A0]">
+          <span className="px-3 py-1.5 rounded-xl eco-well text-xs font-black text-[#3F7950]">
             <AnimatedMetricNumber value={managedPosts.length} suffix=" ta post" />
           </span>
         }
@@ -252,28 +252,28 @@ export const HomePostsManagerPanel: React.FC = () => {
       <div className="grid grid-cols-1 lg:grid-cols-12 gap-4">
         {/* Create Post Form */}
         <form onSubmit={handleSubmit} className="lg:col-span-5 space-y-3 p-4 rounded-2xl eco-well">
-          <div className="text-xs font-bold uppercase tracking-wider text-emerald-300 flex items-center gap-1.5">
-            <Plus className="w-3.5 h-3.5 text-[#00F5A0]" />
+          <div className="text-xs font-bold uppercase tracking-wider text-[#3F7950] flex items-center gap-1.5">
+            <Plus className="w-3.5 h-3.5 text-[#3F7950]" />
             <span>Yangi post qo‘shish</span>
           </div>
 
           <div>
-            <label className="block text-[11px] font-semibold text-emerald-100/80 mb-1">Post turi</label>
+            <label className="block text-[11px] font-semibold text-[#26352A] mb-1">Post turi</label>
             <select
               value={category}
               onChange={e => setCategory(e.target.value as HomePostCategory)}
               className="w-full min-h-[42px] px-3 py-2 rounded-xl eco-glass-input text-xs outline-none"
             >
-              <option value="bot_news" className="bg-[#041B12] text-white">Bot yangiligi</option>
-              <option value="channel_ad" className="bg-[#041B12] text-white">Telegram kanal reklamasi</option>
-              <option value="website" className="bg-[#041B12] text-white">Sayt / Foydali havola</option>
-              <option value="school_event" className="bg-[#041B12] text-white">Maktab tadbiri</option>
-              <option value="news" className="bg-[#041B12] text-white">Eko-yangilik</option>
+              <option value="bot_news" className="bg-[#F5F1E7] text-[#26352A]">Bot yangiligi</option>
+              <option value="channel_ad" className="bg-[#F5F1E7] text-[#26352A]">Telegram kanal reklamasi</option>
+              <option value="website" className="bg-[#F5F1E7] text-[#26352A]">Sayt / Foydali havola</option>
+              <option value="school_event" className="bg-[#F5F1E7] text-[#26352A]">Maktab tadbiri</option>
+              <option value="news" className="bg-[#F5F1E7] text-[#26352A]">Eko-yangilik</option>
             </select>
           </div>
 
           <div>
-            <label className="block text-[11px] font-semibold text-emerald-100/80 mb-1">Sarlavha</label>
+            <label className="block text-[11px] font-semibold text-[#26352A] mb-1">Sarlavha</label>
             <input
               type="text"
               required
@@ -285,7 +285,7 @@ export const HomePostsManagerPanel: React.FC = () => {
           </div>
 
           <div>
-            <label className="block text-[11px] font-semibold text-emerald-100/80 mb-1">Post matni</label>
+            <label className="block text-[11px] font-semibold text-[#26352A] mb-1">Post matni</label>
             <textarea
               rows={3}
               required
@@ -296,13 +296,13 @@ export const HomePostsManagerPanel: React.FC = () => {
             />
           </div>
 
-          <div className="space-y-1.5 p-3 rounded-xl eco-well border border-emerald-500/20">
-            <label className="flex items-center justify-between gap-2 text-[11px] font-semibold text-emerald-300">
+          <div className="space-y-1.5 p-3 rounded-xl eco-well border border-[#3F7950]/20">
+            <label className="flex items-center justify-between gap-2 text-[11px] font-semibold text-[#3F7950]">
               <span className="flex items-center gap-1.5">
-                <Send className="w-3.5 h-3.5 text-[#00F5A0]" />
+                <Send className="w-3.5 h-3.5 text-[#3F7950]" />
                 <span>Telegram post ID yoki havolasi ({ECOHERO_NEWS_CHANNEL_USERNAME})</span>
               </span>
-              <span className="text-[10px] font-mono text-emerald-100/60">ixtiyoriy</span>
+              <span className="text-[10px] font-mono text-[#73776C]">ixtiyoriy</span>
             </label>
             <input
               type="text"
@@ -313,14 +313,14 @@ export const HomePostsManagerPanel: React.FC = () => {
             />
             {telegramPostInput.trim() ? (
               createTgPreview.valid && createTgPreview.normalized ? (
-                <p className="text-[11px] text-[#00F5A0] font-mono truncate">
+                <p className="text-[11px] text-[#3F7950] font-mono truncate">
                   «Batafsil o‘qish» → {createTgPreview.normalized.postUrl}
                 </p>
               ) : (
-                <p className="text-[11px] text-rose-400 font-medium">{createTgPreview.error}</p>
+                <p className="text-[11px] text-rose-700 font-medium">{createTgPreview.error}</p>
               )
             ) : (
-              <p className="text-[10px] text-emerald-100/60">
+              <p className="text-[10px] text-[#73776C]">
                 Bo‘sh qoldirilsa, yangilikda «Batafsil o‘qish» tugmasi chiqmaydi.
               </p>
             )}
@@ -328,7 +328,7 @@ export const HomePostsManagerPanel: React.FC = () => {
 
           <div className="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
             <div>
-              <label className="block text-[11px] font-semibold text-emerald-100/80 mb-1">Tugma matni (ixtiyoriy)</label>
+              <label className="block text-[11px] font-semibold text-[#26352A] mb-1">Tugma matni (ixtiyoriy)</label>
               <input
                 type="text"
                 value={ctaText}
@@ -338,7 +338,7 @@ export const HomePostsManagerPanel: React.FC = () => {
               />
             </div>
             <div>
-              <label className="block text-[11px] font-semibold text-emerald-100/80 mb-1">Qo‘shimcha havola (ixtiyoriy)</label>
+              <label className="block text-[11px] font-semibold text-[#26352A] mb-1">Qo‘shimcha havola (ixtiyoriy)</label>
               <input
                 type="text"
                 value={ctaUrl}
@@ -350,7 +350,7 @@ export const HomePostsManagerPanel: React.FC = () => {
           </div>
 
           <div className="space-y-1.5">
-            <label className="block text-[11px] font-semibold text-emerald-100/80">Rasm manzili yoki yuklash</label>
+            <label className="block text-[11px] font-semibold text-[#26352A]">Rasm manzili yoki yuklash</label>
             <div className="flex gap-2">
               <input
                 type="text"
@@ -359,8 +359,8 @@ export const HomePostsManagerPanel: React.FC = () => {
                 placeholder="https://... yoki rasm yuklang"
                 className="flex-1 min-w-0 min-h-[42px] px-3 py-2 rounded-xl eco-glass-input text-xs font-mono outline-none"
               />
-              <label className="min-h-[42px] px-3 py-2 rounded-xl eco-glass-subtle hover:border-[#00F5A0]/45 text-white text-xs font-semibold flex items-center gap-1.5 cursor-pointer shrink-0">
-                <Upload className="w-3.5 h-3.5 text-[#00F5A0]" />
+              <label className="min-h-[42px] px-3 py-2 rounded-xl eco-glass-subtle hover:border-[#3F7950]/45 text-[#26352A] text-xs font-semibold flex items-center gap-1.5 cursor-pointer shrink-0">
+                <Upload className="w-3.5 h-3.5 text-[#3F7950]" />
                 <span>{isUploading ? '...' : 'Yuklash'}</span>
                 <input type="file" accept="image/*" onChange={e => handleImageUpload(e, 'create')} className="hidden" />
               </label>
@@ -368,7 +368,7 @@ export const HomePostsManagerPanel: React.FC = () => {
           </div>
 
           <div className="space-y-1.5">
-            <label className="block text-[11px] font-semibold text-emerald-100/80">
+            <label className="block text-[11px] font-semibold text-[#26352A]">
               Video manzili yoki yuklash (ixtiyoriy, 80 MB gacha)
             </label>
             <div className="flex gap-2">
@@ -379,7 +379,7 @@ export const HomePostsManagerPanel: React.FC = () => {
                 placeholder="https://... yoki video yuklang"
                 className="flex-1 min-w-0 min-h-[42px] px-3 py-2 rounded-xl eco-glass-input text-xs font-mono outline-none"
               />
-              <label className="min-h-[42px] px-3 py-2 rounded-xl border border-purple-400/35 bg-purple-500/15 text-purple-200 text-xs font-semibold flex items-center gap-1.5 cursor-pointer shrink-0 hover:border-purple-400">
+              <label className="min-h-[42px] px-3 py-2 rounded-xl border border-[#8B6545]/35 bg-[#FAF3E3] text-[#8B6545] text-xs font-semibold flex items-center gap-1.5 cursor-pointer shrink-0 hover:border-[#8B6545]">
                 <Video className="w-3.5 h-3.5" />
                 <span>{isUploadingVideo ? '...' : 'Video'}</span>
                 <input type="file" accept="video/*" onChange={e => handleVideoUpload(e, 'create')} className="hidden" />
@@ -389,7 +389,7 @@ export const HomePostsManagerPanel: React.FC = () => {
                   type="button"
                   onClick={() => setVideoUrl('')}
                   title="Videoni olib tashlash"
-                  className="min-h-[42px] px-2.5 rounded-xl border border-rose-500/30 text-rose-300 hover:bg-rose-500/15 cursor-pointer shrink-0"
+                  className="min-h-[42px] px-2.5 rounded-xl border border-rose-300 bg-rose-50 text-rose-700 hover:bg-rose-100 cursor-pointer shrink-0"
                 >
                   <X className="w-3.5 h-3.5" />
                 </button>
@@ -397,12 +397,12 @@ export const HomePostsManagerPanel: React.FC = () => {
             </div>
           </div>
 
-          <label className="flex items-center gap-2 text-xs text-emerald-100/85 cursor-pointer pt-1">
+          <label className="flex items-center gap-2 text-xs text-[#26352A] cursor-pointer pt-1">
             <input
               type="checkbox"
               checked={isPinned}
               onChange={e => setIsPinned(e.target.checked)}
-              className="rounded border-emerald-500/30 bg-[#041B12] text-[#00F5A0] focus:ring-[#00F5A0]"
+              className="rounded border-[#8B6545]/35 bg-[#F5F1E7] text-[#3F7950] focus:ring-[#3F7950]"
             />
             <span>Asosiy sahifada eng yuqorida (qadab) ko‘rsatish</span>
           </label>
@@ -419,7 +419,7 @@ export const HomePostsManagerPanel: React.FC = () => {
         {/* Managed Posts List */}
         <div className="lg:col-span-7 space-y-2.5 max-h-[540px] overflow-y-auto pr-1">
           {managedPosts.length === 0 ? (
-            <div className="py-12 text-center text-xs text-emerald-100/65 eco-well rounded-2xl border border-dashed border-emerald-500/25">
+            <div className="py-12 text-center text-xs text-[#73776C] eco-well rounded-2xl border border-dashed border-[#8B6545]/25">
               Hozircha siz boshqarayotgan postlar yo‘q. Chap tarafdan yangi post qo‘shing.
             </div>
           ) : (
@@ -449,11 +449,11 @@ export const HomePostsManagerPanel: React.FC = () => {
                       />
                       {editTelegramPostInput.trim() && (
                         editTgPreview.valid && editTgPreview.normalized ? (
-                          <p className="text-[10px] text-[#00F5A0] font-mono truncate">
+                          <p className="text-[10px] text-[#3F7950] font-mono truncate">
                             {editTgPreview.normalized.postUrl}
                           </p>
                         ) : (
-                          <p className="text-[10px] text-rose-400">{editTgPreview.error}</p>
+                          <p className="text-[10px] text-rose-700">{editTgPreview.error}</p>
                         )
                       )}
                     </div>
@@ -481,8 +481,8 @@ export const HomePostsManagerPanel: React.FC = () => {
                         placeholder="Rasm havolasi"
                         className="flex-1 min-w-0 min-h-[40px] px-3 py-1.5 rounded-lg eco-glass-input text-xs font-mono outline-none"
                       />
-                      <label className="min-h-[40px] px-3 py-1.5 rounded-lg eco-glass-subtle text-white text-xs font-semibold flex items-center gap-1 cursor-pointer shrink-0">
-                        <Upload className="w-3.5 h-3.5 text-[#00F5A0]" />
+                      <label className="min-h-[40px] px-3 py-1.5 rounded-lg eco-glass-subtle text-[#26352A] text-xs font-semibold flex items-center gap-1 cursor-pointer shrink-0">
+                        <Upload className="w-3.5 h-3.5 text-[#3F7950]" />
                         <span>Rasm</span>
                         <input type="file" accept="image/*" onChange={e => handleImageUpload(e, 'edit')} className="hidden" />
                       </label>
@@ -495,7 +495,7 @@ export const HomePostsManagerPanel: React.FC = () => {
                         placeholder="Video havolasi (ixtiyoriy)"
                         className="flex-1 min-w-0 min-h-[40px] px-3 py-1.5 rounded-lg eco-glass-input text-xs font-mono outline-none"
                       />
-                      <label className="min-h-[40px] px-3 py-1.5 rounded-lg border border-purple-400/35 bg-purple-500/15 text-purple-200 text-xs font-semibold flex items-center gap-1 cursor-pointer shrink-0">
+                      <label className="min-h-[40px] px-3 py-1.5 rounded-lg border border-[#8B6545]/35 bg-[#FAF3E3] text-[#8B6545] text-xs font-semibold flex items-center gap-1 cursor-pointer shrink-0">
                         <Video className="w-3.5 h-3.5" />
                         <span>{isUploadingVideo ? '...' : 'Video'}</span>
                         <input type="file" accept="video/*" onChange={e => handleVideoUpload(e, 'edit')} className="hidden" />
@@ -504,7 +504,7 @@ export const HomePostsManagerPanel: React.FC = () => {
                         <button
                           type="button"
                           onClick={() => setEditVideoUrl('')}
-                          className="min-h-[40px] px-2 py-1.5 rounded-lg border border-rose-500/30 text-rose-300 cursor-pointer shrink-0"
+                          className="min-h-[40px] px-2 py-1.5 rounded-lg border border-rose-300 bg-rose-50 text-rose-700 cursor-pointer shrink-0"
                         >
                           <X className="w-3.5 h-3.5" />
                         </button>
@@ -514,7 +514,7 @@ export const HomePostsManagerPanel: React.FC = () => {
                       <button
                         type="button"
                         onClick={() => setEditingId(null)}
-                        className="min-h-[40px] px-3 py-1.5 rounded-lg text-xs text-emerald-100/75 hover:bg-emerald-500/15 flex items-center gap-1 cursor-pointer"
+                        className="min-h-[40px] px-3 py-1.5 rounded-lg text-xs text-[#73776C] hover:bg-[#E8DCC5] hover:text-[#26352A] flex items-center gap-1 cursor-pointer"
                       >
                         <X className="w-3.5 h-3.5" /> Bekor
                       </button>
@@ -531,31 +531,31 @@ export const HomePostsManagerPanel: React.FC = () => {
                   <div className="flex items-start justify-between gap-3">
                     <div className="min-w-0 flex-1 space-y-1">
                       <div className="flex flex-wrap items-center gap-1.5 text-[11px]">
-                        <span className="font-bold text-[#00F5A0]">
+                        <span className="font-bold text-[#3F7950]">
                           {CATEGORY_LABELS[post.category] || post.category}
                         </span>
-                        <span className="text-emerald-100/40">·</span>
-                        <span className={post.status === 'active' ? 'text-emerald-300 font-semibold' : 'text-amber-300 font-semibold'}>
+                        <span className="text-[#73776C]">·</span>
+                        <span className={post.status === 'active' ? 'text-[#3F7950] font-semibold' : 'text-[#8B6545] font-semibold'}>
                           {post.status === 'active' ? 'Faol' : 'To‘xtatilgan'}
                         </span>
                         {post.isPinned && (
                           <>
-                            <span className="text-emerald-100/40">·</span>
-                            <span className="text-sky-300 font-semibold">Qadalgan</span>
+                            <span className="text-[#73776C]">·</span>
+                            <span className="text-[#2C6B60] font-semibold">Qadalgan</span>
                           </>
                         )}
                         {post.videoUrl && (
                           <>
-                            <span className="text-emerald-100/40">·</span>
-                            <span className="inline-flex items-center gap-1 text-purple-300 font-semibold">
+                            <span className="text-[#73776C]">·</span>
+                            <span className="inline-flex items-center gap-1 text-[#8B6545] font-semibold">
                               <Video className="w-3 h-3" /> Video
                             </span>
                           </>
                         )}
                       </div>
-                      <h4 className="text-sm font-bold text-white leading-snug">{post.title}</h4>
-                      <p className="text-xs text-emerald-100/70 line-clamp-2">{post.content}</p>
-                      <div className="flex flex-wrap items-center gap-3 text-[11px] text-emerald-100/60 pt-0.5">
+                      <h4 className="text-sm font-bold text-[#26352A] leading-snug">{post.title}</h4>
+                      <p className="text-xs text-[#73776C] line-clamp-2">{post.content}</p>
+                      <div className="flex flex-wrap items-center gap-3 text-[11px] text-[#73776C] pt-0.5">
                         <EcoMetaLine items={[post.authorName, post.schoolName]} />
                         {(() => {
                           const tgUrl = resolveNewsTelegramPostUrl(post);
@@ -570,7 +570,7 @@ export const HomePostsManagerPanel: React.FC = () => {
                               href={displayUrl}
                               target="_blank"
                               rel="noopener noreferrer"
-                              className="inline-flex items-center gap-1 text-[#00F5A0] hover:underline font-medium"
+                              className="inline-flex items-center gap-1 text-[#3F7950] hover:underline font-medium"
                             >
                               <ExternalLink className="w-3 h-3" />
                               <span>{tgUrl ? `Batafsil o‘qish (${displayUrl})` : post.ctaText || 'Havola'}</span>
@@ -590,8 +590,8 @@ export const HomePostsManagerPanel: React.FC = () => {
                         }}
                         className={`min-h-[38px] min-w-[38px] flex items-center justify-center rounded-lg border transition-colors cursor-pointer ${
                           post.isPinned
-                            ? 'border-sky-400/40 bg-sky-500/15 text-sky-300'
-                            : 'border-emerald-500/20 text-emerald-100/65 hover:text-sky-300'
+                            ? 'border-[#54AFA0]/50 bg-[#E6F4F1] text-[#2C6B60]'
+                            : 'border-[#8B6545]/25 text-[#73776C] hover:text-[#2C6B60]'
                         }`}
                       >
                         <Pin className="w-3.5 h-3.5" />
@@ -603,7 +603,7 @@ export const HomePostsManagerPanel: React.FC = () => {
                           await updateHomePost(post.id, { status: post.status === 'active' ? 'paused' : 'active' });
                           await refreshManaged();
                         }}
-                        className="min-h-[38px] min-w-[38px] flex items-center justify-center rounded-lg border border-emerald-500/20 text-emerald-100/65 hover:text-amber-300 transition-colors cursor-pointer"
+                        className="min-h-[38px] min-w-[38px] flex items-center justify-center rounded-lg border border-[#8B6545]/25 text-[#73776C] hover:text-[#8B6545] transition-colors cursor-pointer"
                       >
                         {post.status === 'active' ? <Pause className="w-3.5 h-3.5" /> : <Play className="w-3.5 h-3.5" />}
                       </button>
@@ -611,7 +611,7 @@ export const HomePostsManagerPanel: React.FC = () => {
                         type="button"
                         title="Tahrirlash"
                         onClick={() => startEdit(post)}
-                        className="min-h-[38px] min-w-[38px] flex items-center justify-center rounded-lg border border-emerald-500/20 text-emerald-100/65 hover:text-[#00F5A0] transition-colors cursor-pointer"
+                        className="min-h-[38px] min-w-[38px] flex items-center justify-center rounded-lg border border-[#8B6545]/25 text-[#73776C] hover:text-[#3F7950] transition-colors cursor-pointer"
                       >
                         <Edit3 className="w-3.5 h-3.5" />
                       </button>
@@ -622,7 +622,7 @@ export const HomePostsManagerPanel: React.FC = () => {
                           await deleteHomePost(post.id);
                           await refreshManaged();
                         }}
-                        className="min-h-[38px] min-w-[38px] flex items-center justify-center rounded-lg border border-emerald-500/20 text-emerald-100/65 hover:text-rose-400 transition-colors cursor-pointer"
+                        className="min-h-[38px] min-w-[38px] flex items-center justify-center rounded-lg border border-[#8B6545]/25 text-[#73776C] hover:text-rose-700 transition-colors cursor-pointer"
                       >
                         <Trash2 className="w-3.5 h-3.5" />
                       </button>

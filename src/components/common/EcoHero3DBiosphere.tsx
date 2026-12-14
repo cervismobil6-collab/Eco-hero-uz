@@ -825,13 +825,13 @@ export const EcoHero3DBiosphere: React.FC<EcoHero3DBiosphereProps> = ({
   if (webglFailed) {
     return (
       <div className={`relative flex items-center justify-center ${className}`}>
-        <div className="relative w-44 h-44 sm:w-52 sm:h-52 rounded-full overflow-hidden border border-[#00F5A0]/45 shadow-[0_0_40px_rgba(0,245,160,0.3)]">
+        <div className="relative w-44 h-44 sm:w-52 sm:h-52 rounded-full overflow-hidden border border-[#3F7950]/45 shadow-[0_14px_34px_-12px_rgba(63,121,80,0.45)]">
           <img
             src={earthPhoto}
             alt="EcoHero 3D Yer sayyorasi"
             className="w-full h-full object-cover"
           />
-          <div className="pointer-events-none absolute inset-0 bg-radial from-transparent via-transparent to-[#02120C]/70" />
+          <div className="pointer-events-none absolute inset-0 bg-radial from-transparent via-transparent to-[#26352A]/45" />
         </div>
       </div>
     );

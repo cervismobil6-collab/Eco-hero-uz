@@ -596,10 +596,10 @@ export const EcoShopPage: React.FC = () => {
   };
 
   return (
-    <div className="min-h-screen text-white pb-6">
+    <div className="min-h-screen text-[#26352A] pb-6">
       <div className="max-w-7xl mx-auto px-3 sm:px-4 pt-2.5 sm:pt-3.5 space-y-3.5">
         {/* Hero Header */}
-        <div className="relative overflow-hidden rounded-2xl eco-glass-vivid p-3 sm:p-4 text-white">
+        <div className="relative overflow-hidden rounded-2xl eco-glass-vivid p-3 sm:p-4 text-[#26352A]">
           <img
             src={resolveMediaUrl(resolveSiteImage('shopBannerUrl', heroEcoForestImg))}
             alt={t('shop.title')}
@@ -613,11 +613,11 @@ export const EcoShopPage: React.FC = () => {
           />
           <div
             aria-hidden="true"
-            className="pointer-events-none absolute -top-12 -right-12 w-44 h-44 rounded-full bg-radial from-[#00F5A0]/14 via-amber-400/5 to-transparent blur-2xl"
+            className="pointer-events-none absolute -top-12 -right-12 w-44 h-44 rounded-full bg-radial from-[#69A96B]/18 via-[#D6A83E]/8 to-transparent blur-2xl"
           />
           <div className="relative z-10 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
             <div className="flex items-center gap-3 min-w-0">
-              <div className="relative w-12 h-12 sm:w-14 sm:h-14 rounded-xl p-[1.5px] bg-gradient-to-tr from-[#00F5A0] to-amber-300 shrink-0">
+              <div className="relative w-12 h-12 sm:w-14 sm:h-14 rounded-xl p-[1.5px] bg-gradient-to-tr from-[#3F7950] to-[#D6A83E] shrink-0">
                 <img
                   src={resolveMediaUrl(resolveSiteImage('quickGiftLeavesUrl', dailyQuestChestImg))}
                   alt="Eko-Bozor sovg'alari"
@@ -632,28 +632,28 @@ export const EcoShopPage: React.FC = () => {
                 />
               </div>
               <div className="min-w-0">
-                <span className="inline-flex items-center gap-1 text-[10.5px] font-bold text-[#00F5A0] uppercase tracking-wider">
+                <span className="inline-flex items-center gap-1 text-[10.5px] font-bold text-[#3F7950] uppercase tracking-wider">
                   <Sparkles className="w-3 h-3" /> Eksklyuziv Eko-Bozor
                 </span>
-                <h1 className="text-lg sm:text-2xl font-black tracking-tight leading-tight text-white">
+                <h1 className="text-lg sm:text-2xl font-black tracking-tight leading-tight text-[#26352A]">
                   {t('shop.title')}
                 </h1>
-                <p className="text-[11px] sm:text-xs text-emerald-100/80 mt-0.5 max-w-xl">
+                <p className="text-[11px] sm:text-xs text-[#73776C] mt-0.5 max-w-xl">
                   {t('shop.subtitle')}
                 </p>
               </div>
             </div>
 
-            <div className="flex items-center gap-2.5 px-3 py-2 rounded-xl eco-glass-subtle border-amber-400/35 shrink-0">
+            <div className="flex items-center gap-2.5 px-3 py-2 rounded-xl eco-glass-subtle border-[#D6A83E]/45 shrink-0">
               <img
                 src={ecoCoinBadgeImg}
                 alt="EcoCoin"
-                className="w-8 h-8 rounded-full object-cover border border-amber-300/60 shrink-0"
+                className="w-8 h-8 rounded-full object-cover border border-[#D6A83E]/60 shrink-0"
               />
               <div>
-                <div className="text-[9.5px] text-emerald-200/75 font-bold uppercase tracking-wider">Balansingiz</div>
-                <div className="text-base font-black text-amber-300 font-mono tabular-nums leading-none">
-                  {user.ecoCoins.toLocaleString()} <span className="text-[10px] font-bold text-emerald-200/75">ECO</span>
+                <div className="text-[9.5px] text-[#73776C] font-bold uppercase tracking-wider">Balansingiz</div>
+                <div className="text-base font-black text-[#8B6545] font-mono tabular-nums leading-none">
+                  {user.ecoCoins.toLocaleString()} <span className="text-[10px] font-bold text-[#73776C]">ECO</span>
                 </div>
               </div>
             </div>
@@ -668,7 +668,7 @@ export const EcoShopPage: React.FC = () => {
               className={`min-h-[38px] px-4 py-1.5 rounded-lg text-xs transition-all cursor-pointer ${
                 activeTabMode === 'catalog'
                   ? 'eco-btn-neon'
-                  : 'text-emerald-100/75 font-bold hover:text-white'
+                  : 'text-[#73776C] font-bold hover:text-[#26352A]'
               }`}
             >
               {t('shop.catalogTab')}
@@ -678,7 +678,7 @@ export const EcoShopPage: React.FC = () => {
               className={`min-h-[38px] px-4 py-1.5 rounded-lg text-xs transition-all cursor-pointer tabular-nums ${
                 activeTabMode === 'my_orders'
                   ? 'eco-btn-neon'
-                  : 'text-emerald-100/75 font-bold hover:text-white'
+                  : 'text-[#73776C] font-bold hover:text-[#26352A]'
               }`}
             >
               {t('shop.ordersTab')} ({myOrders.length})
@@ -687,7 +687,7 @@ export const EcoShopPage: React.FC = () => {
 
           <div className="flex flex-col sm:flex-row flex-1 items-stretch sm:items-center gap-2.5 md:max-w-lg">
             <div className="flex-1 relative">
-              <Search className="absolute left-3.5 top-1/2 -translate-y-1/2 w-4 h-4 text-emerald-300/70" />
+              <Search className="absolute left-3.5 top-1/2 -translate-y-1/2 w-4 h-4 text-[#73776C]" />
               <input
                 type="text"
                 placeholder="Sovg'alar, homiy yoki Telegram Premium..."
@@ -699,17 +699,17 @@ export const EcoShopPage: React.FC = () => {
 
             {activeTabMode === 'catalog' && (
               <div className="relative shrink-0">
-                <Filter className="pointer-events-none absolute left-3 top-1/2 -translate-y-1/2 w-3.5 h-3.5 text-[#00F5A0]" />
+                <Filter className="pointer-events-none absolute left-3 top-1/2 -translate-y-1/2 w-3.5 h-3.5 text-[#3F7950]" />
                 <select
                   aria-label="Saralash"
                   value={sortBy}
                   onChange={(e) => setSortBy(e.target.value as any)}
                   className="min-h-[40px] w-full sm:w-auto pl-8 pr-7 py-2 eco-glass-input rounded-xl text-xs font-bold outline-none cursor-pointer"
                 >
-                  <option value="popular" className="bg-[#041B12] text-white">Saralash: Ommabop</option>
-                  <option value="price_asc" className="bg-[#041B12] text-white">Narxi: Arzonidan</option>
-                  <option value="price_desc" className="bg-[#041B12] text-white">Narxi: Qimmatidan</option>
-                  <option value="stock_desc" className="bg-[#041B12] text-white">Zaxira: Ko&apos;pidan</option>
+                  <option value="popular" className="bg-[#F5F1E7] text-[#26352A]">Saralash: Ommabop</option>
+                  <option value="price_asc" className="bg-[#F5F1E7] text-[#26352A]">Narxi: Arzonidan</option>
+                  <option value="price_desc" className="bg-[#F5F1E7] text-[#26352A]">Narxi: Qimmatidan</option>
+                  <option value="stock_desc" className="bg-[#F5F1E7] text-[#26352A]">Zaxira: Ko&apos;pidan</option>
                 </select>
               </div>
             )}
@@ -725,7 +725,7 @@ export const EcoShopPage: React.FC = () => {
               </button>
               <button
                 onClick={() => openCreateAdModal('earn_coins')}
-                className="min-h-[40px] px-4 py-2 bg-amber-400 hover:bg-amber-300 text-[#04110B] rounded-xl text-xs font-black flex items-center gap-1.5 active:translate-y-[1px] transition-all cursor-pointer"
+                className="min-h-[40px] px-4 py-2 eco-btn-gold rounded-xl text-xs font-black flex items-center gap-1.5 active:translate-y-[1px] transition-all cursor-pointer"
               >
                 <Tv className="w-4 h-4" /> Reklama Qo&apos;shish
               </button>
@@ -735,28 +735,28 @@ export const EcoShopPage: React.FC = () => {
 
         {/* Watch Ads to Earn +100 EcoCoin Service */}
         {(earnCoinAds.length > 0 || user.role === 'super_admin') && (
-          <div className="p-3 sm:p-4 rounded-2xl eco-glass-card border-amber-400/30 space-y-3">
+          <div className="p-3 sm:p-4 rounded-2xl eco-glass-card border-[#D6A83E]/40 space-y-3">
             <div className="flex flex-col md:flex-row md:items-center justify-between gap-2.5">
               <div className="flex items-center gap-3">
-                <div className="w-9 h-9 rounded-xl bg-amber-400 text-[#04110B] flex items-center justify-center shrink-0">
+                <div className="w-9 h-9 rounded-xl bg-[#D6A83E] text-[#26352A] flex items-center justify-center shrink-0">
                   <PlayCircle className="w-5 h-5" />
                 </div>
                 <div>
                   <div className="flex flex-wrap items-center gap-2">
-                    <span className="inline-flex items-center gap-1 text-[10px] font-black uppercase tracking-wider text-amber-300">
-                      <Sparkles className="w-3 h-3" /> Reklama Xizmati
+                    <span className="inline-flex items-center gap-1 text-[10px] font-black uppercase tracking-wider text-[#8B6545]">
+                      <Sparkles className="w-3 h-3 text-[#D6A83E]" /> Reklama Xizmati
                     </span>
                     {!isAdCooldownBlocked && (
-                      <span className="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-lg bg-[#00F5A0]/15 border border-[#00F5A0]/35 text-[#00F5A0] text-[10px] font-bold">
+                      <span className="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-lg bg-[#EAF3EC] border border-[#3F7950]/35 text-[#3F7950] text-[10px] font-bold">
                         <CheckCircle2 className="w-3 h-3" />
                         <span>Faol</span>
                       </span>
                     )}
                   </div>
-                  <h2 className="text-base sm:text-lg font-black tracking-tight text-white">
+                  <h2 className="text-base sm:text-lg font-black tracking-tight text-[#26352A]">
                     Reklama ko&lsquo;rib EcoCoin ishlab oling
                   </h2>
-                  <p className="text-xs text-emerald-100/75">
+                  <p className="text-xs text-[#73776C]">
                     Hamkor reklamalarini tomosha qiling va qo&lsquo;shimcha EcoCoin oling.
                   </p>
                 </div>
@@ -765,7 +765,7 @@ export const EcoShopPage: React.FC = () => {
                 <button
                   type="button"
                   onClick={() => openCreateAdModal('earn_coins')}
-                  className="min-h-[40px] px-4 py-2 rounded-xl bg-amber-400 hover:bg-amber-300 text-[#04110B] text-xs font-black cursor-pointer shrink-0"
+                  className="min-h-[40px] px-4 py-2 rounded-xl eco-btn-gold text-xs font-black cursor-pointer shrink-0"
                 >
                   + Yangi Reklama
                 </button>
@@ -773,7 +773,7 @@ export const EcoShopPage: React.FC = () => {
             </div>
 
             {earnCoinAds.length === 0 ? (
-              <p className="text-xs text-emerald-100/70 font-semibold">
+              <p className="text-xs text-[#73776C] font-semibold">
                 Hozircha faol mukofotli reklamalar mavjud emas.
               </p>
             ) : (
@@ -794,7 +794,7 @@ export const EcoShopPage: React.FC = () => {
                       key={ad.id}
                       className="rounded-xl eco-glass-subtle overflow-hidden flex flex-col"
                     >
-                      <div className="relative h-32 bg-[#02120C] overflow-hidden">
+                      <div className="relative h-32 bg-[#E8DCC5] overflow-hidden">
                         <img
                           src={resolveMediaUrl(ad.imageUrl) || resolveMediaUrl(resolveSiteImage('adDefaultBannerUrl', heroEcoForestImg)) || heroEcoForestImg}
                           alt={ad.title}
@@ -816,12 +816,12 @@ export const EcoShopPage: React.FC = () => {
                           </div>
                         )}
                         <div className="absolute top-2 left-2 flex flex-wrap items-center gap-1.5">
-                          <div className="px-2 py-0.5 rounded-full bg-amber-400 text-[#03150D] text-[10px] font-black uppercase flex items-center gap-1 shadow">
+                          <div className="px-2 py-0.5 rounded-full bg-[#D6A83E] text-[#26352A] text-[10px] font-black uppercase flex items-center gap-1 shadow">
                             <Coins className="w-3 h-3" />
                             <span>+{ad.rewardCoins || 100} EcoCoin</span>
                           </div>
                           {isLastWatched && (
-                            <span className="px-2 py-0.5 rounded-full eco-glass-subtle text-emerald-100 text-[10px] font-bold">
+                            <span className="px-2 py-0.5 rounded-full bg-[#F5F1E7]/90 border border-[#8B6545]/30 text-[#26352A] text-[10px] font-bold">
                               Oxirgi ko&lsquo;rilgan
                             </span>
                           )}
@@ -832,7 +832,7 @@ export const EcoShopPage: React.FC = () => {
                           </div>
                         )}
                         <div className="absolute bottom-2 left-2.5 right-2.5 flex items-center gap-2 text-white">
-                          <div className="w-8 h-8 rounded-full overflow-hidden bg-emerald-500/20 border border-white/25 flex items-center justify-center shrink-0">
+                          <div className="w-8 h-8 rounded-full overflow-hidden bg-[#3F7950]/35 border border-white/30 flex items-center justify-center shrink-0">
                             {isAdLogoImage(ad.sponsorLogo) ? (
                               <img
                                 src={resolveMediaUrl(ad.sponsorLogo || '')}
@@ -840,7 +840,7 @@ export const EcoShopPage: React.FC = () => {
                                 className="w-full h-full object-cover"
                               />
                             ) : (
-                              <span className="text-xs font-black text-emerald-300">
+                              <span className="text-xs font-black text-white">
                                 {ad.sponsorLogo && ad.sponsorLogo.trim().length <= 3
                                   ? ad.sponsorLogo
                                   : (ad.sponsorName || 'E').slice(0, 1).toUpperCase()}
@@ -848,7 +848,7 @@ export const EcoShopPage: React.FC = () => {
                             )}
                           </div>
                           <div className="min-w-0 flex-1">
-                            <div className="text-[10px] font-bold uppercase text-emerald-300 truncate">{ad.sponsorName}</div>
+                            <div className="text-[10px] font-bold uppercase text-[#E8DCC5] truncate">{ad.sponsorName}</div>
                             <div className="text-xs sm:text-sm font-black line-clamp-1">{ad.headline}</div>
                           </div>
                         </div>
@@ -860,8 +860,8 @@ export const EcoShopPage: React.FC = () => {
                           onClick={() => setWatchEarnAd(ad)}
                           className={`flex-1 py-2.5 px-3 rounded-xl font-black text-[11px] uppercase tracking-wider flex items-center justify-center gap-1.5 cursor-pointer transition-all ${
                             isCooldownLocked
-                              ? 'eco-well text-emerald-100/50 cursor-not-allowed'
-                              : 'bg-gradient-to-r from-amber-400 to-[#00F5A0] hover:brightness-110 disabled:opacity-40 text-[#03150D]'
+                              ? 'eco-well text-[#73776C] cursor-not-allowed'
+                              : 'eco-btn-gold hover:brightness-105 disabled:opacity-40'
                           }`}
                         >
                           {isCooldownLocked ? (
@@ -890,7 +890,7 @@ export const EcoShopPage: React.FC = () => {
                                 ? 'Telegram Kanalga o‘tish'
                                 : 'Saytga o‘tish'
                             }
-                            className="p-2.5 rounded-xl bg-sky-500/15 border border-sky-400/30 text-sky-300 hover:bg-sky-400 hover:text-[#03150D] transition-colors cursor-pointer"
+                            className="p-2.5 rounded-xl bg-[#E6F4F1] border border-[#54AFA0]/40 text-[#3F7950] hover:bg-[#54AFA0] hover:text-white transition-colors cursor-pointer"
                           >
                             <CtaIcon className="w-4 h-4" />
                           </button>
@@ -900,7 +900,7 @@ export const EcoShopPage: React.FC = () => {
                             <button
                               type="button"
                               onClick={() => openEditAdModal(ad)}
-                              className="p-2.5 rounded-xl bg-amber-400/15 border border-amber-400/30 text-amber-300 hover:bg-amber-400 hover:text-[#03150D] transition-colors cursor-pointer"
+                              className="p-2.5 rounded-xl bg-[#FAF3E3] border border-[#D6A83E]/45 text-[#8B6545] hover:bg-[#D6A83E] hover:text-[#26352A] transition-colors cursor-pointer"
                               title="Reklamani tahrirlash"
                             >
                               <Edit2 className="w-3.5 h-3.5" />
@@ -908,14 +908,14 @@ export const EcoShopPage: React.FC = () => {
                             <button
                               type="button"
                               onClick={() => updateEcoAdStatus(ad.id, ad.status === 'active' ? 'paused' : 'active')}
-                              className="px-2.5 py-2.5 rounded-xl bg-emerald-400/10 border border-emerald-400/25 text-emerald-100 text-[10px] font-black uppercase cursor-pointer"
+                              className="px-2.5 py-2.5 rounded-xl bg-[#EAF3EC] border border-[#3F7950]/30 text-[#3F7950] text-[10px] font-black uppercase cursor-pointer"
                             >
                               {ad.status === 'active' ? 'Pause' : 'Active'}
                             </button>
                             <button
                               type="button"
                               onClick={() => deleteEcoAd(ad.id)}
-                              className="p-2.5 rounded-xl bg-rose-500/15 text-rose-500 hover:bg-rose-500 hover:text-white transition-colors cursor-pointer"
+                              className="p-2.5 rounded-xl bg-rose-50 border border-rose-300/60 text-rose-700 hover:bg-rose-600 hover:text-white transition-colors cursor-pointer"
                               title="Reklamani o'chirish"
                             >
                               <Trash2 className="w-3.5 h-3.5" />
@@ -953,7 +953,7 @@ export const EcoShopPage: React.FC = () => {
                     className={`min-h-[36px] px-3.5 py-1.5 rounded-xl text-xs whitespace-nowrap shrink-0 transition-all cursor-pointer ${
                       selectedCategory === cat.id
                         ? 'eco-btn-neon'
-                        : 'eco-glass-card text-emerald-100/80 font-bold hover:border-[#00F5A0]/35 hover:text-white'
+                        : 'eco-glass-card text-[#26352A] font-bold hover:border-[#3F7950]/45'
                     }`}
                   >
                     {cat.label}
@@ -965,10 +965,10 @@ export const EcoShopPage: React.FC = () => {
               {selectedCategory === 'all' && !searchQuery && featuredItems.length > 0 && (
                 <div className="space-y-2.5">
                   <div className="flex items-center justify-between gap-2">
-                    <h2 className="text-base sm:text-lg font-extrabold tracking-tight text-white">
+                    <h2 className="text-base sm:text-lg font-extrabold tracking-tight text-[#26352A]">
                       Mashhur sovg&apos;alar
                     </h2>
-                    <span className="inline-flex items-center gap-1 text-[#00F5A0] text-xs font-semibold">
+                    <span className="inline-flex items-center gap-1 text-[#3F7950] text-xs font-semibold">
                       <Zap className="w-3.5 h-3.5 fill-current" />
                       Top tanlov
                     </span>
@@ -980,9 +980,9 @@ export const EcoShopPage: React.FC = () => {
                       return (
                         <div
                           key={item.id}
-                          className="group flex flex-col h-full rounded-2xl overflow-hidden eco-glass-vivid eco-pressable hover:border-emerald-400/40 transition-all"
+                          className="group flex flex-col h-full rounded-2xl overflow-hidden eco-glass-vivid eco-pressable hover:border-[#3F7950]/45 transition-all"
                         >
-                          <div className="relative h-24 sm:h-32 w-full overflow-hidden bg-[#02120C] shrink-0">
+                          <div className="relative h-24 sm:h-32 w-full overflow-hidden bg-[#E8DCC5] shrink-0">
                             <img
                               src={resolveMediaUrl(item.imageUrl || resolveSiteImage('shopDefaultItemUrl', homeGiftLeavesImg))}
                               loading="lazy"
@@ -997,7 +997,7 @@ export const EcoShopPage: React.FC = () => {
                               alt={item.title}
                             />
                             <div className="absolute inset-0 bg-gradient-to-t from-black/80 via-transparent to-transparent" />
-                            <span className="absolute top-2 left-2 px-2 py-0.5 rounded-full eco-glass-subtle border-[#00F5A0]/45 text-[9.5px] font-black uppercase tracking-wider text-[#00F5A0]">
+                            <span className="absolute top-2 left-2 px-2 py-0.5 rounded-full bg-[#F5F1E7]/92 border border-[#3F7950]/45 text-[9.5px] font-black uppercase tracking-wider text-[#3F7950]">
                               Top tanlov
                             </span>
                             <div className="absolute bottom-2 left-2.5 right-2.5 flex items-center justify-between gap-1 text-[10px] font-semibold text-white/95">
@@ -1012,7 +1012,7 @@ export const EcoShopPage: React.FC = () => {
                                     e.stopPropagation();
                                     openEditGiftModal(item);
                                   }}
-                                  className="w-8 h-8 rounded-lg eco-glass-subtle text-white hover:bg-amber-400 hover:text-[#03150D] flex items-center justify-center transition-colors cursor-pointer"
+                                  className="w-8 h-8 rounded-lg bg-[#F5F1E7]/90 border border-[#8B6545]/30 text-[#26352A] hover:bg-[#D6A83E] flex items-center justify-center transition-colors cursor-pointer"
                                   title="Tahrirlash"
                                 >
                                   <Edit2 className="w-3.5 h-3.5" />
@@ -1023,7 +1023,7 @@ export const EcoShopPage: React.FC = () => {
                                     e.stopPropagation();
                                     deleteShopItem(item.id);
                                   }}
-                                  className="w-8 h-8 rounded-lg eco-glass-subtle border-rose-400/35 text-rose-300 hover:bg-rose-500 hover:text-white flex items-center justify-center transition-colors cursor-pointer"
+                                  className="w-8 h-8 rounded-lg bg-[#F5F1E7]/90 border border-rose-400/45 text-rose-700 hover:bg-rose-600 hover:text-white flex items-center justify-center transition-colors cursor-pointer"
                                   title="O'chirish"
                                 >
                                   <Trash2 className="w-3.5 h-3.5" />
@@ -1034,11 +1034,11 @@ export const EcoShopPage: React.FC = () => {
 
                           <div className="p-2.5 sm:p-3.5 flex flex-col justify-between flex-1 gap-2">
                             <div className="space-y-1">
-                              <h3 className="text-xs sm:text-sm font-bold text-white line-clamp-2 leading-snug">
+                              <h3 className="text-xs sm:text-sm font-bold text-[#26352A] line-clamp-2 leading-snug">
                                 {item.title}
                               </h3>
                               {item.redemptionGate?.mode && item.redemptionGate.mode !== 'none' && (
-                                <p className="text-[10px] font-semibold text-amber-300 truncate">
+                                <p className="text-[10px] font-semibold text-[#8B6545] truncate">
                                   {item.redemptionGate.mode === 'ad'
                                     ? 'Reklama sharti'
                                     : item.redemptionGate.mode === 'subscription'
@@ -1048,9 +1048,9 @@ export const EcoShopPage: React.FC = () => {
                               )}
                             </div>
 
-                            <div className="pt-2 border-t border-emerald-400/18 space-y-2">
+                            <div className="pt-2 border-t border-[#8B6545]/18 space-y-2">
                               <div className="flex items-center justify-between gap-1">
-                                <div className="flex items-center gap-1.5 text-amber-300 font-bold font-mono tabular-nums text-xs sm:text-sm">
+                                <div className="flex items-center gap-1.5 text-[#8B6545] font-bold font-mono tabular-nums text-xs sm:text-sm">
                                   <img
                                     src={ecoCoinBadgeImg}
                                     alt="EC"
@@ -1058,14 +1058,14 @@ export const EcoShopPage: React.FC = () => {
                                   />
                                   <span>{item.priceCoins.toLocaleString()}</span>
                                 </div>
-                                <span className="text-[10px] text-emerald-200/70 truncate">EcoCoin</span>
+                                <span className="text-[10px] text-[#73776C] truncate">EcoCoin</span>
                               </div>
                               <button
                                 onClick={() => setActiveModalItem(item)}
                                 disabled={isOutOfStock || !canAfford}
                                 className={`w-full min-h-[40px] sm:min-h-[44px] px-2.5 py-2 rounded-xl text-[11px] transition-all ${
                                   isOutOfStock || !canAfford
-                                    ? 'eco-well text-emerald-100/55 font-bold cursor-not-allowed'
+                                    ? 'eco-well text-[#73776C] font-bold cursor-not-allowed'
                                     : 'eco-btn-neon active:scale-[0.98] cursor-pointer'
                                 }`}
                               >
@@ -1083,18 +1083,18 @@ export const EcoShopPage: React.FC = () => {
               {/* Full Grid — Compact 2-Column Mobile / 3-4 Column Desktop */}
               <div className="space-y-3.5">
                 <div className="flex items-center justify-between gap-2">
-                  <h2 className="text-lg sm:text-xl font-extrabold tracking-tight text-white">
+                  <h2 className="text-lg sm:text-xl font-extrabold tracking-tight text-[#26352A]">
                     Barcha sovg&apos;alar
                   </h2>
-                  <span className="text-emerald-200/70 text-xs font-semibold tabular-nums">
+                  <span className="text-[#73776C] text-xs font-semibold tabular-nums">
                     {filteredItems.length} ta mahsulot
                   </span>
                 </div>
 
                 {filteredItems.length === 0 ? (
                   <div className="p-10 rounded-2xl eco-glass-card text-center space-y-2">
-                    <p className="text-sm font-bold text-white">Mos sovg&apos;a topilmadi</p>
-                    <p className="text-xs text-emerald-100/70">Boshqa kategoriya yoki qidiruv so&apos;zini tanlang.</p>
+                    <p className="text-sm font-bold text-[#26352A]">Mos sovg&apos;a topilmadi</p>
+                    <p className="text-xs text-[#73776C]">Boshqa kategoriya yoki qidiruv so&apos;zini tanlang.</p>
                   </div>
                 ) : (
                   <div className="grid grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-2.5 sm:gap-4">
@@ -1106,9 +1106,9 @@ export const EcoShopPage: React.FC = () => {
                         <motion.div
                           layout
                           key={item.id}
-                          className="group flex flex-col h-full eco-glass-vivid eco-pressable rounded-2xl overflow-hidden hover:border-[#00F5A0]/65 transition-all duration-200"
+                          className="group flex flex-col h-full eco-glass-vivid eco-pressable rounded-2xl overflow-hidden hover:border-[#3F7950]/55 transition-all duration-200"
                         >
-                          <div className="relative h-28 sm:h-36 w-full overflow-hidden bg-[#02120C] shrink-0">
+                          <div className="relative h-28 sm:h-36 w-full overflow-hidden bg-[#E8DCC5] shrink-0">
                             <img
                               src={resolveMediaUrl(item.imageUrl || resolveSiteImage('shopDefaultItemUrl', homeGiftLeavesImg))}
                               loading="lazy"
@@ -1137,7 +1137,7 @@ export const EcoShopPage: React.FC = () => {
                                     e.stopPropagation();
                                     openEditGiftModal(item);
                                   }}
-                                  className="w-8 h-8 rounded-lg eco-glass-subtle text-white hover:bg-amber-400 hover:text-[#03150D] flex items-center justify-center transition-colors cursor-pointer"
+                                  className="w-8 h-8 rounded-lg bg-[#F5F1E7]/90 border border-[#8B6545]/30 text-[#26352A] hover:bg-[#D6A83E] flex items-center justify-center transition-colors cursor-pointer"
                                   title="Sovg'ani tahrirlash"
                                 >
                                   <Edit2 className="w-3.5 h-3.5" />
@@ -1148,7 +1148,7 @@ export const EcoShopPage: React.FC = () => {
                                     e.stopPropagation();
                                     deleteShopItem(item.id);
                                   }}
-                                  className="w-8 h-8 rounded-lg eco-glass-subtle border-rose-400/35 text-rose-300 hover:bg-rose-500 hover:text-white flex items-center justify-center transition-colors cursor-pointer"
+                                  className="w-8 h-8 rounded-lg bg-[#F5F1E7]/90 border border-rose-400/45 text-rose-700 hover:bg-rose-600 hover:text-white flex items-center justify-center transition-colors cursor-pointer"
                                   title="Sovg'ani o'chirish"
                                 >
                                   <Trash2 className="w-3.5 h-3.5" />
@@ -1159,14 +1159,14 @@ export const EcoShopPage: React.FC = () => {
 
                           <div className="p-2.5 sm:p-3.5 flex flex-col justify-between flex-1 gap-2">
                             <div className="space-y-1">
-                              <h4 className="text-xs sm:text-sm font-bold text-white line-clamp-2 leading-snug">
+                              <h4 className="text-xs sm:text-sm font-bold text-[#26352A] line-clamp-2 leading-snug">
                                 {item.title}
                               </h4>
-                              <p className="text-[11px] text-emerald-100/70 line-clamp-1">
+                              <p className="text-[11px] text-[#73776C] line-clamp-1">
                                 {item.description}
                               </p>
                               {item.redemptionGate?.mode && item.redemptionGate.mode !== 'none' && (
-                                <p className="text-[10px] font-semibold text-amber-300 truncate">
+                                <p className="text-[10px] font-semibold text-[#8B6545] truncate">
                                   {item.redemptionGate.mode === 'ad'
                                     ? 'Reklama sharti'
                                     : item.redemptionGate.mode === 'subscription'
@@ -1176,9 +1176,9 @@ export const EcoShopPage: React.FC = () => {
                               )}
                             </div>
 
-                            <div className="pt-2 border-t border-emerald-400/18 space-y-2">
+                            <div className="pt-2 border-t border-[#8B6545]/18 space-y-2">
                               <div className="flex items-center justify-between gap-1">
-                                <div className="flex items-center gap-1.5 text-amber-300 font-bold font-mono tabular-nums text-xs sm:text-sm">
+                                <div className="flex items-center gap-1.5 text-[#8B6545] font-bold font-mono tabular-nums text-xs sm:text-sm">
                                   <img
                                     src={ecoCoinBadgeImg}
                                     alt="EC"
@@ -1186,7 +1186,7 @@ export const EcoShopPage: React.FC = () => {
                                   />
                                   <span>{item.priceCoins.toLocaleString()}</span>
                                 </div>
-                                <span className="text-[10px] text-emerald-200/70 capitalize truncate">
+                                <span className="text-[10px] text-[#73776C] capitalize truncate">
                                   {item.category}
                                 </span>
                               </div>
@@ -1195,7 +1195,7 @@ export const EcoShopPage: React.FC = () => {
                                 onClick={() => setActiveModalItem(item)}
                                 className={`w-full min-h-[40px] sm:min-h-[44px] px-2.5 py-2 rounded-xl text-[11px] transition-all ${
                                   isOutOfStock || !canAfford
-                                    ? 'eco-well text-emerald-100/55 font-bold cursor-not-allowed'
+                                    ? 'eco-well text-[#73776C] font-bold cursor-not-allowed'
                                     : 'eco-btn-neon active:scale-[0.98] cursor-pointer'
                                 }`}
                               >
@@ -1219,20 +1219,20 @@ export const EcoShopPage: React.FC = () => {
               className="space-y-6"
             >
               <div className="flex items-center justify-between">
-                 <h2 className="text-2xl font-black uppercase tracking-tighter text-white">Mening Buyurtmalarim</h2>
-                 <div className="flex items-center gap-2 text-emerald-200/75 text-[10px] font-black uppercase tracking-widest tabular-nums">
+                 <h2 className="text-2xl font-black uppercase tracking-tighter text-[#26352A]">Mening Buyurtmalarim</h2>
+                 <div className="flex items-center gap-2 text-[#73776C] text-[10px] font-black uppercase tracking-widest tabular-nums">
                    <Package className="w-3 h-3" /> {myOrders.length} ta vaucher
                  </div>
               </div>
 
               {myOrders.length === 0 ? (
                 <div className="p-10 text-center eco-glass-card rounded-3xl space-y-4">
-                   <div className="w-16 h-16 rounded-2xl eco-glass-subtle flex items-center justify-center mx-auto text-[#00F5A0]">
+                   <div className="w-16 h-16 rounded-2xl eco-glass-subtle flex items-center justify-center mx-auto text-[#3F7950]">
                      <ShoppingBag className="w-8 h-8" />
                    </div>
                    <div className="space-y-1.5">
-                     <h3 className="text-lg font-black text-white">Savatchangiz bo&apos;sh</h3>
-                     <p className="text-xs text-emerald-100/75 font-medium max-w-xs mx-auto">Hali hech qanday sovg&apos;a sotib olmadingiz. EcoCoinlarni foydali narsalarga sarflang!</p>
+                     <h3 className="text-lg font-black text-[#26352A]">Savatchangiz bo&apos;sh</h3>
+                     <p className="text-xs text-[#73776C] font-medium max-w-xs mx-auto">Hali hech qanday sovg&apos;a sotib olmadingiz. EcoCoinlarni foydali narsalarga sarflang!</p>
                    </div>
                    <button 
                      onClick={() => setActiveTabMode('catalog')}
@@ -1246,11 +1246,11 @@ export const EcoShopPage: React.FC = () => {
                   {myOrders.map(order => (
                     <div key={order.id} className="eco-glass-card rounded-2xl p-4 flex flex-col sm:flex-row gap-4">
                       <div className="flex items-center gap-3 shrink-0">
-                        <div className="w-20 h-20 rounded-xl bg-[#02120C] overflow-hidden border border-emerald-400/20">
+                        <div className="w-20 h-20 rounded-xl bg-[#E8DCC5] overflow-hidden border border-[#8B6545]/25">
                           {order.itemImageUrl ? (
                             <img src={resolveMediaUrl(order.itemImageUrl)} alt={order.itemTitle} className="w-full h-full object-cover" />
                           ) : (
-                            <div className="w-full h-full flex items-center justify-center text-[#00F5A0]">
+                            <div className="w-full h-full flex items-center justify-center text-[#3F7950]">
                               <Package className="w-7 h-7" />
                             </div>
                           )}
@@ -1261,7 +1261,7 @@ export const EcoShopPage: React.FC = () => {
                             target="_blank"
                             rel="noopener noreferrer"
                             title="QR kodni ochish"
-                            className="w-20 h-20 rounded-xl bg-white p-1.5 border border-emerald-400/30 flex items-center justify-center hover:scale-105 transition-transform"
+                            className="w-20 h-20 rounded-xl bg-white p-1.5 border border-[#8B6545]/25 flex items-center justify-center hover:scale-105 transition-transform"
                           >
                             <img src={orderQrMap[order.id]} alt="QR" className="w-full h-full object-contain" />
                           </a>
@@ -1270,13 +1270,13 @@ export const EcoShopPage: React.FC = () => {
                       <div className="flex-1 space-y-2.5 min-w-0">
                         <div className="flex justify-between items-start gap-2">
                           <div className="space-y-0.5 min-w-0">
-                             <h4 className="text-sm font-black truncate text-white">{order.itemTitle}</h4>
-                             <p className="text-[10px] text-emerald-200/70 font-bold uppercase">{order.sponsorName}</p>
+                             <h4 className="text-sm font-black truncate text-[#26352A]">{order.itemTitle}</h4>
+                             <p className="text-[10px] text-[#73776C] font-bold uppercase">{order.sponsorName}</p>
                           </div>
                           <div className={`px-2 py-0.5 rounded-lg text-[10px] font-bold shrink-0 ${
-                            order.status === 'delivered' ? 'bg-emerald-500/20 text-[#00F5A0] border border-emerald-400/30' :
-                            order.verifiedBySchoolAdmin ? 'bg-sky-500/20 text-sky-300 border border-sky-400/30' :
-                            'bg-amber-500/20 text-amber-300 border border-amber-400/30'
+                            order.status === 'delivered' ? 'bg-[#EAF3EC] text-[#3F7950] border border-[#3F7950]/30' :
+                            order.verifiedBySchoolAdmin ? 'bg-[#E6F4F1] text-[#3F7950] border border-[#54AFA0]/35' :
+                            'bg-[#FAF3E3] text-[#8B6545] border border-[#D6A83E]/40'
                           }`}>
                             {order.status === 'delivered'
                               ? 'Topshirilgan'
@@ -1292,10 +1292,10 @@ export const EcoShopPage: React.FC = () => {
                           </div>
                         </div>
 
-                        <div className="p-2.5 eco-glass-subtle rounded-xl border border-dashed border-[#00F5A0]/40 flex items-center justify-between gap-2">
+                        <div className="p-2.5 eco-glass-subtle rounded-xl border border-dashed border-[#3F7950]/40 flex items-center justify-between gap-2">
                            <div className="min-w-0">
-                             <span className="text-[9px] font-bold text-emerald-200/65 uppercase block">Promokod & QR</span>
-                             <span className="text-sm font-black font-mono text-[#00F5A0] tracking-wider">{order.voucherCode}</span>
+                             <span className="text-[9px] font-bold text-[#73776C] uppercase block">Promokod & QR</span>
+                             <span className="text-sm font-black font-mono text-[#3F7950] tracking-wider">{order.voucherCode}</span>
                            </div>
                            <div className="flex items-center gap-1 shrink-0">
                              <button 
@@ -1304,7 +1304,7 @@ export const EcoShopPage: React.FC = () => {
                                  setCopied(true);
                                  setTimeout(() => setCopied(false), 2000);
                                }}
-                               className="p-2 hover:bg-emerald-400/15 rounded-xl transition-colors text-[#00F5A0] cursor-pointer"
+                               className="p-2 hover:bg-[#3F7950]/10 rounded-xl transition-colors text-[#3F7950] cursor-pointer"
                                title="Kodni nusxalash"
                              >
                                <Copy className="w-4 h-4" />
@@ -1313,7 +1313,7 @@ export const EcoShopPage: React.FC = () => {
                                href={`/voucher/${order.voucherCode}`}
                                target="_blank"
                                rel="noopener noreferrer"
-                               className="p-2 hover:bg-sky-400/15 rounded-xl transition-colors text-sky-300"
+                               className="p-2 hover:bg-[#54AFA0]/15 rounded-xl transition-colors text-[#54AFA0]"
                                title="Tabrik sahifasini ochish"
                              >
                                <ExternalLink className="w-4 h-4" />
@@ -1321,10 +1321,10 @@ export const EcoShopPage: React.FC = () => {
                            </div>
                         </div>
 
-                        <div className="flex items-center justify-between text-[10px] font-bold text-emerald-200/70 tabular-nums">
+                        <div className="flex items-center justify-between text-[10px] font-bold text-[#73776C] tabular-nums">
                            <div className="flex items-center gap-1">
-                             <Coins className="w-3.5 h-3.5 text-amber-300" />
-                             <span>{order.priceCoins}</span>
+                             <Coins className="w-3.5 h-3.5 text-[#D6A83E]" />
+                             <span className="text-[#26352A]">{order.priceCoins}</span>
                            </div>
                            <div className="flex items-center gap-1">
                              <Clock className="w-3.5 h-3.5" />
@@ -1350,13 +1350,13 @@ export const EcoShopPage: React.FC = () => {
               animate={{ opacity: 1 }}
               exit={{ opacity: 0 }}
               onClick={() => setActiveModalItem(null)}
-              className="absolute inset-0 bg-black/70 backdrop-blur-md"
+              className="absolute inset-0 bg-[#26352A]/55 backdrop-blur-md"
             />
             <motion.div 
               initial={{ opacity: 0, scale: 0.94, y: 16 }}
               animate={{ opacity: 1, scale: 1, y: 0 }}
               exit={{ opacity: 0, scale: 0.94, y: 16 }}
-              className="relative w-full max-w-md eco-glass-panel rounded-3xl overflow-hidden text-white"
+              className="relative w-full max-w-md eco-glass-modal rounded-3xl overflow-hidden text-[#26352A]"
             >
               <div className="relative aspect-video">
                 <img
@@ -1370,10 +1370,10 @@ export const EcoShopPage: React.FC = () => {
                   className="w-full h-full object-cover"
                   alt={activeModalItem.title}
                 />
-                <div className="absolute inset-0 bg-gradient-to-t from-[#041810] via-transparent to-transparent" />
+                <div className="absolute inset-0 bg-gradient-to-t from-black/75 via-transparent to-transparent" />
                 <button 
                   onClick={() => setActiveModalItem(null)}
-                  className="absolute top-3 right-3 p-2.5 bg-black/50 hover:bg-black/70 backdrop-blur-md rounded-xl text-white transition-all cursor-pointer"
+                  className="absolute top-3 right-3 p-2.5 bg-[#F5F1E7]/90 hover:bg-[#F5F1E7] backdrop-blur-md rounded-xl text-[#26352A] transition-all cursor-pointer"
                 >
                   <X className="w-5 h-5" />
                 </button>
@@ -1381,9 +1381,9 @@ export const EcoShopPage: React.FC = () => {
 
               <div className="p-5 sm:p-6 space-y-5">
                 <div className="space-y-1.5 text-center">
-                  <span className="text-[11px] font-bold text-[#00F5A0] uppercase tracking-wider">{activeModalItem.sponsorName}</span>
-                  <h3 className="text-xl font-black tracking-tight text-white">{activeModalItem.title}</h3>
-                  <p className="text-xs text-emerald-100/75 leading-relaxed">
+                  <span className="text-[11px] font-bold text-[#3F7950] uppercase tracking-wider">{activeModalItem.sponsorName}</span>
+                  <h3 className="text-xl font-black tracking-tight text-[#26352A]">{activeModalItem.title}</h3>
+                  <p className="text-xs text-[#73776C] leading-relaxed">
                     {activeModalItem.redemptionGate?.mode === 'subscription'
                       ? "Ushbu sovg'a promokodini olish uchun belgilangan kanal yoki sahifalarga obuna bo'lish talab etiladi."
                       : activeModalItem.redemptionGate?.mode === 'ad'
@@ -1394,18 +1394,18 @@ export const EcoShopPage: React.FC = () => {
                   </p>
                 </div>
 
-                <div className="flex items-center justify-center gap-6 py-4 border-y border-emerald-400/15">
+                <div className="flex items-center justify-center gap-6 py-4 border-y border-[#8B6545]/18">
                   <div className="text-center">
-                    <span className="text-[10px] font-bold text-emerald-200/65 uppercase block mb-0.5">Narxi</span>
-                    <div className="flex items-center gap-1.5 text-amber-300 font-black font-mono tabular-nums">
-                      <Coins className="w-4 h-4 fill-amber-400" />
+                    <span className="text-[10px] font-bold text-[#73776C] uppercase block mb-0.5">Narxi</span>
+                    <div className="flex items-center gap-1.5 text-[#8B6545] font-black font-mono tabular-nums">
+                      <Coins className="w-4 h-4 text-[#D6A83E]" />
                       <span className="text-xl">{activeModalItem.priceCoins.toLocaleString()}</span>
                     </div>
                   </div>
-                  <div className="w-px h-10 bg-emerald-400/15" />
+                  <div className="w-px h-10 bg-[#8B6545]/18" />
                   <div className="text-center">
-                    <span className="text-[10px] font-bold text-emerald-200/65 uppercase block mb-0.5">Mavjud</span>
-                    <div className="flex items-center gap-1.5 text-[#00F5A0] font-black font-mono tabular-nums">
+                    <span className="text-[10px] font-bold text-[#73776C] uppercase block mb-0.5">Mavjud</span>
+                    <div className="flex items-center gap-1.5 text-[#3F7950] font-black font-mono tabular-nums">
                       <Package className="w-4 h-4" />
                       <span className="text-xl">{activeModalItem.stock} ta</span>
                     </div>
@@ -1415,7 +1415,7 @@ export const EcoShopPage: React.FC = () => {
                 <div className="flex gap-3">
                    <button 
                      onClick={() => setActiveModalItem(null)}
-                     className="flex-1 min-h-[44px] py-2.5 eco-glass-subtle rounded-xl text-xs font-bold text-emerald-100/80 hover:text-white transition-all cursor-pointer"
+                     className="flex-1 min-h-[44px] py-2.5 eco-glass-subtle rounded-xl text-xs font-bold text-[#26352A] hover:border-[#8B6545]/45 transition-all cursor-pointer"
                    >
                      Bekor qilish
                    </button>
@@ -1447,42 +1447,42 @@ export const EcoShopPage: React.FC = () => {
               initial={{ opacity: 0 }}
               animate={{ opacity: 1 }}
               exit={{ opacity: 0 }}
-              className="absolute inset-0 bg-[#020A07]/85 backdrop-blur-xl"
+              className="absolute inset-0 bg-[#26352A]/55 backdrop-blur-xl"
             />
             <motion.div 
               initial={{ opacity: 0, scale: 0.94, y: 16 }}
               animate={{ opacity: 1, scale: 1, y: 0 }}
               exit={{ opacity: 0, scale: 0.94, y: 16 }}
-              className="relative w-full max-w-md eco-glass-panel rounded-3xl p-5 sm:p-6 text-center text-white space-y-5 my-6"
+              className="relative w-full max-w-md eco-glass-modal rounded-3xl p-5 sm:p-6 text-center text-[#26352A] space-y-5 my-6"
             >
               <div className="flex items-center justify-center gap-3.5">
                 {voucherResult.itemImageUrl && (
                   <img
                     src={resolveMediaUrl(voucherResult.itemImageUrl)}
                     alt={voucherResult.title}
-                    className="w-18 h-18 rounded-2xl object-cover border-2 border-[#00F5A0] shadow-md"
+                    className="w-18 h-18 rounded-2xl object-cover border-2 border-[#3F7950] shadow-md"
                   />
                 )}
                 {voucherQrUrl && (
-                  <div className="p-2 bg-white rounded-2xl border border-emerald-400/30 shadow-md">
+                  <div className="p-2 bg-white rounded-2xl border border-[#8B6545]/25 shadow-md">
                     <img src={voucherQrUrl} alt="Voucher QR" className="w-18 h-18 object-contain" />
                   </div>
                 )}
               </div>
 
               <div className="space-y-1">
-                <span className="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-lg bg-[#00F5A0]/15 text-[#00F5A0] text-[10px] font-black uppercase">
+                <span className="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-lg bg-[#EAF3EC] border border-[#3F7950]/35 text-[#3F7950] text-[10px] font-black uppercase">
                   <CheckCircle2 className="w-3.5 h-3.5" /> Bazaga Saqlandi
                 </span>
-                <h3 className="text-xl sm:text-2xl font-black tracking-tight text-white">Muborak Bo&apos;lsin!</h3>
-                <p className="text-xs text-emerald-100/75 leading-relaxed">
+                <h3 className="text-xl sm:text-2xl font-black tracking-tight text-[#26352A]">Muborak Bo&apos;lsin!</h3>
+                <p className="text-xs text-[#73776C] leading-relaxed">
                   <b>{voucherResult.title}</b> sovg&apos;asi uchun maxsus promokod va QR vaucheringiz yaratildi.
                 </p>
               </div>
 
-              <div className="p-4 eco-glass-subtle rounded-2xl border-2 border-dashed border-[#00F5A0]/40 space-y-3">
-                <span className="text-[10px] font-bold text-emerald-200/70 uppercase tracking-wider">Promokod</span>
-                <div className="text-2xl font-black font-mono text-[#00F5A0] tracking-widest uppercase">
+              <div className="p-4 eco-glass-subtle rounded-2xl border-2 border-dashed border-[#3F7950]/40 space-y-3">
+                <span className="text-[10px] font-bold text-[#73776C] uppercase tracking-wider">Promokod</span>
+                <div className="text-2xl font-black font-mono text-[#3F7950] tracking-widest uppercase">
                   {voucherResult.code}
                 </div>
                 <div className="flex flex-wrap items-center justify-center gap-2">
@@ -1497,7 +1497,7 @@ export const EcoShopPage: React.FC = () => {
                     href={`/voucher/${voucherResult.code}`}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="inline-flex items-center gap-1.5 min-h-[38px] px-3.5 py-2 bg-sky-500/15 border border-sky-400/30 text-sky-300 text-xs font-bold rounded-xl hover:bg-sky-500/25"
+                    className="inline-flex items-center gap-1.5 min-h-[38px] px-3.5 py-2 bg-[#E6F4F1] border border-[#54AFA0]/40 text-[#3F7950] text-xs font-bold rounded-xl hover:bg-[#54AFA0]/20"
                   >
                     <QrCode className="w-3.5 h-3.5" />
                     <span>QR Tabrikni Ochish</span>
@@ -1505,13 +1505,13 @@ export const EcoShopPage: React.FC = () => {
                 </div>
               </div>
 
-              <p className="text-[11px] text-emerald-100/70 leading-relaxed max-w-sm mx-auto">
+              <p className="text-[11px] text-[#73776C] leading-relaxed max-w-sm mx-auto">
                 Sovg&apos;ani olish uchun ushbu promokod yoki QR kodni maktab adminiga ko&apos;rsating — admin bazadan tekshirib Super Adminga yuboradi.
               </p>
 
               <button
                 onClick={() => setVoucherResult(null)}
-                className="w-full min-h-[44px] py-2.5 eco-glass-subtle text-white rounded-xl text-xs font-black cursor-pointer hover:border-[#00F5A0]/40"
+                className="w-full min-h-[44px] py-2.5 eco-glass-subtle text-[#26352A] rounded-xl text-xs font-black cursor-pointer hover:border-[#3F7950]/45"
               >
                 Yopish
               </button>
@@ -1560,23 +1560,23 @@ export const EcoShopPage: React.FC = () => {
               animate={{ opacity: 1 }}
               exit={{ opacity: 0 }}
               onClick={() => !verifyingSubscription && setSubscriptionGateItem(null)}
-              className="absolute inset-0 bg-black/70 backdrop-blur-xl"
+              className="absolute inset-0 bg-[#26352A]/55 backdrop-blur-xl"
             />
             <motion.div
               initial={{ opacity: 0, scale: 0.94, y: 16 }}
               animate={{ opacity: 1, scale: 1, y: 0 }}
               exit={{ opacity: 0, scale: 0.94, y: 16 }}
-              className="relative w-full max-w-lg eco-glass-panel rounded-3xl p-5 sm:p-6 text-white space-y-4 my-6"
+              className="relative w-full max-w-lg eco-glass-modal rounded-3xl p-5 sm:p-6 text-[#26352A] space-y-4 my-6"
             >
               <div className="flex items-start justify-between gap-3">
                 <div className="space-y-1">
-                  <span className="text-[11px] font-bold text-[#00F5A0]">
+                  <span className="text-[11px] font-bold text-[#3F7950]">
                     Majburiy obuna sharti
                   </span>
-                  <h3 className="text-lg font-black tracking-tight text-white">
+                  <h3 className="text-lg font-black tracking-tight text-[#26352A]">
                     {subscriptionGateItem.title}
                   </h3>
-                  <p className="text-xs text-emerald-100/75">
+                  <p className="text-xs text-[#73776C]">
                     Promokodni ochish uchun quyidagi manzillarga o&apos;tib obuna bo&apos;ling va so&apos;ng tekshirish tugmasini bosing.
                   </p>
                 </div>
@@ -1584,7 +1584,7 @@ export const EcoShopPage: React.FC = () => {
                   type="button"
                   disabled={verifyingSubscription}
                   onClick={() => setSubscriptionGateItem(null)}
-                  className="p-2 text-emerald-200/70 hover:text-white rounded-xl cursor-pointer"
+                  className="p-2 text-[#73776C] hover:text-[#26352A] rounded-xl cursor-pointer"
                 >
                   <X className="w-5 h-5" />
                 </button>
@@ -1595,13 +1595,13 @@ export const EcoShopPage: React.FC = () => {
                   const visited = visitedTargetIds.includes(target.id);
                   const platformIcon =
                     target.platform === 'telegram_channel' ? (
-                      <Send className="w-4 h-4 text-sky-400 shrink-0" />
+                      <Send className="w-4 h-4 text-[#54AFA0] shrink-0" />
                     ) : target.platform === 'telegram_bot' ? (
-                      <Bot className="w-4 h-4 text-[#00F5A0] shrink-0" />
+                      <Bot className="w-4 h-4 text-[#3F7950] shrink-0" />
                     ) : target.platform === 'instagram' ? (
-                      <Instagram className="w-4 h-4 text-pink-400 shrink-0" />
+                      <Instagram className="w-4 h-4 text-pink-600 shrink-0" />
                     ) : (
-                      <Globe className="w-4 h-4 text-amber-300 shrink-0" />
+                      <Globe className="w-4 h-4 text-[#D6A83E] shrink-0" />
                     );
                   const platformLabel =
                     target.platform === 'telegram_channel'
@@ -1620,10 +1620,10 @@ export const EcoShopPage: React.FC = () => {
                       <div className="flex items-center gap-3 min-w-0">
                         {platformIcon}
                         <div className="min-w-0">
-                          <div className="text-xs font-bold text-white truncate">
+                          <div className="text-xs font-bold text-[#26352A] truncate">
                             {target.title}
                           </div>
-                          <div className="text-[11px] text-emerald-200/65 truncate">
+                          <div className="text-[11px] text-[#73776C] truncate">
                             {platformLabel} · {target.handle || target.url}
                           </div>
                         </div>
@@ -1641,8 +1641,8 @@ export const EcoShopPage: React.FC = () => {
                         }}
                         className={`min-h-[38px] px-3.5 py-2 rounded-xl text-xs font-bold flex items-center justify-center gap-1.5 cursor-pointer shrink-0 transition-colors no-underline ${
                           visited
-                            ? 'bg-[#00F5A0]/15 text-[#00F5A0] border border-[#00F5A0]/35'
-                            : 'bg-sky-500 text-white hover:bg-sky-400'
+                            ? 'bg-[#EAF3EC] text-[#3F7950] border border-[#3F7950]/40'
+                            : 'bg-[#54AFA0] text-white hover:bg-[#3F7950]'
                         }`}
                       >
                         <ExternalLink className="w-3.5 h-3.5" />
@@ -1658,7 +1658,7 @@ export const EcoShopPage: React.FC = () => {
                   type="button"
                   disabled={verifyingSubscription}
                   onClick={() => setSubscriptionGateItem(null)}
-                  className="flex-1 min-h-[44px] py-2.5 eco-glass-subtle rounded-xl text-xs font-bold text-emerald-100/80 hover:text-white cursor-pointer"
+                  className="flex-1 min-h-[44px] py-2.5 eco-glass-subtle rounded-xl text-xs font-bold text-[#26352A] hover:border-[#8B6545]/45 cursor-pointer"
                 >
                   Bekor qilish
                 </button>
@@ -1678,10 +1678,10 @@ export const EcoShopPage: React.FC = () => {
 
       {/* Super Admin Create / Edit Gift Modal */}
       {showCreateModal && (
-        <div className="fixed inset-0 z-[120] bg-[#020A07]/85 backdrop-blur-md flex items-center justify-center p-4 overflow-y-auto">
-          <div className="eco-glass-panel text-white w-full max-w-lg max-h-[90vh] overflow-y-auto rounded-3xl p-5 sm:p-6 space-y-4 my-4">
+        <div className="fixed inset-0 z-[120] bg-[#26352A]/55 backdrop-blur-md flex items-center justify-center p-4 overflow-y-auto">
+          <div className="eco-glass-modal text-[#26352A] w-full max-w-lg max-h-[90vh] overflow-y-auto rounded-3xl p-5 sm:p-6 space-y-4 my-4">
             <div className="flex items-center justify-between">
-              <h3 className="text-base font-black text-white">
+              <h3 className="text-base font-black text-[#26352A]">
                 {editingItem ? "Sovg'ani Tahrirlash" : "Yangi Sovg'a Qo'shish"}
               </h3>
               <button
@@ -1690,7 +1690,7 @@ export const EcoShopPage: React.FC = () => {
                   setShowCreateModal(false);
                   setEditingItem(null);
                 }}
-                className="p-2 text-emerald-200/70 hover:text-white cursor-pointer"
+                className="p-2 text-[#73776C] hover:text-[#26352A] cursor-pointer"
               >
                 <X className="w-5 h-5" />
               </button>
@@ -1734,10 +1734,10 @@ export const EcoShopPage: React.FC = () => {
                 onChange={e => setGiftCategory(e.target.value as ShopItem['category'])}
                 className="w-full min-h-[40px] px-3.5 py-2.5 rounded-xl eco-glass-input text-xs font-bold outline-none"
               >
-                <option className="bg-[#041B12] text-white" value="accessories">Sport & Aksessuarlar</option>
-                <option className="bg-[#041B12] text-white" value="stationery">O&apos;quv qurollari</option>
-                <option className="bg-[#041B12] text-white" value="eco_home">Uy & Ko&apos;chatlar</option>
-                <option className="bg-[#041B12] text-white" value="education">Smartfon & Ta&apos;lim</option>
+                <option className="bg-[#F5F1E7] text-[#26352A]" value="accessories">Sport & Aksessuarlar</option>
+                <option className="bg-[#F5F1E7] text-[#26352A]" value="stationery">O&apos;quv qurollari</option>
+                <option className="bg-[#F5F1E7] text-[#26352A]" value="eco_home">Uy & Ko&apos;chatlar</option>
+                <option className="bg-[#F5F1E7] text-[#26352A]" value="education">Smartfon & Ta&apos;lim</option>
               </select>
               <input
                 type="text"
@@ -1747,7 +1747,7 @@ export const EcoShopPage: React.FC = () => {
                 className="w-full min-h-[40px] px-3.5 py-2.5 rounded-xl eco-glass-input text-xs font-bold outline-none"
               />
               <div className="flex items-center gap-3">
-                <label className="flex-1 min-h-[40px] px-3.5 py-2.5 rounded-xl bg-[#00F5A0]/10 border border-dashed border-[#00F5A0]/40 text-[#00F5A0] text-xs font-bold flex items-center justify-center gap-2 cursor-pointer">
+                <label className="flex-1 min-h-[40px] px-3.5 py-2.5 rounded-xl bg-[#EAF3EC] border border-dashed border-[#3F7950]/45 text-[#3F7950] text-xs font-bold flex items-center justify-center gap-2 cursor-pointer">
                   <ImageIcon className="w-4 h-4" />
                   <span>{uploadingGiftImg ? 'Rasm yuklanmoqda...' : 'Qurilmadan rasm yuklash'}</span>
                   <input
@@ -1761,11 +1761,11 @@ export const EcoShopPage: React.FC = () => {
                   <img
                     src={resolveMediaUrl(giftImageUrl)}
                     alt="Preview"
-                    className="w-12 h-12 rounded-xl object-cover border border-emerald-400/30 shrink-0"
+                    className="w-12 h-12 rounded-xl object-cover border border-[#8B6545]/30 shrink-0"
                   />
                 )}
               </div>
-              <details className="text-[11px] text-emerald-200/70">
+              <details className="text-[11px] text-[#73776C]">
                 <summary className="cursor-pointer">Yoki rasm havolasi (ixtiyoriy)</summary>
                 <input
                   type="text"
@@ -1794,10 +1794,10 @@ export const EcoShopPage: React.FC = () => {
 
       {/* Super Admin Quick Ad Create / Edit Modal */}
       {showShopAdModal && (
-        <div className="fixed inset-0 z-[120] bg-[#020A07]/85 backdrop-blur-md flex items-start sm:items-center justify-center p-3 sm:p-4 overflow-y-auto">
-          <div className="eco-glass-panel text-white w-full max-w-lg max-h-[92dvh] overflow-y-auto rounded-3xl p-5 sm:p-6 space-y-4 my-3 sm:my-6">
+        <div className="fixed inset-0 z-[120] bg-[#26352A]/55 backdrop-blur-md flex items-start sm:items-center justify-center p-3 sm:p-4 overflow-y-auto">
+          <div className="eco-glass-modal text-[#26352A] w-full max-w-lg max-h-[92dvh] overflow-y-auto rounded-3xl p-5 sm:p-6 space-y-4 my-3 sm:my-6">
             <div className="flex items-center justify-between">
-              <h3 className="text-base font-black text-white">
+              <h3 className="text-base font-black text-[#26352A]">
                 {editingAd ? 'Reklamani Tahrirlash' : "Super Admin Reklama Qo'shish"}
               </h3>
               <button
@@ -1806,7 +1806,7 @@ export const EcoShopPage: React.FC = () => {
                   setShowShopAdModal(false);
                   setEditingAd(null);
                 }}
-                className="p-2 text-emerald-200/70 hover:text-white cursor-pointer"
+                className="p-2 text-[#73776C] hover:text-[#26352A] cursor-pointer"
               >
                 <X className="w-5 h-5" />
               </button>
@@ -1817,10 +1817,10 @@ export const EcoShopPage: React.FC = () => {
                 onChange={e => setAdPlacementChoice(e.target.value as any)}
                 className="w-full min-h-[40px] px-3.5 py-2.5 rounded-xl eco-glass-input text-xs font-bold outline-none"
               >
-                <option className="bg-[#041B12] text-white" value="earn_coins">Reklama ko&apos;rib EcoCoin olish (To&apos;liq ekran)</option>
-                <option className="bg-[#041B12] text-white" value="post_purchase">Sovg&apos;a sotib olgandan keyin (Interstitial)</option>
-                <option className="bg-[#041B12] text-white" value="shop_top">Do&apos;kon to&apos;liq ekranli reklama (Interstitial)</option>
-                <option className="bg-[#041B12] text-white" value="home_top">Bosh sahifa to&apos;liq ekranli reklama (Interstitial)</option>
+                <option className="bg-[#F5F1E7] text-[#26352A]" value="earn_coins">Reklama ko&apos;rib EcoCoin olish (To&apos;liq ekran)</option>
+                <option className="bg-[#F5F1E7] text-[#26352A]" value="post_purchase">Sovg&apos;a sotib olgandan keyin (Interstitial)</option>
+                <option className="bg-[#F5F1E7] text-[#26352A]" value="shop_top">Do&apos;kon to&apos;liq ekranli reklama (Interstitial)</option>
+                <option className="bg-[#F5F1E7] text-[#26352A]" value="home_top">Bosh sahifa to&apos;liq ekranli reklama (Interstitial)</option>
               </select>
               <div className="grid grid-cols-3 gap-2">
                 {(
@@ -1836,8 +1836,8 @@ export const EcoShopPage: React.FC = () => {
                     onClick={() => setAdFormatType(fmt.id)}
                     className={`py-2 px-2 rounded-xl border text-[11px] font-black cursor-pointer transition-all ${
                       adFormatType === fmt.id
-                        ? 'bg-[#00F5A0]/15 border-[#00F5A0] text-[#00F5A0]'
-                        : 'eco-glass-subtle text-emerald-100/70 hover:text-white'
+                        ? 'bg-[#EAF3EC] border-[#3F7950] text-[#3F7950]'
+                        : 'eco-glass-subtle text-[#73776C] hover:text-[#26352A]'
                     }`}
                   >
                     {fmt.label}
@@ -1876,22 +1876,22 @@ export const EcoShopPage: React.FC = () => {
                 className="w-full min-h-[40px] px-3.5 py-2.5 rounded-xl eco-glass-input text-xs font-bold outline-none"
               />
               {/* Primary Ad Cover / Screen Image */}
-              <div className="p-3 rounded-2xl eco-glass-subtle border border-emerald-400/30 space-y-2.5">
+              <div className="p-3 rounded-2xl eco-glass-subtle border border-[#8B6545]/25 space-y-2.5">
                 <div className="flex items-center justify-between gap-2">
-                  <span className="text-[11px] font-extrabold text-emerald-200">
+                  <span className="text-[11px] font-extrabold text-[#26352A]">
                     Reklama ekran rasmi (Videodan oldin tashqaridan ko&apos;rinadi)
                   </span>
                   {adImageInput && (
                     <button
                       type="button"
                       onClick={() => setAdImageInput(ECO_PHOTOS.schoolCourtyard)}
-                      className="text-[10px] font-bold text-emerald-200/70 hover:text-[#00F5A0] cursor-pointer"
+                      className="text-[10px] font-bold text-[#73776C] hover:text-[#3F7950] cursor-pointer"
                     >
                       Standart rasm
                     </button>
                   )}
                 </div>
-                <div className="relative w-full aspect-video rounded-xl overflow-hidden bg-[#02120C] border border-emerald-400/20">
+                <div className="relative w-full aspect-video rounded-xl overflow-hidden bg-[#E8DCC5] border border-[#8B6545]/20">
                   <img
                     src={resolveMediaUrl(adImageInput) || resolveMediaUrl(resolveSiteImage('adDefaultBannerUrl', heroEcoForestImg)) || heroEcoForestImg}
                     onError={e => {
@@ -1905,7 +1905,7 @@ export const EcoShopPage: React.FC = () => {
                   />
                 </div>
                 <div className="grid grid-cols-2 gap-2.5">
-                  <label className="px-3 py-2.5 rounded-xl bg-sky-500/15 border border-dashed border-sky-400/50 text-sky-300 text-[11px] font-bold flex items-center justify-center gap-1.5 cursor-pointer">
+                  <label className="px-3 py-2.5 rounded-xl bg-[#E6F4F1] border border-dashed border-[#54AFA0]/60 text-[#3F7950] text-[11px] font-bold flex items-center justify-center gap-1.5 cursor-pointer">
                     <ImageIcon className="w-4 h-4 shrink-0" />
                     <span>{uploadingAdImg ? 'Yuklanmoqda...' : 'Ekran rasmini yuklash'}</span>
                     <input
@@ -1915,7 +1915,7 @@ export const EcoShopPage: React.FC = () => {
                       className="hidden"
                     />
                   </label>
-                  <label className="px-3 py-2.5 rounded-xl bg-[#00F5A0]/10 border border-dashed border-[#00F5A0]/40 text-[#00F5A0] text-[11px] font-bold flex items-center justify-center gap-1.5 cursor-pointer">
+                  <label className="px-3 py-2.5 rounded-xl bg-[#EAF3EC] border border-dashed border-[#3F7950]/45 text-[#3F7950] text-[11px] font-bold flex items-center justify-center gap-1.5 cursor-pointer">
                     <Film className="w-4 h-4 shrink-0" />
                     <span>{uploadingAdVideo ? 'Yuklanmoqda...' : adVideoInput ? 'Video almashtirish' : 'Video yuklash'}</span>
                     <input
@@ -1927,14 +1927,14 @@ export const EcoShopPage: React.FC = () => {
                   </label>
                 </div>
                 {adVideoInput && (
-                  <div className="flex items-center justify-between gap-2 px-3 py-2 rounded-xl bg-[#00F5A0]/10 border border-[#00F5A0]/25 text-[11px] font-bold">
-                    <span className="truncate text-[#00F5A0]">
+                  <div className="flex items-center justify-between gap-2 px-3 py-2 rounded-xl bg-[#EAF3EC] border border-[#3F7950]/30 text-[11px] font-bold">
+                    <span className="truncate text-[#3F7950]">
                       Video biriktirildi: {adVideoInput}
                     </span>
                     <button
                       type="button"
                       onClick={() => setAdVideoInput('')}
-                      className="text-rose-400 cursor-pointer shrink-0"
+                      className="text-rose-700 cursor-pointer shrink-0"
                     >
                       O&apos;chirish
                     </button>
@@ -1945,7 +1945,7 @@ export const EcoShopPage: React.FC = () => {
               {/* Secondary Optional Small Sponsor Logo */}
               <div className="p-2.5 rounded-2xl eco-glass-subtle space-y-2">
                 <div className="flex items-center gap-2.5">
-                  <div className="w-9 h-9 rounded-full overflow-hidden bg-[#00F5A0]/15 border border-[#00F5A0]/30 flex items-center justify-center shrink-0">
+                  <div className="w-9 h-9 rounded-full overflow-hidden bg-[#EAF3EC] border border-[#3F7950]/30 flex items-center justify-center shrink-0">
                     {isAdLogoImage(adSponsorLogoInput) ? (
                       <img
                         src={resolveMediaUrl(adSponsorLogoInput)}
@@ -1953,14 +1953,14 @@ export const EcoShopPage: React.FC = () => {
                         className="w-full h-full object-cover"
                       />
                     ) : (
-                      <span className="text-xs font-black text-[#00F5A0]">
+                      <span className="text-xs font-black text-[#3F7950]">
                         {adSponsorLogoInput && adSponsorLogoInput.trim().length <= 3
                           ? adSponsorLogoInput
                           : (adSponsorInput || adTitleInput || 'E').slice(0, 1).toUpperCase()}
                       </span>
                     )}
                   </div>
-                  <label className="flex-1 px-3 py-2 rounded-xl eco-glass-input text-emerald-100 text-[11px] font-bold flex items-center justify-center gap-1.5 cursor-pointer">
+                  <label className="flex-1 px-3 py-2 rounded-xl eco-glass-input text-[#26352A] text-[11px] font-bold flex items-center justify-center gap-1.5 cursor-pointer">
                     <ImageIcon className="w-3.5 h-3.5 shrink-0" />
                     <span>{uploadingAdLogo ? 'Yuklanmoqda...' : 'Kichik homiy belgisi (ixtiyoriy)'}</span>
                     <input
@@ -1974,7 +1974,7 @@ export const EcoShopPage: React.FC = () => {
                     <button
                       type="button"
                       onClick={() => setAdSponsorLogoInput('')}
-                      className="px-2.5 py-2 rounded-xl bg-rose-500/15 text-rose-300 text-[10px] font-bold cursor-pointer"
+                      className="px-2.5 py-2 rounded-xl bg-rose-50 text-rose-700 text-[10px] font-bold cursor-pointer"
                     >
                       O&lsquo;chirish
                     </button>
@@ -1984,12 +1984,12 @@ export const EcoShopPage: React.FC = () => {
 
               {/* Duration Presets */}
               <div className="p-3 rounded-2xl eco-glass-subtle space-y-2">
-                <div className="flex items-center justify-between text-[11px] font-bold text-emerald-200/80">
+                <div className="flex items-center justify-between text-[11px] font-bold text-[#73776C]">
                   <span className="inline-flex items-center gap-1">
-                    <Clock className="w-3.5 h-3.5 text-amber-400" />
+                    <Clock className="w-3.5 h-3.5 text-[#D6A83E]" />
                     Reklama davomiyligi (soniya)
                   </span>
-                  <span className="font-mono tabular-nums text-amber-300">{adSkipSecondsInput || 15}s</span>
+                  <span className="font-mono tabular-nums text-[#8B6545]">{adSkipSecondsInput || 15}s</span>
                 </div>
                 <div className="flex flex-wrap items-center gap-1.5">
                   {[15, 30, 60, 90, 120].map(sec => (
@@ -1999,8 +1999,8 @@ export const EcoShopPage: React.FC = () => {
                       onClick={() => setAdSkipSecondsInput(String(sec))}
                       className={`px-2.5 py-1 rounded-lg font-mono tabular-nums font-bold text-[11px] cursor-pointer ${
                         Number(adSkipSecondsInput) === sec
-                          ? 'bg-amber-400 text-[#04110B]'
-                          : 'eco-glass-input text-emerald-100/80'
+                          ? 'eco-btn-gold'
+                          : 'eco-glass-input text-[#26352A]'
                       }`}
                     >
                       {sec >= 60 ? `${sec / 60} min` : `${sec}s`}
@@ -2020,7 +2020,7 @@ export const EcoShopPage: React.FC = () => {
 
               {/* Destination Link Type */}
               <div className="p-3 rounded-2xl eco-glass-subtle space-y-2.5">
-                <div className="text-[11px] font-bold text-emerald-200/80">
+                <div className="text-[11px] font-bold text-[#73776C]">
                   Reklama bosilganda qayerga kirsin?
                 </div>
                 <div className="grid grid-cols-3 gap-1.5">
@@ -2039,8 +2039,8 @@ export const EcoShopPage: React.FC = () => {
                         onClick={() => setAdCtaType(kind.id)}
                         className={`py-2 px-2 rounded-xl text-[11px] font-bold flex items-center justify-center gap-1 border cursor-pointer ${
                           adCtaType === kind.id
-                            ? 'bg-[#00F5A0]/15 border-[#00F5A0] text-[#00F5A0]'
-                            : 'eco-glass-input text-emerald-100/75'
+                            ? 'bg-[#EAF3EC] border-[#3F7950] text-[#3F7950]'
+                            : 'eco-glass-input text-[#73776C]'
                         }`}
                       >
                         <Icon className="w-3.5 h-3.5" />
@@ -2078,18 +2078,18 @@ export const EcoShopPage: React.FC = () => {
                   onChange={e => setAdChannelInput(e.target.value)}
                   className="w-full px-3 py-2 rounded-xl eco-glass-input text-xs font-bold outline-none"
                 />
-                <label className="flex items-center gap-2 text-[11px] font-semibold text-emerald-100/80 cursor-pointer">
+                <label className="flex items-center gap-2 text-[11px] font-semibold text-[#26352A] cursor-pointer">
                   <input
                     type="checkbox"
                     checked={adClickOpensLink}
                     onChange={e => setAdClickOpensLink(e.target.checked)}
-                    className="accent-emerald-400"
+                    className="accent-[#3F7950]"
                   />
                   <span>Reklamani bosganda to&apos;g'ridan-to&apos;g'ri havolaga kirsin</span>
                 </label>
               </div>
 
-              <details className="text-[11px] text-emerald-200/70">
+              <details className="text-[11px] text-[#73776C]">
                 <summary className="cursor-pointer">Yoki rasm/video URL kiritish (ixtiyoriy)</summary>
                 <div className="mt-2 space-y-2">
                   <input
@@ -2120,7 +2120,7 @@ export const EcoShopPage: React.FC = () => {
               <button
                 type="submit"
                 disabled={uploadingAdImg || uploadingAdLogo || uploadingAdVideo}
-                className="w-full min-h-[44px] py-2.5 bg-amber-400 hover:bg-amber-300 text-[#04110B] font-black rounded-xl text-xs cursor-pointer disabled:opacity-50"
+                className="w-full min-h-[44px] py-2.5 eco-btn-gold font-black rounded-xl text-xs cursor-pointer disabled:opacity-50"
               >
                 {editingAd ? 'Saqlash' : 'Reklamani Joylash'}
               </button>

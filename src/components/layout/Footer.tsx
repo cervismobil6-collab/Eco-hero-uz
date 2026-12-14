@@ -11,7 +11,7 @@ export const Footer: React.FC = () => {
   const botHandle = `@${(siteSettings.brand?.botUsername || 'Ecoheros_bot').replace(/^@/, '')}`;
   return (
     <footer
-      className="relative z-10 w-full text-emerald-100/85 border-t pt-10 pb-24 xl:pb-10 text-xs bg-[#031F14]/70 backdrop-blur-2xl backdrop-saturate-150 border-emerald-300/22 shadow-[0_-18px_44px_-16px_rgba(0,0,0,0.62)]"
+      className="relative z-10 w-full text-[#73776C] border-t pt-10 pb-24 xl:pb-10 text-xs bg-[#F5F1E7]/90 backdrop-blur-2xl backdrop-saturate-140 border-[#8B6545]/20 shadow-[0_-14px_34px_-16px_rgba(38,53,42,0.14)]"
     >
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <div className="grid grid-cols-1 md:grid-cols-4 gap-8 mb-8">
@@ -23,9 +23,9 @@ export const Footer: React.FC = () => {
                 style={
                   hasCustomLogo
                     ? undefined
-                    : { backgroundColor: '#00F5A0', color: '#03150D' }
+                    : { background: 'linear-gradient(135deg, #3F7950 0%, #69A96B 100%)', color: '#F5F1E7' }
                 }
-                className="w-8 h-8 rounded-xl flex items-center justify-center font-bold overflow-hidden shadow-[0_0_12px_rgba(0,245,160,0.3)]"
+                className="w-8 h-8 rounded-xl flex items-center justify-center font-bold overflow-hidden shadow-[0_6px_14px_-4px_rgba(63,121,80,0.35)]"
               >
                 {hasCustomLogo ? (
                   <img
@@ -37,14 +37,14 @@ export const Footer: React.FC = () => {
                   <Leaf className="w-4 h-4 stroke-[2.4]" />
                 )}
               </div>
-              <span className="font-display text-white font-bold text-lg tracking-tight">
+              <span className="font-display text-[#26352A] font-bold text-lg tracking-tight">
                 {brandName}
               </span>
             </div>
-            <p className="text-emerald-100/75 leading-relaxed">
+            <p className="text-[#73776C] leading-relaxed">
               {t('footer.description')}
             </p>
-            <div className="flex items-center gap-2 text-[#00F5A0] font-semibold">
+            <div className="flex items-center gap-2 text-[#3F7950] font-semibold">
               <ShieldCheck className="w-4 h-4 shrink-0" />
               <span>{t('brand.partnerLine')}</span>
             </div>
@@ -52,35 +52,35 @@ export const Footer: React.FC = () => {
 
           {/* Sahifalar */}
           <div>
-            <h4 className="text-white font-bold mb-3 text-sm">{t('footer.sectionsTitle')}</h4>
-            <ul className="space-y-2 text-emerald-100/80">
+            <h4 className="text-[#26352A] font-bold mb-3 text-sm">{t('footer.sectionsTitle')}</h4>
+            <ul className="space-y-2 text-[#73776C]">
               <li>
-                <button onClick={() => setActiveTab('map')} className="hover:text-[#00F5A0] transition-colors cursor-pointer">
+                <button onClick={() => setActiveTab('map')} className="hover:text-[#3F7950] transition-colors cursor-pointer">
                   Ekologik muammolar xaritasi
                 </button>
               </li>
               <li>
-                <button onClick={() => setActiveTab('monitoring')} className="hover:text-[#00F5A0] transition-colors cursor-pointer">
+                <button onClick={() => setActiveTab('monitoring')} className="hover:text-[#3F7950] transition-colors cursor-pointer">
                   ECO Monitoring (Ob-havo va Havo Sifati)
                 </button>
               </li>
               <li>
-                <button onClick={() => setActiveTab('report')} className="hover:text-[#00F5A0] transition-colors cursor-pointer">
+                <button onClick={() => setActiveTab('report')} className="hover:text-[#3F7950] transition-colors cursor-pointer">
                   Muammo haqida xabar berish
                 </button>
               </li>
               <li>
-                <button onClick={() => setActiveTab('ai')} className="hover:text-[#00F5A0] transition-colors cursor-pointer">
+                <button onClick={() => setActiveTab('ai')} className="hover:text-[#3F7950] transition-colors cursor-pointer">
                   EcoHero AI Eko-tahlil
                 </button>
               </li>
               <li>
-                <button onClick={() => setActiveTab('shop')} className="hover:text-[#00F5A0] transition-colors cursor-pointer">
+                <button onClick={() => setActiveTab('shop')} className="hover:text-[#3F7950] transition-colors cursor-pointer">
                   {t('nav.shop')}
                 </button>
               </li>
               <li>
-                <button onClick={() => setActiveTab('rating')} className="hover:text-[#00F5A0] transition-colors cursor-pointer">
+                <button onClick={() => setActiveTab('rating')} className="hover:text-[#3F7950] transition-colors cursor-pointer">
                   Maktablar va O&apos;quvchilar Reytingi
                 </button>
               </li>
@@ -89,25 +89,25 @@ export const Footer: React.FC = () => {
 
           {/* Dasturlar */}
           <div>
-            <h4 className="text-white font-bold mb-3 text-sm">{t('footer.programsTitle')}</h4>
-            <ul className="space-y-2 text-emerald-100/80">
+            <h4 className="text-[#26352A] font-bold mb-3 text-sm">{t('footer.programsTitle')}</h4>
+            <ul className="space-y-2 text-[#73776C]">
               <li>
-                <button onClick={() => setActiveTab('school')} className="hover:text-[#00F5A0] transition-colors cursor-pointer">
+                <button onClick={() => setActiveTab('school')} className="hover:text-[#3F7950] transition-colors cursor-pointer">
                   ECO Ambassador (Eko-Elchi) tizimi
                 </button>
               </li>
               <li>
-                <button onClick={() => setActiveTab('media')} className="hover:text-[#00F5A0] transition-colors cursor-pointer">
+                <button onClick={() => setActiveTab('media')} className="hover:text-[#3F7950] transition-colors cursor-pointer">
                   Eko-media va yutuqlar
                 </button>
               </li>
               <li>
-                <button onClick={() => setActiveTab('partners')} className="hover:text-[#00F5A0] transition-colors cursor-pointer">
+                <button onClick={() => setActiveTab('partners')} className="hover:text-[#3F7950] transition-colors cursor-pointer">
                   Vazirliklar va Homiylar
                 </button>
               </li>
               <li>
-                <button onClick={() => setActiveTab('coins')} className="hover:text-[#00F5A0] transition-colors cursor-pointer">
+                <button onClick={() => setActiveTab('coins')} className="hover:text-[#3F7950] transition-colors cursor-pointer">
                   EcoCoin qanday ishlanadi?
                 </button>
               </li>
@@ -116,28 +116,28 @@ export const Footer: React.FC = () => {
 
           {/* Telegram va aloqa */}
           <div>
-            <h4 className="text-white font-bold mb-3 text-sm">{t('footer.telegramTitle')}</h4>
-            <p className="text-emerald-100/75 mb-3 leading-relaxed">
+            <h4 className="text-[#26352A] font-bold mb-3 text-sm">{t('footer.telegramTitle')}</h4>
+            <p className="text-[#73776C] mb-3 leading-relaxed">
               Bot orqali Telegramdan chiqmasdan rasmlarni yuborishingiz va ballaringizni kuzatishingiz mumkin:
             </p>
             <div className="p-3 eco-well rounded-xl space-y-1">
-              <div className="text-[#00F5A0] font-mono font-semibold">{botHandle}</div>
-              <div className="text-[11px] text-emerald-100/75">Telegram orqali tezkor xabarnoma</div>
+              <div className="text-[#3F7950] font-mono font-semibold">{botHandle}</div>
+              <div className="text-[11px] text-[#73776C]">Telegram orqali tezkor xabarnoma</div>
             </div>
-            <div className="mt-3 flex items-center gap-1.5 text-[11px] text-emerald-200/70">
-              <Globe className="w-3.5 h-3.5 text-[#00F5A0]" />
+            <div className="mt-3 flex items-center gap-1.5 text-[11px] text-[#8B6545]">
+              <Globe className="w-3.5 h-3.5 text-[#54AFA0]" />
               <span>O&apos;zbekiston Respublikasi bo&apos;ylab</span>
             </div>
           </div>
         </div>
 
-        <div className="border-t border-emerald-400/20 pt-5 flex flex-col sm:flex-row items-center justify-between gap-3 text-emerald-200/65 text-[11px]">
+        <div className="border-t border-[#8B6545]/18 pt-5 flex flex-col sm:flex-row items-center justify-between gap-3 text-[#73776C] text-[11px]">
           <div>
             {t('footer.copyright')}
           </div>
-          <div className="flex items-center gap-1 text-emerald-100/75">
+          <div className="flex items-center gap-1 text-[#26352A]">
             <span>{t('footer.madeWith')}</span>
-            <Heart className="w-3.5 h-3.5 text-[#00F5A0] fill-[#00F5A0]" />
+            <Heart className="w-3.5 h-3.5 text-[#3F7950] fill-[#3F7950]" />
           </div>
         </div>
       </div>

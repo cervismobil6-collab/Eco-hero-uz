@@ -79,20 +79,20 @@ const WeatherConditionIcon: React.FC<{
 }> = ({ kind, className = 'w-8 h-8' }) => {
   switch (kind) {
     case 'clear':
-      return <Sun className={`${className} text-amber-300`} />;
+      return <Sun className={`${className} text-[#D6A83E]`} />;
     case 'partly':
-      return <Cloud className={`${className} text-amber-200`} />;
+      return <Cloud className={`${className} text-[#B58A60]`} />;
     case 'cloudy':
     case 'fog':
-      return <Cloud className={`${className} text-slate-300`} />;
+      return <Cloud className={`${className} text-[#73776C]`} />;
     case 'rain':
-      return <CloudRain className={`${className} text-sky-300`} />;
+      return <CloudRain className={`${className} text-[#54AFA0]`} />;
     case 'snow':
-      return <CloudSnow className={`${className} text-cyan-200`} />;
+      return <CloudSnow className={`${className} text-sky-600`} />;
     case 'storm':
-      return <CloudLightning className={`${className} text-purple-300`} />;
+      return <CloudLightning className={`${className} text-purple-600`} />;
     default:
-      return <Sun className={`${className} text-[#00F5A0]`} />;
+      return <Sun className={`${className} text-[#3F7950]`} />;
   }
 };
 
@@ -446,18 +446,18 @@ export const EcoMonitoringPage: React.FC = () => {
                 <button
                   type="button"
                   onClick={() => setActiveTab('home')}
-                  className="inline-flex items-center gap-1 px-2.5 py-1 rounded-lg eco-glass-subtle hover:border-[#00F5A0]/50 text-[11px] font-bold text-emerald-100 cursor-pointer transition-colors"
+                  className="inline-flex items-center gap-1 px-2.5 py-1 rounded-lg eco-glass-subtle hover:border-[#3F7950]/50 text-[11px] font-bold text-[#26352A] cursor-pointer transition-colors"
                 >
-                  <ArrowLeft className="w-3.5 h-3.5 text-[#00F5A0]" />
+                  <ArrowLeft className="w-3.5 h-3.5 text-[#3F7950]" />
                   <span>Bosh sahifa</span>
                 </button>
-                <EcoMetaLine items={['ECO MONITORING', 'Open-Meteo Model']} className="text-[10.5px] text-[#00F5A0]" />
+                <EcoMetaLine items={['ECO MONITORING', 'Open-Meteo Model']} className="text-[10.5px] text-[#3F7950]" />
               </div>
 
-              <h1 className="font-display text-lg sm:text-2xl font-black text-white tracking-tight">
+              <h1 className="font-display text-lg sm:text-2xl font-black text-[#26352A] tracking-tight">
                 Ob-havo va Havo Sifati Markazi
               </h1>
-              <p className="text-[11.5px] sm:text-xs text-emerald-100/80 max-w-2xl leading-snug">
+              <p className="text-[11.5px] sm:text-xs text-[#73776C] max-w-2xl leading-snug">
                 O&apos;zbekiston hududlari bo&apos;yicha joriy atmosfera holati, zararli moddalar konsentratsiyasi,
                 ECO AI tahlili va hududlararo taqqoslash.
               </p>
@@ -483,9 +483,9 @@ export const EcoMonitoringPage: React.FC = () => {
               type="button"
               onClick={handleRefreshAll}
               disabled={loadingSnapshot}
-              className="min-h-[38px] px-3 py-1.5 rounded-xl eco-glass-subtle hover:border-[#00F5A0]/50 text-xs font-bold text-white inline-flex items-center gap-1.5 cursor-pointer whitespace-nowrap disabled:opacity-60"
+              className="min-h-[38px] px-3 py-1.5 rounded-xl eco-glass-subtle hover:border-[#3F7950]/50 text-xs font-bold text-[#26352A] inline-flex items-center gap-1.5 cursor-pointer whitespace-nowrap disabled:opacity-60"
             >
-              <RefreshCw className={`w-3.5 h-3.5 text-[#00F5A0] ${loadingSnapshot ? 'animate-spin' : ''}`} />
+              <RefreshCw className={`w-3.5 h-3.5 text-[#3F7950] ${loadingSnapshot ? 'animate-spin' : ''}`} />
               <span>Yangilash</span>
             </button>
           </div>
@@ -493,10 +493,10 @@ export const EcoMonitoringPage: React.FC = () => {
 
         {/* Offline Banner */}
         {(!isOnline || isOfflineFallback) && (
-          <div className="rounded-xl bg-amber-500/15 border border-amber-400/40 px-3 py-2 flex items-start gap-2 text-xs text-amber-100">
-            <WifiOff className="w-4 h-4 text-amber-300 shrink-0 mt-0.5" />
+          <div className="rounded-xl bg-[#FAF3E3] border border-[#D6A83E]/55 px-3 py-2 flex items-start gap-2 text-xs text-[#8B6545]">
+            <WifiOff className="w-4 h-4 text-[#D6A83E] shrink-0 mt-0.5" />
             <div>
-              <span className="font-bold">Offline / Kesh rejim: </span>
+              <span className="font-bold text-[#26352A]">Offline / Kesh rejim: </span>
               Oxirgi keshda saqlangan ma&apos;lumot ko&apos;rsatilmoqda
               {snapshot?.fetchedAt ? ` (${formatTashkentTime(snapshot.fetchedAt)})` : ''}.
             </div>
@@ -507,14 +507,14 @@ export const EcoMonitoringPage: React.FC = () => {
         {showGpsBanner && (
           <div className="eco-well p-2.5 sm:p-3 flex flex-col sm:flex-row sm:items-center justify-between gap-2.5">
             <div className="flex items-start gap-2.5">
-              <div className="w-8 h-8 rounded-lg bg-[#00F5A0]/15 border border-[#00F5A0]/35 flex items-center justify-center text-[#00F5A0] shrink-0">
+              <div className="w-8 h-8 rounded-lg bg-[#EAF3EC] border border-[#3F7950]/35 flex items-center justify-center text-[#3F7950] shrink-0">
                 <ShieldCheck className="w-4 h-4" />
               </div>
               <div className="space-y-0.5 text-[11px]">
-                <div className="font-extrabold text-white">
+                <div className="font-extrabold text-[#26352A]">
                   Joylashuvingiz bo&apos;yicha jonli ob-havo va havo sifatini ko&apos;rishni xohlaysizmi?
                 </div>
-                <p className="text-emerald-100/75 leading-snug">
+                <p className="text-[#73776C] leading-snug">
                   GPS koordinatalar faqat joriy ko‘rish uchun ishlatiladi va bazaga saqlanmaydi.
                 </p>
               </div>
@@ -531,7 +531,7 @@ export const EcoMonitoringPage: React.FC = () => {
               <button
                 type="button"
                 onClick={handleDeclineGps}
-                className="min-h-[34px] px-3 py-1 rounded-xl eco-glass-subtle text-[11px] font-bold text-emerald-100 hover:text-white cursor-pointer whitespace-nowrap"
+                className="min-h-[34px] px-3 py-1 rounded-xl eco-glass-subtle text-[11px] font-bold text-[#26352A] hover:border-[#3F7950]/45 cursor-pointer whitespace-nowrap"
               >
                 Qo&apos;lda tanlash
               </button>
@@ -543,8 +543,8 @@ export const EcoMonitoringPage: React.FC = () => {
         <div className="eco-well p-2.5 sm:p-3 flex flex-col lg:flex-row lg:items-center justify-between gap-2.5">
           <div className="space-y-0.5 min-w-0">
             <div className="flex flex-wrap items-center gap-1.5">
-              <MapPin className="w-3.5 h-3.5 text-[#00F5A0] shrink-0" />
-              <span className="font-display text-sm sm:text-base font-extrabold text-white">
+              <MapPin className="w-3.5 h-3.5 text-[#3F7950] shrink-0" />
+              <span className="font-display text-sm sm:text-base font-extrabold text-[#26352A]">
                 {snapshot?.location.name || selectedPreset.name}
               </span>
               <EcoMetaLine
@@ -557,12 +557,12 @@ export const EcoMonitoringPage: React.FC = () => {
               />
             </div>
 
-            <div className="flex flex-wrap items-center gap-2.5 text-[10.5px] text-emerald-100/75">
+            <div className="flex flex-wrap items-center gap-2.5 text-[10.5px] text-[#73776C]">
               <span className="inline-flex items-center gap-1">
-                <Clock className="w-3 h-3 text-emerald-400" />
+                <Clock className="w-3 h-3 text-[#3F7950]" />
                 Yangilangan: {formatTashkentTime(snapshot?.fetchedAt)}
               </span>
-              {gpsMessage && <span className="text-emerald-200/90">{gpsMessage}</span>}
+              {gpsMessage && <span className="text-[#3F7950] font-semibold">{gpsMessage}</span>}
             </div>
           </div>
 
@@ -577,9 +577,9 @@ export const EcoMonitoringPage: React.FC = () => {
               className="w-full lg:w-60 min-h-[38px] rounded-xl eco-glass-input px-3 py-1.5 text-xs font-bold"
             >
               {groupedLocations.map(([regionName, locs]) => (
-                <optgroup key={regionName} label={regionName} className="bg-[#041810] text-emerald-100">
+                <optgroup key={regionName} label={regionName} className="bg-[#F5F1E7] text-[#26352A]">
                   {locs.map(loc => (
-                    <option key={loc.id} value={loc.id}>
+                    <option key={loc.id} value={loc.id} className="bg-[#F5F1E7] text-[#26352A]">
                       {loc.name}
                     </option>
                   ))}
@@ -592,18 +592,18 @@ export const EcoMonitoringPage: React.FC = () => {
 
       {/* Error State */}
       {snapshotError && (
-        <div className="rounded-2xl bg-rose-950/70 border border-rose-400/45 p-4 flex flex-col sm:flex-row sm:items-center justify-between gap-3 text-xs text-rose-100">
+        <div className="rounded-2xl bg-rose-50 border border-rose-400/50 p-4 flex flex-col sm:flex-row sm:items-center justify-between gap-3 text-xs text-rose-800">
           <div className="flex items-start gap-2.5">
-            <AlertCircle className="w-4 h-4 text-rose-300 shrink-0 mt-0.5" />
+            <AlertCircle className="w-4 h-4 text-rose-600 shrink-0 mt-0.5" />
             <div>
               <div className="font-bold">Ma&apos;lumot yuklashda xatolik yuz berdi</div>
-              <div className="text-rose-200/85 mt-0.5">{snapshotError}</div>
+              <div className="text-rose-700 mt-0.5">{snapshotError}</div>
             </div>
           </div>
           <button
             type="button"
             onClick={handleRefreshAll}
-            className="min-h-[36px] px-4 py-1.5 rounded-xl bg-rose-500 hover:bg-rose-400 text-white font-bold cursor-pointer whitespace-nowrap"
+            className="min-h-[36px] px-4 py-1.5 rounded-xl bg-rose-600 hover:bg-rose-500 text-white font-bold cursor-pointer whitespace-nowrap"
           >
             Qayta urinish
           </button>
@@ -638,23 +638,23 @@ export const EcoMonitoringPage: React.FC = () => {
             <Eco3DSurface variant="panel" className="lg:col-span-7 rounded-2xl p-3 sm:p-4 space-y-3 flex flex-col justify-between">
               <div className="flex flex-row items-center justify-between gap-3">
                 <div className="space-y-0.5 min-w-0">
-                  <div className="inline-flex items-center gap-1 text-[10.5px] font-extrabold uppercase tracking-wider text-[#00F5A0]">
+                  <div className="inline-flex items-center gap-1 text-[10.5px] font-extrabold uppercase tracking-wider text-[#3F7950]">
                     <Thermometer className="w-3.5 h-3.5" />
                     <span>Joriy Ob-havo</span>
                   </div>
                   <div className="flex items-baseline gap-2.5 flex-wrap">
-                    <div className="font-mono text-3xl sm:text-4xl font-black text-white tabular-nums tracking-tight">
+                    <div className="font-mono text-3xl sm:text-4xl font-black text-[#26352A] tabular-nums tracking-tight">
                       {typeof weatherCurrent?.temperature === 'number'
                         ? <AnimatedMetricNumber value={Math.round(weatherCurrent.temperature)} suffix="°C" />
                         : "Ma'lumot yo'q"}
                     </div>
                     <div className="space-y-0.5">
-                      <div className="text-xs sm:text-sm font-extrabold text-emerald-100">
+                      <div className="text-xs sm:text-sm font-extrabold text-[#26352A]">
                         {weatherCondition.labelUz}
                       </div>
-                      <div className="text-[11px] text-emerald-200/75 tabular-nums">
+                      <div className="text-[11px] text-[#73776C] tabular-nums">
                         His qilinishi:{' '}
-                        <span className="font-mono font-bold text-white">
+                        <span className="font-mono font-bold text-[#26352A]">
                           {formatNullableMetric(weatherCurrent?.apparentTemperature, '°C')}
                         </span>
                       </div>
@@ -665,69 +665,69 @@ export const EcoMonitoringPage: React.FC = () => {
                 <div className="flex items-center gap-2 eco-well px-2.5 py-2 shrink-0">
                   <WeatherConditionIcon kind={weatherCondition.kind} className="w-7 h-7" />
                   <div className="text-[10.5px] hidden sm:block">
-                    <div className="font-bold text-white">Manba</div>
-                    <div className="text-emerald-200/75">Open-Meteo</div>
+                    <div className="font-bold text-[#26352A]">Manba</div>
+                    <div className="text-[#73776C]">Open-Meteo</div>
                   </div>
                 </div>
               </div>
 
               <div className="grid grid-cols-3 gap-2">
                 <div className="eco-well p-2 sm:p-2.5 space-y-0.5">
-                  <div className="flex items-center gap-1 text-[10px] text-emerald-100/75 font-semibold truncate">
-                    <Droplets className="w-3 h-3 text-sky-300 shrink-0" />
+                  <div className="flex items-center gap-1 text-[10px] text-[#73776C] font-semibold truncate">
+                    <Droplets className="w-3 h-3 text-[#54AFA0] shrink-0" />
                     <span className="truncate">Namlik</span>
                   </div>
-                  <div className="font-mono text-xs sm:text-sm font-extrabold text-white tabular-nums">
+                  <div className="font-mono text-xs sm:text-sm font-extrabold text-[#26352A] tabular-nums">
                     {formatNullableMetric(weatherCurrent?.humidity, '%', 0)}
                   </div>
                 </div>
 
                 <div className="eco-well p-2 sm:p-2.5 space-y-0.5">
-                  <div className="flex items-center gap-1 text-[10px] text-emerald-100/75 font-semibold truncate">
-                    <Wind className="w-3 h-3 text-[#00F5A0] shrink-0" />
+                  <div className="flex items-center gap-1 text-[10px] text-[#73776C] font-semibold truncate">
+                    <Wind className="w-3 h-3 text-[#3F7950] shrink-0" />
                     <span className="truncate">Shamol</span>
                   </div>
-                  <div className="font-mono text-xs sm:text-sm font-extrabold text-white tabular-nums">
+                  <div className="font-mono text-xs sm:text-sm font-extrabold text-[#26352A] tabular-nums">
                     {formatNullableMetric(weatherCurrent?.windSpeed, 'km/s')}
                   </div>
                 </div>
 
                 <div className="eco-well p-2 sm:p-2.5 space-y-0.5">
-                  <div className="flex items-center gap-1 text-[10px] text-emerald-100/75 font-semibold truncate">
-                    <Compass className="w-3 h-3 text-amber-300 shrink-0" />
+                  <div className="flex items-center gap-1 text-[10px] text-[#73776C] font-semibold truncate">
+                    <Compass className="w-3 h-3 text-[#D6A83E] shrink-0" />
                     <span className="truncate">Yo&apos;nalish</span>
                   </div>
-                  <div className="text-[11px] font-bold text-white truncate">
+                  <div className="text-[11px] font-bold text-[#26352A] truncate">
                     {windDegToUzLabel(weatherCurrent?.windDirection)}
                   </div>
                 </div>
 
                 <div className="eco-well p-2 sm:p-2.5 space-y-0.5">
-                  <div className="flex items-center gap-1 text-[10px] text-emerald-100/75 font-semibold truncate">
-                    <CloudRain className="w-3 h-3 text-sky-300 shrink-0" />
+                  <div className="flex items-center gap-1 text-[10px] text-[#73776C] font-semibold truncate">
+                    <CloudRain className="w-3 h-3 text-[#54AFA0] shrink-0" />
                     <span className="truncate">Yog&apos;in</span>
                   </div>
-                  <div className="font-mono text-xs sm:text-sm font-extrabold text-white tabular-nums">
+                  <div className="font-mono text-xs sm:text-sm font-extrabold text-[#26352A] tabular-nums">
                     {formatNullableMetric(weatherCurrent?.precipitationProbability, '%', 0)}
                   </div>
                 </div>
 
                 <div className="eco-well p-2 sm:p-2.5 space-y-0.5">
-                  <div className="flex items-center gap-1 text-[10px] text-emerald-100/75 font-semibold truncate">
-                    <Cloud className="w-3 h-3 text-slate-300 shrink-0" />
+                  <div className="flex items-center gap-1 text-[10px] text-[#73776C] font-semibold truncate">
+                    <Cloud className="w-3 h-3 text-[#73776C] shrink-0" />
                     <span className="truncate">Bulutlilik</span>
                   </div>
-                  <div className="font-mono text-xs sm:text-sm font-extrabold text-white tabular-nums">
+                  <div className="font-mono text-xs sm:text-sm font-extrabold text-[#26352A] tabular-nums">
                     {formatNullableMetric(weatherCurrent?.cloudCover, '%', 0)}
                   </div>
                 </div>
 
                 <div className="eco-well p-2 sm:p-2.5 space-y-0.5">
-                  <div className="flex items-center gap-1 text-[10px] text-emerald-100/75 font-semibold truncate">
-                    <Sun className="w-3 h-3 text-amber-300 shrink-0" />
+                  <div className="flex items-center gap-1 text-[10px] text-[#73776C] font-semibold truncate">
+                    <Sun className="w-3 h-3 text-[#D6A83E] shrink-0" />
                     <span className="truncate">UV indeks</span>
                   </div>
-                  <div className="font-mono text-xs sm:text-sm font-extrabold text-white tabular-nums">
+                  <div className="font-mono text-xs sm:text-sm font-extrabold text-[#26352A] tabular-nums">
                     {formatNullableMetric(weatherCurrent?.uvIndex, '', 1)}
                   </div>
                 </div>
@@ -738,11 +738,11 @@ export const EcoMonitoringPage: React.FC = () => {
             <Eco3DSurface variant="panel" className="lg:col-span-5 rounded-2xl p-3 sm:p-4 space-y-2.5 flex flex-col justify-between">
               <div className="space-y-2">
                 <div className="flex items-center justify-between gap-2">
-                  <div className="inline-flex items-center gap-1 text-[10.5px] font-extrabold uppercase tracking-wider text-[#00F5A0]">
+                  <div className="inline-flex items-center gap-1 text-[10.5px] font-extrabold uppercase tracking-wider text-[#3F7950]">
                     <Eye className="w-3.5 h-3.5" />
                     <span>Havo Sifati (AQI)</span>
                   </div>
-                  <span className="text-[10px] font-semibold text-emerald-200/75">
+                  <span className="text-[10px] font-semibold text-[#73776C]">
                     CAMS model
                   </span>
                 </div>
@@ -751,11 +751,11 @@ export const EcoMonitoringPage: React.FC = () => {
                 <div className={`rounded-xl border p-3 ${euAqiMeta.bgClass} ${euAqiMeta.borderClass}`}>
                   <div className="flex items-center justify-between gap-2">
                     <div>
-                      <div className="text-[10px] font-bold uppercase tracking-wider text-emerald-100/80">
+                      <div className="text-[10px] font-bold uppercase tracking-wider text-[#73776C]">
                         European AQI (0–100+)
                       </div>
                       <div className="mt-0.5 flex items-baseline gap-2">
-                        <span className="font-mono text-3xl font-black text-white tabular-nums">
+                        <span className="font-mono text-3xl font-black text-[#26352A] tabular-nums">
                           {typeof airCurrent?.europeanAqi === 'number'
                             ? <AnimatedMetricNumber value={Math.round(airCurrent.europeanAqi)} />
                             : '—'}
@@ -771,7 +771,7 @@ export const EcoMonitoringPage: React.FC = () => {
                       aria-hidden="true"
                     />
                   </div>
-                  <p className="text-[11px] text-emerald-50/85 mt-1.5 leading-snug line-clamp-2">
+                  <p className="text-[11px] text-[#26352A]/85 mt-1.5 leading-snug line-clamp-2">
                     {euAqiMeta.descriptionUz}
                   </p>
                 </div>
@@ -779,15 +779,15 @@ export const EcoMonitoringPage: React.FC = () => {
                 {/* Separate US AQI Card */}
                 <div className="eco-well p-2.5 flex items-center justify-between gap-2">
                   <div className="min-w-0">
-                    <div className="text-[11px] font-bold text-emerald-100/85">
+                    <div className="text-[11px] font-bold text-[#26352A]">
                       US AQI (EPA 0–500)
                     </div>
-                    <div className="text-[10px] text-emerald-200/70 truncate">
+                    <div className="text-[10px] text-[#73776C] truncate">
                       AQSh standarti bo&apos;yicha indeks
                     </div>
                   </div>
                   <div className="text-right shrink-0">
-                    <div className="font-mono text-base font-black text-white tabular-nums">
+                    <div className="font-mono text-base font-black text-[#26352A] tabular-nums">
                       {typeof airCurrent?.usAqi === 'number'
                         ? <AnimatedMetricNumber value={Math.round(airCurrent.usAqi)} />
                         : '—'}
@@ -800,11 +800,11 @@ export const EcoMonitoringPage: React.FC = () => {
               </div>
 
               {/* Compact 6-Level Legend */}
-              <div className="grid grid-cols-3 gap-1 pt-1 border-t border-emerald-400/15">
+              <div className="grid grid-cols-3 gap-1 pt-1 border-t border-[#8B6545]/15">
                 {AQI_SCALE_LEGEND.map(item => (
                   <div
                     key={item.level}
-                    className="flex items-center gap-1 text-[9.5px] text-emerald-100/85 eco-well rounded-md px-1.5 py-0.5"
+                    className="flex items-center gap-1 text-[9.5px] text-[#26352A] eco-well rounded-md px-1.5 py-0.5"
                   >
                     <span
                       style={{ backgroundColor: item.hexColor }}
@@ -818,8 +818,8 @@ export const EcoMonitoringPage: React.FC = () => {
           </section>
 
           {/* Compact Model Disclosure Note */}
-          <div className="rounded-xl eco-glass-subtle px-3 py-2 flex items-center gap-2 text-[11px] text-emerald-100/85">
-            <Info className="w-3.5 h-3.5 text-[#00F5A0] shrink-0" />
+          <div className="rounded-xl eco-glass-subtle px-3 py-2 flex items-center gap-2 text-[11px] text-[#26352A]">
+            <Info className="w-3.5 h-3.5 text-[#3F7950] shrink-0" />
             <span className="line-clamp-2">
               <strong>Manba:</strong> Open-Meteo atmosfera modellari (real vaqt). Mavjud bo&apos;lmagan parametrlar &ldquo;Ma&apos;lumot yo&apos;q&rdquo; deb ko&apos;rsatiladi.
             </span>
@@ -829,14 +829,14 @@ export const EcoMonitoringPage: React.FC = () => {
           <section className="space-y-2.5">
             <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-1">
               <div>
-                <div className="text-[10.5px] font-extrabold uppercase tracking-wider text-[#00F5A0]">
+                <div className="text-[10.5px] font-extrabold uppercase tracking-wider text-[#3F7950]">
                   Atmosfera Tarkibi
                 </div>
-                <h2 className="font-display text-base sm:text-lg font-extrabold text-white tracking-tight">
+                <h2 className="font-display text-base sm:text-lg font-extrabold text-[#26352A] tracking-tight">
                   PM2.5, PM10 va Zararli Gazlar Monitoringi
                 </h2>
               </div>
-              <span className="text-[10.5px] text-emerald-200/75">
+              <span className="text-[10.5px] text-[#73776C]">
                 JSST (WHO) xavfsiz chegaralari bilan solishtirilgan
               </span>
             </div>
@@ -853,21 +853,21 @@ export const EcoMonitoringPage: React.FC = () => {
                   >
                     <div className="space-y-1.5">
                       <div className="flex items-center justify-between gap-1.5">
-                        <span className="text-xs sm:text-sm font-black text-white">{meta.code}</span>
+                        <span className="text-xs sm:text-sm font-black text-[#26352A]">{meta.code}</span>
                         <span className={`px-1.5 py-0.5 rounded text-[9.5px] font-bold border truncate ${evalRes.badgeClass}`}>
                           {evalRes.statusLabelUz}
                         </span>
                       </div>
 
-                      <div className="text-[10.5px] font-medium text-emerald-200/80 line-clamp-1">
+                      <div className="text-[10.5px] font-medium text-[#73776C] line-clamp-1">
                         {meta.nameUz}
                       </div>
 
                       <div className="flex items-baseline justify-between gap-1 pt-0.5">
-                        <div className="font-mono text-lg sm:text-xl font-black text-white tabular-nums">
+                        <div className="font-mono text-lg sm:text-xl font-black text-[#26352A] tabular-nums">
                           {typeof rawVal === 'number' ? Math.round(rawVal * 10) / 10 : '—'}
                           {typeof rawVal === 'number' && (
-                            <span className="text-[10.5px] font-semibold text-emerald-200/75 ml-1">
+                            <span className="text-[10.5px] font-semibold text-[#73776C] ml-1">
                               {meta.unit}
                             </span>
                           )}
@@ -876,7 +876,7 @@ export const EcoMonitoringPage: React.FC = () => {
                     </div>
 
                     <div className="space-y-1.5">
-                      <div className="h-1.5 rounded-full bg-emerald-950/60 border border-emerald-400/15 overflow-hidden">
+                      <div className="h-1.5 rounded-full bg-[#E8DCC5] border border-[#8B6545]/20 overflow-hidden">
                         {evalRes.ratioPct !== null && (
                           <div
                             style={{ width: `${evalRes.ratioPct}%` }}
@@ -884,10 +884,10 @@ export const EcoMonitoringPage: React.FC = () => {
                           />
                         )}
                       </div>
-                      <div className="text-[10px] font-semibold text-emerald-200/75 truncate">
+                      <div className="text-[10px] font-semibold text-[#73776C] truncate">
                         {meta.safeLimitLabel}
                       </div>
-                      <p className="hidden sm:block text-[10.5px] text-emerald-100/70 leading-snug line-clamp-1">
+                      <p className="hidden sm:block text-[10.5px] text-[#73776C] leading-snug line-clamp-1">
                         {meta.explanationUz}
                       </p>
                     </div>
@@ -901,11 +901,11 @@ export const EcoMonitoringPage: React.FC = () => {
           <Eco3DSurface variant="vivid" className="rounded-2xl p-3 sm:p-4 space-y-3">
             <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2.5">
               <div className="space-y-0.5">
-                <div className="inline-flex items-center gap-1 text-[10.5px] font-extrabold uppercase tracking-wider text-[#00F5A0]">
+                <div className="inline-flex items-center gap-1 text-[10.5px] font-extrabold uppercase tracking-wider text-[#3F7950]">
                   <Sparkles className="w-3.5 h-3.5" />
                   <span>ECO AI — Sun&apos;iy Intellekt Tahlili</span>
                 </div>
-                <h2 className="font-display text-base font-extrabold text-white tracking-tight">
+                <h2 className="font-display text-base font-extrabold text-[#26352A] tracking-tight">
                   {snapshot?.location.name || selectedPreset.name} uchun ekologik xulosa
                 </h2>
               </div>
@@ -915,12 +915,12 @@ export const EcoMonitoringPage: React.FC = () => {
                   type="button"
                   onClick={() => runEcoAiAnalysis(snapshot)}
                   disabled={loadingAi || !isOnline}
-                  className="min-h-[36px] px-3.5 py-1.5 rounded-xl eco-glass-subtle hover:border-[#00F5A0]/50 text-xs font-bold text-white inline-flex items-center gap-1.5 cursor-pointer whitespace-nowrap disabled:opacity-50"
+                  className="min-h-[36px] px-3.5 py-1.5 rounded-xl eco-glass-subtle hover:border-[#3F7950]/50 text-xs font-bold text-[#26352A] inline-flex items-center gap-1.5 cursor-pointer whitespace-nowrap disabled:opacity-50"
                 >
                   {loadingAi ? (
-                    <Loader2 className="w-3.5 h-3.5 animate-spin text-[#00F5A0]" />
+                    <Loader2 className="w-3.5 h-3.5 animate-spin text-[#3F7950]" />
                   ) : (
-                    <Sparkles className="w-3.5 h-3.5 text-[#00F5A0]" />
+                    <Sparkles className="w-3.5 h-3.5 text-[#3F7950]" />
                   )}
                   <span>AI tahlilini yangilash</span>
                 </button>
@@ -928,23 +928,23 @@ export const EcoMonitoringPage: React.FC = () => {
             </div>
 
             {loadingAi ? (
-              <div className="rounded-xl eco-glass-subtle p-3.5 flex items-center gap-2.5 text-xs text-emerald-100">
-                <Loader2 className="w-4 h-4 animate-spin text-[#00F5A0] shrink-0" />
+              <div className="rounded-xl eco-glass-subtle p-3.5 flex items-center gap-2.5 text-xs text-[#26352A]">
+                <Loader2 className="w-4 h-4 animate-spin text-[#3F7950] shrink-0" />
                 <span>
                   ECO AI joriy ob-havo va havo sifati ko&apos;rsatkichlarini tahlil qilmoqda...
                 </span>
               </div>
             ) : aiError ? (
-              <div className="rounded-xl bg-amber-500/12 border border-amber-400/35 p-3 flex flex-col sm:flex-row sm:items-center justify-between gap-2.5 text-xs text-amber-100">
+              <div className="rounded-xl bg-[#FAF3E3] border border-[#D6A83E]/50 p-3 flex flex-col sm:flex-row sm:items-center justify-between gap-2.5 text-xs text-[#8B6545]">
                 <div className="flex items-start gap-2">
-                  <AlertTriangle className="w-4 h-4 text-amber-300 shrink-0 mt-0.5" />
+                  <AlertTriangle className="w-4 h-4 text-[#D6A83E] shrink-0 mt-0.5" />
                   <span>{aiError}</span>
                 </div>
                 {snapshot && (
                   <button
                     type="button"
                     onClick={() => runEcoAiAnalysis(snapshot)}
-                    className="min-h-[34px] px-3 py-1 rounded-xl bg-amber-500 text-slate-950 font-bold cursor-pointer whitespace-nowrap"
+                    className="min-h-[34px] px-3 py-1 rounded-xl eco-btn-gold font-bold cursor-pointer whitespace-nowrap"
                   >
                     Qayta tahlil qilish
                   </button>
@@ -953,24 +953,24 @@ export const EcoMonitoringPage: React.FC = () => {
             ) : aiAnalysis ? (
               <div className="space-y-2.5">
                 <div className="rounded-xl eco-glass-subtle p-3 space-y-1">
-                  <div className="text-xs font-extrabold text-[#00F5A0]">
+                  <div className="text-xs font-extrabold text-[#3F7950]">
                     {aiAnalysis.airVerdictUz}
                   </div>
-                  <p className="text-xs text-emerald-50/95 leading-snug">
+                  <p className="text-xs text-[#26352A] leading-snug">
                     {aiAnalysis.summaryUz}
                   </p>
                 </div>
 
                 <div className="grid grid-cols-1 md:grid-cols-2 gap-2.5">
                   <div className="rounded-xl eco-glass-subtle p-3 space-y-1.5">
-                    <div className="text-[11.5px] font-extrabold text-amber-200 flex items-center gap-1.5">
-                      <AlertTriangle className="w-3.5 h-3.5 text-amber-300" />
+                    <div className="text-[11.5px] font-extrabold text-[#8B6545] flex items-center gap-1.5">
+                      <AlertTriangle className="w-3.5 h-3.5 text-[#D6A83E]" />
                       <span>Ta&apos;sir etuvchi omillar</span>
                     </div>
-                    <ul className="space-y-1 text-[11.5px] text-emerald-100/85">
+                    <ul className="space-y-1 text-[11.5px] text-[#26352A]">
                       {aiAnalysis.possibleDriversUz.map((driver, idx) => (
                         <li key={idx} className="flex items-start gap-2">
-                          <span className="w-1.5 h-1.5 rounded-full bg-amber-300 mt-1.5 shrink-0" />
+                          <span className="w-1.5 h-1.5 rounded-full bg-[#D6A83E] mt-1.5 shrink-0" />
                           <span>{driver}</span>
                         </li>
                       ))}
@@ -978,14 +978,14 @@ export const EcoMonitoringPage: React.FC = () => {
                   </div>
 
                   <div className="rounded-xl eco-glass-subtle p-3 space-y-1.5">
-                    <div className="text-[11.5px] font-extrabold text-[#00F5A0] flex items-center gap-1.5">
-                      <CheckCircle2 className="w-3.5 h-3.5 text-[#00F5A0]" />
+                    <div className="text-[11.5px] font-extrabold text-[#3F7950] flex items-center gap-1.5">
+                      <CheckCircle2 className="w-3.5 h-3.5 text-[#3F7950]" />
                       <span>Amaliy eko-tavsiyalar</span>
                     </div>
-                    <ul className="space-y-1 text-[11.5px] text-emerald-100/90">
+                    <ul className="space-y-1 text-[11.5px] text-[#26352A]">
                       {aiAnalysis.recommendationsUz.map((rec, idx) => (
                         <li key={idx} className="flex items-start gap-2">
-                          <span className="w-1.5 h-1.5 rounded-full bg-[#00F5A0] mt-1.5 shrink-0" />
+                          <span className="w-1.5 h-1.5 rounded-full bg-[#3F7950] mt-1.5 shrink-0" />
                           <span>{rec}</span>
                         </li>
                       ))}
@@ -993,12 +993,12 @@ export const EcoMonitoringPage: React.FC = () => {
                   </div>
                 </div>
 
-                <div className="rounded-xl eco-well px-3 py-2 flex flex-col sm:flex-row sm:items-center justify-between gap-1.5 text-[11px] text-emerald-100/85">
+                <div className="rounded-xl eco-well px-3 py-2 flex flex-col sm:flex-row sm:items-center justify-between gap-1.5 text-[11px] text-[#73776C]">
                   <div>
-                    <strong className="text-emerald-200">Sezgir guruhlar: </strong>
+                    <strong className="text-[#26352A]">Sezgir guruhlar: </strong>
                     {aiAnalysis.sensitiveGroupsAdviceUz}
                   </div>
-                  <span className="text-emerald-200/65 shrink-0">
+                  <span className="text-[#73776C] shrink-0">
                     {formatTashkentTime(aiAnalysis.generatedAt)}
                   </span>
                 </div>
@@ -1026,24 +1026,24 @@ export const EcoMonitoringPage: React.FC = () => {
           <Eco3DSurface variant="panel" className="rounded-2xl p-3 sm:p-4 space-y-3">
             <div className="flex flex-col md:flex-row md:items-center justify-between gap-2.5">
               <div className="space-y-0.5">
-                <div className="inline-flex items-center gap-1 text-[10.5px] font-extrabold uppercase tracking-wider text-[#00F5A0]">
+                <div className="inline-flex items-center gap-1 text-[10.5px] font-extrabold uppercase tracking-wider text-[#3F7950]">
                   <GitCompare className="w-3.5 h-3.5" />
                   <span>Hududlararo Taqqoslash</span>
                 </div>
-                <h2 className="font-display text-base sm:text-lg font-extrabold text-white tracking-tight">
+                <h2 className="font-display text-base sm:text-lg font-extrabold text-[#26352A] tracking-tight">
                   Shahar va tumanlarning havo sifati solishtirmasi
                 </h2>
-                <p className="text-[11px] text-emerald-100/75">
+                <p className="text-[11px] text-[#73776C]">
                   2 tadan 6 tagacha hududni tanlang.
                 </p>
               </div>
 
               {compareSummary && (
                 <div className="flex flex-wrap gap-1.5 text-[10.5px]">
-                  <span className="px-2 py-1 rounded-lg bg-emerald-500/18 border border-emerald-400/40 text-emerald-200 font-bold">
+                  <span className="px-2 py-1 rounded-lg bg-[#EAF3EC] border border-[#3F7950]/35 text-[#3F7950] font-bold">
                     Eng toza: {compareSummary.cleanest.name} ({Math.round(compareSummary.cleanest.europeanAqi as number)})
                   </span>
-                  <span className="px-2 py-1 rounded-lg bg-orange-500/18 border border-orange-400/40 text-orange-200 font-bold">
+                  <span className="px-2 py-1 rounded-lg bg-orange-50 border border-orange-400/45 text-orange-800 font-bold">
                     Yuqori: {compareSummary.highest.name} ({Math.round(compareSummary.highest.europeanAqi as number)})
                   </span>
                 </div>
@@ -1061,8 +1061,8 @@ export const EcoMonitoringPage: React.FC = () => {
                     onClick={() => toggleCompareRegion(loc.id)}
                     className={`min-h-[30px] px-2.5 py-1 rounded-lg text-[11px] font-bold border cursor-pointer transition-colors whitespace-nowrap ${
                       selected
-                        ? 'bg-[#00F5A0] border-[#00F5A0] text-[#03150D]'
-                        : 'eco-glass-subtle text-emerald-100/80 hover:border-[#00F5A0]/45'
+                        ? 'eco-btn-neon border-[#3F7950]'
+                        : 'eco-glass-subtle text-[#26352A] hover:border-[#3F7950]/45'
                     }`}
                   >
                     {loc.name}
@@ -1074,7 +1074,7 @@ export const EcoMonitoringPage: React.FC = () => {
             {loadingCompare && !compareData ? (
               <div className="h-36 rounded-xl eco-skeleton" />
             ) : compareError ? (
-              <div className="rounded-xl bg-rose-950/60 border border-rose-400/40 p-2.5 text-xs text-rose-100">
+              <div className="rounded-xl bg-rose-50 border border-rose-400/45 p-2.5 text-xs text-rose-800">
                 {compareError}
               </div>
             ) : (
@@ -1085,7 +1085,7 @@ export const EcoMonitoringPage: React.FC = () => {
                 <div className="overflow-x-auto rounded-xl eco-well">
                   <table className="w-full text-left text-[11px] min-w-[620px]">
                     <thead>
-                      <tr className="border-b border-emerald-400/20 text-[10px] uppercase tracking-wider text-emerald-200/80">
+                      <tr className="border-b border-[#8B6545]/18 text-[10px] uppercase tracking-wider text-[#73776C]">
                         <th className="py-2 px-3 font-bold">Hudud</th>
                         <th className="py-2 px-2.5 font-bold">EU AQI</th>
                         <th className="py-2 px-2.5 font-bold">US AQI</th>
@@ -1096,18 +1096,18 @@ export const EcoMonitoringPage: React.FC = () => {
                         <th className="py-2 px-2.5 font-bold">Shamol</th>
                       </tr>
                     </thead>
-                    <tbody className="divide-y divide-emerald-400/12">
+                    <tbody className="divide-y divide-[#8B6545]/12">
                       {(compareData?.items || []).map(item => {
                         const meta = classifyEuropeanAqi(item.europeanAqi);
                         return (
                           <tr
                             key={item.id}
                             onClick={() => handleManualRegionSelect(item.id)}
-                            className="hover:bg-emerald-500/10 transition-colors cursor-pointer"
+                            className="hover:bg-[#3F7950]/8 transition-colors cursor-pointer"
                           >
                             <td className="py-2 px-3">
-                              <div className="font-bold text-white">{item.name}</div>
-                              <div className="text-[10px] text-emerald-200/70">{item.region}</div>
+                              <div className="font-bold text-[#26352A]">{item.name}</div>
+                              <div className="text-[10px] text-[#73776C]">{item.region}</div>
                             </td>
                             <td className="py-2 px-2.5 font-mono tabular-nums">
                               <span
@@ -1117,22 +1117,22 @@ export const EcoMonitoringPage: React.FC = () => {
                                 <span className="opacity-80">({meta.shortLabelUz})</span>
                               </span>
                             </td>
-                            <td className="py-2 px-2.5 font-mono font-bold text-white tabular-nums">
+                            <td className="py-2 px-2.5 font-mono font-bold text-[#26352A] tabular-nums">
                               {formatNullableMetric(item.usAqi, '', 0)}
                             </td>
-                            <td className="py-2 px-2.5 font-mono text-emerald-100 tabular-nums">
+                            <td className="py-2 px-2.5 font-mono text-[#26352A] tabular-nums">
                               {formatNullableMetric(item.pm25, 'µg/m³')}
                             </td>
-                            <td className="py-2 px-2.5 font-mono text-emerald-100 tabular-nums">
+                            <td className="py-2 px-2.5 font-mono text-[#26352A] tabular-nums">
                               {formatNullableMetric(item.pm10, 'µg/m³')}
                             </td>
-                            <td className="py-2 px-2.5 font-mono font-bold text-amber-200 tabular-nums">
+                            <td className="py-2 px-2.5 font-mono font-bold text-[#8B6545] tabular-nums">
                               {formatNullableMetric(item.temperature, '°C')}
                             </td>
-                            <td className="py-2 px-2.5 font-mono text-sky-200 tabular-nums">
+                            <td className="py-2 px-2.5 font-mono text-[#54AFA0] font-semibold tabular-nums">
                               {formatNullableMetric(item.humidity, '%', 0)}
                             </td>
-                            <td className="py-2 px-2.5 font-mono text-emerald-100 tabular-nums">
+                            <td className="py-2 px-2.5 font-mono text-[#26352A] tabular-nums">
                               {formatNullableMetric(item.windSpeed, 'km/s')}
                             </td>
                           </tr>

@@ -479,26 +479,26 @@ export const ReportProblemPage: React.FC = () => {
 
   if (isSuccess) {
     return (
-      <div className="min-h-[75vh] px-3 sm:px-4 py-10 flex items-center justify-center text-white">
+      <div className="min-h-[75vh] px-3 sm:px-4 py-10 flex items-center justify-center text-[#26352A]">
         <motion.div
           initial={{ opacity: 0, scale: 0.95 }}
           animate={{ opacity: 1, scale: 1 }}
           className="max-w-lg w-full eco-glass-panel rounded-3xl p-6 text-center space-y-5"
         >
-          <div className="w-16 h-16 rounded-2xl bg-emerald-500/15 border border-emerald-500/30 text-[#00F5A0] flex items-center justify-center mx-auto">
+          <div className="w-16 h-16 rounded-2xl bg-[#EAF3EC] border border-[#3F7950]/30 text-[#3F7950] flex items-center justify-center mx-auto">
             <CheckCircle2 className="w-9 h-9" />
           </div>
           <div className="space-y-2">
-            <h2 className="text-2xl font-black text-white tracking-tight">
+            <h2 className="text-2xl font-black text-[#26352A] tracking-tight">
               {isOfflineQueued ? 'Oflayn Saqlandi!' : 'Hisobot Qabul Qilindi!'}
             </h2>
-            <p className="text-xs text-emerald-100/80 leading-relaxed">
+            <p className="text-xs text-[#73776C] leading-relaxed">
               {isOfflineQueued
                 ? "Hisobotingiz qurilma xotirasiga saqlandi. Internetga ulanishingiz bilan avtomatik tarzda maktabingiz adminiga yetkaziladi."
                 : `Hisobotingiz AI tekshiruvidan muvaffaqiyatli o'tdi va maktabingiz adminiga yuborildi. Maktab admini tasdiqlasa yoki Eko-Elchi bilan muammoni hal qilsa +${expectedCoins}–100 EcoCoin beriladi.`}
             </p>
             {isHazardousSelection && (
-              <div className="p-3 rounded-xl bg-rose-500/15 border border-rose-500/35 text-rose-300 text-xs font-bold">
+              <div className="p-3 rounded-xl bg-rose-50 border border-rose-200 text-rose-700 text-xs font-bold">
                 Xavfli holat belgilangan: ushbu muammo o'quvchilarga biriktirilmaydi va mutasaddi idoraga yo'naltiriladi. O'zingiz yaqinlashmang!
               </div>
             )}
@@ -515,7 +515,7 @@ export const ReportProblemPage: React.FC = () => {
                 resetForm();
                 setViewMode('my_reports');
               }}
-              className="flex-1 min-h-[44px] py-3 eco-glass-subtle text-white font-bold rounded-xl transition-all text-xs cursor-pointer"
+              className="flex-1 min-h-[44px] py-3 eco-glass-subtle text-[#26352A] font-bold rounded-xl transition-all text-xs cursor-pointer"
             >
               Hisobotlarim
             </button>
@@ -533,7 +533,7 @@ export const ReportProblemPage: React.FC = () => {
   ];
 
   return (
-    <div className="pb-24 text-white">
+    <div className="pb-24 text-[#26352A]">
       <div className="max-w-4xl mx-auto px-3 sm:px-4 py-3 sm:py-4 space-y-3">
         {/* Compact 3D Eco Hero Banner */}
         <Eco3DSurface variant="vivid" className="p-3 sm:p-4">
@@ -548,10 +548,10 @@ export const ReportProblemPage: React.FC = () => {
               </div>
               <div className="min-w-0 space-y-0.5">
                 <EcoMetaLine items={['Ekologik nazorat', 'Gemini AI Tahlil', `+${expectedCoins} ECO`]} />
-                <h1 className="text-lg sm:text-xl font-black tracking-tight leading-tight text-white">
+                <h1 className="text-lg sm:text-xl font-black tracking-tight leading-tight text-[#26352A]">
                   Muammo haqida xabar berish
                 </h1>
-                <p className="text-[11px] text-emerald-100/75 line-clamp-1">
+                <p className="text-[11px] text-[#73776C] line-clamp-1">
                   Foto/video yuklang — maktab admini va Eko-Elchi hal qiladi
                 </p>
               </div>
@@ -563,7 +563,7 @@ export const ReportProblemPage: React.FC = () => {
                 className={`min-h-[36px] px-3 py-1.5 rounded-lg text-xs font-bold cursor-pointer transition-all ${
                   viewMode === 'create'
                     ? 'eco-btn-neon'
-                    : 'text-emerald-100/80 hover:text-white'
+                    : 'text-[#73776C] hover:text-[#26352A]'
                 }`}
               >
                 Yangi hisobot
@@ -573,7 +573,7 @@ export const ReportProblemPage: React.FC = () => {
                 className={`min-h-[36px] px-3 py-1.5 rounded-lg text-xs font-bold cursor-pointer transition-all tabular-nums ${
                   viewMode === 'my_reports'
                     ? 'eco-btn-neon'
-                    : 'text-emerald-100/80 hover:text-white'
+                    : 'text-[#73776C] hover:text-[#26352A]'
                 }`}
               >
                 Hisobotlarim ({myReports.length})
@@ -585,7 +585,7 @@ export const ReportProblemPage: React.FC = () => {
       {viewMode === 'my_reports' ? (
         <div className="space-y-2.5">
           {myReports.length === 0 ? (
-            <Eco3DSurface variant="card" className="p-6 text-center text-emerald-100/70 text-xs font-bold">
+            <Eco3DSurface variant="card" className="p-6 text-center text-[#73776C] text-xs font-bold">
               Siz hali ekologik muammo xabari yubormagansiz
             </Eco3DSurface>
           ) : (
@@ -605,7 +605,7 @@ export const ReportProblemPage: React.FC = () => {
                 >
                   <div className="flex flex-col sm:flex-row gap-3.5">
                     <div className={`grid gap-2 shrink-0 ${hasAfterEvidence ? 'grid-cols-2 w-full sm:w-64' : 'grid-cols-1 w-full sm:w-40'}`}>
-                      <div className="relative h-28 rounded-xl overflow-hidden bg-[#041B12] border border-emerald-500/25">
+                      <div className="relative h-28 rounded-xl overflow-hidden bg-[#E8DCC5] border border-[#3F7950]/20">
                         <span className="absolute top-1.5 left-1.5 z-10 px-2 py-0.5 rounded-md bg-black/75 text-white text-[9px] font-black uppercase">
                           AVVAL
                         </span>
@@ -616,8 +616,8 @@ export const ReportProblemPage: React.FC = () => {
                         )}
                       </div>
                       {hasAfterEvidence && (
-                        <div className="relative h-28 rounded-xl overflow-hidden bg-[#041B12] border border-emerald-500/40">
-                          <span className="absolute top-1.5 left-1.5 z-10 px-2 py-0.5 rounded-md bg-emerald-600 text-white text-[9px] font-black uppercase">
+                        <div className="relative h-28 rounded-xl overflow-hidden bg-[#E8DCC5] border border-[#3F7950]/35">
+                          <span className="absolute top-1.5 left-1.5 z-10 px-2 py-0.5 rounded-md bg-[#3F7950] text-[#F5F1E7] text-[9px] font-black uppercase">
                             KEYIN
                           </span>
                           {afterVid && !afterImg ? (
@@ -631,42 +631,42 @@ export const ReportProblemPage: React.FC = () => {
 
                     <div className="flex-1 space-y-2 min-w-0">
                       <div className="flex flex-wrap items-center justify-between gap-2">
-                        <h3 className="text-sm sm:text-base font-black text-white">{rep.title}</h3>
+                        <h3 className="text-sm sm:text-base font-black text-[#26352A]">{rep.title}</h3>
                         <span className={`inline-flex items-center gap-1.5 px-2.5 py-1 rounded-lg text-[10px] font-black ${statusMeta.badgeClass}`}>
                           <span>{statusMeta.label}</span>
                         </span>
                       </div>
-                      <p className="text-xs text-emerald-100/80">{rep.description}</p>
-                      <div className="text-[11px] text-emerald-100/70 font-semibold tabular-nums">
+                      <p className="text-xs text-[#73776C]">{rep.description}</p>
+                      <div className="text-[11px] text-[#73776C] font-semibold tabular-nums">
                         {getProblemCategoryLabel(rep.category)} · {rep.region}, {rep.district} · +{rep.studentRewardedCoins || 100} ECO
                         {rep.createdAt ? ` · ${new Date(rep.createdAt).toLocaleDateString('uz-UZ')}` : ''}
                       </div>
                       {rep.assignedAmbassadorName && (
-                        <div className="text-[11px] font-semibold text-[#00F5A0]">
+                        <div className="text-[11px] font-semibold text-[#3F7950]">
                           Biriktirilgan Eko-Elchi: {rep.assignedAmbassadorName}
                         </div>
                       )}
                       {rep.resolutionDescription && (
-                        <div className="p-2.5 rounded-xl bg-emerald-500/15 border border-emerald-500/25 text-xs text-emerald-200">
+                        <div className="p-2.5 rounded-xl bg-[#EAF3EC] border border-[#3F7950]/25 text-xs text-[#26352A]">
                           <b>Hal qilinishi:</b> {rep.resolutionDescription}
                         </div>
                       )}
                       {rep.finalReviewNote && (
-                        <div className="p-2.5 rounded-xl eco-glass-subtle text-xs text-emerald-100/85">
+                        <div className="p-2.5 rounded-xl eco-glass-subtle text-xs text-[#26352A]">
                           <b>Maktab administratori izohi:</b> {rep.finalReviewNote}
                         </div>
                       )}
                       {rep.isHazardous && (
-                        <div className="p-2 rounded-xl bg-rose-500/15 border border-rose-500/25 text-rose-300 text-[11px] font-bold flex items-center gap-2">
+                        <div className="p-2 rounded-xl bg-rose-50 border border-rose-200 text-rose-700 text-[11px] font-bold flex items-center gap-2">
                           <ShieldAlert className="w-4 h-4 shrink-0" />
                           <span>Xavfli holat: Mutasaddilar nazoratiga o'tkazilgan</span>
                         </div>
                       )}
                       {rep.statusHistory && rep.statusHistory.length > 0 && (
-                        <div className="pt-2 border-t border-emerald-500/20 flex flex-wrap gap-2">
+                        <div className="pt-2 border-t border-[#3F7950]/15 flex flex-wrap gap-2">
                           {rep.statusHistory.map((ev, i) => (
-                            <div key={i} className="text-[10px] text-emerald-100/70 flex items-center gap-1">
-                              <Clock className="w-3 h-3 text-[#00F5A0]" />
+                            <div key={i} className="text-[10px] text-[#73776C] flex items-center gap-1">
+                              <Clock className="w-3 h-3 text-[#3F7950]" />
                               <span>
                                 <b>{getReportStatusBadge(ev.status).label}</b> ({ev.actorName})
                               </span>
@@ -696,19 +696,19 @@ export const ReportProblemPage: React.FC = () => {
                   className={`flex items-center gap-2 px-3 sm:px-4 min-h-[40px] rounded-xl transition-all cursor-pointer ${
                     step === s.id
                       ? 'eco-btn-neon'
-                      : 'text-emerald-100/70 hover:text-white'
+                      : 'text-[#73776C] hover:text-[#26352A]'
                   }`}
                 >
                   <div
                     className={`w-5 h-5 rounded-full flex items-center justify-center text-[10px] font-black border tabular-nums ${
-                      step === s.id ? 'border-[#03150D]' : 'border-emerald-400/50'
+                      step === s.id ? 'border-[#F5F1E7]' : 'border-[#3F7950]/45'
                     }`}
                   >
                     {i + 1}
                   </div>
                   <span className="hidden sm:block text-xs font-bold">{s.label}</span>
                 </button>
-                {i < steps.length - 1 && <div className="mx-1.5 w-4 h-px bg-emerald-500/25 hidden sm:block" />}
+                {i < steps.length - 1 && <div className="mx-1.5 w-4 h-px bg-[#3F7950]/20 hidden sm:block" />}
               </div>
             ))}
           </div>
@@ -724,16 +724,16 @@ export const ReportProblemPage: React.FC = () => {
               {step === 'media' && (
                 <div className="space-y-3">
                   <div className="space-y-0.5">
-                    <h2 className="text-base sm:text-lg font-black text-white tracking-tight">
+                    <h2 className="text-base sm:text-lg font-black text-[#26352A] tracking-tight">
                       Muammo foto yoki videosini yuklang
                     </h2>
-                    <p className="text-xs text-emerald-100/70">
+                    <p className="text-xs text-[#73776C]">
                       Haqiqiy holatni ko'rsatuvchi rasm yoki qisqa video (15 MB gacha) yuklang.
                     </p>
                   </div>
 
                   <div className="grid grid-cols-1 md:grid-cols-2 gap-3">
-                    <div className="relative border-2 border-dashed border-emerald-500/35 rounded-2xl aspect-video flex flex-col items-center justify-center gap-2.5 eco-glass-subtle hover:border-[#00F5A0] transition-all cursor-pointer overflow-hidden">
+                    <div className="relative border-2 border-dashed border-[#3F7950]/35 rounded-2xl aspect-video flex flex-col items-center justify-center gap-2.5 eco-glass-subtle hover:border-[#3F7950] transition-all cursor-pointer overflow-hidden">
                       <input
                         type="file"
                         accept="image/*,video/*"
@@ -746,22 +746,22 @@ export const ReportProblemPage: React.FC = () => {
                         <img src={resolveMediaUrl(imageUrl)} referrerPolicy="no-referrer" className="w-full h-full object-cover" alt="Muammo" />
                       ) : (
                         <>
-                          <div className="w-12 h-12 rounded-2xl bg-emerald-500/15 border border-emerald-500/30 text-[#00F5A0] flex items-center justify-center gap-1">
+                          <div className="w-12 h-12 rounded-2xl bg-[#EAF3EC] border border-[#3F7950]/25 text-[#3F7950] flex items-center justify-center gap-1">
                             <Camera className="w-5 h-5" />
                             <FileVideo className="w-4 h-4" />
                           </div>
                           <div className="text-center px-4">
-                            <div className="font-black text-xs text-white">
+                            <div className="font-black text-xs text-[#26352A]">
                               Foto / Video Tanlash
                             </div>
-                            <div className="text-[10px] text-emerald-100/65 font-semibold mt-0.5">JPG, PNG, MP4, WEBM</div>
+                            <div className="text-[10px] text-[#73776C] font-semibold mt-0.5">JPG, PNG, MP4, WEBM</div>
                           </div>
                         </>
                       )}
                     </div>
 
                     <div className="space-y-4">
-                      <h3 className="text-[10px] font-black text-emerald-100/70 uppercase tracking-widest">Yoki namunalardan tanlang</h3>
+                      <h3 className="text-[10px] font-black text-[#73776C] uppercase tracking-widest">Yoki namunalardan tanlang</h3>
                       <div className="grid grid-cols-2 gap-3">
                         {samplePhotos.map(p => (
                           <button
@@ -775,7 +775,7 @@ export const ReportProblemPage: React.FC = () => {
                               setCategory(p.category);
                             }}
                             className={`group relative rounded-2xl overflow-hidden border-2 transition-all cursor-pointer ${
-                              imageUrl === p.url ? 'border-[#00F5A0]' : 'border-emerald-500/20'
+                              imageUrl === p.url ? 'border-[#3F7950]' : 'border-[#3F7950]/20'
                             }`}
                           >
                             <img src={p.url} referrerPolicy="no-referrer" className="w-full h-24 object-cover" alt={p.label} />
@@ -785,9 +785,9 @@ export const ReportProblemPage: React.FC = () => {
                           </button>
                         ))}
                       </div>
-                      <div className="p-3.5 bg-amber-500/15 border border-amber-500/30 rounded-2xl flex items-start gap-2.5">
-                        <Info className="w-4 h-4 text-amber-400 shrink-0 mt-0.5" />
-                        <p className="text-[11px] text-amber-200 leading-relaxed">
+                      <div className="p-3.5 bg-[#FAF3E3] border border-[#D6A83E]/35 rounded-2xl flex items-start gap-2.5">
+                        <Info className="w-4 h-4 text-[#8B6545] shrink-0 mt-0.5" />
+                        <p className="text-[11px] text-[#8B6545] leading-relaxed">
                           AI Himoya: Yuklangan surat haqiqiy ekologik muammo ekanligi Gemini AI orqali tekshiriladi va to‘g‘ridan-to‘g‘ri maktabingiz adminiga yuboriladi.
                         </p>
                       </div>
@@ -795,13 +795,13 @@ export const ReportProblemPage: React.FC = () => {
                   </div>
 
                   {isAnalyzing && (
-                    <div className="p-3 rounded-xl bg-emerald-500/15 border border-emerald-500/35 text-[#00F5A0] text-xs font-bold">
+                    <div className="p-3 rounded-xl bg-[#EAF3EC] border border-[#3F7950]/30 text-[#3F7950] text-xs font-bold">
                       Gemini AI rasmni ekologik muammo va haqiqiylik bo'yicha tekshirmoqda...
                     </div>
                   )}
 
                   {errorMessage && (
-                    <div className="p-3 rounded-xl bg-rose-500/15 border border-rose-500/35 text-rose-300 text-xs font-bold">
+                    <div className="p-3 rounded-xl bg-rose-50 border border-rose-200 text-rose-700 text-xs font-bold">
                       {errorMessage}
                     </div>
                   )}
@@ -821,8 +821,8 @@ export const ReportProblemPage: React.FC = () => {
               {step === 'details' && (
                 <div className="space-y-4">
                   <div>
-                    <h2 className="text-lg font-black tracking-tight text-white">Muammo Toifasi va Tafsilotlari</h2>
-                    <p className="text-xs text-emerald-100/70">Toifani tanlang va vaziyatni aniq tasvirlang.</p>
+                    <h2 className="text-lg font-black tracking-tight text-[#26352A]">Muammo Toifasi va Tafsilotlari</h2>
+                    <p className="text-xs text-[#73776C]">Toifani tanlang va vaziyatni aniq tasvirlang.</p>
                   </div>
 
                   <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-2.5">
@@ -837,24 +837,24 @@ export const ReportProblemPage: React.FC = () => {
                         className={`p-3 rounded-xl border text-left transition-all cursor-pointer min-h-[44px] ${
                           category === opt.id
                             ? opt.hazardous
-                              ? 'border-rose-500 bg-rose-500/15'
-                              : 'border-[#00F5A0] bg-emerald-500/15'
-                            : 'eco-glass-subtle hover:border-emerald-400/45'
+                              ? 'border-rose-500 bg-rose-50'
+                              : 'border-[#3F7950] bg-[#EAF3EC]'
+                            : 'eco-glass-subtle hover:border-[#3F7950]/45'
                         }`}
                       >
-                        <div className={`text-xs font-black ${opt.hazardous ? 'text-rose-400' : 'text-[#00F5A0]'}`}>
+                        <div className={`text-xs font-black ${opt.hazardous ? 'text-rose-700' : 'text-[#3F7950]'}`}>
                           {opt.label}
                         </div>
-                        <div className="text-[11px] text-emerald-100/70 mt-0.5">{opt.desc}</div>
+                        <div className="text-[11px] text-[#73776C] mt-0.5">{opt.desc}</div>
                       </button>
                     ))}
                   </div>
 
                   {isHazardousSelection && (
-                    <div className="p-3.5 rounded-xl bg-rose-500/15 border border-rose-500/35 text-rose-200 flex items-start gap-2.5">
-                      <AlertTriangle className="w-5 h-5 shrink-0 mt-0.5 text-rose-400" />
+                    <div className="p-3.5 rounded-xl bg-rose-50 border border-rose-200 text-rose-700 flex items-start gap-2.5">
+                      <AlertTriangle className="w-5 h-5 shrink-0 mt-0.5 text-rose-600" />
                       <div className="text-xs space-y-0.5">
-                        <div className="font-black uppercase text-rose-300">Xavfsizlik Ogohlantirishi!</div>
+                        <div className="font-black uppercase text-rose-700">Xavfsizlik Ogohlantirishi!</div>
                         <p>
                           Elektr toki, kimyoviy moddalar va xavfli chiqindilarni o‘quvchilar yoki Eko-Elchilar bartaraf etishi qat'iyan man etiladi. Ushbu xabar avtomatik ravishda maktab ma'muriyati va vakolatli idoralarga yo‘naltiriladi.
                         </p>
@@ -864,7 +864,7 @@ export const ReportProblemPage: React.FC = () => {
 
                   <div className="space-y-3">
                     <div>
-                      <label className="text-[11px] font-bold text-emerald-100/75">Muammo Sarlavhasi</label>
+                      <label className="text-[11px] font-bold text-[#73776C]">Muammo Sarlavhasi</label>
                       <input
                         type="text"
                         value={title}
@@ -874,7 +874,7 @@ export const ReportProblemPage: React.FC = () => {
                       />
                     </div>
                     <div>
-                      <label className="text-[11px] font-bold text-emerald-100/75">Batafsil Tavsif</label>
+                      <label className="text-[11px] font-bold text-[#73776C]">Batafsil Tavsif</label>
                       <textarea
                         rows={3}
                         value={description}
@@ -884,9 +884,9 @@ export const ReportProblemPage: React.FC = () => {
                       />
                     </div>
                     {!videoUrl && (
-                      <div className="p-4 eco-glass-subtle rounded-2xl space-y-2.5 text-white">
+                      <div className="p-4 eco-glass-subtle rounded-2xl space-y-2.5 text-[#26352A]">
                         <div className="flex items-center justify-between gap-2">
-                          <div className="flex items-center gap-2 text-[#00F5A0] font-black text-xs">
+                          <div className="flex items-center gap-2 text-[#3F7950] font-black text-xs">
                             <Sparkles className="w-4 h-4" /> EcoHero AI Tahlili
                           </div>
                           <button
@@ -899,9 +899,9 @@ export const ReportProblemPage: React.FC = () => {
                           </button>
                         </div>
                         {aiResult && (
-                          <div className="text-xs text-emerald-100/80 space-y-1">
+                          <div className="text-xs text-[#26352A] space-y-1">
                             <div>Toifa: <b>{aiResult.categoryNameUz}</b> · Xavf: <b className="tabular-nums">{aiResult.severityScore}/10</b></div>
-                            <div className="italic text-emerald-100/65">"{aiResult.recommendedAction}"</div>
+                            <div className="italic text-[#73776C]">"{aiResult.recommendedAction}"</div>
                           </div>
                         )}
                       </div>
@@ -909,7 +909,7 @@ export const ReportProblemPage: React.FC = () => {
                   </div>
 
                   <div className="flex justify-between pt-2">
-                    <button onClick={() => setStep('media')} className="min-h-[44px] px-4 py-2 eco-glass-subtle rounded-xl text-emerald-100/85 hover:text-white font-bold text-xs flex items-center gap-1 cursor-pointer">
+                    <button onClick={() => setStep('media')} className="min-h-[44px] px-4 py-2 eco-glass-subtle rounded-xl text-[#73776C] hover:text-[#26352A] font-bold text-xs flex items-center gap-1 cursor-pointer">
                       <ChevronLeft className="w-4 h-4" /> Orqaga
                     </button>
                     <button
@@ -926,13 +926,13 @@ export const ReportProblemPage: React.FC = () => {
               {step === 'location' && (
                 <div className="space-y-4">
                   <div>
-                    <h2 className="text-lg font-black tracking-tight text-white">Joylashuvni Aniqlang</h2>
-                    <p className="text-xs text-emerald-100/70">Hudud va aniq manzilni belgilang.</p>
+                    <h2 className="text-lg font-black tracking-tight text-[#26352A]">Joylashuvni Aniqlang</h2>
+                    <p className="text-xs text-[#73776C]">Hudud va aniq manzilni belgilang.</p>
                   </div>
 
                   <div className="grid grid-cols-1 md:grid-cols-2 gap-3.5">
                     <div>
-                      <label className="text-[11px] font-bold text-emerald-100/75">Viloyat</label>
+                      <label className="text-[11px] font-bold text-[#73776C]">Viloyat</label>
                       <select
                         value={region}
                         onChange={e => {
@@ -944,26 +944,26 @@ export const ReportProblemPage: React.FC = () => {
                         className="mt-1 w-full min-h-[44px] px-3.5 py-2.5 eco-glass-input rounded-xl text-xs font-bold outline-none"
                       >
                         {UZBEKISTAN_REGIONS.map(r => (
-                          <option key={r} value={r} className="bg-[#041B12] text-white">{r}</option>
+                          <option key={r} value={r} className="bg-[#F5F1E7] text-[#26352A]">{r}</option>
                         ))}
                       </select>
                     </div>
                     <div>
-                      <label className="text-[11px] font-bold text-emerald-100/75">Tuman / Shahar</label>
+                      <label className="text-[11px] font-bold text-[#73776C]">Tuman / Shahar</label>
                       <select
                         value={district}
                         onChange={e => setDistrict(e.target.value)}
                         className="mt-1 w-full min-h-[44px] px-3.5 py-2.5 eco-glass-input rounded-xl text-xs font-bold outline-none"
                       >
                         {(UZBEKISTAN_DISTRICTS[region] || [district || 'Markaziy tuman']).map(d => (
-                          <option key={d} value={d} className="bg-[#041B12] text-white">{d}</option>
+                          <option key={d} value={d} className="bg-[#F5F1E7] text-[#26352A]">{d}</option>
                         ))}
                       </select>
                     </div>
                   </div>
 
                   <div>
-                    <label className="text-[11px] font-bold text-emerald-100/75">Manzil / Koordinata</label>
+                    <label className="text-[11px] font-bold text-[#73776C]">Manzil / Koordinata</label>
                     <div className="mt-1 flex gap-2">
                       <input
                         type="text"
@@ -985,7 +985,7 @@ export const ReportProblemPage: React.FC = () => {
                   </div>
 
                   <div className="flex justify-between pt-2">
-                    <button onClick={() => setStep('details')} className="min-h-[44px] px-4 py-2 eco-glass-subtle rounded-xl text-emerald-100/85 hover:text-white font-bold text-xs flex items-center gap-1 cursor-pointer">
+                    <button onClick={() => setStep('details')} className="min-h-[44px] px-4 py-2 eco-glass-subtle rounded-xl text-[#73776C] hover:text-[#26352A] font-bold text-xs flex items-center gap-1 cursor-pointer">
                       <ChevronLeft className="w-4 h-4" /> Orqaga
                     </button>
                     <button
@@ -1002,12 +1002,12 @@ export const ReportProblemPage: React.FC = () => {
               {step === 'preview' && (
                 <div className="space-y-4">
                   <div className="space-y-1">
-                    <h2 className="text-lg font-black tracking-tight text-white">Hisobotni Tasdiqlang</h2>
-                    <p className="text-xs text-emerald-100/70">Yuborilgandan so‘ng AI tekshiruvidan o‘tib, maktabingiz adminiga tushadi.</p>
+                    <h2 className="text-lg font-black tracking-tight text-[#26352A]">Hisobotni Tasdiqlang</h2>
+                    <p className="text-xs text-[#73776C]">Yuborilgandan so‘ng AI tekshiruvidan o‘tib, maktabingiz adminiga tushadi.</p>
                   </div>
 
                   <div className="grid grid-cols-1 md:grid-cols-12 gap-4">
-                    <div className="md:col-span-5 rounded-2xl overflow-hidden border border-emerald-500/25 aspect-square bg-[#041B12]">
+                    <div className="md:col-span-5 rounded-2xl overflow-hidden border border-[#3F7950]/20 aspect-square bg-[#E8DCC5]">
                       {videoUrl ? (
                         <video src={resolveMediaUrl(videoUrl)} controls className="w-full h-full object-cover" />
                       ) : (
@@ -1016,50 +1016,50 @@ export const ReportProblemPage: React.FC = () => {
                     </div>
                     <div className="md:col-span-7 space-y-3">
                       <div>
-                        <h3 className="text-base font-black text-white">{title}</h3>
-                        <p className="text-xs font-bold text-[#00F5A0]">
+                        <h3 className="text-base font-black text-[#26352A]">{title}</h3>
+                        <p className="text-xs font-bold text-[#3F7950]">
                           {getProblemCategoryLabel(category)} · {severity} xavf darajasi
                         </p>
                       </div>
-                      <p className="text-xs text-emerald-100/80">{description}</p>
+                      <p className="text-xs text-[#73776C]">{description}</p>
                       <div className="grid grid-cols-1 sm:grid-cols-2 gap-2.5 text-xs">
                         <div className="p-3 eco-glass-subtle rounded-xl">
-                          <div className="text-[10px] font-bold text-emerald-100/65 uppercase">Xabar beruvchi</div>
-                          <div className="font-bold text-white">{user.fullName}</div>
-                          <div className="text-[11px] text-emerald-100/70">
+                          <div className="text-[10px] font-bold text-[#73776C] uppercase">Xabar beruvchi</div>
+                          <div className="font-bold text-[#26352A]">{user.fullName}</div>
+                          <div className="text-[11px] text-[#73776C]">
                             {user.schoolName || 'Maktab biriktirilmagan'} {user.schoolNumber ? `(#${user.schoolNumber})` : ''}
                           </div>
-                          <div className="text-[10px] text-[#00F5A0] font-semibold mt-0.5 tabular-nums">
+                          <div className="text-[10px] text-[#3F7950] font-semibold mt-0.5 tabular-nums">
                             Sana: {new Date().toLocaleDateString('uz-UZ')}
                           </div>
                         </div>
                         <div className="p-3 eco-glass-subtle rounded-xl">
-                          <div className="text-[10px] font-bold text-emerald-100/65 uppercase">Joylashuv va GPS</div>
-                          <div className="font-bold text-white">{region} · {district}</div>
-                          <div className="text-[11px] text-emerald-100/70 truncate">{address}</div>
-                          <div className="text-[10px] font-mono text-emerald-100/65 mt-0.5 tabular-nums">
+                          <div className="text-[10px] font-bold text-[#73776C] uppercase">Joylashuv va GPS</div>
+                          <div className="font-bold text-[#26352A]">{region} · {district}</div>
+                          <div className="text-[11px] text-[#73776C] truncate">{address}</div>
+                          <div className="text-[10px] font-mono text-[#73776C] mt-0.5 tabular-nums">
                             GPS: {lat.toFixed(4)}, {lng.toFixed(4)}
                           </div>
                         </div>
                       </div>
-                      <div className="p-3.5 eco-glass-panel rounded-xl flex items-center justify-between text-white">
+                      <div className="p-3.5 eco-glass-panel rounded-xl flex items-center justify-between text-[#26352A]">
                         <div className="flex items-center gap-2 font-bold text-xs">
-                          <Coins className="w-4 h-4 text-amber-400" /> Yakuniy tasdiqlangach mukofot
+                          <Coins className="w-4 h-4 text-[#D6A83E]" /> Yakuniy tasdiqlangach mukofot
                         </div>
-                        <span className="text-sm font-black text-[#00F5A0] tabular-nums">+100 ECO</span>
+                        <span className="text-sm font-black text-[#3F7950] tabular-nums">+100 ECO</span>
                       </div>
                     </div>
                   </div>
 
                   {errorMessage && (
-                    <div className="p-3 rounded-xl bg-rose-500/15 border border-rose-500/35 text-rose-300 flex items-start gap-2 text-xs font-semibold">
+                    <div className="p-3 rounded-xl bg-rose-50 border border-rose-200 text-rose-700 flex items-start gap-2 text-xs font-semibold">
                       <AlertCircle className="w-4 h-4 shrink-0 mt-0.5" />
                       <span>{errorMessage}</span>
                     </div>
                   )}
 
                   <div className="flex justify-between pt-2">
-                    <button onClick={() => setStep('location')} className="min-h-[44px] px-4 py-2 eco-glass-subtle rounded-xl text-emerald-100/85 hover:text-white font-bold text-xs flex items-center gap-1 cursor-pointer">
+                    <button onClick={() => setStep('location')} className="min-h-[44px] px-4 py-2 eco-glass-subtle rounded-xl text-[#73776C] hover:text-[#26352A] font-bold text-xs flex items-center gap-1 cursor-pointer">
                       <ChevronLeft className="w-4 h-4" /> Orqaga
                     </button>
                     <button

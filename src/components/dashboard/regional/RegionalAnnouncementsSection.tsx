@@ -111,13 +111,13 @@ export const RegionalAnnouncementsSection: React.FC<RegionalAnnouncementsSection
             className={`px-4 py-2.5 min-h-[44px] rounded-xl text-xs font-extrabold inline-flex items-center gap-2 transition-all cursor-pointer ${
               subTab === t.id
                 ? 'eco-btn-neon eco-pressable'
-                : 'eco-well text-emerald-100/75 hover:text-white'
+                : 'eco-well text-[#26352A] hover:bg-[#E8DCC5]'
             }`}
           >
             <t.icon className="w-4 h-4 shrink-0" />
             <span>{t.label}</span>
             {t.badge > 0 && (
-              <span className="px-1.5 py-0.5 rounded-md bg-rose-500 text-white text-[10px] font-black tabular-nums">
+              <span className="px-1.5 py-0.5 rounded-md bg-rose-600 text-white text-[10px] font-black tabular-nums">
                 {t.badge}
               </span>
             )}
@@ -143,8 +143,8 @@ export const RegionalAnnouncementsSection: React.FC<RegionalAnnouncementsSection
                 onClick={() => setTargetMode('all_districts')}
                 className={`p-3 rounded-xl border text-left transition-all cursor-pointer min-h-[54px] ${
                   targetMode === 'all_districts'
-                    ? 'bg-emerald-500/20 border-[#00F5A0]/50 text-[#00F5A0]'
-                    : 'eco-well text-emerald-100/75 hover:text-white'
+                    ? 'bg-[#EAF3EC] border-[#3F7950] text-[#3F7950]'
+                    : 'eco-well text-[#26352A] hover:bg-[#E8DCC5]'
                 }`}
               >
                 <div className="flex items-center gap-1.5 text-xs font-black">
@@ -158,8 +158,8 @@ export const RegionalAnnouncementsSection: React.FC<RegionalAnnouncementsSection
                 onClick={() => setTargetMode('selected_districts')}
                 className={`p-3 rounded-xl border text-left transition-all cursor-pointer min-h-[54px] ${
                   targetMode === 'selected_districts'
-                    ? 'bg-emerald-500/20 border-[#00F5A0]/50 text-[#00F5A0]'
-                    : 'eco-well text-emerald-100/75 hover:text-white'
+                    ? 'bg-[#EAF3EC] border-[#3F7950] text-[#3F7950]'
+                    : 'eco-well text-[#26352A] hover:bg-[#E8DCC5]'
                 }`}
               >
                 <div className="flex items-center gap-1.5 text-xs font-black">
@@ -172,7 +172,7 @@ export const RegionalAnnouncementsSection: React.FC<RegionalAnnouncementsSection
 
             {targetMode === 'selected_districts' && (
               <div className="p-3 rounded-2xl eco-well space-y-2">
-                <div className="flex items-center justify-between text-[11px] font-bold text-emerald-100/75">
+                <div className="flex items-center justify-between text-[11px] font-bold text-[#73776C]">
                   <span>Tumanlarni tanlang:</span>
                   <button
                     type="button"
@@ -181,7 +181,7 @@ export const RegionalAnnouncementsSection: React.FC<RegionalAnnouncementsSection
                         selectedDistricts.length === districtNames.length ? [] : districtNames
                       )
                     }
-                    className="min-h-[36px] px-2 text-[#00F5A0] hover:underline cursor-pointer"
+                    className="min-h-[36px] px-2 text-[#3F7950] hover:underline cursor-pointer"
                   >
                     {selectedDistricts.length === districtNames.length ? 'Barchasini bekor' : 'Barchasini tanlash'}
                   </button>
@@ -197,7 +197,7 @@ export const RegionalAnnouncementsSection: React.FC<RegionalAnnouncementsSection
                         className={`px-2.5 py-1.5 min-h-[38px] rounded-lg text-[11px] font-bold border transition-all cursor-pointer ${
                           active
                             ? 'eco-btn-neon'
-                            : 'eco-glass-subtle text-emerald-100/80 hover:text-white'
+                            : 'eco-glass-subtle text-[#26352A] hover:bg-[#E8DCC5]'
                         }`}
                       >
                         {dist}
@@ -210,34 +210,34 @@ export const RegionalAnnouncementsSection: React.FC<RegionalAnnouncementsSection
 
             <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
               <div className="space-y-1">
-                <label className="text-xs font-bold text-emerald-100/85">Kimga yuborilsin</label>
+                <label className="text-xs font-bold text-[#26352A]">Kimga yuborilsin</label>
                 <select
                   value={targetAudience}
                   onChange={e => setTargetAudience(e.target.value as any)}
                   className="w-full px-3.5 py-2.5 min-h-[44px] rounded-xl eco-glass-input text-xs font-semibold outline-none"
                 >
-                  <option value="all" className="bg-[#041B12] text-white">Barcha foydalanuvchilarga</option>
-                  <option value="district_coordinator" className="bg-[#041B12] text-white">Faqat tuman koordinatorlariga</option>
-                  <option value="school_admin" className="bg-[#041B12] text-white">Maktab sardorlariga</option>
-                  <option value="ambassador" className="bg-[#041B12] text-white">Eco Elchilarga</option>
-                  <option value="student" className="bg-[#041B12] text-white">O‘quvchilarga</option>
+                  <option value="all" className="bg-[#F5F1E7] text-[#26352A]">Barcha foydalanuvchilarga</option>
+                  <option value="district_coordinator" className="bg-[#F5F1E7] text-[#26352A]">Faqat tuman koordinatorlariga</option>
+                  <option value="school_admin" className="bg-[#F5F1E7] text-[#26352A]">Maktab sardorlariga</option>
+                  <option value="ambassador" className="bg-[#F5F1E7] text-[#26352A]">Eco Elchilarga</option>
+                  <option value="student" className="bg-[#F5F1E7] text-[#26352A]">O‘quvchilarga</option>
                 </select>
               </div>
               <div className="space-y-1">
-                <label className="text-xs font-bold text-emerald-100/85">Muhimlik darajasi</label>
+                <label className="text-xs font-bold text-[#26352A]">Muhimlik darajasi</label>
                 <select
                   value={priority}
                   onChange={e => setPriority(e.target.value as any)}
                   className="w-full px-3.5 py-2.5 min-h-[44px] rounded-xl eco-glass-input text-xs font-semibold outline-none"
                 >
-                  <option value="normal" className="bg-[#041B12] text-white">Oddiy xabar</option>
-                  <option value="urgent" className="bg-[#041B12] text-white">Shoshilinch / Muhim</option>
+                  <option value="normal" className="bg-[#F5F1E7] text-[#26352A]">Oddiy xabar</option>
+                  <option value="urgent" className="bg-[#F5F1E7] text-[#26352A]">Shoshilinch / Muhim</option>
                 </select>
               </div>
             </div>
 
             <div className="space-y-1">
-              <label className="text-xs font-bold text-emerald-100/85">E&apos;lon sarlavhasi</label>
+              <label className="text-xs font-bold text-[#26352A]">E&apos;lon sarlavhasi</label>
               <input
                 type="text"
                 required
@@ -249,7 +249,7 @@ export const RegionalAnnouncementsSection: React.FC<RegionalAnnouncementsSection
             </div>
 
             <div className="space-y-1">
-              <label className="text-xs font-bold text-emerald-100/85">Xabar matni</label>
+              <label className="text-xs font-bold text-[#26352A]">Xabar matni</label>
               <textarea
                 rows={4}
                 required
@@ -261,21 +261,21 @@ export const RegionalAnnouncementsSection: React.FC<RegionalAnnouncementsSection
             </div>
 
             <div className="space-y-2 pt-1">
-              <label className="flex items-center gap-2.5 text-xs font-bold text-emerald-100/90 cursor-pointer">
+              <label className="flex items-center gap-2.5 text-xs font-bold text-[#26352A] cursor-pointer">
                 <input
                   type="checkbox"
                   checked={pinToHome}
                   onChange={e => setPinToHome(e.target.checked)}
-                  className="w-4 h-4 accent-[#00F5A0] rounded"
+                  className="w-4 h-4 accent-[#3F7950] rounded"
                 />
                 <span>Bosh sahifada muhim e&apos;lon sifatida chiqarish</span>
               </label>
-              <label className="flex items-center gap-2.5 text-xs font-bold text-emerald-100/90 cursor-pointer">
+              <label className="flex items-center gap-2.5 text-xs font-bold text-[#26352A] cursor-pointer">
                 <input
                   type="checkbox"
                   checked={sendTelegram}
                   onChange={e => setSendTelegram(e.target.checked)}
-                  className="w-4 h-4 accent-[#00F5A0] rounded"
+                  className="w-4 h-4 accent-[#3F7950] rounded"
                 />
                 <span>Telegram bot orqali koordinatorlarga tezkor yuborish</span>
               </label>
@@ -299,7 +299,7 @@ export const RegionalAnnouncementsSection: React.FC<RegionalAnnouncementsSection
               title="Yuborilgan Viloyat E'lonlari"
               icon={Megaphone}
               action={
-                <span className="text-xs font-mono tabular-nums text-emerald-100/70">
+                <span className="text-xs font-mono tabular-nums text-[#73776C]">
                   {announcements.length} ta
                 </span>
               }
@@ -312,18 +312,18 @@ export const RegionalAnnouncementsSection: React.FC<RegionalAnnouncementsSection
                   className="p-3.5 rounded-xl eco-well space-y-1.5"
                 >
                   <div className="flex items-start justify-between gap-2">
-                    <div className="font-black text-xs text-white flex items-center gap-1.5">
-                      {ann.priority === 'urgent' && <AlertTriangle className="w-3.5 h-3.5 text-rose-400 shrink-0" />}
+                    <div className="font-black text-xs text-[#26352A] flex items-center gap-1.5">
+                      {ann.priority === 'urgent' && <AlertTriangle className="w-3.5 h-3.5 text-rose-600 shrink-0" />}
                       <span>{ann.title}</span>
                     </div>
                     {ann.pinToHome && (
-                      <span className="inline-flex items-center gap-1 text-[10px] font-bold text-[#00F5A0] shrink-0">
+                      <span className="inline-flex items-center gap-1 text-[10px] font-bold text-[#3F7950] shrink-0">
                         <Pin className="w-3 h-3" /> Bosh sahifa
                       </span>
                     )}
                   </div>
-                  <p className="text-xs text-emerald-100/80 line-clamp-3">{ann.message}</p>
-                  <div className="flex flex-wrap items-center justify-between gap-2 text-[10px] text-emerald-100/60 pt-1">
+                  <p className="text-xs text-[#73776C] line-clamp-3">{ann.message}</p>
+                  <div className="flex flex-wrap items-center justify-between gap-2 text-[10px] text-[#73776C] pt-1">
                     <span>
                       {ann.targetMode === 'all_districts'
                         ? 'Barcha tumanlar'
@@ -336,7 +336,7 @@ export const RegionalAnnouncementsSection: React.FC<RegionalAnnouncementsSection
                 </div>
               ))}
               {announcements.length === 0 && (
-                <div className="py-12 text-center text-xs text-emerald-100/60">
+                <div className="py-12 text-center text-xs text-[#73776C]">
                   Hozircha viloyat e&apos;lonlari yuborilmagan.
                 </div>
               )}
@@ -352,7 +352,7 @@ export const RegionalAnnouncementsSection: React.FC<RegionalAnnouncementsSection
             title="Bildirishnomalar Markazi"
             icon={Bell}
             action={
-              <span className="text-xs text-emerald-100/70 tabular-nums">
+              <span className="text-xs text-[#73776C] tabular-nums">
                 O‘qilmagan: {unreadCount}
               </span>
             }
@@ -364,13 +364,13 @@ export const RegionalAnnouncementsSection: React.FC<RegionalAnnouncementsSection
                 className={`p-3.5 rounded-xl border flex items-start justify-between gap-3 ${
                   n.read
                     ? 'eco-well opacity-75'
-                    : 'bg-emerald-500/10 border-[#00F5A0]/35'
+                    : 'bg-[#EAF3EC] border-[#3F7950]/40'
                 }`}
               >
                 <div className="space-y-0.5 min-w-0">
-                  <div className="text-xs font-black text-white">{n.title}</div>
-                  <div className="text-xs text-emerald-100/80">{n.message}</div>
-                  <div className="text-[10px] text-emerald-100/55 font-mono">
+                  <div className="text-xs font-black text-[#26352A]">{n.title}</div>
+                  <div className="text-xs text-[#73776C]">{n.message}</div>
+                  <div className="text-[10px] text-[#73776C] font-mono">
                     {new Date(n.createdAt).toLocaleString()}
                   </div>
                 </div>
@@ -378,7 +378,7 @@ export const RegionalAnnouncementsSection: React.FC<RegionalAnnouncementsSection
                   <button
                     type="button"
                     onClick={() => onMarkNotificationRead(n.id)}
-                    className="px-3 py-2 min-h-[44px] rounded-xl bg-emerald-500/15 border border-emerald-500/30 text-[#00F5A0] text-[11px] font-bold inline-flex items-center gap-1 shrink-0 cursor-pointer"
+                    className="px-3 py-2 min-h-[44px] rounded-xl bg-[#EAF3EC] border border-[#3F7950]/35 text-[#3F7950] hover:bg-[#3F7950] hover:text-[#F5F1E7] transition-colors text-[11px] font-bold inline-flex items-center gap-1 shrink-0 cursor-pointer"
                   >
                     <CheckCircle2 className="w-3.5 h-3.5" />
                     <span>O‘qildi</span>
@@ -387,7 +387,7 @@ export const RegionalAnnouncementsSection: React.FC<RegionalAnnouncementsSection
               </div>
             ))}
             {notifications.length === 0 && (
-              <div className="py-10 text-center text-xs text-emerald-100/60">Bildirishnomalar yo‘q</div>
+              <div className="py-10 text-center text-xs text-[#73776C]">Bildirishnomalar yo‘q</div>
             )}
           </div>
         </Eco3DSurface>

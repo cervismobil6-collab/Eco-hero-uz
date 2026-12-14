@@ -209,14 +209,14 @@ export const SuperAdminModerationView: React.FC<SuperAdminModerationViewProps> =
 
     return (
       <div className="space-y-4">
-        <Eco3DSurface variant="vivid" className="p-4 sm:p-5 rounded-3xl text-white">
+        <Eco3DSurface variant="vivid" className="p-4 sm:p-5 rounded-3xl text-[#26352A]">
           <EcoSectionHeader
             eyebrow="Super Admin Tasdiqlash Markazi"
             title="Maktab Sardori, Eko-Elchi va Koordinatorlik Arizalari"
             subtitle="Ariza tasdiqlansa nomzod avtomatik ravishda tanlangan maktabga va lavozimga biriktiriladi hamda Telegram xabar oladi."
             icon={<ShieldCheck className="w-5 h-5" />}
             action={
-              <span className="px-3 py-1.5 rounded-xl eco-well text-xs font-black text-amber-300">
+              <span className="px-3 py-1.5 rounded-xl bg-[#FAF3E3] border border-[#D6A83E]/40 text-xs font-black text-[#8B6545]">
                 <AnimatedMetricNumber value={pendingApps.length} suffix=" ta navbatda" />
               </span>
             }
@@ -225,7 +225,7 @@ export const SuperAdminModerationView: React.FC<SuperAdminModerationViewProps> =
 
         <div className="space-y-3">
           {pendingApps.length === 0 ? (
-            <Eco3DSurface variant="panel" className="p-10 text-center rounded-3xl text-xs text-emerald-100/70">
+            <Eco3DSurface variant="panel" className="p-10 text-center rounded-3xl text-xs text-[#73776C]">
               Hozircha ko‘rib chiqilishi kutilayotgan yangi arizalar yo‘q.
             </Eco3DSurface>
           ) : (
@@ -239,7 +239,7 @@ export const SuperAdminModerationView: React.FC<SuperAdminModerationViewProps> =
                 <div className="flex flex-col lg:flex-row lg:items-start justify-between gap-4">
                   <div className="space-y-1.5">
                     <div className="flex flex-wrap items-center gap-2 text-xs">
-                      <span className="text-sm sm:text-base font-black text-white">{app.fullName}</span>
+                      <span className="text-sm sm:text-base font-black text-[#26352A]">{app.fullName}</span>
                     </div>
                     <EcoMetaLine
                       items={[
@@ -248,12 +248,12 @@ export const SuperAdminModerationView: React.FC<SuperAdminModerationViewProps> =
                         `#${app.schoolNumber} ${app.officialSchoolName}`,
                         `${app.region}, ${app.district}`,
                       ]}
-                      className="text-emerald-200/80"
+                      className="text-[#3F7950]"
                     />
-                    <div className="text-xs text-emerald-100/65 font-mono tabular-nums">
+                    <div className="text-xs text-[#73776C] font-mono tabular-nums">
                       Telegram ID: {app.telegramId || '—'} · Aloqa: {app.contactInfo}
                     </div>
-                    <div className="text-xs text-emerald-100/80 pt-0.5 eco-well px-3 py-2 rounded-xl">
+                    <div className="text-xs text-[#26352A] pt-0.5 eco-well px-3 py-2 rounded-xl">
                       Tasdiqlovchi ma’lumot: {app.verificationDetails}
                     </div>
                   </div>
@@ -275,13 +275,13 @@ export const SuperAdminModerationView: React.FC<SuperAdminModerationViewProps> =
                       </button>
                       <button
                         onClick={() => reviewApplication(app.id, 'request_info', appNotes[app.id] || "Qo'shimcha hujjat yuklang")}
-                        className="min-h-[44px] py-2 px-3 rounded-xl eco-pressable bg-amber-500/15 hover:bg-amber-500/25 border border-amber-500/30 text-amber-300 text-xs font-bold flex items-center gap-1 cursor-pointer"
+                        className="min-h-[44px] py-2 px-3 rounded-xl eco-pressable bg-[#FAF3E3] hover:bg-[#D6A83E]/25 border border-[#D6A83E]/45 text-[#8B6545] text-xs font-bold flex items-center gap-1 cursor-pointer"
                       >
                         <MessageSquare className="w-3.5 h-3.5" /> So‘rash
                       </button>
                       <button
                         onClick={() => reviewApplication(app.id, 'reject', appNotes[app.id] || 'Talablarga mos kelmadi')}
-                        className="min-h-[44px] py-2 px-3 rounded-xl eco-pressable bg-rose-500/15 hover:bg-rose-500/25 border border-rose-500/30 text-rose-400 text-xs font-bold flex items-center gap-1 cursor-pointer"
+                        className="min-h-[44px] py-2 px-3 rounded-xl eco-pressable bg-rose-50 hover:bg-rose-100 border border-rose-300 text-rose-700 text-xs font-bold flex items-center gap-1 cursor-pointer"
                       >
                         <XCircle className="w-3.5 h-3.5" /> Rad
                       </button>
@@ -296,17 +296,17 @@ export const SuperAdminModerationView: React.FC<SuperAdminModerationViewProps> =
         {/* Legacy Role Requests */}
         {roleRequests.filter(r => r.status === 'pending').length > 0 && (
           <Eco3DSurface variant="panel" className="p-4 sm:p-5 rounded-3xl space-y-3">
-            <h4 className="text-sm font-black text-white">Tezkor rol so‘rovlari</h4>
-            <div className="divide-y divide-emerald-500/15">
+            <h4 className="text-sm font-black text-[#26352A]">Tezkor rol so‘rovlari</h4>
+            <div className="divide-y divide-[#8B6545]/15">
               {roleRequests
                 .filter(r => r.status === 'pending')
                 .map(req => (
                   <div key={req.id} className="py-3 flex items-center justify-between gap-4 text-xs">
                     <div>
-                      <div className="font-bold text-white">
+                      <div className="font-bold text-[#26352A]">
                         {req.userName} · {req.requestedRoleName || req.requestedRole}
                       </div>
-                      <div className="text-emerald-100/70">{req.userSchool} · {req.reason}</div>
+                      <div className="text-[#73776C]">{req.userSchool} · {req.reason}</div>
                     </div>
                     <div className="flex gap-2 shrink-0">
                       <button
@@ -317,7 +317,7 @@ export const SuperAdminModerationView: React.FC<SuperAdminModerationViewProps> =
                       </button>
                       <button
                         onClick={() => rejectRoleRequest(req.id, 'Rad etildi')}
-                        className="min-h-[44px] px-3 py-1.5 rounded-xl bg-rose-500/15 border border-rose-500/30 text-rose-400 font-bold cursor-pointer"
+                        className="min-h-[44px] px-3 py-1.5 rounded-xl bg-rose-50 border border-rose-300 text-rose-700 font-bold cursor-pointer"
                       >
                         Rad etish
                       </button>
@@ -330,14 +330,14 @@ export const SuperAdminModerationView: React.FC<SuperAdminModerationViewProps> =
 
         {historyApps.length > 0 && (
           <Eco3DSurface variant="panel" className="p-4 sm:p-5 rounded-3xl space-y-3">
-            <h4 className="text-sm font-black text-white">Ko‘rib chiqilgan arizalar tarixi</h4>
-            <div className="divide-y divide-emerald-500/15">
+            <h4 className="text-sm font-black text-[#26352A]">Ko‘rib chiqilgan arizalar tarixi</h4>
+            <div className="divide-y divide-[#8B6545]/15">
               {historyApps.slice(0, 8).map(h => (
                 <div key={h.id} className="py-2.5 flex items-center justify-between text-xs">
-                  <span className="text-emerald-100/80">
-                    <b className="text-white">{h.fullName}</b> · {h.requestedRoleName} · {h.officialSchoolName}
+                  <span className="text-[#73776C]">
+                    <b className="text-[#26352A]">{h.fullName}</b> · {h.requestedRoleName} · {h.officialSchoolName}
                   </span>
-                  <span className={h.status === 'approved' ? 'text-[#00F5A0] font-bold' : 'text-rose-400 font-bold'}>
+                  <span className={h.status === 'approved' ? 'text-[#3F7950] font-bold' : 'text-rose-700 font-bold'}>
                     {h.status}
                   </span>
                 </div>
@@ -354,14 +354,14 @@ export const SuperAdminModerationView: React.FC<SuperAdminModerationViewProps> =
 
     return (
       <div className="space-y-4">
-        <Eco3DSurface variant="vivid" className="p-4 sm:p-5 rounded-3xl text-white">
+        <Eco3DSurface variant="vivid" className="p-4 sm:p-5 rounded-3xl text-[#26352A]">
           <EcoSectionHeader
             eyebrow="Ekologik Dalillar"
             title="Ekologik Foto va Video Moderatsiyasi"
             subtitle="Faqat haqiqiy, takrorlanmagan ekologik dalillar tasdiqlanganda tizim sozlamalariga muvofiq EcoCoin avtomatik beriladi."
             icon={<Camera className="w-5 h-5" />}
             action={
-              <span className="px-3 py-1.5 rounded-xl eco-well text-xs font-black text-[#00F5A0]">
+              <span className="px-3 py-1.5 rounded-xl bg-[#EAF3EC] border border-[#3F7950]/35 text-xs font-black text-[#3F7950]">
                 <AnimatedMetricNumber
                   value={mediaSubmissions.filter(m => m.status === 'PENDING').length}
                   suffix=" ta kutilmoqda"
@@ -379,7 +379,7 @@ export const SuperAdminModerationView: React.FC<SuperAdminModerationViewProps> =
               interactiveTilt
               className="rounded-3xl overflow-hidden flex flex-col"
             >
-              <div className="aspect-video bg-black/40 eco-photo-frame relative">
+              <div className="aspect-video bg-[#E8DCC5] eco-photo-frame relative">
                 {sub.mediaType === 'video' ? (
                   <video src={sub.mediaUrl} controls className="w-full h-full object-cover" />
                 ) : (
@@ -389,33 +389,33 @@ export const SuperAdminModerationView: React.FC<SuperAdminModerationViewProps> =
               <div className="p-4 space-y-3 flex-1 flex flex-col justify-between">
                 <div className="space-y-1.5">
                   <div className="flex items-center justify-between text-xs font-bold">
-                    <span className="text-[#00F5A0] flex items-center gap-1">
+                    <span className="text-[#3F7950] flex items-center gap-1">
                       {sub.mediaType === 'video' && <FileVideo className="w-3.5 h-3.5" />}
                       {CATEGORY_LABELS[sub.activityCategory] || sub.activityCategory}
                     </span>
                     <span
                       className={
                         sub.status === 'APPROVED'
-                          ? 'text-[#00F5A0]'
+                          ? 'text-[#3F7950]'
                           : sub.status === 'REJECTED'
-                          ? 'text-rose-400'
-                          : 'text-amber-400'
+                          ? 'text-rose-700'
+                          : 'text-[#8B6545]'
                       }
                     >
                       {sub.status}
                     </span>
                   </div>
-                  <p className="text-xs font-bold text-white">{sub.description}</p>
-                  <div className="text-[11px] text-emerald-100/65">
+                  <p className="text-xs font-bold text-[#26352A]">{sub.description}</p>
+                  <div className="text-[11px] text-[#73776C]">
                     {sub.userName} · {sub.schoolName} · {new Date(sub.createdAt).toLocaleDateString()}
                   </div>
                   {sub.fileHash && (
-                    <div className="text-[10px] font-mono text-emerald-100/50 truncate">SHA-256: {sub.fileHash.slice(0, 18)}...</div>
+                    <div className="text-[10px] font-mono text-[#73776C] truncate">SHA-256: {sub.fileHash.slice(0, 18)}...</div>
                   )}
                 </div>
 
                 {sub.status !== 'APPROVED' ? (
-                  <div className="space-y-2 pt-3 border-t border-emerald-500/15">
+                  <div className="space-y-2 pt-3 border-t border-[#8B6545]/15">
                     <div className="grid grid-cols-3 gap-2">
                       <input
                         type="number"
@@ -448,22 +448,22 @@ export const SuperAdminModerationView: React.FC<SuperAdminModerationViewProps> =
                       </button>
                       <button
                         onClick={() => moderateEcoMedia(sub.id, 'NEEDS_REVISION', mediaNotes[sub.id] || 'Aniqlashtirish kerak')}
-                        className="min-h-[44px] px-2.5 py-2 rounded-xl bg-amber-500/15 border border-amber-500/30 text-amber-300 text-xs font-bold cursor-pointer"
+                        className="min-h-[44px] px-2.5 py-2 rounded-xl bg-[#FAF3E3] border border-[#D6A83E]/45 text-[#8B6545] text-xs font-bold cursor-pointer"
                       >
                         Tuzatish
                       </button>
                       <button
                         onClick={() => moderateEcoMedia(sub.id, 'REJECTED', mediaNotes[sub.id] || 'Tasdiqlanmadi')}
-                        className="min-h-[44px] px-2.5 py-2 rounded-xl bg-rose-500/15 border border-rose-500/30 text-rose-400 text-xs font-bold cursor-pointer"
+                        className="min-h-[44px] px-2.5 py-2 rounded-xl bg-rose-50 border border-rose-300 text-rose-700 text-xs font-bold cursor-pointer"
                       >
                         Rad
                       </button>
                     </div>
                   </div>
                 ) : (
-                  <div className="pt-2 border-t border-emerald-500/15 flex items-center justify-between text-xs">
-                    <span className="text-emerald-100/70">Berilgan mukofot:</span>
-                    <span className="font-mono tabular-nums font-bold text-[#00F5A0]">+{sub.awardedCoins} ECO</span>
+                  <div className="pt-2 border-t border-[#8B6545]/15 flex items-center justify-between text-xs">
+                    <span className="text-[#73776C]">Berilgan mukofot:</span>
+                    <span className="font-mono tabular-nums font-bold text-[#3F7950]">+{sub.awardedCoins} ECO</span>
                   </div>
                 )}
               </div>
@@ -477,14 +477,14 @@ export const SuperAdminModerationView: React.FC<SuperAdminModerationViewProps> =
   if (section === 'problem_workflow') {
     return (
       <div className="space-y-4">
-        <Eco3DSurface variant="vivid" className="p-4 sm:p-5 rounded-3xl text-white">
+        <Eco3DSurface variant="vivid" className="p-4 sm:p-5 rounded-3xl text-[#26352A]">
           <EcoSectionHeader
             eyebrow="Muammolar Nazorati"
             title="6-Bosqichli Ekologik Muammolar Nazorati va Yakuniy Tasdiqlash"
             subtitle="Yangi hisobotlarni tasdiqlab Maktab Sardoriga yo‘naltiring, xavfli holatlarni esa mutasaddilarga eskalatsiya qiling."
             icon={<AlertTriangle className="w-5 h-5" />}
             action={
-              <span className="px-3 py-1.5 rounded-xl eco-well text-xs font-black text-[#00F5A0]">
+              <span className="px-3 py-1.5 rounded-xl bg-[#EAF3EC] border border-[#3F7950]/35 text-xs font-black text-[#3F7950]">
                 <AnimatedMetricNumber value={reports.length} suffix=" ta hisobot" />
               </span>
             }
@@ -499,7 +499,7 @@ export const SuperAdminModerationView: React.FC<SuperAdminModerationViewProps> =
               interactiveTilt
               className="p-4 sm:p-5 rounded-3xl flex flex-col lg:flex-row gap-4"
             >
-              <div className="w-full lg:w-52 aspect-video rounded-xl overflow-hidden eco-photo-frame bg-black/40 shrink-0">
+              <div className="w-full lg:w-52 aspect-video rounded-xl overflow-hidden eco-photo-frame bg-[#E8DCC5] shrink-0">
                 {rep.videoUrl && !rep.imageUrl ? (
                   <video src={rep.videoUrl} controls className="w-full h-full object-cover" />
                 ) : (
@@ -508,15 +508,15 @@ export const SuperAdminModerationView: React.FC<SuperAdminModerationViewProps> =
               </div>
               <div className="flex-1 space-y-2 min-w-0">
                 <div className="flex flex-wrap items-center justify-between gap-2">
-                  <h4 className="text-sm sm:text-base font-black text-white">{rep.title}</h4>
-                  <span className="text-xs font-bold font-mono text-[#00F5A0]">{rep.status}</span>
+                  <h4 className="text-sm sm:text-base font-black text-[#26352A]">{rep.title}</h4>
+                  <span className="text-xs font-bold font-mono text-[#3F7950]">{rep.status}</span>
                 </div>
-                <p className="text-xs text-emerald-100/80">{rep.description}</p>
-                <div className="text-[11px] text-emerald-100/65">
+                <p className="text-xs text-[#26352A]/85">{rep.description}</p>
+                <div className="text-[11px] text-[#73776C]">
                   {rep.reporterName} · {rep.schoolName} · {rep.region}, {rep.district}
                 </div>
                 {rep.isHazardous && (
-                  <div className="p-2.5 rounded-xl bg-rose-500/15 border border-rose-500/30 text-xs text-rose-300 font-semibold flex items-center gap-2">
+                  <div className="p-2.5 rounded-xl bg-rose-50 border border-rose-300 text-xs text-rose-700 font-semibold flex items-center gap-2">
                     <ShieldAlert className="w-4 h-4 shrink-0" />
                     <span>XAVFLI MUAMMO: O‘quvchilar jalb etilmasin — {rep.escalationTarget || "Maktab ma'muriyati / FVV"}</span>
                   </div>
@@ -540,13 +540,13 @@ export const SuperAdminModerationView: React.FC<SuperAdminModerationViewProps> =
                       </button>
                       <button
                         onClick={() => advanceReportWorkflow(rep.id, 'request_info', { note: reportNotes[rep.id] || 'Aniqlik kiriting' })}
-                        className="min-h-[44px] px-3 py-1.5 rounded-xl bg-amber-500/15 border border-amber-500/30 text-amber-300 text-xs font-bold cursor-pointer"
+                        className="min-h-[44px] px-3 py-1.5 rounded-xl bg-[#FAF3E3] border border-[#D6A83E]/45 text-[#8B6545] text-xs font-bold cursor-pointer"
                       >
                         Ma’lumot so‘rash
                       </button>
                       <button
                         onClick={() => advanceReportWorkflow(rep.id, 'reject', { note: reportNotes[rep.id] || 'Rad etildi' })}
-                        className="min-h-[44px] px-3 py-1.5 rounded-xl bg-rose-500/15 border border-rose-500/30 text-rose-400 text-xs font-bold cursor-pointer"
+                        className="min-h-[44px] px-3 py-1.5 rounded-xl bg-rose-50 border border-rose-300 text-rose-700 text-xs font-bold cursor-pointer"
                       >
                         Rad etish
                       </button>
@@ -613,7 +613,7 @@ export const SuperAdminModerationView: React.FC<SuperAdminModerationViewProps> =
           <form onSubmit={handleSaveRewards} className="grid grid-cols-1 sm:grid-cols-2 gap-3">
             {fields.map(f => (
               <div key={f.key}>
-                <label className="block text-[11px] font-semibold text-emerald-100/80 mb-1">{f.label}</label>
+                <label className="block text-[11px] font-semibold text-[#26352A] mb-1">{f.label}</label>
                 <input
                   type="number"
                   min={0}
@@ -638,25 +638,25 @@ export const SuperAdminModerationView: React.FC<SuperAdminModerationViewProps> =
 
         <div className="lg:col-span-5 space-y-4">
           <Eco3DSurface variant="panel" className="p-4 sm:p-5 rounded-3xl space-y-3">
-            <h3 className="text-base font-black text-white">Qo‘lda EcoCoin Tuzatish (Audit bilan)</h3>
+            <h3 className="text-base font-black text-[#26352A]">Qo‘lda EcoCoin Tuzatish (Audit bilan)</h3>
             <form onSubmit={handleAdjustCoins} className="space-y-3">
               <div>
-                <label className="block text-xs font-semibold text-emerald-100/80 mb-1">Foydalanuvchi</label>
+                <label className="block text-xs font-semibold text-[#26352A] mb-1">Foydalanuvchi</label>
                 <select
                   value={coinTargetUid}
                   onChange={e => setCoinTargetUid(e.target.value)}
                   className="w-full px-3 py-2 min-h-[42px] rounded-xl eco-glass-input text-xs"
                 >
-                  <option value="" className="bg-[#041B12] text-white">Foydalanuvchini tanlang...</option>
+                  <option value="" className="bg-[#F5F1E7] text-[#26352A]">Foydalanuvchini tanlang...</option>
                   {studentsLeaderboard.map(u => (
-                    <option key={u.uid} value={u.uid} className="bg-[#041B12] text-white">
+                    <option key={u.uid} value={u.uid} className="bg-[#F5F1E7] text-[#26352A]">
                       {u.fullName} ({u.schoolName}) — {u.ecoCoins} ECO
                     </option>
                   ))}
                 </select>
               </div>
               <div>
-                <label className="block text-xs font-semibold text-emerald-100/80 mb-1">
+                <label className="block text-xs font-semibold text-[#26352A] mb-1">
                   Miqdor (+ qo‘shish yoki - ayirish)
                 </label>
                 <input
@@ -667,7 +667,7 @@ export const SuperAdminModerationView: React.FC<SuperAdminModerationViewProps> =
                 />
               </div>
               <div>
-                <label className="block text-xs font-semibold text-emerald-100/80 mb-1">Sabab (Audit jurnali uchun)</label>
+                <label className="block text-xs font-semibold text-[#26352A] mb-1">Sabab (Audit jurnali uchun)</label>
                 <input
                   type="text"
                   value={coinReason}
@@ -686,17 +686,17 @@ export const SuperAdminModerationView: React.FC<SuperAdminModerationViewProps> =
           </Eco3DSurface>
 
           <Eco3DSurface variant="panel" className="p-4 sm:p-5 rounded-3xl space-y-3">
-            <h4 className="text-sm font-black text-white flex items-center gap-2">
-              <History className="w-4 h-4 text-[#00F5A0]" /> So‘nggi tanga tuzatishlari
+            <h4 className="text-sm font-black text-[#26352A] flex items-center gap-2">
+              <History className="w-4 h-4 text-[#3F7950]" /> So‘nggi tanga tuzatishlari
             </h4>
-            <div className="divide-y divide-emerald-500/15">
+            <div className="divide-y divide-[#8B6545]/15">
               {auditLogs
                 .filter(l => l.action === 'manual_coin_adjustment' || l.action === 'update_reward_settings')
                 .slice(0, 5)
                 .map(l => (
                   <div key={l.id} className="py-2 text-xs">
-                    <div className="font-bold text-white">{l.action}</div>
-                    <div className="text-[11px] text-emerald-100/65 truncate">{JSON.stringify(l.details)}</div>
+                    <div className="font-bold text-[#26352A]">{l.action}</div>
+                    <div className="text-[11px] text-[#73776C] truncate">{JSON.stringify(l.details)}</div>
                   </div>
                 ))}
             </div>
@@ -729,7 +729,7 @@ export const SuperAdminModerationView: React.FC<SuperAdminModerationViewProps> =
                 className={`min-h-[42px] py-2 px-3 rounded-lg text-xs font-bold transition-colors cursor-pointer ${
                   coordRoleType === 'district_coordinator'
                     ? 'eco-btn-neon'
-                    : 'text-emerald-100/75 hover:text-white'
+                    : 'text-[#73776C] hover:text-[#26352A]'
                 }`}
               >
                 Tuman Koordinatori
@@ -740,7 +740,7 @@ export const SuperAdminModerationView: React.FC<SuperAdminModerationViewProps> =
                 className={`min-h-[42px] py-2 px-3 rounded-lg text-xs font-bold transition-colors cursor-pointer ${
                   coordRoleType === 'regional_coordinator'
                     ? 'eco-btn-neon'
-                    : 'text-emerald-100/75 hover:text-white'
+                    : 'text-[#73776C] hover:text-[#26352A]'
                 }`}
               >
                 Viloyat Koordinatori
@@ -748,8 +748,8 @@ export const SuperAdminModerationView: React.FC<SuperAdminModerationViewProps> =
             </div>
 
             <div>
-              <label className="block text-xs font-semibold text-emerald-100/80 mb-1">
-                F.I.Sh. (To‘liq ism) <span className="text-rose-400">*</span>
+              <label className="block text-xs font-semibold text-[#26352A] mb-1">
+                F.I.Sh. (To‘liq ism) <span className="text-rose-600">*</span>
               </label>
               <input
                 type="text"
@@ -763,8 +763,8 @@ export const SuperAdminModerationView: React.FC<SuperAdminModerationViewProps> =
 
             <div className={coordRoleType === 'district_coordinator' ? 'grid grid-cols-2 gap-3' : ''}>
               <div>
-                <label className="block text-xs font-semibold text-emerald-100/80 mb-1">
-                  Viloyat / Hudud <span className="text-rose-400">*</span>
+                <label className="block text-xs font-semibold text-[#26352A] mb-1">
+                  Viloyat / Hudud <span className="text-rose-600">*</span>
                 </label>
                 <select
                   value={coordRegion}
@@ -776,7 +776,7 @@ export const SuperAdminModerationView: React.FC<SuperAdminModerationViewProps> =
                   className="w-full px-3 py-2 min-h-[42px] rounded-xl eco-glass-input text-xs"
                 >
                   {UZBEKISTAN_REGIONS.map(r => (
-                    <option key={r} value={r} className="bg-[#041B12] text-white">
+                    <option key={r} value={r} className="bg-[#F5F1E7] text-[#26352A]">
                       {r}
                     </option>
                   ))}
@@ -785,8 +785,8 @@ export const SuperAdminModerationView: React.FC<SuperAdminModerationViewProps> =
 
               {coordRoleType === 'district_coordinator' && (
                 <div>
-                  <label className="block text-xs font-semibold text-emerald-100/80 mb-1">
-                    Tuman / Shahar <span className="text-rose-400">*</span>
+                  <label className="block text-xs font-semibold text-[#26352A] mb-1">
+                    Tuman / Shahar <span className="text-rose-600">*</span>
                   </label>
                   <select
                     value={coordDistrict}
@@ -794,7 +794,7 @@ export const SuperAdminModerationView: React.FC<SuperAdminModerationViewProps> =
                     className="w-full px-3 py-2 min-h-[42px] rounded-xl eco-glass-input text-xs"
                   >
                     {availableCoordDistricts.map(d => (
-                      <option key={d} value={d} className="bg-[#041B12] text-white">
+                      <option key={d} value={d} className="bg-[#F5F1E7] text-[#26352A]">
                         {d}
                       </option>
                     ))}
@@ -805,7 +805,7 @@ export const SuperAdminModerationView: React.FC<SuperAdminModerationViewProps> =
 
             <div className="grid grid-cols-2 gap-3">
               <div>
-                <label className="block text-xs font-semibold text-emerald-100/80 mb-1">
+                <label className="block text-xs font-semibold text-[#26352A] mb-1">
                   Telefon raqam
                 </label>
                 <input
@@ -817,7 +817,7 @@ export const SuperAdminModerationView: React.FC<SuperAdminModerationViewProps> =
                 />
               </div>
               <div>
-                <label className="block text-xs font-semibold text-emerald-100/80 mb-1">
+                <label className="block text-xs font-semibold text-[#26352A] mb-1">
                   Telegram @username
                 </label>
                 <input
@@ -831,7 +831,7 @@ export const SuperAdminModerationView: React.FC<SuperAdminModerationViewProps> =
             </div>
 
             <div>
-              <label className="block text-xs font-semibold text-emerald-100/80 mb-1">
+              <label className="block text-xs font-semibold text-[#26352A] mb-1">
                 Email (ixtiyoriy)
               </label>
               <input
@@ -862,8 +862,8 @@ export const SuperAdminModerationView: React.FC<SuperAdminModerationViewProps> =
 
         <Eco3DSurface variant="panel" className="lg:col-span-7 p-4 sm:p-5 rounded-3xl space-y-4">
           <div className="flex items-center justify-between gap-2 flex-wrap">
-            <h3 className="text-base font-black text-white flex items-center gap-2">
-              <MapPin className="w-4 h-4 text-[#00F5A0]" />
+            <h3 className="text-base font-black text-[#26352A] flex items-center gap-2">
+              <MapPin className="w-4 h-4 text-[#3F7950]" />
               <span>Faol Viloyat va Tuman Koordinatorlari</span>
             </h3>
             <EcoMetaLine items={[`${regionalCoordsList.length} viloyat`, `${districtCoordsList.length} tuman`]} />
@@ -871,33 +871,33 @@ export const SuperAdminModerationView: React.FC<SuperAdminModerationViewProps> =
 
           <div className="space-y-4 max-h-[380px] overflow-y-auto pr-1">
             <div>
-              <p className="text-[11px] font-bold uppercase tracking-wider text-amber-300 mb-2">
+              <p className="text-[11px] font-bold uppercase tracking-wider text-[#8B6545] mb-2">
                 Viloyat Koordinatorlari ({regionalCoordsList.length})
               </p>
               {regionalCoordsList.length === 0 ? (
-                <p className="text-xs text-emerald-100/65 py-2">Hozircha viloyat koordinatorlari qo‘shilmagan.</p>
+                <p className="text-xs text-[#73776C] py-2">Hozircha viloyat koordinatorlari qo‘shilmagan.</p>
               ) : (
                 <div className="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
                   {regionalCoordsList.map(c => (
                     <div
                       key={c.uid}
-                      className="p-3 rounded-2xl eco-well border border-amber-400/25 space-y-1 text-xs"
+                      className="p-3 rounded-2xl eco-well border border-[#D6A83E]/35 space-y-1 text-xs"
                     >
                       <div className="flex items-center justify-between gap-2">
-                        <span className="font-bold text-white truncate">{c.fullName}</span>
-                        <span className="text-[10px] font-black text-amber-300 shrink-0">
+                        <span className="font-bold text-[#26352A] truncate">{c.fullName}</span>
+                        <span className="text-[10px] font-black text-[#8B6545] shrink-0">
                           Viloyat
                         </span>
                       </div>
-                      <p className="text-[11px] font-semibold text-amber-300">{c.region}</p>
-                      <div className="flex flex-wrap items-center gap-2 text-[11px] text-emerald-100/70">
+                      <p className="text-[11px] font-semibold text-[#8B6545]">{c.region}</p>
+                      <div className="flex flex-wrap items-center gap-2 text-[11px] text-[#73776C]">
                         {c.phoneNumber && (
                           <span className="flex items-center gap-1">
                             <Phone className="w-3 h-3" /> {c.phoneNumber}
                           </span>
                         )}
                         {c.telegramUsername && (
-                          <span className="font-mono text-[#00F5A0]">{c.telegramUsername}</span>
+                          <span className="font-mono text-[#3F7950]">{c.telegramUsername}</span>
                         )}
                       </div>
                     </div>
@@ -907,35 +907,35 @@ export const SuperAdminModerationView: React.FC<SuperAdminModerationViewProps> =
             </div>
 
             <div>
-              <p className="text-[11px] font-bold uppercase tracking-wider text-[#00F5A0] mb-2">
+              <p className="text-[11px] font-bold uppercase tracking-wider text-[#3F7950] mb-2">
                 Tuman Koordinatorlari ({districtCoordsList.length})
               </p>
               {districtCoordsList.length === 0 ? (
-                <p className="text-xs text-emerald-100/65 py-2">Hozircha tuman koordinatorlari qo‘shilmagan.</p>
+                <p className="text-xs text-[#73776C] py-2">Hozircha tuman koordinatorlari qo‘shilmagan.</p>
               ) : (
                 <div className="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
                   {districtCoordsList.map(c => (
                     <div
                       key={c.uid}
-                      className="p-3 rounded-2xl eco-well border border-emerald-500/25 space-y-1 text-xs"
+                      className="p-3 rounded-2xl eco-well border border-[#3F7950]/25 space-y-1 text-xs"
                     >
                       <div className="flex items-center justify-between gap-2">
-                        <span className="font-bold text-white truncate">{c.fullName}</span>
-                        <span className="text-[10px] font-black text-[#00F5A0] shrink-0">
+                        <span className="font-bold text-[#26352A] truncate">{c.fullName}</span>
+                        <span className="text-[10px] font-black text-[#3F7950] shrink-0">
                           Tuman
                         </span>
                       </div>
-                      <p className="text-[11px] font-semibold text-emerald-300">
+                      <p className="text-[11px] font-semibold text-[#3F7950]">
                         {c.region} · {c.district}
                       </p>
-                      <div className="flex flex-wrap items-center gap-2 text-[11px] text-emerald-100/70">
+                      <div className="flex flex-wrap items-center gap-2 text-[11px] text-[#73776C]">
                         {c.phoneNumber && (
                           <span className="flex items-center gap-1">
                             <Phone className="w-3 h-3" /> {c.phoneNumber}
                           </span>
                         )}
                         {c.telegramUsername && (
-                          <span className="font-mono text-[#00F5A0]">{c.telegramUsername}</span>
+                          <span className="font-mono text-[#3F7950]">{c.telegramUsername}</span>
                         )}
                         <span className="flex items-center gap-1 tabular-nums">
                           <Mail className="w-3 h-3 opacity-70" /> {c.schoolsCount} maktab
@@ -960,15 +960,15 @@ export const SuperAdminModerationView: React.FC<SuperAdminModerationViewProps> =
           />
           <form onSubmit={handleRoleManage} className="space-y-3">
             <div>
-              <label className="block text-xs font-semibold text-emerald-100/80 mb-1">Foydalanuvchi</label>
+              <label className="block text-xs font-semibold text-[#26352A] mb-1">Foydalanuvchi</label>
               <select
                 value={targetUid}
                 onChange={e => setTargetUid(e.target.value)}
                 className="w-full px-3 py-2 min-h-[42px] rounded-xl eco-glass-input text-xs"
               >
-                <option value="" className="bg-[#041B12] text-white">Foydalanuvchini tanlang...</option>
+                <option value="" className="bg-[#F5F1E7] text-[#26352A]">Foydalanuvchini tanlang...</option>
                 {studentsLeaderboard.map(u => (
-                  <option key={u.uid} value={u.uid} className="bg-[#041B12] text-white">
+                  <option key={u.uid} value={u.uid} className="bg-[#F5F1E7] text-[#26352A]">
                     {u.fullName} — [{u.role}] ({u.schoolName})
                   </option>
                 ))}
@@ -976,40 +976,40 @@ export const SuperAdminModerationView: React.FC<SuperAdminModerationViewProps> =
             </div>
             <div className="grid grid-cols-2 gap-3">
               <div>
-                <label className="block text-xs font-semibold text-emerald-100/80 mb-1">Yangi lavozim</label>
+                <label className="block text-xs font-semibold text-[#26352A] mb-1">Yangi lavozim</label>
                 <select
                   value={newRole}
                   onChange={e => setNewRole(e.target.value as UserRole)}
                   className="w-full px-3 py-2 min-h-[42px] rounded-xl eco-glass-input text-xs"
                 >
-                  <option value="student" className="bg-[#041B12] text-white">O‘quvchi (student)</option>
-                  <option value="ambassador" className="bg-[#041B12] text-white">Eko-Elchi (ambassador)</option>
-                  <option value="school_admin" className="bg-[#041B12] text-white">Maktab Sardori (school_admin)</option>
-                  <option value="district_coordinator" className="bg-[#041B12] text-white">Tuman Koordinatori</option>
-                  <option value="regional_coordinator" className="bg-[#041B12] text-white">Viloyat Koordinatori</option>
-                  <option value="moderator" className="bg-[#041B12] text-white">Moderator</option>
-                  <option value="sponsor" className="bg-[#041B12] text-white">Homiy</option>
+                  <option value="student" className="bg-[#F5F1E7] text-[#26352A]">O‘quvchi (student)</option>
+                  <option value="ambassador" className="bg-[#F5F1E7] text-[#26352A]">Eko-Elchi (ambassador)</option>
+                  <option value="school_admin" className="bg-[#F5F1E7] text-[#26352A]">Maktab Sardori (school_admin)</option>
+                  <option value="district_coordinator" className="bg-[#F5F1E7] text-[#26352A]">Tuman Koordinatori</option>
+                  <option value="regional_coordinator" className="bg-[#F5F1E7] text-[#26352A]">Viloyat Koordinatori</option>
+                  <option value="moderator" className="bg-[#F5F1E7] text-[#26352A]">Moderator</option>
+                  <option value="sponsor" className="bg-[#F5F1E7] text-[#26352A]">Homiy</option>
                 </select>
               </div>
               <div>
-                <label className="block text-xs font-semibold text-emerald-100/80 mb-1">Yoki rolini bekor qilish</label>
+                <label className="block text-xs font-semibold text-[#26352A] mb-1">Yoki rolini bekor qilish</label>
                 <select
                   value={revokeRole}
                   onChange={e => setRevokeRole(e.target.value)}
                   className="w-full px-3 py-2 min-h-[42px] rounded-xl eco-glass-input text-xs"
                 >
-                  <option value="" className="bg-[#041B12] text-white">Bekor qilinmaydi</option>
-                  <option value="ambassador" className="bg-[#041B12] text-white">Eko-Elchi bekor qilish</option>
-                  <option value="school_admin" className="bg-[#041B12] text-white">Maktab Sardori bekor qilish</option>
-                  <option value="district_coordinator" className="bg-[#041B12] text-white">Tuman Koordinatori bekor qilish</option>
-                  <option value="regional_coordinator" className="bg-[#041B12] text-white">Viloyat Koordinatori bekor qilish</option>
-                  <option value="moderator" className="bg-[#041B12] text-white">Moderator bekor qilish</option>
+                  <option value="" className="bg-[#F5F1E7] text-[#26352A]">Bekor qilinmaydi</option>
+                  <option value="ambassador" className="bg-[#F5F1E7] text-[#26352A]">Eko-Elchi bekor qilish</option>
+                  <option value="school_admin" className="bg-[#F5F1E7] text-[#26352A]">Maktab Sardori bekor qilish</option>
+                  <option value="district_coordinator" className="bg-[#F5F1E7] text-[#26352A]">Tuman Koordinatori bekor qilish</option>
+                  <option value="regional_coordinator" className="bg-[#F5F1E7] text-[#26352A]">Viloyat Koordinatori bekor qilish</option>
+                  <option value="moderator" className="bg-[#F5F1E7] text-[#26352A]">Moderator bekor qilish</option>
                 </select>
               </div>
             </div>
             <div>
-              <label className="block text-xs font-semibold text-emerald-100/80 mb-1">
-                O‘zgarish / bekor qilish sababi <span className="text-rose-400">*</span>
+              <label className="block text-xs font-semibold text-[#26352A] mb-1">
+                O‘zgarish / bekor qilish sababi <span className="text-rose-600">*</span>
               </label>
               <textarea
                 rows={3}
@@ -1030,10 +1030,10 @@ export const SuperAdminModerationView: React.FC<SuperAdminModerationViewProps> =
         </Eco3DSurface>
 
         <Eco3DSurface variant="panel" className="lg:col-span-7 p-4 sm:p-5 rounded-3xl space-y-4">
-          <h3 className="text-base font-black text-white">Foydalanuvchilar va tasdiqlangan rollar</h3>
+          <h3 className="text-base font-black text-[#26352A]">Foydalanuvchilar va tasdiqlangan rollar</h3>
           <div className="overflow-x-auto">
             <table className="w-full text-left text-xs">
-              <thead className="border-b border-emerald-500/15 text-emerald-200/75">
+              <thead className="border-b border-[#8B6545]/15 text-[#73776C]">
                 <tr>
                   <th className="py-2.5 pr-3">Foydalanuvchi</th>
                   <th className="py-2.5 px-3">Maktab / Hudud</th>
@@ -1041,15 +1041,15 @@ export const SuperAdminModerationView: React.FC<SuperAdminModerationViewProps> =
                   <th className="py-2.5 pl-3 text-right">Balans</th>
                 </tr>
               </thead>
-              <tbody className="divide-y divide-emerald-500/10">
+              <tbody className="divide-y divide-[#8B6545]/10">
                 {studentsLeaderboard.slice(0, 20).map(u => (
                   <tr key={u.uid}>
-                    <td className="py-2.5 pr-3 font-bold text-white">{u.fullName}</td>
-                    <td className="py-2.5 px-3 text-emerald-100/70">
+                    <td className="py-2.5 pr-3 font-bold text-[#26352A]">{u.fullName}</td>
+                    <td className="py-2.5 px-3 text-[#73776C]">
                       {u.schoolName} · {u.region}
                     </td>
-                    <td className="py-2.5 px-3 font-mono text-[#00F5A0] font-semibold">{u.role}</td>
-                    <td className="py-2.5 pl-3 text-right font-mono tabular-nums text-amber-300 font-bold">{(u.ecoCoins || 0).toLocaleString()} ECO</td>
+                    <td className="py-2.5 px-3 font-mono text-[#3F7950] font-semibold">{u.role}</td>
+                    <td className="py-2.5 pl-3 text-right font-mono tabular-nums text-[#8B6545] font-bold">{(u.ecoCoins || 0).toLocaleString()} ECO</td>
                   </tr>
                 ))}
               </tbody>

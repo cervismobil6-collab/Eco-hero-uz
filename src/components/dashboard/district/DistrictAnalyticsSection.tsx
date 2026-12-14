@@ -57,9 +57,9 @@ export const DistrictAnalyticsSection: React.FC<DistrictAnalyticsSectionProps> =
         <button
           type="button"
           onClick={handleExportCsv}
-          className="px-4 py-2.5 min-h-[44px] eco-well hover:border-[#00F5A0]/50 rounded-xl text-xs font-black text-white flex items-center gap-1.5 cursor-pointer self-start sm:self-center"
+          className="px-4 py-2.5 min-h-[44px] eco-well hover:border-[#3F7950]/50 rounded-xl text-xs font-black text-[#26352A] flex items-center gap-1.5 cursor-pointer self-start sm:self-center"
         >
-          <Download className="w-4 h-4 text-[#00F5A0]" />
+          <Download className="w-4 h-4 text-[#3F7950]" />
           <span>CSV Yuklab olish</span>
         </button>
       </Eco3DSurface>
@@ -67,41 +67,41 @@ export const DistrictAnalyticsSection: React.FC<DistrictAnalyticsSectionProps> =
       {/* Compact Totals */}
       <div className="grid grid-cols-2 lg:grid-cols-4 gap-2.5">
         <div className="p-3.5 rounded-2xl eco-well space-y-1">
-          <div className="flex items-center justify-between text-[11px] text-emerald-100/65">
+          <div className="flex items-center justify-between text-[11px] text-[#73776C]">
             <span>Faol o‘quvchilar</span>
-            <Users className="w-3.5 h-3.5 text-sky-300" />
+            <Users className="w-3.5 h-3.5 text-[#2C6B60]" />
           </div>
-          <div className="text-xl font-black font-mono tabular-nums text-white">
+          <div className="text-xl font-black font-mono tabular-nums text-[#26352A]">
             <AnimatedMetricNumber
               value={totals?.students ?? schools.reduce((s, sc) => s + (sc.registeredStudentsCount || sc.studentsCount || 0), 0)}
             />
           </div>
         </div>
         <div className="p-3.5 rounded-2xl eco-well space-y-1">
-          <div className="flex items-center justify-between text-[11px] text-emerald-100/65">
+          <div className="flex items-center justify-between text-[11px] text-[#73776C]">
             <span>Hal etilgan hisobot</span>
-            <CheckCircle2 className="w-3.5 h-3.5 text-[#00F5A0]" />
+            <CheckCircle2 className="w-3.5 h-3.5 text-[#3F7950]" />
           </div>
-          <div className="text-xl font-black font-mono tabular-nums text-[#00F5A0]">
+          <div className="text-xl font-black font-mono tabular-nums text-[#3F7950]">
             <AnimatedMetricNumber value={totals?.reportsResolved ?? 0} />{' '}
-            <span className="text-xs text-emerald-100/60">/ {totals?.reportsTotal ?? 0}</span>
+            <span className="text-xs text-[#73776C]">/ {totals?.reportsTotal ?? 0}</span>
           </div>
         </div>
         <div className="p-3.5 rounded-2xl eco-well space-y-1">
-          <div className="flex items-center justify-between text-[11px] text-emerald-100/65">
+          <div className="flex items-center justify-between text-[11px] text-[#73776C]">
             <span>Ekilgan daraxtlar</span>
-            <Trees className="w-3.5 h-3.5 text-[#00F5A0]" />
+            <Trees className="w-3.5 h-3.5 text-[#3F7950]" />
           </div>
-          <div className="text-xl font-black font-mono tabular-nums text-white">
+          <div className="text-xl font-black font-mono tabular-nums text-[#26352A]">
             <AnimatedMetricNumber value={totals?.treesPlanted ?? schools.reduce((s, sc) => s + (sc.treesPlanted || 0), 0)} />
           </div>
         </div>
         <div className="p-3.5 rounded-2xl eco-well space-y-1">
-          <div className="flex items-center justify-between text-[11px] text-emerald-100/65">
+          <div className="flex items-center justify-between text-[11px] text-[#73776C]">
             <span>Tuman EcoCoin</span>
-            <Coins className="w-3.5 h-3.5 text-amber-300" />
+            <Coins className="w-3.5 h-3.5 text-[#D6A83E]" />
           </div>
-          <div className="text-xl font-black font-mono tabular-nums text-amber-300">
+          <div className="text-xl font-black font-mono tabular-nums text-[#8B6545]">
             <AnimatedMetricNumber value={totals?.totalEcoCoins ?? schools.reduce((s, sc) => s + (sc.totalCoins || 0), 0)} />
           </div>
         </div>
@@ -110,26 +110,26 @@ export const DistrictAnalyticsSection: React.FC<DistrictAnalyticsSectionProps> =
       {/* 6-Month Series + Category Breakdown */}
       <div className="grid grid-cols-1 lg:grid-cols-2 gap-4 text-xs">
         <Eco3DSurface tone="card" className="p-4 space-y-3">
-          <h3 className="text-sm font-black text-white">So‘nggi 6 oylik dinamika</h3>
+          <h3 className="text-sm font-black text-[#26352A]">So‘nggi 6 oylik dinamika</h3>
           {monthlySeries.length === 0 ? (
-            <div className="py-6 text-center text-emerald-100/60">Ma'lumotlar yuklanmoqda...</div>
+            <div className="py-6 text-center text-[#73776C]">Ma'lumotlar yuklanmoqda...</div>
           ) : (
             <div className="space-y-2.5">
               {monthlySeries.map(m => (
                 <div key={m.label} className="space-y-1">
                   <div className="flex justify-between font-mono tabular-nums text-[11px]">
-                    <span className="font-bold text-white">{m.label}</span>
-                    <span className="text-emerald-100/65">
-                      Hisobot: <b className="text-white">{m.reports}</b> · Hal: <b className="text-[#00F5A0]">{m.resolved}</b> · Media: <b className="text-sky-400">{m.mediaApproved}</b>
+                    <span className="font-bold text-[#26352A]">{m.label}</span>
+                    <span className="text-[#73776C]">
+                      Hisobot: <b className="text-[#26352A]">{m.reports}</b> · Hal: <b className="text-[#3F7950]">{m.resolved}</b> · Media: <b className="text-[#2C6B60]">{m.mediaApproved}</b>
                     </span>
                   </div>
                   <div className="h-2 rounded-full eco-glass-subtle overflow-hidden flex">
                     <div
-                      className="h-full bg-emerald-500"
+                      className="h-full bg-[#3F7950]"
                       style={{ width: `${Math.min(100, (m.resolved / maxMonthlyVal) * 100)}%` }}
                     />
                     <div
-                      className="h-full bg-sky-500/70"
+                      className="h-full bg-[#54AFA0]"
                       style={{ width: `${Math.min(100, (m.mediaApproved / maxMonthlyVal) * 100)}%` }}
                     />
                   </div>
@@ -140,20 +140,20 @@ export const DistrictAnalyticsSection: React.FC<DistrictAnalyticsSectionProps> =
         </Eco3DSurface>
 
         <Eco3DSurface tone="card" className="p-4 space-y-3">
-          <h3 className="text-sm font-black text-white">Muammo toifalari kesimi</h3>
+          <h3 className="text-sm font-black text-[#26352A]">Muammo toifalari kesimi</h3>
           {categoryBreakdown.length === 0 ? (
-            <div className="py-6 text-center text-emerald-100/60">Toifalar bo‘yicha hisobotlar yo‘q.</div>
+            <div className="py-6 text-center text-[#73776C]">Toifalar bo‘yicha hisobotlar yo‘q.</div>
           ) : (
             <div className="space-y-2.5">
               {categoryBreakdown.map(c => (
                 <div key={c.category} className="space-y-1">
                   <div className="flex justify-between text-[11px]">
-                    <span className="font-bold text-white">{c.label}</span>
-                    <span className="font-mono font-black text-[#00F5A0] tabular-nums">{c.count} ta</span>
+                    <span className="font-bold text-[#26352A]">{c.label}</span>
+                    <span className="font-mono font-black text-[#3F7950] tabular-nums">{c.count} ta</span>
                   </div>
                   <div className="h-2 rounded-full eco-glass-subtle overflow-hidden">
                     <div
-                      className="h-full bg-gradient-to-r from-[#00F5A0] to-[#10B981]"
+                      className="h-full bg-gradient-to-r from-[#3F7950] to-[#69A96B]"
                       style={{ width: `${Math.min(100, (c.count / maxCategoryVal) * 100)}%` }}
                     />
                   </div>
@@ -166,10 +166,10 @@ export const DistrictAnalyticsSection: React.FC<DistrictAnalyticsSectionProps> =
 
       {/* School Comparison Table */}
       <Eco3DSurface tone="card" className="p-4 space-y-3 text-xs">
-        <h3 className="text-sm font-black text-white">Maktablar samaradorligi taqqoslanishi ({schools.length})</h3>
+        <h3 className="text-sm font-black text-[#26352A]">Maktablar samaradorligi taqqoslanishi ({schools.length})</h3>
         <div className="overflow-x-auto">
-          <table className="w-full text-left text-emerald-100/85">
-            <thead className="sticky top-0 bg-[#042417]/88 backdrop-blur-xl text-[10px] font-black uppercase text-emerald-100/75 border-b border-emerald-500/20">
+          <table className="w-full text-left text-[#26352A]">
+            <thead className="sticky top-0 bg-[#E8DCC5] text-[10px] font-black uppercase text-[#26352A] border-b border-[#8B6545]/20">
               <tr>
                 <th className="px-3 py-2.5">Maktab</th>
                 <th className="px-3 py-2.5 text-right">O‘quvchi</th>
@@ -178,16 +178,16 @@ export const DistrictAnalyticsSection: React.FC<DistrictAnalyticsSectionProps> =
                 <th className="px-3 py-2.5 text-right">EcoCoin</th>
               </tr>
             </thead>
-            <tbody className="divide-y divide-emerald-500/15">
+            <tbody className="divide-y divide-[#8B6545]/15">
               {schools.map(s => (
                 <tr key={s.id}>
-                  <td className="px-3 py-2.5 font-bold text-white">{s.name}</td>
+                  <td className="px-3 py-2.5 font-bold text-[#26352A]">{s.name}</td>
                   <td className="px-3 py-2.5 text-right font-mono tabular-nums">
                     {s.registeredStudentsCount || s.studentsCount || 0}
                   </td>
                   <td className="px-3 py-2.5 text-right font-mono tabular-nums">{s.treesPlanted || 0}</td>
                   <td className="px-3 py-2.5 text-right font-mono tabular-nums">{s.cleanupsCompleted || 0}</td>
-                  <td className="px-3 py-2.5 text-right font-mono font-black text-[#00F5A0] tabular-nums">
+                  <td className="px-3 py-2.5 text-right font-mono font-black text-[#3F7950] tabular-nums">
                     {(s.totalCoins || 0).toLocaleString()}
                   </td>
                 </tr>

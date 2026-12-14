@@ -130,7 +130,7 @@ export const EcoSectionHeader: React.FC<EcoSectionHeaderProps> = ({
     if (!icon) return null;
     if (React.isValidElement(icon)) {
       return (
-        <div className="w-8 h-8 rounded-lg eco-well flex items-center justify-center shrink-0">
+        <div className="w-8 h-8 rounded-lg eco-well flex items-center justify-center text-[#3F7950] shrink-0">
           {icon}
         </div>
       );
@@ -138,7 +138,7 @@ export const EcoSectionHeader: React.FC<EcoSectionHeaderProps> = ({
     const IconComp = icon as React.ComponentType<{ className?: string }>;
     return (
       <div className="w-8 h-8 rounded-lg eco-well flex items-center justify-center shrink-0">
-        <IconComp className="w-4 h-4 text-[#00F5A0]" />
+        <IconComp className="w-4 h-4 text-[#3F7950]" />
       </div>
     );
   };
@@ -149,15 +149,15 @@ export const EcoSectionHeader: React.FC<EcoSectionHeaderProps> = ({
         {renderIcon()}
         <div className="min-w-0">
           {eyebrow && (
-            <div className="text-[10px] font-extrabold uppercase tracking-wider text-[#00F5A0] truncate">
+            <div className="text-[10px] font-extrabold uppercase tracking-wider text-[#3F7950] truncate">
               {eyebrow}
             </div>
           )}
-          <h3 className="text-sm sm:text-[15px] font-black text-white tracking-tight truncate">
+          <h3 className="text-sm sm:text-[15px] font-black text-[#26352A] tracking-tight truncate">
             {title}
           </h3>
           {subtitle && (
-            <p className="text-[11px] text-emerald-100/75 truncate">{subtitle}</p>
+            <p className="text-[11px] text-[#73776C] truncate">{subtitle}</p>
           )}
         </div>
       </div>
@@ -189,11 +189,11 @@ export const EcoMetaLine: React.FC<EcoMetaLineProps> = ({ items, className = '' 
   if (normalized.length === 0) return null;
 
   return (
-    <div className={`flex flex-wrap items-center gap-x-2 gap-y-0.5 text-[11px] font-bold text-emerald-100/80 ${className}`}>
+    <div className={`flex flex-wrap items-center gap-x-2 gap-y-0.5 text-[11px] font-bold text-[#73776C] ${className}`}>
       {normalized.map((item, idx) => (
         <React.Fragment key={`${item.label}-${idx}`}>
-          {idx > 0 && <span aria-hidden="true" className="text-emerald-400/45">·</span>}
-          <span className={item.accent ? 'text-[#00F5A0]' : undefined}>{item.label}</span>
+          {idx > 0 && <span aria-hidden="true" className="text-[#8B6545]/45">·</span>}
+          <span className={item.accent ? 'text-[#3F7950]' : undefined}>{item.label}</span>
         </React.Fragment>
       ))}
     </div>

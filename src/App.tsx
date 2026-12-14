@@ -51,45 +51,45 @@ function getVoucherCodeFromLocation(): string | null {
   return null;
 }
 
-// Ultra-Smooth 3D Dark Emerald Glass Shimmer Skeleton
+// Cream Nature Glass Shimmer Skeleton
 const PageSkeletonLoader: React.FC = () => {
   return (
-    <div className="max-w-7xl mx-auto px-4 py-8 space-y-6">
-      <div className="h-36 rounded-3xl eco-glass-panel p-6 flex items-center justify-between">
-        <div className="space-y-3 w-2/3">
-          <div className="h-3.5 w-36 eco-skeleton rounded-full" />
-          <div className="h-8 w-64 eco-skeleton rounded-2xl" />
-          <div className="h-3 w-48 eco-skeleton rounded-full" />
+    <div className="max-w-7xl mx-auto px-4 py-6 space-y-4">
+      <div className="h-32 rounded-2xl eco-glass-panel p-5 flex items-center justify-between">
+        <div className="space-y-2.5 w-2/3">
+          <div className="h-3 w-32 eco-skeleton rounded-full" />
+          <div className="h-7 w-56 eco-skeleton rounded-xl" />
+          <div className="h-3 w-44 eco-skeleton rounded-full" />
         </div>
-        <div className="w-12 h-12 rounded-2xl eco-well flex items-center justify-center">
-          <Loader2 className="w-6 h-6 text-[#00F5A0] animate-spin" />
-        </div>
-      </div>
-
-      <div className="grid grid-cols-1 md:grid-cols-3 gap-5">
-        <div className="h-44 rounded-3xl eco-glass-card p-5 space-y-3">
-          <div className="h-5 w-1/3 eco-skeleton rounded-xl" />
-          <div className="h-10 w-1/2 eco-skeleton rounded-2xl" />
-          <div className="h-3 w-3/4 eco-skeleton rounded-full" />
-        </div>
-        <div className="h-44 rounded-3xl eco-glass-card p-5 space-y-3">
-          <div className="h-5 w-1/3 eco-skeleton rounded-xl" />
-          <div className="h-10 w-1/2 eco-skeleton rounded-2xl" />
-          <div className="h-3 w-3/4 eco-skeleton rounded-full" />
-        </div>
-        <div className="h-44 rounded-3xl eco-glass-card p-5 space-y-3">
-          <div className="h-5 w-1/3 eco-skeleton rounded-xl" />
-          <div className="h-10 w-1/2 eco-skeleton rounded-2xl" />
-          <div className="h-3 w-3/4 eco-skeleton rounded-full" />
+        <div className="w-11 h-11 rounded-xl eco-well flex items-center justify-center">
+          <Loader2 className="w-5 h-5 text-[#3F7950] animate-spin" />
         </div>
       </div>
 
-      <div className="h-72 rounded-3xl eco-glass-card p-8 flex flex-col items-center justify-center text-center space-y-3">
-        <div className="w-12 h-12 rounded-2xl eco-well flex items-center justify-center text-[#00F5A0]">
-          <Sparkles className="w-6 h-6" />
+      <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
+        <div className="h-40 rounded-2xl eco-glass-card p-4 space-y-2.5">
+          <div className="h-4 w-1/3 eco-skeleton rounded-lg" />
+          <div className="h-9 w-1/2 eco-skeleton rounded-xl" />
+          <div className="h-3 w-3/4 eco-skeleton rounded-full" />
         </div>
-        <div className="h-4 w-44 eco-skeleton rounded-full" />
-        <div className="h-3 w-28 eco-skeleton rounded-full" />
+        <div className="h-40 rounded-2xl eco-glass-card p-4 space-y-2.5">
+          <div className="h-4 w-1/3 eco-skeleton rounded-lg" />
+          <div className="h-9 w-1/2 eco-skeleton rounded-xl" />
+          <div className="h-3 w-3/4 eco-skeleton rounded-full" />
+        </div>
+        <div className="h-40 rounded-2xl eco-glass-card p-4 space-y-2.5">
+          <div className="h-4 w-1/3 eco-skeleton rounded-lg" />
+          <div className="h-9 w-1/2 eco-skeleton rounded-xl" />
+          <div className="h-3 w-3/4 eco-skeleton rounded-full" />
+        </div>
+      </div>
+
+      <div className="h-60 rounded-2xl eco-glass-card p-6 flex flex-col items-center justify-center text-center space-y-2.5">
+        <div className="w-11 h-11 rounded-xl eco-well flex items-center justify-center text-[#3F7950]">
+          <Sparkles className="w-5 h-5" />
+        </div>
+        <div className="h-3.5 w-40 eco-skeleton rounded-full" />
+        <div className="h-3 w-24 eco-skeleton rounded-full" />
       </div>
     </div>
   );
@@ -323,7 +323,7 @@ const AppContent: React.FC = () => {
 
   if (publicVoucherCode) {
     return (
-      <div className="min-h-screen w-full relative isolate bg-[#02120C] text-white">
+      <div className="min-h-screen w-full relative isolate bg-[#F5F1E7] text-[#26352A]">
         <EcoGlobalBackdrop
           pattern={siteSettings.theme?.nationalPattern || 'atlas'}
           patternOpacity={siteSettings.theme?.patternOpacity ?? 0.032}
@@ -346,7 +346,7 @@ const AppContent: React.FC = () => {
 
   return (
     <div
-      className="min-h-screen w-full max-w-full overflow-x-clip relative isolate flex flex-col transition-colors selection:bg-emerald-400/25 bg-[#02120C] text-white"
+      className="min-h-screen w-full max-w-full overflow-x-clip relative isolate flex flex-col transition-colors selection:bg-[#3F7950]/20 bg-[#F5F1E7] text-[#26352A]"
     >
       {!isMapTab && (
         <EcoGlobalBackdrop
@@ -356,14 +356,14 @@ const AppContent: React.FC = () => {
         />
       )}
       {gmpQuotaExceeded && (
-        <div className="bg-amber-950/95 border-b border-amber-400/40 text-amber-100 px-4 py-2.5 text-xs md:text-sm text-center sticky top-0 z-50 shadow-sm">
+        <div className="bg-[#E8DCC5] border-b border-[#D6A83E]/50 text-[#26352A] px-4 py-2.5 text-xs md:text-sm text-center sticky top-0 z-50 shadow-sm">
           <span>
             Google Maps Platform quota reached. If you are the app owner, visit{' '}
             <a
               href="https://developers.google.com/maps/ai/ai-studio?utm_campaign=gmp_mcp_codeassist_v1_aistudio#quota_exceeded_errors"
               target="_blank"
               rel="noopener noreferrer"
-              className="underline font-semibold text-[#00F5A0] hover:text-emerald-200"
+              className="underline font-semibold text-[#3F7950] hover:text-[#26352A]"
             >
               maps developer site
             </a>{' '}
@@ -380,19 +380,19 @@ const AppContent: React.FC = () => {
           className="fixed top-[88px] sm:top-[76px] left-1/2 -translate-x-1/2 sm:left-auto sm:translate-x-0 sm:right-5 z-[220] w-[calc(100%-1.5rem)] max-w-md pointer-events-none"
         >
           <div
-            className={`pointer-events-auto px-3.5 py-3 rounded-2xl shadow-2xl border backdrop-blur-xl flex items-start justify-between gap-2.5 text-xs sm:text-[13px] font-semibold leading-snug ${
+            className={`pointer-events-auto px-3.5 py-3 rounded-2xl shadow-xl border backdrop-blur-xl flex items-start justify-between gap-2.5 text-xs sm:text-[13px] font-semibold leading-snug ${
               notification.type === 'success'
-                ? 'bg-[#04281A]/95 border-[#00F5A0]/45 text-white shadow-black/60'
+                ? 'bg-[#F5F1E7]/96 border-[#3F7950]/40 text-[#26352A] shadow-[#26352A]/15'
                 : notification.type === 'warning'
-                ? 'bg-amber-950/95 border-amber-400/50 text-amber-50 shadow-black/60'
-                : 'bg-[#031A11]/95 border-emerald-400/35 text-white shadow-black/60'
+                ? 'bg-[#FAF3E3]/96 border-[#D6A83E]/60 text-[#26352A] shadow-[#8B6545]/18'
+                : 'bg-[#F5F1E7]/96 border-[#54AFA0]/45 text-[#26352A] shadow-[#26352A]/15'
             }`}
           >
             <div className="flex items-start gap-2.5 min-w-0">
               {notification.type === 'success' ? (
-                <CheckCircle2 className="w-4 h-4 sm:w-5 sm:h-5 shrink-0 mt-0.5 text-[#00F5A0]" />
+                <CheckCircle2 className="w-4 h-4 sm:w-5 sm:h-5 shrink-0 mt-0.5 text-[#3F7950]" />
               ) : (
-                <AlertTriangle className="w-4 h-4 sm:w-5 sm:h-5 shrink-0 mt-0.5 text-amber-400" />
+                <AlertTriangle className="w-4 h-4 sm:w-5 sm:h-5 shrink-0 mt-0.5 text-[#D6A83E]" />
               )}
               <span className="break-words">{notification.message}</span>
             </div>
@@ -400,7 +400,7 @@ const AppContent: React.FC = () => {
               type="button"
               aria-label="Xabarni yopish"
               onClick={clearNotification}
-              className="p-1 hover:bg-white/15 rounded-lg cursor-pointer shrink-0 -mr-0.5"
+              className="p-1 hover:bg-[#8B6545]/10 rounded-lg cursor-pointer shrink-0 -mr-0.5 text-[#73776C]"
             >
               <X className="w-4 h-4" />
             </button>

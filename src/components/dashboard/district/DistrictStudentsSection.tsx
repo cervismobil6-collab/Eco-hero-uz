@@ -84,14 +84,14 @@ export const DistrictStudentsSection: React.FC<DistrictStudentsSectionProps> = (
             title={`Tuman o‘quvchilari (${filtered.length})`}
             icon={GraduationCap}
           />
-          <div className="px-3.5 py-2 rounded-xl eco-well border border-emerald-500/30 text-xs font-black text-[#00F5A0] font-mono tabular-nums self-start sm:self-center">
+          <div className="px-3.5 py-2 rounded-xl eco-well border border-[#3F7950]/35 text-xs font-black text-[#3F7950] font-mono tabular-nums self-start sm:self-center">
             Jami balans: <AnimatedMetricNumber value={totalCoins} /> ECO
           </div>
         </div>
 
         <div className="grid grid-cols-1 sm:grid-cols-3 gap-2">
           <div className="relative">
-            <Search className="w-4 h-4 text-emerald-300/70 absolute left-3 top-1/2 -translate-y-1/2" />
+            <Search className="w-4 h-4 text-[#73776C] absolute left-3 top-1/2 -translate-y-1/2" />
             <input
               type="text"
               value={search}
@@ -106,9 +106,9 @@ export const DistrictStudentsSection: React.FC<DistrictStudentsSectionProps> = (
             onChange={e => setSchoolFilter(e.target.value)}
             className="px-3 py-2 min-h-[44px] rounded-xl eco-glass-input text-xs font-bold outline-none"
           >
-            <option value="all" className="bg-[#041B12] text-white">Maktab: Barchasi ({schools.length})</option>
+            <option value="all" className="bg-[#F5F1E7] text-[#26352A]">Maktab: Barchasi ({schools.length})</option>
             {schools.map(sc => (
-              <option key={sc.id} value={sc.id} className="bg-[#041B12] text-white">
+              <option key={sc.id} value={sc.id} className="bg-[#F5F1E7] text-[#26352A]">
                 {sc.name}
               </option>
             ))}
@@ -119,16 +119,16 @@ export const DistrictStudentsSection: React.FC<DistrictStudentsSectionProps> = (
             onChange={e => setSortBy(e.target.value as any)}
             className="px-3 py-2 min-h-[44px] rounded-xl eco-glass-input text-xs font-bold outline-none"
           >
-            <option value="coins" className="bg-[#041B12] text-white">Saralash: EcoCoin</option>
-            <option value="reports" className="bg-[#041B12] text-white">Hisobotlar soni</option>
-            <option value="trees" className="bg-[#041B12] text-white">Ekilgan daraxtlar</option>
-            <option value="name" className="bg-[#041B12] text-white">Ism (A–Z)</option>
+            <option value="coins" className="bg-[#F5F1E7] text-[#26352A]">Saralash: EcoCoin</option>
+            <option value="reports" className="bg-[#F5F1E7] text-[#26352A]">Hisobotlar soni</option>
+            <option value="trees" className="bg-[#F5F1E7] text-[#26352A]">Ekilgan daraxtlar</option>
+            <option value="name" className="bg-[#F5F1E7] text-[#26352A]">Ism (A–Z)</option>
           </select>
         </div>
       </Eco3DSurface>
 
       {filtered.length === 0 ? (
-        <Eco3DSurface tone="card" className="p-10 text-center text-xs text-emerald-100/60">
+        <Eco3DSurface tone="card" className="p-10 text-center text-xs text-[#73776C]">
           O‘quvchilar topilmadi.
         </Eco3DSurface>
       ) : (
@@ -143,31 +143,31 @@ export const DistrictStudentsSection: React.FC<DistrictStudentsSectionProps> = (
               >
                 <div className="flex items-start justify-between gap-2">
                   <div className="min-w-0">
-                    <div className="font-black text-white flex items-center gap-1.5">
-                      <span className="font-mono text-emerald-500">#{idx + 1}</span>
+                    <div className="font-black text-[#26352A] flex items-center gap-1.5">
+                      <span className="font-mono text-[#3F7950]">#{idx + 1}</span>
                       <span className="truncate">{st.fullName}</span>
                     </div>
-                    <div className="text-[11px] text-emerald-100/65 truncate">
+                    <div className="text-[11px] text-[#73776C] truncate">
                       {st.schoolName} · {st.grade || '—'}
                     </div>
                   </div>
-                  <span className="px-2 py-0.5 rounded-lg bg-emerald-500/15 text-[#00F5A0] font-mono font-black tabular-nums shrink-0">
+                  <span className="px-2 py-0.5 rounded-lg bg-[#EAF3EC] border border-[#3F7950]/30 text-[#3F7950] font-mono font-black tabular-nums shrink-0">
                     {st.ecoCoins.toLocaleString()} ECO
                   </span>
                 </div>
-                <div className="flex items-center justify-between text-[11px] text-emerald-100/70 pt-2 border-t border-emerald-500/15">
+                <div className="flex items-center justify-between text-[11px] text-[#73776C] pt-2 border-t border-[#8B6545]/20">
                   <div className="flex items-center gap-3 font-mono tabular-nums">
                     <span className="flex items-center gap-1">
-                      <FileText className="w-3 h-3 text-sky-300" /> {st.reportsCount}
+                      <FileText className="w-3 h-3 text-[#2C6B60]" /> {st.reportsCount}
                     </span>
                     <span className="flex items-center gap-1">
-                      <Trees className="w-3 h-3 text-[#00F5A0]" /> {st.treesPlanted}
+                      <Trees className="w-3 h-3 text-[#3F7950]" /> {st.treesPlanted}
                     </span>
                   </div>
                   <button
                     type="button"
                     onClick={() => openEdit(st)}
-                    className="px-3 py-1.5 min-h-[40px] rounded-lg bg-emerald-500/15 border border-emerald-500/30 text-[#00F5A0] font-bold flex items-center gap-1 cursor-pointer"
+                    className="px-3 py-1.5 min-h-[40px] rounded-lg bg-[#EAF3EC] border border-[#3F7950]/35 text-[#3F7950] font-bold flex items-center gap-1 cursor-pointer"
                   >
                     <Edit2 className="w-3 h-3" /> Tahrirlash
                   </button>
@@ -180,7 +180,7 @@ export const DistrictStudentsSection: React.FC<DistrictStudentsSectionProps> = (
           <Eco3DSurface tone="card" className="hidden md:block overflow-hidden">
             <div className="overflow-x-auto">
               <table className="w-full text-left text-xs">
-                <thead className="bg-[#042417]/88 backdrop-blur-xl text-[10px] font-black uppercase text-emerald-100/75 border-b border-emerald-500/20">
+                <thead className="bg-[#E8DCC5] text-[10px] font-black uppercase text-[#26352A] border-b border-[#8B6545]/20">
                   <tr>
                     <th className="px-4 py-3">#</th>
                     <th className="px-4 py-3">O‘quvchi</th>
@@ -191,28 +191,28 @@ export const DistrictStudentsSection: React.FC<DistrictStudentsSectionProps> = (
                     <th className="px-4 py-3 text-right">Amal</th>
                   </tr>
                 </thead>
-                <tbody className="divide-y divide-emerald-500/15">
+                <tbody className="divide-y divide-[#8B6545]/15">
                   {filtered.map((st, idx) => (
-                    <tr key={st.uid} className="hover:bg-emerald-500/10">
-                      <td className="px-4 py-3 font-mono text-emerald-100/60 tabular-nums">{idx + 1}</td>
+                    <tr key={st.uid} className="hover:bg-[#E8DCC5]/45">
+                      <td className="px-4 py-3 font-mono text-[#73776C] tabular-nums">{idx + 1}</td>
                       <td className="px-4 py-3">
-                        <div className="font-bold text-white flex items-center gap-1.5">
-                          <GraduationCap className="w-3.5 h-3.5 text-[#00F5A0] shrink-0" />
+                        <div className="font-bold text-[#26352A] flex items-center gap-1.5">
+                          <GraduationCap className="w-3.5 h-3.5 text-[#3F7950] shrink-0" />
                           <span>{st.fullName}</span>
                         </div>
-                        <div className="text-[11px] text-emerald-100/60">
+                        <div className="text-[11px] text-[#73776C]">
                           {st.telegramUsername ? `@${st.telegramUsername.replace(/^@/, '')}` : st.badge}
                         </div>
                       </td>
                       <td className="px-4 py-3">
-                        <div className="font-semibold text-white">{st.schoolName}</div>
-                        <div className="text-[11px] text-emerald-100/60">Sinf: {st.grade || '—'}</div>
+                        <div className="font-semibold text-[#26352A]">{st.schoolName}</div>
+                        <div className="text-[11px] text-[#73776C]">Sinf: {st.grade || '—'}</div>
                       </td>
-                      <td className="px-4 py-3 text-right font-mono tabular-nums">{st.reportsCount}</td>
-                      <td className="px-4 py-3 text-right font-mono tabular-nums">{st.treesPlanted}</td>
-                      <td className="px-4 py-3 text-right font-mono font-black text-[#00F5A0] tabular-nums">
+                      <td className="px-4 py-3 text-right font-mono text-[#26352A] tabular-nums">{st.reportsCount}</td>
+                      <td className="px-4 py-3 text-right font-mono text-[#26352A] tabular-nums">{st.treesPlanted}</td>
+                      <td className="px-4 py-3 text-right font-mono font-black text-[#3F7950] tabular-nums">
                         <span className="inline-flex items-center gap-1">
-                          <Coins className="w-3 h-3 text-amber-300" />
+                          <Coins className="w-3 h-3 text-[#D6A83E]" />
                           {st.ecoCoins.toLocaleString()}
                         </span>
                       </td>
@@ -220,7 +220,7 @@ export const DistrictStudentsSection: React.FC<DistrictStudentsSectionProps> = (
                         <button
                           type="button"
                           onClick={() => openEdit(st)}
-                          className="px-3 py-1.5 min-h-[34px] rounded-lg bg-emerald-500/15 text-[#00F5A0] hover:bg-[#00F5A0] hover:text-[#04110B] font-bold inline-flex items-center gap-1 cursor-pointer transition-colors"
+                          className="px-3 py-1.5 min-h-[34px] rounded-lg bg-[#EAF3EC] border border-[#3F7950]/30 text-[#3F7950] hover:bg-[#3F7950] hover:text-[#F5F1E7] font-bold inline-flex items-center gap-1 cursor-pointer transition-colors"
                         >
                           <Edit2 className="w-3 h-3" />
                           <span>Tahrirlash</span>
@@ -237,38 +237,38 @@ export const DistrictStudentsSection: React.FC<DistrictStudentsSectionProps> = (
 
       {/* Edit Student Modal */}
       {editingStudent && (
-        <div className="fixed inset-0 z-50 bg-black/75 backdrop-blur-md flex items-center justify-center p-4">
-          <div className="w-full max-w-md rounded-3xl eco-glass-panel p-5 space-y-4">
+        <div className="fixed inset-0 z-50 bg-[#26352A]/50 backdrop-blur-md flex items-center justify-center p-4">
+          <div className="w-full max-w-md rounded-3xl eco-glass-modal text-[#26352A] p-5 space-y-4">
             <div className="flex items-center justify-between">
               <div>
-                <h3 className="text-base font-black text-white">{editingStudent.fullName}</h3>
-                <p className="text-xs text-emerald-100/70">Maktab va sinf ma&apos;lumotini tahrirlash</p>
+                <h3 className="text-base font-black text-[#26352A]">{editingStudent.fullName}</h3>
+                <p className="text-xs text-[#73776C]">Maktab va sinf ma&apos;lumotini tahrirlash</p>
               </div>
               <button
                 type="button"
                 onClick={() => setEditingStudent(null)}
-                className="min-h-[44px] min-w-[44px] flex items-center justify-center rounded-xl eco-glass-subtle text-emerald-100/75 hover:text-white cursor-pointer"
+                className="min-h-[44px] min-w-[44px] flex items-center justify-center rounded-xl eco-glass-subtle text-[#73776C] hover:text-[#26352A] cursor-pointer"
               >
                 <X className="w-4 h-4" />
               </button>
             </div>
             <form onSubmit={handleSave} className="space-y-3 text-xs">
               <div>
-                <label className="block text-[11px] font-bold text-emerald-100/80 mb-1">Maktab</label>
+                <label className="block text-[11px] font-bold text-[#73776C] mb-1">Maktab</label>
                 <select
                   value={editSchoolId}
                   onChange={e => setEditSchoolId(e.target.value)}
                   className="w-full px-3 py-2.5 min-h-[44px] rounded-xl eco-glass-input font-bold outline-none"
                 >
                   {schools.map(s => (
-                    <option key={s.id} value={s.id} className="bg-[#041B12] text-white">
+                    <option key={s.id} value={s.id} className="bg-[#F5F1E7] text-[#26352A]">
                       {s.name}
                     </option>
                   ))}
                 </select>
               </div>
               <div>
-                <label className="block text-[11px] font-bold text-emerald-100/80 mb-1">Sinf</label>
+                <label className="block text-[11px] font-bold text-[#73776C] mb-1">Sinf</label>
                 <input
                   type="text"
                   value={editGrade}

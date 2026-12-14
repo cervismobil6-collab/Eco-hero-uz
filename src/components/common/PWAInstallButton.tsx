@@ -19,9 +19,9 @@ export const PWAInstallButton: React.FC<{ compact?: boolean }> = ({ compact = fa
         <button
           onClick={install}
           title="EcoHero ilovasini o'rnatish"
-          className="p-2 min-h-[40px] rounded-xl eco-well text-[#00F5A0] hover:border-[#00F5A0]/50 transition-all flex items-center gap-1.5 text-xs font-bold cursor-pointer shrink-0"
+          className="p-2 min-h-[40px] rounded-xl eco-well text-[#3F7950] hover:border-[#3F7950]/50 transition-all flex items-center gap-1.5 text-xs font-bold cursor-pointer shrink-0"
         >
-          <Download className="w-4 h-4 text-[#00F5A0]" />
+          <Download className="w-4 h-4 text-[#3F7950]" />
           <span className="hidden md:inline">Ilovani o'rnatish</span>
         </button>
       );
@@ -45,47 +45,47 @@ export const PWAInstallButton: React.FC<{ compact?: boolean }> = ({ compact = fa
         <button
           onClick={() => setShowIOSGuide(true)}
           title="iOS O'rnatish"
-          className="flex items-center gap-1.5 rounded-xl eco-well hover:border-[#00F5A0]/45 p-2 sm:px-3 sm:py-1.5 min-h-[40px] text-xs font-semibold text-[#00F5A0] transition cursor-pointer shrink-0"
+          className="flex items-center gap-1.5 rounded-xl eco-well hover:border-[#3F7950]/45 p-2 sm:px-3 sm:py-1.5 min-h-[40px] text-xs font-semibold text-[#3F7950] transition cursor-pointer shrink-0"
         >
           <Download className="w-3.5 h-3.5" />
           <span className="hidden md:inline">iOS O'rnatish</span>
         </button>
 
         {showIOSGuide && (
-          <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/80 backdrop-blur-md p-4">
+          <div className="fixed inset-0 z-50 flex items-center justify-center bg-[#26352A]/50 backdrop-blur-md p-4">
             <Eco3DSurface
               variant="panel"
-              className="w-full max-w-sm rounded-3xl border-[#00F5A0]/35 p-6 shadow-[0_28px_72px_rgba(0,0,0,0.75)] text-white space-y-4 relative"
+              className="w-full max-w-sm rounded-3xl border-[#3F7950]/30 p-6 shadow-[0_24px_60px_rgba(38,53,42,0.22)] text-[#26352A] space-y-4 relative"
             >
               <button
                 onClick={() => setShowIOSGuide(false)}
-                className="absolute top-4 right-4 min-w-[38px] min-h-[38px] p-1.5 rounded-xl eco-well text-emerald-200/70 hover:text-white flex items-center justify-center cursor-pointer"
+                className="absolute top-4 right-4 min-w-[38px] min-h-[38px] p-1.5 rounded-xl eco-well text-[#73776C] hover:text-[#26352A] flex items-center justify-center cursor-pointer"
                 aria-label="Yopish"
               >
                 <X className="w-4 h-4" />
               </button>
 
-              <div className="flex items-center gap-2.5 text-[#00F5A0] font-bold text-sm pr-8">
+              <div className="flex items-center gap-2.5 text-[#3F7950] font-bold text-sm pr-8">
                 <Download className="w-5 h-5" />
                 <span>iPhone / iPad da O'rnatish</span>
               </div>
 
-              <div className="space-y-3 text-xs text-emerald-100/85 leading-relaxed">
+              <div className="space-y-3 text-xs text-[#73776C] leading-relaxed">
                 <div className="flex items-start gap-2.5 p-3 rounded-xl eco-well">
-                  <div className="p-1.5 rounded-lg bg-emerald-400/15 text-[#00F5A0] shrink-0">
+                  <div className="p-1.5 rounded-lg bg-[#3F7950]/12 text-[#3F7950] shrink-0">
                     <Share2 className="w-4 h-4" />
                   </div>
                   <div>
-                    <b>1. Safari menyusidagi</b> &quot;Ulashish&quot; (Share) tugmasini bosing.
+                    <b className="text-[#26352A]">1. Safari menyusidagi</b> &quot;Ulashish&quot; (Share) tugmasini bosing.
                   </div>
                 </div>
 
                 <div className="flex items-start gap-2.5 p-3 rounded-xl eco-well">
-                  <div className="p-1.5 rounded-lg bg-emerald-400/15 text-[#00F5A0] shrink-0">
+                  <div className="p-1.5 rounded-lg bg-[#3F7950]/12 text-[#3F7950] shrink-0">
                     <PlusSquare className="w-4 h-4" />
                   </div>
                   <div>
-                    <b>2. Ro'yxatdan</b> &quot;Bosh ekranga qo'shish&quot; (Add to Home Screen) ni tanlang.
+                    <b className="text-[#26352A]">2. Ro'yxatdan</b> &quot;Bosh ekranga qo'shish&quot; (Add to Home Screen) ni tanlang.
                   </div>
                 </div>
               </div>

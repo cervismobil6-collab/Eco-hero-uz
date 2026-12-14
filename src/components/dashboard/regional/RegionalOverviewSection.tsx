@@ -103,7 +103,7 @@ export const RegionalOverviewSection: React.FC<RegionalOverviewSectionProps> = (
       value: totals.districtsTotal.toLocaleString(),
       sub: `${totals.districtsWithCoordinator} tasida koordinator bor`,
       icon: Globe,
-      color: 'text-emerald-500',
+      color: 'text-[#3F7950]',
       target: 'regional_map' as RegionalSectionId,
     },
     {
@@ -111,7 +111,7 @@ export const RegionalOverviewSection: React.FC<RegionalOverviewSectionProps> = (
       value: totals.schoolsCount.toLocaleString(),
       sub: `${totals.captainsCount} ta sardor faol`,
       icon: Building2,
-      color: 'text-sky-500',
+      color: 'text-[#2C6B60]',
       target: 'regional_schools_students' as RegionalSectionId,
     },
     {
@@ -119,7 +119,7 @@ export const RegionalOverviewSection: React.FC<RegionalOverviewSectionProps> = (
       value: totals.studentsCount.toLocaleString(),
       sub: `${totals.ambassadorsCount} nafar Eco Elchi`,
       icon: GraduationCap,
-      color: 'text-indigo-400',
+      color: 'text-indigo-700',
       target: 'regional_schools_students' as RegionalSectionId,
     },
     {
@@ -127,7 +127,7 @@ export const RegionalOverviewSection: React.FC<RegionalOverviewSectionProps> = (
       value: totals.coordinatorsCount.toLocaleString(),
       sub: `${totals.pendingApplications} ta ariza navbatda`,
       icon: Users,
-      color: 'text-teal-400',
+      color: 'text-[#54AFA0]',
       target: 'regional_coordinators' as RegionalSectionId,
     },
     {
@@ -135,7 +135,7 @@ export const RegionalOverviewSection: React.FC<RegionalOverviewSectionProps> = (
       value: `${totals.resolvedReports} / ${totals.totalReports}`,
       sub: `${totals.pendingReports} ta jarayonda`,
       icon: CheckCircle2,
-      color: 'text-emerald-400',
+      color: 'text-[#3F7950]',
       target: 'regional_eco_control' as RegionalSectionId,
     },
     {
@@ -143,7 +143,7 @@ export const RegionalOverviewSection: React.FC<RegionalOverviewSectionProps> = (
       value: totals.totalCoins.toLocaleString(),
       sub: `${totals.treesPlanted.toLocaleString()} ta ko‘chat ekilgan`,
       icon: Award,
-      color: 'text-amber-500',
+      color: 'text-[#D6A83E]',
       target: 'regional_championship' as RegionalSectionId,
     },
   ];
@@ -170,8 +170,8 @@ export const RegionalOverviewSection: React.FC<RegionalOverviewSectionProps> = (
                   { label: 'Viloyat Boshqaruvi' },
                 ]}
               />
-              <h2 className="text-xl sm:text-2xl font-black tracking-tight text-white truncate">{region}</h2>
-              <p className="text-xs sm:text-sm text-emerald-100/80 leading-relaxed">
+              <h2 className="text-xl sm:text-2xl font-black tracking-tight text-[#26352A] truncate">{region}</h2>
+              <p className="text-xs sm:text-sm text-[#73776C] leading-relaxed">
                 Tuman koordinatorlari, maktablar, ekologik nazorat, viloyat xaritasi va AI strategik tahlil yagona boshqaruv markazida.
               </p>
             </div>
@@ -181,9 +181,9 @@ export const RegionalOverviewSection: React.FC<RegionalOverviewSectionProps> = (
             <button
               type="button"
               onClick={() => onNavigate('regional_ai_analyst')}
-              className="min-h-[44px] px-4 py-2.5 rounded-xl eco-well hover:border-[#00F5A0]/50 text-emerald-100 text-xs font-extrabold inline-flex items-center gap-2 cursor-pointer transition-colors"
+              className="min-h-[44px] px-4 py-2.5 rounded-xl eco-well hover:border-[#3F7950]/50 text-[#26352A] text-xs font-extrabold inline-flex items-center gap-2 cursor-pointer transition-colors"
             >
-              <Sparkles className="w-4 h-4 text-[#00F5A0]" />
+              <Sparkles className="w-4 h-4 text-[#3F7950]" />
               <span>AI Tahlilchidan so‘rash</span>
             </button>
             <button
@@ -208,14 +208,14 @@ export const RegionalOverviewSection: React.FC<RegionalOverviewSectionProps> = (
             onClick={() => onNavigate(card.target)}
             className="p-3.5 text-left space-y-1 cursor-pointer min-h-[44px]"
           >
-            <div className="flex items-center justify-between gap-2 text-[11px] font-semibold text-emerald-100/70">
+            <div className="flex items-center justify-between gap-2 text-[11px] font-semibold text-[#73776C]">
               <span className="truncate">{card.label}</span>
               <card.icon className={`w-4 h-4 shrink-0 ${card.color}`} />
             </div>
-            <div className="text-lg sm:text-xl font-black font-mono tabular-nums text-white">
+            <div className="text-lg sm:text-xl font-black font-mono tabular-nums text-[#26352A]">
               {card.value}
             </div>
-            <div className="text-[11px] text-emerald-100/60 truncate tabular-nums">
+            <div className="text-[11px] text-[#73776C] truncate tabular-nums">
               {card.sub}
             </div>
           </Eco3DSurface>
@@ -232,28 +232,28 @@ export const RegionalOverviewSection: React.FC<RegionalOverviewSectionProps> = (
               onClick={() => onNavigate(item.section)}
               className={`p-3.5 rounded-2xl border text-left transition-all flex items-start justify-between gap-3 cursor-pointer min-h-[44px] ${
                 item.tone === 'rose'
-                  ? 'bg-rose-500/15 border-rose-500/35 hover:bg-rose-500/20'
+                  ? 'bg-rose-50 border-rose-300 hover:bg-rose-100/70'
                   : item.tone === 'amber'
-                  ? 'bg-amber-500/15 border-amber-500/35 hover:bg-amber-500/20'
-                  : 'bg-sky-500/15 border-sky-500/35 hover:bg-sky-500/20'
+                  ? 'bg-[#FAF3E3] border-[#D6A83E]/45 hover:bg-[#E8DCC5]/70'
+                  : 'bg-[#E6F4F1] border-[#54AFA0]/40 hover:bg-[#E6F4F1]/80'
               }`}
             >
               <div className="space-y-0.5 min-w-0">
-                <div className="flex items-center gap-1.5 text-xs font-black text-white">
+                <div className="flex items-center gap-1.5 text-xs font-black text-[#26352A]">
                   <AlertTriangle
                     className={`w-3.5 h-3.5 shrink-0 ${
                       item.tone === 'rose'
-                        ? 'text-rose-400'
+                        ? 'text-rose-600'
                         : item.tone === 'amber'
-                        ? 'text-amber-400'
-                        : 'text-sky-400'
+                        ? 'text-[#8B6545]'
+                        : 'text-[#2C6B60]'
                     }`}
                   />
                   <span className="truncate">{item.title}</span>
                 </div>
-                <p className="text-[11px] text-emerald-100/80 line-clamp-2">{item.desc}</p>
+                <p className="text-[11px] text-[#73776C] line-clamp-2">{item.desc}</p>
               </div>
-              <ArrowRight className="w-4 h-4 text-emerald-100/60 shrink-0 mt-0.5" />
+              <ArrowRight className="w-4 h-4 text-[#73776C] shrink-0 mt-0.5" />
             </button>
           ))}
         </div>
@@ -270,7 +270,7 @@ export const RegionalOverviewSection: React.FC<RegionalOverviewSectionProps> = (
               <button
                 type="button"
                 onClick={() => onNavigate('regional_map')}
-                className="text-xs font-bold text-[#00F5A0] hover:underline inline-flex items-center gap-1 cursor-pointer min-h-[36px]"
+                className="text-xs font-bold text-[#3F7950] hover:underline inline-flex items-center gap-1 cursor-pointer min-h-[36px]"
               >
                 <span>Xaritada ko‘rish</span>
                 <ArrowRight className="w-3.5 h-3.5" />
@@ -279,7 +279,7 @@ export const RegionalOverviewSection: React.FC<RegionalOverviewSectionProps> = (
           />
 
           {topDistricts.length === 0 ? (
-            <p className="py-8 text-center text-xs text-emerald-100/60">Tumanlar bo‘yicha ma’lumotlar yuklanmoqda...</p>
+            <p className="py-8 text-center text-xs text-[#73776C]">Tumanlar bo‘yicha ma’lumotlar yuklanmoqda...</p>
           ) : (
             <div className="space-y-3">
               {topDistricts.map((d, idx) => {
@@ -288,30 +288,30 @@ export const RegionalOverviewSection: React.FC<RegionalOverviewSectionProps> = (
                   <div key={d.district} className="space-y-1.5">
                     <div className="flex items-center justify-between gap-2 text-xs">
                       <div className="flex items-center gap-2 min-w-0">
-                        <span className="font-mono tabular-nums font-black text-emerald-100/60">#{idx + 1}</span>
+                        <span className="font-mono tabular-nums font-black text-[#73776C]">#{idx + 1}</span>
                         <img
                           src={d.coordinator?.avatarUrl || ECO_PHOTOS.defaultAvatar}
                           alt={d.coordinator?.fullName || d.district}
                           referrerPolicy="no-referrer"
-                          className="w-6 h-6 rounded-full object-cover border border-emerald-500/30 shrink-0"
+                          className="w-6 h-6 rounded-full object-cover border border-[#3F7950]/35 shrink-0"
                         />
                         <div className="min-w-0">
-                          <span className="font-bold text-white truncate">{d.district}</span>
-                          <span className="text-[11px] text-emerald-100/65 ml-1.5 hidden sm:inline">
+                          <span className="font-bold text-[#26352A] truncate">{d.district}</span>
+                          <span className="text-[11px] text-[#73776C] ml-1.5 hidden sm:inline">
                             · {d.coordinator ? d.coordinator.fullName : 'Koordinator tayinlanmagan'}
                           </span>
                         </div>
                       </div>
-                      <span className="font-mono tabular-nums text-[11px] text-emerald-100/65 shrink-0">
+                      <span className="font-mono tabular-nums text-[11px] text-[#73776C] shrink-0">
                         {d.schoolsCount} maktab · {d.resolvedReports} hal ·{' '}
-                        <b className="text-[#00F5A0]">
+                        <b className="text-[#3F7950]">
                           <AnimatedMetricNumber value={d.totalCoins} /> ECO
                         </b>
                       </span>
                     </div>
                     <div className="h-2 rounded-full eco-well overflow-hidden">
                       <div
-                        className="h-full rounded-full bg-gradient-to-r from-[#00F5A0] to-[#10B981]"
+                        className="h-full rounded-full bg-gradient-to-r from-[#3F7950] to-[#69A96B]"
                         style={{ width: `${pct}%` }}
                       />
                     </div>
@@ -331,7 +331,7 @@ export const RegionalOverviewSection: React.FC<RegionalOverviewSectionProps> = (
               icon={Bell}
             />
             {unreadNotifs.length === 0 ? (
-              <p className="py-4 text-center text-xs text-emerald-100/60">Yangi bildirishnomalar yo‘q.</p>
+              <p className="py-4 text-center text-xs text-[#73776C]">Yangi bildirishnomalar yo‘q.</p>
             ) : (
               <div className="space-y-2 max-h-52 overflow-y-auto pr-1">
                 {unreadNotifs.slice(0, 5).map(n => (
@@ -340,13 +340,13 @@ export const RegionalOverviewSection: React.FC<RegionalOverviewSectionProps> = (
                     className="p-3 rounded-xl eco-well flex items-start justify-between gap-2 text-xs"
                   >
                     <div className="min-w-0 space-y-0.5">
-                      <div className="font-bold text-white truncate">{n.title}</div>
-                      <p className="text-[11px] text-emerald-100/70 line-clamp-2">{n.message}</p>
+                      <div className="font-bold text-[#26352A] truncate">{n.title}</div>
+                      <p className="text-[11px] text-[#73776C] line-clamp-2">{n.message}</p>
                     </div>
                     <button
                       type="button"
                       onClick={() => onMarkNotificationRead(n.id)}
-                      className="text-[11px] font-bold text-[#00F5A0] hover:underline shrink-0 cursor-pointer"
+                      className="text-[11px] font-bold text-[#3F7950] hover:underline shrink-0 cursor-pointer"
                     >
                       O‘qildi
                     </button>
@@ -364,7 +364,7 @@ export const RegionalOverviewSection: React.FC<RegionalOverviewSectionProps> = (
               icon={Clock}
             />
             {logsToDisplay.length === 0 ? (
-              <p className="py-4 text-center text-xs text-emerald-100/60">So‘nggi amallar qayd etilmagan.</p>
+              <p className="py-4 text-center text-xs text-[#73776C]">So‘nggi amallar qayd etilmagan.</p>
             ) : (
               <div className="space-y-2 max-h-56 overflow-y-auto pr-1">
                 {logsToDisplay.slice(0, 8).map(log => (
@@ -373,15 +373,15 @@ export const RegionalOverviewSection: React.FC<RegionalOverviewSectionProps> = (
                     className="p-2.5 rounded-xl eco-well text-xs flex items-start justify-between gap-2"
                   >
                     <div className="min-w-0">
-                      <div className="font-bold text-white truncate">
-                        {log.actorName} · <span className="text-[#00F5A0]">{log.action}</span>
+                      <div className="font-bold text-[#26352A] truncate">
+                        {log.actorName} · <span className="text-[#3F7950]">{log.action}</span>
                       </div>
-                      <div className="text-[11px] text-emerald-100/65 truncate">
+                      <div className="text-[11px] text-[#73776C] truncate">
                         {log.details?.district || log.details?.region || log.targetCollection}
                         {log.details?.title ? ` · ${log.details.title}` : ''}
                       </div>
                     </div>
-                    <span className="text-[10px] font-mono text-emerald-100/55 shrink-0 tabular-nums">
+                    <span className="text-[10px] font-mono text-[#73776C] shrink-0 tabular-nums">
                       {new Date(log.timestamp).toLocaleTimeString('uz-UZ', { hour: '2-digit', minute: '2-digit' })}
                     </span>
                   </div>

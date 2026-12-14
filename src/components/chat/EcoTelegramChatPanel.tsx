@@ -364,17 +364,17 @@ export const EcoTelegramChatPanel: React.FC<EcoTelegramChatPanelProps> = ({
     activeThread.permissionStatus !== 'approved';
 
   return (
-    <Eco3DSurface variant="panel" className="rounded-3xl overflow-hidden text-white">
+    <Eco3DSurface variant="panel" className="rounded-3xl overflow-hidden text-[#26352A]">
       {/* Top Toolbar */}
-      <div className="px-4 py-3.5 border-b border-emerald-500/20 flex flex-wrap items-center justify-between gap-3 eco-well rounded-none border-x-0 border-t-0">
+      <div className="px-4 py-3.5 border-b border-[#8B6545]/18 flex flex-wrap items-center justify-between gap-3 eco-well rounded-none border-x-0 border-t-0">
         <div className="min-w-0">
           <div className="flex items-center gap-2.5 flex-wrap">
-            <h3 className="font-display text-sm sm:text-base font-black text-white truncate">{title}</h3>
-            <span className={`text-[11px] font-mono tabular-nums font-semibold shrink-0 ${wsConnected ? 'text-[#00F5A0]' : 'text-amber-300'}`}>
+            <h3 className="font-display text-sm sm:text-base font-black text-[#26352A] truncate">{title}</h3>
+            <span className={`text-[11px] font-mono tabular-nums font-semibold shrink-0 ${wsConnected ? 'text-[#3F7950]' : 'text-[#8B6545]'}`}>
               · {wsConnected ? 'Jonli WS' : 'Ulanmoqda'}
             </span>
           </div>
-          <p className="text-[11px] text-emerald-100/75">
+          <p className="text-[11px] text-[#73776C]">
             Xabarlar real vaqtda hamda Telegram bot (@Ecoheros_bot) orqali sinxronlanadi
           </p>
         </div>
@@ -387,8 +387,8 @@ export const EcoTelegramChatPanel: React.FC<EcoTelegramChatPanelProps> = ({
                 onClick={handleToggleStudentSetting}
                 className={`min-h-[44px] px-3 py-1.5 rounded-xl text-xs font-semibold border transition-colors cursor-pointer whitespace-nowrap ${
                   allowStudentMessages
-                    ? 'border-[#00F5A0]/40 bg-emerald-500/15 text-[#00F5A0]'
-                    : 'eco-glass-subtle text-emerald-100/75'
+                    ? 'border-[#3F7950]/40 bg-[#EAF3EC] text-[#3F7950]'
+                    : 'eco-glass-subtle text-[#73776C]'
                 }`}
               >
                 {allowStudentMessages ? 'Xabar so‘rovlari: Yoqilgan' : 'Xabar so‘rovlari: O‘chirilgan'}
@@ -408,7 +408,7 @@ export const EcoTelegramChatPanel: React.FC<EcoTelegramChatPanelProps> = ({
             onClick={loadThreadsAndPerms}
             title="Yangilash"
             aria-label="Yangilash"
-            className="min-h-[44px] min-w-[44px] p-2 rounded-xl eco-glass-subtle text-emerald-100/75 hover:text-[#00F5A0] flex items-center justify-center cursor-pointer"
+            className="min-h-[44px] min-w-[44px] p-2 rounded-xl eco-glass-subtle text-[#73776C] hover:text-[#3F7950] flex items-center justify-center cursor-pointer"
           >
             <RefreshCw className={`w-4 h-4 ${threadsLoading ? 'animate-spin' : ''}`} />
           </button>
@@ -417,21 +417,21 @@ export const EcoTelegramChatPanel: React.FC<EcoTelegramChatPanelProps> = ({
 
       {/* Incoming Student Permission Requests Banner */}
       {incomingPendingPermissions.length > 0 && (
-        <div className="px-4 py-3 bg-amber-500/10 border-b border-emerald-500/20 space-y-2">
-          <div className="text-xs font-bold text-amber-300">
+        <div className="px-4 py-3 bg-[#FAF3E3] border-b border-[#D6A83E]/35 space-y-2">
+          <div className="text-xs font-bold text-[#8B6545]">
             Suhbatlashish uchun ruxsat so‘rovlari ({incomingPendingPermissions.length})
           </div>
-          <div className="divide-y divide-emerald-500/15">
+          <div className="divide-y divide-[#8B6545]/15">
             {incomingPendingPermissions.map(perm => (
               <div key={perm.id} className="py-2 flex flex-col sm:flex-row sm:items-center justify-between gap-2 text-xs">
                 <div className="min-w-0">
-                  <div className="font-bold text-white truncate">
+                  <div className="font-bold text-[#26352A] truncate">
                     {perm.requesterName}{' '}
-                    <span className="font-normal text-emerald-100/75">
+                    <span className="font-normal text-[#73776C]">
                       · {perm.requesterSchoolName}{perm.requesterGrade ? ` · ${perm.requesterGrade}` : ''}
                     </span>
                   </div>
-                  {perm.note && <div className="text-[11px] text-emerald-100/75 truncate">“{perm.note}”</div>}
+                  {perm.note && <div className="text-[11px] text-[#73776C] truncate">“{perm.note}”</div>}
                 </div>
                 <div className="flex items-center gap-1.5 shrink-0">
                   <button
@@ -446,7 +446,7 @@ export const EcoTelegramChatPanel: React.FC<EcoTelegramChatPanelProps> = ({
                     type="button"
                     disabled={busyPermId === perm.id}
                     onClick={() => handleRespondPermission(perm.id, 'reject')}
-                    className="min-h-[44px] px-3 py-1.5 rounded-xl eco-glass-subtle text-emerald-100/80 hover:text-white font-semibold inline-flex items-center gap-1 cursor-pointer disabled:opacity-50"
+                    className="min-h-[44px] px-3 py-1.5 rounded-xl eco-glass-subtle text-[#73776C] hover:text-[#26352A] font-semibold inline-flex items-center gap-1 cursor-pointer disabled:opacity-50"
                   >
                     <XCircle className="w-3.5 h-3.5" /> Rad
                   </button>
@@ -454,7 +454,7 @@ export const EcoTelegramChatPanel: React.FC<EcoTelegramChatPanelProps> = ({
                     type="button"
                     disabled={busyPermId === perm.id}
                     onClick={() => handleRespondPermission(perm.id, 'block')}
-                    className="min-h-[44px] px-3 py-1.5 rounded-xl text-rose-300 hover:bg-rose-500/15 font-semibold inline-flex items-center gap-1 cursor-pointer disabled:opacity-50"
+                    className="min-h-[44px] px-3 py-1.5 rounded-xl text-rose-700 hover:bg-rose-50 font-semibold inline-flex items-center gap-1 cursor-pointer disabled:opacity-50"
                   >
                     <ShieldBan className="w-3.5 h-3.5" /> Bloklash
                   </button>
@@ -470,10 +470,10 @@ export const EcoTelegramChatPanel: React.FC<EcoTelegramChatPanelProps> = ({
         <div className="p-4 eco-glass-subtle border-x-0 border-t-0 space-y-3">
           <div className="flex items-center justify-between">
             <div>
-              <div className="text-xs font-bold text-white">
+              <div className="text-xs font-bold text-[#26352A]">
                 Boshqa o‘quvchiga yozish uchun ruxsat so‘rang
               </div>
-              <div className="text-[11px] text-emerald-100/75">
+              <div className="text-[11px] text-[#73776C]">
                 Faqat qabul qiluvchi tasdiqlaganidan keyingina yozishish ochiladi
               </div>
             </div>
@@ -481,7 +481,7 @@ export const EcoTelegramChatPanel: React.FC<EcoTelegramChatPanelProps> = ({
               type="button"
               onClick={() => setShowPeerFinder(false)}
               aria-label="Yopish"
-              className="min-h-[44px] min-w-[44px] p-2 rounded-xl eco-glass-subtle text-emerald-100/75 hover:text-white flex items-center justify-center cursor-pointer"
+              className="min-h-[44px] min-w-[44px] p-2 rounded-xl eco-glass-subtle text-[#73776C] hover:text-[#26352A] flex items-center justify-center cursor-pointer"
             >
               <X className="w-4 h-4" />
             </button>
@@ -492,7 +492,7 @@ export const EcoTelegramChatPanel: React.FC<EcoTelegramChatPanelProps> = ({
             value={permissionNote}
             onChange={e => setPermissionNote(e.target.value)}
             placeholder="Salomlashish yoki murojaat sababi (ixtiyoriy)..."
-            className="w-full min-h-[44px] px-3.5 py-2.5 rounded-xl eco-glass-input text-xs outline-none focus:border-[#00F5A0]"
+            className="w-full min-h-[44px] px-3.5 py-2.5 rounded-xl eco-glass-input text-xs outline-none focus:border-[#3F7950]"
           />
 
           <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-2.5 max-h-56 overflow-y-auto pr-1">
@@ -509,8 +509,8 @@ export const EcoTelegramChatPanel: React.FC<EcoTelegramChatPanelProps> = ({
                   className="p-3 rounded-xl eco-glass-subtle flex items-center justify-between gap-2 text-xs"
                 >
                   <div className="min-w-0">
-                    <div className="font-bold text-white truncate">{peer.fullName}</div>
-                    <div className="text-[11px] text-emerald-100/75 truncate">
+                    <div className="font-bold text-[#26352A] truncate">{peer.fullName}</div>
+                    <div className="text-[11px] text-[#73776C] truncate">
                       {peer.schoolName || 'Maktab'}{peer.grade ? ` · ${peer.grade}` : ''}
                     </div>
                   </div>
@@ -527,16 +527,16 @@ export const EcoTelegramChatPanel: React.FC<EcoTelegramChatPanelProps> = ({
                       Yozish
                     </button>
                   ) : existingPerm?.status === 'pending' ? (
-                    <span className="text-[11px] font-semibold text-amber-300 shrink-0">Kutilmoqda</span>
+                    <span className="text-[11px] font-semibold text-[#8B6545] shrink-0">Kutilmoqda</span>
                   ) : existingPerm?.status === 'blocked' ? (
-                    <span className="text-[11px] font-semibold text-rose-400 shrink-0">Bloklangan</span>
+                    <span className="text-[11px] font-semibold text-rose-700 shrink-0">Bloklangan</span>
                   ) : peer.allowStudentMessages === false ? (
-                    <span className="text-[11px] text-emerald-100/55 shrink-0">Yopiq</span>
+                    <span className="text-[11px] text-[#73776C] shrink-0">Yopiq</span>
                   ) : (
                     <button
                       type="button"
                       onClick={() => handleRequestPeerChat(peer)}
-                      className="min-h-[38px] px-2.5 py-1.5 rounded-lg border border-[#00F5A0]/45 text-[#00F5A0] hover:bg-[#00F5A0] hover:text-[#03150D] font-bold shrink-0 cursor-pointer transition-colors"
+                      className="min-h-[38px] px-2.5 py-1.5 rounded-lg border border-[#3F7950]/40 text-[#3F7950] hover:bg-[#3F7950] hover:text-[#F5F1E7] font-bold shrink-0 cursor-pointer transition-colors"
                     >
                       Ruxsat so‘rash
                     </button>
@@ -552,28 +552,28 @@ export const EcoTelegramChatPanel: React.FC<EcoTelegramChatPanelProps> = ({
       <div className={`grid grid-cols-1 lg:grid-cols-12 ${compact ? 'min-h-[440px]' : 'min-h-[540px]'}`}>
         {/* Left Pane: Thread List */}
         <div
-          className={`lg:col-span-4 border-b lg:border-b-0 lg:border-r border-emerald-500/20 flex flex-col ${
+          className={`lg:col-span-4 border-b lg:border-b-0 lg:border-r border-[#8B6545]/18 flex flex-col bg-[#F5F1E7]/50 ${
             mobileView === 'chat' ? 'hidden lg:flex' : 'flex'
           }`}
         >
-          <div className="p-3 border-b border-emerald-500/20">
+          <div className="p-3 border-b border-[#8B6545]/18">
             <div className="relative">
-              <Search className="w-3.5 h-3.5 text-emerald-300/75 absolute left-3 top-1/2 -translate-y-1/2" />
+              <Search className="w-3.5 h-3.5 text-[#3F7950] absolute left-3 top-1/2 -translate-y-1/2" />
               <input
                 type="text"
                 value={searchQuery}
                 onChange={e => setSearchQuery(e.target.value)}
                 placeholder="Suhbat yoki ism qidirish..."
-                className="w-full min-h-[44px] pl-8 pr-3 py-2 rounded-xl eco-glass-input text-xs outline-none focus:border-[#00F5A0]"
+                className="w-full min-h-[44px] pl-8 pr-3 py-2 rounded-xl eco-glass-input text-xs outline-none focus:border-[#3F7950]"
               />
             </div>
           </div>
 
-          <div className="flex-1 overflow-y-auto divide-y divide-emerald-500/15 max-h-[520px]">
+          <div className="flex-1 overflow-y-auto divide-y divide-[#8B6545]/12 max-h-[520px]">
             {threadsLoading && filteredThreads.length === 0 ? (
-              <div className="p-6 text-center text-xs text-emerald-100/75">Kanallar yuklanmoqda...</div>
+              <div className="p-6 text-center text-xs text-[#73776C]">Kanallar yuklanmoqda...</div>
             ) : filteredThreads.length === 0 ? (
-              <div className="p-6 text-center text-xs text-emerald-100/75 space-y-2">
+              <div className="p-6 text-center text-xs text-[#73776C] space-y-2">
                 <p>Hozircha faol suhbat kanallari topilmadi.</p>
                 {allowStudentDiscovery && (
                   <button
@@ -598,15 +598,15 @@ export const EcoTelegramChatPanel: React.FC<EcoTelegramChatPanelProps> = ({
                     }}
                     className={`w-full text-left px-4 py-3 flex items-start gap-3 transition-colors cursor-pointer ${
                       isSelected
-                        ? 'bg-emerald-500/15'
-                        : 'hover:bg-emerald-500/10'
+                        ? 'bg-[#EAF3EC]'
+                        : 'hover:bg-[#E8DCC5]/45'
                     }`}
                   >
                     <div className="w-10 h-10 rounded-full eco-well flex items-center justify-center shrink-0 overflow-hidden">
                       {thread.viaBot ? (
-                        <Bot className="w-5 h-5 text-sky-400" />
+                        <Bot className="w-5 h-5 text-[#54AFA0]" />
                       ) : thread.isGroup ? (
-                        <Users className="w-5 h-5 text-[#00F5A0]" />
+                        <Users className="w-5 h-5 text-[#3F7950]" />
                       ) : thread.recipientAvatar ? (
                         <img
                           src={thread.recipientAvatar}
@@ -619,7 +619,7 @@ export const EcoTelegramChatPanel: React.FC<EcoTelegramChatPanelProps> = ({
                           className="w-full h-full object-cover"
                         />
                       ) : (
-                        <span className="text-xs font-bold text-emerald-100">
+                        <span className="text-xs font-bold text-[#3F7950]">
                           {thread.title.slice(0, 2).toUpperCase()}
                         </span>
                       )}
@@ -627,15 +627,15 @@ export const EcoTelegramChatPanel: React.FC<EcoTelegramChatPanelProps> = ({
 
                     <div className="min-w-0 flex-1 space-y-0.5">
                       <div className="flex items-center justify-between gap-2">
-                        <span className="text-xs font-bold text-white truncate">
+                        <span className="text-xs font-bold text-[#26352A] truncate">
                           {thread.title}
                         </span>
-                        <span className="text-[11px] font-mono tabular-nums text-emerald-100/60 shrink-0">
+                        <span className="text-[11px] font-mono tabular-nums text-[#73776C] shrink-0">
                           {formatTimeShort(thread.lastMessage?.createdAt)}
                         </span>
                       </div>
 
-                      <div className="text-[11px] text-emerald-100/75 truncate">
+                      <div className="text-[11px] text-[#73776C] truncate">
                         {thread.lastMessage
                           ? `${thread.lastMessage.senderName}: ${
                               thread.lastMessage.text || 'Rasm yuborildi'
@@ -643,20 +643,20 @@ export const EcoTelegramChatPanel: React.FC<EcoTelegramChatPanelProps> = ({
                           : thread.subtitle}
                       </div>
 
-                      <div className="flex items-center gap-1.5 text-[10px] text-emerald-100/60 truncate">
-                        {thread.viaBot && <span className="text-sky-400 font-semibold">@Ecoheros_bot</span>}
+                      <div className="flex items-center gap-1.5 text-[10px] text-[#73776C] truncate">
+                        {thread.viaBot && <span className="text-[#2C6B60] font-semibold">@Ecoheros_bot</span>}
                         {thread.viaBot && thread.recipientTelegramUsername && <span aria-hidden="true">·</span>}
                         {thread.recipientTelegramUsername && (
-                          <span className="font-mono text-emerald-100/75">{thread.recipientTelegramUsername}</span>
+                          <span className="font-mono text-[#73776C]">{thread.recipientTelegramUsername}</span>
                         )}
                         {thread.scope === 'student_dm' && (
                           <span
                             className={`font-semibold ${
                               thread.permissionStatus === 'approved'
-                                ? 'text-[#00F5A0]'
+                                ? 'text-[#3F7950]'
                                 : thread.permissionStatus === 'blocked'
-                                ? 'text-rose-400'
-                                : 'text-amber-300'
+                                ? 'text-rose-700'
+                                : 'text-[#8B6545]'
                             }`}
                           >
                             {thread.permissionStatus === 'approved'
@@ -679,14 +679,14 @@ export const EcoTelegramChatPanel: React.FC<EcoTelegramChatPanelProps> = ({
 
         {/* Right Pane: Active Telegram Conversation */}
         <div
-          className={`lg:col-span-8 flex flex-col bg-emerald-950/25 ${
+          className={`lg:col-span-8 flex flex-col bg-[#F5F1E7]/75 ${
             mobileView === 'list' ? 'hidden lg:flex' : 'flex'
           }`}
         >
           {!activeThread ? (
-            <div className="flex-1 flex flex-col items-center justify-center p-8 text-center text-xs text-emerald-100/75 space-y-2">
-              <MessageSquare className="w-8 h-8 text-emerald-400/60" />
-              <div className="font-bold text-white">Suhbat kanalini tanlang</div>
+            <div className="flex-1 flex flex-col items-center justify-center p-8 text-center text-xs text-[#73776C] space-y-2">
+              <MessageSquare className="w-8 h-8 text-[#3F7950]/65" />
+              <div className="font-bold text-[#26352A]">Suhbat kanalini tanlang</div>
               <p>Chap tarafdan guruh yoki shaxsiy suhbatni oching.</p>
             </div>
           ) : (
@@ -698,18 +698,18 @@ export const EcoTelegramChatPanel: React.FC<EcoTelegramChatPanelProps> = ({
                     type="button"
                     onClick={() => setMobileView('list')}
                     aria-label="Orqaga"
-                    className="lg:hidden min-h-[44px] min-w-[44px] p-2 rounded-xl eco-glass-subtle text-emerald-100 hover:text-white flex items-center justify-center cursor-pointer"
+                    className="lg:hidden min-h-[44px] min-w-[44px] p-2 rounded-xl eco-glass-subtle text-[#26352A] hover:text-[#3F7950] flex items-center justify-center cursor-pointer"
                   >
                     <ArrowLeft className="w-4 h-4" />
                   </button>
                   <div className="min-w-0">
-                    <div className="text-sm font-bold text-white truncate flex items-center gap-2">
+                    <div className="text-sm font-bold text-[#26352A] truncate flex items-center gap-2">
                       <span>{activeThread.title}</span>
                       {activeThread.viaBot && (
-                        <span className="text-[11px] font-mono text-sky-400 font-semibold">@Ecoheros_bot</span>
+                        <span className="text-[11px] font-mono text-[#2C6B60] font-semibold">@Ecoheros_bot</span>
                       )}
                     </div>
-                    <div className="text-[11px] text-emerald-100/75 truncate">
+                    <div className="text-[11px] text-[#73776C] truncate">
                       {activeThread.subtitle}
                       {activeThread.recipientTelegramUsername ? ` · ${activeThread.recipientTelegramUsername}` : ''}
                       {activeThread.recipientTelegramLinked ? ' · Telegram ulangan' : ''}
@@ -721,9 +721,9 @@ export const EcoTelegramChatPanel: React.FC<EcoTelegramChatPanelProps> = ({
               {/* Message Feed */}
               <div className="flex-1 overflow-y-auto p-4 space-y-3 max-h-[400px] min-h-[300px]">
                 {messagesLoading ? (
-                  <div className="py-12 text-center text-xs text-emerald-100/75">Xabarlar yuklanmoqda...</div>
+                  <div className="py-12 text-center text-xs text-[#73776C]">Xabarlar yuklanmoqda...</div>
                 ) : messages.length === 0 ? (
-                  <div className="py-12 text-center text-xs text-emerald-100/75">
+                  <div className="py-12 text-center text-xs text-[#73776C]">
                     Bu suhbatda hali xabar yo‘q. Birinchi xabarni yozing!
                   </div>
                 ) : (
@@ -738,33 +738,33 @@ export const EcoTelegramChatPanel: React.FC<EcoTelegramChatPanelProps> = ({
                         <div
                           className={`max-w-[85%] sm:max-w-[72%] rounded-2xl px-4 py-2.5 space-y-1.5 border text-xs ${
                             isMine
-                              ? 'bg-emerald-600/90 text-white border-[#00F5A0]/40'
+                              ? 'bg-[#3F7950] text-[#F5F1E7] border-[#3F7950]'
                               : isCommand
-                              ? 'bg-amber-500/15 text-white border-amber-400/40'
+                              ? 'bg-[#FAF3E3] text-[#26352A] border-[#D6A83E]/55'
                               : isIdea
-                              ? 'bg-sky-500/15 text-white border-sky-400/35'
-                              : 'eco-glass-subtle text-white'
+                              ? 'bg-[#E6F4F1] text-[#26352A] border-[#54AFA0]/45'
+                              : 'eco-glass-subtle text-[#26352A]'
                           }`}
                         >
                           {/* Sender & Kind Line */}
                           <div
                             className={`flex flex-wrap items-center gap-1.5 text-[11px] ${
-                              isMine ? 'text-emerald-100' : 'text-emerald-100/75'
+                              isMine ? 'text-[#F5F1E7]/85' : 'text-[#73776C]'
                             }`}
                           >
                             {isBotNotice ? (
                               <>
-                                <span className={`font-mono font-bold ${isMine ? 'text-sky-100' : 'text-sky-400'}`}>
+                                <span className={`font-mono font-bold ${isMine ? 'text-[#E6F4F1]' : 'text-[#2C6B60]'}`}>
                                   {msg.botHandle || '@Ecoheros_bot'} nomidan
                                 </span>
                                 <span aria-hidden="true">·</span>
-                                <span className="font-bold text-white">
+                                <span className={`font-bold ${isMine ? 'text-[#F5F1E7]' : 'text-[#26352A]'}`}>
                                   {msg.senderName} ({ROLE_LABELS_UZ[msg.senderRole] || msg.senderRole})
                                 </span>
                               </>
                             ) : (
                               <>
-                                <span className="font-bold text-white">
+                                <span className={`font-bold ${isMine ? 'text-[#F5F1E7]' : 'text-[#26352A]'}`}>
                                   {msg.senderName}
                                 </span>
                                 <span aria-hidden="true">·</span>
@@ -774,7 +774,7 @@ export const EcoTelegramChatPanel: React.FC<EcoTelegramChatPanelProps> = ({
                             {isCommand && (
                               <>
                                 <span aria-hidden="true">·</span>
-                                <span className={`font-bold ${isMine ? 'text-amber-200' : 'text-amber-300'}`}>
+                                <span className={`font-bold ${isMine ? 'text-[#FAF3E3]' : 'text-[#8B6545]'}`}>
                                   Rasmiy buyruq
                                 </span>
                               </>
@@ -782,7 +782,7 @@ export const EcoTelegramChatPanel: React.FC<EcoTelegramChatPanelProps> = ({
                             {isIdea && (
                               <>
                                 <span aria-hidden="true">·</span>
-                                <span className={`font-bold ${isMine ? 'text-sky-100' : 'text-sky-400'}`}>
+                                <span className={`font-bold ${isMine ? 'text-[#E6F4F1]' : 'text-[#2C6B60]'}`}>
                                   G‘oya
                                 </span>
                               </>
@@ -793,11 +793,11 @@ export const EcoTelegramChatPanel: React.FC<EcoTelegramChatPanelProps> = ({
                           {msg.replyPreview && (
                             <div
                               className={`px-2.5 py-1.5 rounded-lg text-[11px] ${
-                                isMine ? 'bg-black/25 text-emerald-50' : 'bg-emerald-950/60 text-emerald-100/80'
+                                isMine ? 'bg-[#26352A]/25 text-[#F5F1E7]' : 'bg-[#E8DCC5]/80 text-[#26352A]'
                               }`}
                             >
-                              <div className="font-bold text-white">{msg.replyPreview.senderName}</div>
-                              <div className="truncate">{msg.replyPreview.text}</div>
+                              <div className="font-bold">{msg.replyPreview.senderName}</div>
+                              <div className="truncate opacity-85">{msg.replyPreview.text}</div>
                             </div>
                           )}
 
@@ -806,7 +806,7 @@ export const EcoTelegramChatPanel: React.FC<EcoTelegramChatPanelProps> = ({
                             <button
                               type="button"
                               onClick={() => setLightboxImage(msg.imageUrl || null)}
-                              className="block w-full overflow-hidden rounded-xl border border-emerald-500/20 cursor-pointer"
+                              className="block w-full overflow-hidden rounded-xl border border-[#8B6545]/20 cursor-pointer"
                             >
                               <img
                                 src={msg.imageUrl}
@@ -822,13 +822,13 @@ export const EcoTelegramChatPanel: React.FC<EcoTelegramChatPanelProps> = ({
 
                           {/* Verifiable Monthly Award Promo Code Box */}
                           {msg.promoCode && (
-                            <div className="mt-2 p-2.5 rounded-xl bg-amber-500/15 border border-amber-400/40 flex items-center justify-between gap-2.5">
+                            <div className="mt-2 p-2.5 rounded-xl bg-[#FAF3E3] border border-[#D6A83E]/55 text-[#26352A] flex items-center justify-between gap-2.5">
                               <div className="min-w-0">
-                                <div className="text-[10px] font-bold uppercase tracking-wider text-amber-300 flex items-center gap-1">
-                                  <Gift className="w-3 h-3 shrink-0" />
+                                <div className="text-[10px] font-bold uppercase tracking-wider text-[#8B6545] flex items-center gap-1">
+                                  <Gift className="w-3 h-3 shrink-0 text-[#D6A83E]" />
                                   <span>Mukofot Promokodi</span>
                                 </div>
-                                <div className="font-mono font-black text-xs text-amber-200 truncate">
+                                <div className="font-mono font-black text-xs text-[#26352A] truncate">
                                   {msg.promoCode}
                                 </div>
                               </div>
@@ -838,7 +838,7 @@ export const EcoTelegramChatPanel: React.FC<EcoTelegramChatPanelProps> = ({
                                   navigator.clipboard?.writeText(msg.promoCode || '').catch(() => {});
                                   showNotification(`Promokod nusxalandi: ${msg.promoCode}`, 'success');
                                 }}
-                                className="min-h-[36px] px-2.5 py-1.5 rounded-lg bg-amber-400 hover:bg-amber-300 text-[#03150D] font-bold text-[10px] inline-flex items-center gap-1 shrink-0 cursor-pointer"
+                                className="min-h-[36px] px-2.5 py-1.5 rounded-lg bg-[#D6A83E] hover:bg-[#c6982e] text-[#26352A] font-bold text-[10px] inline-flex items-center gap-1 shrink-0 cursor-pointer"
                               >
                                 <Copy className="w-3 h-3" />
                                 <span>Nusxalash</span>
@@ -849,7 +849,7 @@ export const EcoTelegramChatPanel: React.FC<EcoTelegramChatPanelProps> = ({
                           {/* Footer: Time & Reply Action */}
                           <div
                             className={`flex items-center justify-end gap-2 text-[10px] font-mono tabular-nums ${
-                              isMine ? 'text-emerald-100' : 'text-emerald-100/65'
+                              isMine ? 'text-[#F5F1E7]/85' : 'text-[#73776C]'
                             }`}
                           >
                             <button
@@ -875,8 +875,8 @@ export const EcoTelegramChatPanel: React.FC<EcoTelegramChatPanelProps> = ({
               <div className="p-3 eco-glass-subtle border-x-0 border-b-0 space-y-2.5">
                 {studentDmLocked ? (
                   <div className="p-3 rounded-xl eco-glass-subtle flex flex-col sm:flex-row sm:items-center justify-between gap-3 text-xs">
-                    <div className="flex items-center gap-2 text-emerald-100/85">
-                      <Lock className="w-4 h-4 text-amber-400 shrink-0" />
+                    <div className="flex items-center gap-2 text-[#26352A]">
+                      <Lock className="w-4 h-4 text-[#D6A83E] shrink-0" />
                       <span>
                         {activeThread.permissionStatus === 'pending'
                           ? 'Suhbatlashish uchun ruxsat so‘rovingiz yuborilgan. Qabul qiluvchi tasdiqlashini kuting.'
@@ -914,12 +914,12 @@ export const EcoTelegramChatPanel: React.FC<EcoTelegramChatPanelProps> = ({
                             className={`min-h-[36px] px-3 py-1.5 rounded-lg text-[11px] font-semibold inline-flex items-center gap-1.5 transition-colors whitespace-nowrap shrink-0 cursor-pointer ${
                               messageKind === kind
                                 ? 'eco-btn-neon'
-                                : 'text-emerald-100/75 hover:text-white'
+                                : 'text-[#73776C] hover:text-[#26352A]'
                             }`}
                           >
-                            {kind === 'command' && <Megaphone className="w-3 h-3 text-amber-400" />}
-                            {kind === 'idea' && <Lightbulb className="w-3 h-3 text-sky-400" />}
-                            {kind === 'bot_notice' && <Bot className="w-3 h-3 text-sky-400" />}
+                            {kind === 'command' && <Megaphone className="w-3 h-3 text-[#D6A83E]" />}
+                            {kind === 'idea' && <Lightbulb className="w-3 h-3 text-[#54AFA0]" />}
+                            {kind === 'bot_notice' && <Bot className="w-3 h-3 text-[#54AFA0]" />}
                             <span>{KIND_LABELS[kind]}</span>
                           </button>
                         ))}
@@ -930,10 +930,10 @@ export const EcoTelegramChatPanel: React.FC<EcoTelegramChatPanelProps> = ({
                     {replyTo && (
                       <div className="px-3 py-1.5 rounded-lg eco-glass-subtle flex items-center justify-between gap-2 text-[11px]">
                         <div className="min-w-0 truncate">
-                          <span className="font-bold text-[#00F5A0]">{replyTo.senderName}: </span>
-                          <span className="text-emerald-100/80">{replyTo.text || 'Rasm'}</span>
+                          <span className="font-bold text-[#3F7950]">{replyTo.senderName}: </span>
+                          <span className="text-[#73776C]">{replyTo.text || 'Rasm'}</span>
                         </div>
-                        <button type="button" onClick={() => setReplyTo(null)} aria-label="Bekor qilish" className="min-h-[32px] min-w-[32px] flex items-center justify-center text-emerald-100/65 hover:text-white cursor-pointer">
+                        <button type="button" onClick={() => setReplyTo(null)} aria-label="Bekor qilish" className="min-h-[32px] min-w-[32px] flex items-center justify-center text-[#73776C] hover:text-[#26352A] cursor-pointer">
                           <X className="w-3.5 h-3.5" />
                         </button>
                       </div>
@@ -948,12 +948,12 @@ export const EcoTelegramChatPanel: React.FC<EcoTelegramChatPanelProps> = ({
                           referrerPolicy="no-referrer"
                           className="w-12 h-12 rounded-lg object-cover shrink-0"
                         />
-                        <div className="text-[11px] text-emerald-100/75 flex-1">Rasm xabarga biriktirildi</div>
+                        <div className="text-[11px] text-[#73776C] flex-1">Rasm xabarga biriktirildi</div>
                         <button
                           type="button"
                           onClick={() => setAttachedImageUrl('')}
                           aria-label="Olib tashlash"
-                          className="min-h-[36px] min-w-[36px] flex items-center justify-center text-emerald-100/70 hover:text-rose-400 cursor-pointer"
+                          className="min-h-[36px] min-w-[36px] flex items-center justify-center text-[#73776C] hover:text-rose-700 cursor-pointer"
                         >
                           <X className="w-4 h-4" />
                         </button>
@@ -974,7 +974,7 @@ export const EcoTelegramChatPanel: React.FC<EcoTelegramChatPanelProps> = ({
                         onClick={() => fileInputRef.current?.click()}
                         title="Rasm biriktirish"
                         aria-label="Rasm biriktirish"
-                        className="min-h-[44px] min-w-[44px] p-2.5 rounded-xl eco-glass-subtle text-emerald-100/80 hover:text-[#00F5A0] flex items-center justify-center shrink-0 cursor-pointer disabled:opacity-50"
+                        className="min-h-[44px] min-w-[44px] p-2.5 rounded-xl eco-glass-subtle text-[#73776C] hover:text-[#3F7950] flex items-center justify-center shrink-0 cursor-pointer disabled:opacity-50"
                       >
                         <ImageIcon className="w-4 h-4" />
                       </button>
@@ -1000,7 +1000,7 @@ export const EcoTelegramChatPanel: React.FC<EcoTelegramChatPanelProps> = ({
                             ? 'G‘oyangiz yoki taklifingizni yozing...'
                             : 'Xabar yozing...'
                         }
-                        className="flex-1 min-h-[44px] px-3.5 py-2.5 rounded-xl eco-glass-input text-xs outline-none focus:border-[#00F5A0] resize-none"
+                        className="flex-1 min-h-[44px] px-3.5 py-2.5 rounded-xl eco-glass-input text-xs outline-none focus:border-[#3F7950] resize-none"
                       />
 
                       <button
@@ -1024,14 +1024,14 @@ export const EcoTelegramChatPanel: React.FC<EcoTelegramChatPanelProps> = ({
       {lightboxImage && (
         <div
           onClick={() => setLightboxImage(null)}
-          className="fixed inset-0 z-50 bg-black/80 backdrop-blur-md flex items-center justify-center p-4"
+          className="fixed inset-0 z-50 bg-[#26352A]/60 backdrop-blur-md flex items-center justify-center p-4"
         >
           <div className="relative max-w-3xl max-h-[85vh]">
             <button
               type="button"
               onClick={() => setLightboxImage(null)}
               aria-label="Yopish"
-              className="absolute -top-12 right-0 min-h-[44px] min-w-[44px] p-2 text-white hover:text-[#00F5A0] flex items-center justify-center cursor-pointer"
+              className="absolute -top-12 right-0 min-h-[44px] min-w-[44px] p-2 rounded-xl eco-glass-modal text-[#26352A] hover:text-[#3F7950] flex items-center justify-center cursor-pointer"
             >
               <X className="w-6 h-6" />
             </button>

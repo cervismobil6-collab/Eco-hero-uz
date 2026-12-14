@@ -64,7 +64,7 @@ export const EcoRewardsHubPage: React.FC = () => {
       subtitle: "Do'stlarni taklif",
       description: "Har bir tasdiqlangan do'st uchun 100 EcoCoin oling.",
       icon: Users,
-      color: 'text-emerald-400',
+      color: 'text-[#3F7950]',
       reward: '+100 EC',
       actionText: 'Taklif qilish',
       tabKey: 'referral',
@@ -75,7 +75,7 @@ export const EcoRewardsHubPage: React.FC = () => {
       subtitle: 'Kunlik viktorina',
       description: "Har kuni savollarga javob berib EcoCoin yig'ing.",
       icon: BookOpen,
-      color: 'text-sky-400',
+      color: 'text-[#54AFA0]',
       reward: '+50 EC',
       actionText: 'Boshlash',
       tabKey: 'quiz',
@@ -86,7 +86,7 @@ export const EcoRewardsHubPage: React.FC = () => {
       subtitle: 'Amaliy vazifalar',
       description: 'Daraxt parvarishi, saralash va eko-topshiriqlar.',
       icon: Target,
-      color: 'text-amber-400',
+      color: 'text-[#D6A83E]',
       reward: '+300 EC',
       actionText: "Ko'rish",
       tabKey: 'tasks',
@@ -97,7 +97,7 @@ export const EcoRewardsHubPage: React.FC = () => {
       subtitle: 'Ijodiy tanlov',
       description: "Ekologik poster va videoroliklar bilan g'olib bo'ling.",
       icon: Sparkles,
-      color: 'text-emerald-300',
+      color: 'text-[#3F7950]',
       reward: '+500 EC',
       actionText: 'Yuborish',
       tabKey: 'creator',
@@ -108,7 +108,7 @@ export const EcoRewardsHubPage: React.FC = () => {
       subtitle: 'Qayta ishlash',
       description: "Plastik va qog'oz topshirib raqamli chek oling.",
       icon: Recycle,
-      color: 'text-teal-400',
+      color: 'text-[#54AFA0]',
       reward: '+Bonus',
       actionText: 'Punktlar',
       tabKey: 'recycle',
@@ -119,7 +119,7 @@ export const EcoRewardsHubPage: React.FC = () => {
       subtitle: "O'rgan va ishla",
       description: "Qisqa darslarni ko'ring va testdan o'ting.",
       icon: Flame,
-      color: 'text-orange-400',
+      color: 'text-[#8B6545]',
       reward: '+40 EC',
       actionText: 'Darslar',
       tabKey: 'knowledge',
@@ -130,7 +130,7 @@ export const EcoRewardsHubPage: React.FC = () => {
       subtitle: 'Tuman · Viloyat',
       description: "Maktabingiz reytingini ko'taring va sovrin yuting.",
       icon: Building2,
-      color: 'text-amber-300',
+      color: 'text-[#D6A83E]',
       reward: 'Kuboklar',
       actionText: 'Reyting',
       tabKey: 'championship',
@@ -141,7 +141,7 @@ export const EcoRewardsHubPage: React.FC = () => {
       subtitle: 'Liderlik dasturi',
       description: 'Maktabda eko-jamoa tuzing va faollarni boshqaring.',
       icon: Award,
-      color: 'text-sky-300',
+      color: 'text-[#54AFA0]',
       reward: 'Elchi',
       actionText: 'Ariza',
       tabKey: 'ambassador',
@@ -152,7 +152,7 @@ export const EcoRewardsHubPage: React.FC = () => {
       subtitle: "G'oyalar tanlovi",
       description: 'Ekologik muammoni hal etuvchi loyihangizni yuboring.',
       icon: Lightbulb,
-      color: 'text-yellow-400',
+      color: 'text-[#D6A83E]',
       reward: '+3000 EC',
       actionText: 'Yuborish',
       tabKey: 'innovation',
@@ -163,7 +163,7 @@ export const EcoRewardsHubPage: React.FC = () => {
       subtitle: "Sovg'alar",
       description: "Yig'ilgan EcoCoinlarni real sovg'alarga almashtiring.",
       icon: Gift,
-      color: 'text-emerald-400',
+      color: 'text-[#3F7950]',
       reward: "Sovg'alar",
       actionText: 'Ochish',
       tabKey: 'shop',
@@ -175,14 +175,14 @@ export const EcoRewardsHubPage: React.FC = () => {
       initial="hidden"
       animate="visible"
       variants={containerVariants}
-      className="max-w-7xl mx-auto px-3 sm:px-6 lg:px-8 py-3 sm:py-4 space-y-3.5 sm:space-y-4 pb-24"
+      className="max-w-7xl mx-auto px-3 sm:px-6 lg:px-8 py-3 sm:py-4 space-y-3.5 sm:space-y-4 pb-24 text-[#26352A]"
     >
-      {/* Futuristic 3D Rewards Hub Hero */}
+      {/* Premium Nature Rewards Hub Hero */}
       <motion.section variants={itemVariants}>
-        <Eco3DSurface variant="vivid" className="p-3 sm:p-4 text-white">
+        <Eco3DSurface variant="vivid" className="p-3 sm:p-4 text-[#26352A]">
           <div
             aria-hidden="true"
-            className="pointer-events-none absolute -top-12 -right-12 w-44 h-44 rounded-full bg-radial from-[#00F5A0]/16 via-amber-400/5 to-transparent blur-2xl"
+            className="pointer-events-none absolute -top-12 -right-12 w-44 h-44 rounded-full bg-radial from-[#69A96B]/20 via-[#D6A83E]/10 to-transparent blur-2xl"
           />
           <div className="relative z-10 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
             <div className="flex items-center gap-3 max-w-xl">
@@ -198,10 +198,10 @@ export const EcoRewardsHubPage: React.FC = () => {
               </div>
               <div className="space-y-0.5 min-w-0">
                 <EcoMetaLine items={['Mukofotlar markazi', 'EcoHero', `${rewardModules.length} yo‘nalish`]} />
-                <h1 className="text-lg sm:text-2xl font-extrabold tracking-tight text-balance text-white">
+                <h1 className="text-lg sm:text-2xl font-extrabold tracking-tight text-balance text-[#26352A]">
                   Asrang, yig&apos;ing va sovrin yuting
                 </h1>
-                <p className="text-[11px] sm:text-xs text-emerald-100/80 leading-snug">
+                <p className="text-[11px] sm:text-xs text-[#73776C] leading-snug">
                   Ekologik vazifalarni bajarib EcoCoin to&apos;plang va maktabingizni chempionatda oldinga olib chiqing.
                 </p>
               </div>
@@ -212,11 +212,11 @@ export const EcoRewardsHubPage: React.FC = () => {
                 <img
                   src={ecoCoinBadgeImg}
                   alt="EcoCoin"
-                  className="w-7 h-7 rounded-full object-cover border border-amber-300/60 shrink-0"
+                  className="w-7 h-7 rounded-full object-cover border border-[#D6A83E]/60 shrink-0"
                 />
                 <div>
-                  <div className="text-[10px] text-[#00F5A0] font-semibold">Balans</div>
-                  <div className="text-base font-extrabold font-mono tabular-nums text-white">
+                  <div className="text-[10px] text-[#3F7950] font-semibold">Balans</div>
+                  <div className="text-base font-extrabold font-mono tabular-nums text-[#26352A]">
                     <AnimatedMetricNumber value={user.ecoCoins} suffix=" EC" />
                   </div>
                 </div>
@@ -235,18 +235,18 @@ export const EcoRewardsHubPage: React.FC = () => {
 
       {/* Referral Quick Sharing */}
       <motion.section variants={itemVariants}>
-        <Eco3DSurface variant="card" className="p-3 sm:p-4 flex flex-col lg:flex-row lg:items-center justify-between gap-2.5 text-white">
+        <Eco3DSurface variant="card" className="p-3 sm:p-4 flex flex-col lg:flex-row lg:items-center justify-between gap-2.5 text-[#26352A]">
           <div className="flex items-center gap-2.5">
-            <div className="w-9 h-9 rounded-xl eco-well flex items-center justify-center text-[#00F5A0] shrink-0">
+            <div className="w-9 h-9 rounded-xl eco-well flex items-center justify-center text-[#3F7950] shrink-0">
               <Users className="w-4 h-4" />
             </div>
             <div>
-              <h3 className="text-xs sm:text-sm font-bold text-white">Do&apos;stingizni taklif qiling</h3>
-              <p className="text-[11px] text-emerald-100/75">Har bir ro&apos;yxatdan o&apos;tgan do&apos;st uchun +100 EcoCoin</p>
+              <h3 className="text-xs sm:text-sm font-bold text-[#26352A]">Do&apos;stingizni taklif qiling</h3>
+              <p className="text-[11px] text-[#73776C]">Har bir ro&apos;yxatdan o&apos;tgan do&apos;st uchun +100 EcoCoin</p>
             </div>
           </div>
           <div className="flex flex-col sm:flex-row items-stretch sm:items-center gap-2 w-full lg:w-auto">
-            <div className="flex-1 lg:w-64 px-3 py-2 rounded-xl eco-glass-input text-xs font-mono text-emerald-100/80 truncate flex items-center">
+            <div className="flex-1 lg:w-64 px-3 py-2 rounded-xl eco-glass-input text-xs font-mono text-[#26352A] truncate flex items-center">
               {referralLink}
             </div>
             <button
@@ -266,7 +266,7 @@ export const EcoRewardsHubPage: React.FC = () => {
           eyebrow="Ekotizim"
           title="Mukofot yo'nalishlari"
           action={
-            <span className="text-xs text-emerald-100/70 tabular-nums font-mono">
+            <span className="text-xs text-[#73776C] tabular-nums font-mono">
               {rewardModules.length} ta modul
             </span>
           }
@@ -298,23 +298,23 @@ export const EcoRewardsHubPage: React.FC = () => {
                   <div className={`w-9 h-9 rounded-xl flex items-center justify-center eco-well ${mod.color}`}>
                     <mod.icon className="w-4.5 h-4.5" />
                   </div>
-                  <span className="text-[11px] font-bold font-mono tabular-nums text-amber-400">
+                  <span className="text-[11px] font-bold font-mono tabular-nums text-[#8B6545]">
                     {mod.reward}
                   </span>
                 </div>
 
                 <div>
-                  <div className="text-[11px] text-emerald-100/65 truncate">{mod.subtitle}</div>
-                  <h4 className="text-xs sm:text-sm font-bold text-white group-hover:text-[#00F5A0] transition-colors truncate">
+                  <div className="text-[11px] text-[#73776C] truncate">{mod.subtitle}</div>
+                  <h4 className="text-xs sm:text-sm font-bold text-[#26352A] group-hover:text-[#3F7950] transition-colors truncate">
                     {mod.title}
                   </h4>
-                  <p className="text-[11px] text-emerald-100/75 line-clamp-2 mt-1 leading-snug">
+                  <p className="text-[11px] text-[#73776C] line-clamp-2 mt-1 leading-snug">
                     {mod.description}
                   </p>
                 </div>
               </div>
 
-              <div className="pt-2 border-t border-emerald-500/15 flex items-center justify-between text-xs font-bold text-[#00F5A0]">
+              <div className="pt-2 border-t border-[#8B6545]/15 flex items-center justify-between text-xs font-bold text-[#3F7950]">
                 <span>{mod.actionText}</span>
                 <ChevronRight className="w-4 h-4 group-hover:translate-x-0.5 transition-transform" />
               </div>
@@ -325,14 +325,14 @@ export const EcoRewardsHubPage: React.FC = () => {
 
       {/* Championship Callout */}
       <motion.section variants={itemVariants}>
-        <Eco3DSurface variant="panel" className="p-3.5 sm:p-4 text-white flex flex-col sm:flex-row items-start sm:items-center justify-between gap-3">
+        <Eco3DSurface variant="panel" className="p-3.5 sm:p-4 text-[#26352A] flex flex-col sm:flex-row items-start sm:items-center justify-between gap-3">
           <div className="flex items-center gap-3">
             <div className="w-10 h-10 rounded-xl eco-well flex items-center justify-center shrink-0">
-              <Globe className="w-5 h-5 text-[#00F5A0]" />
+              <Globe className="w-5 h-5 text-[#3F7950]" />
             </div>
             <div>
-              <h4 className="text-sm sm:text-base font-extrabold text-white">3 Bosqichli Liga</h4>
-              <p className="text-[11px] sm:text-xs text-emerald-100/75">Tuman, viloyat va respublika reytinglarida jonli natijalarni kuzating.</p>
+              <h4 className="text-sm sm:text-base font-extrabold text-[#26352A]">3 Bosqichli Liga</h4>
+              <p className="text-[11px] sm:text-xs text-[#73776C]">Tuman, viloyat va respublika reytinglarida jonli natijalarni kuzating.</p>
             </div>
           </div>
           <button

@@ -126,18 +126,18 @@ export const RegionalEcoControlSection: React.FC<RegionalEcoControlSectionProps>
                 interactiveTilt
                 onClick={() => setDistrictFilter(active ? 'all' : d.district)}
                 className={`p-3 min-h-[44px] text-left cursor-pointer space-y-1 ${
-                  active ? '!border-[#00F5A0]/55' : 'hover:border-[#00F5A0]/40'
+                  active ? '!border-[#3F7950]' : 'hover:border-[#3F7950]/45'
                 }`}
               >
-                <div className="text-xs font-extrabold text-white truncate">{d.district}</div>
-                <div className="text-[11px] text-emerald-100/65 truncate">
+                <div className="text-xs font-extrabold text-[#26352A] truncate">{d.district}</div>
+                <div className="text-[11px] text-[#73776C] truncate">
                   {d.coordinator ? d.coordinator.fullName : 'Koordinator yo‘q'}
                 </div>
                 <div className="flex items-center justify-between text-[11px] font-mono tabular-nums pt-0.5">
-                  <span className="text-[#00F5A0] font-black">
+                  <span className="text-[#3F7950] font-black">
                     {d.resolvedReports}/{d.totalReports}
                   </span>
-                  <span className="text-emerald-100/75">
+                  <span className="text-[#73776C]">
                     <AnimatedMetricNumber value={pct} suffix="%" />
                   </span>
                 </div>
@@ -155,13 +155,13 @@ export const RegionalEcoControlSection: React.FC<RegionalEcoControlSectionProps>
           icon={Target}
           action={
             <div className="flex items-center gap-3 text-[11px] font-bold tabular-nums">
-              <span className="text-amber-300">
+              <span className="text-[#8B6545]">
                 Kutilmoqda: <AnimatedMetricNumber value={missionSubmissions.filter(s => s.status === 'pending').length} />
               </span>
-              <span className="text-[#00F5A0]">
+              <span className="text-[#3F7950]">
                 Tasdiqlangan: <AnimatedMetricNumber value={missionSubmissions.filter(s => s.status === 'approved').length} />
               </span>
-              <span className="text-emerald-100/70">
+              <span className="text-[#73776C]">
                 Jami: <AnimatedMetricNumber value={missionSubmissions.length} />
               </span>
             </div>
@@ -169,7 +169,7 @@ export const RegionalEcoControlSection: React.FC<RegionalEcoControlSectionProps>
         />
 
         {missionSubmissions.length === 0 ? (
-          <p className="text-xs text-emerald-100/70">
+          <p className="text-xs text-[#73776C]">
             Hozircha viloyat tumanlari bo‘yicha ekologik missiya dalillari kelib tushmagan.
           </p>
         ) : (
@@ -206,17 +206,17 @@ export const RegionalEcoControlSection: React.FC<RegionalEcoControlSectionProps>
                   className="p-3 rounded-2xl eco-well space-y-1.5"
                 >
                   <div className="flex items-center justify-between gap-2">
-                    <span className="text-xs font-extrabold text-white truncate">
+                    <span className="text-xs font-extrabold text-[#26352A] truncate">
                       {stat.district}
                     </span>
-                    <span className="inline-flex items-center gap-1 text-[11px] font-mono font-bold text-amber-300 tabular-nums shrink-0">
-                      <Coins className="w-3 h-3" />+<AnimatedMetricNumber value={stat.coins} />
+                    <span className="inline-flex items-center gap-1 text-[11px] font-mono font-bold text-[#8B6545] tabular-nums shrink-0">
+                      <Coins className="w-3 h-3 text-[#D6A83E]" />+<AnimatedMetricNumber value={stat.coins} />
                     </span>
                   </div>
                   <div className="flex items-center justify-between text-[11px] font-semibold tabular-nums">
-                    <span className="text-[#00F5A0]">Tasdiq: {stat.approved}</span>
-                    <span className="text-amber-300">Kutilmoqda: {stat.pending}</span>
-                    <span className="text-rose-300">Rad: {stat.rejected}</span>
+                    <span className="text-[#3F7950]">Tasdiq: {stat.approved}</span>
+                    <span className="text-[#8B6545]">Kutilmoqda: {stat.pending}</span>
+                    <span className="text-rose-700">Rad: {stat.rejected}</span>
                   </div>
                 </div>
               ))}
@@ -227,7 +227,7 @@ export const RegionalEcoControlSection: React.FC<RegionalEcoControlSectionProps>
       {/* Search & Multi-filter Bar */}
       <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-2.5">
         <div className="relative sm:col-span-2">
-          <Search className="absolute left-3.5 top-1/2 -translate-y-1/2 w-4 h-4 text-emerald-300/70" />
+          <Search className="absolute left-3.5 top-1/2 -translate-y-1/2 w-4 h-4 text-[#73776C]" />
           <input
             type="text"
             value={search}
@@ -241,9 +241,9 @@ export const RegionalEcoControlSection: React.FC<RegionalEcoControlSectionProps>
           onChange={e => setDistrictFilter(e.target.value)}
           className="min-h-[44px] px-3 py-2 rounded-xl eco-glass-input text-xs font-semibold outline-none"
         >
-          <option value="all" className="bg-[#041B12] text-white">Barcha tumanlar</option>
+          <option value="all" className="bg-[#F5F1E7] text-[#26352A]">Barcha tumanlar</option>
           {districts.map(d => (
-            <option key={d.district} value={d.district} className="bg-[#041B12] text-white">
+            <option key={d.district} value={d.district} className="bg-[#F5F1E7] text-[#26352A]">
               {d.district}
             </option>
           ))}
@@ -253,21 +253,21 @@ export const RegionalEcoControlSection: React.FC<RegionalEcoControlSectionProps>
           onChange={e => setStatusFilter(e.target.value)}
           className="min-h-[44px] px-3 py-2 rounded-xl eco-glass-input text-xs font-semibold outline-none"
         >
-          <option value="all" className="bg-[#041B12] text-white">Barcha holatlar</option>
-          <option value="pending" className="bg-[#041B12] text-white">Kutilmoqda</option>
-          <option value="in_progress" className="bg-[#041B12] text-white">Jarayonda</option>
-          <option value="escalated" className="bg-[#041B12] text-white">Eskalatsiya / Xavfli</option>
-          <option value="resolved" className="bg-[#041B12] text-white">Hal etilgan</option>
-          <option value="rejected" className="bg-[#041B12] text-white">Rad etilgan</option>
+          <option value="all" className="bg-[#F5F1E7] text-[#26352A]">Barcha holatlar</option>
+          <option value="pending" className="bg-[#F5F1E7] text-[#26352A]">Kutilmoqda</option>
+          <option value="in_progress" className="bg-[#F5F1E7] text-[#26352A]">Jarayonda</option>
+          <option value="escalated" className="bg-[#F5F1E7] text-[#26352A]">Eskalatsiya / Xavfli</option>
+          <option value="resolved" className="bg-[#F5F1E7] text-[#26352A]">Hal etilgan</option>
+          <option value="rejected" className="bg-[#F5F1E7] text-[#26352A]">Rad etilgan</option>
         </select>
         <select
           value={categoryFilter}
           onChange={e => setCategoryFilter(e.target.value)}
           className="min-h-[44px] px-3 py-2 rounded-xl eco-glass-input text-xs font-semibold outline-none"
         >
-          <option value="all" className="bg-[#041B12] text-white">Barcha toifalar</option>
+          <option value="all" className="bg-[#F5F1E7] text-[#26352A]">Barcha toifalar</option>
           {Object.entries(REPORT_CATEGORY_LABELS).map(([k, lbl]) => (
-            <option key={k} value={k} className="bg-[#041B12] text-white">
+            <option key={k} value={k} className="bg-[#F5F1E7] text-[#26352A]">
               {lbl}
             </option>
           ))}
@@ -276,7 +276,7 @@ export const RegionalEcoControlSection: React.FC<RegionalEcoControlSectionProps>
 
       {/* Reports Grid with Before & After Preview */}
       {filteredReports.length === 0 ? (
-        <Eco3DSurface tone="card" className="p-10 text-center text-xs text-emerald-100/70">
+        <Eco3DSurface tone="card" className="p-10 text-center text-xs text-[#73776C]">
           Tanlangan mezonlar bo‘yicha ekologik hisobotlar topilmadi.
         </Eco3DSurface>
       ) : (
@@ -294,12 +294,12 @@ export const RegionalEcoControlSection: React.FC<RegionalEcoControlSectionProps>
               >
                 <div>
                   {/* Before / After visual strip */}
-                  <div className={`grid ${afterSrc ? 'grid-cols-2' : 'grid-cols-1'} h-40 bg-[#03140D] relative`}>
-                    <div className="relative overflow-hidden border-r border-emerald-500/15">
+                  <div className={`grid ${afterSrc ? 'grid-cols-2' : 'grid-cols-1'} h-40 bg-[#E8DCC5] relative`}>
+                    <div className="relative overflow-hidden border-r border-[#8B6545]/20">
                       {beforeSrc ? (
                         <img src={beforeSrc} alt={rep.title} referrerPolicy="no-referrer" className="w-full h-full object-cover" />
                       ) : (
-                        <div className="w-full h-full flex items-center justify-center text-[11px] text-emerald-100/55">
+                        <div className="w-full h-full flex items-center justify-center text-[11px] text-[#73776C]">
                           Oldingi rasm yo‘q
                         </div>
                       )}
@@ -310,7 +310,7 @@ export const RegionalEcoControlSection: React.FC<RegionalEcoControlSectionProps>
                     {afterSrc && (
                       <div className="relative overflow-hidden">
                         <img src={afterSrc} alt={`${rep.title} natija`} referrerPolicy="no-referrer" className="w-full h-full object-cover" />
-                        <span className="absolute bottom-1.5 right-1.5 px-2 py-0.5 rounded bg-emerald-600/90 text-[10px] font-bold text-white">
+                        <span className="absolute bottom-1.5 right-1.5 px-2 py-0.5 rounded bg-[#3F7950]/90 text-[10px] font-bold text-[#F5F1E7]">
                           Keyingi
                         </span>
                       </div>
@@ -329,23 +329,23 @@ export const RegionalEcoControlSection: React.FC<RegionalEcoControlSectionProps>
                         <span className={`w-2 h-2 rounded-full ${st.dotCls}`} />
                         <span className={st.textCls}>{st.label}</span>
                       </span>
-                      <span className="text-[11px] text-emerald-100/60 font-mono tabular-nums">
+                      <span className="text-[11px] text-[#73776C] font-mono tabular-nums">
                         {new Date(rep.createdAt).toLocaleDateString('uz-UZ')}
                       </span>
                     </div>
 
-                    <h4 className="text-sm font-extrabold text-white line-clamp-1">
+                    <h4 className="text-sm font-extrabold text-[#26352A] line-clamp-1">
                       {rep.title}
                     </h4>
 
-                    <div className="text-[11px] text-emerald-100/70 truncate flex items-center gap-1">
-                      <MapPin className="w-3.5 h-3.5 text-[#00F5A0] shrink-0" />
+                    <div className="text-[11px] text-[#73776C] truncate flex items-center gap-1">
+                      <MapPin className="w-3.5 h-3.5 text-[#3F7950] shrink-0" />
                       <span>
                         {rep.district} · {rep.schoolName || 'Maktab ko‘rsatilmagan'}
                       </span>
                     </div>
 
-                    <p className="text-[11px] text-emerald-100/80 line-clamp-2 leading-relaxed">
+                    <p className="text-[11px] text-[#73776C] line-clamp-2 leading-relaxed">
                       {rep.description}
                     </p>
                   </div>
@@ -365,7 +365,7 @@ export const RegionalEcoControlSection: React.FC<RegionalEcoControlSectionProps>
                       type="button"
                       disabled={actionBusyId === rep.id}
                       onClick={() => runAction(rep.id, 'resolve', 'Viloyat koordinatori tomonidan yakunlandi')}
-                      className="min-h-[44px] min-w-[44px] px-3 py-2 rounded-xl bg-emerald-500/15 hover:bg-emerald-500/25 border border-emerald-500/30 text-[#00F5A0] text-xs font-bold inline-flex items-center justify-center gap-1 cursor-pointer disabled:opacity-50 eco-pressable"
+                      className="min-h-[44px] min-w-[44px] px-3 py-2 rounded-xl bg-[#EAF3EC] hover:bg-[#3F7950] hover:text-[#F5F1E7] border border-[#3F7950]/35 text-[#3F7950] text-xs font-bold inline-flex items-center justify-center gap-1 cursor-pointer disabled:opacity-50 eco-pressable transition-colors"
                       title="Hal qilindi deb belgilash"
                     >
                       <CheckCircle2 className="w-4 h-4" />
@@ -380,22 +380,22 @@ export const RegionalEcoControlSection: React.FC<RegionalEcoControlSectionProps>
 
       {/* Inspection & Re-dispatch Modal */}
       {inspectReport && (
-        <div className="fixed inset-0 z-50 bg-black/80 backdrop-blur-md flex items-center justify-center p-4 overflow-y-auto">
-          <Eco3DSurface tone="panel" className="w-full max-w-2xl p-5 space-y-4 shadow-2xl my-auto">
+        <div className="fixed inset-0 z-50 bg-[#26352A]/55 backdrop-blur-md flex items-center justify-center p-4 overflow-y-auto">
+          <Eco3DSurface tone="panel" className="w-full max-w-2xl p-5 space-y-4 shadow-2xl my-auto text-[#26352A]">
             <div className="flex items-start justify-between gap-3">
               <div className="space-y-0.5 min-w-0">
-                <div className="text-[11px] font-bold uppercase tracking-wider text-[#00F5A0]">
+                <div className="text-[11px] font-bold uppercase tracking-wider text-[#3F7950]">
                   Ekologik Nazorat Tafsiloti · {inspectReport.district}
                 </div>
-                <h3 className="text-lg font-black text-white">{inspectReport.title}</h3>
-                <p className="text-xs text-emerald-100/70">
+                <h3 className="text-lg font-black text-[#26352A]">{inspectReport.title}</h3>
+                <p className="text-xs text-[#73776C]">
                   {inspectReport.schoolName || 'Maktab ko‘rsatilmagan'} · Xabar beruvchi: {inspectReport.reporterName}
                 </p>
               </div>
               <button
                 type="button"
                 onClick={() => setInspectReport(null)}
-                className="min-h-[44px] min-w-[44px] flex items-center justify-center rounded-xl eco-well text-emerald-100/75 hover:text-white cursor-pointer shrink-0"
+                className="min-h-[44px] min-w-[44px] flex items-center justify-center rounded-xl eco-glass-subtle text-[#73776C] hover:text-[#26352A] cursor-pointer shrink-0"
               >
                 <XCircle className="w-5 h-5" />
               </button>
@@ -404,7 +404,7 @@ export const RegionalEcoControlSection: React.FC<RegionalEcoControlSectionProps>
             {/* Side-by-side Before & After Photos */}
             <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
               <div className="space-y-1">
-                <div className="text-[11px] font-bold text-emerald-100/75">Oldingi holat (Muammo rasmi)</div>
+                <div className="text-[11px] font-bold text-[#73776C]">Oldingi holat (Muammo rasmi)</div>
                 <div className="h-48 rounded-2xl overflow-hidden eco-photo-frame eco-well">
                   {inspectReport.imageUrl ? (
                     <img
@@ -414,14 +414,14 @@ export const RegionalEcoControlSection: React.FC<RegionalEcoControlSectionProps>
                       className="w-full h-full object-cover"
                     />
                   ) : (
-                    <div className="w-full h-full flex items-center justify-center text-xs text-emerald-100/55">
+                    <div className="w-full h-full flex items-center justify-center text-xs text-[#73776C]">
                       Rasm yuklanmagan
                     </div>
                   )}
                 </div>
               </div>
               <div className="space-y-1">
-                <div className="text-[11px] font-bold text-[#00F5A0]">Keyingi holat (Natija rasmi)</div>
+                <div className="text-[11px] font-bold text-[#3F7950]">Keyingi holat (Natija rasmi)</div>
                 <div className="h-48 rounded-2xl overflow-hidden eco-photo-frame eco-well">
                   {inspectReport.resolvedImageUrl ? (
                     <img
@@ -431,7 +431,7 @@ export const RegionalEcoControlSection: React.FC<RegionalEcoControlSectionProps>
                       className="w-full h-full object-cover"
                     />
                   ) : (
-                    <div className="w-full h-full flex items-center justify-center text-xs text-emerald-100/55 px-4 text-center">
+                    <div className="w-full h-full flex items-center justify-center text-xs text-[#73776C] px-4 text-center">
                       Hozircha bartaraf etilgan keyingi rasm yuklanmagan
                     </div>
                   )}
@@ -439,14 +439,14 @@ export const RegionalEcoControlSection: React.FC<RegionalEcoControlSectionProps>
               </div>
             </div>
 
-            <p className="text-xs text-emerald-100/85 leading-relaxed p-3 rounded-xl eco-well">
+            <p className="text-xs text-[#26352A] leading-relaxed p-3 rounded-xl eco-well">
               {inspectReport.description}
             </p>
 
             {/* Status history */}
             {Array.isArray(inspectReport.statusHistory) && inspectReport.statusHistory.length > 0 && (
               <div className="space-y-1.5">
-                <div className="text-[11px] font-bold text-emerald-100/70 flex items-center gap-1">
+                <div className="text-[11px] font-bold text-[#73776C] flex items-center gap-1">
                   <Clock className="w-3.5 h-3.5" />
                   <span>Ko‘rib chiqish tarixi</span>
                 </div>
@@ -454,12 +454,12 @@ export const RegionalEcoControlSection: React.FC<RegionalEcoControlSectionProps>
                   {inspectReport.statusHistory.map((ev, i) => (
                     <div
                       key={i}
-                      className="px-2.5 py-1.5 rounded-lg eco-well flex items-center justify-between gap-2 text-emerald-100/85"
+                      className="px-2.5 py-1.5 rounded-lg eco-well flex items-center justify-between gap-2 text-[#26352A]"
                     >
                       <span className="truncate">
-                        <b className="text-[#00F5A0]">{ev.actorName}</b>: {ev.note || ev.status}
+                        <b className="text-[#3F7950]">{ev.actorName}</b>: {ev.note || ev.status}
                       </span>
-                      <span className="font-mono text-[10px] text-emerald-100/60 tabular-nums shrink-0">
+                      <span className="font-mono text-[10px] text-[#73776C] tabular-nums shrink-0">
                         {new Date(ev.timestamp).toLocaleDateString('uz-UZ')}
                       </span>
                     </div>
@@ -469,9 +469,9 @@ export const RegionalEcoControlSection: React.FC<RegionalEcoControlSectionProps>
             )}
 
             {/* Dispatch to district coordinator */}
-            <div className="p-3.5 rounded-2xl eco-well border border-emerald-500/25 space-y-2.5 text-xs">
-              <div className="font-extrabold text-white flex items-center gap-1.5">
-                <ShieldAlert className="w-4 h-4 text-amber-300" />
+            <div className="p-3.5 rounded-2xl eco-well border border-[#3F7950]/25 space-y-2.5 text-xs">
+              <div className="font-extrabold text-[#26352A] flex items-center gap-1.5">
+                <ShieldAlert className="w-4 h-4 text-[#8B6545]" />
                 <span>Tuman koordinatoriga qayta ishlash uchun yuborish yoki qaror qabul qilish</span>
               </div>
               <div className="grid grid-cols-1 sm:grid-cols-3 gap-2">
@@ -481,7 +481,7 @@ export const RegionalEcoControlSection: React.FC<RegionalEcoControlSectionProps>
                   className="min-h-[44px] px-3 py-2 rounded-xl eco-glass-input outline-none"
                 >
                   {districts.map(d => (
-                    <option key={d.district} value={d.district} className="bg-[#041B12] text-white">
+                    <option key={d.district} value={d.district} className="bg-[#F5F1E7] text-[#26352A]">
                       {d.district}
                     </option>
                   ))}
@@ -509,7 +509,7 @@ export const RegionalEcoControlSection: React.FC<RegionalEcoControlSectionProps>
                   type="button"
                   disabled={actionBusyId === inspectReport.id}
                   onClick={() => runAction(inspectReport.id, 'resolve')}
-                  className="min-h-[44px] px-3 py-2 rounded-xl bg-emerald-500/15 hover:bg-emerald-500/25 border border-emerald-500/30 text-[#00F5A0] font-bold cursor-pointer disabled:opacity-50"
+                  className="min-h-[44px] px-3 py-2 rounded-xl bg-[#EAF3EC] hover:bg-[#3F7950] hover:text-[#F5F1E7] border border-[#3F7950]/35 text-[#3F7950] font-bold cursor-pointer disabled:opacity-50 transition-colors"
                 >
                   Hal qilindi
                 </button>
@@ -517,7 +517,7 @@ export const RegionalEcoControlSection: React.FC<RegionalEcoControlSectionProps>
                   type="button"
                   disabled={actionBusyId === inspectReport.id}
                   onClick={() => runAction(inspectReport.id, 'escalate')}
-                  className="min-h-[44px] px-3 py-2 rounded-xl bg-rose-500/15 hover:bg-rose-500/25 border border-rose-500/30 text-rose-300 font-bold cursor-pointer disabled:opacity-50"
+                  className="min-h-[44px] px-3 py-2 rounded-xl bg-rose-50 hover:bg-rose-100 border border-rose-300 text-rose-700 font-bold cursor-pointer disabled:opacity-50"
                 >
                   Ustuvor nazorat
                 </button>
@@ -525,7 +525,7 @@ export const RegionalEcoControlSection: React.FC<RegionalEcoControlSectionProps>
                   type="button"
                   disabled={actionBusyId === inspectReport.id}
                   onClick={() => runAction(inspectReport.id, 'reject')}
-                  className="min-h-[44px] px-3 py-2 rounded-xl eco-well text-emerald-100/80 hover:text-white font-bold cursor-pointer disabled:opacity-50"
+                  className="min-h-[44px] px-3 py-2 rounded-xl eco-glass-subtle hover:bg-[#E8DCC5] text-[#26352A] font-bold cursor-pointer disabled:opacity-50"
                 >
                   Rad etish
                 </button>

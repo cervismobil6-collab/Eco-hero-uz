@@ -13,10 +13,10 @@ export const EcoGiftLeavesArt: React.FC<{ className?: string }> = ({ className =
   const imgSrc = resolveMediaUrl(resolveSiteImage('quickGiftLeavesUrl', giftLeavesImg));
   return (
     <div
-      className={`relative rounded-2xl overflow-hidden eco-well shadow-[0_6px_18px_rgba(0,0,0,0.45)] flex items-center justify-center shrink-0 ${className}`}
+      className={`relative rounded-2xl overflow-hidden eco-well shadow-[0_6px_16px_rgba(38,53,42,0.12)] flex items-center justify-center shrink-0 ${className}`}
     >
       {failed ? (
-        <Gift className="w-7 h-7 text-amber-400" />
+        <Gift className="w-7 h-7 text-[#D6A83E]" />
       ) : (
         <img
           src={imgSrc}
@@ -43,10 +43,10 @@ export const EcoChampionshipTrophyArt: React.FC<{ className?: string }> = ({ cla
   const imgSrc = resolveMediaUrl(resolveSiteImage('quickChampionshipCupUrl', championshipCupImg));
   return (
     <div
-      className={`relative rounded-2xl overflow-hidden eco-well border-amber-400/35 shadow-[0_8px_24px_rgba(245,158,11,0.2)] flex items-center justify-center shrink-0 ${className}`}
+      className={`relative rounded-2xl overflow-hidden eco-well border-[#D6A83E]/45 shadow-[0_8px_20px_rgba(214,168,62,0.2)] flex items-center justify-center shrink-0 ${className}`}
     >
       {failed ? (
-        <Trophy className="w-10 h-10 text-amber-400" />
+        <Trophy className="w-10 h-10 text-[#D6A83E]" />
       ) : (
         <img
           src={imgSrc}
@@ -73,10 +73,10 @@ export const EcoTargetArt: React.FC<{ className?: string }> = ({ className = 'w-
   const imgSrc = resolveMediaUrl(resolveSiteImage('quickMissionTargetUrl', missionTargetImg));
   return (
     <div
-      className={`relative rounded-xl overflow-hidden eco-well border-emerald-400/30 shadow-[0_6px_16px_rgba(16,185,129,0.2)] flex items-center justify-center shrink-0 ${className}`}
+      className={`relative rounded-xl overflow-hidden eco-well border-[#3F7950]/30 shadow-[0_6px_14px_rgba(63,121,80,0.16)] flex items-center justify-center shrink-0 ${className}`}
     >
       {failed ? (
-        <Target className="w-6 h-6 text-emerald-400" />
+        <Target className="w-6 h-6 text-[#3F7950]" />
       ) : (
         <img
           src={imgSrc}
@@ -103,10 +103,10 @@ export const EcoMiniGiftArt: React.FC<{ className?: string }> = ({ className = '
   const imgSrc = resolveMediaUrl(resolveSiteImage('quickInviteGiftUrl', inviteGiftImg));
   return (
     <div
-      className={`relative rounded-xl overflow-hidden eco-well border-emerald-400/30 shadow-[0_6px_16px_rgba(16,185,129,0.18)] flex items-center justify-center shrink-0 ${className}`}
+      className={`relative rounded-xl overflow-hidden eco-well border-[#3F7950]/30 shadow-[0_6px_14px_rgba(63,121,80,0.14)] flex items-center justify-center shrink-0 ${className}`}
     >
       {failed ? (
-        <Gift className="w-5 h-5 text-emerald-400" />
+        <Gift className="w-5 h-5 text-[#3F7950]" />
       ) : (
         <img
           src={imgSrc}

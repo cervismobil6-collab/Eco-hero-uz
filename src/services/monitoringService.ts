@@ -38,22 +38,22 @@ export const AQI_SCALE_LEGEND: AqiScaleMeta[] = [
     labelUz: 'Yaxshi',
     shortLabelUz: 'Yaxshi',
     descriptionUz: "Havo toza, barcha faoliyat turlari uchun qulay.",
-    hexColor: '#22c55e',
-    bgClass: 'bg-emerald-500/18',
-    borderClass: 'border-emerald-400/45',
-    textClass: 'text-emerald-300',
-    badgeClass: 'bg-emerald-500/20 text-emerald-200 border-emerald-400/45',
+    hexColor: '#3F7950',
+    bgClass: 'bg-[#EAF3EC]',
+    borderClass: 'border-[#3F7950]/35',
+    textClass: 'text-[#3F7950]',
+    badgeClass: 'bg-[#3F7950]/14 text-[#3F7950] border-[#3F7950]/35',
   },
   {
     level: 'moderate',
     labelUz: "O'rtacha",
     shortLabelUz: "O'rtacha",
     descriptionUz: "Umuman maqbul, juda sezgir insonlar ehtiyot bo'lishi mumkin.",
-    hexColor: '#eab308',
-    bgClass: 'bg-yellow-500/18',
-    borderClass: 'border-yellow-400/45',
-    textClass: 'text-yellow-300',
-    badgeClass: 'bg-yellow-500/20 text-yellow-200 border-yellow-400/45',
+    hexColor: '#D6A83E',
+    bgClass: 'bg-[#FAF3E3]',
+    borderClass: 'border-[#D6A83E]/45',
+    textClass: 'text-[#8B6545]',
+    badgeClass: 'bg-[#D6A83E]/20 text-[#8B6545] border-[#D6A83E]/45',
   },
   {
     level: 'sensitive',
@@ -61,10 +61,10 @@ export const AQI_SCALE_LEGEND: AqiScaleMeta[] = [
     shortLabelUz: 'Sezgir guruhlar',
     descriptionUz: "Bolalar, keksalar va nafas yo'li kasalliklari borlar uzoq yuklamadan tiyilsin.",
     hexColor: '#f97316',
-    bgClass: 'bg-orange-500/18',
-    borderClass: 'border-orange-400/45',
-    textClass: 'text-orange-300',
-    badgeClass: 'bg-orange-500/20 text-orange-200 border-orange-400/45',
+    bgClass: 'bg-orange-50',
+    borderClass: 'border-orange-500/35',
+    textClass: 'text-orange-700',
+    badgeClass: 'bg-orange-500/15 text-orange-800 border-orange-500/35',
   },
   {
     level: 'unhealthy',
@@ -72,10 +72,10 @@ export const AQI_SCALE_LEGEND: AqiScaleMeta[] = [
     shortLabelUz: 'Yomon',
     descriptionUz: "Barcha guruhlarda noqulaylik bo'lishi mumkin; ochiq havodagi mashqlarni kamaytiring.",
     hexColor: '#ef4444',
-    bgClass: 'bg-red-500/18',
-    borderClass: 'border-red-400/45',
-    textClass: 'text-red-300',
-    badgeClass: 'bg-red-500/20 text-red-200 border-red-400/45',
+    bgClass: 'bg-rose-50',
+    borderClass: 'border-rose-500/35',
+    textClass: 'text-rose-700',
+    badgeClass: 'bg-rose-500/15 text-rose-800 border-rose-500/35',
   },
   {
     level: 'very_unhealthy',
@@ -83,10 +83,10 @@ export const AQI_SCALE_LEGEND: AqiScaleMeta[] = [
     shortLabelUz: 'Juda yomon',
     descriptionUz: "Sog'liq uchun jiddiy xavf ehtimoli yuqori; tashqarida uzoq qolmang.",
     hexColor: '#a855f7',
-    bgClass: 'bg-purple-500/18',
-    borderClass: 'border-purple-400/45',
-    textClass: 'text-purple-300',
-    badgeClass: 'bg-purple-500/20 text-purple-200 border-purple-400/45',
+    bgClass: 'bg-purple-50',
+    borderClass: 'border-purple-500/35',
+    textClass: 'text-purple-700',
+    badgeClass: 'bg-purple-500/15 text-purple-800 border-purple-500/35',
   },
   {
     level: 'hazardous',
@@ -94,10 +94,10 @@ export const AQI_SCALE_LEGEND: AqiScaleMeta[] = [
     shortLabelUz: 'Xavfli',
     descriptionUz: "Favqulodda darajada yuqori ifloslanish; yopiq xonada qolish tavsiya etiladi.",
     hexColor: '#991b1b',
-    bgClass: 'bg-rose-900/35',
-    borderClass: 'border-rose-500/55',
-    textClass: 'text-rose-200',
-    badgeClass: 'bg-rose-900/45 text-rose-100 border-rose-500/55',
+    bgClass: 'bg-rose-100',
+    borderClass: 'border-rose-700/40',
+    textClass: 'text-rose-900',
+    badgeClass: 'bg-rose-700/15 text-rose-900 border-rose-700/40',
   },
 ];
 
@@ -106,11 +106,11 @@ const UNKNOWN_AQI_META: AqiScaleMeta = {
   labelUz: "Ma'lumot mavjud emas",
   shortLabelUz: "Noma'lum",
   descriptionUz: "Ushbu ko'rsatkich bo'yicha tasdiqlangan ma'lumot kelmadi.",
-  hexColor: '#64748b',
-  bgClass: 'bg-slate-500/15',
-  borderClass: 'border-slate-400/35',
-  textClass: 'text-slate-300',
-  badgeClass: 'bg-slate-500/20 text-slate-200 border-slate-400/35',
+  hexColor: '#73776C',
+  bgClass: 'bg-[#E8DCC5]/65',
+  borderClass: 'border-[#8B6545]/25',
+  textClass: 'text-[#73776C]',
+  badgeClass: 'bg-[#E8DCC5] text-[#73776C] border-[#8B6545]/25',
 };
 
 /**
@@ -222,9 +222,9 @@ export function evaluatePollutantStatus(
     return {
       statusLabelUz: "Ma'lumot mavjud emas",
       ratioPct: null,
-      colorClass: 'text-slate-300',
-      barClass: 'bg-slate-500/40',
-      badgeClass: 'bg-slate-500/20 text-slate-300 border-slate-400/30',
+      colorClass: 'text-[#73776C]',
+      barClass: 'bg-[#8B6545]/30',
+      badgeClass: 'bg-[#E8DCC5]/70 text-[#73776C] border-[#8B6545]/25',
     };
   }
   const ratio = value / Math.max(1, safeLimit);
@@ -233,35 +233,35 @@ export function evaluatePollutantStatus(
     return {
       statusLabelUz: 'Me’yorida (xavfsiz)',
       ratioPct,
-      colorClass: 'text-emerald-300',
-      barClass: 'bg-emerald-400',
-      badgeClass: 'bg-emerald-500/20 text-emerald-200 border-emerald-400/40',
+      colorClass: 'text-[#3F7950]',
+      barClass: 'bg-[#3F7950]',
+      badgeClass: 'bg-[#EAF3EC] text-[#3F7950] border-[#3F7950]/35',
     };
   }
   if (ratio <= 1.0) {
     return {
       statusLabelUz: 'Me’yorga yaqin',
       ratioPct,
-      colorClass: 'text-yellow-300',
-      barClass: 'bg-yellow-400',
-      badgeClass: 'bg-yellow-500/20 text-yellow-200 border-yellow-400/40',
+      colorClass: 'text-[#8B6545]',
+      barClass: 'bg-[#D6A83E]',
+      badgeClass: 'bg-[#FAF3E3] text-[#8B6545] border-[#D6A83E]/45',
     };
   }
   if (ratio <= 1.75) {
     return {
       statusLabelUz: 'Me’yordan yuqori',
       ratioPct,
-      colorClass: 'text-orange-300',
-      barClass: 'bg-orange-400',
-      badgeClass: 'bg-orange-500/20 text-orange-200 border-orange-400/40',
+      colorClass: 'text-orange-700',
+      barClass: 'bg-orange-500',
+      badgeClass: 'bg-orange-50 text-orange-800 border-orange-400/45',
     };
   }
   return {
     statusLabelUz: 'Yuqori daraja',
     ratioPct,
-    colorClass: 'text-red-300',
-    barClass: 'bg-red-500',
-    badgeClass: 'bg-red-500/20 text-red-200 border-red-400/40',
+    colorClass: 'text-rose-700',
+    barClass: 'bg-rose-600',
+    badgeClass: 'bg-rose-50 text-rose-800 border-rose-400/45',
   };
 }
 

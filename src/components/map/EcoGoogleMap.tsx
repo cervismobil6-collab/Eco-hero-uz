@@ -72,7 +72,7 @@ const GMP_LIBRARIES: ('marker' | 'places')[] = ['marker', 'places'];
 const FALLBACK_REPORT_SVG =
   'data:image/svg+xml;utf8,' +
   encodeURIComponent(
-    `<svg xmlns="http://www.w3.org/2000/svg" width="320" height="180" viewBox="0 0 320 180"><defs><linearGradient id="g" x1="0" x2="1" y1="0" y2="1"><stop offset="0%" stop-color="#071812"/><stop offset="100%" stop-color="#040D0A"/></linearGradient></defs><rect width="320" height="180" fill="url(#g)"/><text x="50%" y="50%" dominant-baseline="middle" text-anchor="middle" fill="#6ee7b7" font-family="sans-serif" font-size="13">Rasm mavjud emas</text></svg>`
+    `<svg xmlns="http://www.w3.org/2000/svg" width="320" height="180" viewBox="0 0 320 180"><defs><linearGradient id="g" x1="0" x2="1" y1="0" y2="1"><stop offset="0%" stop-color="#F5F1E7"/><stop offset="100%" stop-color="#E8DCC5"/></linearGradient></defs><rect width="320" height="180" fill="url(#g)"/><text x="50%" y="50%" dominant-baseline="middle" text-anchor="middle" fill="#3F7950" font-family="sans-serif" font-size="13">Rasm mavjud emas</text></svg>`
   );
 
 // Exact category palette matching EcoHero map specification:
@@ -85,56 +85,56 @@ export const REPORT_COLOR_MAP: Record<
     bg: '#ef4444',
     border: '#991b1b',
     label: 'Chiqindi',
-    badgeClass: 'bg-red-500/20 text-red-300 border-red-500/40',
+    badgeClass: 'bg-rose-50/95 text-rose-800 border-rose-500/40',
   },
   water: {
     bg: '#0284c7',
     border: '#075985',
     label: 'Suv muammosi',
-    badgeClass: 'bg-sky-500/20 text-sky-300 border-sky-500/40',
+    badgeClass: 'bg-sky-50/95 text-sky-800 border-sky-500/40',
   },
   deforestation: {
     bg: '#92400e',
     border: '#451a03',
     label: 'Daraxt kesilishi',
-    badgeClass: 'bg-amber-700/25 text-amber-300 border-amber-600/40',
+    badgeClass: 'bg-[#FAF3E3]/95 text-[#8B6545] border-[#8B6545]/40',
   },
   air: {
     bg: '#7c3aed',
     border: '#4c1d95',
     label: 'Ekologik ifloslanish',
-    badgeClass: 'bg-violet-500/20 text-violet-300 border-violet-500/40',
+    badgeClass: 'bg-violet-50/95 text-violet-800 border-violet-500/40',
   },
   electrical_hazard: {
     bg: '#7c3aed',
     border: '#4c1d95',
     label: 'Elektr / texnogen xavf',
-    badgeClass: 'bg-violet-500/20 text-violet-300 border-violet-500/40',
+    badgeClass: 'bg-violet-50/95 text-violet-800 border-violet-500/40',
   },
   chemical_hazard: {
     bg: '#7c3aed',
     border: '#4c1d95',
     label: 'Kimyoviy ifloslanish',
-    badgeClass: 'bg-violet-500/20 text-violet-300 border-violet-500/40',
+    badgeClass: 'bg-violet-50/95 text-violet-800 border-violet-500/40',
   },
   greening_needed: {
     bg: '#16a34a',
     border: '#14532d',
     label: 'Yashil hudud / daraxt',
-    badgeClass: 'bg-emerald-500/20 text-emerald-300 border-emerald-500/40',
+    badgeClass: 'bg-[#EAF3EC]/95 text-[#3F7950] border-[#3F7950]/40',
   },
 };
 
 const STATUS_BADGES: Record<string, { label: string; cls: string }> = {
-  pending: { label: 'Kutilmoqda', cls: 'bg-amber-500/20 text-amber-300 border-amber-500/35' },
-  pending_review: { label: 'Tekshiruvda', cls: 'bg-amber-500/20 text-amber-300 border-amber-500/35' },
-  verified: { label: 'Tasdiqlangan', cls: 'bg-sky-500/20 text-sky-300 border-sky-500/35' },
-  approved: { label: 'Tasdiqlangan', cls: 'bg-sky-500/20 text-sky-300 border-sky-500/35' },
-  assigned: { label: 'Biriktirilgan', cls: 'bg-indigo-500/20 text-indigo-300 border-indigo-500/35' },
-  in_progress: { label: 'Jarayonda', cls: 'bg-indigo-500/20 text-indigo-300 border-indigo-500/35' },
-  escalated: { label: 'Nazoratda', cls: 'bg-rose-500/20 text-rose-300 border-rose-500/35' },
-  resolved: { label: 'Hal etilgan', cls: 'bg-emerald-500/20 text-emerald-300 border-emerald-500/40' },
-  rejected: { label: 'Rad etilgan', cls: 'bg-emerald-950/60 text-emerald-100/75 border-emerald-400/25' },
+  pending: { label: 'Kutilmoqda', cls: 'bg-[#FAF3E3]/95 text-[#8B6545] border-[#D6A83E]/45' },
+  pending_review: { label: 'Tekshiruvda', cls: 'bg-[#FAF3E3]/95 text-[#8B6545] border-[#D6A83E]/45' },
+  verified: { label: 'Tasdiqlangan', cls: 'bg-[#E6F4F1]/95 text-[#2C6B60] border-[#54AFA0]/40' },
+  approved: { label: 'Tasdiqlangan', cls: 'bg-[#E6F4F1]/95 text-[#2C6B60] border-[#54AFA0]/40' },
+  assigned: { label: 'Biriktirilgan', cls: 'bg-indigo-50/95 text-indigo-800 border-indigo-500/35' },
+  in_progress: { label: 'Jarayonda', cls: 'bg-indigo-50/95 text-indigo-800 border-indigo-500/35' },
+  escalated: { label: 'Nazoratda', cls: 'bg-rose-50/95 text-rose-800 border-rose-500/35' },
+  resolved: { label: 'Hal etilgan', cls: 'bg-[#EAF3EC]/95 text-[#3F7950] border-[#3F7950]/40' },
+  rejected: { label: 'Rad etilgan', cls: 'bg-[#E8DCC5]/95 text-[#73776C] border-[#8B6545]/30' },
 };
 
 function resolveGoogleMapType(style: MapBaseStyleId): google.maps.MapTypeId | string {
@@ -483,7 +483,7 @@ const GooglePlacesQuickSearch: React.FC<{
   return (
     <div className="hidden md:block absolute top-3 left-1/2 -translate-x-1/2 z-20 w-72 lg:w-80 pointer-events-auto">
       <div className="relative">
-        <Search className="w-3.5 h-3.5 text-emerald-400 absolute left-3 top-1/2 -translate-y-1/2 pointer-events-none" />
+        <Search className="w-3.5 h-3.5 text-[#3F7950] absolute left-3 top-1/2 -translate-y-1/2 pointer-events-none" />
         <input
           type="text"
           value={queryText}
@@ -492,7 +492,7 @@ const GooglePlacesQuickSearch: React.FC<{
           className="w-full min-h-[38px] pl-8 pr-8 rounded-xl eco-glass-input text-xs shadow-lg"
         />
         {loading ? (
-          <Loader2 className="w-3.5 h-3.5 text-emerald-400 animate-spin absolute right-2.5 top-1/2 -translate-y-1/2" />
+          <Loader2 className="w-3.5 h-3.5 text-[#3F7950] animate-spin absolute right-2.5 top-1/2 -translate-y-1/2" />
         ) : (
           queryText && (
             <button
@@ -502,7 +502,7 @@ const GooglePlacesQuickSearch: React.FC<{
                 setSuggestions([]);
               }}
               aria-label="Tozalash"
-              className="absolute right-2 top-1/2 -translate-y-1/2 text-emerald-200/70 hover:text-white cursor-pointer"
+              className="absolute right-2 top-1/2 -translate-y-1/2 text-[#73776C] hover:text-[#26352A] cursor-pointer"
             >
               <X className="w-3.5 h-3.5" />
             </button>
@@ -511,15 +511,15 @@ const GooglePlacesQuickSearch: React.FC<{
       </div>
 
       {suggestions.length > 0 && (
-        <ul className="mt-1.5 rounded-xl eco-glass-modal overflow-hidden divide-y divide-emerald-500/15">
+        <ul className="mt-1.5 rounded-xl eco-glass-modal overflow-hidden divide-y divide-[#8B6545]/15">
           {suggestions.map((s, idx) => (
             <li key={idx}>
               <button
                 type="button"
                 onClick={() => void handleSelectSuggestion(s)}
-                className="w-full px-3 py-2 text-left text-xs hover:bg-emerald-500/15 text-emerald-50 flex items-center gap-2 transition-colors cursor-pointer"
+                className="w-full px-3 py-2 text-left text-xs hover:bg-[#EAF3EC] text-[#26352A] flex items-center gap-2 transition-colors cursor-pointer"
               >
-                <MapPin className="w-3.5 h-3.5 text-emerald-400 shrink-0" />
+                <MapPin className="w-3.5 h-3.5 text-[#3F7950] shrink-0" />
                 <span className="truncate">{s.placePrediction?.text.text}</span>
               </button>
             </li>
@@ -550,10 +550,10 @@ const SchoolAdvancedMarker: React.FC<{
       <div
         className={`flex items-center gap-1.5 px-2 py-1 rounded-full shadow-lg border-2 transition-transform cursor-pointer select-none ${
           isSelected
-            ? 'scale-115 bg-emerald-500 border-white text-slate-950 ring-2 ring-emerald-300'
+            ? 'scale-115 bg-[#D6A83E] border-[#F5F1E7] text-[#26352A] ring-2 ring-[#D6A83E]/60'
             : isTop3
-              ? 'bg-emerald-600 border-amber-300 text-white hover:scale-105'
-              : 'bg-teal-700 border-emerald-200 text-white hover:scale-105'
+              ? 'bg-[#3F7950] border-[#D6A83E] text-[#F5F1E7] hover:scale-105'
+              : 'bg-[#54AFA0] border-[#F5F1E7] text-[#F5F1E7] hover:scale-105'
         }`}
       >
         <span className="w-2 h-2 rounded-full bg-white shrink-0" />
@@ -605,7 +605,7 @@ const ReportAdvancedMarker: React.FC<{
         />
         {stateTone === 'verified' && !isSelected && (
           <span
-            className="absolute -top-1 -right-1 w-3.5 h-3.5 rounded-full bg-sky-400 border-2 border-[#040D0A] shadow"
+            className="absolute -top-1 -right-1 w-3.5 h-3.5 rounded-full bg-sky-500 border-2 border-[#F5F1E7] shadow"
             title="Tasdiqlangan"
           />
         )}
@@ -883,7 +883,7 @@ const GoogleMapInner: React.FC<Omit<EcoGoogleMapProps, 'apiKey'>> = ({
                 title={`${count} ta obyekt — yaqinlashtirish uchun bosing`}
                 onClick={() => handleClusterClick(props.cluster_id, lat, lng)}
               >
-                <div className="min-w-[38px] h-[38px] px-2 rounded-full bg-[#071812]/95 border-2 border-emerald-400 text-emerald-200 font-mono text-xs font-bold shadow-[0_0_16px_rgba(16,185,129,0.45)] flex items-center justify-center hover:scale-110 transition-transform cursor-pointer select-none">
+                <div className="min-w-[38px] h-[38px] px-2 rounded-full bg-[#F5F1E7]/95 border-2 border-[#3F7950] text-[#3F7950] font-mono text-xs font-bold shadow-md flex items-center justify-center hover:scale-110 transition-transform cursor-pointer select-none">
                   {props.point_count_abbreviated || count}
                 </div>
               </AdvancedMarker>
@@ -985,8 +985,8 @@ const GoogleMapInner: React.FC<Omit<EcoGoogleMapProps, 'apiKey'>> = ({
             pixelOffset={[0, -34]}
             onCloseClick={() => setPreviewReportId(null)}
           >
-            <div className="w-[248px] sm:w-[272px] eco-glass-modal text-white rounded-xl overflow-hidden">
-              <div className="relative h-28 w-full bg-[#04140D] overflow-hidden">
+            <div className="w-[248px] sm:w-[272px] eco-glass-modal text-[#26352A] rounded-xl overflow-hidden">
+              <div className="relative h-28 w-full bg-[#E8DCC5] overflow-hidden">
                 <img
                   src={previewReport.imageUrl || FALLBACK_REPORT_SVG}
                   alt={previewReport.title}
@@ -999,7 +999,7 @@ const GoogleMapInner: React.FC<Omit<EcoGoogleMapProps, 'apiKey'>> = ({
                 <span
                   className={`absolute top-2 left-2 px-2 py-0.5 rounded-lg text-[10px] font-bold border backdrop-blur-md ${
                     REPORT_COLOR_MAP[previewReport.category]?.badgeClass ||
-                    'bg-[#042015]/80 text-white border-emerald-400/25'
+                    'bg-[#F5F1E7]/95 text-[#26352A] border-[#8B6545]/25'
                   }`}
                 >
                   {REPORT_COLOR_MAP[previewReport.category]?.label || previewReport.category}
@@ -1007,7 +1007,7 @@ const GoogleMapInner: React.FC<Omit<EcoGoogleMapProps, 'apiKey'>> = ({
                 <span
                   className={`absolute bottom-2 right-2 px-2 py-0.5 rounded-lg text-[10px] font-bold border backdrop-blur-md ${
                     STATUS_BADGES[String(previewReport.status).toLowerCase()]?.cls ||
-                    'bg-[#042015]/80 text-white border-emerald-400/25'
+                    'bg-[#F5F1E7]/95 text-[#26352A] border-[#8B6545]/25'
                   }`}
                 >
                   {STATUS_BADGES[String(previewReport.status).toLowerCase()]?.label ||
@@ -1015,17 +1015,17 @@ const GoogleMapInner: React.FC<Omit<EcoGoogleMapProps, 'apiKey'>> = ({
                 </span>
               </div>
               <div className="p-2.5 space-y-1.5">
-                <h4 className="text-xs font-bold text-white leading-snug line-clamp-2">
+                <h4 className="text-xs font-bold text-[#26352A] leading-snug line-clamp-2">
                   {previewReport.title}
                 </h4>
-                <p className="text-[11px] text-emerald-100/80 flex items-start gap-1 leading-tight">
-                  <MapPin className="w-3 h-3 text-emerald-400 shrink-0 mt-0.5" />
+                <p className="text-[11px] text-[#73776C] flex items-start gap-1 leading-tight">
+                  <MapPin className="w-3 h-3 text-[#3F7950] shrink-0 mt-0.5" />
                   <span className="line-clamp-2">
                     {previewReport.address || `${previewReport.district}, ${previewReport.region}`}
                   </span>
                 </p>
-                <p className="text-[10px] text-emerald-200/65 flex items-center gap-1">
-                  <Calendar className="w-3 h-3 text-emerald-400 shrink-0" />
+                <p className="text-[10px] text-[#73776C] flex items-center gap-1">
+                  <Calendar className="w-3 h-3 text-[#3F7950] shrink-0" />
                   <span>{formatDateUz(previewReport.createdAt)}</span>
                 </p>
                 <button
@@ -1034,7 +1034,7 @@ const GoogleMapInner: React.FC<Omit<EcoGoogleMapProps, 'apiKey'>> = ({
                     setPreviewReportId(null);
                     onSelectReport(previewReport);
                   }}
-                  className="w-full mt-1 min-h-[34px] rounded-xl bg-emerald-500 hover:bg-emerald-400 text-slate-950 text-xs font-bold flex items-center justify-center gap-1.5 transition-colors cursor-pointer"
+                  className="w-full mt-1 min-h-[34px] rounded-xl eco-btn-neon text-xs flex items-center justify-center gap-1.5 cursor-pointer"
                 >
                   <Eye className="w-3.5 h-3.5" />
                   Batafsil ko‘rish
@@ -1053,31 +1053,31 @@ const GoogleMapInner: React.FC<Omit<EcoGoogleMapProps, 'apiKey'>> = ({
               pixelOffset={[0, -24]}
               onCloseClick={() => setPreviewSchoolId(null)}
             >
-              <div className="w-[240px] eco-glass-modal text-white rounded-xl p-3 space-y-1.5">
+              <div className="w-[240px] eco-glass-modal text-[#26352A] rounded-xl p-3 space-y-1.5">
                 <div className="flex items-center justify-between gap-2">
-                  <span className="text-[10px] font-bold uppercase tracking-wider text-emerald-400">
+                  <span className="text-[10px] font-bold uppercase tracking-wider text-[#3F7950]">
                     Maktab #{previewSchool.number || 'Eko'}
                   </span>
-                  <span className="text-[10px] font-semibold px-1.5 py-0.5 rounded bg-emerald-500/20 text-emerald-300 flex items-center gap-1">
+                  <span className="text-[10px] font-semibold px-1.5 py-0.5 rounded bg-[#EAF3EC] text-[#3F7950] flex items-center gap-1">
                     <CheckCircle2 className="w-3 h-3" />
                     Faol
                   </span>
                 </div>
-                <h4 className="text-xs font-bold text-white leading-snug">
+                <h4 className="text-xs font-bold text-[#26352A] leading-snug">
                   {previewSchool.name}
                 </h4>
-                <p className="text-[11px] text-emerald-100/75 flex items-start gap-1">
-                  <MapPin className="w-3 h-3 text-emerald-400 shrink-0 mt-0.5" />
+                <p className="text-[11px] text-[#73776C] flex items-start gap-1">
+                  <MapPin className="w-3 h-3 text-[#3F7950] shrink-0 mt-0.5" />
                   <span>
                     {previewSchool.address || `${previewSchool.district}, ${previewSchool.region}`}
                   </span>
                 </p>
-                <div className="flex items-center gap-3 text-[11px] text-emerald-200 pt-0.5">
+                <div className="flex items-center gap-3 text-[11px] text-[#26352A] pt-0.5">
                   <span className="flex items-center gap-1 font-semibold">
-                    <Trees className="w-3.5 h-3.5 text-emerald-400" />
+                    <Trees className="w-3.5 h-3.5 text-[#3F7950]" />
                     {previewSchool.treesPlanted || 0} daraxt
                   </span>
-                  <span className="font-mono font-bold text-amber-300">
+                  <span className="font-mono font-bold text-[#8B6545]">
                     {previewSchool.totalCoins || 0} EcoCoin
                   </span>
                 </div>
@@ -1087,7 +1087,7 @@ const GoogleMapInner: React.FC<Omit<EcoGoogleMapProps, 'apiKey'>> = ({
                     setPreviewSchoolId(null);
                     onSelectSchool(previewSchool);
                   }}
-                  className="w-full mt-1 min-h-[34px] rounded-xl bg-emerald-500 hover:bg-emerald-400 text-slate-950 text-xs font-bold flex items-center justify-center gap-1.5 transition-colors cursor-pointer"
+                  className="w-full mt-1 min-h-[34px] rounded-xl eco-btn-neon text-xs flex items-center justify-center gap-1.5 cursor-pointer"
                 >
                   <Eye className="w-3.5 h-3.5" />
                   Batafsil ko‘rish
@@ -1112,10 +1112,10 @@ const GoogleMapInner: React.FC<Omit<EcoGoogleMapProps, 'apiKey'>> = ({
                 anchor={searchMarker}
                 onCloseClick={() => setSearchInfoOpen(false)}
               >
-                <div className="max-w-[220px] eco-glass-modal rounded-xl p-2 text-white">
-                  <p className="text-xs font-bold text-white">{searchedPlace.name}</p>
+                <div className="max-w-[220px] eco-glass-modal rounded-xl p-2 text-[#26352A]">
+                  <p className="text-xs font-bold text-[#26352A]">{searchedPlace.name}</p>
                   {searchedPlace.address && (
-                    <p className="text-[11px] text-emerald-100/75 mt-0.5">{searchedPlace.address}</p>
+                    <p className="text-[11px] text-[#73776C] mt-0.5">{searchedPlace.address}</p>
                   )}
                 </div>
               </InfoWindow>
@@ -1125,9 +1125,9 @@ const GoogleMapInner: React.FC<Omit<EcoGoogleMapProps, 'apiKey'>> = ({
       </GoogleMapView>
 
       {status === APILoadingStatus.LOADING && (
-        <div className="absolute inset-0 pointer-events-none flex items-center justify-center bg-[#040D0A]/50">
-          <div className="px-4 py-2 rounded-xl eco-glass-modal flex items-center gap-2 text-xs font-semibold text-emerald-100">
-            <Loader2 className="w-4 h-4 text-emerald-400 animate-spin" />
+        <div className="absolute inset-0 pointer-events-none flex items-center justify-center bg-[#F5F1E7]/65">
+          <div className="px-4 py-2 rounded-xl eco-glass-modal flex items-center gap-2 text-xs font-semibold text-[#26352A]">
+            <Loader2 className="w-4 h-4 text-[#3F7950] animate-spin" />
             <span>Google Maps HD yuklanmoqda...</span>
           </div>
         </div>

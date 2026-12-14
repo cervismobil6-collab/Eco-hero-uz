@@ -130,7 +130,7 @@ export const RegionalAnalyticsSection: React.FC<RegionalAnalyticsSectionProps> =
               className={`px-3.5 py-2 min-h-[44px] rounded-xl text-xs font-extrabold transition-all cursor-pointer ${
                 period === p
                   ? 'eco-btn-neon eco-pressable'
-                  : 'eco-well text-emerald-100/75 hover:text-white'
+                  : 'eco-well text-[#26352A] hover:bg-[#E8DCC5]'
               }`}
             >
               {PERIOD_LABELS[p]}
@@ -142,9 +142,9 @@ export const RegionalAnalyticsSection: React.FC<RegionalAnalyticsSectionProps> =
             onChange={e => setDistrictFilter(e.target.value)}
             className="px-3.5 py-2 min-h-[44px] rounded-xl eco-glass-input text-xs font-semibold outline-none"
           >
-            <option value="all" className="bg-[#041B12] text-white">Barcha tumanlar ({region})</option>
+            <option value="all" className="bg-[#F5F1E7] text-[#26352A]">Barcha tumanlar ({region})</option>
             {districts.map(d => (
-              <option key={d.district} value={d.district} className="bg-[#041B12] text-white">
+              <option key={d.district} value={d.district} className="bg-[#F5F1E7] text-[#26352A]">
                 {d.district}
               </option>
             ))}
@@ -156,7 +156,7 @@ export const RegionalAnalyticsSection: React.FC<RegionalAnalyticsSectionProps> =
             type="button"
             onClick={loadAnalytics}
             disabled={loading}
-            className="px-3.5 py-2 min-h-[44px] rounded-xl eco-well text-xs font-bold text-emerald-100/85 hover:text-white inline-flex items-center gap-1.5 cursor-pointer"
+            className="px-3.5 py-2 min-h-[44px] rounded-xl eco-well text-xs font-bold text-[#26352A] hover:bg-[#E8DCC5] inline-flex items-center gap-1.5 cursor-pointer"
           >
             <RefreshCw className={`w-3.5 h-3.5 ${loading ? 'animate-spin' : ''}`} />
             <span>Yangilash</span>
@@ -165,7 +165,7 @@ export const RegionalAnalyticsSection: React.FC<RegionalAnalyticsSectionProps> =
             type="button"
             onClick={handleExportCsv}
             disabled={!data}
-            className="px-3.5 py-2 min-h-[44px] rounded-xl bg-emerald-500/15 border border-emerald-500/30 text-[#00F5A0] text-xs font-black inline-flex items-center gap-1.5 cursor-pointer disabled:opacity-50"
+            className="px-3.5 py-2 min-h-[44px] rounded-xl bg-[#EAF3EC] border border-[#3F7950]/35 text-[#3F7950] hover:bg-[#3F7950] hover:text-[#F5F1E7] transition-colors text-xs font-black inline-flex items-center gap-1.5 cursor-pointer disabled:opacity-50"
           >
             <Download className="w-3.5 h-3.5" />
             <span>CSV Eksport</span>
@@ -173,7 +173,7 @@ export const RegionalAnalyticsSection: React.FC<RegionalAnalyticsSectionProps> =
           <button
             type="button"
             onClick={handleExportJson}
-            className="px-3.5 py-2 min-h-[44px] rounded-xl bg-sky-500/15 border border-sky-500/30 text-sky-300 text-xs font-black inline-flex items-center gap-1.5 cursor-pointer"
+            className="px-3.5 py-2 min-h-[44px] rounded-xl bg-[#E6F4F1] border border-[#54AFA0]/40 text-[#2C6B60] hover:bg-[#E8DCC5] transition-colors text-xs font-black inline-flex items-center gap-1.5 cursor-pointer"
           >
             <Download className="w-3.5 h-3.5" />
             <span>JSON Eksport</span>
@@ -184,22 +184,22 @@ export const RegionalAnalyticsSection: React.FC<RegionalAnalyticsSectionProps> =
       {/* KPI Strip */}
       <div className="grid grid-cols-2 md:grid-cols-5 gap-3">
         {[
-          { label: 'Maktablar', num: data?.totals.schools ?? 0, icon: Building2, cls: 'text-[#00F5A0]' },
-          { label: 'O‘quvchilar', num: data?.totals.students ?? 0, icon: Users, cls: 'text-sky-300' },
+          { label: 'Maktablar', num: data?.totals.schools ?? 0, icon: Building2, cls: 'text-[#3F7950]' },
+          { label: 'O‘quvchilar', num: data?.totals.students ?? 0, icon: Users, cls: 'text-[#2C6B60]' },
           {
             label: 'Hal etilgan / Jami',
             text: `${data?.totals.reportsResolved ?? 0} / ${data?.totals.reportsTotal ?? 0}`,
             icon: CheckCircle2,
-            cls: 'text-[#00F5A0]',
+            cls: 'text-[#3F7950]',
           },
-          { label: 'Daraxtlar', num: data?.totals.treesPlanted ?? 0, icon: TreePine, cls: 'text-emerald-300' },
-          { label: 'EcoCoin', num: data?.totals.totalEcoCoins ?? 0, icon: Coins, cls: 'text-amber-300' },
+          { label: 'Daraxtlar', num: data?.totals.treesPlanted ?? 0, icon: TreePine, cls: 'text-[#3F7950]' },
+          { label: 'EcoCoin', num: data?.totals.totalEcoCoins ?? 0, icon: Coins, cls: 'text-[#8B6545]' },
         ].map(k => (
           <div
             key={k.label}
             className="p-3.5 rounded-2xl eco-well space-y-1"
           >
-            <div className="flex items-center justify-between text-[11px] text-emerald-100/70">
+            <div className="flex items-center justify-between text-[11px] text-[#73776C]">
               <span>{k.label}</span>
               <k.icon className={`w-4 h-4 ${k.cls}`} />
             </div>
@@ -219,11 +219,11 @@ export const RegionalAnalyticsSection: React.FC<RegionalAnalyticsSectionProps> =
             icon={BarChart3}
             action={
               <div className="flex items-center gap-3 text-[11px] font-bold">
-                <span className="inline-flex items-center gap-1 text-sky-300">
-                  <span className="w-2.5 h-2.5 rounded-sm bg-sky-400" /> Muammolar
+                <span className="inline-flex items-center gap-1 text-[#2C6B60]">
+                  <span className="w-2.5 h-2.5 rounded-sm bg-[#54AFA0]" /> Muammolar
                 </span>
-                <span className="inline-flex items-center gap-1 text-[#00F5A0]">
-                  <span className="w-2.5 h-2.5 rounded-sm bg-[#00F5A0]" /> Hal etilgan
+                <span className="inline-flex items-center gap-1 text-[#3F7950]">
+                  <span className="w-2.5 h-2.5 rounded-sm bg-[#3F7950]" /> Hal etilgan
                 </span>
               </div>
             }
@@ -234,17 +234,17 @@ export const RegionalAnalyticsSection: React.FC<RegionalAnalyticsSectionProps> =
               <div key={pt.label} className="flex flex-col items-center justify-end h-full gap-1.5">
                 <div className="w-full flex items-end justify-center gap-1 flex-1">
                   <div
-                    className="w-3 sm:w-4 rounded-t-md bg-sky-400/85 transition-all"
+                    className="w-3 sm:w-4 rounded-t-md bg-[#54AFA0] transition-all"
                     style={{ height: `${Math.max(8, Math.round((pt.reports / maxSeriesVal) * 100))}%` }}
                     title={`${pt.label}: ${pt.reports} ta muammo`}
                   />
                   <div
-                    className="w-3 sm:w-4 rounded-t-md bg-gradient-to-t from-emerald-600 to-[#00F5A0] transition-all"
+                    className="w-3 sm:w-4 rounded-t-md bg-gradient-to-t from-[#3F7950] to-[#69A96B] transition-all"
                     style={{ height: `${Math.max(8, Math.round((pt.resolved / maxSeriesVal) * 100))}%` }}
                     title={`${pt.label}: ${pt.resolved} ta hal etilgan`}
                   />
                 </div>
-                <div className="text-[10px] font-mono text-emerald-100/70 truncate max-w-full">
+                <div className="text-[10px] font-mono text-[#73776C] truncate max-w-full">
                   {pt.label}
                 </div>
               </div>
@@ -261,14 +261,14 @@ export const RegionalAnalyticsSection: React.FC<RegionalAnalyticsSectionProps> =
               return (
                 <div key={cat.category} className="space-y-1">
                   <div className="flex items-center justify-between text-xs">
-                    <span className="font-semibold text-emerald-100/90">{cat.label}</span>
-                    <span className="font-mono tabular-nums font-bold text-[#00F5A0]">
+                    <span className="font-semibold text-[#26352A]">{cat.label}</span>
+                    <span className="font-mono tabular-nums font-bold text-[#3F7950]">
                       {cat.count} ({pct}%)
                     </span>
                   </div>
-                  <div className="h-2 rounded-full bg-emerald-950/70 border border-emerald-500/20 overflow-hidden">
+                  <div className="h-2 rounded-full eco-well overflow-hidden">
                     <div
-                      className="h-full rounded-full bg-gradient-to-r from-[#00F5A0] to-emerald-500"
+                      className="h-full rounded-full bg-gradient-to-r from-[#3F7950] to-[#69A96B]"
                       style={{ width: `${Math.max(4, pct)}%` }}
                     />
                   </div>
@@ -276,7 +276,7 @@ export const RegionalAnalyticsSection: React.FC<RegionalAnalyticsSectionProps> =
               );
             })}
             {(data?.categoryBreakdown || []).length === 0 && (
-              <div className="py-10 text-center text-xs text-emerald-100/60">
+              <div className="py-10 text-center text-xs text-[#73776C]">
                 Ushbu davr uchun kategoriya ma&apos;lumotlari yo‘q
               </div>
             )}
@@ -289,7 +289,7 @@ export const RegionalAnalyticsSection: React.FC<RegionalAnalyticsSectionProps> =
         <EcoSectionHeader eyebrow="Tumanlar" title="Tumanlar Kesimida Taqqoslash" />
         <div className="overflow-x-auto">
           <table className="w-full text-left border-collapse min-w-[640px]">
-            <thead className="sticky top-0 bg-[#042417]/88 backdrop-blur-xl text-emerald-100/75 border-b border-emerald-500/20">
+            <thead className="sticky top-0 bg-[#E8DCC5] text-[#26352A] border-b border-[#8B6545]/20">
               <tr className="text-[11px] font-bold uppercase">
                 <th className="py-2 pr-3">Tuman / Shahar</th>
                 <th className="py-2 px-3 text-right">Maktab</th>
@@ -299,27 +299,27 @@ export const RegionalAnalyticsSection: React.FC<RegionalAnalyticsSectionProps> =
                 <th className="py-2 pl-3">EcoCoin Taqqoslama</th>
               </tr>
             </thead>
-            <tbody className="divide-y divide-emerald-500/10 text-xs text-emerald-100/85">
+            <tbody className="divide-y divide-[#8B6545]/15 text-xs text-[#26352A]">
               {(data?.districtComparison || []).map(row => (
                 <tr key={row.district}>
-                  <td className="py-2.5 pr-3 font-bold text-white">{row.district}</td>
-                  <td className="py-2.5 px-3 text-right font-mono tabular-nums text-white">{row.schools}</td>
-                  <td className="py-2.5 px-3 text-right font-mono tabular-nums text-white">{row.students}</td>
-                  <td className="py-2.5 px-3 text-right font-mono tabular-nums text-emerald-100/90">
+                  <td className="py-2.5 pr-3 font-bold text-[#26352A]">{row.district}</td>
+                  <td className="py-2.5 px-3 text-right font-mono tabular-nums text-[#26352A]">{row.schools}</td>
+                  <td className="py-2.5 px-3 text-right font-mono tabular-nums text-[#26352A]">{row.students}</td>
+                  <td className="py-2.5 px-3 text-right font-mono tabular-nums text-[#73776C]">
                     {row.resolved} / {row.reports}
                   </td>
-                  <td className="py-2.5 px-3 text-right font-mono tabular-nums font-bold text-[#00F5A0]">
+                  <td className="py-2.5 px-3 text-right font-mono tabular-nums font-bold text-[#3F7950]">
                     {row.resolutionRate}%
                   </td>
                   <td className="py-2.5 pl-3">
                     <div className="flex items-center gap-2">
-                      <div className="flex-1 h-2 rounded-full bg-emerald-950/70 border border-emerald-500/20 overflow-hidden">
+                      <div className="flex-1 h-2 rounded-full eco-well overflow-hidden">
                         <div
-                          className="h-full rounded-full bg-gradient-to-r from-[#00F5A0] to-emerald-500"
+                          className="h-full rounded-full bg-gradient-to-r from-[#3F7950] to-[#69A96B]"
                           style={{ width: `${Math.max(4, Math.round((row.coins / maxDistrictCoins) * 100))}%` }}
                         />
                       </div>
-                      <span className="font-mono tabular-nums font-bold text-amber-300 w-20 text-right">
+                      <span className="font-mono tabular-nums font-bold text-[#8B6545] w-20 text-right">
                         {row.coins.toLocaleString()}
                       </span>
                     </div>

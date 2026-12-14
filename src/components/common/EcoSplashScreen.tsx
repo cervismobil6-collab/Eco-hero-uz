@@ -101,18 +101,18 @@ export const EcoSplashScreen: React.FC = () => {
       role="status"
       aria-live="polite"
       aria-label="EcoHero platformasi yuklanmoqda"
-      className={`fixed inset-0 z-[260] flex flex-col justify-between overflow-hidden select-none bg-[#02140B] transition-all duration-300 ease-out ${
+      className={`fixed inset-0 z-[260] flex flex-col justify-between overflow-hidden select-none bg-[#F5F1E7] transition-all duration-300 ease-out ${
         exiting ? 'opacity-0 scale-[1.015] pointer-events-none' : 'opacity-100 scale-100'
       }`}
       style={{ height: '100dvh' }}
     >
-      {/* Ready Atmospheric Dark-Emerald Gradient + Instant Inline LQIP Forest Texture */}
+      {/* Ready Sunlit Cream-Beige Gradient + Instant Inline LQIP Forest Texture */}
       <div
         aria-hidden="true"
         className="pointer-events-none absolute inset-0"
         style={{
-          backgroundColor: '#02140B',
-          backgroundImage: `radial-gradient(ellipse 90% 60% at 50% 34%, rgba(16, 185, 129, 0.28) 0%, rgba(4, 48, 28, 0.88) 46%, #02140B 100%), ${
+          backgroundColor: '#F5F1E7',
+          backgroundImage: `radial-gradient(ellipse 90% 60% at 50% 34%, rgba(245, 241, 231, 0.72) 0%, rgba(232, 220, 197, 0.85) 55%, #E8DCC5 100%), ${
             typeof window !== 'undefined' && window.innerWidth >= 768 ? LANDSCAPE_LQIP_CSS : PORTRAIT_LQIP_CSS
           }`,
           backgroundSize: 'cover',
@@ -140,13 +140,13 @@ export const EcoSplashScreen: React.FC = () => {
         </picture>
       )}
 
-      {/* Measured Atmospheric Scrim for crisp contrast over natural photography */}
+      {/* Measured Warm Cream Daylight Scrim for crisp contrast over natural photography */}
       <div
         aria-hidden="true"
         className="pointer-events-none absolute inset-0"
         style={{
           background:
-            'linear-gradient(180deg, rgba(2, 14, 9, 0.42) 0%, rgba(2, 16, 10, 0.62) 48%, rgba(2, 14, 9, 0.84) 100%)',
+            'linear-gradient(180deg, rgba(245, 241, 231, 0.62) 0%, rgba(245, 241, 231, 0.76) 48%, rgba(232, 220, 197, 0.88) 100%)',
         }}
       />
 
@@ -157,7 +157,7 @@ export const EcoSplashScreen: React.FC = () => {
       <div className="relative z-10 flex flex-col items-center justify-center px-6 text-center my-auto pb-12 sm:pb-14">
         {/* Authentic Macro Oak Sapling Photograph Medallion */}
         <div className="relative flex items-center justify-center mb-5">
-          <div className="eco-duo-float relative w-[144px] h-[144px] sm:w-[172px] sm:h-[172px] rounded-full overflow-hidden border-2 border-emerald-200/45 shadow-[0_22px_50px_rgba(0,0,0,0.65)] ring-4 ring-black/25 bg-gradient-to-br from-[#0d462b] via-[#062216] to-[#03150d]">
+          <div className="eco-duo-float relative w-[144px] h-[144px] sm:w-[172px] sm:h-[172px] rounded-full overflow-hidden border-[3px] border-[#3F7950]/55 shadow-[0_18px_44px_rgba(38,53,42,0.22)] ring-4 ring-[#F5F1E7]/85 bg-gradient-to-br from-[#F5F1E7] via-[#E8DCC5] to-[#D6A83E]/30">
             {emblemReady ? (
               <img
                 src={SPLASH_EMBLEM_URL}
@@ -169,8 +169,8 @@ export const EcoSplashScreen: React.FC = () => {
                 className="w-full h-full object-cover select-none pointer-events-none"
               />
             ) : (
-              <div className="w-full h-full bg-gradient-to-br from-emerald-600 to-emerald-900 flex items-center justify-center">
-                <span className="font-display text-5xl font-extrabold text-white">E</span>
+              <div className="w-full h-full bg-gradient-to-br from-[#3F7950] to-[#69A96B] flex items-center justify-center">
+                <span className="font-display text-5xl font-extrabold text-[#F5F1E7]">E</span>
               </div>
             )}
           </div>
@@ -179,59 +179,53 @@ export const EcoSplashScreen: React.FC = () => {
         {/* Crisp Brand Wordmark */}
         <h1
           className="font-display text-[2.75rem] sm:text-[3.35rem] font-extrabold tracking-tight leading-none flex items-baseline justify-center"
-          style={{
-            textShadow: '0 6px 24px rgba(0, 0, 0, 0.72)',
-          }}
         >
-          <span className="text-white drop-shadow-[0_3px_0_rgba(15,23,42,0.45)]">Eco</span>
-          <span
-            className="bg-gradient-to-b from-[#B8FF3D] via-[#58CC02] to-[#10B981] bg-clip-text text-transparent"
-            style={{ filter: 'drop-shadow(0 3px 0 rgba(2, 44, 22, 0.75))' }}
-          >
+          <span className="text-[#26352A]">Eco</span>
+          <span className="text-[#3F7950]">
             Hero
           </span>
         </h1>
 
         {/* Clean High-Contrast Subtitle */}
         <div className="mt-2.5 flex items-center justify-center gap-3 w-full max-w-[330px] sm:max-w-[390px]">
-          <span className="h-px flex-1 bg-gradient-to-r from-transparent via-emerald-300/45 to-emerald-200/75" />
-          <p className="text-[13px] sm:text-sm font-semibold tracking-wide text-emerald-50/95 whitespace-nowrap drop-shadow">
+          <span className="h-px flex-1 bg-gradient-to-r from-transparent via-[#8B6545]/45 to-[#3F7950]/55" />
+          <p className="text-[13px] sm:text-sm font-semibold tracking-wide text-[#26352A] whitespace-nowrap">
             O‘zbekiston Ekologik Platformasi
           </p>
-          <span className="h-px flex-1 bg-gradient-to-l from-transparent via-emerald-300/45 to-emerald-200/75" />
+          <span className="h-px flex-1 bg-gradient-to-l from-transparent via-[#8B6545]/45 to-[#3F7950]/55" />
         </div>
 
-        {/* Tactile Glossy Green Progress Bar Bound Strictly to Real Startup Readiness */}
+        {/* Tactile Forest Green & Gold Progress Bar Bound Strictly to Real Startup Readiness */}
         <div className="mt-7 sm:mt-8 w-full max-w-[232px] sm:max-w-[260px] flex flex-col items-center gap-2.5">
           <div
             role="progressbar"
             aria-valuenow={clampedProgress}
             aria-valuemin={0}
             aria-valuemax={100}
-            className="w-full h-3.5 rounded-full bg-[#031F12]/90 border border-emerald-300/30 p-[2.5px] shadow-[0_6px_18px_rgba(0,0,0,0.45),inset_0_2px_4px_rgba(0,0,0,0.65)] overflow-hidden"
+            className="w-full h-3.5 rounded-full bg-[#E8DCC5] border border-[#8B6545]/30 p-[2.5px] shadow-inner overflow-hidden"
           >
             <div
-              className="eco-progress-sheen relative h-full rounded-full bg-gradient-to-r from-[#58CC02] via-[#7CEB1B] to-[#00F5A0] shadow-[0_0_12px_rgba(88,204,2,0.6)] transition-[width] duration-200 ease-out"
+              className="eco-progress-sheen relative h-full rounded-full bg-gradient-to-r from-[#3F7950] via-[#69A96B] to-[#D6A83E] transition-[width] duration-200 ease-out"
               style={{ width: `${clampedProgress}%` }}
             >
               <div className="absolute inset-x-1.5 top-[1.5px] h-[3px] rounded-full bg-white/45" />
             </div>
           </div>
 
-          <p className="text-xs sm:text-[13px] font-bold tracking-wide text-emerald-50/95 drop-shadow">
+          <p className="text-xs sm:text-[13px] font-bold tracking-wide text-[#73776C]">
             Iltimos, kuting...
           </p>
         </div>
       </div>
 
-      {/* Bottom Motto Anchored Cleanly Over Measured Scrim */}
-      <div className="relative z-10 w-full shrink-0 pb-6 sm:pb-8 pt-10 bg-gradient-to-t from-[#021209]/85 via-[#021209]/35 to-transparent">
+      {/* Bottom Motto Anchored Cleanly Over Warm Beige Scrim */}
+      <div className="relative z-10 w-full shrink-0 pb-6 sm:pb-8 pt-10 bg-gradient-to-t from-[#E8DCC5]/95 via-[#F5F1E7]/50 to-transparent">
         <div className="mx-auto flex items-center justify-center gap-3 px-6 max-w-[340px] sm:max-w-[400px]">
-          <span className="h-px flex-1 bg-gradient-to-r from-transparent to-emerald-200/65" />
-          <span className="text-[11px] sm:text-xs font-extrabold tracking-[0.26em] text-white/95 whitespace-nowrap drop-shadow">
+          <span className="h-px flex-1 bg-gradient-to-r from-transparent to-[#8B6545]/50" />
+          <span className="text-[11px] sm:text-xs font-extrabold tracking-[0.26em] text-[#26352A] whitespace-nowrap">
             YASHIL KELAJAK UCHUN
           </span>
-          <span className="h-px flex-1 bg-gradient-to-l from-transparent to-emerald-200/65" />
+          <span className="h-px flex-1 bg-gradient-to-l from-transparent to-[#8B6545]/50" />
         </div>
       </div>
     </div>

@@ -4,35 +4,51 @@
 
 @layer base {
   :root {
-    --eco-primary: #15803d;
-    --eco-secondary: #b45309;
-    --eco-void: #f4f8f5;
-    --eco-canopy: #ffffff;
-    --eco-surface: #ffffff;
-    --eco-moss: #e8f3ec;
-    --eco-accent: #15803d;
-    --eco-button: #15803d;
-    --eco-button-text: #ffffff;
-    --eco-text: #0f172a;
-    --eco-muted: #475569;
-    --eco-border: rgba(21, 128, 61, 0.16);
-    --eco-accent-soft: rgba(21, 128, 61, 0.10);
+    --eco-cream: #F5F1E7;
+    --eco-beige: #E8DCC5;
+    --eco-forest: #3F7950;
+    --eco-fresh: #69A96B;
+    --eco-brown: #8B6545;
+    --eco-warm-brown: #B58A60;
+    --eco-gold: #D6A83E;
+    --eco-turquoise: #54AFA0;
+    --eco-primary: #3F7950;
+    --eco-secondary: #D6A83E;
+    --eco-void: #F5F1E7;
+    --eco-canopy: #FAF7F0;
+    --eco-surface: #F5F1E7;
+    --eco-moss: #E8DCC5;
+    --eco-accent: #69A96B;
+    --eco-button: #3F7950;
+    --eco-button-text: #F5F1E7;
+    --eco-text: #26352A;
+    --eco-muted: #73776C;
+    --eco-border: rgba(139, 101, 69, 0.18);
+    --eco-accent-soft: rgba(63, 121, 80, 0.12);
   }
 
   .dark {
-    --eco-primary: #22c55e;
-    --eco-secondary: #f59e0b;
-    --eco-void: #06120d;
-    --eco-canopy: #0b1d15;
-    --eco-surface: #0b1d15;
-    --eco-moss: #0d261d;
-    --eco-accent: #22c55e;
-    --eco-button: #22c55e;
-    --eco-button-text: #04110b;
-    --eco-text: #f1f5f9;
-    --eco-muted: #94a3b8;
-    --eco-border: rgba(34, 197, 94, 0.20);
-    --eco-accent-soft: rgba(34, 197, 94, 0.12);
+    --eco-cream: #F5F1E7;
+    --eco-beige: #E8DCC5;
+    --eco-forest: #3F7950;
+    --eco-fresh: #69A96B;
+    --eco-brown: #8B6545;
+    --eco-warm-brown: #B58A60;
+    --eco-gold: #D6A83E;
+    --eco-turquoise: #54AFA0;
+    --eco-primary: #3F7950;
+    --eco-secondary: #D6A83E;
+    --eco-void: #EDE4D3;
+    --eco-canopy: #F5F1E7;
+    --eco-surface: #EFE7D6;
+    --eco-moss: #E8DCC5;
+    --eco-accent: #69A96B;
+    --eco-button: #3F7950;
+    --eco-button-text: #F5F1E7;
+    --eco-text: #26352A;
+    --eco-muted: #73776C;
+    --eco-border: rgba(139, 101, 69, 0.22);
+    --eco-accent-soft: rgba(63, 121, 80, 0.14);
   }
 
   html,
@@ -60,161 +76,193 @@
   }
 }
 
+/* Unified Cream & Natural Nature Glassmorphism Tokens */
 .eco-glass {
-  background: linear-gradient(155deg, rgba(6, 36, 24, 0.46) 0%, rgba(3, 19, 12, 0.58) 100%);
-  backdrop-filter: blur(16px) saturate(142%);
-  -webkit-backdrop-filter: blur(16px) saturate(142%);
-  border: 1px solid rgba(110, 231, 183, 0.22);
+  background: linear-gradient(155deg, rgba(245, 241, 231, 0.84) 0%, rgba(232, 220, 197, 0.78) 100%);
+  backdrop-filter: blur(16px) saturate(130%);
+  -webkit-backdrop-filter: blur(16px) saturate(130%);
+  border: 1px solid rgba(139, 101, 69, 0.18);
   box-shadow:
-    0 10px 28px -12px rgba(0, 0, 0, 0.52),
-    inset 0 1px 0 rgba(236, 253, 245, 0.16);
+    0 10px 28px -12px rgba(38, 53, 42, 0.15),
+    inset 0 1px 0 rgba(255, 255, 255, 0.75);
+  color: #26352A;
 }
 
 .dark .eco-glass {
-  background: linear-gradient(155deg, rgba(5, 32, 21, 0.48) 0%, rgba(2, 16, 11, 0.62) 100%);
-  border: 1px solid rgba(110, 231, 183, 0.24);
+  background: linear-gradient(155deg, rgba(239, 231, 214, 0.88) 0%, rgba(232, 220, 197, 0.82) 100%);
+  border: 1px solid rgba(139, 101, 69, 0.22);
 }
 
 .eco-surface {
-  background: linear-gradient(160deg, rgba(6, 34, 22, 0.48) 0%, rgba(3, 18, 12, 0.62) 100%);
-  backdrop-filter: blur(14px) saturate(138%);
-  -webkit-backdrop-filter: blur(14px) saturate(138%);
-  border: 1px solid rgba(110, 231, 183, 0.20);
+  background: linear-gradient(160deg, rgba(245, 241, 231, 0.88) 0%, rgba(232, 220, 197, 0.82) 100%);
+  backdrop-filter: blur(14px) saturate(128%);
+  -webkit-backdrop-filter: blur(14px) saturate(128%);
+  border: 1px solid rgba(139, 101, 69, 0.17);
   box-shadow:
-    0 10px 24px -10px rgba(0, 0, 0, 0.48),
-    inset 0 1px 0 rgba(236, 253, 245, 0.14);
+    0 10px 24px -12px rgba(38, 53, 42, 0.14),
+    inset 0 1px 0 rgba(255, 255, 255, 0.78);
+  color: #26352A;
 }
 
 .dark .eco-surface {
-  background: linear-gradient(160deg, rgba(5, 30, 20, 0.52) 0%, rgba(2, 15, 10, 0.66) 100%);
-  border: 1px solid rgba(110, 231, 183, 0.22);
-  box-shadow:
-    0 10px 24px -10px rgba(0, 0, 0, 0.52),
-    inset 0 1px 0 rgba(236, 253, 245, 0.14);
+  background: linear-gradient(160deg, rgba(239, 231, 214, 0.90) 0%, rgba(232, 220, 197, 0.84) 100%);
+  border: 1px solid rgba(139, 101, 69, 0.22);
 }
 
-/* Unified Dark Emerald Glassmorphism Tokens (clearer glass, toned-down glow) */
 .eco-glass-card {
-  background: linear-gradient(155deg, rgba(5, 34, 22, 0.42) 0%, rgba(2, 18, 12, 0.56) 100%);
-  backdrop-filter: blur(14px) saturate(140%);
-  -webkit-backdrop-filter: blur(14px) saturate(140%);
-  border: 1px solid rgba(110, 231, 183, 0.22);
+  background: linear-gradient(155deg, rgba(245, 241, 231, 0.86) 0%, rgba(232, 220, 197, 0.79) 100%);
+  backdrop-filter: blur(14px) saturate(130%);
+  -webkit-backdrop-filter: blur(14px) saturate(130%);
+  border: 1px solid rgba(139, 101, 69, 0.17);
   box-shadow:
-    0 12px 30px -14px rgba(0, 0, 0, 0.52),
-    inset 0 1px 0 rgba(236, 253, 245, 0.16);
+    0 12px 28px -14px rgba(38, 53, 42, 0.14),
+    inset 0 1px 0 rgba(255, 255, 255, 0.82);
+  color: #26352A;
 }
 
 .eco-glass-panel {
-  background: linear-gradient(160deg, rgba(4, 30, 19, 0.52) 0%, rgba(2, 16, 10, 0.64) 100%);
-  backdrop-filter: blur(18px) saturate(146%);
-  -webkit-backdrop-filter: blur(18px) saturate(146%);
-  border: 1px solid rgba(110, 231, 183, 0.25);
+  background: linear-gradient(160deg, rgba(245, 241, 231, 0.92) 0%, rgba(232, 220, 197, 0.86) 100%);
+  backdrop-filter: blur(18px) saturate(135%);
+  -webkit-backdrop-filter: blur(18px) saturate(135%);
+  border: 1px solid rgba(63, 121, 80, 0.20);
   box-shadow:
-    0 16px 38px -14px rgba(0, 0, 0, 0.58),
-    0 0 16px -12px rgba(16, 185, 129, 0.16),
-    inset 0 1px 0 rgba(236, 253, 245, 0.18);
+    0 16px 36px -14px rgba(38, 53, 42, 0.18),
+    inset 0 1px 0 rgba(255, 255, 255, 0.86);
+  color: #26352A;
 }
 
 .eco-glass-vivid {
-  background: linear-gradient(145deg, rgba(7, 46, 30, 0.48) 0%, rgba(3, 22, 15, 0.62) 100%);
-  backdrop-filter: blur(16px) saturate(146%);
-  -webkit-backdrop-filter: blur(16px) saturate(146%);
-  border: 1px solid rgba(52, 211, 153, 0.28);
+  background: linear-gradient(145deg, rgba(245, 241, 231, 0.92) 0%, rgba(232, 220, 197, 0.83) 68%, rgba(105, 169, 107, 0.13) 100%);
+  backdrop-filter: blur(16px) saturate(134%);
+  -webkit-backdrop-filter: blur(16px) saturate(134%);
+  border: 1px solid rgba(63, 121, 80, 0.23);
   box-shadow:
-    0 14px 34px -12px rgba(0, 0, 0, 0.54),
-    0 0 16px -12px rgba(0, 245, 160, 0.18),
-    inset 0 1px 0 rgba(167, 243, 208, 0.20);
+    0 14px 32px -12px rgba(38, 53, 42, 0.16),
+    inset 0 1px 0 rgba(255, 255, 255, 0.88);
+  color: #26352A;
 }
 
 .eco-glass-subtle {
-  background: linear-gradient(155deg, rgba(6, 36, 24, 0.36) 0%, rgba(3, 20, 13, 0.48) 100%);
-  backdrop-filter: blur(10px) saturate(134%);
-  -webkit-backdrop-filter: blur(10px) saturate(134%);
-  border: 1px solid rgba(110, 231, 183, 0.20);
+  background: linear-gradient(155deg, rgba(245, 241, 231, 0.78) 0%, rgba(232, 220, 197, 0.70) 100%);
+  backdrop-filter: blur(10px) saturate(125%);
+  -webkit-backdrop-filter: blur(10px) saturate(125%);
+  border: 1px solid rgba(139, 101, 69, 0.18);
   box-shadow:
-    0 8px 20px -12px rgba(0, 0, 0, 0.40),
-    inset 0 1px 0 rgba(236, 253, 245, 0.12);
+    0 6px 18px -10px rgba(38, 53, 42, 0.12),
+    inset 0 1px 0 rgba(255, 255, 255, 0.72);
+  color: #26352A;
 }
 
 .eco-glass-modal {
-  background: linear-gradient(160deg, rgba(4, 26, 18, 0.80) 0%, rgba(2, 14, 10, 0.88) 100%);
-  backdrop-filter: blur(22px) saturate(148%);
-  -webkit-backdrop-filter: blur(22px) saturate(148%);
-  border: 1px solid rgba(110, 231, 183, 0.28);
+  background: linear-gradient(160deg, rgba(245, 241, 231, 0.97) 0%, rgba(232, 220, 197, 0.94) 100%);
+  backdrop-filter: blur(22px) saturate(135%);
+  -webkit-backdrop-filter: blur(22px) saturate(135%);
+  border: 1px solid rgba(139, 101, 69, 0.24);
   box-shadow:
-    0 22px 54px -14px rgba(0, 0, 0, 0.72),
-    inset 0 1px 0 rgba(236, 253, 245, 0.18);
+    0 24px 54px -14px rgba(38, 53, 42, 0.28),
+    inset 0 1px 0 rgba(255, 255, 255, 0.92);
+  color: #26352A;
 }
 
 .eco-well {
-  background: linear-gradient(160deg, rgba(2, 16, 11, 0.44) 0%, rgba(4, 26, 17, 0.32) 100%);
-  border: 1px solid rgba(110, 231, 183, 0.18);
+  background: linear-gradient(160deg, rgba(232, 220, 197, 0.76) 0%, rgba(245, 241, 231, 0.68) 100%);
+  border: 1px solid rgba(139, 101, 69, 0.18);
   box-shadow:
-    inset 0 2px 5px rgba(0, 0, 0, 0.28),
-    inset 0 1px 0 rgba(236, 253, 245, 0.07);
+    inset 0 1px 3px rgba(139, 101, 69, 0.12),
+    0 1px 0 rgba(255, 255, 255, 0.55);
+  color: #26352A;
 }
 
 .eco-photo-frame {
   position: relative;
-  border: 1px solid rgba(110, 231, 183, 0.26);
+  border: 1px solid rgba(139, 101, 69, 0.24);
   box-shadow:
-    0 10px 24px -10px rgba(0, 0, 0, 0.56),
-    inset 0 1px 0 rgba(255, 255, 255, 0.15);
+    0 10px 22px -10px rgba(38, 53, 42, 0.24),
+    inset 0 1px 0 rgba(255, 255, 255, 0.35);
 }
 
 .eco-obsidian-card {
-  background: linear-gradient(155deg, rgba(4, 28, 19, 0.54) 0%, rgba(2, 15, 10, 0.68) 100%);
-  backdrop-filter: blur(16px) saturate(142%);
-  -webkit-backdrop-filter: blur(16px) saturate(142%);
-  border: 1px solid rgba(110, 231, 183, 0.24);
+  background: linear-gradient(155deg, rgba(245, 241, 231, 0.90) 0%, rgba(232, 220, 197, 0.84) 100%);
+  backdrop-filter: blur(16px) saturate(132%);
+  -webkit-backdrop-filter: blur(16px) saturate(132%);
+  border: 1px solid rgba(139, 101, 69, 0.20);
   box-shadow:
-    0 14px 36px -14px rgba(0, 0, 0, 0.56),
-    inset 0 1px 0 rgba(236, 253, 245, 0.14);
+    0 14px 34px -14px rgba(38, 53, 42, 0.16),
+    inset 0 1px 0 rgba(255, 255, 255, 0.84);
+  color: #26352A;
 }
 
 .eco-glass-input {
-  background: rgba(2, 20, 14, 0.52);
+  background: rgba(255, 253, 248, 0.88);
   backdrop-filter: blur(8px);
   -webkit-backdrop-filter: blur(8px);
-  border: 1px solid rgba(110, 231, 183, 0.26);
-  color: #ffffff;
+  border: 1px solid rgba(139, 101, 69, 0.24);
+  color: #26352A;
 }
 
 .eco-glass-input::placeholder {
-  color: rgba(167, 243, 208, 0.58);
+  color: #73776C;
 }
 
 .eco-glass-input:focus {
-  border-color: rgba(52, 211, 153, 0.72);
-  box-shadow: 0 0 0 2px rgba(16, 185, 129, 0.18);
+  border-color: #3F7950;
+  box-shadow: 0 0 0 2px rgba(63, 121, 80, 0.18);
   outline: none;
 }
 
 .eco-divider {
-  border-color: rgba(110, 231, 183, 0.18);
+  border-color: rgba(139, 101, 69, 0.18);
 }
 
 .eco-text-muted {
-  color: rgba(226, 252, 236, 0.85);
+  color: #73776C;
 }
 
 .eco-btn-neon {
   position: relative;
   overflow: hidden;
-  background: linear-gradient(135deg, #10f09f 0%, #16a34a 100%);
-  color: #03150D;
+  background: linear-gradient(135deg, #3F7950 0%, #69A96B 100%);
+  color: #F5F1E7;
   font-weight: 800;
-  box-shadow: 0 4px 14px -5px rgba(16, 185, 129, 0.42);
+  box-shadow: 0 6px 16px -4px rgba(63, 121, 80, 0.36);
   transition: transform 0.16s ease, filter 0.16s ease, box-shadow 0.16s ease;
 }
 
 .eco-btn-neon:hover {
-  filter: brightness(1.06);
-  box-shadow: 0 6px 18px -5px rgba(16, 185, 129, 0.54);
+  filter: brightness(1.05);
+  box-shadow: 0 8px 20px -4px rgba(63, 121, 80, 0.45);
 }
 
 .eco-btn-neon:active {
   transform: scale(0.975);
+}
+
+.eco-btn-gold {
+  position: relative;
+  overflow: hidden;
+  background: linear-gradient(135deg, #D6A83E 0%, #B58A60 100%);
+  color: #26352A;
+  font-weight: 800;
+  box-shadow: 0 6px 16px -4px rgba(181, 138, 96, 0.35);
+  transition: transform 0.16s ease, filter 0.16s ease, box-shadow 0.16s ease;
+}
+
+.eco-btn-gold:hover {
+  filter: brightness(1.04);
+}
+
+.eco-btn-cream {
+  background: rgba(245, 241, 231, 0.92);
+  color: #26352A;
+  border: 1px solid rgba(139, 101, 69, 0.24);
+  font-weight: 700;
+  box-shadow: 0 4px 12px -4px rgba(38, 53, 42, 0.12);
+  transition: transform 0.16s ease, background-color 0.16s ease, border-color 0.16s ease;
+}
+
+.eco-btn-cream:hover {
+  background: #F5F1E7;
+  border-color: rgba(63, 121, 80, 0.35);
 }
 
 .eco-pressable {
@@ -238,7 +286,7 @@
 }
 
 .eco-neon-glow {
-  box-shadow: 0 4px 12px -4px rgba(15, 23, 42, 0.14);
+  box-shadow: 0 4px 14px -4px rgba(38, 53, 42, 0.14);
 }
 
 .eco-btn-primary {
@@ -442,35 +490,38 @@
 .maplibregl-ctrl-attrib {
   font-size: 10px !important;
   line-height: 1.3 !important;
-  background-color: rgba(255, 255, 255, 0.86) !important;
-  color: #334155 !important;
+  background-color: rgba(245, 241, 231, 0.90) !important;
+  color: #26352A !important;
   border-radius: 8px 0 0 0;
   padding: 2px 6px !important;
   max-width: 75vw;
 }
 
 .dark .maplibregl-ctrl-attrib {
-  background-color: rgba(4, 13, 10, 0.88) !important;
-  color: #cbd5e1 !important;
+  background-color: rgba(245, 241, 231, 0.92) !important;
+  color: #26352A !important;
 }
 
 .dark .maplibregl-ctrl-attrib a {
-  color: #34d399 !important;
+  color: #3F7950 !important;
 }
 
 .maplibregl-popup-content {
   border-radius: 16px !important;
   padding: 12px 14px !important;
-  box-shadow: 0 20px 35px -10px rgba(4, 13, 10, 0.35) !important;
+  background-color: #F5F1E7 !important;
+  color: #26352A !important;
+  border: 1px solid rgba(139, 101, 69, 0.24) !important;
+  box-shadow: 0 18px 34px -10px rgba(38, 53, 42, 0.22) !important;
 }
 
 .dark .maplibregl-popup-content {
-  background-color: #071912 !important;
-  color: #f8fafc !important;
-  border: 1px solid rgba(52, 211, 153, 0.22) !important;
+  background-color: #F5F1E7 !important;
+  color: #26352A !important;
+  border: 1px solid rgba(139, 101, 69, 0.24) !important;
 }
 
 .dark .maplibregl-popup-tip {
-  border-top-color: #071912 !important;
-  border-bottom-color: #071912 !important;
+  border-top-color: #F5F1E7 !important;
+  border-bottom-color: #F5F1E7 !important;
 }

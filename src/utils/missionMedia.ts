@@ -142,29 +142,29 @@ export function resolveMissionBadgeMeta(mission: EcoMission): {
   if (mission.type === 'custom_task') {
     return {
       label: mission.ecoSubcategory ? resolveEcoSubcategoryLabel(mission.ecoSubcategory) : 'Ekologik missiya',
-      pillClass: 'bg-emerald-500/20 text-emerald-300 border-emerald-400/35',
+      pillClass: 'bg-[#EAF3EC] text-[#3F7950] border-[#3F7950]/35',
     };
   }
   if (mission.type === 'channel_subscribe') {
     return {
       label: 'Telegram obuna',
-      pillClass: 'bg-sky-500/20 text-sky-300 border-sky-400/35',
+      pillClass: 'bg-[#E6F4F1] text-[#2C6B60] border-[#54AFA0]/40',
     };
   }
   if (mission.type === 'referral_invite') {
     return {
       label: 'Taklif missiyasi',
-      pillClass: 'bg-amber-500/20 text-amber-300 border-amber-400/35',
+      pillClass: 'bg-[#FAF3E3] text-[#8B6545] border-[#D6A83E]/45',
     };
   }
   if (key === 'literature') {
     return {
       label: 'Kitob testi',
-      pillClass: 'bg-violet-500/20 text-violet-300 border-violet-400/35',
+      pillClass: 'bg-violet-50 text-violet-700 border-violet-300',
     };
   }
   return {
     label: 'Test',
-    pillClass: 'bg-sky-500/20 text-sky-300 border-sky-400/35',
+    pillClass: 'bg-[#E6F4F1] text-[#2C6B60] border-[#54AFA0]/40',
   };
 }

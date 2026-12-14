@@ -63,72 +63,72 @@ export function getReportStatusBadge(status: ProblemStatus | string | undefined)
     return {
       key: 'RESOLVED',
       label: 'Muammo hal qilindi',
-      badgeClass: 'bg-emerald-500/15 text-emerald-400 border border-emerald-500/35',
-      dotClass: 'bg-emerald-400',
+      badgeClass: 'bg-[#EAF3EC] text-[#3F7950] border border-[#3F7950]/35',
+      dotClass: 'bg-[#3F7950]',
     };
   }
   if (upper === 'REJECTED') {
     return {
       key: 'REJECTED',
       label: 'Rad etildi',
-      badgeClass: 'bg-rose-500/15 text-rose-400 border border-rose-500/35',
-      dotClass: 'bg-rose-400',
+      badgeClass: 'bg-rose-50 text-rose-700 border border-rose-300',
+      dotClass: 'bg-rose-600',
     };
   }
   if (upper === 'REUPLOAD_REQUIRED') {
     return {
       key: 'REUPLOAD_REQUIRED',
       label: 'Qayta rasm talab qilindi',
-      badgeClass: 'bg-orange-500/15 text-orange-400 border border-orange-500/35',
-      dotClass: 'bg-orange-400',
+      badgeClass: 'bg-[#FAF3E3] text-[#8B6545] border border-[#D6A83E]/45',
+      dotClass: 'bg-[#D6A83E]',
     };
   }
   if (upper === 'FINAL_REVIEW') {
     return {
       key: 'FINAL_REVIEW',
       label: 'Yakuniy tekshiruvda',
-      badgeClass: 'bg-violet-500/15 text-violet-300 border border-violet-500/35',
-      dotClass: 'bg-violet-400',
+      badgeClass: 'bg-violet-50 text-violet-700 border border-violet-300',
+      dotClass: 'bg-violet-600',
     };
   }
   if (upper === 'IN_PROGRESS') {
     return {
       key: 'IN_PROGRESS',
       label: 'Jarayonda',
-      badgeClass: 'bg-sky-500/15 text-sky-400 border border-sky-500/35',
-      dotClass: 'bg-sky-400',
+      badgeClass: 'bg-[#E6F4F1] text-[#2C6B60] border border-[#54AFA0]/40',
+      dotClass: 'bg-[#54AFA0]',
     };
   }
   if (upper === 'ASSIGNED') {
     return {
       key: 'ASSIGNED',
       label: 'Eco-Elchiga biriktirildi',
-      badgeClass: 'bg-cyan-500/15 text-cyan-300 border border-cyan-500/35',
-      dotClass: 'bg-cyan-400',
+      badgeClass: 'bg-[#E6F4F1] text-[#2C6B60] border border-[#54AFA0]/40',
+      dotClass: 'bg-[#2C6B60]',
     };
   }
   if (upper === 'ESCALATED') {
     return {
       key: 'ESCALATED',
       label: 'Mutasaddiga oshirildi',
-      badgeClass: 'bg-rose-500/15 text-rose-400 border border-rose-500/35',
-      dotClass: 'bg-rose-400',
+      badgeClass: 'bg-rose-50 text-rose-700 border border-rose-300',
+      dotClass: 'bg-rose-600',
     };
   }
   if (s === 'pending') {
     return {
       key: 'NEW',
       label: 'Yangi murojaat',
-      badgeClass: 'bg-amber-500/15 text-amber-300 border border-amber-500/35',
-      dotClass: 'bg-amber-400',
+      badgeClass: 'bg-[#FAF3E3] text-[#8B6545] border border-[#D6A83E]/45',
+      dotClass: 'bg-[#D6A83E]',
     };
   }
   // PENDING_REVIEW, NEEDS_INFO, verified, APPROVED
   return {
     key: 'ADMIN_REVIEW',
     label: 'Admin tekshiruvida',
-    badgeClass: 'bg-amber-500/15 text-amber-300 border border-amber-500/35',
-    dotClass: 'bg-amber-400',
+    badgeClass: 'bg-[#FAF3E3] text-[#8B6545] border border-[#D6A83E]/45',
+    dotClass: 'bg-[#8B6545]',
   };
 }
 

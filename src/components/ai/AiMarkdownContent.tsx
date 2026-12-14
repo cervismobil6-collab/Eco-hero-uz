@@ -19,19 +19,19 @@ const CodeBlock: React.FC<{ language: string; code: string }> = ({ language, cod
   };
 
   return (
-    <div className="my-3 rounded-xl overflow-hidden eco-glass-panel text-emerald-50 shadow-md shadow-black/25">
-      <div className="flex items-center justify-between px-3.5 py-2 bg-[#042216]/75 border-b border-emerald-400/20 text-xs text-emerald-200/75">
-        <span className="font-mono text-[#00F5A0]">{language || 'kod'}</span>
+    <div className="my-3 rounded-xl overflow-hidden eco-glass-panel text-[#26352A] shadow-sm">
+      <div className="flex items-center justify-between px-3.5 py-2 bg-[#E8DCC5]/85 border-b border-[#8B6545]/20 text-xs text-[#73776C]">
+        <span className="font-mono font-bold text-[#3F7950]">{language || 'kod'}</span>
         <button
           type="button"
           onClick={handleCopy}
-          className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-lg hover:bg-emerald-400/15 text-emerald-100/85 hover:text-white transition-colors cursor-pointer whitespace-nowrap"
+          className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-lg hover:bg-[#3F7950]/12 text-[#26352A] transition-colors cursor-pointer whitespace-nowrap"
         >
-          {copied ? <Check className="w-3.5 h-3.5 text-[#00F5A0]" /> : <Copy className="w-3.5 h-3.5" />}
+          {copied ? <Check className="w-3.5 h-3.5 text-[#3F7950]" /> : <Copy className="w-3.5 h-3.5" />}
           <span>{copied ? 'Nusxalandi' : 'Nusxa olish'}</span>
         </button>
       </div>
-      <pre className="p-3.5 overflow-x-auto text-[13px] leading-relaxed font-mono text-emerald-50">
+      <pre className="p-3.5 overflow-x-auto text-[13px] leading-relaxed font-mono text-[#26352A] bg-[#F5F1E7]/90">
         <code>{code}</code>
       </pre>
     </div>
@@ -53,7 +53,7 @@ function renderInlineTokens(text: string): React.ReactNode[] {
     const token = match[0];
     if (token.startsWith('**') && token.endsWith('**')) {
       nodes.push(
-        <strong key={keyIdx++} className="font-bold text-white">
+        <strong key={keyIdx++} className="font-bold text-[#26352A]">
           {token.slice(2, -2)}
         </strong>
       );
@@ -61,7 +61,7 @@ function renderInlineTokens(text: string): React.ReactNode[] {
       nodes.push(
         <code
           key={keyIdx++}
-          className="px-1.5 py-0.5 rounded-md eco-well text-[#00F5A0] font-mono text-[13px]"
+          className="px-1.5 py-0.5 rounded-md eco-well text-[#3F7950] font-mono text-[13px]"
         >
           {token.slice(1, -1)}
         </code>
@@ -75,7 +75,7 @@ function renderInlineTokens(text: string): React.ReactNode[] {
             href={linkMatch[2]}
             target="_blank"
             rel="noopener noreferrer"
-            className="text-[#00F5A0] underline underline-offset-2 hover:text-emerald-300"
+            className="text-[#3F7950] font-semibold underline underline-offset-2 hover:text-[#69A96B]"
           >
             {linkMatch[1]}
           </a>
@@ -118,7 +118,7 @@ function renderMarkdownBlock(block: string, blockKey: string): React.ReactNode {
     }
 
     if (/^---+$/.test(trimmed)) {
-      elements.push(<hr key={`${blockKey}_${elKey++}`} className="my-4 border-emerald-400/20" />);
+      elements.push(<hr key={`${blockKey}_${elKey++}`} className="my-4 border-[#8B6545]/20" />);
       i++;
       continue;
     }
@@ -130,19 +130,19 @@ function renderMarkdownBlock(block: string, blockKey: string): React.ReactNode {
       const headingText = renderInlineTokens(headingMatch[2]);
       if (level === 1) {
         elements.push(
-          <h2 key={`${blockKey}_${elKey++}`} className="text-lg font-bold text-white mt-4 mb-2">
+          <h2 key={`${blockKey}_${elKey++}`} className="text-lg font-bold text-[#26352A] mt-4 mb-2">
             {headingText}
           </h2>
         );
       } else if (level === 2) {
         elements.push(
-          <h3 key={`${blockKey}_${elKey++}`} className="text-base font-semibold text-white mt-3.5 mb-1.5">
+          <h3 key={`${blockKey}_${elKey++}`} className="text-base font-semibold text-[#26352A] mt-3.5 mb-1.5">
             {headingText}
           </h3>
         );
       } else {
         elements.push(
-          <h4 key={`${blockKey}_${elKey++}`} className="text-sm font-semibold text-emerald-100 mt-3 mb-1">
+          <h4 key={`${blockKey}_${elKey++}`} className="text-sm font-semibold text-[#3F7950] mt-3 mb-1">
             {headingText}
           </h4>
         );
@@ -170,20 +170,20 @@ function renderMarkdownBlock(block: string, blockKey: string): React.ReactNode {
       elements.push(
         <div key={`${blockKey}_${elKey++}`} className="my-3 overflow-x-auto rounded-xl eco-glass-subtle">
           <table className="w-full text-left text-xs sm:text-sm border-collapse">
-            <thead className="bg-[#05281B]/80 text-emerald-100">
+            <thead className="bg-[#E8DCC5]/85 text-[#26352A]">
               <tr>
                 {headers.map((h, idx) => (
-                  <th key={idx} className="px-3 py-2 font-semibold border-b border-emerald-400/22">
+                  <th key={idx} className="px-3 py-2 font-semibold border-b border-[#8B6545]/20">
                     {renderInlineTokens(h)}
                   </th>
                 ))}
               </tr>
             </thead>
-            <tbody className="divide-y divide-emerald-400/15">
+            <tbody className="divide-y divide-[#8B6545]/15">
               {rows.map((row, rIdx) => (
-                <tr key={rIdx} className="hover:bg-emerald-400/8">
+                <tr key={rIdx} className="hover:bg-[#E8DCC5]/45">
                   {row.map((cell, cIdx) => (
-                    <td key={cIdx} className="px-3 py-2 text-emerald-50/90">
+                    <td key={cIdx} className="px-3 py-2 text-[#26352A]">
                       {renderInlineTokens(cell)}
                     </td>
                   ))}
@@ -204,7 +204,7 @@ function renderMarkdownBlock(block: string, blockKey: string): React.ReactNode {
         i++;
       }
       elements.push(
-        <ul key={`${blockKey}_${elKey++}`} className="my-2 space-y-1.5 pl-5 list-disc marker:text-[#00F5A0]">
+        <ul key={`${blockKey}_${elKey++}`} className="my-2 space-y-1.5 pl-5 list-disc marker:text-[#3F7950]">
           {items.map((item, idx) => (
             <li key={idx} className="leading-relaxed">
               {renderInlineTokens(item)}
@@ -223,7 +223,7 @@ function renderMarkdownBlock(block: string, blockKey: string): React.ReactNode {
         i++;
       }
       elements.push(
-        <ol key={`${blockKey}_${elKey++}`} className="my-2 space-y-1.5 pl-5 list-decimal marker:text-[#00F5A0] marker:font-semibold">
+        <ol key={`${blockKey}_${elKey++}`} className="my-2 space-y-1.5 pl-5 list-decimal marker:text-[#3F7950] marker:font-semibold">
           {items.map((item, idx) => (
             <li key={idx} className="leading-relaxed">
               {renderInlineTokens(item)}
@@ -244,7 +244,7 @@ function renderMarkdownBlock(block: string, blockKey: string): React.ReactNode {
       elements.push(
         <blockquote
           key={`${blockKey}_${elKey++}`}
-          className="my-2.5 px-4 py-2.5 rounded-xl eco-well text-emerald-100/90 text-sm"
+          className="my-2.5 px-4 py-2.5 rounded-xl eco-well text-[#26352A] text-sm"
         >
           {renderInlineTokens(quoteLines.join(' '))}
         </blockquote>
@@ -296,7 +296,7 @@ export const AiMarkdownContent: React.FC<AiMarkdownContentProps> = ({ content })
   }
 
   return (
-    <div className="text-[15px] text-emerald-50/95 break-words">
+    <div className="text-[15px] text-[#26352A] break-words">
       {segments.map((seg, idx) =>
         seg.type === 'code' ? (
           <CodeBlock key={`code_${idx}`} language={seg.language || 'kod'} code={seg.content} />

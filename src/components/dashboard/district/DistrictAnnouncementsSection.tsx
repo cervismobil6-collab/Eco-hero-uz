@@ -68,7 +68,7 @@ export const DistrictAnnouncementsSection: React.FC<DistrictAnnouncementsSection
             className={`px-3.5 py-2 min-h-[44px] rounded-xl text-xs font-black flex items-center gap-1.5 cursor-pointer ${
               view === 'announcements'
                 ? 'eco-btn-neon'
-                : 'eco-glass-subtle text-emerald-100/80 hover:text-white'
+                : 'eco-glass-subtle text-[#26352A] hover:bg-[#E8DCC5]'
             }`}
           >
             <Megaphone className="w-3.5 h-3.5" />
@@ -80,7 +80,7 @@ export const DistrictAnnouncementsSection: React.FC<DistrictAnnouncementsSection
             className={`px-3.5 py-2 min-h-[44px] rounded-xl text-xs font-black flex items-center gap-1.5 cursor-pointer ${
               view === 'chat'
                 ? 'eco-btn-neon'
-                : 'eco-glass-subtle text-emerald-100/80 hover:text-white'
+                : 'eco-glass-subtle text-[#26352A] hover:bg-[#E8DCC5]'
             }`}
           >
             <MessageSquare className="w-3.5 h-3.5" />
@@ -102,12 +102,12 @@ export const DistrictAnnouncementsSection: React.FC<DistrictAnnouncementsSection
             className="p-4 rounded-2xl eco-glass-card space-y-3 text-xs"
           >
             <div className="flex items-center gap-2">
-              <Megaphone className="w-4 h-4 text-[#00F5A0]" />
-              <h3 className="text-sm font-black text-white">Tuman bo‘ylab rasmiy e'lon yuborish</h3>
+              <Megaphone className="w-4 h-4 text-[#3F7950]" />
+              <h3 className="text-sm font-black text-[#26352A]">Tuman bo‘ylab rasmiy e'lon yuborish</h3>
             </div>
 
             <div>
-              <label className="block text-[11px] font-bold text-emerald-100/70 mb-1">Sarlavha *</label>
+              <label className="block text-[11px] font-bold text-[#73776C] mb-1">Sarlavha *</label>
               <input
                 type="text"
                 required
@@ -120,48 +120,48 @@ export const DistrictAnnouncementsSection: React.FC<DistrictAnnouncementsSection
 
             <div className="grid grid-cols-1 sm:grid-cols-3 gap-2">
               <div>
-                <label className="block text-[11px] font-bold text-emerald-100/70 mb-1">Auditoriya</label>
+                <label className="block text-[11px] font-bold text-[#73776C] mb-1">Auditoriya</label>
                 <select
                   value={targetAudience}
                   onChange={e => setTargetAudience(e.target.value as any)}
                   className="w-full px-3 py-2 min-h-[44px] rounded-xl eco-glass-input font-bold outline-none"
                 >
-                  <option value="all" className="bg-[#041B12] text-white">Barcha a'zolar</option>
-                  <option value="school_admin" className="bg-[#041B12] text-white">Maktab sardorlari</option>
-                  <option value="ambassador" className="bg-[#041B12] text-white">Eco Elchilar</option>
-                  <option value="student" className="bg-[#041B12] text-white">O‘quvchilar</option>
+                  <option value="all" className="bg-[#F5F1E7] text-[#26352A]">Barcha a'zolar</option>
+                  <option value="school_admin" className="bg-[#F5F1E7] text-[#26352A]">Maktab sardorlari</option>
+                  <option value="ambassador" className="bg-[#F5F1E7] text-[#26352A]">Eco Elchilar</option>
+                  <option value="student" className="bg-[#F5F1E7] text-[#26352A]">O‘quvchilar</option>
                 </select>
               </div>
               <div>
-                <label className="block text-[11px] font-bold text-emerald-100/70 mb-1">Maktab</label>
+                <label className="block text-[11px] font-bold text-[#73776C] mb-1">Maktab</label>
                 <select
                   value={schoolId}
                   onChange={e => setSchoolId(e.target.value)}
                   className="w-full px-3 py-2 min-h-[44px] rounded-xl eco-glass-input font-bold outline-none"
                 >
-                  <option value="all" className="bg-[#041B12] text-white">Barcha maktablar</option>
+                  <option value="all" className="bg-[#F5F1E7] text-[#26352A]">Barcha maktablar</option>
                   {schools.map(s => (
-                    <option key={s.id} value={s.id} className="bg-[#041B12] text-white">
+                    <option key={s.id} value={s.id} className="bg-[#F5F1E7] text-[#26352A]">
                       {s.name}
                     </option>
                   ))}
                 </select>
               </div>
               <div>
-                <label className="block text-[11px] font-bold text-emerald-100/70 mb-1">Muhimlik</label>
+                <label className="block text-[11px] font-bold text-[#73776C] mb-1">Muhimlik</label>
                 <select
                   value={priority}
                   onChange={e => setPriority(e.target.value as any)}
                   className="w-full px-3 py-2 min-h-[44px] rounded-xl eco-glass-input font-bold outline-none"
                 >
-                  <option value="normal" className="bg-[#041B12] text-white">Oddiy e'lon</option>
-                  <option value="urgent" className="bg-[#041B12] text-white">Shoshilinch (Muhim)</option>
+                  <option value="normal" className="bg-[#F5F1E7] text-[#26352A]">Oddiy e'lon</option>
+                  <option value="urgent" className="bg-[#F5F1E7] text-[#26352A]">Shoshilinch (Muhim)</option>
                 </select>
               </div>
             </div>
 
             <div>
-              <label className="block text-[11px] font-bold text-emerald-100/70 mb-1">Xabar matni *</label>
+              <label className="block text-[11px] font-bold text-[#73776C] mb-1">Xabar matni *</label>
               <textarea
                 rows={4}
                 required
@@ -172,12 +172,12 @@ export const DistrictAnnouncementsSection: React.FC<DistrictAnnouncementsSection
               />
             </div>
 
-            <label className="flex items-center gap-2 text-xs font-semibold text-emerald-100/85 cursor-pointer min-h-[44px]">
+            <label className="flex items-center gap-2 text-xs font-semibold text-[#26352A] cursor-pointer min-h-[44px]">
               <input
                 type="checkbox"
                 checked={sendTelegram}
                 onChange={e => setSendTelegram(e.target.checked)}
-                className="w-4 h-4 accent-[#00F5A0] rounded"
+                className="w-4 h-4 accent-[#3F7950] rounded"
               />
               <span>Telegram bot ulangan foydalanuvchilarga ham yuborish</span>
             </label>
@@ -204,7 +204,7 @@ export const DistrictAnnouncementsSection: React.FC<DistrictAnnouncementsSection
                     <button
                       type="button"
                       onClick={() => markNotificationRead('__all__')}
-                      className="text-[11px] font-bold text-[#00F5A0] inline-flex items-center gap-1 cursor-pointer min-h-[36px]"
+                      className="text-[11px] font-bold text-[#3F7950] inline-flex items-center gap-1 cursor-pointer min-h-[36px]"
                     >
                       <CheckCheck className="w-3.5 h-3.5" />
                       <span>Barchasini o‘qish</span>
@@ -213,7 +213,7 @@ export const DistrictAnnouncementsSection: React.FC<DistrictAnnouncementsSection
                 }
               />
               {notifications.length === 0 ? (
-                <div className="py-5 text-center text-emerald-100/60">Bildirishnomalar yo‘q.</div>
+                <div className="py-5 text-center text-[#73776C]">Bildirishnomalar yo‘q.</div>
               ) : (
                 <div className="space-y-2 max-h-52 overflow-y-auto">
                   {notifications.slice(0, 12).map(n => (
@@ -230,17 +230,17 @@ export const DistrictAnnouncementsSection: React.FC<DistrictAnnouncementsSection
                       }}
                       className={`p-3 rounded-xl border cursor-pointer ${
                         n.read
-                          ? 'eco-well opacity-75'
-                          : 'bg-emerald-500/15 border-emerald-500/35'
+                          ? 'eco-well opacity-80'
+                          : 'bg-[#EAF3EC] border-[#3F7950]/35'
                       }`}
                     >
-                      <div className="flex justify-between gap-2 font-bold text-white">
+                      <div className="flex justify-between gap-2 font-bold text-[#26352A]">
                         <span className="truncate">{n.title}</span>
-                        <span className="text-[10px] text-emerald-100/60 shrink-0 tabular-nums">
+                        <span className="text-[10px] text-[#73776C] shrink-0 tabular-nums">
                           {new Date(n.createdAt).toLocaleDateString('uz-UZ')}
                         </span>
                       </div>
-                      <p className="text-[11px] text-emerald-100/75 mt-0.5">{n.message}</p>
+                      <p className="text-[11px] text-[#73776C] mt-0.5">{n.message}</p>
                     </div>
                   ))}
                 </div>
@@ -254,7 +254,7 @@ export const DistrictAnnouncementsSection: React.FC<DistrictAnnouncementsSection
                 icon={Megaphone}
               />
               {announcements.length === 0 ? (
-                <div className="py-5 text-center text-emerald-100/60">Hali tuman e'lonlari yuborilmagan.</div>
+                <div className="py-5 text-center text-[#73776C]">Hali tuman e'lonlari yuborilmagan.</div>
               ) : (
                 <div className="space-y-2 max-h-60 overflow-y-auto">
                   {announcements.map(ann => (
@@ -263,16 +263,16 @@ export const DistrictAnnouncementsSection: React.FC<DistrictAnnouncementsSection
                       className="p-3 rounded-xl eco-well space-y-1"
                     >
                       <div className="flex items-center justify-between gap-2">
-                        <div className="font-black text-white flex items-center gap-1.5">
-                          {ann.priority === 'urgent' && <AlertTriangle className="w-3.5 h-3.5 text-rose-400" />}
+                        <div className="font-black text-[#26352A] flex items-center gap-1.5">
+                          {ann.priority === 'urgent' && <AlertTriangle className="w-3.5 h-3.5 text-rose-600" />}
                           <span>{ann.title}</span>
                         </div>
-                        <span className="text-[10px] text-emerald-100/55 tabular-nums">
+                        <span className="text-[10px] text-[#73776C] tabular-nums">
                           {new Date(ann.createdAt).toLocaleDateString('uz-UZ')}
                         </span>
                       </div>
-                      <p className="text-[11px] text-emerald-100/75">{ann.message}</p>
-                      <div className="text-[10px] text-[#00F5A0] font-bold tabular-nums">
+                      <p className="text-[11px] text-[#73776C]">{ann.message}</p>
+                      <div className="text-[10px] text-[#3F7950] font-bold tabular-nums">
                         {ann.schoolName || 'Barcha maktablar'} · {ann.recipientsCount} ta qabul qiluvchi
                         {ann.telegramDeliveredCount ? ` · Telegram: ${ann.telegramDeliveredCount}` : ''}
                       </div>

@@ -104,10 +104,10 @@ export const DistrictOverviewSection: React.FC<DistrictOverviewSectionProps> = (
   ].filter(Boolean) as { id: string; title: string; desc: string; section: DistrictSectionId; tone: 'amber' | 'rose' | 'sky' }[];
 
   const quickNavCards: { id: DistrictSectionId; label: string; count: number; icon: typeof Building2; accent: string }[] = [
-    { id: 'district_schools', label: 'Maktablar', count: schools.length, icon: Building2, accent: 'text-[#00F5A0]' },
-    { id: 'district_students', label: 'O‘quvchilar', count: totalStudents, icon: GraduationCap, accent: 'text-sky-300' },
-    { id: 'district_captains', label: 'Sardorlar', count: captains.length, icon: ShieldCheck, accent: 'text-indigo-300' },
-    { id: 'district_ambassadors', label: 'Eco Elchilar', count: ambassadorsCount, icon: Users, accent: 'text-teal-300' },
+    { id: 'district_schools', label: 'Maktablar', count: schools.length, icon: Building2, accent: 'text-[#3F7950]' },
+    { id: 'district_students', label: 'O‘quvchilar', count: totalStudents, icon: GraduationCap, accent: 'text-[#2C6B60]' },
+    { id: 'district_captains', label: 'Sardorlar', count: captains.length, icon: ShieldCheck, accent: 'text-indigo-700' },
+    { id: 'district_ambassadors', label: 'Eco Elchilar', count: ambassadorsCount, icon: Users, accent: 'text-[#8B6545]' },
   ];
 
   const myGrowth = userGrowth?.myDistrictRank;
@@ -133,8 +133,8 @@ export const DistrictOverviewSection: React.FC<DistrictOverviewSectionProps> = (
                   ...(myGrowth ? [{ label: `Reyting #${myGrowth.rank}`, accent: true }] : []),
                 ]}
               />
-              <h2 className="text-lg sm:text-xl font-black tracking-tight text-white truncate">{district}</h2>
-              <p className="text-xs text-emerald-100/80">
+              <h2 className="text-lg sm:text-xl font-black tracking-tight text-[#26352A] truncate">{district}</h2>
+              <p className="text-xs text-[#73776C]">
                 Maktablar, kadrlar, ekologik hisobotlar va reytinglar yagona tizimda.
               </p>
             </div>
@@ -145,9 +145,9 @@ export const DistrictOverviewSection: React.FC<DistrictOverviewSectionProps> = (
               <button
                 type="button"
                 onClick={() => onNavigate('district_ratings')}
-                className="px-3.5 py-2 min-h-[44px] rounded-xl eco-well border border-amber-400/35 text-amber-300 text-xs font-bold flex items-center gap-1.5 hover:border-amber-300/60 transition-colors cursor-pointer tabular-nums"
+                className="px-3.5 py-2 min-h-[44px] rounded-xl eco-well border border-[#D6A83E]/45 text-[#8B6545] text-xs font-bold flex items-center gap-1.5 hover:border-[#8B6545]/60 transition-colors cursor-pointer tabular-nums"
               >
-                <Trophy className="w-3.5 h-3.5 text-amber-300" />
+                <Trophy className="w-3.5 h-3.5 text-[#D6A83E]" />
                 <span>Tumanlar reytingi: #{myGrowth.rank}</span>
               </button>
             )}
@@ -173,28 +173,28 @@ export const DistrictOverviewSection: React.FC<DistrictOverviewSectionProps> = (
               onClick={() => onNavigate(item.section)}
               className={`p-3.5 rounded-2xl border text-left transition-all flex items-start justify-between gap-2.5 cursor-pointer min-h-[44px] eco-pressable ${
                 item.tone === 'rose'
-                  ? 'bg-rose-500/10 border-rose-500/35 hover:bg-rose-500/15'
+                  ? 'bg-rose-50 border-rose-300 hover:bg-rose-100/70'
                   : item.tone === 'amber'
-                  ? 'bg-amber-500/10 border-amber-500/35 hover:bg-amber-500/15'
-                  : 'bg-sky-500/10 border-sky-500/35 hover:bg-sky-500/15'
+                  ? 'bg-[#FAF3E3] border-[#D6A83E]/45 hover:bg-[#FAF3E3]/80'
+                  : 'bg-[#E6F4F1] border-[#54AFA0]/40 hover:bg-[#E6F4F1]/80'
               }`}
             >
               <div className="space-y-0.5 min-w-0">
-                <div className="flex items-center gap-1.5 text-xs font-black text-white">
+                <div className="flex items-center gap-1.5 text-xs font-black text-[#26352A]">
                   <AlertTriangle
                     className={`w-3.5 h-3.5 shrink-0 ${
                       item.tone === 'rose'
-                        ? 'text-rose-400'
+                        ? 'text-rose-600'
                         : item.tone === 'amber'
-                        ? 'text-amber-300'
-                        : 'text-sky-300'
+                        ? 'text-[#8B6545]'
+                        : 'text-[#2C6B60]'
                     }`}
                   />
                   <span className="truncate">{item.title}</span>
                 </div>
-                <p className="text-[11px] text-emerald-100/80 line-clamp-2">{item.desc}</p>
+                <p className="text-[11px] text-[#73776C] line-clamp-2">{item.desc}</p>
               </div>
-              <ArrowRight className="w-4 h-4 text-emerald-100/70 shrink-0 mt-0.5" />
+              <ArrowRight className="w-4 h-4 text-[#73776C] shrink-0 mt-0.5" />
             </button>
           ))}
         </div>
@@ -203,54 +203,54 @@ export const DistrictOverviewSection: React.FC<DistrictOverviewSectionProps> = (
       {/* Compact KPI Grid */}
       <div className="grid grid-cols-2 lg:grid-cols-4 gap-2.5">
         <div className="p-3.5 rounded-2xl eco-well space-y-1">
-          <div className="flex items-center justify-between text-[11px] font-semibold text-emerald-100/75">
+          <div className="flex items-center justify-between text-[11px] font-semibold text-[#73776C]">
             <span>Jami EcoCoin</span>
-            <Trophy className="w-3.5 h-3.5 text-amber-300" />
+            <Trophy className="w-3.5 h-3.5 text-[#D6A83E]" />
           </div>
-          <div className="text-xl font-black font-mono tabular-nums text-[#00F5A0]">
+          <div className="text-xl font-black font-mono tabular-nums text-[#3F7950]">
             <AnimatedMetricNumber value={totalDistrictCoins} />
           </div>
-          <div className="text-[10px] text-emerald-100/60 tabular-nums">
+          <div className="text-[10px] text-[#73776C] tabular-nums">
             {schools.length} ta maktab jamg‘armasi
           </div>
         </div>
 
         <div className="p-3.5 rounded-2xl eco-well space-y-1">
-          <div className="flex items-center justify-between text-[11px] font-semibold text-emerald-100/75">
+          <div className="flex items-center justify-between text-[11px] font-semibold text-[#73776C]">
             <span>Hal etilgan muammo</span>
-            <CheckCircle2 className="w-3.5 h-3.5 text-[#00F5A0]" />
+            <CheckCircle2 className="w-3.5 h-3.5 text-[#3F7950]" />
           </div>
-          <div className="text-xl font-black font-mono tabular-nums text-white">
+          <div className="text-xl font-black font-mono tabular-nums text-[#26352A]">
             <AnimatedMetricNumber value={resolvedReports.length} />{' '}
-            <span className="text-xs font-semibold text-emerald-100/60">/ {reports.length}</span>
+            <span className="text-xs font-semibold text-[#73776C]">/ {reports.length}</span>
           </div>
-          <div className="text-[10px] text-emerald-100/60 tabular-nums">
+          <div className="text-[10px] text-[#73776C] tabular-nums">
             Kutilmoqda: {pendingReports.length}
           </div>
         </div>
 
         <div className="p-3.5 rounded-2xl eco-well space-y-1">
-          <div className="flex items-center justify-between text-[11px] font-semibold text-emerald-100/75">
+          <div className="flex items-center justify-between text-[11px] font-semibold text-[#73776C]">
             <span>Arizalar navbati</span>
-            <Inbox className="w-3.5 h-3.5 text-amber-300" />
+            <Inbox className="w-3.5 h-3.5 text-[#8B6545]" />
           </div>
-          <div className="text-xl font-black font-mono tabular-nums text-amber-300">
+          <div className="text-xl font-black font-mono tabular-nums text-[#8B6545]">
             <AnimatedMetricNumber value={pendingApps.length} />
           </div>
-          <div className="text-[10px] text-emerald-100/60 tabular-nums">
+          <div className="text-[10px] text-[#73776C] tabular-nums">
             Media kutilmoqda: {pendingMedia.length}
           </div>
         </div>
 
         <div className="p-3.5 rounded-2xl eco-well space-y-1">
-          <div className="flex items-center justify-between text-[11px] font-semibold text-emerald-100/75">
+          <div className="flex items-center justify-between text-[11px] font-semibold text-[#73776C]">
             <span>Oy yakunigacha</span>
-            <Clock className="w-3.5 h-3.5 text-sky-300" />
+            <Clock className="w-3.5 h-3.5 text-[#2C6B60]" />
           </div>
-          <div className="text-xl font-black font-mono tabular-nums text-white">
+          <div className="text-xl font-black font-mono tabular-nums text-[#26352A]">
             <AnimatedMetricNumber value={districtDetails?.daysRemainingInMonth ?? 0} /> kun
           </div>
-          <div className="text-[10px] text-emerald-100/60 truncate">
+          <div className="text-[10px] text-[#73776C] truncate">
             {districtDetails?.alreadyAwardedThisMonth ? 'Mukofot berilgan ✓' : 'TOP-3 taqdirlash'}
           </div>
         </div>
@@ -267,8 +267,8 @@ export const DistrictOverviewSection: React.FC<DistrictOverviewSectionProps> = (
             className="p-3.5 text-left flex items-center justify-between gap-2 cursor-pointer min-h-[64px]"
           >
             <div>
-              <div className="text-[11px] font-bold text-emerald-100/75">{card.label}</div>
-              <div className="text-lg font-black font-mono tabular-nums text-white">
+              <div className="text-[11px] font-bold text-[#73776C]">{card.label}</div>
+              <div className="text-lg font-black font-mono tabular-nums text-[#26352A]">
                 <AnimatedMetricNumber value={card.count} />
               </div>
             </div>
@@ -292,7 +292,7 @@ export const DistrictOverviewSection: React.FC<DistrictOverviewSectionProps> = (
                 <button
                   type="button"
                   onClick={() => onMarkNotificationRead('__all__')}
-                  className="text-[11px] font-bold text-[#00F5A0] hover:underline cursor-pointer"
+                  className="text-[11px] font-bold text-[#3F7950] hover:underline cursor-pointer"
                 >
                   Barchasini o‘qish
                 </button>
@@ -300,7 +300,7 @@ export const DistrictOverviewSection: React.FC<DistrictOverviewSectionProps> = (
             }
           />
           {notifications.length === 0 ? (
-            <div className="py-6 text-center text-xs text-emerald-100/60">Hozircha bildirishnomalar yo‘q.</div>
+            <div className="py-6 text-center text-xs text-[#73776C]">Hozircha bildirishnomalar yo‘q.</div>
           ) : (
             <div className="space-y-2 max-h-60 overflow-y-auto">
               {notifications.slice(0, 6).map(n => (
@@ -317,17 +317,17 @@ export const DistrictOverviewSection: React.FC<DistrictOverviewSectionProps> = (
                   }}
                   className={`p-3 rounded-xl border text-xs transition-colors cursor-pointer ${
                     n.read
-                      ? 'eco-well opacity-80'
-                      : 'bg-emerald-500/10 border-emerald-500/35'
+                      ? 'eco-well opacity-85'
+                      : 'bg-[#EAF3EC] border-[#3F7950]/35'
                   }`}
                 >
                   <div className="flex items-center justify-between gap-2">
-                    <span className="font-bold text-white truncate">{n.title}</span>
-                    <span className="text-[10px] text-emerald-100/60 shrink-0 tabular-nums">
+                    <span className="font-bold text-[#26352A] truncate">{n.title}</span>
+                    <span className="text-[10px] text-[#73776C] shrink-0 tabular-nums">
                       {new Date(n.createdAt).toLocaleDateString('uz-UZ')}
                     </span>
                   </div>
-                  <p className="text-[11px] text-emerald-100/80 mt-0.5 line-clamp-2">{n.message}</p>
+                  <p className="text-[11px] text-[#73776C] mt-0.5 line-clamp-2">{n.message}</p>
                 </div>
               ))}
             </div>
@@ -344,14 +344,14 @@ export const DistrictOverviewSection: React.FC<DistrictOverviewSectionProps> = (
               <button
                 type="button"
                 onClick={() => onNavigate('district_settings')}
-                className="text-[11px] font-bold text-[#00F5A0] hover:underline cursor-pointer"
+                className="text-[11px] font-bold text-[#3F7950] hover:underline cursor-pointer"
               >
                 Audit jurnali →
               </button>
             }
           />
           {auditLogs.length === 0 ? (
-            <div className="py-6 text-center text-xs text-emerald-100/60">Hozircha audit yozuvlari mavjud emas.</div>
+            <div className="py-6 text-center text-xs text-[#73776C]">Hozircha audit yozuvlari mavjud emas.</div>
           ) : (
             <div className="space-y-2 max-h-60 overflow-y-auto">
               {auditLogs.slice(0, 6).map((log, idx) => (
@@ -360,12 +360,12 @@ export const DistrictOverviewSection: React.FC<DistrictOverviewSectionProps> = (
                   className="p-2.5 rounded-xl eco-well flex items-center justify-between gap-2 text-xs"
                 >
                   <div className="min-w-0">
-                    <div className="font-bold text-white truncate">{log.action}</div>
-                    <div className="text-[11px] text-emerald-100/60 truncate">
+                    <div className="font-bold text-[#26352A] truncate">{log.action}</div>
+                    <div className="text-[11px] text-[#73776C] truncate">
                       {log.actorName} · {log.targetCollection}
                     </div>
                   </div>
-                  <span className="text-[10px] font-mono text-emerald-100/60 shrink-0 tabular-nums">
+                  <span className="text-[10px] font-mono text-[#73776C] shrink-0 tabular-nums">
                     {new Date(log.timestamp).toLocaleTimeString('uz-UZ', { hour: '2-digit', minute: '2-digit' })}
                   </span>
                 </div>

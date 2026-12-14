@@ -2554,8 +2554,8 @@ export const EcoProvider: React.FC<{ children: React.ReactNode }> = ({ children 
         tg.ready();
         tg.expand();
         const canColors = typeof tg.isVersionAtLeast === 'function' && tg.isVersionAtLeast('6.1');
-        if (canColors && typeof tg.setHeaderColor === 'function') tg.setHeaderColor('#020617');
-        if (canColors && typeof tg.setBackgroundColor === 'function') tg.setBackgroundColor('#020617');
+        if (canColors && typeof tg.setHeaderColor === 'function') tg.setHeaderColor('#F5F1E7');
+        if (canColors && typeof tg.setBackgroundColor === 'function') tg.setBackgroundColor('#F5F1E7');
         if (tg.colorScheme === 'light') setTheme('light');
       } catch {
         // ignore WebApp styling issues

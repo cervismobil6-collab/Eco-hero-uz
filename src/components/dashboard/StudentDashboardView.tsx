@@ -369,9 +369,9 @@ export const StudentDashboardView: React.FC<{ hideHeroCard?: boolean }> = ({ hid
     <div className="max-w-3xl mx-auto space-y-4 pb-8">
       {/* Unregistered Reminder Banner */}
       {!isFullyOnboarded && (
-        <Eco3DSurface variant="subtle" className="p-3.5 rounded-2xl border-amber-400/35 flex flex-wrap items-center justify-between gap-3">
-          <div className="flex items-center gap-2.5 text-xs text-amber-200 font-semibold">
-            <ShieldAlert className="w-4 h-4 text-amber-400 shrink-0" />
+        <Eco3DSurface variant="subtle" className="p-3.5 rounded-2xl border-[#D6A83E]/50 bg-[#FAF3E3] flex flex-wrap items-center justify-between gap-3">
+          <div className="flex items-center gap-2.5 text-xs text-[#8B6545] font-semibold">
+            <ShieldAlert className="w-4 h-4 text-[#D6A83E] shrink-0" />
             <span>
               Bugungi missiyalar va coinlarni olish uchun ro‘yxatdan o‘tishni to‘liq yakunlang.
             </span>
@@ -391,13 +391,13 @@ export const StudentDashboardView: React.FC<{ hideHeroCard?: boolean }> = ({ hid
       <Eco3DSurface variant="vivid" className="p-5">
         <div
           aria-hidden="true"
-          className="pointer-events-none absolute -top-10 -right-10 w-44 h-44 rounded-full bg-[#00F5A0]/18 blur-3xl"
+          className="pointer-events-none absolute -top-10 -right-10 w-44 h-44 rounded-full bg-[#69A96B]/18 blur-3xl"
         />
         <div className="relative z-10 flex items-center gap-4">
-          {/* Circular Glowing Avatar + Camera Button */}
+          {/* Circular Avatar + Camera Button */}
           <div className="relative shrink-0">
-            <div className="w-20 h-20 sm:w-24 sm:h-24 rounded-full p-[3px] bg-gradient-to-br from-emerald-300 via-emerald-500 to-teal-400 shadow-[0_0_24px_rgba(16,185,129,0.5)]">
-              <div className="w-full h-full rounded-full overflow-hidden bg-[#041B12] eco-photo-frame">
+            <div className="w-20 h-20 sm:w-24 sm:h-24 rounded-full p-[3px] bg-gradient-to-br from-[#69A96B] via-[#3F7950] to-[#54AFA0] shadow-md">
+              <div className="w-full h-full rounded-full overflow-hidden bg-[#E8DCC5] eco-photo-frame">
                 <img
                   src={!avatarFailed && avatarCandidate ? avatarCandidate : resolveMediaUrl(resolveSiteImage('defaultAvatarUrl', ECO_PHOTOS.defaultAvatar))}
                   alt={user.fullName}
@@ -419,10 +419,10 @@ export const StudentDashboardView: React.FC<{ hideHeroCard?: boolean }> = ({ hid
               onClick={() => avatarInputRef.current?.click()}
               disabled={uploadingAvatar}
               title="Profil rasmini almashtirish"
-              className="absolute -bottom-0.5 -right-0.5 w-8 h-8 rounded-full eco-glass-vivid border-[#00F5A0]/50 text-[#00F5A0] flex items-center justify-center shadow-lg hover:border-[#00F5A0] transition-colors cursor-pointer"
+              className="absolute -bottom-0.5 -right-0.5 w-8 h-8 rounded-full bg-[#F5F1E7] border border-[#3F7950]/40 text-[#3F7950] flex items-center justify-center shadow-md hover:border-[#3F7950] transition-colors cursor-pointer"
             >
               {uploadingAvatar ? (
-                <Loader2 className="w-3.5 h-3.5 animate-spin text-emerald-300" />
+                <Loader2 className="w-3.5 h-3.5 animate-spin text-[#3F7950]" />
               ) : (
                 <Camera className="w-3.5 h-3.5" />
               )}
@@ -440,30 +440,30 @@ export const StudentDashboardView: React.FC<{ hideHeroCard?: boolean }> = ({ hid
           <div className="flex-1 min-w-0 space-y-2">
             <div>
               <div className="flex items-center gap-1.5 min-w-0">
-                <h2 className="text-lg sm:text-xl font-extrabold text-white tracking-tight truncate">
+                <h2 className="text-lg sm:text-xl font-extrabold text-[#26352A] tracking-tight truncate">
                   {user.fullName || 'EcoHero O‘quvchi'}
                 </h2>
-                <BadgeCheck className="w-4 h-4 text-[#00F5A0] shrink-0" />
+                <BadgeCheck className="w-4 h-4 text-[#3F7950] shrink-0" />
               </div>
               <EcoMetaLine
                 items={[handleDisplay, user.schoolName || 'Maktab kiritilmagan']}
-                className="text-xs text-emerald-100/75 font-medium truncate"
+                className="text-xs text-[#73776C] font-medium truncate"
               />
             </div>
 
             <div className="flex items-center justify-between gap-2 pt-0.5">
-              <span className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full eco-well text-xs font-extrabold text-white">
-                <Crown className="w-3.5 h-3.5 text-amber-400 fill-amber-400" />
+              <span className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full eco-well text-xs font-extrabold text-[#26352A]">
+                <Crown className="w-3.5 h-3.5 text-[#D6A83E] fill-[#D6A83E]" />
                 <span>Lv. {levelInfo.level}</span>
               </span>
-              <span className="text-[11px] font-bold font-mono tabular-nums text-emerald-100/85">
+              <span className="text-[11px] font-bold font-mono tabular-nums text-[#73776C]">
                 {levelInfo.xpIntoLevel.toLocaleString()} / {levelInfo.xpRequiredForNextLevel.toLocaleString()} XP
               </span>
             </div>
 
-            <div className="w-full h-2.5 rounded-full eco-well overflow-hidden">
+            <div className="w-full h-2.5 rounded-full bg-[#E8DCC5] overflow-hidden">
               <div
-                className="relative overflow-hidden eco-progress-sheen h-full rounded-full bg-gradient-to-r from-[#00F5A0] via-emerald-400 to-green-300 shadow-[0_0_12px_rgba(52,211,153,0.7)] transition-all duration-500"
+                className="relative overflow-hidden eco-progress-sheen h-full rounded-full bg-gradient-to-r from-[#3F7950] via-[#69A96B] to-[#54AFA0] transition-all duration-500"
                 style={{ width: `${levelInfo.progressPct}%` }}
               />
             </div>
@@ -475,7 +475,7 @@ export const StudentDashboardView: React.FC<{ hideHeroCard?: boolean }> = ({ hid
       {/* 2. 3-COLUMN QUICK STATS ROW */}
       <div className="grid grid-cols-3 gap-2.5 sm:gap-3">
         <div className="p-3.5 rounded-2xl eco-well eco-pressable flex items-center gap-2.5">
-          <div className="w-10 h-10 rounded-full overflow-hidden ring-2 ring-amber-400/45 shadow-[0_0_16px_rgba(245,158,11,0.35)] shrink-0 bg-[#041B12] eco-photo-frame">
+          <div className="w-10 h-10 rounded-full overflow-hidden ring-2 ring-[#D6A83E]/50 shadow-sm shrink-0 bg-[#E8DCC5] eco-photo-frame">
             <img
               src={ECO_PHOTOS.coinBadge}
               alt="EcoCoin"
@@ -483,31 +483,31 @@ export const StudentDashboardView: React.FC<{ hideHeroCard?: boolean }> = ({ hid
             />
           </div>
           <div className="min-w-0">
-            <div className="text-base sm:text-lg font-black text-white leading-tight truncate">
+            <div className="text-base sm:text-lg font-black text-[#26352A] leading-tight truncate">
               <AnimatedMetricNumber value={user.ecoCoins || 0} />
             </div>
-            <div className="text-[11px] text-emerald-100/75 font-medium">EcoCoin</div>
+            <div className="text-[11px] text-[#73776C] font-medium">EcoCoin</div>
           </div>
         </div>
 
         <div className="p-3.5 rounded-2xl eco-well eco-pressable flex items-center gap-2.5">
-          <div className="w-10 h-10 rounded-full bg-gradient-to-br from-amber-300 to-orange-500 flex items-center justify-center shadow-[0_0_16px_rgba(251,191,36,0.3)] shrink-0">
-            <Star className="w-5 h-5 text-[#03150D] fill-[#03150D]" />
+          <div className="w-10 h-10 rounded-full bg-gradient-to-br from-[#D6A83E] to-[#B58A60] flex items-center justify-center shadow-sm shrink-0">
+            <Star className="w-5 h-5 text-[#F5F1E7] fill-[#F5F1E7]" />
           </div>
           <div className="min-w-0">
-            <div className="text-base sm:text-lg font-black text-white leading-tight truncate">
+            <div className="text-base sm:text-lg font-black text-[#26352A] leading-tight truncate">
               <AnimatedMetricNumber value={levelInfo.totalXp} />
             </div>
-            <div className="text-[11px] text-emerald-100/75 font-medium">XP</div>
+            <div className="text-[11px] text-[#73776C] font-medium">XP</div>
           </div>
         </div>
 
         <button
           type="button"
           onClick={() => setActiveTab('rating')}
-          className="p-3.5 rounded-2xl eco-well eco-pressable hover:border-[#00F5A0]/60 flex items-center gap-2.5 text-left transition-colors cursor-pointer min-h-[44px]"
+          className="p-3.5 rounded-2xl eco-well eco-pressable hover:border-[#3F7950]/50 flex items-center gap-2.5 text-left transition-colors cursor-pointer min-h-[44px]"
         >
-          <div className="w-10 h-10 rounded-full overflow-hidden ring-2 ring-amber-400/45 shadow-[0_0_16px_rgba(245,158,11,0.3)] shrink-0 bg-[#041B12] eco-photo-frame">
+          <div className="w-10 h-10 rounded-full overflow-hidden ring-2 ring-[#D6A83E]/50 shadow-sm shrink-0 bg-[#E8DCC5] eco-photo-frame">
             <img
               src={ECO_PHOTOS.medalPodium}
               alt="Reyting"
@@ -515,10 +515,10 @@ export const StudentDashboardView: React.FC<{ hideHeroCard?: boolean }> = ({ hid
             />
           </div>
           <div className="min-w-0">
-            <div className="text-base sm:text-lg font-black text-white leading-tight truncate">
+            <div className="text-base sm:text-lg font-black text-[#26352A] leading-tight truncate">
               <AnimatedMetricNumber value={myStudentRank} prefix="#" />
             </div>
-            <div className="text-[11px] text-emerald-100/75 font-medium">Reyting</div>
+            <div className="text-[11px] text-[#73776C] font-medium">Reyting</div>
           </div>
         </button>
       </div>
@@ -527,7 +527,7 @@ export const StudentDashboardView: React.FC<{ hideHeroCard?: boolean }> = ({ hid
       <Eco3DSurface variant="vivid" className="p-4">
         <div className="relative z-10 flex items-center justify-between gap-3">
           <div className="flex items-center gap-3.5 min-w-0">
-            <div className="w-12 h-12 rounded-full p-0.5 bg-gradient-to-br from-emerald-300 to-emerald-600 shadow-[0_0_20px_rgba(16,185,129,0.45)] shrink-0 overflow-hidden eco-photo-frame">
+            <div className="w-12 h-12 rounded-full p-0.5 bg-gradient-to-br from-[#69A96B] to-[#3F7950] shadow-md shrink-0 overflow-hidden eco-photo-frame">
               <img
                 src={resolveMediaUrl(resolveSiteImage('profileEmblemUrl', ECO_PHOTOS.earthSprout))}
                 alt="Bugungi missiyalar"
@@ -542,10 +542,10 @@ export const StudentDashboardView: React.FC<{ hideHeroCard?: boolean }> = ({ hid
               />
             </div>
             <div className="min-w-0">
-              <h3 className="text-base font-extrabold text-white tracking-tight truncate">
+              <h3 className="text-base font-extrabold text-[#26352A] tracking-tight truncate">
                 Bugungi missiyalar
               </h3>
-              <p className="text-xs text-emerald-100/80 truncate">
+              <p className="text-xs text-[#73776C] truncate">
                 {dailyMissions.length === 0
                   ? 'Yangi missiyalar tez orada e’lon qilinadi'
                   : remainingDailyMissions.length > 0
@@ -575,17 +575,17 @@ export const StudentDashboardView: React.FC<{ hideHeroCard?: boolean }> = ({ hid
         <button
           type="button"
           onClick={() => setActiveTab('media')}
-          className="p-4 rounded-[22px] eco-glass-vivid eco-pressable hover:border-[#00F5A0]/60 text-left space-y-2.5 transition-all cursor-pointer group min-h-[44px]"
+          className="p-4 rounded-[22px] eco-glass-vivid eco-pressable hover:border-[#3F7950]/50 text-left space-y-2.5 transition-all cursor-pointer group min-h-[44px]"
         >
           <div className="flex items-center gap-3">
-            <div className="w-11 h-11 rounded-full bg-sky-500/15 border border-sky-400/35 flex items-center justify-center shrink-0 group-hover:scale-105 transition-transform">
-              <Camera className="w-5 h-5 text-sky-400" />
+            <div className="w-11 h-11 rounded-full bg-[#E6F4F1] border border-[#54AFA0]/40 flex items-center justify-center shrink-0 group-hover:scale-105 transition-transform">
+              <Camera className="w-5 h-5 text-[#2C6B60]" />
             </div>
-            <div className="text-sm font-extrabold text-white leading-snug">
+            <div className="text-sm font-extrabold text-[#26352A] leading-snug">
               Foto / Video Yuklash
             </div>
           </div>
-          <p className="text-[11px] sm:text-xs text-emerald-100/75 leading-relaxed">
+          <p className="text-[11px] sm:text-xs text-[#73776C] leading-relaxed">
             Ekologik faoliyat va dalil haqida xabar bering
           </p>
         </button>
@@ -593,17 +593,17 @@ export const StudentDashboardView: React.FC<{ hideHeroCard?: boolean }> = ({ hid
         <button
           type="button"
           onClick={() => setActiveTab('report')}
-          className="p-4 rounded-[22px] eco-glass-vivid eco-pressable hover:border-[#00F5A0]/60 text-left space-y-2.5 transition-all cursor-pointer group min-h-[44px]"
+          className="p-4 rounded-[22px] eco-glass-vivid eco-pressable hover:border-[#3F7950]/50 text-left space-y-2.5 transition-all cursor-pointer group min-h-[44px]"
         >
           <div className="flex items-center gap-3">
-            <div className="w-11 h-11 rounded-full bg-rose-500/15 border border-rose-400/35 flex items-center justify-center shrink-0 group-hover:scale-105 transition-transform">
-              <AlertTriangle className="w-5 h-5 text-rose-400" />
+            <div className="w-11 h-11 rounded-full bg-rose-50 border border-rose-300 flex items-center justify-center shrink-0 group-hover:scale-105 transition-transform">
+              <AlertTriangle className="w-5 h-5 text-rose-600" />
             </div>
-            <div className="text-sm font-extrabold text-white leading-snug">
+            <div className="text-sm font-extrabold text-[#26352A] leading-snug">
               Muammo Habar Qilish
             </div>
           </div>
-          <p className="text-[11px] sm:text-xs text-emerald-100/75 leading-relaxed">
+          <p className="text-[11px] sm:text-xs text-[#73776C] leading-relaxed">
             Atrof-muhit muammosini bildiring
           </p>
         </button>
@@ -611,17 +611,17 @@ export const StudentDashboardView: React.FC<{ hideHeroCard?: boolean }> = ({ hid
         <button
           type="button"
           onClick={() => openRoleRequestModal('ambassador')}
-          className="p-4 rounded-[22px] eco-glass-vivid eco-pressable hover:border-[#00F5A0]/60 text-left space-y-2.5 transition-all cursor-pointer group min-h-[44px]"
+          className="p-4 rounded-[22px] eco-glass-vivid eco-pressable hover:border-[#3F7950]/50 text-left space-y-2.5 transition-all cursor-pointer group min-h-[44px]"
         >
           <div className="flex items-center gap-3">
-            <div className="w-11 h-11 rounded-full bg-emerald-500/15 border border-emerald-400/35 flex items-center justify-center shrink-0 group-hover:scale-105 transition-transform">
-              <Users className="w-5 h-5 text-[#00F5A0]" />
+            <div className="w-11 h-11 rounded-full bg-[#EAF3EC] border border-[#3F7950]/35 flex items-center justify-center shrink-0 group-hover:scale-105 transition-transform">
+              <Users className="w-5 h-5 text-[#3F7950]" />
             </div>
-            <div className="text-sm font-extrabold text-white leading-snug">
+            <div className="text-sm font-extrabold text-[#26352A] leading-snug">
               Eco Elchilikka Ariza Berish
             </div>
           </div>
-          <p className="text-[11px] sm:text-xs text-emerald-100/75 leading-relaxed">
+          <p className="text-[11px] sm:text-xs text-[#73776C] leading-relaxed">
             Maktab elchisi bo‘lish uchun ariza bering
           </p>
         </button>
@@ -629,17 +629,17 @@ export const StudentDashboardView: React.FC<{ hideHeroCard?: boolean }> = ({ hid
         <button
           type="button"
           onClick={() => setAchievementsModalOpen(true)}
-          className="p-4 rounded-[22px] eco-glass-vivid eco-pressable hover:border-[#00F5A0]/60 text-left space-y-2.5 transition-all cursor-pointer group min-h-[44px]"
+          className="p-4 rounded-[22px] eco-glass-vivid eco-pressable hover:border-[#3F7950]/50 text-left space-y-2.5 transition-all cursor-pointer group min-h-[44px]"
         >
           <div className="flex items-center gap-3">
-            <div className="w-11 h-11 rounded-full bg-amber-500/15 border border-amber-400/35 flex items-center justify-center shrink-0 group-hover:scale-105 transition-transform">
-              <Award className="w-5 h-5 text-amber-400" />
+            <div className="w-11 h-11 rounded-full bg-[#FAF3E3] border border-[#D6A83E]/45 flex items-center justify-center shrink-0 group-hover:scale-105 transition-transform">
+              <Award className="w-5 h-5 text-[#8B6545]" />
             </div>
-            <div className="text-sm font-extrabold text-white leading-snug">
+            <div className="text-sm font-extrabold text-[#26352A] leading-snug">
               Mening Yutuqlarim
             </div>
           </div>
-          <p className="text-[11px] sm:text-xs text-emerald-100/75 leading-relaxed">
+          <p className="text-[11px] sm:text-xs text-[#73776C] leading-relaxed">
             O‘z yutuqlaringiz va mukofotlarni ko‘ring
           </p>
         </button>
@@ -649,12 +649,12 @@ export const StudentDashboardView: React.FC<{ hideHeroCard?: boolean }> = ({ hid
       <Eco3DSurface variant="panel" className="p-4 sm:p-5 space-y-4">
         <EcoSectionHeader
           title="Mening Natijalarim"
-          icon={<BarChart3 className="w-5 h-5 text-[#00F5A0]" />}
+          icon={<BarChart3 className="w-5 h-5 text-[#3F7950]" />}
           action={
             <button
               type="button"
               onClick={() => openDetails(detailTab === 'none' ? 'reports' : ('none' as any))}
-              className="text-xs font-bold text-[#00F5A0] hover:text-emerald-300 inline-flex items-center gap-1 cursor-pointer min-h-[36px]"
+              className="text-xs font-bold text-[#3F7950] hover:text-[#26352A] inline-flex items-center gap-1 cursor-pointer min-h-[36px]"
             >
               <span>{detailTab === 'none' ? 'Batafsil' : 'Yopish'}</span>
               <ArrowRight className="w-3.5 h-3.5" />
@@ -664,49 +664,49 @@ export const StudentDashboardView: React.FC<{ hideHeroCard?: boolean }> = ({ hid
 
         <div className="grid grid-cols-2 sm:grid-cols-4 gap-2.5">
           <div className="p-3 rounded-2xl eco-well text-center space-y-1">
-            <div className="w-7 h-7 mx-auto rounded-full bg-emerald-500/20 text-[#00F5A0] flex items-center justify-center">
+            <div className="w-7 h-7 mx-auto rounded-full bg-[#EAF3EC] text-[#3F7950] flex items-center justify-center">
               <CheckCircle2 className="w-4 h-4" />
             </div>
-            <div className="text-[11px] text-emerald-100/75 font-medium leading-tight">
+            <div className="text-[11px] text-[#73776C] font-medium leading-tight">
               Bajarilgan Topshiriqlar
             </div>
-            <div className="text-xl font-black text-white">
+            <div className="text-xl font-black text-[#26352A]">
               <AnimatedMetricNumber value={completedTasksCount} />
             </div>
           </div>
 
           <div className="p-3 rounded-2xl eco-well text-center space-y-1">
-            <div className="w-7 h-7 mx-auto rounded-full bg-amber-500/20 text-amber-400 flex items-center justify-center">
+            <div className="w-7 h-7 mx-auto rounded-full bg-[#FAF3E3] text-[#8B6545] flex items-center justify-center">
               <Trophy className="w-4 h-4" />
             </div>
-            <div className="text-[11px] text-emerald-100/75 font-medium leading-tight">
+            <div className="text-[11px] text-[#73776C] font-medium leading-tight">
               Yechilgan Testlar
             </div>
-            <div className="text-xl font-black text-white">
+            <div className="text-xl font-black text-[#26352A]">
               <AnimatedMetricNumber value={solvedTestsCount} />
             </div>
           </div>
 
           <div className="p-3 rounded-2xl eco-well text-center space-y-1">
-            <div className="w-7 h-7 mx-auto rounded-full bg-teal-500/20 text-teal-300 flex items-center justify-center">
+            <div className="w-7 h-7 mx-auto rounded-full bg-[#E6F4F1] text-[#2C6B60] flex items-center justify-center">
               <Leaf className="w-4 h-4" />
             </div>
-            <div className="text-[11px] text-emerald-100/75 font-medium leading-tight">
+            <div className="text-[11px] text-[#73776C] font-medium leading-tight">
               Ekologik Faoliyat
             </div>
-            <div className="text-xl font-black text-white">
+            <div className="text-xl font-black text-[#26352A]">
               <AnimatedMetricNumber value={activityPercentage} suffix="%" />
             </div>
           </div>
 
           <div className="p-3 rounded-2xl eco-well text-center space-y-1">
-            <div className="w-7 h-7 mx-auto rounded-full bg-emerald-500/20 text-[#00F5A0] flex items-center justify-center">
+            <div className="w-7 h-7 mx-auto rounded-full bg-[#EAF3EC] text-[#3F7950] flex items-center justify-center">
               <Calendar className="w-4 h-4" />
             </div>
-            <div className="text-[11px] text-emerald-100/75 font-medium leading-tight">
+            <div className="text-[11px] text-[#73776C] font-medium leading-tight">
               Ketma-ket Kirishlar
             </div>
-            <div className="text-xl font-black text-white">
+            <div className="text-xl font-black text-[#26352A]">
               <AnimatedMetricNumber value={user.streakDays || 1} suffix=" kun" />
             </div>
           </div>
@@ -717,17 +717,17 @@ export const StudentDashboardView: React.FC<{ hideHeroCard?: boolean }> = ({ hid
       <div className="p-4 sm:p-5 rounded-[24px] eco-glass-card space-y-4">
         <div className="flex flex-wrap items-center justify-between gap-2">
           <div className="flex items-center gap-2">
-            <Target className="w-5 h-5 text-[#00F5A0]" />
-            <h3 className="text-base font-extrabold text-white tracking-tight">Mening missiyalarim</h3>
+            <Target className="w-5 h-5 text-[#3F7950]" />
+            <h3 className="text-base font-extrabold text-[#26352A] tracking-tight">Mening missiyalarim</h3>
           </div>
           <div className="flex items-center gap-2">
-            <span className="inline-flex items-center gap-1 px-2.5 py-1 rounded-full bg-amber-500/15 border border-amber-400/35 text-amber-300 text-[11px] font-mono font-bold tabular-nums">
-              <Coins className="w-3.5 h-3.5" />+{categorizedMissions.missionCoinsEarned} EC
+            <span className="inline-flex items-center gap-1 px-2.5 py-1 rounded-full bg-[#FAF3E3] border border-[#D6A83E]/45 text-[#8B6545] text-[11px] font-mono font-bold tabular-nums">
+              <Coins className="w-3.5 h-3.5 text-[#D6A83E]" />+{categorizedMissions.missionCoinsEarned} EC
             </span>
             <button
               type="button"
               onClick={() => openMissionInTab()}
-              className="text-xs font-bold text-[#00F5A0] hover:text-emerald-300 inline-flex items-center gap-1 cursor-pointer"
+              className="text-xs font-bold text-[#3F7950] hover:text-[#26352A] inline-flex items-center gap-1 cursor-pointer"
             >
               <span>Barchasi</span>
               <ArrowRight className="w-3.5 h-3.5" />
@@ -763,7 +763,7 @@ export const StudentDashboardView: React.FC<{ hideHeroCard?: boolean }> = ({ hid
               className={`min-h-[40px] px-2.5 py-1.5 rounded-xl text-[11px] font-bold transition-all cursor-pointer tabular-nums ${
                 myMissionsFilter === tab.id
                   ? 'eco-btn-neon'
-                  : 'eco-glass-subtle text-emerald-100/75 hover:border-emerald-400/40'
+                  : 'eco-glass-subtle text-[#73776C] hover:border-[#3F7950]/40 hover:text-[#26352A]'
               }`}
             >
               {tab.label}
@@ -774,7 +774,7 @@ export const StudentDashboardView: React.FC<{ hideHeroCard?: boolean }> = ({ hid
         <div className="space-y-2">
           {myMissionsFilter === 'active' &&
             (categorizedMissions.inProgress.length === 0 ? (
-              <p className="text-xs text-emerald-100/65 text-center py-4">
+              <p className="text-xs text-[#73776C] text-center py-4">
                 Barcha faol missiyalar bajarilgan yoki tekshiruvga yuborilgan!
               </p>
             ) : (
@@ -784,10 +784,10 @@ export const StudentDashboardView: React.FC<{ hideHeroCard?: boolean }> = ({ hid
                   className="p-3 rounded-2xl eco-glass-subtle flex items-center justify-between gap-3"
                 >
                   <div className="min-w-0">
-                    <div className="text-xs sm:text-sm font-extrabold text-white truncate">
+                    <div className="text-xs sm:text-sm font-extrabold text-[#26352A] truncate">
                       {m.title}
                     </div>
-                    <div className="text-[11px] text-amber-300 font-mono tabular-nums font-bold">
+                    <div className="text-[11px] text-[#8B6545] font-mono tabular-nums font-bold">
                       +{m.rewardCoins} EcoCoin · +{m.rewardCoins * 4} XP
                     </div>
                   </div>
@@ -804,25 +804,25 @@ export const StudentDashboardView: React.FC<{ hideHeroCard?: boolean }> = ({ hid
 
           {myMissionsFilter === 'pending' &&
             (categorizedMissions.pendingSubs.length === 0 ? (
-              <p className="text-xs text-emerald-100/65 text-center py-4">
+              <p className="text-xs text-[#73776C] text-center py-4">
                 Tekshiruvda turgan missiyalar hozircha yo‘q.
               </p>
             ) : (
               categorizedMissions.pendingSubs.map((s) => (
                 <div
                   key={s.id}
-                  className="p-3 rounded-2xl eco-glass-subtle border-amber-500/25 flex items-center justify-between gap-3"
+                  className="p-3 rounded-2xl eco-glass-subtle border-[#D6A83E]/40 flex items-center justify-between gap-3"
                 >
                   <div className="min-w-0">
-                    <div className="text-xs sm:text-sm font-extrabold text-white truncate">
+                    <div className="text-xs sm:text-sm font-extrabold text-[#26352A] truncate">
                       {s.missionTitle}
                     </div>
-                    <div className="text-[11px] text-amber-300 font-semibold flex items-center gap-1 tabular-nums">
+                    <div className="text-[11px] text-[#8B6545] font-semibold flex items-center gap-1 tabular-nums">
                       <Clock className="w-3 h-3" />
                       <span>Tuman koordinatori tekshiruvida · +{s.awardedCoins} EC</span>
                     </div>
                   </div>
-                  <span className="px-2.5 py-1 rounded-full bg-amber-500/15 text-amber-300 text-[10.5px] font-bold shrink-0">
+                  <span className="px-2.5 py-1 rounded-full bg-[#FAF3E3] text-[#8B6545] text-[10.5px] font-bold shrink-0">
                     Kutilmoqda
                   </span>
                 </div>
@@ -831,24 +831,24 @@ export const StudentDashboardView: React.FC<{ hideHeroCard?: boolean }> = ({ hid
 
           {myMissionsFilter === 'approved' &&
             (categorizedMissions.approvedItems.length === 0 ? (
-              <p className="text-xs text-emerald-100/65 text-center py-4">
+              <p className="text-xs text-[#73776C] text-center py-4">
                 Hali tasdiqlangan missiyalar mavjud emas.
               </p>
             ) : (
               categorizedMissions.approvedItems.map((item) => (
                 <div
                   key={item.id}
-                  className="p-3 rounded-2xl eco-glass-subtle border-emerald-500/25 flex items-center justify-between gap-3"
+                  className="p-3 rounded-2xl eco-glass-subtle border-[#3F7950]/30 flex items-center justify-between gap-3"
                 >
                   <div className="min-w-0">
-                    <div className="text-xs sm:text-sm font-extrabold text-white truncate">
+                    <div className="text-xs sm:text-sm font-extrabold text-[#26352A] truncate">
                       {item.title}
                     </div>
-                    <div className="text-[11px] text-emerald-300 font-semibold">
+                    <div className="text-[11px] text-[#3F7950] font-semibold">
                       Tasdiqlangan · {new Date(item.date).toLocaleDateString('uz-UZ')}
                     </div>
                   </div>
-                  <span className="inline-flex items-center gap-1 px-2.5 py-1 rounded-full bg-emerald-500/15 text-[#00F5A0] text-[11px] font-mono tabular-nums font-extrabold shrink-0">
+                  <span className="inline-flex items-center gap-1 px-2.5 py-1 rounded-full bg-[#EAF3EC] text-[#3F7950] text-[11px] font-mono tabular-nums font-extrabold shrink-0">
                     <CheckCircle2 className="w-3.5 h-3.5" />+{item.coins} EC
                   </span>
                 </div>
@@ -857,28 +857,28 @@ export const StudentDashboardView: React.FC<{ hideHeroCard?: boolean }> = ({ hid
 
           {myMissionsFilter === 'rejected' &&
             (categorizedMissions.rejectedSubs.length === 0 ? (
-              <p className="text-xs text-emerald-100/65 text-center py-4">
+              <p className="text-xs text-[#73776C] text-center py-4">
                 Rad etilgan missiyalar yo‘q.
               </p>
             ) : (
               categorizedMissions.rejectedSubs.map((s) => (
                 <div
                   key={s.id}
-                  className="p-3 rounded-2xl eco-glass-subtle border-rose-500/30 flex items-center justify-between gap-3"
+                  className="p-3 rounded-2xl eco-glass-subtle border-rose-300 flex items-center justify-between gap-3"
                 >
                   <div className="min-w-0 space-y-0.5">
-                    <div className="text-xs sm:text-sm font-extrabold text-white truncate flex items-center gap-1.5">
-                      <XCircle className="w-3.5 h-3.5 text-rose-400 shrink-0" />
+                    <div className="text-xs sm:text-sm font-extrabold text-[#26352A] truncate flex items-center gap-1.5">
+                      <XCircle className="w-3.5 h-3.5 text-rose-600 shrink-0" />
                       <span className="truncate">{s.missionTitle}</span>
                     </div>
-                    <div className="text-[11px] text-rose-300 leading-snug">
+                    <div className="text-[11px] text-rose-700 leading-snug">
                       Sabab: {s.adminNote || 'Dalil talablarga mos kelmadi'}
                     </div>
                   </div>
                   <button
                     type="button"
                     onClick={() => openMissionInTab(s.missionId)}
-                    className="min-h-[38px] px-3 py-1.5 rounded-xl bg-rose-500/20 hover:bg-rose-500/30 border border-rose-400/40 text-rose-200 text-[11px] font-extrabold shrink-0 cursor-pointer"
+                    className="min-h-[38px] px-3 py-1.5 rounded-xl bg-rose-50 hover:bg-rose-100 border border-rose-300 text-rose-700 text-[11px] font-extrabold shrink-0 cursor-pointer"
                   >
                     Qayta yuborish
                   </button>
@@ -906,7 +906,7 @@ export const StudentDashboardView: React.FC<{ hideHeroCard?: boolean }> = ({ hid
             className={`min-h-[40px] px-3.5 py-2 rounded-xl text-xs font-semibold transition-colors cursor-pointer ${
               detailTab === item.id
                 ? 'eco-btn-neon'
-                : 'eco-glass-card text-emerald-100/80 hover:border-emerald-400/45'
+                : 'eco-glass-card text-[#26352A] hover:border-[#3F7950]/45'
             }`}
           >
             {item.label}
@@ -920,7 +920,7 @@ export const StudentDashboardView: React.FC<{ hideHeroCard?: boolean }> = ({ hid
           {detailTab === 'reports' && (
             <div className="p-5 rounded-3xl eco-glass-card space-y-4">
               <div className="flex items-center justify-between">
-                <h3 className="text-sm font-extrabold text-white">Yuborgan ekologik muammolaringiz</h3>
+                <h3 className="text-sm font-extrabold text-[#26352A]">Yuborgan ekologik muammolaringiz</h3>
                 <button
                   onClick={() => setActiveTab('report')}
                   className="min-h-[38px] px-3 py-1.5 rounded-xl eco-btn-neon text-xs cursor-pointer"
@@ -929,18 +929,18 @@ export const StudentDashboardView: React.FC<{ hideHeroCard?: boolean }> = ({ hid
                 </button>
               </div>
               {myReports.length === 0 ? (
-                <p className="text-xs text-emerald-100/65 py-6 text-center">Hozircha hisobot yubormagansiz.</p>
+                <p className="text-xs text-[#73776C] py-6 text-center">Hozircha hisobot yubormagansiz.</p>
               ) : (
-                <div className="divide-y divide-emerald-500/15">
+                <div className="divide-y divide-[#8B6545]/15">
                   {myReports.map((rep) => (
                     <div key={rep.id} className="py-3 flex items-center justify-between gap-3 text-xs">
                       <div className="min-w-0">
-                        <div className="font-bold text-white truncate">{rep.title}</div>
-                        <div className="text-[11px] text-emerald-100/60">
+                        <div className="font-bold text-[#26352A] truncate">{rep.title}</div>
+                        <div className="text-[11px] text-[#73776C]">
                           {new Date(rep.createdAt).toLocaleDateString()} · {rep.status}
                         </div>
                       </div>
-                      <span className="font-mono tabular-nums font-bold text-[#00F5A0] shrink-0">
+                      <span className="font-mono tabular-nums font-bold text-[#3F7950] shrink-0">
                         +{rep.rewardCoins} ECO
                       </span>
                     </div>
@@ -953,7 +953,7 @@ export const StudentDashboardView: React.FC<{ hideHeroCard?: boolean }> = ({ hid
           {detailTab === 'media' && (
             <div className="p-5 rounded-3xl eco-glass-card space-y-4">
               <div className="flex items-center justify-between">
-                <h3 className="text-sm font-extrabold text-white">Yuklangan foto va video faoliyatlar</h3>
+                <h3 className="text-sm font-extrabold text-[#26352A]">Yuklangan foto va video faoliyatlar</h3>
                 <button
                   onClick={() => setActiveTab('media')}
                   className="min-h-[38px] px-3 py-1.5 rounded-xl eco-btn-neon text-xs cursor-pointer"
@@ -962,14 +962,14 @@ export const StudentDashboardView: React.FC<{ hideHeroCard?: boolean }> = ({ hid
                 </button>
               </div>
               {myMedia.length === 0 ? (
-                <p className="text-xs text-emerald-100/65 py-6 text-center">
+                <p className="text-xs text-[#73776C] py-6 text-center">
                   Hali foto yoki video faoliyat yuklamadingiz.
                 </p>
               ) : (
                 <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
                   {myMedia.map((m) => (
                     <div key={m.id} className="rounded-2xl eco-glass-subtle overflow-hidden">
-                      <div className="aspect-video bg-black/40">
+                      <div className="aspect-video bg-[#E8DCC5]">
                         {m.mediaType === 'video' ? (
                           <video src={resolveMediaUrl(m.mediaUrl)} controls className="w-full h-full object-cover" />
                         ) : (
@@ -983,12 +983,12 @@ export const StudentDashboardView: React.FC<{ hideHeroCard?: boolean }> = ({ hid
                       </div>
                       <div className="p-3 space-y-1 text-xs">
                         <div className="flex items-center justify-between font-bold">
-                          <span className="text-emerald-200/70">{m.activityCategory}</span>
-                          <span className={m.status === 'APPROVED' ? 'text-[#00F5A0]' : m.status === 'REJECTED' ? 'text-rose-400' : 'text-amber-400'}>
+                          <span className="text-[#73776C]">{m.activityCategory}</span>
+                          <span className={m.status === 'APPROVED' ? 'text-[#3F7950]' : m.status === 'REJECTED' ? 'text-rose-700' : 'text-[#8B6545]'}>
                             {m.status}
                           </span>
                         </div>
-                        <p className="text-white line-clamp-2">{m.description}</p>
+                        <p className="text-[#26352A] line-clamp-2">{m.description}</p>
                       </div>
                     </div>
                   ))}
@@ -999,22 +999,22 @@ export const StudentDashboardView: React.FC<{ hideHeroCard?: boolean }> = ({ hid
 
           {detailTab === 'coins' && (
             <div className="p-5 rounded-3xl eco-glass-card space-y-4">
-              <h3 className="text-sm font-extrabold text-white">EcoCoin Tranzaksiya Tarixi</h3>
+              <h3 className="text-sm font-extrabold text-[#26352A]">EcoCoin Tranzaksiya Tarixi</h3>
               {transactions.length === 0 ? (
-                <p className="text-xs text-emerald-100/65 py-6 text-center">Tranzaksiyalar hali mavjud emas.</p>
+                <p className="text-xs text-[#73776C] py-6 text-center">Tranzaksiyalar hali mavjud emas.</p>
               ) : (
-                <div className="divide-y divide-emerald-500/15">
+                <div className="divide-y divide-[#8B6545]/15">
                   {transactions.map((tx) => (
                     <div key={tx.id} className="py-2.5 flex items-center justify-between gap-3 text-xs">
                       <div className="min-w-0">
-                        <div className="font-semibold text-white truncate">{tx.reason}</div>
-                        <div className="text-[11px] text-emerald-100/60">
+                        <div className="font-semibold text-[#26352A] truncate">{tx.reason}</div>
+                        <div className="text-[11px] text-[#73776C]">
                           {new Date(tx.createdAt).toLocaleDateString()} · {tx.status || 'approved'}
                         </div>
                       </div>
                       <span
                         className={`font-mono tabular-nums font-extrabold shrink-0 ${
-                          tx.amount >= 0 ? 'text-emerald-400' : 'text-rose-400'
+                          tx.amount >= 0 ? 'text-[#3F7950]' : 'text-rose-700'
                         }`}
                       >
                         {tx.amount >= 0 ? `+${tx.amount}` : tx.amount} ECO
@@ -1039,7 +1039,7 @@ export const StudentDashboardView: React.FC<{ hideHeroCard?: boolean }> = ({ hid
       {/* MODAL 1: BUGUNGI MISSIYALAR */}
       {missionsModalOpen && (
         <div
-          className="fixed inset-0 z-50 bg-black/75 backdrop-blur-sm flex items-end sm:items-center justify-center p-0 sm:p-4"
+          className="fixed inset-0 z-50 bg-[#26352A]/45 backdrop-blur-md flex items-end sm:items-center justify-center p-0 sm:p-4"
           onClick={() => {
             setMissionsModalOpen(false);
             setSelectedMission(null);
@@ -1047,16 +1047,16 @@ export const StudentDashboardView: React.FC<{ hideHeroCard?: boolean }> = ({ hid
         >
           <div
             onClick={(e) => e.stopPropagation()}
-            className="w-full sm:max-w-xl max-h-[90vh] overflow-y-auto rounded-t-3xl sm:rounded-3xl eco-glass-panel p-5 sm:p-6 space-y-5 text-white"
+            className="w-full sm:max-w-xl max-h-[90vh] overflow-y-auto rounded-t-3xl sm:rounded-3xl eco-glass-modal p-5 sm:p-6 space-y-5 text-[#26352A]"
           >
             <div className="flex items-center justify-between gap-3">
               <div className="flex items-center gap-3">
-                <div className="w-10 h-10 rounded-full p-0.5 bg-gradient-to-br from-emerald-400 to-green-600 overflow-hidden shrink-0 eco-photo-frame">
+                <div className="w-10 h-10 rounded-full p-0.5 bg-gradient-to-br from-[#3F7950] to-[#69A96B] overflow-hidden shrink-0 eco-photo-frame">
                   <img src={ECO_PHOTOS.earthSprout} alt="" referrerPolicy="no-referrer" className="w-full h-full object-cover rounded-full" />
                 </div>
                 <div>
-                  <h3 className="text-lg font-extrabold tracking-tight">Bugungi Missiyalar</h3>
-                  <p className="text-xs text-emerald-100/70">
+                  <h3 className="text-lg font-extrabold tracking-tight text-[#26352A]">Bugungi Missiyalar</h3>
+                  <p className="text-xs text-[#73776C]">
                     Vazifani bajaring va rasmga olib Maktab Sardoriga yuboring
                   </p>
                 </div>
@@ -1067,18 +1067,18 @@ export const StudentDashboardView: React.FC<{ hideHeroCard?: boolean }> = ({ hid
                   setMissionsModalOpen(false);
                   setSelectedMission(null);
                 }}
-                className="p-2.5 rounded-xl eco-glass-subtle hover:border-[#00F5A0]/50 text-emerald-100 cursor-pointer min-h-[44px] min-w-[44px] flex items-center justify-center"
+                className="p-2.5 rounded-xl eco-glass-subtle hover:border-[#3F7950]/50 text-[#73776C] hover:text-[#26352A] cursor-pointer min-h-[44px] min-w-[44px] flex items-center justify-center"
               >
                 <X className="w-5 h-5" />
               </button>
             </div>
 
             {!isFullyOnboarded && (
-              <div className="p-4 rounded-2xl bg-amber-500/15 border border-amber-400/40 space-y-2.5">
-                <div className="text-xs font-bold text-amber-300">
+              <div className="p-4 rounded-2xl bg-[#FAF3E3] border border-[#D6A83E]/45 space-y-2.5">
+                <div className="text-xs font-bold text-[#8B6545]">
                   Ro‘yxatdan o‘tish talab qilinadi!
                 </div>
-                <p className="text-xs text-amber-100/85 leading-relaxed">
+                <p className="text-xs text-[#26352A]/85 leading-relaxed">
                   Bugungi missiyalarni topshirish va EcoCoin olish uchun avval ism, telefon raqam va maktabingizni to‘liq kiriting.
                 </p>
                 <button
@@ -1098,24 +1098,24 @@ export const StudentDashboardView: React.FC<{ hideHeroCard?: boolean }> = ({ hid
               <form onSubmit={handleSubmitDailyProof} className="space-y-4">
                 <div className="p-4 rounded-2xl eco-glass-subtle space-y-1">
                   <div className="flex items-center justify-between gap-2">
-                    <span className="text-sm font-extrabold text-white">{selectedMission.title}</span>
-                    <span className="text-xs font-mono tabular-nums font-bold text-amber-400 shrink-0">
+                    <span className="text-sm font-extrabold text-[#26352A]">{selectedMission.title}</span>
+                    <span className="text-xs font-mono tabular-nums font-bold text-[#8B6545] shrink-0">
                       +{selectedMission.rewardCoins} ECO
                     </span>
                   </div>
-                  <p className="text-xs text-emerald-100/75 leading-relaxed">{selectedMission.description}</p>
+                  <p className="text-xs text-[#73776C] leading-relaxed">{selectedMission.description}</p>
                 </div>
 
                 <div className="space-y-2">
-                  <label className="block text-xs font-bold text-emerald-100">
+                  <label className="block text-xs font-bold text-[#26352A]">
                     1. Bajarganingizni tasdiqlovchi rasm yuklang (majburiy):
                   </label>
                   <div
                     onClick={() => proofInputRef.current?.click()}
-                    className="border-2 border-dashed border-emerald-400/35 hover:border-emerald-400 rounded-2xl p-4 text-center cursor-pointer eco-glass-subtle transition-colors"
+                    className="border-2 border-dashed border-[#3F7950]/35 hover:border-[#3F7950] rounded-2xl p-4 text-center cursor-pointer eco-glass-subtle transition-colors"
                   >
                     {uploadingProof ? (
-                      <div className="py-6 flex flex-col items-center gap-2 text-xs text-emerald-300">
+                      <div className="py-6 flex flex-col items-center gap-2 text-xs text-[#3F7950]">
                         <Loader2 className="w-6 h-6 animate-spin" />
                         <span>Rasm yuklanmoqda...</span>
                       </div>
@@ -1127,14 +1127,14 @@ export const StudentDashboardView: React.FC<{ hideHeroCard?: boolean }> = ({ hid
                           referrerPolicy="no-referrer"
                           className="max-h-56 mx-auto rounded-xl object-cover"
                         />
-                        <div className="text-[11px] text-emerald-300 font-semibold">
+                        <div className="text-[11px] text-[#3F7950] font-semibold">
                           Boshqa rasm tanlash uchun bosing
                         </div>
                       </div>
                     ) : (
-                      <div className="py-6 flex flex-col items-center gap-2 text-xs text-emerald-100/75">
-                        <Upload className="w-7 h-7 text-[#00F5A0]" />
-                        <span className="font-bold text-white">Rasm tanlash yoki kameraga olish</span>
+                      <div className="py-6 flex flex-col items-center gap-2 text-xs text-[#73776C]">
+                        <Upload className="w-7 h-7 text-[#3F7950]" />
+                        <span className="font-bold text-[#26352A]">Rasm tanlash yoki kameraga olish</span>
                         <span>JPG, PNG yoki WEBP</span>
                       </div>
                     )}
@@ -1149,7 +1149,7 @@ export const StudentDashboardView: React.FC<{ hideHeroCard?: boolean }> = ({ hid
                 </div>
 
                 <div className="space-y-1.5">
-                  <label className="block text-xs font-bold text-emerald-100">
+                  <label className="block text-xs font-bold text-[#26352A]">
                     2. Qisqa izoh (ixtiyoriy):
                   </label>
                   <textarea
@@ -1169,7 +1169,7 @@ export const StudentDashboardView: React.FC<{ hideHeroCard?: boolean }> = ({ hid
                       setProofPhotoUrl('');
                       setProofComment('');
                     }}
-                    className="min-h-[44px] px-4 py-2.5 rounded-xl eco-glass-subtle hover:border-[#00F5A0]/45 text-xs font-bold text-emerald-100 cursor-pointer"
+                    className="min-h-[44px] px-4 py-2.5 rounded-xl eco-glass-subtle hover:border-[#3F7950]/45 text-xs font-bold text-[#26352A] cursor-pointer"
                   >
                     Orqaga
                   </button>
@@ -1183,8 +1183,8 @@ export const StudentDashboardView: React.FC<{ hideHeroCard?: boolean }> = ({ hid
                 </div>
               </form>
             ) : dailyMissions.length === 0 ? (
-              <div className="py-10 text-center space-y-2 text-xs text-emerald-100/70">
-                <Sparkles className="w-8 h-8 text-[#00F5A0] mx-auto" />
+              <div className="py-10 text-center space-y-2 text-xs text-[#73776C]">
+                <Sparkles className="w-8 h-8 text-[#3F7950] mx-auto" />
                 <p>Hozircha Super Admin tomonidan faol kunlik missiyalar qo‘shilmagan.</p>
               </div>
             ) : (
@@ -1201,34 +1201,34 @@ export const StudentDashboardView: React.FC<{ hideHeroCard?: boolean }> = ({ hid
                     >
                       <div className="flex items-start justify-between gap-3">
                         <div className="space-y-1 min-w-0">
-                          <div className="text-sm font-extrabold text-white">{m.title}</div>
-                          <p className="text-xs text-emerald-100/75 leading-relaxed">{m.description}</p>
+                          <div className="text-sm font-extrabold text-[#26352A]">{m.title}</div>
+                          <p className="text-xs text-[#73776C] leading-relaxed">{m.description}</p>
                         </div>
-                        <span className="px-2.5 py-1 rounded-full bg-amber-500/15 border border-amber-400/30 text-amber-300 font-mono tabular-nums text-xs font-extrabold shrink-0">
+                        <span className="px-2.5 py-1 rounded-full bg-[#FAF3E3] border border-[#D6A83E]/45 text-[#8B6545] font-mono tabular-nums text-xs font-extrabold shrink-0">
                           +{m.rewardCoins} ECO
                         </span>
                       </div>
 
                       {isRejected && latestSub?.adminNote && (
-                        <div className="text-[11px] text-rose-300 bg-rose-500/10 border border-rose-500/20 px-3 py-1.5 rounded-xl">
+                        <div className="text-[11px] text-rose-700 bg-rose-50 border border-rose-300 px-3 py-1.5 rounded-xl">
                           Rad etildi: {latestSub.adminNote}
                         </div>
                       )}
 
                       <div className="flex items-center justify-between pt-1">
                         {isDone ? (
-                          <span className="inline-flex items-center gap-1.5 text-xs font-bold text-[#00F5A0]">
+                          <span className="inline-flex items-center gap-1.5 text-xs font-bold text-[#3F7950]">
                             <CheckCircle2 className="w-4 h-4" />
                             <span>Tasdiqlangan · +{m.rewardCoins} EcoCoin olindi</span>
                           </span>
                         ) : isPending ? (
-                          <span className="inline-flex items-center gap-1.5 text-xs font-bold text-amber-300">
+                          <span className="inline-flex items-center gap-1.5 text-xs font-bold text-[#8B6545]">
                             <Clock className="w-4 h-4" />
                             <span>Maktab Sardori tekshiruvida...</span>
                           </span>
                         ) : (
                           <>
-                            <span className="text-[11px] text-emerald-100/65">
+                            <span className="text-[11px] text-[#73776C]">
                               {isRejected ? 'Qaytadan rasm yuborish mumkin' : 'Rasm dalili bilan topshiriladi'}
                             </span>
                             <button
@@ -1264,28 +1264,28 @@ export const StudentDashboardView: React.FC<{ hideHeroCard?: boolean }> = ({ hid
       {/* MODAL 2: MENING YUTUQLARIM */}
       {achievementsModalOpen && (
         <div
-          className="fixed inset-0 z-50 bg-black/75 backdrop-blur-sm flex items-end sm:items-center justify-center p-0 sm:p-4"
+          className="fixed inset-0 z-50 bg-[#26352A]/45 backdrop-blur-md flex items-end sm:items-center justify-center p-0 sm:p-4"
           onClick={() => setAchievementsModalOpen(false)}
         >
           <div
             onClick={(e) => e.stopPropagation()}
-            className="w-full sm:max-w-lg max-h-[85vh] overflow-y-auto rounded-t-3xl sm:rounded-3xl eco-glass-panel p-5 sm:p-6 space-y-4 text-white"
+            className="w-full sm:max-w-lg max-h-[85vh] overflow-y-auto rounded-t-3xl sm:rounded-3xl eco-glass-modal p-5 sm:p-6 space-y-4 text-[#26352A]"
           >
             <div className="flex items-center justify-between">
               <div className="flex items-center gap-3">
-                <div className="w-10 h-10 rounded-2xl overflow-hidden ring-2 ring-amber-400/50 shadow-[0_0_16px_rgba(245,158,11,0.35)] shrink-0 bg-[#041B12] eco-photo-frame">
+                <div className="w-10 h-10 rounded-2xl overflow-hidden ring-2 ring-[#D6A83E]/55 shadow-md shrink-0 bg-[#E8DCC5] eco-photo-frame">
                   <img
                     src={ECO_PHOTOS.medalPodium}
                     alt="Yutuqlar"
                     className="w-full h-full object-cover"
                   />
                 </div>
-                <h3 className="text-lg font-extrabold">Mening Yutuqlarim</h3>
+                <h3 className="text-lg font-extrabold text-[#26352A]">Mening Yutuqlarim</h3>
               </div>
               <button
                 type="button"
                 onClick={() => setAchievementsModalOpen(false)}
-                className="p-2.5 rounded-xl eco-glass-subtle hover:border-[#00F5A0]/50 text-emerald-100 cursor-pointer min-h-[44px] min-w-[44px] flex items-center justify-center"
+                className="p-2.5 rounded-xl eco-glass-subtle hover:border-[#3F7950]/50 text-[#73776C] hover:text-[#26352A] cursor-pointer min-h-[44px] min-w-[44px] flex items-center justify-center"
               >
                 <X className="w-5 h-5" />
               </button>
@@ -1293,21 +1293,21 @@ export const StudentDashboardView: React.FC<{ hideHeroCard?: boolean }> = ({ hid
 
             <div className="grid grid-cols-2 gap-2.5 text-xs">
               <div className="p-3.5 rounded-2xl eco-glass-subtle space-y-1">
-                <div className="text-emerald-100/70">Unvon</div>
-                <div className="font-extrabold text-[#00F5A0]">{user.badge || 'Eko-Qahramon'}</div>
+                <div className="text-[#73776C]">Unvon</div>
+                <div className="font-extrabold text-[#3F7950]">{user.badge || 'Eko-Qahramon'}</div>
               </div>
               <div className="p-3.5 rounded-2xl eco-glass-subtle space-y-1">
-                <div className="text-emerald-100/70">Jami yig‘ilgan</div>
-                <div className="font-mono tabular-nums font-extrabold text-amber-300">
+                <div className="text-[#73776C]">Jami yig‘ilgan</div>
+                <div className="font-mono tabular-nums font-extrabold text-[#8B6545]">
                   {(user.totalCoinsEarned || user.ecoCoins || 0).toLocaleString()} ECO
                 </div>
               </div>
             </div>
 
             <div className="space-y-2">
-              <div className="text-xs font-bold text-emerald-200">Tasdiqlangan kunlik missiyalar</div>
+              <div className="text-xs font-bold text-[#3F7950]">Tasdiqlangan kunlik missiyalar</div>
               {myDailySubmissions.filter((s) => s.status === 'approved').length === 0 ? (
-                <p className="text-xs text-emerald-100/65 p-4 rounded-2xl eco-glass-subtle">
+                <p className="text-xs text-[#73776C] p-4 rounded-2xl eco-glass-subtle">
                   Hali tasdiqlangan kunlik missiyalar yo‘q. Bugungi missiyalardan birini bajaring!
                 </p>
               ) : (
@@ -1320,12 +1320,12 @@ export const StudentDashboardView: React.FC<{ hideHeroCard?: boolean }> = ({ hid
                         className="p-3 rounded-2xl eco-glass-subtle flex items-center justify-between gap-2 text-xs"
                       >
                         <div className="min-w-0">
-                          <div className="font-bold text-white truncate">{s.missionTitle}</div>
-                          <div className="text-[11px] text-emerald-100/65">
+                          <div className="font-bold text-[#26352A] truncate">{s.missionTitle}</div>
+                          <div className="text-[11px] text-[#73776C]">
                             Tasdiqladi: {s.reviewedBy || 'Maktab Sardori'}
                           </div>
                         </div>
-                        <span className="font-mono tabular-nums font-extrabold text-[#00F5A0] shrink-0">
+                        <span className="font-mono tabular-nums font-extrabold text-[#3F7950] shrink-0">
                           +{s.awardedCoins} ECO
                         </span>
                       </div>
@@ -1336,21 +1336,21 @@ export const StudentDashboardView: React.FC<{ hideHeroCard?: boolean }> = ({ hid
 
             {myApps.length > 0 && (
               <div className="space-y-2">
-                <div className="text-xs font-bold text-emerald-200">Lavozim arizalari holati</div>
+                <div className="text-xs font-bold text-[#3F7950]">Lavozim arizalari holati</div>
                 <div className="space-y-2">
                   {myApps.slice(0, 3).map((app) => (
                     <div
                       key={app.id}
                       className="p-3 rounded-2xl eco-glass-subtle flex items-center justify-between text-xs"
                     >
-                      <span className="font-semibold text-white">{app.requestedRoleName || app.requestedRole}</span>
+                      <span className="font-semibold text-[#26352A]">{app.requestedRoleName || app.requestedRole}</span>
                       <span
                         className={
                           app.status === 'approved'
-                            ? 'text-[#00F5A0] font-bold'
+                            ? 'text-[#3F7950] font-bold'
                             : app.status === 'rejected'
-                            ? 'text-rose-400 font-bold'
-                            : 'text-amber-300 font-bold'
+                            ? 'text-rose-700 font-bold'
+                            : 'text-[#8B6545] font-bold'
                         }
                       >
                         {app.status}

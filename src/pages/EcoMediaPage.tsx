@@ -192,7 +192,7 @@ export const EcoMediaPage: React.FC = () => {
   };
 
   return (
-    <div className="pb-24 text-white">
+    <div className="pb-24 text-[#26352A]">
       <div className="max-w-7xl mx-auto px-3 sm:px-4 pt-3 sm:pt-4 space-y-3.5">
         {/* 3D Eco Media Hero */}
         <Eco3DSurface variant="vivid" className="relative overflow-hidden rounded-2xl p-3 sm:p-4">
@@ -206,11 +206,11 @@ export const EcoMediaPage: React.FC = () => {
                 />
               </div>
               <div className="min-w-0 space-y-0.5">
-                <EcoMetaLine items={['Eco Media', 'Foto & Video Faoliyat', `${visibleSubmissions.length} ta material`]} className="text-[#00F5A0]" />
-                <h1 className="font-display text-lg sm:text-2xl font-black tracking-tight leading-tight text-white">
-                  Eco <span className="text-[#00F5A0]">Media</span>
+                <EcoMetaLine items={['Eco Media', 'Foto & Video Faoliyat', `${visibleSubmissions.length} ta material`]} className="text-[#3F7950]" />
+                <h1 className="font-display text-lg sm:text-2xl font-black tracking-tight leading-tight text-[#26352A]">
+                  Eco <span className="text-[#3F7950]">Media</span>
                 </h1>
-                <p className="text-[11px] sm:text-xs text-emerald-100/75 max-w-xl">
+                <p className="text-[11px] sm:text-xs text-[#73776C] max-w-xl">
                   Ekologik foto va videolarni yuklang, tasdiqlangach EcoCoin yuting.
                 </p>
               </div>
@@ -232,14 +232,14 @@ export const EcoMediaPage: React.FC = () => {
               onSubmit={handleSubmitActivityMedia}
               className="space-y-4"
             >
-            <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2 border-b border-emerald-500/20 pb-3">
+            <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2 border-b border-[#3F7950]/15 pb-3">
               <div>
-                <h2 className="text-base font-black tracking-tight text-white">Eko-Faoliyat Foto / Video Yuborish</h2>
-                <p className="text-xs text-emerald-100/70">
+                <h2 className="text-base font-black tracking-tight text-[#26352A]">Eko-Faoliyat Foto / Video Yuborish</h2>
+                <p className="text-xs text-[#73776C]">
                   Faqat moderator tasdig‘idan so‘ng EcoCoin beriladi. Takroriy fayllar avtomatik bloklanadi.
                 </p>
               </div>
-              <div className="px-3 py-1.5 rounded-xl eco-well text-xs font-bold text-[#00F5A0] tabular-nums shrink-0">
+              <div className="px-3 py-1.5 rounded-xl eco-well text-xs font-bold text-[#3F7950] tabular-nums shrink-0">
                 Mukofot: +{activityCategoryOptions.find(c => c.id === uploadCat)?.coins || 0} ECO
               </div>
             </div>
@@ -247,14 +247,14 @@ export const EcoMediaPage: React.FC = () => {
             <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
               <div className="space-y-3">
                 <div>
-                  <label className="text-[11px] font-bold text-emerald-100/75">Faoliyat Toifasi</label>
+                  <label className="text-[11px] font-bold text-[#73776C]">Faoliyat Toifasi</label>
                   <select
                     value={uploadCat}
                     onChange={e => setUploadCat(e.target.value as MediaCategory)}
                     className="mt-1 w-full min-h-[44px] px-3.5 py-2.5 rounded-xl eco-glass-input text-xs font-bold outline-none"
                   >
                     {activityCategoryOptions.map(opt => (
-                      <option key={opt.id} value={opt.id} className="bg-[#041B12] text-white">
+                      <option key={opt.id} value={opt.id} className="bg-[#F5F1E7] text-[#26352A]">
                         {opt.label} (+{opt.coins} ECO)
                       </option>
                     ))}
@@ -262,7 +262,7 @@ export const EcoMediaPage: React.FC = () => {
                 </div>
 
                 <div>
-                  <label className="text-[11px] font-bold text-emerald-100/75">Faoliyat Tavsifi</label>
+                  <label className="text-[11px] font-bold text-[#73776C]">Faoliyat Tavsifi</label>
                   <textarea
                     rows={3}
                     value={uploadDesc}
@@ -273,7 +273,7 @@ export const EcoMediaPage: React.FC = () => {
                 </div>
               </div>
 
-              <div className="relative border-2 border-dashed border-emerald-500/35 rounded-2xl aspect-video flex flex-col items-center justify-center eco-glass-subtle overflow-hidden cursor-pointer">
+              <div className="relative border-2 border-dashed border-[#3F7950]/35 rounded-2xl aspect-video flex flex-col items-center justify-center eco-glass-subtle overflow-hidden cursor-pointer">
                 <input
                   type="file"
                   accept="image/*,video/*"
@@ -288,11 +288,11 @@ export const EcoMediaPage: React.FC = () => {
                   )
                 ) : (
                   <div className="text-center p-4 space-y-2">
-                    <div className="flex items-center justify-center gap-2 text-[#00F5A0]">
+                    <div className="flex items-center justify-center gap-2 text-[#3F7950]">
                       <Camera className="w-6 h-6" />
                       <FileVideo className="w-6 h-6" />
                     </div>
-                    <div className="text-xs font-bold text-white">
+                    <div className="text-xs font-bold text-[#26352A]">
                       {isUploadingFile ? 'Yuklanmoqda...' : 'Foto yoki Video Tanlang (15 MB gacha)'}
                     </div>
                   </div>
@@ -301,7 +301,7 @@ export const EcoMediaPage: React.FC = () => {
             </div>
 
             {uploadError && (
-              <div className="p-3 rounded-xl bg-rose-500/15 border border-rose-500/35 text-rose-300 text-xs font-bold flex items-center gap-2">
+              <div className="p-3 rounded-xl bg-rose-50 border border-rose-200 text-rose-700 text-xs font-bold flex items-center gap-2">
                 <AlertCircle className="w-4 h-4 shrink-0" />
                 <span>{uploadError}</span>
               </div>
@@ -311,7 +311,7 @@ export const EcoMediaPage: React.FC = () => {
               <button
                 type="button"
                 onClick={() => setShowUploadPanel(false)}
-                className="min-h-[44px] px-4 py-2 rounded-xl eco-glass-subtle text-white text-xs font-bold cursor-pointer"
+                className="min-h-[44px] px-4 py-2 rounded-xl eco-glass-subtle text-[#73776C] hover:text-[#26352A] text-xs font-bold cursor-pointer"
               >
                 Bekor qilish
               </button>
@@ -340,16 +340,16 @@ export const EcoMediaPage: React.FC = () => {
                 onChange={e => setMediaFilterCat(e.target.value as any)}
                 className="min-h-[44px] px-3.5 py-2 rounded-xl eco-glass-input text-xs font-bold outline-none"
               >
-                <option value="all" className="bg-[#041B12] text-white">Barcha faoliyatlar</option>
+                <option value="all" className="bg-[#F5F1E7] text-[#26352A]">Barcha faoliyatlar</option>
                 {activityCategoryOptions.map(c => (
-                  <option key={c.id} value={c.id} className="bg-[#041B12] text-white">{c.label}</option>
+                  <option key={c.id} value={c.id} className="bg-[#F5F1E7] text-[#26352A]">{c.label}</option>
                 ))}
               </select>
             }
           />
 
           {visibleSubmissions.length === 0 ? (
-            <Eco3DSurface variant="card" className="p-8 text-center rounded-2xl text-xs text-emerald-100/70 font-bold">
+            <Eco3DSurface variant="card" className="p-8 text-center rounded-2xl text-xs text-[#73776C] font-bold">
               Hozircha tasdiqlangan eko-media yuklanmagan — birinchi bo‘lib yuklang!
             </Eco3DSurface>
           ) : (
@@ -361,7 +361,7 @@ export const EcoMediaPage: React.FC = () => {
                   interactiveTilt
                   className="rounded-2xl overflow-hidden flex flex-col"
                 >
-                  <div className="aspect-video bg-[#041B12] relative eco-photo-frame rounded-none">
+                  <div className="aspect-video bg-[#E8DCC5] relative eco-photo-frame rounded-none">
                     {item.mediaType === 'video' ? (
                       <video src={item.mediaUrl} controls className="w-full h-full object-cover" />
                     ) : (
@@ -376,26 +376,26 @@ export const EcoMediaPage: React.FC = () => {
                     <span
                       className={`absolute top-2 right-2 px-2 py-0.5 rounded-md text-[10px] font-black uppercase shadow-sm ${
                         item.status === 'APPROVED'
-                          ? 'bg-emerald-600 text-white'
+                          ? 'bg-[#3F7950] text-[#F5F1E7]'
                           : item.status === 'REJECTED'
                           ? 'bg-rose-600 text-white'
-                          : 'bg-amber-500 text-[#03150D]'
+                          : 'bg-[#D6A83E] text-[#26352A]'
                       }`}
                     >
                       {item.status}
                     </span>
                   </div>
                   <div className="p-3 space-y-1.5 flex-1 flex flex-col">
-                    <div className="text-[11px] font-bold text-[#00F5A0]">
+                    <div className="text-[11px] font-bold text-[#3F7950]">
                       {activityCategoryOptions.find(c => c.id === item.activityCategory)?.label || item.activityCategory}
                     </div>
-                    <p className="text-xs font-medium text-emerald-100/85 line-clamp-2">{item.description}</p>
+                    <p className="text-xs font-medium text-[#26352A] line-clamp-2">{item.description}</p>
                     {item.moderatorNote && (
-                      <p className="text-[11px] text-amber-400 font-semibold">Izoh: {item.moderatorNote}</p>
+                      <p className="text-[11px] text-[#8B6545] font-semibold">Izoh: {item.moderatorNote}</p>
                     )}
-                    <div className="pt-2 border-t border-emerald-500/15 flex items-center justify-between gap-2 text-[11px] text-emerald-100/70 mt-auto tabular-nums">
+                    <div className="pt-2 border-t border-[#3F7950]/15 flex items-center justify-between gap-2 text-[11px] text-[#73776C] mt-auto tabular-nums">
                       <EcoMetaLine items={[item.userName, item.schoolName]} className="min-w-0 truncate" />
-                      <span className="font-bold text-[#00F5A0] shrink-0">
+                      <span className="font-bold text-[#3F7950] shrink-0">
                         {item.awardedCoins > 0 ? `+${item.awardedCoins} ECO` : 'Tekshiruvda'}
                       </span>
                     </div>
@@ -416,7 +416,7 @@ export const EcoMediaPage: React.FC = () => {
                 className={`min-h-[34px] px-3 py-1.5 rounded-lg text-xs font-bold transition-all whitespace-nowrap cursor-pointer ${
                   activeCategory === cat
                     ? 'eco-btn-neon'
-                    : 'text-emerald-100/75 hover:text-white'
+                    : 'text-[#73776C] hover:text-[#26352A]'
                 }`}
               >
                 {cat === 'all' ? 'Barchasi' : cat}
@@ -425,7 +425,7 @@ export const EcoMediaPage: React.FC = () => {
           </div>
 
           <div className="flex-1 md:max-w-xs relative w-full">
-            <Search className="absolute left-3 top-1/2 -translate-y-1/2 w-3.5 h-3.5 text-emerald-300/70" />
+            <Search className="absolute left-3 top-1/2 -translate-y-1/2 w-3.5 h-3.5 text-[#3F7950]" />
             <input
               type="text"
               placeholder="Maqolalarni qidirish..."
@@ -445,9 +445,9 @@ export const EcoMediaPage: React.FC = () => {
             tabIndex={0}
             onClick={() => setSelectedArticle(filteredArticles[0])}
             onKeyDown={e => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); setSelectedArticle(filteredArticles[0]); } }}
-            className="group rounded-2xl overflow-hidden hover:border-emerald-400/35 transition-all cursor-pointer grid grid-cols-1 lg:grid-cols-12"
+            className="group rounded-2xl overflow-hidden hover:border-[#3F7950]/35 transition-all cursor-pointer grid grid-cols-1 lg:grid-cols-12"
           >
-            <div className="lg:col-span-6 aspect-video lg:aspect-auto relative overflow-hidden bg-[#041B12]">
+            <div className="lg:col-span-6 aspect-video lg:aspect-auto relative overflow-hidden bg-[#E8DCC5]">
               <img
                 src={filteredArticles[0].imageUrl}
                 onError={(e) => { e.currentTarget.src = ECO_PHOTOS.greenPark; }}
@@ -455,23 +455,23 @@ export const EcoMediaPage: React.FC = () => {
                 referrerPolicy="no-referrer"
                 className="w-full h-full object-cover transition-transform duration-700 group-hover:scale-105"
               />
-              <div className="absolute top-2.5 left-2.5 px-2 py-0.5 rounded-lg eco-glass-subtle border-emerald-400/35 text-[#00F5A0] text-[10px] font-black uppercase">
+              <div className="absolute top-2.5 left-2.5 px-2.5 py-0.5 rounded-lg bg-[#F5F1E7]/95 border border-[#3F7950]/25 text-[#3F7950] text-[10px] font-black uppercase">
                 Top Maqola
               </div>
             </div>
 
             <div className="lg:col-span-6 p-3.5 sm:p-4 flex flex-col justify-center space-y-3">
               <div className="space-y-1.5">
-                <EcoMetaLine items={[filteredArticles[0].category, filteredArticles[0].readTime]} className="text-[#00F5A0] font-bold" />
-                <h2 className="font-display text-lg sm:text-xl font-black text-white leading-tight tracking-tight">
+                <EcoMetaLine items={[filteredArticles[0].category, filteredArticles[0].readTime]} className="text-[#3F7950] font-bold" />
+                <h2 className="font-display text-lg sm:text-xl font-black text-[#26352A] leading-tight tracking-tight">
                   {filteredArticles[0].title}
                 </h2>
-                <p className="text-xs text-emerald-100/75 leading-relaxed line-clamp-3">
+                <p className="text-xs text-[#73776C] leading-relaxed line-clamp-3">
                   {filteredArticles[0].excerpt}
                 </p>
               </div>
-              <div className="pt-3 border-t border-emerald-500/20 flex items-center justify-between gap-2">
-                <span className="text-xs font-semibold text-emerald-100/65 truncate">{filteredArticles[0].author}</span>
+              <div className="pt-3 border-t border-[#3F7950]/15 flex items-center justify-between gap-2">
+                <span className="text-xs font-semibold text-[#73776C] truncate">{filteredArticles[0].author}</span>
                 <div className="flex items-center gap-3 shrink-0">
                   {(() => {
                     const tgPostUrl = resolveNewsTelegramPostUrl(filteredArticles[0]);
@@ -488,14 +488,14 @@ export const EcoMediaPage: React.FC = () => {
                             openAdTargetUrl(tgPostUrl);
                           }
                         }}
-                        className="inline-flex items-center gap-1.5 min-h-[38px] px-3 py-1.5 rounded-xl bg-emerald-600 hover:bg-emerald-500 text-white text-[11px] font-bold transition-colors"
+                        className="inline-flex items-center gap-1.5 min-h-[38px] px-3 py-1.5 rounded-xl bg-[#3F7950] hover:bg-[#356844] text-[#F5F1E7] text-[11px] font-bold transition-colors"
                       >
                         <span>Batafsil o‘qish</span>
                         <ExternalLink className="w-3.5 h-3.5" />
                       </a>
                     );
                   })()}
-                  <span className="flex items-center gap-1.5 text-xs font-black text-[#00F5A0]">
+                  <span className="flex items-center gap-1.5 text-xs font-black text-[#3F7950]">
                     O‘qish <ArrowRight className="w-4 h-4" />
                   </span>
                 </div>
@@ -517,9 +517,9 @@ export const EcoMediaPage: React.FC = () => {
               tabIndex={0}
               onClick={() => setSelectedArticle(article)}
               onKeyDown={e => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); setSelectedArticle(article); } }}
-              className="group rounded-2xl overflow-hidden hover:border-emerald-400/35 transition-all cursor-pointer flex flex-col"
+              className="group rounded-2xl overflow-hidden hover:border-[#3F7950]/35 transition-all cursor-pointer flex flex-col"
             >
-              <div className="h-36 w-full relative overflow-hidden bg-[#041B12]">
+              <div className="h-36 w-full relative overflow-hidden bg-[#E8DCC5]">
                 <img
                   src={article.imageUrl}
                   onError={(e) => { e.currentTarget.src = ECO_PHOTOS.knowledgeDesk; }}
@@ -533,15 +533,15 @@ export const EcoMediaPage: React.FC = () => {
               </div>
 
               <div className="p-3 space-y-1.5 flex-1">
-                <div className="flex items-center justify-between text-[10.5px] font-semibold text-emerald-100/65">
+                <div className="flex items-center justify-between text-[10.5px] font-semibold text-[#73776C]">
                   <span>{article.date}</span>
                   <span className="flex items-center gap-1"><Clock className="w-3 h-3" /> {article.readTime}</span>
                 </div>
-                <h3 className="font-black text-xs sm:text-sm text-white tracking-tight line-clamp-2">{article.title}</h3>
-                <p className="text-[11px] text-emerald-100/75 line-clamp-2">{article.excerpt}</p>
+                <h3 className="font-black text-xs sm:text-sm text-[#26352A] tracking-tight line-clamp-2">{article.title}</h3>
+                <p className="text-[11px] text-[#73776C] line-clamp-2">{article.excerpt}</p>
               </div>
 
-              <div className="px-3 pb-2.5 pt-2 border-t border-emerald-500/15 flex items-center justify-between gap-2 text-[11px] font-semibold text-emerald-100/65 mt-auto">
+              <div className="px-3 pb-2.5 pt-2 border-t border-[#3F7950]/15 flex items-center justify-between gap-2 text-[11px] font-semibold text-[#73776C] mt-auto">
                 <span className="truncate max-w-[140px]">{article.author}</span>
                 <div className="flex items-center gap-2 shrink-0">
                   {(() => {
@@ -559,14 +559,14 @@ export const EcoMediaPage: React.FC = () => {
                             openAdTargetUrl(tgPostUrl);
                           }
                         }}
-                        className="inline-flex items-center gap-1 px-2.5 py-1 rounded-lg bg-emerald-600 hover:bg-emerald-500 text-white text-[11px] font-bold transition-colors"
+                        className="inline-flex items-center gap-1 px-2.5 py-1 rounded-lg bg-[#3F7950] hover:bg-[#356844] text-[#F5F1E7] text-[11px] font-bold transition-colors"
                       >
                         <span>Batafsil o‘qish</span>
                         <ExternalLink className="w-3 h-3" />
                       </a>
                     );
                   })()}
-                  <span className="flex items-center gap-1 font-mono text-[#00F5A0] tabular-nums">
+                  <span className="flex items-center gap-1 font-mono text-[#3F7950] tabular-nums">
                     <Eye className="w-3.5 h-3.5" />
                     {article.views.toLocaleString()}
                   </span>
@@ -582,7 +582,7 @@ export const EcoMediaPage: React.FC = () => {
             eyebrow="EcoHero Academy"
             title="Video Kurslar"
             subtitle="Amaliy ekologik ko‘nikmalarni o‘rganing"
-            icon={<Youtube className="w-4 h-4 text-rose-400" />}
+            icon={<Youtube className="w-4 h-4 text-rose-600" />}
           />
 
           <div className="grid grid-cols-1 md:grid-cols-3 gap-3">
@@ -603,7 +603,7 @@ export const EcoMediaPage: React.FC = () => {
                 <div className="absolute inset-0 flex flex-col justify-between p-3">
                   <div className="flex justify-between items-start">
                     <span className="px-2 py-0.5 rounded-lg bg-black/70 text-[10px] font-bold text-white">Video Dars</span>
-                    <span className="px-2 py-0.5 rounded-lg bg-[#00F5A0] text-[#03150D] text-[10px] font-black tabular-nums">{vid.duration}</span>
+                    <span className="px-2 py-0.5 rounded-lg bg-[#D6A83E] text-[#26352A] text-[10px] font-black tabular-nums">{vid.duration}</span>
                   </div>
                   <div className="flex items-center gap-2.5">
                     <div className="w-8 h-8 rounded-lg bg-white/20 backdrop-blur-md flex items-center justify-center text-white shrink-0">
@@ -611,7 +611,7 @@ export const EcoMediaPage: React.FC = () => {
                     </div>
                     <div className="min-w-0">
                       <h4 className="text-white font-black text-xs sm:text-sm truncate">{vid.title}</h4>
-                      <p className="text-emerald-100/80 text-[10.5px] font-semibold">{vid.author}</p>
+                      <p className="text-white/80 text-[10.5px] font-semibold">{vid.author}</p>
                     </div>
                   </div>
                 </div>
@@ -621,12 +621,12 @@ export const EcoMediaPage: React.FC = () => {
         </div>
 
         {/* Academy Module */}
-        <Eco3DSurface variant="panel" className="p-3.5 sm:p-4 rounded-2xl text-white space-y-3">
+        <Eco3DSurface variant="panel" className="p-3.5 sm:p-4 rounded-2xl text-[#26352A] space-y-3">
           <EcoSectionHeader
             eyebrow="Eko-Hero Akademiyasi"
             title="Bilim va Amaliyot"
             subtitle="Har bir ekologik modulni yakunlab, amaliy topshiriq yuklang va EcoCoin jamg‘aring."
-            icon={<GraduationCap className="w-4 h-4 text-amber-300" />}
+            icon={<GraduationCap className="w-4 h-4 text-[#D6A83E]" />}
           />
           <div className="grid grid-cols-1 md:grid-cols-2 gap-3">
             {[
@@ -636,13 +636,13 @@ export const EcoMediaPage: React.FC = () => {
               <div key={i} className="p-3 eco-well rounded-xl space-y-2">
                 <div className="flex justify-between items-start">
                   <div>
-                    <h4 className="text-xs sm:text-sm font-black text-white">{mod.title}</h4>
+                    <h4 className="text-xs sm:text-sm font-black text-[#26352A]">{mod.title}</h4>
                     <EcoMetaLine items={[mod.level, `${mod.progress}% bajarildi`]} />
                   </div>
-                  <ChevronRight className="w-4 h-4 text-[#00F5A0]" />
+                  <ChevronRight className="w-4 h-4 text-[#3F7950]" />
                 </div>
-                <div className="w-full h-1.5 bg-emerald-950/80 rounded-full overflow-hidden">
-                  <div className="h-full bg-gradient-to-r from-[#00F5A0] to-[#10B981] rounded-full" style={{ width: `${mod.progress}%` }} />
+                <div className="w-full h-1.5 bg-[#E8DCC5] rounded-full overflow-hidden">
+                  <div className="h-full bg-gradient-to-r from-[#3F7950] to-[#69A96B] rounded-full" style={{ width: `${mod.progress}%` }} />
                 </div>
               </div>
             ))}
@@ -656,15 +656,15 @@ export const EcoMediaPage: React.FC = () => {
           <div className="fixed inset-0 z-[100] flex items-center justify-center p-4">
             <div
               onClick={() => { setSelectedArticle(null); setAiSummary(null); }}
-              className="absolute inset-0 bg-black/80 backdrop-blur-sm"
+              className="absolute inset-0 bg-[#26352A]/45 backdrop-blur-sm"
             />
             <motion.div
               initial={{ opacity: 0, scale: 0.95 }}
               animate={{ opacity: 1, scale: 1 }}
               exit={{ opacity: 0, scale: 0.95 }}
-              className="relative w-full max-w-2xl eco-glass-panel rounded-3xl overflow-hidden flex flex-col max-h-[90vh]"
+              className="relative w-full max-w-2xl eco-glass-modal rounded-3xl overflow-hidden flex flex-col max-h-[90vh]"
             >
-              <div className="relative h-56 shrink-0 bg-[#041B12]">
+              <div className="relative h-56 shrink-0 bg-[#E8DCC5]">
                 <img
                   src={selectedArticle.imageUrl}
                   onError={(e) => { e.currentTarget.src = ECO_PHOTOS.greenPark; }}
@@ -681,26 +681,26 @@ export const EcoMediaPage: React.FC = () => {
                 </button>
               </div>
 
-              <div className="p-5 sm:p-6 space-y-4 overflow-y-auto">
+              <div className="p-5 sm:p-6 space-y-4 overflow-y-auto text-[#26352A]">
                 <div className="space-y-1.5">
-                  <div className="text-xs font-bold text-[#00F5A0]">
+                  <div className="text-xs font-bold text-[#3F7950]">
                     {selectedArticle.category} · {selectedArticle.date}
                   </div>
-                  <h2 className="text-xl sm:text-2xl font-black tracking-tight text-white">{selectedArticle.title}</h2>
+                  <h2 className="text-xl sm:text-2xl font-black tracking-tight text-[#26352A]">{selectedArticle.title}</h2>
                 </div>
 
                 <div className="flex flex-wrap gap-2.5">
                   <button
                     onClick={generateAiSummary}
                     disabled={isSummarizing}
-                    className="min-h-[44px] flex items-center gap-2 px-4 py-2 bg-emerald-500/15 border border-emerald-500/35 text-[#00F5A0] rounded-xl text-xs font-bold cursor-pointer disabled:opacity-50"
+                    className="min-h-[44px] flex items-center gap-2 px-4 py-2 bg-[#EAF3EC] border border-[#3F7950]/25 text-[#3F7950] rounded-xl text-xs font-bold cursor-pointer disabled:opacity-50"
                   >
                     <Sparkles className="w-4 h-4" />
                     {isSummarizing ? 'Tahlil qilinmoqda...' : aiSummary ? 'AI Xulosani yangilash' : 'AI Xulosa'}
                   </button>
                   <button
                     onClick={handleShare}
-                    className="min-h-[44px] flex items-center gap-2 px-4 py-2 eco-glass-subtle text-white rounded-xl text-xs font-bold cursor-pointer"
+                    className="min-h-[44px] flex items-center gap-2 px-4 py-2 eco-glass-subtle text-[#26352A] rounded-xl text-xs font-bold cursor-pointer"
                   >
                     <Share2 className="w-4 h-4" /> {copied ? 'Nusxalandi!' : 'Ulashish'}
                   </button>
@@ -728,21 +728,21 @@ export const EcoMediaPage: React.FC = () => {
                 </div>
 
                 {aiSummary && (
-                  <div className="p-4 eco-glass-subtle border-[#00F5A0]/30 rounded-2xl space-y-1.5">
-                    <div className="flex items-center gap-2 text-xs font-black text-[#00F5A0]">
+                  <div className="p-4 eco-glass-subtle border-[#3F7950]/25 rounded-2xl space-y-1.5">
+                    <div className="flex items-center gap-2 text-xs font-black text-[#3F7950]">
                       <Lightbulb className="w-4 h-4" /> AI Xulosasi
                     </div>
-                    <p className="text-xs text-emerald-100/85 leading-relaxed">{aiSummary}</p>
+                    <p className="text-xs text-[#26352A] leading-relaxed">{aiSummary}</p>
                   </div>
                 )}
 
-                <div className="space-y-3 text-sm text-emerald-100/80 leading-relaxed">
-                  <p className="font-bold text-white">{selectedArticle.excerpt}</p>
+                <div className="space-y-3 text-sm text-[#73776C] leading-relaxed">
+                  <p className="font-bold text-[#26352A]">{selectedArticle.excerpt}</p>
                   <p>{selectedArticle.content}</p>
                 </div>
 
-                <div className="pt-3 border-t border-emerald-500/20 flex items-center gap-2.5 text-xs font-bold text-emerald-100/80">
-                  <BookOpen className="w-4 h-4 text-[#00F5A0]" /> Muallif: {selectedArticle.author}
+                <div className="pt-3 border-t border-[#3F7950]/15 flex items-center gap-2.5 text-xs font-bold text-[#26352A]">
+                  <BookOpen className="w-4 h-4 text-[#3F7950]" /> Muallif: {selectedArticle.author}
                 </div>
               </div>
             </motion.div>

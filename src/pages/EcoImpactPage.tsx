@@ -69,7 +69,7 @@ export const EcoImpactPage: React.FC = () => {
       suffix: '',
       displayOverride: null as string | null,
       icon: TreePine,
-      color: 'text-emerald-400',
+      color: 'text-[#3F7950]',
     },
     {
       label: 'Hal Etilgan Muammolar',
@@ -77,7 +77,7 @@ export const EcoImpactPage: React.FC = () => {
       suffix: ` / ${totals?.reportsTotal ?? 0}`,
       displayOverride: null as string | null,
       icon: CheckCircle2,
-      color: 'text-sky-400',
+      color: 'text-[#54AFA0]',
     },
     {
       label: 'Tasdiqlangan Medialar',
@@ -85,7 +85,7 @@ export const EcoImpactPage: React.FC = () => {
       suffix: '',
       displayOverride: null as string | null,
       icon: Camera,
-      color: 'text-indigo-400',
+      color: 'text-[#69A96B]',
     },
     {
       label: 'Jami EcoCoin Aylanma',
@@ -93,12 +93,12 @@ export const EcoImpactPage: React.FC = () => {
       suffix: ' ECO',
       displayOverride: null as string | null,
       icon: Coins,
-      color: 'text-amber-400',
+      color: 'text-[#D6A83E]',
     },
   ];
 
   return (
-    <div className="max-w-7xl mx-auto px-3 sm:px-6 lg:px-8 py-3 sm:py-4 pb-24 space-y-3.5 text-white">
+    <div className="max-w-7xl mx-auto px-3 sm:px-6 lg:px-8 py-3 sm:py-4 pb-24 space-y-3.5 text-[#26352A]">
       {/* 3D Analytics Hero */}
       <Eco3DSurface variant="vivid" className="relative overflow-hidden rounded-2xl p-3 sm:p-4">
         <div className="flex flex-col md:flex-row md:items-center justify-between gap-3">
@@ -113,12 +113,12 @@ export const EcoImpactPage: React.FC = () => {
             <div className="space-y-0.5 min-w-0">
               <EcoMetaLine
                 items={[data?.scopeLabel || 'Haqiqiy Ekologik Statistika', 'Real-time Baza', `${totals?.schools ?? 0} maktab`]}
-                className="text-[#00F5A0]"
+                className="text-[#3F7950]"
               />
-              <h1 className="font-display text-lg sm:text-2xl font-black tracking-tight text-white">
-                Eco <span className="text-[#00F5A0]">Impact</span> Analitika
+              <h1 className="font-display text-lg sm:text-2xl font-black tracking-tight text-[#26352A]">
+                Eco <span className="text-[#3F7950]">Impact</span> Analitika
               </h1>
-              <p className="text-[11px] sm:text-xs text-emerald-100/75 leading-snug">
+              <p className="text-[11px] sm:text-xs text-[#73776C] leading-snug">
                 Barcha ko‘rsatkichlar foydalanuvchi rolingiz va vakolat doirangizga mos ravishda yagona bazadan real vaqtda hisoblanadi.
               </p>
             </div>
@@ -128,9 +128,9 @@ export const EcoImpactPage: React.FC = () => {
 
       {/* Filters */}
       <div className="p-3.5 sm:p-4 eco-glass-card rounded-2xl flex flex-wrap items-center justify-between gap-3">
-        <div className="flex items-center gap-2 text-xs font-bold text-emerald-100/75">
-          <ShieldCheck className="w-4 h-4 text-[#00F5A0]" />
-          <span>Ko‘rish doirasi: <b className="text-white">{data?.scopeLabel || user.region}</b></span>
+        <div className="flex items-center gap-2 text-xs font-bold text-[#73776C]">
+          <ShieldCheck className="w-4 h-4 text-[#3F7950]" />
+          <span>Ko‘rish doirasi: <b className="text-[#26352A]">{data?.scopeLabel || user.region}</b></span>
         </div>
         <div className="flex flex-wrap gap-2">
           {canChangeGeoFilter && (
@@ -143,9 +143,9 @@ export const EcoImpactPage: React.FC = () => {
                 }}
                 className="px-3 py-2 min-h-[44px] rounded-xl eco-glass-input text-xs font-bold outline-none"
               >
-                <option value="all" className="bg-[#041B12] text-white">Barcha viloyatlar</option>
+                <option value="all" className="bg-[#F5F1E7] text-[#26352A]">Barcha viloyatlar</option>
                 {UZBEKISTAN_REGIONS.map(r => (
-                  <option key={r} value={r} className="bg-[#041B12] text-white">{r}</option>
+                  <option key={r} value={r} className="bg-[#F5F1E7] text-[#26352A]">{r}</option>
                 ))}
               </select>
               {availableDistricts.length > 0 && (
@@ -154,9 +154,9 @@ export const EcoImpactPage: React.FC = () => {
                   onChange={e => setDistrictFilter(e.target.value)}
                   className="px-3 py-2 min-h-[44px] rounded-xl eco-glass-input text-xs font-bold outline-none"
                 >
-                  <option value="all" className="bg-[#041B12] text-white">Barcha tumanlar</option>
+                  <option value="all" className="bg-[#F5F1E7] text-[#26352A]">Barcha tumanlar</option>
                   {availableDistricts.map(d => (
-                    <option key={d} value={d} className="bg-[#041B12] text-white">{d}</option>
+                    <option key={d} value={d} className="bg-[#F5F1E7] text-[#26352A]">{d}</option>
                   ))}
                 </select>
               )}
@@ -167,14 +167,14 @@ export const EcoImpactPage: React.FC = () => {
             onChange={e => setCategoryFilter(e.target.value)}
             className="px-3 py-2 min-h-[44px] rounded-xl eco-glass-input text-xs font-bold outline-none"
           >
-            <option value="all" className="bg-[#041B12] text-white">Barcha muammo toifalari</option>
-            <option value="waste" className="bg-[#041B12] text-white">Chiqindilar</option>
-            <option value="water" className="bg-[#041B12] text-white">Suv ifloslanishi</option>
-            <option value="deforestation" className="bg-[#041B12] text-white">Daraxt kesilishi</option>
-            <option value="air" className="bg-[#041B12] text-white">Havo ifloslanishi</option>
-            <option value="greening_needed" className="bg-[#041B12] text-white">Ko&apos;kalamzorlashtirish</option>
-            <option value="electrical_hazard" className="bg-[#041B12] text-white">Elektr xavfi</option>
-            <option value="chemical_hazard" className="bg-[#041B12] text-white">Kimyoviy xavf</option>
+            <option value="all" className="bg-[#F5F1E7] text-[#26352A]">Barcha muammo toifalari</option>
+            <option value="waste" className="bg-[#F5F1E7] text-[#26352A]">Chiqindilar</option>
+            <option value="water" className="bg-[#F5F1E7] text-[#26352A]">Suv ifloslanishi</option>
+            <option value="deforestation" className="bg-[#F5F1E7] text-[#26352A]">Daraxt kesilishi</option>
+            <option value="air" className="bg-[#F5F1E7] text-[#26352A]">Havo ifloslanishi</option>
+            <option value="greening_needed" className="bg-[#F5F1E7] text-[#26352A]">Ko&apos;kalamzorlashtirish</option>
+            <option value="electrical_hazard" className="bg-[#F5F1E7] text-[#26352A]">Elektr xavfi</option>
+            <option value="chemical_hazard" className="bg-[#F5F1E7] text-[#26352A]">Kimyoviy xavf</option>
           </select>
         </div>
       </div>
@@ -192,8 +192,8 @@ export const EcoImpactPage: React.FC = () => {
               <stat.icon className="w-4 h-4" />
             </div>
             <div>
-              <div className="text-[10.5px] font-bold text-emerald-100/70 uppercase tracking-wider">{stat.label}</div>
-              <div className="text-lg sm:text-xl font-black text-white mt-0.5">
+              <div className="text-[10.5px] font-bold text-[#73776C] uppercase tracking-wider">{stat.label}</div>
+              <div className="text-lg sm:text-xl font-black text-[#26352A] mt-0.5">
                 {loading ? '...' : <AnimatedMetricNumber value={stat.num} suffix={stat.suffix} />}
               </div>
             </div>
@@ -213,7 +213,7 @@ export const EcoImpactPage: React.FC = () => {
           />
 
           {monthlySeries.length === 0 ? (
-            <div className="h-36 flex items-center justify-center text-xs text-emerald-100/65 eco-well rounded-xl">
+            <div className="h-36 flex items-center justify-center text-xs text-[#73776C] eco-well rounded-xl">
               Oylik dinamika uchun ma&apos;lumotlar shakllanmoqda
             </div>
           ) : (
@@ -224,15 +224,15 @@ export const EcoImpactPage: React.FC = () => {
                     <div
                       title={`Jami hisobotlar: ${m.reports}`}
                       style={{ height: `${Math.max(8, Math.round((m.reports / maxSeriesVal) * 100))}%` }}
-                      className="w-3 bg-emerald-500/35 rounded-t-md"
+                      className="w-3 bg-[#69A96B]/45 rounded-t-md"
                     />
                     <div
                       title={`Hal etilgan: ${m.resolved}`}
                       style={{ height: `${Math.max(8, Math.round((m.resolved / maxSeriesVal) * 100))}%` }}
-                      className="w-3 bg-[#00F5A0] rounded-t-md shadow-[0_0_12px_rgba(0,245,160,0.4)]"
+                      className="w-3 bg-[#3F7950] rounded-t-md shadow-sm"
                     />
                   </div>
-                  <span className="text-[10px] font-bold text-emerald-100/70 uppercase">{m.label}</span>
+                  <span className="text-[10px] font-bold text-[#73776C] uppercase">{m.label}</span>
                 </div>
               ))}
             </div>
@@ -240,21 +240,21 @@ export const EcoImpactPage: React.FC = () => {
 
           <div className="grid grid-cols-3 gap-3 pt-2 text-xs tabular-nums">
             <div className="p-3 rounded-xl eco-well">
-              <div className="text-emerald-100/70">Maktablar</div>
-              <div className="font-black text-base text-white flex items-center gap-1.5 mt-0.5">
-                <SchoolIcon className="w-4 h-4 text-[#00F5A0]" /> <AnimatedMetricNumber value={totals?.schools ?? 0} />
+              <div className="text-[#73776C]">Maktablar</div>
+              <div className="font-black text-base text-[#26352A] flex items-center gap-1.5 mt-0.5">
+                <SchoolIcon className="w-4 h-4 text-[#3F7950]" /> <AnimatedMetricNumber value={totals?.schools ?? 0} />
               </div>
             </div>
             <div className="p-3 rounded-xl eco-well">
-              <div className="text-emerald-100/70">O&apos;quvchilar</div>
-              <div className="font-black text-base text-white flex items-center gap-1.5 mt-0.5">
-                <Users className="w-4 h-4 text-sky-400" /> <AnimatedMetricNumber value={totals?.students ?? 0} />
+              <div className="text-[#73776C]">O&apos;quvchilar</div>
+              <div className="font-black text-base text-[#26352A] flex items-center gap-1.5 mt-0.5">
+                <Users className="w-4 h-4 text-[#54AFA0]" /> <AnimatedMetricNumber value={totals?.students ?? 0} />
               </div>
             </div>
             <div className="p-3 rounded-xl eco-well">
-              <div className="text-emerald-100/70">Eko-Elchilar</div>
-              <div className="font-black text-base text-white flex items-center gap-1.5 mt-0.5">
-                <Trash2 className="w-4 h-4 text-amber-400" /> <AnimatedMetricNumber value={totals?.ambassadors ?? 0} />
+              <div className="text-[#73776C]">Eko-Elchilar</div>
+              <div className="font-black text-base text-[#26352A] flex items-center gap-1.5 mt-0.5">
+                <Trash2 className="w-4 h-4 text-[#D6A83E]" /> <AnimatedMetricNumber value={totals?.ambassadors ?? 0} />
               </div>
             </div>
           </div>
@@ -269,17 +269,17 @@ export const EcoImpactPage: React.FC = () => {
           />
           <div className="space-y-3">
             {categoryBreakdown.length === 0 ? (
-              <div className="text-xs text-emerald-100/65 py-8 text-center eco-well rounded-2xl">Ma&apos;lumot topilmadi</div>
+              <div className="text-xs text-[#73776C] py-8 text-center eco-well rounded-2xl">Ma&apos;lumot topilmadi</div>
             ) : (
               categoryBreakdown.map(cat => (
                 <div key={cat.category} className="space-y-1.5 p-2.5 rounded-xl eco-well">
-                  <div className="flex justify-between text-xs font-bold tabular-nums text-emerald-100/85">
+                  <div className="flex justify-between text-xs font-bold tabular-nums text-[#26352A]">
                     <span>{cat.label}</span>
-                    <span className="text-[#00F5A0]">{cat.count} ta</span>
+                    <span className="text-[#3F7950]">{cat.count} ta</span>
                   </div>
-                  <div className="w-full h-2 bg-emerald-950/80 rounded-full overflow-hidden">
+                  <div className="w-full h-2 bg-[#E8DCC5] rounded-full overflow-hidden">
                     <div
-                      className="h-full bg-gradient-to-r from-[#00F5A0] to-[#10B981] rounded-full"
+                      className="h-full bg-gradient-to-r from-[#3F7950] to-[#69A96B] rounded-full"
                       style={{ width: `${Math.max(4, Math.round((cat.count / maxCatVal) * 100))}%` }}
                     />
                   </div>
@@ -293,12 +293,12 @@ export const EcoImpactPage: React.FC = () => {
       {/* Regional Performance Table */}
       {(data?.regionPerformance?.length || 0) > 0 && (
         <div className="eco-glass-card rounded-2xl overflow-hidden">
-          <div className="p-4 sm:p-5 border-b border-emerald-500/20">
-            <h3 className="text-base sm:text-lg font-black text-white tracking-tight">Viloyatlar Bo‘yicha Samaradorlik</h3>
+          <div className="p-4 sm:p-5 border-b border-[#3F7950]/15">
+            <h3 className="text-base sm:text-lg font-black text-[#26352A] tracking-tight">Viloyatlar Bo‘yicha Samaradorlik</h3>
           </div>
           <div className="overflow-x-auto">
             <table className="w-full text-left text-xs tabular-nums">
-              <thead className="sticky top-0 z-10 bg-[#042417]/88 backdrop-blur-xl text-emerald-100/75 uppercase text-[10px] font-black border-b border-emerald-500/20">
+              <thead className="sticky top-0 z-10 bg-[#E8DCC5]/90 backdrop-blur-xl text-[#73776C] uppercase text-[10px] font-black border-b border-[#3F7950]/15">
                 <tr>
                   <th className="py-3 px-4 sm:px-5">Viloyat</th>
                   <th className="py-3 px-4 text-center">Maktablar</th>
@@ -307,16 +307,16 @@ export const EcoImpactPage: React.FC = () => {
                   <th className="py-3 px-4 sm:px-5 text-right">EcoCoin</th>
                 </tr>
               </thead>
-              <tbody className="divide-y divide-emerald-500/15">
+              <tbody className="divide-y divide-[#3F7950]/12">
                 {data?.regionPerformance.map(r => (
-                  <tr key={r.region} className="hover:bg-emerald-500/[0.06] transition-colors">
-                    <td className="py-3 px-4 sm:px-5 font-bold text-white">{r.region}</td>
-                    <td className="py-3 px-4 text-center text-emerald-100/80">{r.schools}</td>
-                    <td className="py-3 px-4 text-center text-emerald-100/80">{r.students}</td>
-                    <td className="py-3 px-4 text-center text-[#00F5A0] font-bold">
+                  <tr key={r.region} className="hover:bg-[#EAF3EC]/60 transition-colors">
+                    <td className="py-3 px-4 sm:px-5 font-bold text-[#26352A]">{r.region}</td>
+                    <td className="py-3 px-4 text-center text-[#73776C]">{r.schools}</td>
+                    <td className="py-3 px-4 text-center text-[#73776C]">{r.students}</td>
+                    <td className="py-3 px-4 text-center text-[#3F7950] font-bold">
                       {r.resolved} / {r.reports}
                     </td>
-                    <td className="py-3 px-4 sm:px-5 text-right font-mono font-black text-amber-400">
+                    <td className="py-3 px-4 sm:px-5 text-right font-mono font-black text-[#8B6545]">
                       {r.coins.toLocaleString()} ECO
                     </td>
                   </tr>

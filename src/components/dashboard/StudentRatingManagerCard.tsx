@@ -230,10 +230,10 @@ export const StudentRatingManagerCard: React.FC<StudentRatingManagerCardProps> =
               onClick={handleToggle}
               className={`min-h-[44px] px-4 py-2 rounded-xl eco-pressable text-xs font-bold inline-flex items-center gap-2 transition-colors cursor-pointer disabled:opacity-50 disabled:cursor-not-allowed ${
                 payload?.isLiveActive
-                  ? 'bg-emerald-500/25 hover:bg-emerald-500/35 text-[#00F5A0] border border-[#00F5A0]/40'
+                  ? 'bg-[#EAF3EC] hover:bg-[#3F7950]/20 text-[#3F7950] border border-[#3F7950]/40'
                   : payload?.canActivate
                   ? 'eco-btn-neon'
-                  : 'eco-well text-emerald-100/60'
+                  : 'eco-well text-[#73776C]'
               }`}
             >
               {payload?.isLiveActive || payload?.canActivate ? (
@@ -261,7 +261,7 @@ export const StudentRatingManagerCard: React.FC<StudentRatingManagerCardProps> =
                 previewRows.length === 0
               }
               onClick={handleAwardClick}
-              className="min-h-[44px] px-4 py-2 rounded-xl eco-pressable bg-amber-400 hover:bg-amber-300 disabled:opacity-50 disabled:cursor-not-allowed text-[#03150D] text-xs font-black border-b-2 border-amber-600 inline-flex items-center gap-1.5 cursor-pointer transition-colors"
+              className="min-h-[44px] px-4 py-2 rounded-xl eco-pressable bg-[#D6A83E] hover:bg-[#c6982e] disabled:opacity-50 disabled:cursor-not-allowed text-[#26352A] text-xs font-black border-b-2 border-[#B58A60] inline-flex items-center gap-1.5 cursor-pointer transition-colors"
             >
               <Gift className="w-4 h-4" />
               <span>
@@ -280,23 +280,23 @@ export const StudentRatingManagerCard: React.FC<StudentRatingManagerCardProps> =
 
       {/* Early Award Inline Confirmation (No window.confirm) */}
       {confirmEarlyAward && payload && (
-        <div className="p-3.5 rounded-2xl bg-amber-500/15 border border-amber-400/40 flex flex-col sm:flex-row sm:items-center justify-between gap-3 text-xs">
-          <div className="text-emerald-50">
-            Oy yakuniga hali <b className="font-mono tabular-nums text-amber-300">{payload.daysRemainingInMonth}</b> kun qoldi ({payload.lastDayDateLabel}).{' '}
-            Hozirgi yetakchilarni <b className="text-white">{payload.periodLabel}</b> oyi g‘oliblari sifatida tasdiqlaysizmi?
+        <div className="p-3.5 rounded-2xl bg-[#FAF3E3] border border-[#D6A83E]/50 flex flex-col sm:flex-row sm:items-center justify-between gap-3 text-xs">
+          <div className="text-[#26352A]">
+            Oy yakuniga hali <b className="font-mono tabular-nums text-[#8B6545]">{payload.daysRemainingInMonth}</b> kun qoldi ({payload.lastDayDateLabel}).{' '}
+            Hozirgi yetakchilarni <b className="text-[#26352A]">{payload.periodLabel}</b> oyi g‘oliblari sifatida tasdiqlaysizmi?
           </div>
           <div className="flex items-center gap-2 shrink-0">
             <button
               type="button"
               onClick={() => setConfirmEarlyAward(false)}
-              className="min-h-[44px] px-3 py-1.5 rounded-xl eco-well eco-pressable text-emerald-100 font-semibold cursor-pointer"
+              className="min-h-[44px] px-3 py-1.5 rounded-xl eco-well eco-pressable text-[#73776C] hover:text-[#26352A] font-semibold cursor-pointer"
             >
               Bekor qilish
             </button>
             <button
               type="button"
               onClick={executeAward}
-              className="min-h-[44px] px-3.5 py-1.5 rounded-xl eco-pressable bg-amber-400 hover:bg-amber-300 text-[#03150D] font-black cursor-pointer"
+              className="min-h-[44px] px-3.5 py-1.5 rounded-xl eco-pressable bg-[#D6A83E] hover:bg-[#c6982e] text-[#26352A] font-black cursor-pointer"
             >
               Ha, Taqdirlash
             </button>
@@ -305,38 +305,38 @@ export const StudentRatingManagerCard: React.FC<StudentRatingManagerCardProps> =
       )}
 
       {loading && !payload ? (
-        <div className="py-8 text-center text-xs text-emerald-100/70">Ma’lumotlar yuklanmoqda...</div>
+        <div className="py-8 text-center text-xs text-[#73776C]">Ma’lumotlar yuklanmoqda...</div>
       ) : payload ? (
         <>
           {/* Threshold Progress Strip */}
           <div className="p-4 rounded-2xl eco-well space-y-2.5">
             <div className="flex flex-wrap items-center justify-between gap-2 text-xs">
-              <span className="font-semibold text-emerald-100 inline-flex items-center gap-1.5">
-                <Users className="w-4 h-4 text-[#00F5A0]" />
+              <span className="font-semibold text-[#26352A] inline-flex items-center gap-1.5">
+                <Users className="w-4 h-4 text-[#3F7950]" />
                 {mode === 'school'
                   ? `Maktab o‘quvchilari qamrovi (${payload.schoolName})`
                   : `${payload.district} ishtirokchilari qamrovi`}
               </span>
-              <span className="font-mono tabular-nums font-black text-white">
+              <span className="font-mono tabular-nums font-black text-[#26352A]">
                 <AnimatedMetricNumber value={payload.currentMembersCount} /> / {payload.minMembersThreshold.toLocaleString()} ({pct}%)
               </span>
             </div>
-            <div className="w-full h-2.5 rounded-full eco-well overflow-hidden">
+            <div className="w-full h-2.5 rounded-full bg-[#E8DCC5] overflow-hidden">
               <div
                 className={`h-full transition-all duration-300 ${
                   payload.isLiveActive
-                    ? 'bg-[#00F5A0]'
+                    ? 'bg-[#3F7950]'
                     : payload.canActivate
-                    ? 'bg-sky-400'
-                    : 'bg-amber-400'
+                    ? 'bg-[#54AFA0]'
+                    : 'bg-[#D6A83E]'
                 }`}
                 style={{ width: `${pct}%` }}
               />
             </div>
-            <div className="flex flex-wrap items-center justify-between gap-2 text-[11px] text-emerald-100/70">
+            <div className="flex flex-wrap items-center justify-between gap-2 text-[11px] text-[#73776C]">
               <span>
                 Holat:{' '}
-                <b className={payload.isLiveActive ? 'text-[#00F5A0]' : 'text-amber-300'}>
+                <b className={payload.isLiveActive ? 'text-[#3F7950]' : 'text-[#8B6545]'}>
                   {payload.isLiveActive
                     ? "Jonli ishlamoqda (o'quvchilar kabinetida ko'rinadi)"
                     : payload.canActivate
@@ -351,14 +351,14 @@ export const StudentRatingManagerCard: React.FC<StudentRatingManagerCardProps> =
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-4">
             {/* Prize & Threshold Configuration Form */}
             <form onSubmit={handleSaveSettings} className="lg:col-span-5 p-4 rounded-2xl eco-well space-y-3 text-xs">
-              <div className="font-bold text-white">
+              <div className="font-bold text-[#26352A]">
                 {mode === 'school' ? "Maktab sovg'asi va chegara sozlamalari" : "Tuman TOP-3 sovg'alari va chegara"}
               </div>
 
               {mode === 'school' ? (
                 <>
                   <div>
-                    <label className="block text-[11px] font-semibold text-emerald-100/80 mb-1">
+                    <label className="block text-[11px] font-semibold text-[#73776C] mb-1">
                       1-o‘ringa beriladigan sovg‘a nomi
                     </label>
                     <input
@@ -370,7 +370,7 @@ export const StudentRatingManagerCard: React.FC<StudentRatingManagerCardProps> =
                   </div>
                   <div className="grid grid-cols-2 gap-2.5">
                     <div>
-                      <label className="block text-[11px] font-semibold text-emerald-100/80 mb-1">
+                      <label className="block text-[11px] font-semibold text-[#73776C] mb-1">
                         Bonus EcoCoin
                       </label>
                       <input
@@ -382,7 +382,7 @@ export const StudentRatingManagerCard: React.FC<StudentRatingManagerCardProps> =
                       />
                     </div>
                     <div>
-                      <label className="block text-[11px] font-semibold text-emerald-100/80 mb-1">
+                      <label className="block text-[11px] font-semibold text-[#73776C] mb-1">
                         Ishga tushish chegarasi
                       </label>
                       <input
@@ -400,7 +400,7 @@ export const StudentRatingManagerCard: React.FC<StudentRatingManagerCardProps> =
                   <div className="space-y-2">
                     <div className="grid grid-cols-3 gap-2">
                       <div className="col-span-2">
-                        <label className="block text-[11px] font-semibold text-emerald-100/80 mb-1">1-o‘rin sovg‘asi</label>
+                        <label className="block text-[11px] font-semibold text-[#73776C] mb-1">1-o‘rin sovg‘asi</label>
                         <input
                           type="text"
                           value={top1Prize}
@@ -409,7 +409,7 @@ export const StudentRatingManagerCard: React.FC<StudentRatingManagerCardProps> =
                         />
                       </div>
                       <div>
-                        <label className="block text-[11px] font-semibold text-emerald-100/80 mb-1">Bonus ECO</label>
+                        <label className="block text-[11px] font-semibold text-[#73776C] mb-1">Bonus ECO</label>
                         <input
                           type="number"
                           min={0}
@@ -422,7 +422,7 @@ export const StudentRatingManagerCard: React.FC<StudentRatingManagerCardProps> =
 
                     <div className="grid grid-cols-3 gap-2">
                       <div className="col-span-2">
-                        <label className="block text-[11px] font-semibold text-emerald-100/80 mb-1">2-o‘rin sovg‘asi</label>
+                        <label className="block text-[11px] font-semibold text-[#73776C] mb-1">2-o‘rin sovg‘asi</label>
                         <input
                           type="text"
                           value={top2Prize}
@@ -431,7 +431,7 @@ export const StudentRatingManagerCard: React.FC<StudentRatingManagerCardProps> =
                         />
                       </div>
                       <div>
-                        <label className="block text-[11px] font-semibold text-emerald-100/80 mb-1">Bonus ECO</label>
+                        <label className="block text-[11px] font-semibold text-[#73776C] mb-1">Bonus ECO</label>
                         <input
                           type="number"
                           min={0}
@@ -444,7 +444,7 @@ export const StudentRatingManagerCard: React.FC<StudentRatingManagerCardProps> =
 
                     <div className="grid grid-cols-3 gap-2">
                       <div className="col-span-2">
-                        <label className="block text-[11px] font-semibold text-emerald-100/80 mb-1">3-o‘rin sovg‘asi</label>
+                        <label className="block text-[11px] font-semibold text-[#73776C] mb-1">3-o‘rin sovg‘asi</label>
                         <input
                           type="text"
                           value={top3Prize}
@@ -453,7 +453,7 @@ export const StudentRatingManagerCard: React.FC<StudentRatingManagerCardProps> =
                         />
                       </div>
                       <div>
-                        <label className="block text-[11px] font-semibold text-emerald-100/80 mb-1">Bonus ECO</label>
+                        <label className="block text-[11px] font-semibold text-[#73776C] mb-1">Bonus ECO</label>
                         <input
                           type="number"
                           min={0}
@@ -465,7 +465,7 @@ export const StudentRatingManagerCard: React.FC<StudentRatingManagerCardProps> =
                     </div>
 
                     <div>
-                      <label className="block text-[11px] font-semibold text-emerald-100/80 mb-1">
+                      <label className="block text-[11px] font-semibold text-[#73776C] mb-1">
                         Ishga tushish chegarasi (default 500)
                       </label>
                       <input
@@ -493,42 +493,42 @@ export const StudentRatingManagerCard: React.FC<StudentRatingManagerCardProps> =
             {/* Live Top 10 Preview */}
             <div className="lg:col-span-7 space-y-3">
               <div className="flex items-center justify-between text-xs">
-                <span className="font-bold text-white flex items-center gap-1.5">
-                  <Crown className="w-3.5 h-3.5 text-amber-400" />
+                <span className="font-bold text-[#26352A] flex items-center gap-1.5">
+                  <Crown className="w-3.5 h-3.5 text-[#D6A83E]" />
                   <span>
                     {payload.isLiveActive ? 'Jonli TOP-10 O‘quvchilar' : 'Nomzod TOP-10 O‘quvchilar (Oldindan ko‘rish)'}
                   </span>
                 </span>
-                <span className="font-mono tabular-nums text-[11px] text-emerald-100/70">
+                <span className="font-mono tabular-nums text-[11px] text-[#73776C]">
                   Jami: <AnimatedMetricNumber value={payload.totalParticipants} suffix=" o‘quvchi" />
                 </span>
               </div>
 
               {previewRows.length === 0 ? (
-                <div className="py-10 text-center text-xs text-emerald-100/65 eco-well border border-dashed border-emerald-500/25 rounded-2xl">
+                <div className="py-10 text-center text-xs text-[#73776C] eco-well border border-dashed border-[#8B6545]/30 rounded-2xl">
                   Hozircha bu hududda ro‘yxatdan o‘tgan o‘quvchilar yo‘q.
                 </div>
               ) : (
-                <div className="eco-well rounded-2xl divide-y divide-emerald-500/15 max-h-[340px] overflow-y-auto">
+                <div className="eco-well rounded-2xl divide-y divide-[#8B6545]/12 max-h-[340px] overflow-y-auto">
                   {previewRows.map(st => {
                     const isWinnerZone = mode === 'school' ? st.rank === 1 : st.rank <= 3;
                     return (
                       <div
                         key={st.uid}
                         className={`py-2.5 px-3.5 flex items-center justify-between gap-3 text-xs ${
-                          isWinnerZone ? 'bg-amber-400/[0.08]' : ''
+                          isWinnerZone ? 'bg-[#FAF3E3]/80' : ''
                         }`}
                       >
                         <div className="flex items-center gap-2.5 min-w-0">
                           <span
                             className={`w-7 font-mono tabular-nums font-black shrink-0 ${
-                              isWinnerZone ? 'text-amber-300' : 'text-emerald-100/55'
+                              isWinnerZone ? 'text-[#8B6545]' : 'text-[#73776C]'
                             }`}
                           >
                             #{st.rank}
                           </span>
                           <div className="min-w-0">
-                            <div className="font-bold text-white truncate">{st.fullName}</div>
+                            <div className="font-bold text-[#26352A] truncate">{st.fullName}</div>
                             <EcoMetaLine
                               items={[
                                 mode === 'district' ? st.schoolName || 'Maktab' : null,
@@ -539,8 +539,8 @@ export const StudentRatingManagerCard: React.FC<StudentRatingManagerCardProps> =
                           </div>
                         </div>
                         <div className="text-right font-mono tabular-nums shrink-0">
-                          <div className="font-black text-[#00F5A0]">{st.monthlyScore.toLocaleString()} ball</div>
-                          <div className="text-[10px] text-emerald-100/60">{st.totalCoins.toLocaleString()} ECO</div>
+                          <div className="font-black text-[#3F7950]">{st.monthlyScore.toLocaleString()} ball</div>
+                          <div className="text-[10px] text-[#73776C]">{st.totalCoins.toLocaleString()} ECO</div>
                         </div>
                       </div>
                     );
@@ -550,16 +550,16 @@ export const StudentRatingManagerCard: React.FC<StudentRatingManagerCardProps> =
 
               {/* Recent Winners History */}
               {payload.recentWinners && payload.recentWinners.length > 0 && (
-                <div className="p-3.5 rounded-2xl eco-well border border-emerald-500/25 space-y-2 text-xs">
-                  <div className="font-bold text-[#00F5A0] flex items-center gap-1.5">
+                <div className="p-3.5 rounded-2xl eco-well border border-[#3F7950]/25 space-y-2 text-xs">
+                  <div className="font-bold text-[#3F7950] flex items-center gap-1.5">
                     <CheckCircle2 className="w-3.5 h-3.5" />
                     <span>Taqdirlangan g‘oliblar ({payload.recentWinners[0].periodLabel})</span>
                   </div>
                   <div className="space-y-1.5">
                     {payload.recentWinners[0].winners.map(w => (
                       <div key={`${w.uid}_${w.rank}`} className="flex flex-wrap items-center justify-between gap-2">
-                        <span className="font-medium text-emerald-50">
-                          <b className="font-mono tabular-nums text-amber-300 mr-1.5">#{w.rank}</b>
+                        <span className="font-medium text-[#26352A]">
+                          <b className="font-mono tabular-nums text-[#8B6545] mr-1.5">#{w.rank}</b>
                           {w.fullName}
                         </span>
                         <div className="flex items-center gap-2">
@@ -569,12 +569,12 @@ export const StudentRatingManagerCard: React.FC<StudentRatingManagerCardProps> =
                               navigator.clipboard?.writeText(w.promoCode).catch(() => {});
                               showNotification(`Promokod nusxalandi: ${w.promoCode}`, 'success');
                             }}
-                            className="px-2 py-0.5 rounded bg-amber-400/15 border border-amber-400/30 text-amber-300 font-mono text-[10px] font-bold inline-flex items-center gap-1 cursor-pointer"
+                            className="px-2 py-0.5 rounded bg-[#FAF3E3] border border-[#D6A83E]/45 text-[#8B6545] font-mono text-[10px] font-bold inline-flex items-center gap-1 cursor-pointer"
                           >
                             <span>{w.promoCode}</span>
                             <Copy className="w-2.5 h-2.5" />
                           </button>
-                          <span className="font-mono tabular-nums text-[#00F5A0] font-bold">+{w.bonusCoins} ECO</span>
+                          <span className="font-mono tabular-nums text-[#3F7950] font-bold">+{w.bonusCoins} ECO</span>
                         </div>
                       </div>
                     ))}

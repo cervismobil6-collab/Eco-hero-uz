@@ -83,7 +83,7 @@ export const RegionalAiAnalystSection: React.FC<RegionalAiAnalystSectionProps> =
   return (
     <div className="space-y-4">
       {/* 3D AI Analyst Header */}
-      <Eco3DSurface tone="vivid" className="text-white p-4 sm:p-5 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+      <Eco3DSurface tone="vivid" className="text-[#26352A] p-4 sm:p-5 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
         <div className="flex items-center gap-3.5 min-w-0">
           <div className="w-14 h-14 sm:w-16 sm:h-16 rounded-2xl eco-photo-frame shrink-0 overflow-hidden">
             <img
@@ -99,10 +99,10 @@ export const RegionalAiAnalystSection: React.FC<RegionalAiAnalystSectionProps> =
                 { label: "Jonli Firebase Ma'lumotlari" },
               ]}
             />
-            <h2 className="text-lg sm:text-xl font-black tracking-tight text-white truncate">
+            <h2 className="text-lg sm:text-xl font-black tracking-tight text-[#26352A] truncate">
               {region} — Strategik Ekologik Tahlil Yordamchisi
             </h2>
-            <p className="text-xs text-emerald-100/75 max-w-2xl">
+            <p className="text-xs text-[#73776C] max-w-2xl">
               Tabiiy tilda savol bering: tizim viloyatingizdagi {summary?.totals.districtsTotal ?? 0} ta tuman,{' '}
               {summary?.totals.schoolsCount ?? 0} ta maktab va {summary?.totals.totalReports ?? 0} ta muammo statistikasi asosida aniq javob beradi.
             </p>
@@ -115,7 +115,7 @@ export const RegionalAiAnalystSection: React.FC<RegionalAiAnalystSectionProps> =
               setMessages([]);
               setErrorMsg(null);
             }}
-            className="px-3.5 py-2 min-h-[44px] rounded-xl eco-well hover:bg-rose-500/20 text-xs font-bold text-emerald-100 hover:text-white inline-flex items-center gap-1.5 shrink-0 cursor-pointer self-start sm:self-center"
+            className="px-3.5 py-2 min-h-[44px] rounded-xl eco-well hover:bg-rose-50 text-xs font-bold text-[#26352A] hover:text-rose-700 inline-flex items-center gap-1.5 shrink-0 cursor-pointer self-start sm:self-center"
           >
             <Trash2 className="w-3.5 h-3.5" />
             <span>Suhbatni tozalash</span>
@@ -126,14 +126,14 @@ export const RegionalAiAnalystSection: React.FC<RegionalAiAnalystSectionProps> =
       {/* Chat & Prompt Container */}
       <Eco3DSurface tone="card" className="flex flex-col">
         {/* Suggested Prompts */}
-        <div className="p-3.5 border-b border-emerald-500/15 flex flex-wrap gap-2">
+        <div className="p-3.5 border-b border-[#8B6545]/15 flex flex-wrap gap-2">
           {SUGGESTED_PROMPTS.map(prompt => (
             <button
               key={prompt}
               type="button"
               disabled={loading}
               onClick={() => sendQuestion(prompt)}
-              className="px-3 py-2 min-h-[44px] rounded-xl eco-well eco-pressable text-[11px] font-bold text-emerald-100/85 hover:text-white hover:border-[#00F5A0]/40 transition-all text-left cursor-pointer disabled:opacity-50"
+              className="px-3 py-2 min-h-[44px] rounded-xl eco-well eco-pressable text-[11px] font-bold text-[#26352A] hover:border-[#3F7950]/45 transition-all text-left cursor-pointer disabled:opacity-50"
             >
               {prompt}
             </button>
@@ -144,11 +144,11 @@ export const RegionalAiAnalystSection: React.FC<RegionalAiAnalystSectionProps> =
         <div ref={scrollRef} className="p-4 space-y-3 min-h-[320px] max-h-[480px] overflow-y-auto">
           {messages.length === 0 && !errorMsg && (
             <div className="py-12 text-center space-y-2">
-              <Sparkles className="w-8 h-8 text-[#00F5A0] mx-auto" />
-              <div className="text-sm font-black text-white">
+              <Sparkles className="w-8 h-8 text-[#3F7950] mx-auto" />
+              <div className="text-sm font-black text-[#26352A]">
                 Viloyat faoliyati bo‘yicha savolingizni bering
               </div>
-              <p className="text-xs text-emerald-100/70 max-w-md mx-auto">
+              <p className="text-xs text-[#73776C] max-w-md mx-auto">
                 Yuqoridagi tezkor savollardan birini bosing yoki pastdagi maydonga o‘zingiz xohlagan savolni yozing.
               </p>
             </div>
@@ -162,14 +162,14 @@ export const RegionalAiAnalystSection: React.FC<RegionalAiAnalystSectionProps> =
               <div
                 className={`max-w-[85%] rounded-2xl px-4 py-3 text-xs leading-relaxed whitespace-pre-wrap ${
                   msg.role === 'user'
-                    ? 'bg-gradient-to-r from-[#00F5A0] to-[#10B981] text-[#03150D] font-bold'
-                    : 'eco-well text-emerald-50'
+                    ? 'bg-gradient-to-r from-[#3F7950] to-[#69A96B] text-[#F5F1E7] font-bold'
+                    : 'eco-well text-[#26352A]'
                 }`}
               >
                 <div>{msg.text}</div>
                 <div
-                  className={`text-[10px] mt-1.5 opacity-70 ${
-                    msg.role === 'user' ? 'text-[#03150D]' : 'text-emerald-100/60'
+                  className={`text-[10px] mt-1.5 ${
+                    msg.role === 'user' ? 'text-[#F5F1E7]/85' : 'text-[#73776C]'
                   }`}
                 >
                   {new Date(msg.createdAt).toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' })}
@@ -180,15 +180,15 @@ export const RegionalAiAnalystSection: React.FC<RegionalAiAnalystSectionProps> =
 
           {loading && (
             <div className="flex justify-start">
-              <div className="px-4 py-3 rounded-2xl eco-well border border-emerald-500/25 text-xs font-bold text-[#00F5A0]">
+              <div className="px-4 py-3 rounded-2xl eco-well border border-[#3F7950]/30 text-xs font-bold text-[#3F7950]">
                 Viloyat ko‘rsatkichlari tahlil qilinmoqda...
               </div>
             </div>
           )}
 
           {errorMsg && (
-            <div className="p-3.5 rounded-2xl bg-rose-500/15 border border-rose-500/35 text-rose-200 text-xs font-bold flex items-start gap-2">
-              <AlertCircle className="w-4 h-4 shrink-0 mt-0.5 text-rose-400" />
+            <div className="p-3.5 rounded-2xl bg-rose-50 border border-rose-300 text-rose-700 text-xs font-bold flex items-start gap-2">
+              <AlertCircle className="w-4 h-4 shrink-0 mt-0.5 text-rose-600" />
               <span>{errorMsg}</span>
             </div>
           )}
@@ -200,7 +200,7 @@ export const RegionalAiAnalystSection: React.FC<RegionalAiAnalystSectionProps> =
             e.preventDefault();
             sendQuestion(input);
           }}
-          className="p-3.5 border-t border-emerald-500/15 flex items-center gap-2.5 eco-glass-subtle"
+          className="p-3.5 border-t border-[#8B6545]/15 flex items-center gap-2.5 eco-glass-subtle"
         >
           <input
             type="text"

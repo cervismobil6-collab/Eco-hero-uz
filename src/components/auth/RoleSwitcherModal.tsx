@@ -31,49 +31,49 @@ export const ROLE_DISPLAY_META: Record<
     label: 'Super Admin',
     description: "To'liq tizim nazorati, rollar va barcha hududlar boshqaruvi",
     icon: Crown,
-    badgeClass: 'bg-amber-400/15 text-amber-400 border-amber-400/30',
+    badgeClass: 'bg-[#D6A83E]/20 text-[#8B6545] border-[#D6A83E]/45',
   },
   regional_coordinator: {
     label: 'Viloyat Admin',
     description: 'Viloyat tumanlari, maktablari va ekologik chempionat nazorati',
     icon: Globe,
-    badgeClass: 'bg-rose-500/15 text-rose-400 border-rose-500/30',
+    badgeClass: 'bg-[#B58A60]/18 text-[#8B6545] border-[#B58A60]/40',
   },
   district_coordinator: {
     label: 'Tuman Ekolog',
     description: 'Tuman maktablari, missiya dalillari va muammolarni tekshirish',
     icon: MapPin,
-    badgeClass: 'bg-amber-500/15 text-amber-300 border-amber-500/30',
+    badgeClass: 'bg-[#D6A83E]/16 text-[#8B6545] border-[#D6A83E]/38',
   },
   school_admin: {
     label: 'Maktab Rahbari',
     description: "O'z maktabi o'quvchilari, eko-elchilar va hisobotlarni boshqarish",
     icon: Shield,
-    badgeClass: 'bg-indigo-500/15 text-indigo-300 border-indigo-500/30',
+    badgeClass: 'bg-[#3F7950]/14 text-[#3F7950] border-[#3F7950]/30',
   },
   ambassador: {
     label: 'Eco Elchi',
     description: "Maktab eko-patruli, media va ekologik muammolarni hal qilish",
     icon: Sparkles,
-    badgeClass: 'bg-teal-500/15 text-teal-300 border-teal-500/30',
+    badgeClass: 'bg-[#54AFA0]/18 text-[#2F7569] border-[#54AFA0]/35',
   },
   student: {
     label: 'O‘quvchi',
     description: 'Missiyalar, eko-testlar, reyting va Eco Bozor sovg‘alari',
     icon: GraduationCap,
-    badgeClass: 'bg-emerald-500/15 text-emerald-300 border-emerald-500/30',
+    badgeClass: 'bg-[#69A96B]/16 text-[#3F7950] border-[#69A96B]/35',
   },
   moderator: {
     label: 'Moderator',
     description: 'Media kontent, hisobotlar va vaucherlarni tekshirish',
     icon: ShieldAlert,
-    badgeClass: 'bg-sky-500/15 text-sky-300 border-sky-500/30',
+    badgeClass: 'bg-[#54AFA0]/15 text-[#2F7569] border-[#54AFA0]/35',
   },
   sponsor: {
     label: 'Homiy',
     description: 'Ekologik aksiyalar, reklama va Eco Bozor hamkorlik loyihalari',
     icon: HeartHandshake,
-    badgeClass: 'bg-purple-500/15 text-purple-300 border-purple-500/30',
+    badgeClass: 'bg-[#E8DCC5] text-[#8B6545] border-[#8B6545]/30',
   },
 };
 
@@ -125,23 +125,23 @@ export const RoleSwitcherModal: React.FC = () => {
 
   return (
     <AnimatePresence>
-      <div className="fixed inset-0 z-[130] flex items-center justify-center p-4 bg-black/80 backdrop-blur-md">
+      <div className="fixed inset-0 z-[130] flex items-center justify-center p-4 bg-[#26352A]/50 backdrop-blur-md">
         <motion.div
           initial={{ opacity: 0, scale: 0.95, y: 12 }}
           animate={{ opacity: 1, scale: 1, y: 0 }}
           exit={{ opacity: 0, scale: 0.95, y: 12 }}
-          className="w-full max-w-md rounded-3xl eco-glass-panel border-[#00F5A0]/35 overflow-hidden text-white shadow-[0_28px_72px_rgba(0,0,0,0.75)]"
+          className="w-full max-w-md rounded-3xl eco-glass-panel border-[#8B6545]/25 overflow-hidden text-[#26352A] shadow-[0_24px_64px_rgba(38,53,42,0.22)]"
         >
-          <div className="p-5 border-b border-emerald-500/20 flex items-center justify-between gap-3">
+          <div className="p-5 border-b border-[#8B6545]/16 flex items-center justify-between gap-3">
             <div className="flex items-center gap-3 min-w-0">
-              <div className="w-10 h-10 rounded-2xl eco-well border-[#00F5A0]/35 flex items-center justify-center text-[#00F5A0] shrink-0">
+              <div className="w-10 h-10 rounded-2xl eco-well border-[#3F7950]/30 flex items-center justify-center text-[#3F7950] shrink-0">
                 <UserCheck className="w-5 h-5" />
               </div>
               <div className="min-w-0">
-                <h2 className="font-display text-base font-black text-white truncate">
+                <h2 className="font-display text-base font-black text-[#26352A] truncate">
                   Rolni almashtirish
                 </h2>
-                <p className="text-[11px] text-emerald-100/75 truncate tabular-nums">
+                <p className="text-[11px] text-[#73776C] truncate tabular-nums">
                   Sizning yagona hisobingizga biriktirilgan rollar ({assignedRoles.length})
                 </p>
               </div>
@@ -150,7 +150,7 @@ export const RoleSwitcherModal: React.FC = () => {
               type="button"
               onClick={closeRoleSwitcher}
               aria-label="Yopish"
-              className="p-2 rounded-xl text-emerald-100/75 hover:text-white eco-well cursor-pointer min-h-[44px] min-w-[44px] flex items-center justify-center transition-colors"
+              className="p-2 rounded-xl text-[#73776C] hover:text-[#26352A] eco-well cursor-pointer min-h-[44px] min-w-[44px] flex items-center justify-center transition-colors"
             >
               <X className="w-4 h-4" />
             </button>
@@ -172,8 +172,8 @@ export const RoleSwitcherModal: React.FC = () => {
                   onClick={() => handleSelectRole(roleKey)}
                   className={`w-full p-3.5 rounded-2xl border text-left transition-all flex items-center gap-3 cursor-pointer min-h-[56px] eco-pressable ${
                     isCurrent
-                      ? 'bg-gradient-to-r from-[#00F5A0]/20 to-emerald-500/15 border-[#00F5A0]/60 shadow-[0_8px_24px_-8px_rgba(0,245,160,0.3)]'
-                      : 'eco-well hover:border-[#00F5A0]/45'
+                      ? 'bg-gradient-to-r from-[#3F7950]/14 to-[#69A96B]/14 border-[#3F7950]/55 shadow-[0_8px_20px_-8px_rgba(63,121,80,0.22)]'
+                      : 'eco-well hover:border-[#3F7950]/45'
                   }`}
                 >
                   <div
@@ -183,24 +183,24 @@ export const RoleSwitcherModal: React.FC = () => {
                   </div>
                   <div className="flex-1 min-w-0">
                     <div className="flex items-center gap-2">
-                      <span className="text-sm font-black text-white">
+                      <span className="text-sm font-black text-[#26352A]">
                         {serverMeta?.labelUz || meta.label}
                       </span>
                       {isCurrent && (
-                        <span className="text-[10px] font-black uppercase tracking-wider text-[#00F5A0]">
+                        <span className="text-[10px] font-black uppercase tracking-wider text-[#3F7950]">
                           · Faol
                         </span>
                       )}
                     </div>
-                    <p className="text-[11px] text-emerald-100/75 line-clamp-1 mt-0.5">
+                    <p className="text-[11px] text-[#73776C] line-clamp-1 mt-0.5">
                       {serverMeta?.descriptionUz || meta.description}
                     </p>
                   </div>
                   <div className="shrink-0">
                     {isBusy ? (
-                      <Loader2 className="w-4 h-4 animate-spin text-[#00F5A0]" />
+                      <Loader2 className="w-4 h-4 animate-spin text-[#3F7950]" />
                     ) : isCurrent ? (
-                      <div className="w-7 h-7 rounded-xl bg-[#00F5A0] text-[#03150D] flex items-center justify-center">
+                      <div className="w-7 h-7 rounded-xl bg-[#3F7950] text-[#F5F1E7] flex items-center justify-center">
                         <Check className="w-4 h-4 stroke-[3]" />
                       </div>
                     ) : null}
@@ -210,8 +210,8 @@ export const RoleSwitcherModal: React.FC = () => {
             })}
           </div>
 
-          <div className="p-4 border-t border-emerald-500/20 eco-well rounded-none flex items-center justify-between gap-2">
-            <span className="text-[11px] text-emerald-100/75 font-medium">
+          <div className="p-4 border-t border-[#8B6545]/16 eco-well rounded-none flex items-center justify-between gap-2">
+            <span className="text-[11px] text-[#73776C] font-medium">
               Rol o‘zgarganda hech bir vakolat o‘chirilmaydi
             </span>
             <button
@@ -220,7 +220,7 @@ export const RoleSwitcherModal: React.FC = () => {
                 closeRoleSwitcher();
                 openRoleRequestModal('ambassador');
               }}
-              className="inline-flex items-center gap-1.5 px-3 py-2 rounded-xl eco-glass-subtle hover:border-[#00F5A0]/60 text-[#00F5A0] text-[11px] font-extrabold cursor-pointer min-h-[44px] shrink-0"
+              className="inline-flex items-center gap-1.5 px-3 py-2 rounded-xl eco-glass-subtle hover:border-[#3F7950]/60 text-[#3F7950] text-[11px] font-extrabold cursor-pointer min-h-[44px] shrink-0"
             >
               <Plus className="w-3.5 h-3.5" />
               Yangi rolga ariza
