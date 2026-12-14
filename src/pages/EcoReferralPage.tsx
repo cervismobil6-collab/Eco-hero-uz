@@ -135,14 +135,14 @@ export const EcoReferralPage: React.FC = () => {
       initial="hidden"
       animate="visible"
       variants={containerVariants}
-      className="max-w-7xl mx-auto px-3 sm:px-5 py-3 sm:py-4 pb-24 space-y-3.5 text-[#26352A]"
+      className="max-w-7xl mx-auto px-3 sm:px-5 py-3 sm:py-4 pb-24 space-y-3.5 text-[#1C1917]"
     >
       {/* 1. 3D Referral Hero */}
       <motion.section variants={itemVariants}>
-        <Eco3DSurface variant="vivid" className="relative overflow-hidden rounded-2xl p-3 sm:p-4">
+        <Eco3DSurface variant="charcoal" className="relative overflow-hidden rounded-2xl p-3 sm:p-4 text-white">
           <div className="relative z-10 grid grid-cols-1 lg:grid-cols-12 gap-3.5 items-center">
             <div className="lg:col-span-7 flex items-start gap-3">
-              <div className="w-12 h-12 sm:w-14 sm:h-14 rounded-xl eco-photo-frame shrink-0">
+              <div className="w-12 h-12 sm:w-14 sm:h-14 rounded-xl border border-[#8B5A3C]/60 overflow-hidden shrink-0">
                 <img
                   src={ECO_PHOTOS.youthPlanting}
                   alt="Eco Referral"
@@ -150,11 +150,11 @@ export const EcoReferralPage: React.FC = () => {
                 />
               </div>
               <div className="space-y-0.5 min-w-0">
-                <EcoMetaLine items={['Aqlli Referal Tizimi', '+100 ECO taklif uchun', '+50 ECO do‘stga']} className="text-[#3F7950]" />
-                <h1 className="font-display text-lg sm:text-2xl font-black tracking-tight leading-tight text-[#26352A]">
-                  Do‘stlarni chorlang, <span className="text-[#3F7950]">+100 EcoCoin</span> ishlang!
+                <EcoMetaLine items={['Aqlli Referal Tizimi', '+100 ECO taklif uchun', '+50 ECO do‘stga']} className="text-[#E06A59]" />
+                <h1 className="font-display text-lg sm:text-2xl font-black tracking-tight leading-tight text-white">
+                  Do‘stlarni chorlang, <span className="text-[#6EE7B7]">+100 EcoCoin</span> ishlang!
                 </h1>
-                <p className="text-[11px] sm:text-xs text-[#73776C] leading-snug max-w-xl">
+                <p className="text-[11px] sm:text-xs text-[#D6CEC5] leading-snug max-w-xl">
                   Har bir birinchi marta qo‘shilgan faol o‘quvchi uchun sizga +100, do‘stingizga esa +50 EcoCoin bonus beriladi.
                 </p>
               </div>
@@ -162,28 +162,28 @@ export const EcoReferralPage: React.FC = () => {
 
             {/* Tier Card */}
             <div className="lg:col-span-5">
-              <div className="p-3 rounded-xl eco-well space-y-2">
+              <div className="p-3 rounded-xl bg-[#6D442B] border border-white/15 space-y-2 text-white">
                 <div className="flex items-center justify-between">
-                  <span className="text-[10.5px] font-black text-[#73776C] uppercase tracking-wider">Taklifchi Darajasi</span>
-                  <div className={`p-1.5 rounded-lg ${currentTier.bg} ${currentTier.color}`}>
+                  <span className="text-[10.5px] font-black text-[#FCD34D] uppercase tracking-wider">Taklifchi Darajasi</span>
+                  <div className="p-1.5 rounded-lg bg-[#B84233] text-white">
                     <Award className="w-3.5 h-3.5" />
                   </div>
                 </div>
                 <div className="flex items-baseline justify-between gap-2">
-                  <div className={`text-base sm:text-lg font-black ${currentTier.color}`}>{currentTier.name}</div>
-                  <div className="text-[11px] text-[#73776C] font-semibold tabular-nums">
+                  <div className="text-base sm:text-lg font-black text-white">{currentTier.name}</div>
+                  <div className="text-[11px] text-white/80 font-semibold tabular-nums">
                     Keyingi: {currentTier.target} (+{currentTier.bonus} ECO)
                   </div>
                 </div>
                 <div className="space-y-1">
-                  <div className="w-full h-2 rounded-full eco-well overflow-hidden">
+                  <div className="w-full h-2 rounded-full bg-white/15 overflow-hidden">
                     <motion.div
                       initial={{ width: 0 }}
                       animate={{ width: `${progressPercent}%` }}
-                      className="relative overflow-hidden eco-progress-sheen h-full bg-gradient-to-r from-[#3F7950] to-[#69A96B] rounded-full"
+                      className="relative overflow-hidden eco-progress-sheen h-full bg-gradient-to-r from-[#2D6A42] to-[#6EE7B7] rounded-full"
                     />
                   </div>
-                  <div className="flex justify-between text-[10px] font-black text-[#73776C] font-mono tabular-nums">
+                  <div className="flex justify-between text-[10px] font-black text-white/80 font-mono tabular-nums">
                     <span>{totalInvited} ta taklif</span>
                     <span>Maqsad: {currentTier.target}</span>
                   </div>
@@ -197,17 +197,17 @@ export const EcoReferralPage: React.FC = () => {
       {/* 2. Sharing & Referral Actions */}
       <section className="grid grid-cols-1 lg:grid-cols-12 gap-3.5">
         {/* Link Sharing Card */}
-        <Eco3DSurface variant="card" interactiveTilt className="lg:col-span-8 p-3 sm:p-4 rounded-2xl space-y-3">
+        <Eco3DSurface variant="card" interactiveTilt className="lg:col-span-8 p-3 sm:p-4 rounded-2xl space-y-3 border-t-4 border-t-[#2D6A42]">
           <div className="flex items-center justify-between gap-3">
             <div className="flex items-center gap-2.5">
-              <div className="w-9 h-9 rounded-xl bg-[#EAF3EC] border border-[#3F7950]/20 flex items-center justify-center text-[#3F7950]">
+              <div className="w-9 h-9 rounded-xl bg-[#2D6A42] flex items-center justify-center text-white shadow-sm">
                 <Send className="w-4 h-4" />
               </div>
               <div>
-                <h3 className="text-sm sm:text-base font-black text-[#26352A]">
+                <h3 className="text-sm sm:text-base font-black text-[#1C1917]">
                   Shaxsiy Taklif Havolangiz
                 </h3>
-                <p className="text-[11px] text-[#73776C]">
+                <p className="text-[11px] text-[#5C554E]">
                   Havolani nusxalang va sinfdoshlaringizga yuboring
                 </p>
               </div>
@@ -217,14 +217,14 @@ export const EcoReferralPage: React.FC = () => {
               onClick={() => setShowQrModal(true)}
               title="QR kodni ko‘rish"
               aria-label="QR kodni ko‘rish"
-              className="min-w-[38px] min-h-[38px] rounded-xl eco-well text-[#3F7950] flex items-center justify-center hover:border-[#3F7950]/45 transition-all cursor-pointer shrink-0"
+              className="min-w-[38px] min-h-[38px] rounded-xl eco-btn-charcoal flex items-center justify-center transition-all cursor-pointer shrink-0"
             >
               <QrCode className="w-4 h-4" />
             </button>
           </div>
 
           <div className="flex flex-col xl:flex-row items-stretch gap-2 p-2 rounded-xl eco-well">
-            <div className="flex-1 px-3 py-2 rounded-lg eco-glass-input text-xs font-mono text-[#26352A] truncate flex items-center">
+            <div className="flex-1 px-3 py-2 rounded-lg eco-glass-input text-xs font-mono text-[#1C1917] truncate flex items-center">
               {telegramBotLink}
             </div>
             <div className="flex items-center gap-2">
@@ -237,7 +237,7 @@ export const EcoReferralPage: React.FC = () => {
               </button>
               <button
                 onClick={handleShareTelegram}
-                className="flex-1 xl:flex-none min-h-[38px] px-3.5 py-2 bg-[#54AFA0] hover:bg-[#469b8d] text-white font-black text-xs rounded-xl border-b-[2px] border-[#3d897c] active:translate-y-[1px] transition-all flex items-center justify-center gap-1.5 cursor-pointer"
+                className="flex-1 xl:flex-none min-h-[38px] px-3.5 py-2 eco-btn-crimson text-xs rounded-xl flex items-center justify-center gap-1.5 cursor-pointer"
               >
                 <Share2 className="w-3.5 h-3.5" />
                 <span>Telegram</span>
@@ -247,17 +247,17 @@ export const EcoReferralPage: React.FC = () => {
         </Eco3DSurface>
 
         {/* Promo Code Card */}
-        <Eco3DSurface variant="card" interactiveTilt className="lg:col-span-4 p-3 sm:p-4 rounded-2xl space-y-3">
+        <Eco3DSurface variant="card" interactiveTilt className="lg:col-span-4 p-3 sm:p-4 rounded-2xl space-y-3 border-t-4 border-t-[#6D442B]">
           <div className="space-y-1">
-            <span className="text-[10.5px] font-bold text-[#73776C] uppercase tracking-wider">Sizning Promokodingiz</span>
-            <div className="p-2.5 rounded-xl eco-well border border-dashed border-[#3F7950]/35 flex items-center justify-between">
-              <span className="text-lg font-black text-[#3F7950] font-mono tracking-widest">
+            <span className="text-[10.5px] font-bold text-[#6D442B] uppercase tracking-wider">Sizning Promokodingiz</span>
+            <div className="p-2.5 rounded-xl bg-[#FAF5EE] border border-dashed border-[#6D442B]/50 flex items-center justify-between">
+              <span className="text-lg font-black text-[#6D442B] font-mono tracking-widest">
                 {userReferralCode}
               </span>
               <button
                 onClick={() => copyToClipboard(userReferralCode, true)}
                 aria-label="Promokodni nusxalash"
-                className="min-h-[44px] min-w-[44px] flex items-center justify-center text-[#3F7950] hover:bg-[#EAF3EC] rounded-lg transition-all cursor-pointer"
+                className="min-h-[44px] min-w-[44px] flex items-center justify-center text-[#6D442B] hover:bg-[#6D442B]/10 rounded-lg transition-all cursor-pointer"
               >
                 {copiedCode ? <Check className="w-4 h-4" /> : <Copy className="w-4 h-4" />}
               </button>
@@ -301,57 +301,61 @@ export const EcoReferralPage: React.FC = () => {
       {/* 3. Stats Dashboard */}
       <motion.section variants={itemVariants} className="grid grid-cols-2 lg:grid-cols-4 gap-2.5 sm:gap-3">
         {[
-          { label: 'Jami Takliflar', numVal: totalInvited, prefix: '', suffix: '', icon: Users, color: 'text-[#54AFA0]', sub: 'Yuborilgan takliflar' },
-          { label: 'Tasdiqlanganlar', numVal: verifiedCount, prefix: '', suffix: '', icon: ShieldCheck, color: 'text-[#3F7950]', sub: 'Faol o‘quvchilar' },
-          { label: 'Ishlangan Tanga', numVal: totalEarnedCoins, prefix: '+', suffix: '', icon: Coins, color: 'text-[#D6A83E]', sub: 'Referal daromadi' },
-          { label: 'Konversiya', numVal: totalInvited > 0 ? Math.round((verifiedCount / totalInvited) * 100) : 100, prefix: '', suffix: '%', icon: TrendingUp, color: 'text-[#69A96B]', sub: 'Faollik darajasi' },
+          { label: 'Jami Takliflar', numVal: totalInvited, prefix: '', suffix: '', icon: Users, variant: 'charcoal' as const, sub: 'Yuborilgan takliflar' },
+          { label: 'Tasdiqlanganlar', numVal: verifiedCount, prefix: '', suffix: '', icon: ShieldCheck, variant: 'green' as const, sub: 'Faol o‘quvchilar' },
+          { label: 'Ishlangan Tanga', numVal: totalEarnedCoins, prefix: '+', suffix: '', icon: Coins, variant: 'brown' as const, sub: 'Referal daromadi' },
+          { label: 'Konversiya', numVal: totalInvited > 0 ? Math.round((verifiedCount / totalInvited) * 100) : 100, prefix: '', suffix: '%', icon: TrendingUp, variant: 'crimson' as const, sub: 'Faollik darajasi' },
         ].map((stat) => (
-          <Eco3DSurface key={stat.label} variant="card" interactiveTilt className="p-3 sm:p-3.5 rounded-xl space-y-1.5 text-center">
-            <div className={`w-8 h-8 rounded-lg eco-well flex items-center justify-center mx-auto ${stat.color}`}>
+          <Eco3DSurface key={stat.label} variant={stat.variant} interactiveTilt className="p-3 sm:p-3.5 rounded-xl space-y-1.5 text-center text-white">
+            <div className="w-8 h-8 rounded-lg bg-white/15 border border-white/20 flex items-center justify-center mx-auto text-white">
               <stat.icon className="w-4 h-4" />
             </div>
             <div>
-              <div className="text-xl sm:text-2xl font-black text-[#26352A] tabular-nums">
+              <div className="text-xl sm:text-2xl font-black text-white tabular-nums">
                 <AnimatedMetricNumber value={stat.numVal} prefix={stat.prefix} suffix={stat.suffix} />
               </div>
-              <div className="text-xs font-bold text-[#26352A]">{stat.label}</div>
+              <div className="text-xs font-bold text-white">{stat.label}</div>
             </div>
-            <p className="text-[10.5px] text-[#73776C]">{stat.sub}</p>
+            <p className="text-[10.5px] text-white/80">{stat.sub}</p>
           </Eco3DSurface>
         ))}
       </motion.section>
 
       {/* 4. Referral Rules / How it works */}
       <motion.section variants={itemVariants}>
-        <Eco3DSurface variant="panel" className="p-3.5 sm:p-4 rounded-2xl text-[#26352A] space-y-3.5">
-          <EcoSectionHeader
-            eyebrow="Shaffof hamkorlik"
-            title="Referal Tizimi Qanday Ishlaydi?"
-            subtitle="Adolatli va shaffof ekologik hamkorlik orqali mukofot oling."
-            icon={<Zap className="w-4 h-4" />}
-          />
+        <Eco3DSurface variant="brown" className="p-3.5 sm:p-4 rounded-2xl text-white space-y-3.5">
+          <div className="flex items-center gap-2.5">
+            <div className="w-9 h-9 rounded-xl bg-[#1E1916]/60 border border-white/15 flex items-center justify-center text-[#FCD34D] shrink-0">
+              <Zap className="w-4 h-4" />
+            </div>
+            <div>
+              <div className="text-[10px] font-extrabold uppercase tracking-wider text-[#FCD34D]">Shaffof hamkorlik</div>
+              <h3 className="text-sm sm:text-base font-black text-white tracking-tight">Referal Tizimi Qanday Ishlaydi?</h3>
+              <p className="text-[11px] text-white/80">Adolatli va shaffof ekologik hamkorlik orqali mukofot oling.</p>
+            </div>
+          </div>
 
           <div className="grid grid-cols-1 md:grid-cols-3 gap-3">
             {[
-              { step: '01', title: 'Havolani Yuboring', desc: 'Telegram havolangizni sinfdoshlar yoki maktab guruhlariga ulashing.', icon: Send },
-              { step: '02', title: "Do'st Qo'shiladi", desc: "Do'stingiz birinchi marta botga kirib maktabini tanlaganda +50 EcoCoin oladi.", icon: UserPlus },
-              { step: '03', title: 'Mukofot Oling', desc: "Yangi a'zo to'liq ro'yxatdan o'tganda sizga +100 EcoCoin o'tkaziladi.", icon: Award },
+              { step: '01', title: 'Havolani Yuboring', desc: 'Telegram havolangizni sinfdoshlar yoki maktab guruhlariga ulashing.', icon: Send, iconCls: 'bg-[#2D6A42] text-white' },
+              { step: '02', title: "Do'st Qo'shiladi", desc: "Do'stingiz birinchi marta botga kirib maktabini tanlaganda +50 EcoCoin oladi.", icon: UserPlus, iconCls: 'bg-[#B84233] text-white' },
+              { step: '03', title: 'Mukofot Oling', desc: "Yangi a'zo to'liq ro'yxatdan o'tganda sizga +100 EcoCoin o'tkaziladi.", icon: Award, iconCls: 'bg-[#1E1916] text-[#FCD34D]' },
             ].map((s) => (
-              <div key={s.step} className="p-3 rounded-xl eco-well space-y-1.5">
+              <div key={s.step} className="p-3 rounded-xl bg-white text-[#1C1917] space-y-1.5 shadow-sm">
                 <div className="flex items-center justify-between">
-                  <div className="w-8 h-8 rounded-lg bg-[#EAF3EC] text-[#3F7950] flex items-center justify-center border border-[#3F7950]/20">
+                  <div className={`w-8 h-8 rounded-lg flex items-center justify-center ${s.iconCls}`}>
                     <s.icon className="w-4 h-4" />
                   </div>
-                  <span className="text-base font-black text-[#3F7950]/45 font-mono">{s.step}</span>
+                  <span className="text-base font-black text-[#6D442B]/55 font-mono">{s.step}</span>
                 </div>
-                <h3 className="text-xs sm:text-sm font-black text-[#26352A]">{s.title}</h3>
-                <p className="text-[11px] text-[#73776C] leading-snug">{s.desc}</p>
+                <h3 className="text-xs sm:text-sm font-black text-[#1C1917]">{s.title}</h3>
+                <p className="text-[11px] text-[#5C554E] leading-snug">{s.desc}</p>
               </div>
             ))}
           </div>
 
-          <div className="pt-2.5 border-t border-[#3F7950]/15 flex items-center gap-2 text-[11px] text-[#26352A]">
-            <ShieldCheck className="w-4 h-4 text-[#3F7950] shrink-0" />
+          <div className="pt-2.5 border-t border-white/15 flex items-center gap-2 text-[11px] text-white/90">
+            <ShieldCheck className="w-4 h-4 text-[#6EE7B7] shrink-0" />
             <p>
               <b>Himoya tizimi:</b> Do‘stingiz botga faqat birinchi marta qo‘shilgandagina bonus beriladi. Takroriy yoki soxta hisoblar bloklanadi.
             </p>
@@ -361,46 +365,49 @@ export const EcoReferralPage: React.FC = () => {
 
       {/* 5. History Table */}
       <motion.section variants={itemVariants} className="space-y-3">
-        <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 px-1">
-          <div>
-            <h3 className="text-lg sm:text-xl font-black text-[#26352A]">Takliflar Tarixi</h3>
-            <p className="text-xs text-[#73776C]">Siz taklif qilgan eko-qahramonlar ro‘yxati</p>
-          </div>
-
-          <div className="flex items-center p-1 rounded-xl eco-glass-subtle w-fit">
-            {[
-              { id: 'all', label: `Barchasi (${userReferrals.length})` },
-              { id: 'rewarded', label: `Tasdiqlangan (${verifiedCount})` },
-              { id: 'pending', label: 'Kutilmoqda' },
-            ].map((t) => (
-              <button
-                key={t.id}
-                onClick={() => setFilter(t.id as any)}
-                className={`px-3.5 py-2 min-h-[40px] rounded-lg text-xs font-bold transition-all cursor-pointer ${
-                  filter === t.id
-                    ? 'eco-btn-neon'
-                    : 'text-[#73776C] hover:text-[#26352A]'
-                }`}
-              >
-                {t.label}
-              </button>
-            ))}
-          </div>
-        </div>
+        <EcoSectionHeader
+          variant="charcoal"
+          eyebrow="Takliflar jurnali"
+          title="Takliflar Tarixi"
+          subtitle="Siz taklif qilgan eko-qahramonlar ro‘yxati"
+          action={
+            <div className="flex items-center p-1 rounded-xl bg-[#2C2420] w-fit">
+              {[
+                { id: 'all', label: `Barchasi (${userReferrals.length})` },
+                { id: 'rewarded', label: `Tasdiqlangan (${verifiedCount})` },
+                { id: 'pending', label: 'Kutilmoqda' },
+              ].map((t, idx) => (
+                <button
+                  key={t.id}
+                  onClick={() => setFilter(t.id as any)}
+                  className={`px-3 py-1.5 min-h-[36px] rounded-lg text-xs font-bold transition-all cursor-pointer ${
+                    filter === t.id
+                      ? idx === 1
+                        ? 'eco-btn-crimson'
+                        : 'eco-btn-neon'
+                      : 'text-[#D6CEC5] hover:text-white'
+                  }`}
+                >
+                  {t.label}
+                </button>
+              ))}
+            </div>
+          }
+        />
 
         <div className="rounded-2xl eco-glass-card overflow-hidden">
           {filteredReferrals.length === 0 ? (
             <div className="p-10 text-center space-y-4">
-              <div className="w-14 h-14 rounded-2xl bg-[#EAF3EC] border border-[#3F7950]/25 flex items-center justify-center mx-auto text-[#3F7950]">
+              <div className="w-14 h-14 rounded-2xl bg-[#2D6A42] flex items-center justify-center mx-auto text-white shadow-md">
                 <Target className="w-7 h-7" />
               </div>
               <div className="space-y-1">
-                <h4 className="text-base font-black text-[#26352A]">Hali hech kim taklif qilinmagan</h4>
-                <p className="text-xs text-[#73776C] max-w-xs mx-auto">Birinchi do‘stingizni taklif qiling va bonus tangalarni oling.</p>
+                <h4 className="text-base font-black text-[#1C1917]">Hali hech kim taklif qilinmagan</h4>
+                <p className="text-xs text-[#5C554E] max-w-xs mx-auto">Birinchi do‘stingizni taklif qiling va bonus tangalarni oling.</p>
               </div>
               <button
                 onClick={handleShareTelegram}
-                className="min-h-[44px] px-6 py-2.5 eco-btn-neon rounded-xl text-xs cursor-pointer"
+                className="min-h-[44px] px-6 py-2.5 eco-btn-crimson rounded-xl text-xs cursor-pointer"
               >
                 Hoziroq taklif qilish
               </button>
@@ -408,7 +415,7 @@ export const EcoReferralPage: React.FC = () => {
           ) : (
             <div className="overflow-x-auto">
               <table className="w-full text-left text-xs">
-                <thead className="sticky top-0 z-10 bg-[#E8DCC5]/90 backdrop-blur-xl text-[10px] font-black uppercase tracking-wider text-[#73776C] border-b border-[#3F7950]/15">
+                <thead className="sticky top-0 z-10 bg-[#1E1916] text-[10px] font-black uppercase tracking-wider text-white border-b border-[#8B5A3C]/40">
                   <tr>
                     <th className="px-4 sm:px-5 py-3">O‘quvchi F.I.Sh</th>
                     <th className="px-4 sm:px-5 py-3">Maktab / Tuman</th>

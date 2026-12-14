@@ -192,13 +192,13 @@ export const EcoMediaPage: React.FC = () => {
   };
 
   return (
-    <div className="pb-24 text-[#26352A]">
+    <div className="pb-24 text-[#1C1917]">
       <div className="max-w-7xl mx-auto px-3 sm:px-4 pt-3 sm:pt-4 space-y-3.5">
         {/* 3D Eco Media Hero */}
-        <Eco3DSurface variant="vivid" className="relative overflow-hidden rounded-2xl p-3 sm:p-4">
+        <Eco3DSurface variant="charcoal" className="relative overflow-hidden rounded-2xl p-3 sm:p-4 text-white">
           <div className="flex flex-col md:flex-row md:items-center justify-between gap-3">
             <div className="flex items-center gap-3 min-w-0">
-              <div className="w-12 h-12 sm:w-14 sm:h-14 rounded-xl eco-photo-frame shrink-0">
+              <div className="w-12 h-12 sm:w-14 sm:h-14 rounded-xl border border-[#8B5A3C]/60 overflow-hidden shrink-0">
                 <img
                   src={ECO_PHOTOS.mediaCamera}
                   alt="Eco Media"
@@ -206,18 +206,21 @@ export const EcoMediaPage: React.FC = () => {
                 />
               </div>
               <div className="min-w-0 space-y-0.5">
-                <EcoMetaLine items={['Eco Media', 'Foto & Video Faoliyat', `${visibleSubmissions.length} ta material`]} className="text-[#3F7950]" />
-                <h1 className="font-display text-lg sm:text-2xl font-black tracking-tight leading-tight text-[#26352A]">
-                  Eco <span className="text-[#3F7950]">Media</span>
+                <EcoMetaLine
+                  items={['Eco Media', 'Foto & Video Faoliyat', `${visibleSubmissions.length} ta material`]}
+                  className="text-[#E06A59]"
+                />
+                <h1 className="font-display text-lg sm:text-2xl font-black tracking-tight leading-tight text-white">
+                  Eco <span className="text-[#6EE7B7]">Media</span>
                 </h1>
-                <p className="text-[11px] sm:text-xs text-[#73776C] max-w-xl">
+                <p className="text-[11px] sm:text-xs text-[#D6CEC5] max-w-xl">
                   Ekologik foto va videolarni yuklang, tasdiqlangach EcoCoin yuting.
                 </p>
               </div>
             </div>
             <button
               onClick={() => setShowUploadPanel(prev => !prev)}
-              className="min-h-[40px] px-4 py-2 eco-btn-neon rounded-xl text-xs flex items-center gap-1.5 w-fit cursor-pointer shrink-0"
+              className="min-h-[40px] px-4 py-2 eco-btn-crimson rounded-xl text-xs flex items-center gap-1.5 w-fit cursor-pointer shrink-0"
             >
               <Upload className="w-3.5 h-3.5" />
               {showUploadPanel ? 'Panelni Yopish' : 'Eko-Faoliyat Yuklash'}
@@ -330,6 +333,7 @@ export const EcoMediaPage: React.FC = () => {
         {/* Community Verified & User Submitted Media Gallery */}
         <section className="space-y-4">
           <EcoSectionHeader
+            variant="charcoal"
             eyebrow="Tasdiqlangan ishtirok"
             title="Hamjamiyat Eko-Medialari"
             subtitle="O‘quvchilar va Eko-Elchilarning tasdiqlangan ishlari"
@@ -338,11 +342,11 @@ export const EcoMediaPage: React.FC = () => {
               <select
                 value={mediaFilterCat}
                 onChange={e => setMediaFilterCat(e.target.value as any)}
-                className="min-h-[44px] px-3.5 py-2 rounded-xl eco-glass-input text-xs font-bold outline-none"
+                className="min-h-[40px] px-3 py-1.5 rounded-xl bg-[#2C2420] border border-[#8B5A3C]/55 text-white text-xs font-bold outline-none"
               >
-                <option value="all" className="bg-[#F5F1E7] text-[#26352A]">Barcha faoliyatlar</option>
+                <option value="all" className="bg-[#1E1916] text-white">Barcha faoliyatlar</option>
                 {activityCategoryOptions.map(c => (
-                  <option key={c.id} value={c.id} className="bg-[#F5F1E7] text-[#26352A]">{c.label}</option>
+                  <option key={c.id} value={c.id} className="bg-[#1E1916] text-white">{c.label}</option>
                 ))}
               </select>
             }
@@ -407,16 +411,18 @@ export const EcoMediaPage: React.FC = () => {
         </section>
 
         {/* Navigation & Search Bar for Articles */}
-        <div className="flex flex-col md:flex-row items-center justify-between gap-2.5 p-2.5 eco-glass-card rounded-xl">
-          <div className="flex items-center gap-1 p-1 eco-glass-subtle rounded-lg overflow-x-auto scrollbar-hide max-w-full">
-            {categories.map(cat => (
+        <div className="flex flex-col md:flex-row items-center justify-between gap-2.5 p-2.5 rounded-xl bg-[#1E1916]/94 border border-[#8B5A3C]/45 shadow-md">
+          <div className="flex items-center gap-1 p-1 bg-[#2C2420] rounded-lg overflow-x-auto scrollbar-hide max-w-full">
+            {categories.map((cat, idx) => (
               <button
                 key={cat}
                 onClick={() => setActiveCategory(cat)}
                 className={`min-h-[34px] px-3 py-1.5 rounded-lg text-xs font-bold transition-all whitespace-nowrap cursor-pointer ${
                   activeCategory === cat
-                    ? 'eco-btn-neon'
-                    : 'text-[#73776C] hover:text-[#26352A]'
+                    ? idx % 2 === 0
+                      ? 'eco-btn-neon'
+                      : 'eco-btn-crimson'
+                    : 'text-[#D6CEC5] hover:text-white'
                 }`}
               >
                 {cat === 'all' ? 'Barchasi' : cat}
@@ -425,13 +431,13 @@ export const EcoMediaPage: React.FC = () => {
           </div>
 
           <div className="flex-1 md:max-w-xs relative w-full">
-            <Search className="absolute left-3 top-1/2 -translate-y-1/2 w-3.5 h-3.5 text-[#3F7950]" />
+            <Search className="absolute left-3 top-1/2 -translate-y-1/2 w-3.5 h-3.5 text-[#D69E2E]" />
             <input
               type="text"
               placeholder="Maqolalarni qidirish..."
               value={searchQuery}
               onChange={e => setSearchQuery(e.target.value)}
-              className="w-full min-h-[38px] pl-9 pr-3 py-2 eco-glass-input rounded-xl text-xs font-semibold outline-none"
+              className="w-full min-h-[38px] pl-9 pr-3 py-2 bg-[#2C2420] border border-[#8B5A3C]/50 text-white placeholder:text-[#A89C91] rounded-xl text-xs font-semibold outline-none focus:border-[#6EE7B7]"
             />
           </div>
         </div>
@@ -439,15 +445,15 @@ export const EcoMediaPage: React.FC = () => {
         {/* Featured Big Article Card */}
         {filteredArticles.length > 0 && !searchQuery && activeCategory === 'all' && (
           <Eco3DSurface
-            variant="vivid"
+            variant="card"
             interactiveTilt
             role="button"
             tabIndex={0}
             onClick={() => setSelectedArticle(filteredArticles[0])}
             onKeyDown={e => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); setSelectedArticle(filteredArticles[0]); } }}
-            className="group rounded-2xl overflow-hidden hover:border-[#3F7950]/35 transition-all cursor-pointer grid grid-cols-1 lg:grid-cols-12"
+            className="group rounded-2xl overflow-hidden border-l-4 border-l-[#B84233] hover:border-[#2D6A42]/50 transition-all cursor-pointer grid grid-cols-1 lg:grid-cols-12"
           >
-            <div className="lg:col-span-6 aspect-video lg:aspect-auto relative overflow-hidden bg-[#E8DCC5]">
+            <div className="lg:col-span-6 aspect-video lg:aspect-auto relative overflow-hidden bg-[#2C2420]">
               <img
                 src={filteredArticles[0].imageUrl}
                 onError={(e) => { e.currentTarget.src = ECO_PHOTOS.greenPark; }}
@@ -455,18 +461,18 @@ export const EcoMediaPage: React.FC = () => {
                 referrerPolicy="no-referrer"
                 className="w-full h-full object-cover transition-transform duration-700 group-hover:scale-105"
               />
-              <div className="absolute top-2.5 left-2.5 px-2.5 py-0.5 rounded-lg bg-[#F5F1E7]/95 border border-[#3F7950]/25 text-[#3F7950] text-[10px] font-black uppercase">
+              <div className="absolute top-2.5 left-2.5 px-2.5 py-0.5 rounded-lg bg-[#B84233] text-white text-[10px] font-black uppercase shadow-sm">
                 Top Maqola
               </div>
             </div>
 
             <div className="lg:col-span-6 p-3.5 sm:p-4 flex flex-col justify-center space-y-3">
               <div className="space-y-1.5">
-                <EcoMetaLine items={[filteredArticles[0].category, filteredArticles[0].readTime]} className="text-[#3F7950] font-bold" />
-                <h2 className="font-display text-lg sm:text-xl font-black text-[#26352A] leading-tight tracking-tight">
+                <EcoMetaLine items={[filteredArticles[0].category, filteredArticles[0].readTime]} className="text-[#6D442B] font-bold" />
+                <h2 className="font-display text-lg sm:text-xl font-black text-[#1C1917] leading-tight tracking-tight">
                   {filteredArticles[0].title}
                 </h2>
-                <p className="text-xs text-[#73776C] leading-relaxed line-clamp-3">
+                <p className="text-xs text-[#5C554E] leading-relaxed line-clamp-3">
                   {filteredArticles[0].excerpt}
                 </p>
               </div>
@@ -579,10 +585,11 @@ export const EcoMediaPage: React.FC = () => {
         {/* Video Masterclasses */}
         <div className="space-y-3">
           <EcoSectionHeader
+            variant="charcoal"
             eyebrow="EcoHero Academy"
             title="Video Kurslar"
             subtitle="Amaliy ekologik ko‘nikmalarni o‘rganing"
-            icon={<Youtube className="w-4 h-4 text-rose-600" />}
+            icon={<Youtube className="w-4 h-4 text-[#E06A59]" />}
           />
 
           <div className="grid grid-cols-1 md:grid-cols-3 gap-3">
@@ -591,7 +598,7 @@ export const EcoMediaPage: React.FC = () => {
               { title: "Daraxtni to'g'ri sug'orish", author: 'Yashil Makon', duration: '3:45', image: resolveMediaUrl(resolveSiteImage('missionPlantingPhotoUrl', ECO_PHOTOS.youthPlanting)) },
               { title: 'Quyosh panelini tanlash', author: 'Green Tech', duration: '6:12', image: resolveMediaUrl(resolveSiteImage('missionDefaultPhotoUrl', ECO_PHOTOS.tashkentSchool)) },
             ].map((vid, i) => (
-              <Eco3DSurface key={i} variant="card" interactiveTilt className="group relative aspect-video rounded-2xl overflow-hidden">
+              <Eco3DSurface key={i} variant="card" interactiveTilt className="group relative aspect-video rounded-2xl overflow-hidden border border-[#8B5A3C]/40">
                 <img
                   src={vid.image}
                   onError={(e) => { e.currentTarget.src = ECO_PHOTOS.recyclingHub; }}
@@ -599,19 +606,19 @@ export const EcoMediaPage: React.FC = () => {
                   className="w-full h-full object-cover transition-transform duration-500 group-hover:scale-105"
                   alt={vid.title}
                 />
-                <div className="absolute inset-0 bg-gradient-to-t from-black/80 via-black/35 to-black/30" />
+                <div className="absolute inset-0 bg-gradient-to-t from-[#1E1916]/90 via-black/35 to-black/25" />
                 <div className="absolute inset-0 flex flex-col justify-between p-3">
                   <div className="flex justify-between items-start">
-                    <span className="px-2 py-0.5 rounded-lg bg-black/70 text-[10px] font-bold text-white">Video Dars</span>
-                    <span className="px-2 py-0.5 rounded-lg bg-[#D6A83E] text-[#26352A] text-[10px] font-black tabular-nums">{vid.duration}</span>
+                    <span className="px-2 py-0.5 rounded-lg bg-[#1E1916]/85 border border-white/15 text-[10px] font-bold text-white">Video Dars</span>
+                    <span className="px-2 py-0.5 rounded-lg bg-[#B84233] text-white text-[10px] font-black tabular-nums">{vid.duration}</span>
                   </div>
                   <div className="flex items-center gap-2.5">
-                    <div className="w-8 h-8 rounded-lg bg-white/20 backdrop-blur-md flex items-center justify-center text-white shrink-0">
+                    <div className="w-8 h-8 rounded-lg bg-[#2D6A42] border border-white/25 flex items-center justify-center text-white shrink-0">
                       <Play className="w-3.5 h-3.5 fill-current" />
                     </div>
                     <div className="min-w-0">
                       <h4 className="text-white font-black text-xs sm:text-sm truncate">{vid.title}</h4>
-                      <p className="text-white/80 text-[10.5px] font-semibold">{vid.author}</p>
+                      <p className="text-[#D6CEC5] text-[10.5px] font-semibold">{vid.author}</p>
                     </div>
                   </div>
                 </div>
@@ -621,28 +628,32 @@ export const EcoMediaPage: React.FC = () => {
         </div>
 
         {/* Academy Module */}
-        <Eco3DSurface variant="panel" className="p-3.5 sm:p-4 rounded-2xl text-[#26352A] space-y-3">
-          <EcoSectionHeader
-            eyebrow="Eko-Hero Akademiyasi"
-            title="Bilim va Amaliyot"
-            subtitle="Har bir ekologik modulni yakunlab, amaliy topshiriq yuklang va EcoCoin jamg‘aring."
-            icon={<GraduationCap className="w-4 h-4 text-[#D6A83E]" />}
-          />
+        <Eco3DSurface variant="brown" className="p-3.5 sm:p-4 rounded-2xl text-white space-y-3">
+          <div className="flex items-center gap-2.5">
+            <div className="w-9 h-9 rounded-xl bg-white/15 border border-white/20 flex items-center justify-center text-[#FCD34D] shrink-0">
+              <GraduationCap className="w-5 h-5" />
+            </div>
+            <div>
+              <div className="text-[10px] font-extrabold uppercase tracking-wider text-[#FCD34D]">Eko-Hero Akademiyasi</div>
+              <h3 className="text-sm sm:text-base font-black text-white tracking-tight">Bilim va Amaliyot</h3>
+              <p className="text-[11px] text-white/80">Har bir ekologik modulni yakunlab, amaliy topshiriq yuklang va EcoCoin jamg‘aring.</p>
+            </div>
+          </div>
           <div className="grid grid-cols-1 md:grid-cols-2 gap-3">
             {[
               { title: "Global Iqlim O'zgarishi", level: "Boshlang'ich", progress: 40 },
               { title: 'Chiqindilarni Boshqarish', level: "O'rta", progress: 15 },
             ].map((mod, i) => (
-              <div key={i} className="p-3 eco-well rounded-xl space-y-2">
+              <div key={i} className="p-3 rounded-xl bg-[#1E1916]/65 border border-white/15 space-y-2 text-white">
                 <div className="flex justify-between items-start">
                   <div>
-                    <h4 className="text-xs sm:text-sm font-black text-[#26352A]">{mod.title}</h4>
-                    <EcoMetaLine items={[mod.level, `${mod.progress}% bajarildi`]} />
+                    <h4 className="text-xs sm:text-sm font-black text-white">{mod.title}</h4>
+                    <div className="text-[11px] font-bold text-[#D6CEC5]">{mod.level} · {mod.progress}% bajarildi</div>
                   </div>
-                  <ChevronRight className="w-4 h-4 text-[#3F7950]" />
+                  <ChevronRight className="w-4 h-4 text-[#6EE7B7]" />
                 </div>
-                <div className="w-full h-1.5 bg-[#E8DCC5] rounded-full overflow-hidden">
-                  <div className="h-full bg-gradient-to-r from-[#3F7950] to-[#69A96B] rounded-full" style={{ width: `${mod.progress}%` }} />
+                <div className="w-full h-1.5 bg-white/15 rounded-full overflow-hidden">
+                  <div className="h-full bg-gradient-to-r from-[#2D6A42] to-[#6EE7B7] rounded-full" style={{ width: `${mod.progress}%` }} />
                 </div>
               </div>
             ))}

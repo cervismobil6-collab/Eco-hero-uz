@@ -1311,12 +1311,12 @@ export const EcoMissionsPage: React.FC<EcoMissionsPageProps> = ({ mode = 'missio
     flag?: string;
     iconColor?: string;
   }[] = [
-    { id: 'all', label: 'Barchasi', icon: LayoutGrid, iconColor: 'text-[#3F7950]' },
-    { id: 'ecology', label: 'Ekologiya', icon: Leaf, iconColor: 'text-[#3F7950]' },
+    { id: 'all', label: 'Barchasi', icon: LayoutGrid, iconColor: 'text-[#2D6A42]' },
+    { id: 'ecology', label: 'Ekologiya', icon: Leaf, iconColor: 'text-[#2D6A42]' },
     { id: 'english', label: 'Ingliz tili', flag: '🇬🇧' },
     { id: 'russian', label: 'Rus tili', flag: '🇷🇺' },
-    { id: 'biology', label: 'Biologiya', icon: Dna, iconColor: 'text-[#69A96B]' },
-    { id: 'geography', label: 'Geografiya', icon: Globe, iconColor: 'text-[#54AFA0]' },
+    { id: 'biology', label: 'Biologiya', icon: Dna, iconColor: 'text-[#6D442B]' },
+    { id: 'geography', label: 'Geografiya', icon: Globe, iconColor: 'text-[#B84233]' },
   ];
 
   const quizRow2Categories: {
@@ -1325,10 +1325,10 @@ export const EcoMissionsPage: React.FC<EcoMissionsPageProps> = ({ mode = 'missio
     icon: React.ComponentType<{ className?: string }>;
     iconColor: string;
   }[] = [
-    { id: 'math', label: 'Matematika', icon: Calculator, iconColor: 'text-[#54AFA0]' },
-    { id: 'logic', label: 'Mantiqiy savollar', icon: Brain, iconColor: 'text-[#8B6545]' },
-    { id: 'literature', label: 'Asar va kitob testlari', icon: BookOpen, iconColor: 'text-[#3F7950]' },
-    { id: 'completed', label: 'Bajarilgan', icon: CheckCircle2, iconColor: 'text-[#D6A83E]' },
+    { id: 'math', label: 'Matematika', icon: Calculator, iconColor: 'text-[#1C1917]' },
+    { id: 'logic', label: 'Mantiqiy savollar', icon: Brain, iconColor: 'text-[#6D442B]' },
+    { id: 'literature', label: 'Asar va kitob testlari', icon: BookOpen, iconColor: 'text-[#B84233]' },
+    { id: 'completed', label: 'Bajarilgan', icon: CheckCircle2, iconColor: 'text-[#2D6A42]' },
   ];
 
   const missionFilterCategories: {
@@ -1337,20 +1337,20 @@ export const EcoMissionsPage: React.FC<EcoMissionsPageProps> = ({ mode = 'missio
     icon: React.ComponentType<{ className?: string }>;
     iconColor: string;
   }[] = [
-    { id: 'all', label: 'Barchasi', icon: LayoutGrid, iconColor: 'text-[#3F7950]' },
-    { id: 'custom_task', label: 'Ekologik', icon: ClipboardList, iconColor: 'text-[#3F7950]' },
-    { id: 'channel_subscribe', label: 'Telegram obuna', icon: Send, iconColor: 'text-[#54AFA0]' },
-    { id: 'referral_invite', label: 'Taklif', icon: UserPlus, iconColor: 'text-[#D6A83E]' },
-    { id: 'completed', label: 'Bajarilgan', icon: CheckCircle2, iconColor: 'text-[#69A96B]' },
+    { id: 'all', label: 'Barchasi', icon: LayoutGrid, iconColor: 'text-[#1C1917]' },
+    { id: 'custom_task', label: 'Ekologik', icon: ClipboardList, iconColor: 'text-[#2D6A42]' },
+    { id: 'channel_subscribe', label: 'Telegram obuna', icon: Send, iconColor: 'text-[#B84233]' },
+    { id: 'referral_invite', label: 'Taklif', icon: UserPlus, iconColor: 'text-[#6D442B]' },
+    { id: 'completed', label: 'Bajarilgan', icon: CheckCircle2, iconColor: 'text-[#2D6A42]' },
   ];
 
   return (
-    <div className="max-w-6xl mx-auto px-3 sm:px-6 lg:px-8 py-3 sm:py-6 pb-28 space-y-3.5 sm:space-y-4 text-[#26352A]">
-      {/* 1. Premium Nature Missions Header */}
-      <Eco3DSurface variant="vivid" className="p-3 sm:p-4">
+    <div className="max-w-6xl mx-auto px-3 sm:px-6 lg:px-8 py-3 sm:py-6 pb-28 space-y-3.5 sm:space-y-4 text-[#1C1917]">
+      {/* 1. 5-Color Charcoal Missions & Quiz Header */}
+      <Eco3DSurface variant="charcoal" className="p-3 sm:p-4">
         <div className="relative z-10 flex items-center justify-between gap-2.5">
           <div className="flex items-center gap-2.5 sm:gap-3 min-w-0">
-            <div className="eco-photo-frame w-11 h-11 sm:w-13 sm:h-13 rounded-xl shrink-0">
+            <div className="eco-photo-frame w-11 h-11 sm:w-13 sm:h-13 rounded-xl shrink-0 border-white/25">
               <img
                 src={isQuizzesMode ? ecoKnowledgeDeskImg : dailyQuestChestImg}
                 onError={e => {
@@ -1363,16 +1363,19 @@ export const EcoMissionsPage: React.FC<EcoMissionsPageProps> = ({ mode = 'missio
               />
             </div>
             <div className="min-w-0 space-y-0.5">
-              <EcoMetaLine
-                items={[
-                  isQuizzesMode ? 'Bilim & Viktorinalar' : 'Amaliy Eco Vazifalar',
-                  `${activeCount} faol`,
-                ]}
-              />
-              <h1 className="font-display text-base sm:text-xl font-extrabold text-[#26352A] tracking-tight truncate">
+              <div className="flex items-center gap-1.5 text-[10.5px] font-bold uppercase tracking-wider">
+                <span className="text-[#6EE7B7]">
+                  {isQuizzesMode ? 'Bilim & Viktorinalar' : 'Amaliy Eco Vazifalar'}
+                </span>
+                <span className="text-[#8B5A3C]">·</span>
+                <span className="px-1.5 py-0.5 rounded bg-[#B84233] text-white text-[9.5px] font-mono">
+                  {activeCount} faol
+                </span>
+              </div>
+              <h1 className="font-display text-base sm:text-xl font-extrabold text-white tracking-tight truncate">
                 {isQuizzesMode ? 'Eco Bilim' : 'Eco Missiyalar'}
               </h1>
-              <p className="text-[11px] font-medium text-[#73776C] truncate">
+              <p className="text-[11px] font-medium text-[#D5C9BC] truncate">
                 {isQuizzesMode
                   ? 'Ekologiya va fanlar bo‘yicha testlar hamda viktorinalar'
                   : 'Tabiat uchun amaliy vazifalarni bajaring va EcoCoin yig‘ing!'}
@@ -1380,17 +1383,17 @@ export const EcoMissionsPage: React.FC<EcoMissionsPageProps> = ({ mode = 'missio
             </div>
           </div>
 
-          <div className="eco-well px-3 py-1.5 rounded-xl flex flex-col items-end gap-1 shrink-0">
-            <div className="flex items-center gap-1.5 text-xs font-extrabold font-mono tabular-nums text-[#26352A]">
-              <GraduationCap className="w-3.5 h-3.5 text-[#3F7950] shrink-0" />
+          <div className="bg-[#6D442B] border border-white/15 px-3 py-1.5 rounded-xl flex flex-col items-end gap-1 shrink-0 shadow-sm">
+            <div className="flex items-center gap-1.5 text-xs font-extrabold font-mono tabular-nums text-white">
+              <GraduationCap className="w-3.5 h-3.5 text-[#FFD166] shrink-0" />
               <span>
                 <AnimatedMetricNumber value={completedCount} /> / {activeCount}
               </span>
             </div>
             {activeCount > 0 && (
-              <div className="w-20 sm:w-24 h-1.5 rounded-full eco-well overflow-hidden">
+              <div className="w-20 sm:w-24 h-1.5 rounded-full bg-black/35 overflow-hidden">
                 <div
-                  className="relative overflow-hidden eco-progress-sheen h-full rounded-full bg-gradient-to-r from-[#3F7950] to-[#69A96B] transition-all duration-500"
+                  className="relative overflow-hidden eco-progress-sheen h-full rounded-full bg-gradient-to-r from-[#6EE7B7] to-[#FFD166] transition-all duration-500"
                   style={{ width: `${Math.min(100, Math.round((completedCount / activeCount) * 100))}%` }}
                 />
               </div>
@@ -1409,7 +1412,7 @@ export const EcoMissionsPage: React.FC<EcoMissionsPageProps> = ({ mode = 'missio
               className={`min-h-[44px] px-3.5 py-1.5 rounded-xl text-xs font-bold cursor-pointer transition-all tabular-nums ${
                 pageTab === 'missions'
                   ? 'eco-btn-neon'
-                  : 'eco-glass-subtle text-[#73776C] hover:text-[#26352A]'
+                  : 'eco-btn-cream text-[#1C1917]'
               }`}
             >
               {isQuizzesMode
@@ -1422,13 +1425,13 @@ export const EcoMissionsPage: React.FC<EcoMissionsPageProps> = ({ mode = 'missio
                 onClick={() => setPageTab('submissions')}
                 className={`min-h-[44px] px-3.5 py-1.5 rounded-xl text-xs font-bold flex items-center gap-1.5 cursor-pointer transition-all ${
                   pageTab === 'submissions'
-                    ? 'eco-btn-gold font-extrabold'
-                    : 'eco-glass-subtle text-[#73776C] hover:text-[#26352A]'
+                    ? 'eco-btn-crimson font-extrabold'
+                    : 'eco-btn-cream text-[#1C1917]'
                 }`}
               >
                 <span>Kelgan arizalar</span>
                 {pendingSubmissions.length > 0 && (
-                  <span className="px-1.5 py-0.5 rounded-md bg-rose-600 text-white text-[10px] font-black tabular-nums">
+                  <span className="px-1.5 py-0.5 rounded-md bg-[#1E1916] text-white text-[10px] font-black tabular-nums">
                     {pendingSubmissions.length}
                   </span>
                 )}
@@ -1440,9 +1443,9 @@ export const EcoMissionsPage: React.FC<EcoMissionsPageProps> = ({ mode = 'missio
             <button
               type="button"
               onClick={() => openCreateModal(isQuizzesMode ? 'quiz' : 'custom_task')}
-              className="eco-btn-neon min-h-[44px] px-4 py-1.5 rounded-xl text-xs flex items-center gap-1.5 cursor-pointer"
+              className="eco-btn-brown min-h-[44px] px-4 py-1.5 rounded-xl text-xs flex items-center gap-1.5 cursor-pointer"
             >
-              <Plus className="w-4 h-4" />
+              <Plus className="w-4 h-4 text-[#FFD166]" />
               <span>{isQuizzesMode ? 'Yangi test' : 'Yangi missiya'}</span>
             </button>
           )}
@@ -1815,8 +1818,8 @@ export const EcoMissionsPage: React.FC<EcoMissionsPageProps> = ({ mode = 'missio
 
                     {/* Bottom Reward + CTA Row */}
                     <div className="flex items-center justify-between gap-2 pt-1">
-                      <div className="eco-well px-2.5 py-1 rounded-xl flex items-center gap-2 font-mono tabular-nums text-[11px] sm:text-xs font-extrabold whitespace-nowrap">
-                        <span className="inline-flex items-center gap-1 text-[#8B6545]">
+                      <div className="bg-[#1E1916] border border-[#8B5A3C]/45 px-2.5 py-1 rounded-xl flex items-center gap-2 font-mono tabular-nums text-[11px] sm:text-xs font-extrabold whitespace-nowrap">
+                        <span className="inline-flex items-center gap-1 text-[#FFD166]">
                           <img
                             src={ecoCoinBadgeImg}
                             alt=""
@@ -1825,15 +1828,15 @@ export const EcoMissionsPage: React.FC<EcoMissionsPageProps> = ({ mode = 'missio
                           />
                           <span>+{mission.rewardCoins}</span>
                         </span>
-                        <span className="text-[#8B6545]/40">·</span>
-                        <span className="inline-flex items-center gap-1 text-[#3F7950]">
+                        <span className="text-[#8B5A3C]">·</span>
+                        <span className="inline-flex items-center gap-1 text-[#6EE7B7]">
                           <Star className="w-3.5 h-3.5 fill-current shrink-0" />
                           <span>+{rewardXp} XP</span>
                         </span>
                       </div>
 
                       {isCompleted ? (
-                        <span className="inline-flex items-center gap-1 px-3 py-1.5 rounded-xl bg-[#EAF3EC] border border-[#3F7950]/40 text-[#3F7950] text-[11px] font-extrabold shrink-0">
+                        <span className="inline-flex items-center gap-1 px-3 py-1.5 rounded-xl bg-[#2D6A42] text-white text-[11px] font-extrabold shrink-0 shadow-sm">
                           <CheckCircle2 className="w-3.5 h-3.5" />
                           <span>Bajarilgan</span>
                         </span>
@@ -1867,8 +1870,8 @@ export const EcoMissionsPage: React.FC<EcoMissionsPageProps> = ({ mode = 'missio
                             }}
                             className={`min-h-[40px] px-3 py-1.5 rounded-xl text-[11px] font-bold flex items-center gap-1 no-underline transition-all ${
                               hasVisited
-                                ? 'bg-[#EAF3EC] text-[#3F7950] border border-[#3F7950]/45'
-                                : 'bg-[#54AFA0] hover:bg-[#3F7950] text-white'
+                                ? 'bg-[#2D6A42] text-white border border-[#2D6A42]'
+                                : 'eco-btn-brown'
                             }`}
                           >
                             <span>Kanal</span>
@@ -1878,7 +1881,7 @@ export const EcoMissionsPage: React.FC<EcoMissionsPageProps> = ({ mode = 'missio
                             type="button"
                             disabled={isBusy || mission.status === 'paused'}
                             onClick={() => handleChannelVerify(mission)}
-                            className="eco-btn-neon min-h-[40px] px-3 py-1.5 rounded-xl disabled:opacity-50 text-[11px] flex items-center gap-1 cursor-pointer"
+                            className="eco-btn-crimson min-h-[40px] px-3 py-1.5 rounded-xl disabled:opacity-50 text-[11px] flex items-center gap-1 cursor-pointer"
                           >
                             {isBusy ? (
                               <Loader2 className="w-3.5 h-3.5 animate-spin" />
@@ -1892,7 +1895,7 @@ export const EcoMissionsPage: React.FC<EcoMissionsPageProps> = ({ mode = 'missio
                           type="button"
                           disabled={isBusy || mission.status === 'paused'}
                           onClick={() => handleReferralVerify(mission)}
-                          className="eco-btn-neon min-h-[40px] px-3.5 py-1.5 rounded-xl disabled:opacity-50 text-xs flex items-center gap-1 shrink-0 cursor-pointer"
+                          className="eco-btn-brown min-h-[40px] px-3.5 py-1.5 rounded-xl disabled:opacity-50 text-xs flex items-center gap-1 shrink-0 cursor-pointer"
                         >
                           {isBusy ? (
                             <Loader2 className="w-3.5 h-3.5 animate-spin" />
@@ -1905,7 +1908,9 @@ export const EcoMissionsPage: React.FC<EcoMissionsPageProps> = ({ mode = 'missio
                           type="button"
                           disabled={mission.status === 'paused' || latestSub?.status === 'pending'}
                           onClick={() => setProofModalMission(mission)}
-                          className="eco-btn-neon min-h-[40px] px-4 py-1.5 rounded-xl disabled:opacity-50 text-xs shrink-0 cursor-pointer"
+                          className={`min-h-[40px] px-4 py-1.5 rounded-xl disabled:opacity-50 text-xs shrink-0 cursor-pointer ${
+                            latestSub?.status === 'rejected' ? 'eco-btn-crimson' : 'eco-btn-neon'
+                          }`}
                         >
                           {latestSub?.status === 'pending'
                             ? 'Kutilmoqda'

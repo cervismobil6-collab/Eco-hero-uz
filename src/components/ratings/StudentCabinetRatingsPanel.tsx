@@ -115,27 +115,37 @@ export const StudentCabinetRatingsPanel: React.FC<StudentCabinetRatingsPanelProp
   };
 
   return (
-    <Eco3DSurface variant="panel" className="rounded-3xl overflow-hidden text-[#26352A]">
-      {/* Header & Summary Strip */}
-      <div className="p-5 sm:p-6 border-b border-[#8B6545]/18 space-y-5">
-        <EcoSectionHeader
-          eyebrow={current?.periodLabel || 'Joriy oy'}
-          title="Jonli Oylik Reytinglarim (Maktab & Tuman)"
-          subtitle="Top-10 yetakchilar va ularning ortidan sizning aniq o'rningiz"
-          icon={<Trophy className="w-5 h-5 text-[#D6A83E]" />}
-          action={
-            onOpenFullRatings && (
-              <button
-                type="button"
-                onClick={onOpenFullRatings}
-                className="min-h-[42px] inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl eco-btn-cream hover:border-[#3F7950]/50 text-xs font-semibold text-[#3F7950] whitespace-nowrap shrink-0 cursor-pointer"
-              >
-                <span>Barcha reytinglar</span>
-                <ArrowRight className="w-3.5 h-3.5" />
-              </button>
-            )
-          }
-        />
+    <Eco3DSurface variant="card" className="rounded-3xl overflow-hidden text-[#1C1917]">
+      {/* Header & Summary Strip — Charcoal Header */}
+      <div className="p-5 sm:p-6 bg-[#1E1916] text-white border-b border-[#8B5A3C]/35 space-y-5">
+        <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+          <div className="flex items-start gap-2.5">
+            <div className="w-10 h-10 rounded-xl bg-[#B84233] text-[#FFD166] flex items-center justify-center shrink-0">
+              <Trophy className="w-5 h-5" />
+            </div>
+            <div>
+              <div className="text-[10px] font-black uppercase tracking-wider text-[#6EE7B7]">
+                {current?.periodLabel || 'Joriy oy'}
+              </div>
+              <h3 className="font-display text-base sm:text-lg font-black text-white">
+                Jonli Oylik Reytinglarim (Maktab & Tuman)
+              </h3>
+              <p className="text-xs text-[#D5C8BA]">
+                Top-10 yetakchilar va ularning ortidan sizning aniq o'rningiz
+              </p>
+            </div>
+          </div>
+          {onOpenFullRatings && (
+            <button
+              type="button"
+              onClick={onOpenFullRatings}
+              className="min-h-[42px] inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl eco-btn-brown text-xs font-semibold whitespace-nowrap shrink-0 cursor-pointer"
+            >
+              <span>Barcha reytinglar</span>
+              <ArrowRight className="w-3.5 h-3.5" />
+            </button>
+          )}
+        </div>
 
         {/* Dual Rank Summary Row */}
         <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
@@ -144,24 +154,24 @@ export const StudentCabinetRatingsPanel: React.FC<StudentCabinetRatingsPanelProp
             onClick={() => setActiveScope('school')}
             className={`text-left p-4 rounded-2xl border transition-all cursor-pointer min-h-[76px] eco-pressable ${
               activeScope === 'school'
-                ? 'border-[#3F7950]/60 bg-[#EAF3EC] shadow-[0_8px_22px_-10px_rgba(63,121,80,0.22)]'
-                : 'eco-well hover:border-[#3F7950]/35'
+                ? 'bg-[#2D6A42] border-[#6EE7B7]/45 text-white shadow-lg'
+                : 'bg-white/8 border-white/15 text-white hover:bg-white/12'
             }`}
           >
-            <div className="flex items-center justify-between gap-2 text-xs text-[#73776C]">
+            <div className="flex items-center justify-between gap-2 text-xs text-[#D8F3E1]">
               <span className="inline-flex items-center gap-1.5 font-semibold">
-                <SchoolIcon className="w-3.5 h-3.5 text-[#3F7950]" />
+                <SchoolIcon className="w-3.5 h-3.5 text-[#6EE7B7]" />
                 Maktabdagi o‘rningiz
               </span>
-              <span className={school?.isLiveActive ? 'text-[#3F7950] font-semibold' : 'text-[#8B6545] font-semibold'}>
+              <span className={school?.isLiveActive ? 'text-[#6EE7B7] font-semibold' : 'text-[#FFD166] font-semibold'}>
                 {school?.isLiveActive ? 'Jonli faol' : 'Kutilmoqda'}
               </span>
             </div>
             <div className="mt-1.5 flex items-baseline justify-between gap-2">
-              <span className="text-2xl font-black font-mono tabular-nums text-[#26352A]">
+              <span className="text-2xl font-black font-mono tabular-nums text-white">
                 {renderProgressText(school)}
               </span>
-              <span className="text-[11px] text-[#73776C] truncate">
+              <span className="text-[11px] text-[#D8F3E1] truncate">
                 {school?.schoolName || user.schoolName || 'Maktab'}
               </span>
             </div>
@@ -172,24 +182,24 @@ export const StudentCabinetRatingsPanel: React.FC<StudentCabinetRatingsPanelProp
             onClick={() => setActiveScope('district')}
             className={`text-left p-4 rounded-2xl border transition-all cursor-pointer min-h-[76px] eco-pressable ${
               activeScope === 'district'
-                ? 'border-[#D6A83E]/65 bg-[#FAF3E3] shadow-[0_8px_22px_-10px_rgba(214,168,62,0.25)]'
-                : 'eco-well hover:border-[#8B6545]/35'
+                ? 'bg-[#6D442B] border-[#FFD166]/45 text-white shadow-lg'
+                : 'bg-white/8 border-white/15 text-white hover:bg-white/12'
             }`}
           >
-            <div className="flex items-center justify-between gap-2 text-xs text-[#73776C]">
+            <div className="flex items-center justify-between gap-2 text-xs text-[#EFE5DA]">
               <span className="inline-flex items-center gap-1.5 font-semibold">
-                <MapPin className="w-3.5 h-3.5 text-[#D6A83E]" />
+                <MapPin className="w-3.5 h-3.5 text-[#FFD166]" />
                 Tumandagi o‘rningiz (1 oylik)
               </span>
-              <span className={district?.isLiveActive ? 'text-[#3F7950] font-semibold' : 'text-[#8B6545] font-semibold'}>
+              <span className={district?.isLiveActive ? 'text-[#6EE7B7] font-semibold' : 'text-[#FFD166] font-semibold'}>
                 {district?.isLiveActive ? 'Jonli faol' : 'Kutilmoqda'}
               </span>
             </div>
             <div className="mt-1.5 flex items-baseline justify-between gap-2">
-              <span className="text-2xl font-black font-mono tabular-nums text-[#26352A]">
+              <span className="text-2xl font-black font-mono tabular-nums text-white">
                 {renderProgressText(district)}
               </span>
-              <span className="text-[11px] text-[#73776C] truncate">
+              <span className="text-[11px] text-[#EFE5DA] truncate">
                 {district?.district || user.district || 'Tuman'}
               </span>
             </div>
@@ -197,14 +207,14 @@ export const StudentCabinetRatingsPanel: React.FC<StudentCabinetRatingsPanelProp
         </div>
 
         {/* Segmented Control */}
-        <div className="flex items-center gap-1.5 p-1 eco-well rounded-xl w-full sm:w-fit">
+        <div className="flex items-center gap-1.5 p-1 bg-[#14110F]/75 border border-[#8B5A3C]/35 rounded-xl w-full sm:w-fit">
           <button
             type="button"
             onClick={() => setActiveScope('school')}
             className={`flex-1 sm:flex-initial min-h-[42px] px-4 py-2 rounded-lg text-xs font-semibold whitespace-nowrap shrink-0 transition-colors cursor-pointer ${
               activeScope === 'school'
                 ? 'eco-btn-neon'
-                : 'text-[#73776C] hover:text-[#26352A]'
+                : 'text-[#D5C8BA] hover:text-white'
             }`}
           >
             Maktab Reytingi (Top 10 · 1-o‘ringa sovg‘a)
@@ -214,8 +224,8 @@ export const StudentCabinetRatingsPanel: React.FC<StudentCabinetRatingsPanelProp
             onClick={() => setActiveScope('district')}
             className={`flex-1 sm:flex-initial min-h-[44px] px-4 py-2 rounded-lg text-xs font-semibold whitespace-nowrap shrink-0 transition-colors cursor-pointer ${
               activeScope === 'district'
-                ? 'eco-btn-gold'
-                : 'text-[#73776C] hover:text-[#26352A]'
+                ? 'eco-btn-crimson'
+                : 'text-[#D5C8BA] hover:text-white'
             }`}
           >
             Tuman Reytingi (Top 10 · 3 ta sovg‘a)

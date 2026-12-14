@@ -462,7 +462,7 @@ export const EcoProfilePage: React.FC = () => {
   };
 
   return (
-    <div className="min-h-screen text-[#26352A] pb-24 pt-2.5 sm:pt-4">
+    <div className="min-h-screen text-[#1C1917] pb-24 pt-2.5 sm:pt-4">
       <input
         ref={fileInputRef}
         type="file"
@@ -473,12 +473,12 @@ export const EcoProfilePage: React.FC = () => {
 
       <div className="max-w-2xl mx-auto px-3 sm:px-4 space-y-3">
         {/* 1. 3D PROFILE HERO CARD */}
-        <Eco3DSurface variant="vivid" className="p-3 sm:p-4">
+        <Eco3DSurface variant="charcoal" className="p-3 sm:p-4 text-white">
           <div className="relative z-10 flex items-center gap-3 sm:gap-4">
-            {/* Avatar with subtle emerald ring */}
+            {/* Avatar with subtle emerald-crimson ring */}
             <div className="relative shrink-0">
-              <div className="w-[68px] h-[68px] sm:w-[76px] sm:h-[76px] rounded-full p-[2px] bg-gradient-to-tr from-[#3F7950] via-[#69A96B] to-[#54AFA0]">
-                <div className="w-full h-full rounded-full overflow-hidden bg-[#E8DCC5]">
+              <div className="w-[68px] h-[68px] sm:w-[76px] sm:h-[76px] rounded-full p-[2px] bg-gradient-to-tr from-[#2D6A42] via-[#6EE7B7] to-[#B84233]">
+                <div className="w-full h-full rounded-full overflow-hidden bg-[#2C2420]">
                   <img
                     src={displayAvatar}
                     alt={user.fullName || 'EcoHero foydalanuvchisi'}
@@ -494,12 +494,12 @@ export const EcoProfilePage: React.FC = () => {
                 onClick={() => fileInputRef.current?.click()}
                 disabled={uploadingAvatar}
                 aria-label="Profil rasmini o'zgartirish"
-                className="absolute -bottom-0.5 -right-0.5 w-8 h-8 rounded-full eco-glass-vivid text-[#3F7950] flex items-center justify-center shadow-md transition-transform active:scale-95 cursor-pointer disabled:opacity-60"
+                className="absolute -bottom-0.5 -right-0.5 w-8 h-8 rounded-full bg-[#B84233] border border-white/25 text-white flex items-center justify-center shadow-md transition-transform active:scale-95 cursor-pointer disabled:opacity-60"
               >
                 {uploadingAvatar ? (
-                  <Loader2 className="w-3.5 h-3.5 animate-spin text-[#3F7950]" />
+                  <Loader2 className="w-3.5 h-3.5 animate-spin text-white" />
                 ) : (
-                  <Camera className="w-3.5 h-3.5 text-[#3F7950]" />
+                  <Camera className="w-3.5 h-3.5 text-white" />
                 )}
               </button>
             </div>
@@ -508,13 +508,13 @@ export const EcoProfilePage: React.FC = () => {
             <div className="flex-1 min-w-0 space-y-1.5">
               <div className="min-w-0">
                 <div className="flex items-center gap-1.5 min-w-0">
-                  <h1 className="text-base sm:text-lg font-bold tracking-tight text-[#26352A] truncate">
+                  <h1 className="text-base sm:text-lg font-bold tracking-tight text-white truncate">
                     {user.fullName || 'EcoHero Foydalanuvchisi'}
                   </h1>
                   {(user.isVerified || user.isOnboarded) && (
                     <BadgeCheck
                       aria-label="Tasdiqlangan hisob"
-                      className="w-4 h-4 text-[#3F7950] shrink-0"
+                      className="w-4 h-4 text-[#6EE7B7] shrink-0"
                     />
                   )}
                 </div>
@@ -525,18 +525,19 @@ export const EcoProfilePage: React.FC = () => {
                       ? user.schoolName
                       : user.region,
                   ]}
+                  className="text-[#D6CEC5]"
                 />
               </div>
 
-              {/* Level & XP Ratio inside recessed telemetry well */}
-              <div className="eco-well p-2 sm:p-2.5 rounded-xl space-y-1">
+              {/* Level & XP Ratio inside warm brown dock */}
+              <div className="bg-[#6D442B] border border-white/15 p-2 sm:p-2.5 rounded-xl space-y-1 text-white">
                 <div className="flex items-center justify-between gap-2">
-                  <span className="inline-flex items-center gap-1 text-xs font-bold text-[#26352A] shrink-0">
-                    <Crown className="w-3.5 h-3.5 text-[#D6A83E] fill-[#D6A83E]" />
+                  <span className="inline-flex items-center gap-1 text-xs font-bold text-white shrink-0">
+                    <Crown className="w-3.5 h-3.5 text-[#FCD34D] fill-[#FCD34D]" />
                     <span className="tabular-nums">Lv. <AnimatedMetricNumber value={computedLevel} /></span>
                   </span>
 
-                  <span className="text-[11px] font-mono tabular-nums font-medium text-[#73776C] truncate">
+                  <span className="text-[11px] font-mono tabular-nums font-medium text-white/85 truncate">
                     <AnimatedMetricNumber value={xpIntoLevel} /> / {xpRequiredForNextLevel.toLocaleString()} XP
                   </span>
                 </div>
@@ -547,11 +548,11 @@ export const EcoProfilePage: React.FC = () => {
                   aria-valuenow={xpIntoLevel}
                   aria-valuemin={0}
                   aria-valuemax={xpRequiredForNextLevel}
-                  className="w-full h-1.5 rounded-full eco-well overflow-hidden"
+                  className="w-full h-1.5 rounded-full bg-white/15 overflow-hidden"
                 >
                   <div
                     style={{ width: `${xpProgressPct}%` }}
-                    className="relative overflow-hidden eco-progress-sheen h-full rounded-full bg-gradient-to-r from-[#3F7950] to-[#69A96B] transition-all duration-500"
+                    className="relative overflow-hidden eco-progress-sheen h-full rounded-full bg-gradient-to-r from-[#2D6A42] to-[#6EE7B7] transition-all duration-500"
                   />
                 </div>
               </div>
@@ -560,71 +561,71 @@ export const EcoProfilePage: React.FC = () => {
         </Eco3DSurface>
 
         {/* 2. PROFILE SETTINGS MENU LIST */}
-        <Eco3DSurface variant="panel" className="divide-y divide-[#3F7950]/12 overflow-hidden">
+        <Eco3DSurface variant="card" className="divide-y divide-[#6D442B]/15 overflow-hidden border-t-4 border-t-[#6D442B]">
           {/* Row 1: Shaxsiy ma'lumotlar */}
           <button
             type="button"
             onClick={() => openModalSheet('personal')}
-            className="w-full px-3.5 py-2.5 sm:px-4 min-h-[48px] flex items-center justify-between gap-3 text-left hover:bg-[#EAF3EC]/65 active:bg-[#EAF3EC] transition-colors cursor-pointer"
+            className="w-full px-3.5 py-2.5 sm:px-4 min-h-[48px] flex items-center justify-between gap-3 text-left hover:bg-[#FAF5EE] active:bg-[#EDE3D5] transition-colors cursor-pointer"
           >
             <div className="flex items-center gap-3.5 min-w-0">
-              <div className="w-10 h-10 rounded-xl bg-[#EAF3EC] border border-[#3F7950]/20 flex items-center justify-center shrink-0 text-[#3F7950]">
+              <div className="w-10 h-10 rounded-xl bg-[#2D6A42] flex items-center justify-center shrink-0 text-white shadow-xs">
                 <User className="w-[18px] h-[18px]" />
               </div>
               <div className="min-w-0">
-                <div className="text-sm font-semibold text-[#26352A] truncate">
+                <div className="text-sm font-semibold text-[#1C1917] truncate">
                   Shaxsiy ma&apos;lumotlar
                 </div>
-                <div className="text-xs text-[#73776C] truncate">
+                <div className="text-xs text-[#5C554E] truncate">
                   Profilingizni ko&lsquo;ring va tahrirlang
                 </div>
               </div>
             </div>
-            <ChevronRight className="w-4 h-4 text-[#73776C] shrink-0" />
+            <ChevronRight className="w-4 h-4 text-[#6D442B] shrink-0" />
           </button>
 
           {/* Row 2: Xavfsizlik va akkaunt */}
           <button
             type="button"
             onClick={() => openModalSheet('security')}
-            className="w-full px-3.5 py-2.5 sm:px-4 min-h-[48px] flex items-center justify-between gap-3 text-left hover:bg-[#EAF3EC]/65 active:bg-[#EAF3EC] transition-colors cursor-pointer"
+            className="w-full px-3.5 py-2.5 sm:px-4 min-h-[48px] flex items-center justify-between gap-3 text-left hover:bg-[#FAF5EE] active:bg-[#EDE3D5] transition-colors cursor-pointer"
           >
             <div className="flex items-center gap-3.5 min-w-0">
-              <div className="w-10 h-10 rounded-xl bg-[#EAF3EC] border border-[#3F7950]/20 flex items-center justify-center shrink-0 text-[#3F7950]">
+              <div className="w-10 h-10 rounded-xl bg-[#1E1916] flex items-center justify-center shrink-0 text-white shadow-xs">
                 <ShieldCheck className="w-[18px] h-[18px]" />
               </div>
               <div className="min-w-0">
-                <div className="text-sm font-semibold text-[#26352A] truncate">
+                <div className="text-sm font-semibold text-[#1C1917] truncate">
                   Xavfsizlik va akkaunt
                 </div>
-                <div className="text-xs text-[#73776C] truncate">
+                <div className="text-xs text-[#5C554E] truncate">
                   Parolni o&lsquo;zgartirish va xavfsizlik
                 </div>
               </div>
             </div>
-            <ChevronRight className="w-4 h-4 text-[#73776C] shrink-0" />
+            <ChevronRight className="w-4 h-4 text-[#6D442B] shrink-0" />
           </button>
 
           {/* Row 3: Maktab va ta'lim ma'lumotlari */}
           <button
             type="button"
             onClick={() => openModalSheet('school')}
-            className="w-full px-3.5 py-2.5 sm:px-4 min-h-[48px] flex items-center justify-between gap-3 text-left hover:bg-[#EAF3EC]/65 active:bg-[#EAF3EC] transition-colors cursor-pointer"
+            className="w-full px-3.5 py-2.5 sm:px-4 min-h-[48px] flex items-center justify-between gap-3 text-left hover:bg-[#FAF5EE] active:bg-[#EDE3D5] transition-colors cursor-pointer"
           >
             <div className="flex items-center gap-3.5 min-w-0">
-              <div className="w-10 h-10 rounded-xl bg-[#EAF3EC] border border-[#3F7950]/20 flex items-center justify-center shrink-0 text-[#3F7950]">
+              <div className="w-10 h-10 rounded-xl bg-[#6D442B] flex items-center justify-center shrink-0 text-white shadow-xs">
                 <Building2 className="w-[18px] h-[18px]" />
               </div>
               <div className="min-w-0">
-                <div className="text-sm font-semibold text-[#26352A] truncate">
+                <div className="text-sm font-semibold text-[#1C1917] truncate">
                   Maktab va ta&apos;lim ma&apos;lumotlari
                 </div>
-                <div className="text-xs text-[#73776C] truncate">
+                <div className="text-xs text-[#5C554E] truncate">
                   Maktab ma&apos;lumotlaringiz
                 </div>
               </div>
             </div>
-            <ChevronRight className="w-4 h-4 text-[#73776C] shrink-0" />
+            <ChevronRight className="w-4 h-4 text-[#6D442B] shrink-0" />
           </button>
 
           {/* Row 4: Bildirishnoma sozlamalari (live switch) */}
@@ -638,17 +639,17 @@ export const EcoProfilePage: React.FC = () => {
                 handleToggleNotifications();
               }
             }}
-            className="w-full px-4 py-3.5 sm:px-5 min-h-[56px] flex items-center justify-between gap-3 text-left hover:bg-[#EAF3EC]/65 transition-colors cursor-pointer"
+            className="w-full px-3.5 py-3 sm:px-4 min-h-[52px] flex items-center justify-between gap-3 text-left hover:bg-[#FAF5EE] transition-colors cursor-pointer"
           >
             <div className="flex items-center gap-3.5 min-w-0">
-              <div className="w-10 h-10 rounded-xl bg-[#EAF3EC] border border-[#3F7950]/20 flex items-center justify-center shrink-0 text-[#3F7950]">
+              <div className="w-10 h-10 rounded-xl bg-[#B84233] flex items-center justify-center shrink-0 text-white shadow-xs">
                 <Bell className="w-[18px] h-[18px]" />
               </div>
               <div className="min-w-0">
-                <div className="text-sm font-semibold text-[#26352A] truncate">
+                <div className="text-sm font-semibold text-[#1C1917] truncate">
                   Bildirishnoma sozlamalari
                 </div>
-                <div className="text-xs text-[#73776C] truncate">
+                <div className="text-xs text-[#5C554E] truncate">
                   Xabarnomalarni boshqarish
                 </div>
               </div>
@@ -664,7 +665,7 @@ export const EcoProfilePage: React.FC = () => {
               }}
               className={`relative w-12 h-7 rounded-full transition-colors shrink-0 cursor-pointer ${
                 notificationsEnabled
-                  ? 'bg-[#3F7950]'
+                  ? 'bg-[#2D6A42]'
                   : 'eco-well'
               }`}
             >
@@ -680,43 +681,43 @@ export const EcoProfilePage: React.FC = () => {
           <button
             type="button"
             onClick={() => openModalSheet('appearance')}
-            className="w-full px-3.5 py-2.5 sm:px-4 min-h-[48px] flex items-center justify-between gap-3 text-left hover:bg-[#EAF3EC]/65 active:bg-[#EAF3EC] transition-colors cursor-pointer"
+            className="w-full px-3.5 py-2.5 sm:px-4 min-h-[48px] flex items-center justify-between gap-3 text-left hover:bg-[#FAF5EE] active:bg-[#EDE3D5] transition-colors cursor-pointer"
           >
             <div className="flex items-center gap-3.5 min-w-0">
-              <div className="w-10 h-10 rounded-xl bg-[#EAF3EC] border border-[#3F7950]/20 flex items-center justify-center shrink-0 text-[#3F7950]">
+              <div className="w-10 h-10 rounded-xl bg-[#2D6A42] flex items-center justify-center shrink-0 text-white shadow-xs">
                 <Palette className="w-[18px] h-[18px]" />
               </div>
               <div className="min-w-0">
-                <div className="text-sm font-semibold text-[#26352A] truncate">
+                <div className="text-sm font-semibold text-[#1C1917] truncate">
                   Ilova ko&lsquo;rinishi
                 </div>
-                <div className="text-xs text-[#73776C] truncate">
+                <div className="text-xs text-[#5C554E] truncate">
                   Mavzu va interfeys sozlamalari
                 </div>
               </div>
             </div>
-            <ChevronRight className="w-4 h-4 text-[#73776C] shrink-0" />
+            <ChevronRight className="w-4 h-4 text-[#6D442B] shrink-0" />
           </button>
 
           {/* Row 6: Tilni tanlash */}
           <button
             type="button"
             onClick={() => openModalSheet('language')}
-            className="w-full px-3.5 py-2.5 sm:px-4 min-h-[48px] flex items-center justify-between gap-3 text-left hover:bg-[#EAF3EC]/65 active:bg-[#EAF3EC] transition-colors cursor-pointer"
+            className="w-full px-3.5 py-2.5 sm:px-4 min-h-[48px] flex items-center justify-between gap-3 text-left hover:bg-[#FAF5EE] active:bg-[#EDE3D5] transition-colors cursor-pointer"
           >
             <div className="flex items-center gap-3.5 min-w-0">
-              <div className="w-10 h-10 rounded-xl bg-[#EAF3EC] border border-[#3F7950]/20 flex items-center justify-center shrink-0 text-[#3F7950]">
+              <div className="w-10 h-10 rounded-xl bg-[#6D442B] flex items-center justify-center shrink-0 text-white shadow-xs">
                 <Globe className="w-[18px] h-[18px]" />
               </div>
-              <div className="text-sm font-semibold text-[#26352A] truncate">
+              <div className="text-sm font-semibold text-[#1C1917] truncate">
                 Tilni tanlash
               </div>
             </div>
             <div className="flex items-center gap-2 shrink-0">
-              <span className="text-xs sm:text-sm text-[#73776C] font-medium">
+              <span className="text-xs sm:text-sm text-[#5C554E] font-semibold">
                 {activeLanguageLabel}
               </span>
-              <ChevronRight className="w-4 h-4 text-[#73776C]" />
+              <ChevronRight className="w-4 h-4 text-[#6D442B]" />
             </div>
           </button>
 
@@ -724,49 +725,49 @@ export const EcoProfilePage: React.FC = () => {
           <button
             type="button"
             onClick={() => openModalSheet('support')}
-            className="w-full px-3.5 py-2.5 sm:px-4 min-h-[48px] flex items-center justify-between gap-3 text-left hover:bg-[#EAF3EC]/65 active:bg-[#EAF3EC] transition-colors cursor-pointer"
+            className="w-full px-3.5 py-2.5 sm:px-4 min-h-[48px] flex items-center justify-between gap-3 text-left hover:bg-[#FAF5EE] active:bg-[#EDE3D5] transition-colors cursor-pointer"
           >
             <div className="flex items-center gap-3.5 min-w-0">
-              <div className="w-10 h-10 rounded-xl bg-[#EAF3EC] border border-[#3F7950]/20 flex items-center justify-center shrink-0 text-[#3F7950]">
+              <div className="w-10 h-10 rounded-xl bg-[#1E1916] flex items-center justify-center shrink-0 text-white shadow-xs">
                 <Headphones className="w-[18px] h-[18px]" />
               </div>
               <div className="min-w-0">
-                <div className="text-sm font-semibold text-[#26352A] truncate">
+                <div className="text-sm font-semibold text-[#1C1917] truncate">
                   Yordam va qo&lsquo;llab-quvvatlash
                 </div>
-                <div className="text-xs text-[#73776C] truncate">
+                <div className="text-xs text-[#5C554E] truncate">
                   Biz bilan bog&lsquo;laning
                 </div>
               </div>
             </div>
-            <ChevronRight className="w-4 h-4 text-[#73776C] shrink-0" />
+            <ChevronRight className="w-4 h-4 text-[#6D442B] shrink-0" />
           </button>
 
           {/* Row 8: Tizimdan chiqish */}
           <button
             type="button"
             onClick={() => openModalSheet('logout')}
-            className="w-full px-4 py-3.5 sm:px-5 min-h-[56px] flex items-center justify-between gap-3 text-left hover:bg-rose-50 active:bg-rose-100/60 transition-colors cursor-pointer"
+            className="w-full px-3.5 py-3 sm:px-4 min-h-[52px] flex items-center justify-between gap-3 text-left hover:bg-[#B84233]/8 active:bg-[#B84233]/15 transition-colors cursor-pointer"
           >
             <div className="flex items-center gap-3.5 min-w-0">
-              <div className="w-10 h-10 rounded-xl bg-rose-50 border border-rose-200 flex items-center justify-center shrink-0 text-rose-600">
+              <div className="w-10 h-10 rounded-xl bg-[#B84233] flex items-center justify-center shrink-0 text-white shadow-xs">
                 <LogOut className="w-[18px] h-[18px]" />
               </div>
               <div className="min-w-0">
-                <div className="text-sm font-semibold text-rose-700 truncate">
+                <div className="text-sm font-semibold text-[#B84233] truncate">
                   Tizimdan chiqish
                 </div>
-                <div className="text-xs text-[#73776C] truncate">
+                <div className="text-xs text-[#5C554E] truncate">
                   Hisobingizdan chiqish
                 </div>
               </div>
             </div>
-            <ChevronRight className="w-4 h-4 text-[#73776C] shrink-0" />
+            <ChevronRight className="w-4 h-4 text-[#B84233] shrink-0" />
           </button>
         </Eco3DSurface>
 
         {/* 3. BOTTOM BRAND FOOTER CARD */}
-        <Eco3DSurface variant="card" className="px-4 py-3 flex items-center justify-between gap-3">
+        <Eco3DSurface variant="charcoal" className="px-4 py-3 flex items-center justify-between gap-3 text-white">
           <div className="flex items-center gap-3 min-w-0">
             <img
               src={emblemImgSrc}
@@ -775,18 +776,18 @@ export const EcoProfilePage: React.FC = () => {
                 e.currentTarget.src = leafEmblemImg;
               }}
               referrerPolicy="no-referrer"
-              className="w-10 h-10 rounded-xl object-cover border border-[#3F7950]/25 shrink-0"
+              className="w-10 h-10 rounded-xl object-cover border border-[#8B5A3C]/50 shrink-0"
             />
             <div className="min-w-0">
-              <div className="text-sm font-bold text-[#26352A] truncate">
+              <div className="text-sm font-bold text-white truncate">
                 {siteSettings.brand?.appName || 'EcoHero'} {siteSettings.brand?.appSubtitle || ''}
               </div>
-              <div className="text-xs text-[#73776C] truncate">
+              <div className="text-xs text-[#D6CEC5] truncate">
                 {siteSettings.brand?.tagline?.[language] || t('brand.slogan')}
               </div>
             </div>
           </div>
-          <span className="eco-well px-2.5 py-1 rounded-lg text-xs font-mono tabular-nums text-[#3F7950] font-bold shrink-0">
+          <span className="bg-[#6D442B] border border-white/15 px-2.5 py-1 rounded-lg text-xs font-mono tabular-nums text-[#FCD34D] font-bold shrink-0">
             v2.0.0
           </span>
         </Eco3DSurface>

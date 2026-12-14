@@ -765,22 +765,22 @@ export const EcoAiPage: React.FC = () => {
   ];
 
   return (
-    <div className="h-[calc(100dvh-5.75rem)] xl:h-[calc(100dvh-4rem)] w-full flex overflow-hidden bg-transparent text-[#26352A] relative">
+    <div className="h-[calc(100dvh-5.75rem)] xl:h-[calc(100dvh-4rem)] w-full flex overflow-hidden bg-transparent text-[#1C1917] relative">
       {/* Mobile Sidebar Backdrop */}
       {sidebarOpen && (
         <div
           onClick={() => setSidebarOpen(false)}
-          className="fixed inset-0 bg-[#26352A]/45 backdrop-blur-xs z-[55] lg:hidden"
+          className="fixed inset-0 bg-[#1C1917]/55 backdrop-blur-xs z-[55] lg:hidden"
         />
       )}
 
-      {/* Left Sidebar (Desktop static, Mobile drawer) */}
+      {/* Left Sidebar (Desktop static, Mobile drawer) — Charcoal Chrome */}
       <aside
-        className={`fixed lg:static inset-y-0 left-0 z-[60] lg:z-30 w-72 shrink-0 bg-[#F5F1E7]/94 backdrop-blur-2xl backdrop-saturate-150 border-r border-[#8B6545]/22 flex flex-col transition-transform duration-200 ease-out shadow-2xl shadow-[#8B6545]/18 ${
+        className={`fixed lg:static inset-y-0 left-0 z-[60] lg:z-30 w-72 shrink-0 bg-[#1E1916]/96 backdrop-blur-2xl backdrop-saturate-150 border-r border-[#8B5A3C]/35 flex flex-col transition-transform duration-200 ease-out shadow-2xl text-white ${
           sidebarOpen ? 'translate-x-0' : '-translate-x-full lg:translate-x-0'
         }`}
       >
-        <div className="p-3 border-b border-[#8B6545]/18 flex items-center justify-between gap-2">
+        <div className="p-3 border-b border-[#8B5A3C]/28 flex items-center justify-between gap-2">
           <button
             type="button"
             onClick={handleNewChat}
@@ -792,7 +792,7 @@ export const EcoAiPage: React.FC = () => {
           <button
             type="button"
             onClick={() => setSidebarOpen(false)}
-            className="lg:hidden min-h-[44px] min-w-[44px] flex items-center justify-center rounded-xl text-[#73776C] hover:bg-[#3F7950]/10 hover:text-[#26352A] cursor-pointer"
+            className="lg:hidden min-h-[44px] min-w-[44px] flex items-center justify-center rounded-xl text-[#D5C8BA] hover:bg-white/10 hover:text-white cursor-pointer"
             aria-label="Yon panelni yopish"
           >
             <X className="w-5 h-5" />
@@ -800,36 +800,46 @@ export const EcoAiPage: React.FC = () => {
         </div>
 
         {/* Workspace Modes inside Sidebar */}
-        <div className="p-3 border-b border-[#8B6545]/18 space-y-1">
-          <div className="px-2 pb-1 text-[10px] font-black uppercase tracking-wider text-[#73776C]">
+        <div className="p-3 border-b border-[#8B5A3C]/28 space-y-1">
+          <div className="px-2 pb-1 text-[10px] font-black uppercase tracking-wider text-[#C7B7A6]">
             Bo‘limlar
           </div>
-          {modeTabs.map((t) => (
-            <button
-              key={t.id}
-              type="button"
-              onClick={() => {
-                setMode(t.id);
-                setSidebarOpen(false);
-              }}
-              className={`w-full min-h-[42px] px-3 rounded-xl text-left text-xs font-bold flex items-center gap-2.5 transition-all cursor-pointer whitespace-nowrap ${
-                mode === t.id
-                  ? 'bg-[#EAF3EC] border border-[#3F7950]/40 text-[#3F7950] font-black shadow-xs'
-                  : 'text-[#26352A]/80 hover:bg-[#E8DCC5]/55'
-              }`}
-            >
-              {t.id === 'chat' && <MessageSquare className="w-4 h-4 shrink-0" />}
-              {t.id === 'scanner' && <Camera className="w-4 h-4 shrink-0" />}
-              {t.id === 'trees' && <TreePine className="w-4 h-4 shrink-0" />}
-              {t.id === 'quizzes' && <Award className="w-4 h-4 shrink-0" />}
-              <span>{t.label}</span>
-            </button>
-          ))}
+          {modeTabs.map((t) => {
+            const activeClass =
+              t.id === 'chat'
+                ? 'bg-[#2D6A42] border border-[#6EE7B7]/40 text-white font-black shadow-xs'
+                : t.id === 'scanner'
+                ? 'bg-[#B84233] border border-[#E06A59]/45 text-white font-black shadow-xs'
+                : t.id === 'trees'
+                ? 'bg-[#6D442B] border border-[#C69C72]/45 text-white font-black shadow-xs'
+                : 'bg-[#2C2420] border border-[#FFD166]/45 text-[#FFD166] font-black shadow-xs';
+            return (
+              <button
+                key={t.id}
+                type="button"
+                onClick={() => {
+                  setMode(t.id);
+                  setSidebarOpen(false);
+                }}
+                className={`w-full min-h-[42px] px-3 rounded-xl text-left text-xs font-bold flex items-center gap-2.5 transition-all cursor-pointer whitespace-nowrap ${
+                  mode === t.id
+                    ? activeClass
+                    : 'text-[#E6DDD3] hover:bg-white/8 hover:text-white'
+                }`}
+              >
+                {t.id === 'chat' && <MessageSquare className="w-4 h-4 shrink-0" />}
+                {t.id === 'scanner' && <Camera className="w-4 h-4 shrink-0" />}
+                {t.id === 'trees' && <TreePine className="w-4 h-4 shrink-0" />}
+                {t.id === 'quizzes' && <Award className="w-4 h-4 shrink-0" />}
+                <span>{t.label}</span>
+              </button>
+            );
+          })}
         </div>
 
         {/* Chat History List */}
         <div className="flex-1 overflow-y-auto p-3 space-y-1">
-          <div className="px-2 pb-1 text-[10px] font-black uppercase tracking-wider text-[#73776C]">
+          <div className="px-2 pb-1 text-[10px] font-black uppercase tracking-wider text-[#C7B7A6]">
             Suhbatlar tarixi
           </div>
           {sessions.map((sess) => {
@@ -844,15 +854,15 @@ export const EcoAiPage: React.FC = () => {
                 }}
                 className={`group flex items-center justify-between gap-2 px-3 min-h-[42px] rounded-xl text-xs cursor-pointer transition-colors ${
                   isSelected
-                    ? 'eco-glass-vivid text-[#26352A] font-bold shadow-xs'
-                    : 'text-[#73776C] hover:bg-[#E8DCC5]/55 hover:text-[#26352A]'
+                    ? 'bg-[#6D442B] border border-[#C69C72]/40 text-white font-bold shadow-xs'
+                    : 'text-[#D5C8BA] hover:bg-white/8 hover:text-white'
                 }`}
               >
                 <span className="truncate flex-1">{sess.title}</span>
                 <button
                   type="button"
                   onClick={(e) => handleDeleteSession(sess.id, e)}
-                  className="opacity-70 lg:opacity-0 lg:group-hover:opacity-100 p-1.5 rounded-lg hover:bg-rose-100 hover:text-rose-700 transition-opacity cursor-pointer"
+                  className="opacity-70 lg:opacity-0 lg:group-hover:opacity-100 p-1.5 rounded-lg hover:bg-[#B84233] hover:text-white transition-opacity cursor-pointer"
                   aria-label="Suhbatni o'chirish"
                 >
                   <Trash2 className="w-3.5 h-3.5" />
@@ -891,13 +901,13 @@ export const EcoAiPage: React.FC = () => {
           </div>
         )}
 
-        {/* Compact Top Hologram Workspace Header */}
-        <header className="h-14 shrink-0 px-3 sm:px-6 border-b border-[#8B6545]/20 flex items-center justify-between gap-3 bg-[#F5F1E7]/90 backdrop-blur-2xl backdrop-saturate-150">
+        {/* Compact Top Hologram Workspace Header — Charcoal */}
+        <header className="h-14 shrink-0 px-3 sm:px-6 border-b border-[#8B5A3C]/35 flex items-center justify-between gap-3 bg-[#1E1916]/94 backdrop-blur-2xl backdrop-saturate-150 text-white">
           <div className="flex items-center gap-2 min-w-0">
             <button
               type="button"
               onClick={() => setGlobalTab('home')}
-              className="xl:hidden min-h-[40px] min-w-[40px] flex items-center justify-center rounded-xl text-[#26352A] hover:bg-[#3F7950]/10 cursor-pointer"
+              className="xl:hidden min-h-[40px] min-w-[40px] flex items-center justify-center rounded-xl text-white hover:bg-white/10 cursor-pointer"
               aria-label="Bosh sahifaga qaytish"
             >
               <ArrowLeft className="w-5 h-5" />
@@ -905,13 +915,13 @@ export const EcoAiPage: React.FC = () => {
             <button
               type="button"
               onClick={() => setSidebarOpen(true)}
-              className="lg:hidden min-h-[40px] min-w-[40px] flex items-center justify-center rounded-xl text-[#26352A] hover:bg-[#3F7950]/10 cursor-pointer"
+              className="lg:hidden min-h-[40px] min-w-[40px] flex items-center justify-center rounded-xl text-white hover:bg-white/10 cursor-pointer"
               aria-label="Suhbatlar tarixini ochish"
             >
               <Menu className="w-5 h-5" />
             </button>
             <div className="flex items-center gap-2.5 min-w-0">
-              <div className="relative w-8 h-8 rounded-full p-[1.5px] bg-gradient-to-tr from-[#3F7950] to-[#54AFA0] shadow-sm shrink-0">
+              <div className="relative w-8 h-8 rounded-full p-[1.5px] bg-gradient-to-tr from-[#2D6A42] via-[#B84233] to-[#FFD166] shadow-sm shrink-0">
                 <img
                   src={futuristicEcoAiCoreImg}
                   alt="EcoHero AI Hologram"
@@ -919,16 +929,16 @@ export const EcoAiPage: React.FC = () => {
                 />
               </div>
               <div className="min-w-0">
-                <span className="font-display font-black text-sm sm:text-base text-[#26352A] whitespace-nowrap block leading-tight">
+                <span className="font-display font-black text-sm sm:text-base text-white whitespace-nowrap block leading-tight">
                   EcoHero AI
                 </span>
-                <EcoMetaLine items={['Hologram Core', 'Multimodal']} className="hidden sm:flex text-[10px]" />
+                <EcoMetaLine items={['Hologram Core', 'Multimodal']} className="hidden sm:flex text-[10px] text-[#6EE7B7]" />
               </div>
             </div>
           </div>
 
           <div className="flex items-center gap-1.5 shrink-0">
-            <div className="hidden md:flex items-center gap-1 p-1 eco-well rounded-xl">
+            <div className="hidden md:flex items-center gap-1 p-1 bg-[#2C2420] border border-[#8B5A3C]/35 rounded-xl">
               {modeTabs.map((t) => (
                 <button
                   key={t.id}
@@ -936,8 +946,12 @@ export const EcoAiPage: React.FC = () => {
                   onClick={() => setMode(t.id)}
                   className={`px-3 py-1.5 rounded-lg text-xs font-bold transition-all whitespace-nowrap shrink-0 cursor-pointer ${
                     mode === t.id
-                      ? 'eco-btn-neon font-black'
-                      : 'text-[#73776C] hover:text-[#26352A]'
+                      ? t.id === 'scanner'
+                        ? 'eco-btn-crimson font-black'
+                        : t.id === 'trees'
+                        ? 'eco-btn-brown font-black'
+                        : 'eco-btn-neon font-black'
+                      : 'text-[#D5C8BA] hover:text-white'
                   }`}
                 >
                   {t.label}
@@ -949,9 +963,9 @@ export const EcoAiPage: React.FC = () => {
               <button
                 type="button"
                 onClick={handleNewChat}
-                className="min-h-[40px] px-3 rounded-xl eco-glass-subtle hover:border-[#3F7950]/55 text-xs font-bold text-[#26352A] flex items-center gap-1.5 whitespace-nowrap shrink-0 cursor-pointer"
+                className="min-h-[40px] px-3 rounded-xl eco-btn-brown text-xs font-bold flex items-center gap-1.5 whitespace-nowrap shrink-0 cursor-pointer"
               >
-                <Plus className="w-4 h-4 text-[#3F7950]" />
+                <Plus className="w-4 h-4 text-[#FFD166]" />
                 <span className="hidden sm:inline">Yangi</span>
               </button>
             )}
@@ -965,9 +979,9 @@ export const EcoAiPage: React.FC = () => {
               <div className="max-w-3xl mx-auto w-full">
                 {(!activeSession || activeSession.messages.length === 0) ? (
                   <div className="py-3 sm:py-5 flex flex-col items-center text-center space-y-3.5">
-                    <Eco3DSurface variant="vivid" className="relative overflow-hidden w-full rounded-2xl p-3.5 sm:p-4 text-[#26352A] flex flex-col sm:flex-row items-center gap-3.5 text-center sm:text-left">
+                    <Eco3DSurface variant="charcoal" className="relative overflow-hidden w-full rounded-2xl p-3.5 sm:p-4 text-white flex flex-col sm:flex-row items-center gap-3.5 text-center sm:text-left">
                       <div className="relative shrink-0">
-                        <div className="relative w-14 h-14 rounded-full p-[2px] bg-gradient-to-tr from-[#3F7950] via-[#69A96B] to-[#54AFA0]">
+                        <div className="relative w-14 h-14 rounded-full p-[2px] bg-gradient-to-tr from-[#2D6A42] via-[#B84233] to-[#FFD166]">
                           <img
                             src={futuristicEcoAiCoreImg}
                             alt="EcoHero AI"
@@ -976,23 +990,23 @@ export const EcoAiPage: React.FC = () => {
                         </div>
                       </div>
                       <div className="relative z-10 space-y-1">
-                        <div className="flex items-center justify-center sm:justify-start gap-1.5 text-[10px] font-black uppercase tracking-[0.14em] text-[#3F7950]">
+                        <div className="flex items-center justify-center sm:justify-start gap-1.5 text-[10px] font-black uppercase tracking-[0.14em] text-[#6EE7B7]">
                           <Sparkles className="w-3 h-3" />
                           <span>Ekologik AI Yordamchi</span>
                         </div>
-                        <h1 className="font-display text-lg sm:text-xl font-black tracking-tight text-[#26352A] text-balance">
+                        <h1 className="font-display text-lg sm:text-xl font-black tracking-tight text-white text-balance">
                           Salom, {firstName}! Qanday yordam bera olaman?
                         </h1>
-                        <p className="text-xs text-[#73776C] leading-snug">
+                        <p className="text-xs text-[#D5C8BA] leading-snug">
                           Savol bering, darslar yoki dasturlash bo‘yicha so‘rang, rasm, PDF yoxud Word hujjat yuklab aniq tahlil oling.
                         </p>
                       </div>
                     </Eco3DSurface>
 
                     {isAiServiceUnavailable && (
-                      <div className="w-full p-3 rounded-xl bg-[#FAF3E3] border border-[#D6A83E]/50 text-[#8B6545] text-xs flex items-center justify-between gap-2.5 text-left">
+                      <div className="w-full p-3 rounded-xl eco-surface-brown text-white text-xs flex items-center justify-between gap-2.5 text-left">
                         <div className="flex items-start gap-2">
-                          <AlertCircle className="w-4 h-4 shrink-0 mt-0.5 text-[#D6A83E]" />
+                          <AlertCircle className="w-4 h-4 shrink-0 mt-0.5 text-[#FFD166]" />
                           <span>
                             AI yordamchisi vaqtincha bloklangan (serverda Gemini API kaliti ulanmagan).
                             Kunlik <b>Quiz</b> bo‘limidan odatdagidek foydalanishingiz mumkin.
@@ -1001,7 +1015,7 @@ export const EcoAiPage: React.FC = () => {
                         <button
                           type="button"
                           onClick={() => setMode('quizzes')}
-                          className="shrink-0 px-3 py-1.5 rounded-lg eco-btn-gold text-xs font-bold cursor-pointer"
+                          className="shrink-0 px-3 py-1.5 rounded-lg eco-btn-crimson text-xs font-bold cursor-pointer"
                         >
                           Quizga o‘tish
                         </button>
@@ -1009,38 +1023,48 @@ export const EcoAiPage: React.FC = () => {
                     )}
 
                     <div className="grid grid-cols-1 sm:grid-cols-2 gap-2.5 w-full text-left">
-                      {starterPrompts.map((item) => (
-                        <Eco3DSurface
-                          key={item.title}
-                          variant="card"
-                          interactiveTilt
-                          role="button"
-                          tabIndex={isAiServiceUnavailable ? -1 : 0}
-                          aria-disabled={isAiServiceUnavailable}
-                          onClick={() => {
-                            if (!isAiServiceUnavailable) handleSendMessage(item.prompt);
-                          }}
-                          onKeyDown={(e) => {
-                            if (!isAiServiceUnavailable && (e.key === 'Enter' || e.key === ' ')) {
-                              e.preventDefault();
-                              handleSendMessage(item.prompt);
-                            }
-                          }}
-                          className={`relative overflow-hidden p-3 rounded-xl eco-pressable hover:border-[#3F7950]/45 cursor-pointer space-y-1 group ${
-                            isAiServiceUnavailable ? 'opacity-45 pointer-events-none' : ''
-                          }`}
-                        >
-                          <div className="flex items-center justify-between gap-2">
-                            <span className="text-xs font-black text-[#3F7950]">
-                              {item.title}
-                            </span>
-                            <ChevronRight className="w-3.5 h-3.5 text-[#3F7950]/70 group-hover:translate-x-0.5 transition-transform" />
-                          </div>
-                          <div className="text-xs text-[#73776C] line-clamp-2 leading-snug">
-                            {item.prompt}
-                          </div>
-                        </Eco3DSurface>
-                      ))}
+                      {starterPrompts.map((item, idx) => {
+                        const accentColors = [
+                          'border-t-4 border-t-[#2D6A42] text-[#2D6A42]',
+                          'border-t-4 border-t-[#B84233] text-[#B84233]',
+                          'border-t-4 border-t-[#6D442B] text-[#6D442B]',
+                          'border-t-4 border-t-[#1C1917] text-[#1C1917]',
+                        ];
+                        const tone = accentColors[idx % accentColors.length];
+                        const textTone = tone.split(' ').pop() || 'text-[#2D6A42]';
+                        return (
+                          <Eco3DSurface
+                            key={item.title}
+                            variant="card"
+                            interactiveTilt
+                            role="button"
+                            tabIndex={isAiServiceUnavailable ? -1 : 0}
+                            aria-disabled={isAiServiceUnavailable}
+                            onClick={() => {
+                              if (!isAiServiceUnavailable) handleSendMessage(item.prompt);
+                            }}
+                            onKeyDown={(e) => {
+                              if (!isAiServiceUnavailable && (e.key === 'Enter' || e.key === ' ')) {
+                                e.preventDefault();
+                                handleSendMessage(item.prompt);
+                              }
+                            }}
+                            className={`relative overflow-hidden p-3 rounded-xl eco-pressable cursor-pointer space-y-1 group ${tone.split(' ').slice(0, 2).join(' ')} ${
+                              isAiServiceUnavailable ? 'opacity-45 pointer-events-none' : ''
+                            }`}
+                          >
+                            <div className="flex items-center justify-between gap-2">
+                              <span className={`text-xs font-black ${textTone}`}>
+                                {item.title}
+                              </span>
+                              <ChevronRight className={`w-3.5 h-3.5 ${textTone} opacity-75 group-hover:translate-x-0.5 transition-transform`} />
+                            </div>
+                            <div className="text-xs text-[#5C554E] line-clamp-2 leading-snug">
+                              {item.prompt}
+                            </div>
+                          </Eco3DSurface>
+                        );
+                      })}
                     </div>
                   </div>
                 ) : (
@@ -1088,7 +1112,7 @@ export const EcoAiPage: React.FC = () => {
                                 </div>
                               )}
                               {msg.text && (
-                                <div className="px-4 py-3 rounded-2xl rounded-tr-sm bg-gradient-to-br from-[#3F7950] to-[#69A96B] text-[#F5F1E7] font-medium text-[15px] leading-relaxed whitespace-pre-wrap break-words shadow-md shadow-[#3F7950]/20">
+                                <div className="px-4 py-3 rounded-2xl rounded-tr-sm bg-gradient-to-br from-[#2D6A42] to-[#34714A] text-white font-medium text-[15px] leading-relaxed whitespace-pre-wrap break-words shadow-md shadow-[#2D6A42]/25">
                                   {msg.text}
                                 </div>
                               )}
@@ -1099,7 +1123,7 @@ export const EcoAiPage: React.FC = () => {
 
                       return (
                         <div key={msg.id} className="flex items-start gap-2.5 sm:gap-3.5">
-                          <div className="relative w-8 h-8 rounded-full p-[1.5px] bg-gradient-to-tr from-[#3F7950] to-[#54AFA0] shadow-sm shrink-0 mt-0.5">
+                          <div className="relative w-8 h-8 rounded-full p-[1.5px] bg-gradient-to-tr from-[#2D6A42] via-[#B84233] to-[#FFD166] shadow-sm shrink-0 mt-0.5">
                             <img
                               src={futuristicEcoAiCoreImg}
                               alt="AI"
@@ -1111,8 +1135,8 @@ export const EcoAiPage: React.FC = () => {
                               <div
                                 className={
                                   msg.isError
-                                    ? 'p-3.5 rounded-2xl bg-rose-50 border border-rose-400/45 text-rose-800 text-sm'
-                                    : 'p-4 rounded-2xl rounded-tl-sm eco-glass-vivid'
+                                    ? 'p-3.5 rounded-2xl bg-[#9E3329] text-white text-sm font-semibold'
+                                    : 'p-4 rounded-2xl rounded-tl-sm eco-glass-card border-[#6D442B]/25 text-[#1C1917]'
                                 }
                               >
                                 {msg.isError ? (
@@ -1121,17 +1145,17 @@ export const EcoAiPage: React.FC = () => {
                                   <>
                                     <AiMarkdownContent content={msg.text} />
                                     {isStreaming && isLastModel && (
-                                      <span className="inline-block w-2 h-4 ml-1 align-middle bg-[#3F7950] rounded-xs" />
+                                      <span className="inline-block w-2 h-4 ml-1 align-middle bg-[#2D6A42] rounded-xs" />
                                     )}
                                   </>
                                 )}
                               </div>
                             ) : (
-                              <div className="inline-flex items-center gap-2.5 px-4 py-2.5 rounded-2xl eco-glass-subtle text-xs text-[#26352A]">
+                              <div className="inline-flex items-center gap-2.5 px-4 py-2.5 rounded-2xl eco-surface-charcoal text-xs text-white">
                                 <span className="inline-flex items-center gap-1">
-                                  <span className="w-1.5 h-1.5 rounded-full bg-[#3F7950] animate-bounce [animation-delay:0ms]" />
-                                  <span className="w-1.5 h-1.5 rounded-full bg-[#3F7950] animate-bounce [animation-delay:150ms]" />
-                                  <span className="w-1.5 h-1.5 rounded-full bg-[#3F7950] animate-bounce [animation-delay:300ms]" />
+                                  <span className="w-1.5 h-1.5 rounded-full bg-[#6EE7B7] animate-bounce [animation-delay:0ms]" />
+                                  <span className="w-1.5 h-1.5 rounded-full bg-[#E06A59] animate-bounce [animation-delay:150ms]" />
+                                  <span className="w-1.5 h-1.5 rounded-full bg-[#FFD166] animate-bounce [animation-delay:300ms]" />
                                 </span>
                                 <span>Fikrlamoqda...</span>
                               </div>
@@ -1142,10 +1166,10 @@ export const EcoAiPage: React.FC = () => {
                                 <button
                                   type="button"
                                   onClick={() => handleCopyMessage(msg.id, msg.text)}
-                                  className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-lg text-xs text-[#73776C] hover:bg-[#3F7950]/10 hover:text-[#26352A] transition-colors cursor-pointer"
+                                  className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-lg bg-[#1E1916]/80 text-white text-xs hover:bg-[#2D6A42] transition-colors cursor-pointer"
                                 >
                                   {copiedMsgId === msg.id ? (
-                                    <Check className="w-3.5 h-3.5 text-[#3F7950]" />
+                                    <Check className="w-3.5 h-3.5 text-[#6EE7B7]" />
                                   ) : (
                                     <Copy className="w-3.5 h-3.5" />
                                   )}
@@ -1155,7 +1179,7 @@ export const EcoAiPage: React.FC = () => {
                                   <button
                                     type="button"
                                     onClick={handleRegenerateLast}
-                                    className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-lg text-xs text-[#73776C] hover:bg-[#3F7950]/10 hover:text-[#26352A] transition-colors cursor-pointer"
+                                    className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-lg bg-[#6D442B]/85 text-white text-xs hover:bg-[#B84233] transition-colors cursor-pointer"
                                   >
                                     <RotateCcw className="w-3.5 h-3.5" />
                                     <span>Qayta javob</span>
@@ -1173,8 +1197,8 @@ export const EcoAiPage: React.FC = () => {
               </div>
             </div>
 
-            {/* Bottom Composer Dock */}
-            <div className="shrink-0 border-t border-[#8B6545]/20 bg-[#F5F1E7]/92 backdrop-blur-2xl backdrop-saturate-150 px-3 sm:px-6 pt-2.5 sm:pt-3 pb-[calc(5.75rem+env(safe-area-inset-bottom))] xl:pb-3">
+            {/* Bottom Composer Dock — Charcoal frame with Crisp White Input */}
+            <div className="shrink-0 border-t border-[#8B5A3C]/35 bg-[#1E1916]/94 backdrop-blur-2xl backdrop-saturate-150 px-3 sm:px-6 pt-2.5 sm:pt-3 pb-[calc(5.75rem+env(safe-area-inset-bottom))] xl:pb-3">
               <div className="max-w-3xl mx-auto w-full space-y-2">
                 {attachmentError && (
                   <div className="px-3 py-2 rounded-xl bg-rose-50 border border-rose-400/45 text-rose-800 text-xs flex items-center justify-between gap-2">
@@ -1327,7 +1351,7 @@ export const EcoAiPage: React.FC = () => {
                   )}
                 </form>
 
-                <div className="text-[11px] text-center text-[#73776C]">
+                <div className="text-[11px] text-center text-[#C7B7A6]">
                   Rasm, PDF, Word (.docx), jadval (CSV) va dastur kodlarini qo‘llab-quvvatlaydi
                 </div>
               </div>
@@ -1339,12 +1363,13 @@ export const EcoAiPage: React.FC = () => {
         {mode === 'scanner' && (
           <div className="flex-1 overflow-y-auto p-2.5 sm:p-4 pb-24 xl:pb-4">
             <div className="max-w-5xl mx-auto grid grid-cols-1 lg:grid-cols-12 gap-3.5">
-              <Eco3DSurface variant="vivid" className="lg:col-span-6 rounded-2xl p-3.5 sm:p-4 space-y-3">
+              <Eco3DSurface variant="card" className="lg:col-span-6 rounded-2xl p-3.5 sm:p-4 space-y-3 border-t-4 border-t-[#B84233]">
                 <EcoSectionHeader
+                  variant="charcoal"
                   eyebrow="Vision AI Skaner"
                   title="Ekologik rasm tahlili"
                   subtitle="Hududdagi chiqindi, qurigan daraxt yoki suv holati rasmini yuklang."
-                  icon={<Camera className="w-4 h-4" />}
+                  icon={<Camera className="w-4 h-4 text-[#E06A59]" />}
                 />
 
                 <input

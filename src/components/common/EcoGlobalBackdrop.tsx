@@ -66,57 +66,57 @@ const SCENE_CONFIG: Record<
     desktopSrc: aerialForestCanopyBg,
     mobileSrc: realWoodlandPortrait,
     scrimGradient:
-      'linear-gradient(180deg, rgba(245, 241, 231, 0.24) 0%, rgba(232, 220, 197, 0.30) 46%, rgba(245, 241, 231, 0.48) 100%)',
-    topGlowColor: 'rgba(214, 168, 62, 0.22)',
+      'linear-gradient(180deg, rgba(28, 25, 23, 0.24) 0%, rgba(45, 34, 24, 0.12) 48%, rgba(28, 25, 23, 0.36) 100%)',
+    topGlowColor: 'rgba(184, 66, 51, 0.16)',
   },
   monitoring: {
     desktopSrc: satelliteEarthEcosystemBg,
     scrimGradient:
-      'linear-gradient(180deg, rgba(245, 241, 231, 0.28) 0%, rgba(232, 220, 197, 0.34) 48%, rgba(245, 241, 231, 0.52) 100%)',
-    topGlowColor: 'rgba(84, 175, 160, 0.24)',
+      'linear-gradient(180deg, rgba(28, 25, 23, 0.28) 0%, rgba(30, 44, 35, 0.16) 48%, rgba(28, 25, 23, 0.40) 100%)',
+    topGlowColor: 'rgba(45, 106, 66, 0.20)',
   },
   ai: {
     desktopSrc: greenCityParkPhoto,
     scrimGradient:
-      'linear-gradient(180deg, rgba(245, 241, 231, 0.26) 0%, rgba(232, 220, 197, 0.32) 48%, rgba(245, 241, 231, 0.50) 100%)',
-    topGlowColor: 'rgba(105, 169, 107, 0.22)',
+      'linear-gradient(180deg, rgba(28, 25, 23, 0.26) 0%, rgba(45, 34, 24, 0.14) 48%, rgba(28, 25, 23, 0.38) 100%)',
+    topGlowColor: 'rgba(45, 106, 66, 0.18)',
   },
   shop: {
     desktopSrc: sunlitBotanicalFernBg,
     scrimGradient:
-      'linear-gradient(180deg, rgba(245, 241, 231, 0.24) 0%, rgba(232, 220, 197, 0.30) 48%, rgba(245, 241, 231, 0.48) 100%)',
-    topGlowColor: 'rgba(214, 168, 62, 0.24)',
+      'linear-gradient(180deg, rgba(28, 25, 23, 0.24) 0%, rgba(62, 42, 28, 0.14) 48%, rgba(28, 25, 23, 0.36) 100%)',
+    topGlowColor: 'rgba(184, 66, 51, 0.18)',
   },
   valley: {
     desktopSrc: realValleyRiverPhoto,
     scrimGradient:
-      'linear-gradient(180deg, rgba(245, 241, 231, 0.24) 0%, rgba(232, 220, 197, 0.30) 48%, rgba(245, 241, 231, 0.48) 100%)',
-    topGlowColor: 'rgba(214, 168, 62, 0.20)',
+      'linear-gradient(180deg, rgba(28, 25, 23, 0.24) 0%, rgba(45, 34, 24, 0.14) 48%, rgba(28, 25, 23, 0.36) 100%)',
+    topGlowColor: 'rgba(109, 68, 43, 0.20)',
   },
   forest: {
     desktopSrc: realForestCanopyPhoto,
     scrimGradient:
-      'linear-gradient(180deg, rgba(245, 241, 231, 0.25) 0%, rgba(232, 220, 197, 0.32) 48%, rgba(245, 241, 231, 0.50) 100%)',
-    topGlowColor: 'rgba(105, 169, 107, 0.20)',
+      'linear-gradient(180deg, rgba(28, 25, 23, 0.24) 0%, rgba(30, 44, 35, 0.14) 48%, rgba(28, 25, 23, 0.38) 100%)',
+    topGlowColor: 'rgba(45, 106, 66, 0.18)',
   },
   report: {
     desktopSrc: riverSensorBgImg,
     scrimGradient:
-      'linear-gradient(180deg, rgba(245, 241, 231, 0.26) 0%, rgba(232, 220, 197, 0.34) 48%, rgba(245, 241, 231, 0.52) 100%)',
-    topGlowColor: 'rgba(84, 175, 160, 0.22)',
+      'linear-gradient(180deg, rgba(28, 25, 23, 0.28) 0%, rgba(62, 42, 28, 0.16) 48%, rgba(28, 25, 23, 0.40) 100%)',
+    topGlowColor: 'rgba(184, 66, 51, 0.18)',
   },
   cabinet: {
     desktopSrc: alpineMeadowForestBg,
     scrimGradient:
-      'linear-gradient(180deg, rgba(245, 241, 231, 0.26) 0%, rgba(232, 220, 197, 0.32) 48%, rgba(245, 241, 231, 0.50) 100%)',
-    topGlowColor: 'rgba(105, 169, 107, 0.20)',
+      'linear-gradient(180deg, rgba(28, 25, 23, 0.26) 0%, rgba(45, 34, 24, 0.14) 48%, rgba(28, 25, 23, 0.38) 100%)',
+    topGlowColor: 'rgba(109, 68, 43, 0.18)',
   },
 };
 
 /**
  * EcoHero Panoramic Nature Photography Backdrop
  * - Preserves all real forest, alpine valley, woodland fern, and Earth satellite photographs
- * - Warm cream & natural beige daylight scrims keep nature crisp behind frosted cream glass cards
+ * - Charcoal & warm earth depth scrims keep foliage vivid behind crisp multi-color surfaces
  */
 export const EcoGlobalBackdrop: React.FC<EcoGlobalBackdropProps> = ({
   activeTab = 'home',
@@ -129,15 +129,15 @@ export const EcoGlobalBackdrop: React.FC<EcoGlobalBackdropProps> = ({
   return (
     <div
       aria-hidden="true"
-      className="fixed inset-0 z-0 pointer-events-none select-none overflow-hidden bg-[#F5F1E7]"
+      className="fixed inset-0 z-0 pointer-events-none select-none overflow-hidden bg-[#1E1916]"
       style={{ transform: 'translateZ(0)' }}
     >
-      {/* Fallback warm cream-beige gradient (0ms initial paint before image decode) */}
+      {/* Fallback deep charcoal-earth gradient (0ms initial paint before image decode) */}
       <div
         className="absolute inset-0"
         style={{
           background:
-            'linear-gradient(155deg, #F5F1E7 0%, #E8DCC5 48%, #EFE7D6 82%, #E8DCC5 100%)',
+            'linear-gradient(155deg, #1E1916 0%, #2B231D 48%, #202C23 82%, #1C1917 100%)',
         }}
       />
 
@@ -149,14 +149,14 @@ export const EcoGlobalBackdrop: React.FC<EcoGlobalBackdropProps> = ({
             alt=""
             loading="eager"
             decoding="async"
-            className="sm:hidden absolute inset-0 w-full h-full object-cover object-center scale-[1.01] brightness-105 saturate-[1.08] contrast-[1.02] transition-opacity duration-500"
+            className="sm:hidden absolute inset-0 w-full h-full object-cover object-center scale-[1.01] saturate-[1.08] contrast-[1.04] transition-opacity duration-500"
           />
           <img
             src={scene.desktopSrc}
             alt=""
             loading="eager"
             decoding="async"
-            className="hidden sm:block absolute inset-0 w-full h-full object-cover object-center scale-[1.01] brightness-105 saturate-[1.08] contrast-[1.02] transition-opacity duration-500"
+            className="hidden sm:block absolute inset-0 w-full h-full object-cover object-center scale-[1.01] saturate-[1.08] contrast-[1.04] transition-opacity duration-500"
           />
         </>
       ) : (
@@ -165,37 +165,37 @@ export const EcoGlobalBackdrop: React.FC<EcoGlobalBackdropProps> = ({
           alt=""
           loading="eager"
           decoding="async"
-          className="absolute inset-0 w-full h-full object-cover object-center scale-[1.01] brightness-105 saturate-[1.08] contrast-[1.02] transition-opacity duration-500"
+          className="absolute inset-0 w-full h-full object-cover object-center scale-[1.01] saturate-[1.08] contrast-[1.04] transition-opacity duration-500"
         />
       )}
 
-      {/* Subtle Warm Readability Gradient — preserves nature details behind cream glass cards */}
+      {/* Atmospheric Charcoal Readability Gradient — keeps nature vivid behind crisp cards */}
       <div
         className="absolute inset-0 transition-all duration-500"
         style={{ background: scene.scrimGradient }}
       />
 
-      {/* Warm Sunlit Horizon Glow */}
+      {/* Warm Terracotta/Forest Horizon Glow */}
       <div
-        className="eco-sunbeam absolute -top-28 left-1/2 -translate-x-1/2 w-[110vw] max-w-[1080px] h-[340px] rounded-full blur-3xl opacity-60"
+        className="eco-sunbeam absolute -top-28 left-1/2 -translate-x-1/2 w-[110vw] max-w-[1080px] h-[340px] rounded-full blur-3xl opacity-55"
         style={{
-          background: `radial-gradient(ellipse at center, ${scene.topGlowColor} 0%, rgba(105, 169, 107, 0.06) 48%, transparent 74%)`,
+          background: `radial-gradient(ellipse at center, ${scene.topGlowColor} 0%, rgba(45, 106, 66, 0.08) 48%, transparent 74%)`,
         }}
       />
 
       {/* Subtle National Ornament Overlay */}
       <NationalPatternBg
         pattern={pattern}
-        opacity={Math.min(0.02, Math.max(0.01, patternOpacity * 0.45))}
+        opacity={Math.min(0.025, Math.max(0.01, patternOpacity * 0.5))}
         className="absolute inset-0"
       />
 
-      {/* Gentle Outer Edge Vignette */}
+      {/* Gentle Outer Charcoal Edge Vignette */}
       <div
         className="absolute inset-0"
         style={{
           background:
-            'radial-gradient(circle at 50% 42%, transparent 48%, rgba(232, 220, 197, 0.34) 100%)',
+            'radial-gradient(circle at 50% 42%, transparent 48%, rgba(28, 25, 23, 0.36) 100%)',
         }}
       />
     </div>

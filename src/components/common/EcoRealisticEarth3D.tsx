@@ -86,18 +86,18 @@ const FRESHNESS_BADGE: Record<
 > = {
   live: {
     label: 'Jonli · Model',
-    badgeClass: 'bg-[#F5F1E7]/92 text-[#3F7950] border-[#3F7950]/35',
-    dotClass: 'bg-[#3F7950]',
+    badgeClass: 'bg-white/95 text-[#1C1917] border-[#2D6A42]/45',
+    dotClass: 'bg-[#2D6A42]',
   },
   delayed: {
     label: 'Kesh · Kechikkan',
-    badgeClass: 'bg-[#FAF3E3]/92 text-[#8B6545] border-[#D6A83E]/55',
-    dotClass: 'bg-[#D6A83E]',
+    badgeClass: 'bg-[#FAF3E3]/95 text-[#6D442B] border-[#B84233]/45',
+    dotClass: 'bg-[#B84233]',
   },
   demo: {
     label: 'Namoyish',
-    badgeClass: 'bg-[#E8DCC5]/92 text-[#73776C] border-[#8B6545]/30',
-    dotClass: 'bg-[#8B6545]',
+    badgeClass: 'bg-[#1E1916]/90 text-white border-[#8B5A3C]/50',
+    dotClass: 'bg-[#D69E2E]',
   },
 };
 
@@ -846,17 +846,17 @@ export const EcoRealisticEarth3D: React.FC<EcoRealisticEarth3DProps> = ({
   return (
     <div ref={wrapperRef} className={`flex flex-col gap-2 ${className}`}>
       {/* Interactive 3D Satellite Earth Stage */}
-      <div className="relative w-full h-[270px] sm:h-[320px] lg:h-[340px] rounded-2xl overflow-hidden border border-[#8B6545]/25 bg-[#020806] shadow-[0_12px_28px_-12px_rgba(38,53,42,0.32)]">
+      <div className="relative w-full h-[270px] sm:h-[320px] lg:h-[340px] rounded-2xl overflow-hidden border-[1.5px] border-[#6D442B]/45 bg-[#0A0D0B] shadow-[0_14px_30px_-10px_rgba(28,25,23,0.42)]">
         {/* Top Overlay Bar: Camera Focus Presets & Spin/Zoom Controls */}
         <div className="absolute top-2.5 left-2.5 right-2.5 z-20 flex flex-wrap items-center justify-between gap-1.5 pointer-events-none">
-          <div className="pointer-events-auto inline-flex items-center gap-1 rounded-xl bg-[#F5F1E7]/90 backdrop-blur-md border border-[#8B6545]/25 p-1 shadow-sm">
+          <div className="pointer-events-auto inline-flex items-center gap-1 rounded-xl bg-[#1E1916]/90 backdrop-blur-md border border-[#8B5A3C]/45 p-1 shadow-md">
             <button
               type="button"
               onClick={() => handleFlyToPreset('earth')}
               className={`min-h-[30px] px-2.5 py-1 rounded-lg text-[11px] font-bold transition-colors cursor-pointer ${
                 activePreset === 'earth'
-                  ? 'bg-[#3F7950] text-[#F5F1E7]'
-                  : 'text-[#26352A] hover:bg-[#E8DCC5]/80'
+                  ? 'bg-[#2D6A42] text-white shadow-sm'
+                  : 'text-white/85 hover:bg-white/10'
               }`}
             >
               Yer
@@ -866,8 +866,8 @@ export const EcoRealisticEarth3D: React.FC<EcoRealisticEarth3DProps> = ({
               onClick={() => handleFlyToPreset('uzbekistan')}
               className={`min-h-[30px] px-2.5 py-1 rounded-lg text-[11px] font-bold transition-colors cursor-pointer ${
                 activePreset === 'uzbekistan'
-                  ? 'bg-[#3F7950] text-[#F5F1E7]'
-                  : 'text-[#26352A] hover:bg-[#E8DCC5]/80'
+                  ? 'bg-[#B84233] text-white shadow-sm'
+                  : 'text-white/85 hover:bg-white/10'
               }`}
             >
               O‘zbekiston
@@ -877,8 +877,8 @@ export const EcoRealisticEarth3D: React.FC<EcoRealisticEarth3DProps> = ({
               onClick={() => handleFlyToPreset('andijan')}
               className={`min-h-[30px] px-2.5 py-1 rounded-lg text-[11px] font-bold transition-colors cursor-pointer ${
                 activePreset === 'andijan'
-                  ? 'bg-[#3F7950] text-[#F5F1E7]'
-                  : 'text-[#26352A] hover:bg-[#E8DCC5]/80'
+                  ? 'bg-[#6D442B] text-white shadow-sm'
+                  : 'text-white/85 hover:bg-white/10'
               }`}
             >
               Andijon
@@ -894,7 +894,7 @@ export const EcoRealisticEarth3D: React.FC<EcoRealisticEarth3DProps> = ({
               }}
               aria-label={autoRotate ? 'Aylanishni to‘xtatish' : 'Aylanishni yoqish'}
               title={autoRotate ? 'Aylanishni to‘xtatish' : 'Aylanishni yoqish'}
-              className="w-8 h-8 rounded-lg bg-[#F5F1E7]/90 backdrop-blur-md border border-[#8B6545]/25 text-[#26352A] hover:bg-[#E8DCC5] flex items-center justify-center cursor-pointer shadow-sm"
+              className="w-8 h-8 rounded-lg bg-[#1E1916]/90 backdrop-blur-md border border-[#8B5A3C]/45 text-white hover:bg-[#6D442B] flex items-center justify-center cursor-pointer shadow-md transition-colors"
             >
               {autoRotate ? <Pause className="w-3.5 h-3.5" /> : <Play className="w-3.5 h-3.5" />}
             </button>
@@ -902,7 +902,7 @@ export const EcoRealisticEarth3D: React.FC<EcoRealisticEarth3DProps> = ({
               type="button"
               onClick={() => handleZoomStep('in')}
               aria-label="Yaqinlashtirish"
-              className="w-8 h-8 rounded-lg bg-[#F5F1E7]/90 backdrop-blur-md border border-[#8B6545]/25 text-[#26352A] hover:bg-[#E8DCC5] flex items-center justify-center cursor-pointer shadow-sm"
+              className="w-8 h-8 rounded-lg bg-white/95 backdrop-blur-md border border-[#6D442B]/35 text-[#1C1917] hover:bg-[#FAF5EE] flex items-center justify-center cursor-pointer shadow-md transition-colors"
             >
               <Plus className="w-3.5 h-3.5" />
             </button>
@@ -910,7 +910,7 @@ export const EcoRealisticEarth3D: React.FC<EcoRealisticEarth3DProps> = ({
               type="button"
               onClick={() => handleZoomStep('out')}
               aria-label="Uzoqlashtirish"
-              className="w-8 h-8 rounded-lg bg-[#F5F1E7]/90 backdrop-blur-md border border-[#8B6545]/25 text-[#26352A] hover:bg-[#E8DCC5] flex items-center justify-center cursor-pointer shadow-sm"
+              className="w-8 h-8 rounded-lg bg-white/95 backdrop-blur-md border border-[#6D442B]/35 text-[#1C1917] hover:bg-[#FAF5EE] flex items-center justify-center cursor-pointer shadow-md transition-colors"
             >
               <Minus className="w-3.5 h-3.5" />
             </button>
@@ -923,10 +923,10 @@ export const EcoRealisticEarth3D: React.FC<EcoRealisticEarth3DProps> = ({
             <button
               type="button"
               onClick={() => setShowMonitoringLayer(v => !v)}
-              className={`min-h-[26px] px-2 py-0.5 rounded-lg text-[10px] font-bold border transition-colors cursor-pointer shadow-sm ${
+              className={`min-h-[26px] px-2.5 py-0.5 rounded-lg text-[10px] font-bold border transition-colors cursor-pointer shadow-sm ${
                 showMonitoringLayer
-                  ? 'bg-[#3F7950]/92 border-[#69A96B] text-[#F5F1E7]'
-                  : 'bg-[#F5F1E7]/90 border-[#8B6545]/25 text-[#73776C]'
+                  ? 'bg-[#2D6A42]/95 border-[#529963] text-white'
+                  : 'bg-[#1E1916]/85 border-white/20 text-white/75'
               }`}
             >
               Havo
@@ -934,10 +934,10 @@ export const EcoRealisticEarth3D: React.FC<EcoRealisticEarth3DProps> = ({
             <button
               type="button"
               onClick={() => setShowSchoolsLayer(v => !v)}
-              className={`min-h-[26px] px-2 py-0.5 rounded-lg text-[10px] font-bold border transition-colors cursor-pointer shadow-sm ${
+              className={`min-h-[26px] px-2.5 py-0.5 rounded-lg text-[10px] font-bold border transition-colors cursor-pointer shadow-sm ${
                 showSchoolsLayer
-                  ? 'bg-[#3F7950]/92 border-[#69A96B] text-[#F5F1E7]'
-                  : 'bg-[#F5F1E7]/90 border-[#8B6545]/25 text-[#73776C]'
+                  ? 'bg-[#6D442B]/95 border-[#B58A60] text-white'
+                  : 'bg-[#1E1916]/85 border-white/20 text-white/75'
               }`}
             >
               Maktablar
@@ -945,10 +945,10 @@ export const EcoRealisticEarth3D: React.FC<EcoRealisticEarth3DProps> = ({
             <button
               type="button"
               onClick={() => setShowReportsLayer(v => !v)}
-              className={`min-h-[26px] px-2 py-0.5 rounded-lg text-[10px] font-bold border transition-colors cursor-pointer shadow-sm ${
+              className={`min-h-[26px] px-2.5 py-0.5 rounded-lg text-[10px] font-bold border transition-colors cursor-pointer shadow-sm ${
                 showReportsLayer
-                  ? 'bg-[#8B6545]/92 border-[#D6A83E] text-[#F5F1E7]'
-                  : 'bg-[#F5F1E7]/90 border-[#8B6545]/25 text-[#73776C]'
+                  ? 'bg-[#B84233]/95 border-[#E06A59] text-white'
+                  : 'bg-[#1E1916]/85 border-white/20 text-white/75'
               }`}
             >
               Holatlar
@@ -956,7 +956,7 @@ export const EcoRealisticEarth3D: React.FC<EcoRealisticEarth3DProps> = ({
           </div>
 
           <span
-            className={`inline-flex items-center gap-1.5 px-2 py-0.5 rounded-lg text-[10px] font-bold border backdrop-blur-md shadow-sm ${activeFreshnessMeta.badgeClass}`}
+            className={`inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-lg text-[10px] font-bold border backdrop-blur-md shadow-sm ${activeFreshnessMeta.badgeClass}`}
           >
             <span className={`w-1.5 h-1.5 rounded-full ${activeFreshnessMeta.dotClass}`} />
             <span>{activeFreshnessMeta.label}</span>
@@ -1217,33 +1217,33 @@ export const EcoRealisticEarth3D: React.FC<EcoRealisticEarth3DProps> = ({
         </div>
       ) : (
         /* Compact Live Earth Summary Line when no popup open */
-        <div className="flex flex-wrap items-center justify-between gap-x-3 gap-y-1 px-1 text-[11px] text-[#73776C] tabular-nums">
+        <div className="flex flex-wrap items-center justify-between gap-x-3 gap-y-1 px-2.5 py-1.5 rounded-xl bg-[#1E1916] border border-[#8B5A3C]/35 text-[11px] text-[#E6DDD3] tabular-nums">
           <button
             type="button"
             onClick={() => handleFlyToPreset('andijan')}
-            className="inline-flex items-center gap-1.5 hover:text-[#26352A] cursor-pointer text-left"
+            className="inline-flex items-center gap-1.5 hover:text-white cursor-pointer text-left"
           >
-            <MapPin className="w-3.5 h-3.5 text-[#3F7950] shrink-0" />
-            <span className="font-semibold text-[#26352A]">Andijon:</span>
+            <MapPin className="w-3.5 h-3.5 text-[#529963] shrink-0" />
+            <span className="font-bold text-white">Andijon:</span>
             {andijanSummary ? (
-              <span>
+              <span className="text-[#D5C9BC]">
                 EU AQI {formatNullableMetric(andijanSummary.europeanAqi, '', 0)} · PM2.5{' '}
                 {formatNullableMetric(andijanSummary.pm25, 'µg/m³')} ·{' '}
                 {formatNullableMetric(andijanSummary.temperature, '°C')}
               </span>
             ) : (
-              <span>{user.region || 'O‘zbekiston'} · Nuqtani bosing</span>
+              <span className="text-[#D5C9BC]">{user.region || 'O‘zbekiston'} · Nuqtani bosing</span>
             )}
           </button>
 
-          <div className="flex items-center gap-2 text-[10.5px] text-[#73776C]">
-            <span className="inline-flex items-center gap-1">
-              <Trees className="w-3 h-3 text-[#3F7950]" />
+          <div className="flex items-center gap-2 text-[10.5px] text-[#E6DDD3]">
+            <span className="inline-flex items-center gap-1 font-semibold">
+              <Trees className="w-3 h-3 text-[#6EE7B7]" />
               {schools.length} maktab
             </span>
-            <span>·</span>
-            <span className="inline-flex items-center gap-1">
-              <Activity className="w-3 h-3 text-[#D6A83E]" />
+            <span className="text-[#8B5A3C]">·</span>
+            <span className="inline-flex items-center gap-1 font-semibold">
+              <Activity className="w-3 h-3 text-[#E06A59]" />
               {reports.length} holat
             </span>
           </div>

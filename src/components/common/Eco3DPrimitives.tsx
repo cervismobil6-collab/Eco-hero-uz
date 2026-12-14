@@ -1,6 +1,14 @@
 import React, { useEffect, useRef, useState } from 'react';
 
-export type EcoSurfaceTone = 'panel' | 'card' | 'vivid' | 'subtle';
+export type EcoSurfaceTone =
+  | 'panel'
+  | 'card'
+  | 'vivid'
+  | 'subtle'
+  | 'charcoal'
+  | 'brown'
+  | 'crimson'
+  | 'green';
 
 export interface Eco3DSurfaceProps {
   tone?: EcoSurfaceTone;
@@ -22,6 +30,10 @@ const TONE_CLASSES: Record<EcoSurfaceTone, string> = {
   vivid: 'eco-glass-vivid rounded-2xl',
   card: 'eco-glass-card rounded-xl',
   subtle: 'eco-glass-subtle rounded-xl',
+  charcoal: 'eco-surface-charcoal rounded-2xl',
+  brown: 'eco-surface-brown rounded-2xl',
+  crimson: 'eco-surface-crimson rounded-2xl',
+  green: 'eco-surface-green rounded-2xl',
 };
 
 export const Eco3DSurface: React.FC<Eco3DSurfaceProps> = ({
@@ -115,6 +127,7 @@ export interface EcoSectionHeaderProps {
   subtitle?: string;
   icon?: React.ComponentType<{ className?: string }> | React.ReactNode;
   action?: React.ReactNode;
+  variant?: 'default' | 'charcoal';
   className?: string;
 }
 
@@ -124,40 +137,75 @@ export const EcoSectionHeader: React.FC<EcoSectionHeaderProps> = ({
   subtitle,
   icon,
   action,
+  variant = 'default',
   className = '',
 }) => {
+  const isCharcoal = variant === 'charcoal';
+
   const renderIcon = () => {
     if (!icon) return null;
     if (React.isValidElement(icon)) {
       return (
-        <div className="w-8 h-8 rounded-lg eco-well flex items-center justify-center text-[#3F7950] shrink-0">
+        <div
+          className={`w-8 h-8 rounded-lg flex items-center justify-center shrink-0 ${
+            isCharcoal
+              ? 'bg-[#6D442B]/55 border border-[#8B5A3C]/50 text-[#6EE7B7]'
+              : 'eco-well text-[#2D6A42]'
+          }`}
+        >
           {icon}
         </div>
       );
     }
     const IconComp = icon as React.ComponentType<{ className?: string }>;
     return (
-      <div className="w-8 h-8 rounded-lg eco-well flex items-center justify-center shrink-0">
-        <IconComp className="w-4 h-4 text-[#3F7950]" />
+      <div
+        className={`w-8 h-8 rounded-lg flex items-center justify-center shrink-0 ${
+          isCharcoal
+            ? 'bg-[#6D442B]/55 border border-[#8B5A3C]/50'
+            : 'eco-well'
+        }`}
+      >
+        <IconComp className={`w-4 h-4 ${isCharcoal ? 'text-[#6EE7B7]' : 'text-[#2D6A42]'}`} />
       </div>
     );
   };
 
   return (
-    <div className={`flex flex-wrap items-center justify-between gap-2 ${className}`}>
+    <div
+      className={`flex flex-wrap items-center justify-between gap-2 ${
+        isCharcoal
+          ? 'rounded-2xl bg-[#1E1916]/90 backdrop-blur-md border border-[#8B5A3C]/45 px-3.5 py-2.5 shadow-md text-white'
+          : ''
+      } ${className}`}
+    >
       <div className="flex items-center gap-2 min-w-0">
         {renderIcon()}
         <div className="min-w-0">
           {eyebrow && (
-            <div className="text-[10px] font-extrabold uppercase tracking-wider text-[#3F7950] truncate">
+            <div
+              className={`text-[10px] font-extrabold uppercase tracking-wider truncate ${
+                isCharcoal ? 'text-[#F59E0B]' : 'text-[#B84233]'
+              }`}
+            >
               {eyebrow}
             </div>
           )}
-          <h3 className="text-sm sm:text-[15px] font-black text-[#26352A] tracking-tight truncate">
+          <h3
+            className={`text-sm sm:text-[15px] font-black tracking-tight truncate ${
+              isCharcoal ? 'text-white' : 'text-[#1C1917]'
+            }`}
+          >
             {title}
           </h3>
           {subtitle && (
-            <p className="text-[11px] text-[#73776C] truncate">{subtitle}</p>
+            <p
+              className={`text-[11px] truncate ${
+                isCharcoal ? 'text-[#D6CEC5]' : 'text-[#5C554E]'
+              }`}
+            >
+              {subtitle}
+            </p>
           )}
         </div>
       </div>
@@ -189,11 +237,11 @@ export const EcoMetaLine: React.FC<EcoMetaLineProps> = ({ items, className = '' 
   if (normalized.length === 0) return null;
 
   return (
-    <div className={`flex flex-wrap items-center gap-x-2 gap-y-0.5 text-[11px] font-bold text-[#73776C] ${className}`}>
+    <div className={`flex flex-wrap items-center gap-x-2 gap-y-0.5 text-[11px] font-bold text-[#5C554E] ${className}`}>
       {normalized.map((item, idx) => (
         <React.Fragment key={`${item.label}-${idx}`}>
-          {idx > 0 && <span aria-hidden="true" className="text-[#8B6545]/45">·</span>}
-          <span className={item.accent ? 'text-[#3F7950]' : undefined}>{item.label}</span>
+          {idx > 0 && <span aria-hidden="true" className="text-[#6D442B]/55">·</span>}
+          <span className={item.accent ? 'text-[#2D6A42]' : undefined}>{item.label}</span>
         </React.Fragment>
       ))}
     </div>

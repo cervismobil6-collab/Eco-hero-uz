@@ -107,10 +107,10 @@ export const EcoSchoolPage: React.FC = () => {
     : [];
 
   return (
-    <div className="pb-24 text-[#26352A]">
+    <div className="pb-24 text-[#1C1917]">
       <div className="max-w-7xl mx-auto px-3 sm:px-4 py-3 sm:py-4 space-y-3.5">
-        {/* 3D School Network Hero */}
-        <Eco3DSurface variant="vivid" className="relative overflow-hidden rounded-2xl p-3 sm:p-4 text-[#26352A]">
+        {/* 3D School Network Hero — Charcoal */}
+        <Eco3DSurface variant="charcoal" className="relative overflow-hidden rounded-2xl p-3 sm:p-4 text-white">
           <div className="flex flex-col lg:flex-row lg:items-center justify-between gap-3">
             <div className="flex items-center gap-3 min-w-0">
               <div className="w-12 h-12 sm:w-14 sm:h-14 rounded-xl eco-photo-frame shrink-0">
@@ -121,11 +121,11 @@ export const EcoSchoolPage: React.FC = () => {
                 />
               </div>
               <div className="min-w-0 space-y-0.5">
-                <EcoMetaLine items={["Maktablar Tarmog'i", `${schools.length} ta maktab`, 'Real-time reyting']} className="text-[#3F7950]" />
-                <h1 className="font-display text-lg sm:text-2xl font-black tracking-tight leading-tight text-[#26352A]">
-                  Eko-<span className="text-[#3F7950]">Maktablar</span>
+                <EcoMetaLine items={["Maktablar Tarmog'i", `${schools.length} ta maktab`, 'Real-time reyting']} className="text-[#6EE7B7]" />
+                <h1 className="font-display text-lg sm:text-2xl font-black tracking-tight leading-tight text-white">
+                  Eko-<span className="text-[#6EE7B7]">Maktablar</span>
                 </h1>
-                <p className="text-[11px] sm:text-xs text-[#73776C] max-w-2xl">
+                <p className="text-[11px] sm:text-xs text-[#D5C8BA] max-w-2xl">
                   O&apos;zbekiston maktablari ECO HERO tarmog&apos;ida bellashadi. Maktabingiz reytingini ko&apos;taring!
                 </p>
               </div>
@@ -134,14 +134,14 @@ export const EcoSchoolPage: React.FC = () => {
             <div className="flex flex-wrap gap-2 shrink-0">
               <button
                 onClick={() => setShowRegisterModal(true)}
-                className="min-h-[38px] px-3.5 py-2 eco-glass-subtle hover:border-[#3F7950]/40 text-[#26352A] rounded-xl font-bold text-xs transition-all cursor-pointer flex items-center gap-1.5"
+                className="min-h-[38px] px-3.5 py-2 eco-btn-brown rounded-xl font-bold text-xs transition-all cursor-pointer flex items-center gap-1.5"
               >
-                <Plus className="w-3.5 h-3.5 text-[#3F7950]" /> Maktab qo&apos;shish
+                <Plus className="w-3.5 h-3.5 text-[#FFD166]" /> Maktab qo&apos;shish
               </button>
               {(isAdmin || user.role !== 'ambassador') && (
                 <button
                   onClick={() => setShowAmbassadorModal(true)}
-                  className="min-h-[38px] px-4 py-2 eco-btn-neon rounded-xl text-xs cursor-pointer"
+                  className="min-h-[38px] px-4 py-2 eco-btn-crimson rounded-xl text-xs cursor-pointer"
                 >
                   {isAdmin ? 'Elchi Tayinlash' : "Eko-Elchi Bo'lish"}
                 </button>
@@ -153,9 +153,9 @@ export const EcoSchoolPage: React.FC = () => {
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-3.5 items-start">
           {/* Left: Directory Sidebar */}
           <div className="lg:col-span-4 space-y-3">
-            <div className="flex items-center justify-between px-1">
-              <h3 className="text-xs font-black text-[#73776C] uppercase tracking-wider">Maktablar Bazasi</h3>
-              <span className="text-xs font-bold text-[#3F7950] tabular-nums">{schools.length} Maktab</span>
+            <div className="flex items-center justify-between px-3 py-2 rounded-xl bg-[#1E1916]/86 backdrop-blur-md border border-[#8B5A3C]/35 text-white">
+              <h3 className="text-xs font-black text-white uppercase tracking-wider">Maktablar Bazasi</h3>
+              <span className="text-xs font-bold text-[#6EE7B7] tabular-nums">{schools.length} Maktab</span>
             </div>
 
             <div className="space-y-2 max-h-[560px] overflow-y-auto pr-1 scrollbar-hide">
@@ -166,28 +166,28 @@ export const EcoSchoolPage: React.FC = () => {
                   onClick={() => setSelectedSchoolId(sc.id)}
                   className={`w-full min-h-[40px] p-2.5 rounded-xl border transition-all text-left cursor-pointer ${
                     selectedSchool?.id === sc.id
-                      ? 'eco-glass-panel border-[#3F7950] text-[#26352A]'
-                      : 'eco-glass-card hover:border-[#3F7950]/35 text-[#26352A]'
+                      ? 'eco-surface-green text-white border-[#6EE7B7]/45'
+                      : 'eco-glass-card hover:border-[#6D442B]/45 text-[#1C1917]'
                   }`}
                 >
                   <div className="flex justify-between items-center mb-1">
-                    <div className={`text-sm font-black font-mono tabular-nums ${selectedSchool?.id === sc.id ? 'text-[#3F7950]' : 'text-[#73776C]'}`}>
+                    <div className={`text-sm font-black font-mono tabular-nums ${selectedSchool?.id === sc.id ? 'text-[#FFD166]' : 'text-[#B84233]'}`}>
                       #{sc.ratingRank}
                     </div>
                     <div
                       className={`px-2 py-0.5 rounded-md text-[10px] font-black tabular-nums ${
                         selectedSchool?.id === sc.id
-                          ? 'bg-[#EAF3EC] text-[#3F7950] border border-[#3F7950]/25'
-                          : 'bg-[#FAF3E3] text-[#8B6545]'
+                          ? 'bg-[#1E1916]/55 text-white border border-white/20'
+                          : 'bg-[#6D442B] text-white'
                       }`}
                     >
                       {sc.totalCoins} ECO
                     </div>
                   </div>
-                  <h4 className="font-black text-xs sm:text-sm tracking-tight mb-0.5 truncate text-[#26352A]">
+                  <h4 className={`font-black text-xs sm:text-sm tracking-tight mb-0.5 truncate ${selectedSchool?.id === sc.id ? 'text-white' : 'text-[#1C1917]'}`}>
                     {sc.name}
                   </h4>
-                  <div className="text-[11px] font-medium text-[#73776C]">
+                  <div className={`text-[11px] font-medium ${selectedSchool?.id === sc.id ? 'text-[#D8F3E1]' : 'text-[#5C554E]'}`}>
                     {sc.region} · {sc.district}
                   </div>
                 </motion.button>
@@ -206,7 +206,7 @@ export const EcoSchoolPage: React.FC = () => {
                   exit={{ opacity: 0, x: -16 }}
                   className="eco-glass-card rounded-2xl overflow-hidden"
                 >
-                  <div className="p-3 sm:p-4 border-b border-[#3F7950]/15 bg-gradient-to-br from-[#EAF3EC]/70 to-transparent flex items-center gap-3">
+                  <div className="p-3 sm:p-4 border-b border-[#8B5A3C]/35 bg-gradient-to-r from-[#1E1916] via-[#5C3824] to-[#6D442B] text-white flex items-center gap-3">
                     <div className="w-12 h-12 sm:w-14 sm:h-14 rounded-xl eco-photo-frame shrink-0">
                       <img
                         src={selectedSchool.logoUrl ? resolveMediaUrl(selectedSchool.logoUrl) : ECO_PHOTOS.schoolCourtyard}
@@ -219,8 +219,8 @@ export const EcoSchoolPage: React.FC = () => {
                       />
                     </div>
                     <div className="space-y-1 min-w-0">
-                      <EcoMetaLine items={[selectedSchool.region, selectedSchool.district, `#${selectedSchool.ratingRank} O‘rin`]} className="text-[#3F7950]" />
-                      <h2 className="font-display text-lg sm:text-2xl font-black text-[#26352A] tracking-tight leading-tight truncate">
+                      <EcoMetaLine items={[selectedSchool.region, selectedSchool.district, `#${selectedSchool.ratingRank} O‘rin`]} className="text-[#FFD166]" />
+                      <h2 className="font-display text-lg sm:text-2xl font-black text-white tracking-tight leading-tight truncate">
                         {selectedSchool.name}
                       </h2>
                     </div>
@@ -229,21 +229,16 @@ export const EcoSchoolPage: React.FC = () => {
                   <div className="p-3 sm:p-4 space-y-3.5">
                     <div className="grid grid-cols-2 sm:grid-cols-4 gap-2.5">
                       {[
-                        { label: 'Jami EcoCoin', val: selectedSchool.totalCoins || 0, icon: Star, color: 'text-[#D6A83E]' },
-                        { label: 'Ekildi (daraxt)', val: selectedSchool.treesPlanted || 0, icon: TreePine, color: 'text-[#3F7950]' },
-                        {
-                          label: "O'quvchilar",
-                          val: selectedSchool.registeredStudentsCount ?? 0,
-                          icon: Users,
-                          color: 'text-[#54AFA0]',
-                        },
-                        { label: 'Tozalashlar', val: selectedSchool.cleanupsCompleted || 0, icon: Target, color: 'text-[#69A96B]' },
+                        { label: 'Jami EcoCoin', val: selectedSchool.totalCoins || 0, icon: Star, cls: 'bg-[#6D442B] text-white', ic: 'text-[#FFD166]', lbl: 'text-[#EFE5DA]' },
+                        { label: 'Ekildi (daraxt)', val: selectedSchool.treesPlanted || 0, icon: TreePine, cls: 'bg-[#2D6A42] text-white', ic: 'text-[#6EE7B7]', lbl: 'text-[#D8F3E1]' },
+                        { label: "O'quvchilar", val: selectedSchool.registeredStudentsCount ?? 0, icon: Users, cls: 'bg-[#B84233] text-white', ic: 'text-white', lbl: 'text-[#FFE8DF]' },
+                        { label: 'Tozalashlar', val: selectedSchool.cleanupsCompleted || 0, icon: Target, cls: 'bg-[#1E1916] text-white', ic: 'text-[#6EE7B7]', lbl: 'text-[#D5C8BA]' },
                       ].map(m => (
-                        <div key={m.label} className="p-2.5 rounded-xl eco-well space-y-0.5">
-                          <div className="text-[10px] font-bold text-[#73776C] flex items-center gap-1.5">
-                            <m.icon className={`w-3.5 h-3.5 ${m.color}`} /> {m.label}
+                        <div key={m.label} className={`p-2.5 rounded-xl space-y-0.5 shadow-sm ${m.cls}`}>
+                          <div className={`text-[10px] font-bold flex items-center gap-1.5 ${m.lbl}`}>
+                            <m.icon className={`w-3.5 h-3.5 ${m.ic}`} /> {m.label}
                           </div>
-                          <div className="text-lg font-black text-[#26352A] tracking-tight tabular-nums">
+                          <div className="text-lg font-black text-white tracking-tight tabular-nums">
                             <AnimatedMetricNumber value={m.val} />
                           </div>
                         </div>
@@ -252,12 +247,12 @@ export const EcoSchoolPage: React.FC = () => {
 
                     <div className="p-3 eco-well rounded-xl flex flex-col sm:flex-row items-start sm:items-center justify-between gap-3">
                       <div className="flex items-center gap-3">
-                        <div className="w-10 h-10 rounded-xl bg-[#EAF3EC] border border-[#3F7950]/20 text-[#3F7950] flex items-center justify-center shrink-0">
+                        <div className="w-10 h-10 rounded-xl bg-[#B84233] text-white flex items-center justify-center shrink-0">
                           <Award className="w-5 h-5" />
                         </div>
                         <div className="space-y-0.5">
-                          <div className="text-[10px] font-bold text-[#73776C] uppercase tracking-wider">Maktab Eko-Elchisi</div>
-                          <div className="text-sm font-black text-[#26352A]">
+                          <div className="text-[10px] font-bold text-[#5C554E] uppercase tracking-wider">Maktab Eko-Elchisi</div>
+                          <div className="text-sm font-black text-[#1C1917]">
                             {selectedSchool.ambassadorName || 'Tayinlanmoqda'}
                           </div>
                         </div>

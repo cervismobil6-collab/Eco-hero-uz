@@ -533,10 +533,10 @@ export const ReportProblemPage: React.FC = () => {
   ];
 
   return (
-    <div className="pb-24 text-[#26352A]">
+    <div className="pb-24 text-[#1C1917]">
       <div className="max-w-4xl mx-auto px-3 sm:px-4 py-3 sm:py-4 space-y-3">
-        {/* Compact 3D Eco Hero Banner */}
-        <Eco3DSurface variant="vivid" className="p-3 sm:p-4">
+        {/* Compact 3D Eco Hero Banner — Charcoal */}
+        <Eco3DSurface variant="charcoal" className="p-3 sm:p-4 text-white">
           <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
             <div className="flex items-center gap-3 min-w-0">
               <div className="eco-photo-frame w-12 h-12 sm:w-14 sm:h-14 rounded-xl shrink-0">
@@ -547,23 +547,23 @@ export const ReportProblemPage: React.FC = () => {
                 />
               </div>
               <div className="min-w-0 space-y-0.5">
-                <EcoMetaLine items={['Ekologik nazorat', 'Gemini AI Tahlil', `+${expectedCoins} ECO`]} />
-                <h1 className="text-lg sm:text-xl font-black tracking-tight leading-tight text-[#26352A]">
+                <EcoMetaLine items={['Ekologik nazorat', 'Gemini AI Tahlil', `+${expectedCoins} ECO`]} className="text-[#E06A59]" />
+                <h1 className="text-lg sm:text-xl font-black tracking-tight leading-tight text-white">
                   Muammo haqida xabar berish
                 </h1>
-                <p className="text-[11px] text-[#73776C] line-clamp-1">
+                <p className="text-[11px] text-[#D5C8BA] line-clamp-1">
                   Foto/video yuklang — maktab admini va Eko-Elchi hal qiladi
                 </p>
               </div>
             </div>
 
-            <div className="inline-flex p-1 rounded-xl eco-well shrink-0">
+            <div className="inline-flex p-1 rounded-xl bg-[#14110F]/80 border border-[#8B5A3C]/35 shrink-0">
               <button
                 onClick={() => setViewMode('create')}
                 className={`min-h-[36px] px-3 py-1.5 rounded-lg text-xs font-bold cursor-pointer transition-all ${
                   viewMode === 'create'
                     ? 'eco-btn-neon'
-                    : 'text-[#73776C] hover:text-[#26352A]'
+                    : 'text-[#D5C8BA] hover:text-white'
                 }`}
               >
                 Yangi hisobot
@@ -572,8 +572,8 @@ export const ReportProblemPage: React.FC = () => {
                 onClick={() => setViewMode('my_reports')}
                 className={`min-h-[36px] px-3 py-1.5 rounded-lg text-xs font-bold cursor-pointer transition-all tabular-nums ${
                   viewMode === 'my_reports'
-                    ? 'eco-btn-neon'
-                    : 'text-[#73776C] hover:text-[#26352A]'
+                    ? 'eco-btn-crimson'
+                    : 'text-[#D5C8BA] hover:text-white'
                 }`}
               >
                 Hisobotlarim ({myReports.length})
@@ -683,8 +683,8 @@ export const ReportProblemPage: React.FC = () => {
         </div>
       ) : (
         <>
-          {/* Stepper Header */}
-          <div className="flex items-center justify-between eco-glass-card p-1.5 rounded-2xl">
+          {/* Stepper Header — Charcoal Bar */}
+          <div className="flex items-center justify-between bg-[#1E1916] border border-[#8B5A3C]/40 p-1.5 rounded-2xl shadow-lg">
             {steps.map((s, i) => (
               <div key={s.id} className="flex items-center">
                 <button
@@ -695,20 +695,20 @@ export const ReportProblemPage: React.FC = () => {
                   }}
                   className={`flex items-center gap-2 px-3 sm:px-4 min-h-[40px] rounded-xl transition-all cursor-pointer ${
                     step === s.id
-                      ? 'eco-btn-neon'
-                      : 'text-[#73776C] hover:text-[#26352A]'
+                      ? 'eco-btn-crimson'
+                      : 'text-[#D5C8BA] hover:text-white'
                   }`}
                 >
                   <div
                     className={`w-5 h-5 rounded-full flex items-center justify-center text-[10px] font-black border tabular-nums ${
-                      step === s.id ? 'border-[#F5F1E7]' : 'border-[#3F7950]/45'
+                      step === s.id ? 'border-white bg-black/25' : 'border-[#8B5A3C]/65'
                     }`}
                   >
                     {i + 1}
                   </div>
                   <span className="hidden sm:block text-xs font-bold">{s.label}</span>
                 </button>
-                {i < steps.length - 1 && <div className="mx-1.5 w-4 h-px bg-[#3F7950]/20 hidden sm:block" />}
+                {i < steps.length - 1 && <div className="mx-1.5 w-4 h-px bg-[#8B5A3C]/40 hidden sm:block" />}
               </div>
             ))}
           </div>

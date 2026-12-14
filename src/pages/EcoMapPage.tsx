@@ -1085,18 +1085,18 @@ export const EcoMapPage: React.FC = () => {
 
   return (
     <div className="flex flex-col h-[calc(100dvh-5.75rem)] xl:h-[calc(100dvh-4.25rem)] w-full max-w-7xl mx-auto px-2 sm:px-4 pt-2 pb-[88px] xl:pb-2 gap-2">
-      {/* Compact Nature Header with Real-Time Sync Status */}
-      <header className="shrink-0 eco-glass-panel rounded-2xl px-3 sm:px-4 py-2 flex flex-wrap items-center justify-between gap-2">
+      {/* Compact Charcoal Header with Real-Time Sync Status */}
+      <header className="shrink-0 eco-surface-charcoal rounded-2xl px-3 sm:px-4 py-2 flex flex-wrap items-center justify-between gap-2">
         <div className="flex items-center gap-2.5 min-w-0">
-          <div className="w-8 h-8 sm:w-9 sm:h-9 rounded-xl bg-gradient-to-br from-[#3F7950] to-[#69A96B] text-[#F5F1E7] flex items-center justify-center shrink-0 shadow-sm">
+          <div className="w-8 h-8 sm:w-9 sm:h-9 rounded-xl bg-gradient-to-br from-[#2D6A42] to-[#529963] text-white flex items-center justify-center shrink-0 shadow-sm border border-white/15">
             <Globe className="w-4 h-4 sm:w-5 sm:h-5" />
           </div>
           <div className="min-w-0">
             <div className="flex items-center gap-2 flex-wrap">
-              <h1 className="text-sm sm:text-base font-bold text-[#26352A] truncate font-display">
+              <h1 className="text-sm sm:text-base font-bold text-white truncate font-display">
                 EcoHero Xarita
               </h1>
-              <span className="text-[11px] font-mono tabular-nums text-[#3F7950] font-semibold">
+              <span className="text-[11px] font-mono tabular-nums text-[#6EE7B7] font-semibold">
                 {schoolsWithCoords.length} maktab · {layerFilteredReports.length} ariza
               </span>
               {/* Real-Time Map Update Status Indicator */}
@@ -1110,10 +1110,10 @@ export const EcoMapPage: React.FC = () => {
                 title="Xarita ma’lumotlarini hozir yangilash"
                 className={`inline-flex items-center gap-1 px-2 py-0.5 rounded-lg text-[10px] font-bold border transition-colors cursor-pointer ${
                   syncState === 'offline'
-                    ? 'bg-rose-50 text-rose-700 border-rose-500/35'
+                    ? 'bg-[#B84233] text-white border-white/25'
                     : syncState === 'syncing'
-                      ? 'bg-[#FAF3E3] text-[#8B6545] border-[#D6A83E]/45'
-                      : 'bg-[#EAF3EC] text-[#3F7950] border-[#3F7950]/35'
+                      ? 'bg-[#6D442B] text-white border-[#E2A93B]/55'
+                      : 'bg-[#2D6A42] text-white border-[#6EE7B7]/45'
                 }`}
               >
                 {syncState === 'offline' ? (
@@ -1122,8 +1122,8 @@ export const EcoMapPage: React.FC = () => {
                   <RefreshCw className="w-3 h-3 animate-spin" />
                 ) : (
                   <span className="relative flex h-2 w-2">
-                    <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-[#3F7950] opacity-75" />
-                    <span className="relative inline-flex rounded-full h-2 w-2 bg-[#3F7950]" />
+                    <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-[#6EE7B7] opacity-75" />
+                    <span className="relative inline-flex rounded-full h-2 w-2 bg-[#6EE7B7]" />
                   </span>
                 )}
                 <span>
@@ -1146,7 +1146,7 @@ export const EcoMapPage: React.FC = () => {
                 )}
               </button>
             </div>
-            <p className="text-[11px] text-[#73776C] truncate flex items-center gap-1.5">
+            <p className="text-[11px] text-[#D5C9BC] truncate flex items-center gap-1.5">
               <span>
                 {mapMode === '2d'
                   ? useGoogleMap
@@ -1155,7 +1155,7 @@ export const EcoMapPage: React.FC = () => {
                   : 'CesiumJS 3D'}
               </span>
               {imageryQuality && useGoogleMap && (
-                <span className="hidden md:inline text-[#3F7950] font-mono font-semibold">
+                <span className="hidden md:inline text-[#6EE7B7] font-mono font-semibold">
                   · {imageryQuality.currentZoom}x / max {imageryQuality.nativeMaxZoom}x
                 </span>
               )}
@@ -1167,7 +1167,7 @@ export const EcoMapPage: React.FC = () => {
         {/* Search & 2D/3D Switcher */}
         <div className="flex items-center gap-2 flex-1 sm:flex-initial justify-end">
           <div className="relative flex-1 sm:w-52 md:w-60">
-            <Search className="w-4 h-4 text-[#3F7950] absolute left-3 top-1/2 -translate-y-1/2 pointer-events-none" />
+            <Search className="w-4 h-4 text-[#6D442B] absolute left-3 top-1/2 -translate-y-1/2 pointer-events-none" />
             <input
               type="search"
               value={searchQuery}
@@ -1177,7 +1177,7 @@ export const EcoMapPage: React.FC = () => {
             />
           </div>
 
-          <div className="flex items-center rounded-xl eco-well p-1 shrink-0">
+          <div className="flex items-center rounded-xl bg-white/10 border border-[#8B5A3C]/45 p-1 shrink-0">
             <button
               type="button"
               onClick={() => {
@@ -1187,7 +1187,7 @@ export const EcoMapPage: React.FC = () => {
               className={`px-2.5 py-1 rounded-lg text-xs font-semibold transition-colors cursor-pointer ${
                 mapMode === '2d'
                   ? 'eco-btn-neon'
-                  : 'text-[#73776C] hover:text-[#26352A]'
+                  : 'text-white/75 hover:text-white'
               }`}
             >
               2D
@@ -1197,8 +1197,8 @@ export const EcoMapPage: React.FC = () => {
               onClick={handleEnter3DMode}
               className={`px-2.5 py-1 rounded-lg text-xs font-semibold flex items-center gap-1 transition-colors cursor-pointer ${
                 mapMode === '3d'
-                  ? 'bg-[#8B6545] text-[#F5F1E7] shadow-sm font-bold'
-                  : 'text-[#73776C] hover:text-[#26352A]'
+                  ? 'eco-btn-crimson shadow-sm font-bold'
+                  : 'text-white/75 hover:text-white'
               }`}
               title="3D Globus (CesiumJS)"
             >
@@ -1219,8 +1219,8 @@ export const EcoMapPage: React.FC = () => {
           }}
           className={`shrink-0 px-3 py-1.5 rounded-xl text-[11px] font-bold transition-all cursor-pointer border ${
             selectedCategory === 'all'
-              ? 'eco-btn-neon border-[#3F7950]'
-              : 'bg-[#F5F1E7]/94 text-[#26352A] border-[#8B6545]/25 hover:border-[#3F7950]/50'
+              ? 'eco-btn-charcoal border-[#8B5A3C]'
+              : 'bg-white/95 text-[#1C1917] border-[#6D442B]/25 hover:border-[#2D6A42]'
           }`}
         >
           Barchasi ({filteredReports.length})
@@ -1231,10 +1231,10 @@ export const EcoMapPage: React.FC = () => {
           const dotColor = REPORT_COLOR_MAP[cat]?.bg || '#7c3aed';
           const activeClass =
             cat === 'waste'
-              ? 'bg-[#8B6545] text-[#F5F1E7] border-[#8B6545] shadow-sm'
-              : cat === 'water'
-                ? 'bg-[#0284c7] text-white border-[#0284c7] shadow-sm'
-                : 'eco-btn-neon border-[#3F7950]';
+              ? 'eco-btn-brown border-[#6D442B] shadow-sm'
+              : cat === 'electrical_hazard' || cat === 'chemical_hazard' || cat === 'air'
+                ? 'eco-btn-crimson border-[#B84233] shadow-sm'
+                : 'eco-btn-neon border-[#2D6A42]';
           return (
             <button
               key={cat}
@@ -1246,7 +1246,7 @@ export const EcoMapPage: React.FC = () => {
               className={`shrink-0 px-2.5 py-1.5 rounded-xl text-[11px] font-bold transition-all cursor-pointer border tabular-nums flex items-center gap-1.5 ${
                 active
                   ? activeClass
-                  : 'bg-[#F5F1E7]/94 text-[#26352A] border-[#8B6545]/25 hover:border-[#3F7950]/50'
+                  : 'bg-white/95 text-[#1C1917] border-[#6D442B]/25 hover:border-[#2D6A42]'
               }`}
             >
               <span

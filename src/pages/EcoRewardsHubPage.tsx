@@ -175,18 +175,14 @@ export const EcoRewardsHubPage: React.FC = () => {
       initial="hidden"
       animate="visible"
       variants={containerVariants}
-      className="max-w-7xl mx-auto px-3 sm:px-6 lg:px-8 py-3 sm:py-4 space-y-3.5 sm:space-y-4 pb-24 text-[#26352A]"
+      className="max-w-7xl mx-auto px-3 sm:px-6 lg:px-8 py-3 sm:py-4 space-y-3.5 sm:space-y-4 pb-24 text-[#1C1917]"
     >
       {/* Premium Nature Rewards Hub Hero */}
       <motion.section variants={itemVariants}>
-        <Eco3DSurface variant="vivid" className="p-3 sm:p-4 text-[#26352A]">
-          <div
-            aria-hidden="true"
-            className="pointer-events-none absolute -top-12 -right-12 w-44 h-44 rounded-full bg-radial from-[#69A96B]/20 via-[#D6A83E]/10 to-transparent blur-2xl"
-          />
+        <Eco3DSurface variant="charcoal" className="p-3 sm:p-4 text-white">
           <div className="relative z-10 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
             <div className="flex items-center gap-3 max-w-xl">
-              <div className="eco-photo-frame w-12 h-12 sm:w-14 sm:h-14 rounded-xl shrink-0">
+              <div className="w-12 h-12 sm:w-14 sm:h-14 rounded-xl border border-[#8B5A3C]/60 overflow-hidden shrink-0">
                 <img
                   src={dailyQuestChestImg}
                   onError={e => {
@@ -197,33 +193,33 @@ export const EcoRewardsHubPage: React.FC = () => {
                 />
               </div>
               <div className="space-y-0.5 min-w-0">
-                <EcoMetaLine items={['Mukofotlar markazi', 'EcoHero', `${rewardModules.length} yo‘nalish`]} />
-                <h1 className="text-lg sm:text-2xl font-extrabold tracking-tight text-balance text-[#26352A]">
-                  Asrang, yig&apos;ing va sovrin yuting
+                <EcoMetaLine items={['Mukofotlar markazi', 'EcoHero', `${rewardModules.length} yo‘nalish`]} className="text-[#E06A59]" />
+                <h1 className="text-lg sm:text-2xl font-extrabold tracking-tight text-balance text-white">
+                  Asrang, yig&apos;ing va <span className="text-[#6EE7B7]">sovrin yuting</span>
                 </h1>
-                <p className="text-[11px] sm:text-xs text-[#73776C] leading-snug">
+                <p className="text-[11px] sm:text-xs text-[#D6CEC5] leading-snug">
                   Ekologik vazifalarni bajarib EcoCoin to&apos;plang va maktabingizni chempionatda oldinga olib chiqing.
                 </p>
               </div>
             </div>
 
             <div className="flex flex-wrap items-center gap-2.5">
-              <div className="eco-well px-3 py-2 rounded-xl flex items-center gap-2.5">
+              <div className="bg-[#6D442B] border border-white/15 px-3 py-2 rounded-xl flex items-center gap-2.5 text-white">
                 <img
                   src={ecoCoinBadgeImg}
                   alt="EcoCoin"
-                  className="w-7 h-7 rounded-full object-cover border border-[#D6A83E]/60 shrink-0"
+                  className="w-7 h-7 rounded-full object-cover border border-[#FCD34D]/75 shrink-0"
                 />
                 <div>
-                  <div className="text-[10px] text-[#3F7950] font-semibold">Balans</div>
-                  <div className="text-base font-extrabold font-mono tabular-nums text-[#26352A]">
+                  <div className="text-[10px] text-[#FCD34D] font-semibold">Balans</div>
+                  <div className="text-base font-extrabold font-mono tabular-nums text-white">
                     <AnimatedMetricNumber value={user.ecoCoins} suffix=" EC" />
                   </div>
                 </div>
               </div>
               <button
                 onClick={() => setActiveTab('shop')}
-                className="min-h-[40px] px-4 py-2 rounded-xl eco-btn-neon text-xs flex items-center gap-1.5 cursor-pointer"
+                className="min-h-[40px] px-4 py-2 rounded-xl eco-btn-crimson text-xs flex items-center gap-1.5 cursor-pointer"
               >
                 <Gift className="w-3.5 h-3.5" />
                 <span>Eko-Bozor</span>
@@ -235,18 +231,18 @@ export const EcoRewardsHubPage: React.FC = () => {
 
       {/* Referral Quick Sharing */}
       <motion.section variants={itemVariants}>
-        <Eco3DSurface variant="card" className="p-3 sm:p-4 flex flex-col lg:flex-row lg:items-center justify-between gap-2.5 text-[#26352A]">
+        <Eco3DSurface variant="brown" className="p-3 sm:p-4 flex flex-col lg:flex-row lg:items-center justify-between gap-2.5 text-white">
           <div className="flex items-center gap-2.5">
-            <div className="w-9 h-9 rounded-xl eco-well flex items-center justify-center text-[#3F7950] shrink-0">
+            <div className="w-9 h-9 rounded-xl bg-[#1E1916]/60 border border-white/15 flex items-center justify-center text-[#6EE7B7] shrink-0">
               <Users className="w-4 h-4" />
             </div>
             <div>
-              <h3 className="text-xs sm:text-sm font-bold text-[#26352A]">Do&apos;stingizni taklif qiling</h3>
-              <p className="text-[11px] text-[#73776C]">Har bir ro&apos;yxatdan o&apos;tgan do&apos;st uchun +100 EcoCoin</p>
+              <h3 className="text-xs sm:text-sm font-bold text-white">Do&apos;stingizni taklif qiling</h3>
+              <p className="text-[11px] text-white/80">Har bir ro&apos;yxatdan o&apos;tgan do&apos;st uchun +100 EcoCoin</p>
             </div>
           </div>
           <div className="flex flex-col sm:flex-row items-stretch sm:items-center gap-2 w-full lg:w-auto">
-            <div className="flex-1 lg:w-64 px-3 py-2 rounded-xl eco-glass-input text-xs font-mono text-[#26352A] truncate flex items-center">
+            <div className="flex-1 lg:w-64 px-3 py-2 rounded-xl bg-white text-xs font-mono text-[#1C1917] font-bold truncate flex items-center">
               {referralLink}
             </div>
             <button
@@ -263,81 +259,87 @@ export const EcoRewardsHubPage: React.FC = () => {
       {/* Compact 2-Column Mobile Grid of 3D Reward Modules */}
       <section className="space-y-3">
         <EcoSectionHeader
+          variant="charcoal"
           eyebrow="Ekotizim"
           title="Mukofot yo'nalishlari"
           action={
-            <span className="text-xs text-[#73776C] tabular-nums font-mono">
+            <span className="text-xs text-[#D6CEC5] tabular-nums font-mono">
               {rewardModules.length} ta modul
             </span>
           }
         />
 
         <div className="grid grid-cols-2 lg:grid-cols-3 gap-2.5 sm:gap-4">
-          {rewardModules.map((mod) => (
-            <Eco3DSurface
-              key={mod.id}
-              variant="vivid"
-              interactiveTilt
-              className="group p-3 sm:p-4 flex flex-col justify-between gap-3 h-full min-h-[44px] cursor-pointer"
-              role="button"
-              tabIndex={0}
-              onClick={() => {
-                triggerHaptic('light');
-                setActiveTab(mod.tabKey as any);
-              }}
-              onKeyDown={(e) => {
-                if (e.key === 'Enter' || e.key === ' ') {
-                  e.preventDefault();
+          {rewardModules.map((mod, idx) => {
+            const topBorders = ['border-t-[#2D6A42]', 'border-t-[#B84233]', 'border-t-[#6D442B]', 'border-t-[#1E1916]'];
+            const iconWells = ['bg-[#2D6A42] text-white', 'bg-[#B84233] text-white', 'bg-[#6D442B] text-white', 'bg-[#1E1916] text-white'];
+            const rewardTags = ['text-[#2D6A42]', 'text-[#B84233]', 'text-[#6D442B]', 'text-[#1C1917]'];
+            return (
+              <Eco3DSurface
+                key={mod.id}
+                variant="card"
+                interactiveTilt
+                className={`group p-3 sm:p-4 flex flex-col justify-between gap-3 h-full min-h-[44px] cursor-pointer border-t-4 ${topBorders[idx % 4]}`}
+                role="button"
+                tabIndex={0}
+                onClick={() => {
                   triggerHaptic('light');
                   setActiveTab(mod.tabKey as any);
-                }
-              }}
-            >
-              <div className="space-y-2">
-                <div className="flex items-center justify-between gap-2">
-                  <div className={`w-9 h-9 rounded-xl flex items-center justify-center eco-well ${mod.color}`}>
-                    <mod.icon className="w-4.5 h-4.5" />
+                }}
+                onKeyDown={(e) => {
+                  if (e.key === 'Enter' || e.key === ' ') {
+                    e.preventDefault();
+                    triggerHaptic('light');
+                    setActiveTab(mod.tabKey as any);
+                  }
+                }}
+              >
+                <div className="space-y-2">
+                  <div className="flex items-center justify-between gap-2">
+                    <div className={`w-9 h-9 rounded-xl flex items-center justify-center shadow-sm ${iconWells[idx % 4]}`}>
+                      <mod.icon className="w-4.5 h-4.5" />
+                    </div>
+                    <span className={`text-[11px] font-black font-mono tabular-nums ${rewardTags[idx % 4]}`}>
+                      {mod.reward}
+                    </span>
                   </div>
-                  <span className="text-[11px] font-bold font-mono tabular-nums text-[#8B6545]">
-                    {mod.reward}
-                  </span>
+
+                  <div>
+                    <div className="text-[11px] text-[#5C554E] truncate">{mod.subtitle}</div>
+                    <h4 className="text-xs sm:text-sm font-bold text-[#1C1917] group-hover:text-[#2D6A42] transition-colors truncate">
+                      {mod.title}
+                    </h4>
+                    <p className="text-[11px] text-[#5C554E] line-clamp-2 mt-1 leading-snug">
+                      {mod.description}
+                    </p>
+                  </div>
                 </div>
 
-                <div>
-                  <div className="text-[11px] text-[#73776C] truncate">{mod.subtitle}</div>
-                  <h4 className="text-xs sm:text-sm font-bold text-[#26352A] group-hover:text-[#3F7950] transition-colors truncate">
-                    {mod.title}
-                  </h4>
-                  <p className="text-[11px] text-[#73776C] line-clamp-2 mt-1 leading-snug">
-                    {mod.description}
-                  </p>
+                <div className="pt-2 border-t border-[#6D442B]/15 flex items-center justify-between text-xs font-bold text-[#2D6A42]">
+                  <span>{mod.actionText}</span>
+                  <ChevronRight className="w-4 h-4 group-hover:translate-x-0.5 transition-transform" />
                 </div>
-              </div>
-
-              <div className="pt-2 border-t border-[#8B6545]/15 flex items-center justify-between text-xs font-bold text-[#3F7950]">
-                <span>{mod.actionText}</span>
-                <ChevronRight className="w-4 h-4 group-hover:translate-x-0.5 transition-transform" />
-              </div>
-            </Eco3DSurface>
-          ))}
+              </Eco3DSurface>
+            );
+          })}
         </div>
       </section>
 
       {/* Championship Callout */}
       <motion.section variants={itemVariants}>
-        <Eco3DSurface variant="panel" className="p-3.5 sm:p-4 text-[#26352A] flex flex-col sm:flex-row items-start sm:items-center justify-between gap-3">
+        <Eco3DSurface variant="green" className="p-3.5 sm:p-4 text-white flex flex-col sm:flex-row items-start sm:items-center justify-between gap-3">
           <div className="flex items-center gap-3">
-            <div className="w-10 h-10 rounded-xl eco-well flex items-center justify-center shrink-0">
-              <Globe className="w-5 h-5 text-[#3F7950]" />
+            <div className="w-10 h-10 rounded-xl bg-white/15 border border-white/20 flex items-center justify-center shrink-0">
+              <Globe className="w-5 h-5 text-white" />
             </div>
             <div>
-              <h4 className="text-sm sm:text-base font-extrabold text-[#26352A]">3 Bosqichli Liga</h4>
-              <p className="text-[11px] sm:text-xs text-[#73776C]">Tuman, viloyat va respublika reytinglarida jonli natijalarni kuzating.</p>
+              <h4 className="text-sm sm:text-base font-extrabold text-white">3 Bosqichli Liga</h4>
+              <p className="text-[11px] sm:text-xs text-white/85">Tuman, viloyat va respublika reytinglarida jonli natijalarni kuzating.</p>
             </div>
           </div>
           <button
             onClick={() => setActiveTab('championship')}
-            className="min-h-[40px] w-full sm:w-auto px-4 py-2 eco-btn-neon rounded-xl text-xs cursor-pointer"
+            className="min-h-[40px] w-full sm:w-auto px-4 py-2 eco-btn-charcoal rounded-xl text-xs cursor-pointer"
           >
             Chempionatga o&apos;tish
           </button>

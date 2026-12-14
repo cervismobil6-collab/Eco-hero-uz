@@ -159,36 +159,36 @@ export const DailyStreakModal: React.FC<DailyStreakModalProps> = ({ isOpen, onCl
             exit={{ opacity: 0, y: 24, scale: 0.96 }}
             transition={{ type: 'spring', stiffness: 320, damping: 28 }}
             onClick={(e) => e.stopPropagation()}
-            className="relative w-full sm:max-w-lg max-h-[92dvh] overflow-y-auto rounded-t-[28px] sm:rounded-[28px] eco-glass-modal border border-[#8B6545]/25 shadow-[0_24px_64px_rgba(38,53,42,0.24)] text-[#26352A] p-5 sm:p-6 space-y-4"
+            className="relative w-full sm:max-w-lg max-h-[92dvh] overflow-y-auto rounded-t-[28px] sm:rounded-[28px] eco-glass-modal border border-[#8B5A3C]/30 shadow-[0_24px_64px_rgba(30,25,22,0.35)] text-[#1C1917] p-5 sm:p-6 space-y-4"
           >
             {/* Ambient sunlit glow */}
-            <div className="pointer-events-none absolute -top-20 right-0 w-52 h-52 rounded-full bg-[#D6A83E]/18 blur-3xl" />
-            <div className="pointer-events-none absolute -bottom-16 left-0 w-44 h-44 rounded-full bg-[#69A96B]/16 blur-3xl" />
+            <div className="pointer-events-none absolute -top-20 right-0 w-52 h-52 rounded-full bg-[#B84233]/12 blur-3xl" />
+            <div className="pointer-events-none absolute -bottom-16 left-0 w-44 h-44 rounded-full bg-[#2D6A42]/14 blur-3xl" />
 
             {/* Mobile bottom-sheet handle */}
-            <div className="sm:hidden w-10 h-1 rounded-full bg-[#8B6545]/30 mx-auto -mt-1 mb-1" />
+            <div className="sm:hidden w-10 h-1 rounded-full bg-[#6D442B]/35 mx-auto -mt-1 mb-1" />
 
-            {/* Header */}
-            <div className="relative z-10 flex items-start justify-between gap-3">
+            {/* Header (Charcoal & Brown accent) */}
+            <div className="relative z-10 flex items-center justify-between gap-3 rounded-2xl bg-[#1E1916] border border-[#8B5A3C]/45 p-3.5 text-white shadow-md">
               <div className="flex items-center gap-3 min-w-0">
-                <div className="w-12 h-12 rounded-2xl bg-gradient-to-br from-[#FAF3E3] to-[#E8DCC5] border border-[#D6A83E]/55 flex items-center justify-center shrink-0 shadow-sm">
-                  <Flame className="w-6 h-6 text-[#D6A83E] fill-[#D6A83E]" />
+                <div className="w-11 h-11 rounded-xl bg-[#B84233] border border-white/15 flex items-center justify-center shrink-0 shadow-sm">
+                  <Flame className="w-6 h-6 text-[#FCD34D] fill-[#FCD34D]" />
                 </div>
                 <div className="min-w-0">
                   <h2
                     id="daily-streak-modal-title"
-                    className="font-display text-lg sm:text-xl font-extrabold tracking-tight text-[#26352A] leading-tight"
+                    className="font-display text-base sm:text-lg font-extrabold tracking-tight text-white leading-tight"
                   >
                     EcoCoin Mukofotlar 2.0
                   </h2>
-                  <div className="flex items-center gap-2 text-[11px] font-semibold text-[#3F7950] mt-0.5 tabular-nums">
+                  <div className="flex items-center gap-2 text-[11px] font-semibold text-[#6EE7B7] mt-0.5 tabular-nums">
                     <span>
                       {streakState.currentStreakDays > 0
                         ? `${streakState.currentStreakDays} kunlik uzluksiz seriya`
                         : '1-kunlik boshlanish'}
                     </span>
                     <span aria-hidden="true">·</span>
-                    <span className="text-[#54AFA0]">Toshkent vaqti</span>
+                    <span className="text-[#D6CEC5]">Toshkent vaqti</span>
                   </div>
                 </div>
               </div>
@@ -197,21 +197,21 @@ export const DailyStreakModal: React.FC<DailyStreakModalProps> = ({ isOpen, onCl
                 type="button"
                 onClick={onClose}
                 aria-label="Yopish"
-                className="min-w-[44px] min-h-[44px] -mr-2 -mt-1 flex items-center justify-center rounded-2xl text-[#73776C] hover:text-[#26352A] hover:bg-[#E8DCC5]/65 transition-colors cursor-pointer shrink-0"
+                className="min-w-[40px] min-h-[40px] flex items-center justify-center rounded-xl bg-white/10 text-white hover:bg-[#B84233] transition-colors cursor-pointer shrink-0"
               >
                 <X className="w-5 h-5" />
               </button>
             </div>
 
             {/* Section Tabs: Daily Streak vs Monthly Wheel */}
-            <div className="relative z-10 grid grid-cols-2 gap-1.5 p-1 rounded-2xl eco-well">
+            <div className="relative z-10 grid grid-cols-2 gap-1.5 p-1 rounded-2xl bg-[#1E1916] border border-[#8B5A3C]/35">
               <button
                 type="button"
                 onClick={() => setActiveTab('daily')}
                 className={`min-h-[40px] px-3 py-2 rounded-xl text-xs font-extrabold flex items-center justify-center gap-1.5 transition-all cursor-pointer ${
                   activeTab === 'daily'
-                    ? 'bg-gradient-to-r from-[#3F7950] to-[#69A96B] text-[#F5F1E7] shadow-sm'
-                    : 'text-[#73776C] hover:text-[#26352A] hover:bg-[#F5F1E7]/70'
+                    ? 'bg-[#2D6A42] text-white shadow-sm'
+                    : 'text-[#D6CEC5] hover:text-white hover:bg-white/10'
                 }`}
               >
                 <CalendarDays className="w-3.5 h-3.5 shrink-0" />
@@ -223,14 +223,14 @@ export const DailyStreakModal: React.FC<DailyStreakModalProps> = ({ isOpen, onCl
                 onClick={() => setActiveTab('wheel')}
                 className={`relative min-h-[40px] px-3 py-2 rounded-xl text-xs font-extrabold flex items-center justify-center gap-1.5 transition-all cursor-pointer ${
                   activeTab === 'wheel'
-                    ? 'bg-gradient-to-r from-[#3F7950] to-[#69A96B] text-[#F5F1E7] shadow-sm'
-                    : 'text-[#73776C] hover:text-[#26352A] hover:bg-[#F5F1E7]/70'
+                    ? 'bg-[#B84233] text-white shadow-sm'
+                    : 'text-[#D6CEC5] hover:text-white hover:bg-white/10'
                 }`}
               >
                 <Disc3 className={`w-3.5 h-3.5 shrink-0 ${wheelStatus.canSpinNow ? 'animate-spin' : ''}`} />
                 <span>Oylik Baraban</span>
                 {wheelStatus.canSpinNow && (
-                  <span className="w-2 h-2 rounded-full bg-[#D6A83E] shadow-[0_0_8px_#D6A83E]" />
+                  <span className="w-2 h-2 rounded-full bg-[#FCD34D] shadow-[0_0_8px_#FCD34D]" />
                 )}
               </button>
             </div>
@@ -239,67 +239,67 @@ export const DailyStreakModal: React.FC<DailyStreakModalProps> = ({ isOpen, onCl
               <div className="relative z-10 space-y-3.5">
                 {/* Streak History & Countdown Strip */}
                 <div className="grid grid-cols-3 gap-2">
-                  <div className="rounded-2xl p-2.5 eco-well text-center">
-                    <div className="text-[10px] font-bold text-[#73776C] uppercase">Joriy</div>
-                    <div className="font-mono tabular-nums text-sm font-black text-[#3F7950] mt-0.5">
+                  <div className="rounded-2xl p-2.5 bg-[#2D6A42] text-white text-center shadow-sm">
+                    <div className="text-[10px] font-bold text-white/75 uppercase">Joriy</div>
+                    <div className="font-mono tabular-nums text-sm font-black text-white mt-0.5">
                       {streakState.currentStreakDays} kun
                     </div>
                   </div>
-                  <div className="rounded-2xl p-2.5 eco-well text-center">
-                    <div className="text-[10px] font-bold text-[#73776C] uppercase flex items-center justify-center gap-1">
-                      <Award className="w-3 h-3 text-[#D6A83E]" /> Rekord
+                  <div className="rounded-2xl p-2.5 bg-[#B84233] text-white text-center shadow-sm">
+                    <div className="text-[10px] font-bold text-white/80 uppercase flex items-center justify-center gap-1">
+                      <Award className="w-3 h-3 text-[#FCD34D]" /> Rekord
                     </div>
-                    <div className="font-mono tabular-nums text-sm font-black text-[#8B6545] mt-0.5">
+                    <div className="font-mono tabular-nums text-sm font-black text-white mt-0.5">
                       {streakState.bestStreakDays} kun
                     </div>
                   </div>
-                  <div className="rounded-2xl p-2.5 eco-well text-center">
-                    <div className="text-[10px] font-bold text-[#73776C] uppercase flex items-center justify-center gap-1">
-                      <History className="w-3 h-3 text-[#54AFA0]" /> Oldingi
+                  <div className="rounded-2xl p-2.5 bg-[#6D442B] text-white text-center shadow-sm">
+                    <div className="text-[10px] font-bold text-white/80 uppercase flex items-center justify-center gap-1">
+                      <History className="w-3 h-3 text-[#FCD34D]" /> Oldingi
                     </div>
-                    <div className="font-mono tabular-nums text-sm font-black text-[#2F7569] mt-0.5">
+                    <div className="font-mono tabular-nums text-sm font-black text-white mt-0.5">
                       {streakState.previousStreakDays} kun
                     </div>
                   </div>
                 </div>
 
                 {/* Status + Uzbekistan Midnight Countdown */}
-                <div className="rounded-2xl px-3.5 py-2.5 eco-well text-xs text-[#26352A] space-y-1.5">
+                <div className="rounded-2xl px-3.5 py-2.5 bg-white border border-[#6D442B]/25 text-xs text-[#1C1917] space-y-1.5 shadow-sm">
                   <div className="flex items-center justify-between gap-2">
                     {streakState.claimedToday ? (
-                      <span className="text-[#3F7950] font-bold flex items-center gap-1.5">
+                      <span className="text-[#2D6A42] font-bold flex items-center gap-1.5">
                         <CheckCircle2 className="w-4 h-4 shrink-0" />
                         Bugungi +{justClaimedInfo?.rewardCoins ?? streakState.todayReward} EcoCoin olindi
                       </span>
                     ) : streakState.wasResetDueToInactivity ? (
-                      <span className="text-[#8B6545] font-semibold">
+                      <span className="text-[#B84233] font-bold">
                         Tanaffus sabab streak 0 ga tushdi · 1-kun (+50 EC)
                       </span>
                     ) : (
                       <span>
                         Bugungi bonus:{' '}
-                        <strong className="text-[#3F7950] font-mono tabular-nums">
+                        <strong className="text-[#2D6A42] font-mono tabular-nums">
                           +{streakState.todayReward.toLocaleString()} EC
                         </strong>
                       </span>
                     )}
-                    <span className="font-mono tabular-nums text-[#8B6545] font-bold shrink-0 text-[11px]">
+                    <span className="font-mono tabular-nums text-[#6D442B] font-bold shrink-0 text-[11px]">
                       Ertaga +{streakState.nextTomorrowReward.toLocaleString()}
                     </span>
                   </div>
 
-                  <div className="flex items-center justify-between pt-1 border-t border-[#8B6545]/16 text-[11px]">
-                    <span className="text-[#73776C] flex items-center gap-1.5">
-                      <Clock className="w-3.5 h-3.5 text-[#3F7950]" />
+                  <div className="flex items-center justify-between pt-1 border-t border-[#6D442B]/15 text-[11px]">
+                    <span className="text-[#5C554E] flex items-center gap-1.5">
+                      <Clock className="w-3.5 h-3.5 text-[#2D6A42]" />
                       Keyingi bonusgacha (UZT):
                     </span>
-                    <span className="font-mono tabular-nums font-black text-[#26352A] tracking-wider">
+                    <span className="font-mono tabular-nums font-black text-[#1C1917] tracking-wider">
                       {countdownText}
                     </span>
                   </div>
 
                   {justClaimedInfo?.transactionId && (
-                    <div className="flex items-center justify-between text-[10px] text-[#3F7950] font-mono">
+                    <div className="flex items-center justify-between text-[10px] text-[#2D6A42] font-mono">
                       <span>Tranzaksiya ID:</span>
                       <span className="truncate max-w-[200px]">{justClaimedInfo.transactionId}</span>
                     </div>
@@ -308,10 +308,10 @@ export const DailyStreakModal: React.FC<DailyStreakModalProps> = ({ isOpen, onCl
 
                 {/* Stage Title */}
                 <div className="flex items-center justify-between px-0.5 text-[11px] font-bold">
-                  <span className="text-[#3F7950] uppercase tracking-wider">
+                  <span className="text-[#2D6A42] uppercase tracking-wider">
                     {displayWindow.stageTitle}
                   </span>
-                  <span className="text-[#73776C]">
+                  <span className="text-[#5C554E]">
                     {displayWindow.startDay}–{displayWindow.endDay} kunlar
                   </span>
                 </div>
@@ -332,46 +332,46 @@ export const DailyStreakModal: React.FC<DailyStreakModalProps> = ({ isOpen, onCl
                           transition={isToday ? { duration: 2.1, repeat: Infinity, ease: 'easeInOut' } : undefined}
                           className={`relative rounded-2xl p-2.5 border transition-all text-center flex flex-col items-center justify-between min-h-[84px] ${
                             isToday
-                              ? 'bg-gradient-to-b from-[#FAF3E3] to-[#F2E5C6] border-[#D6A83E] shadow-[0_6px_18px_rgba(214,168,62,0.28)]'
+                              ? 'bg-[#B84233] border-[#933024] text-white shadow-[0_8px_20px_rgba(184,66,51,0.3)]'
                               : isDone
-                              ? 'bg-[#3F7950]/12 border-[#3F7950]/40 text-[#26352A]'
-                              : 'eco-well text-[#73776C] opacity-85'
+                              ? 'bg-[#2D6A42] border-[#1F4E30] text-white shadow-sm'
+                              : 'bg-white border-[#6D442B]/25 text-[#5C554E]'
                           }`}
                         >
                           <div className="w-full flex items-center justify-between text-[10px] font-bold">
-                            <span className={isToday ? 'text-[#8B6545]' : isDone ? 'text-[#3F7950]' : 'text-[#73776C]'}>
+                            <span className={isToday || isDone ? 'text-white/90' : 'text-[#5C554E]'}>
                               {card.dayNumber}-kun
                             </span>
                             {isDone ? (
-                              <CheckCircle2 className="w-3.5 h-3.5 text-[#3F7950] shrink-0" />
+                              <CheckCircle2 className="w-3.5 h-3.5 text-[#6EE7B7] shrink-0" />
                             ) : isToday ? (
-                              <Sparkles className="w-3.5 h-3.5 text-[#D6A83E] shrink-0" />
+                              <Sparkles className="w-3.5 h-3.5 text-[#FCD34D] shrink-0" />
                             ) : (
-                              <Lock className="w-3 h-3 text-[#8B6545]/55 shrink-0" />
+                              <Lock className="w-3 h-3 text-[#6D442B]/65 shrink-0" />
                             )}
                           </div>
 
                           <div
                             className={`inline-flex items-center gap-1 font-mono tabular-nums text-sm font-black mt-1 ${
-                              isToday ? 'text-[#26352A]' : isDone ? 'text-[#3F7950]' : 'text-[#73776C]'
+                              isToday ? 'text-[#FCD34D]' : isDone ? 'text-white' : 'text-[#1C1917]'
                             }`}
                           >
                             <img
                               src={ecoCoinBadgeImg}
                               alt=""
                               aria-hidden="true"
-                              className={`w-3.5 h-3.5 rounded-full object-cover shrink-0 ${!isToday && !isDone ? 'opacity-65' : ''}`}
+                              className={`w-3.5 h-3.5 rounded-full object-cover shrink-0 ${!isToday && !isDone ? 'opacity-70' : ''}`}
                             />
                             <span>+{card.reward}</span>
                           </div>
 
                           <div className="text-[10px] font-semibold mt-0.5">
                             {isDone ? (
-                              <span className="text-[#3F7950]">Olindi</span>
+                              <span className="text-[#6EE7B7]">Olindi</span>
                             ) : isToday ? (
-                              <span className="text-[#8B6545] font-bold">Bugun tayyor</span>
+                              <span className="text-white font-bold">Bugun tayyor</span>
                             ) : (
-                              <span className="text-[#73776C]">Yopiq</span>
+                              <span className="text-[#5C554E]">Yopiq</span>
                             )}
                           </div>
                         </motion.div>
@@ -383,14 +383,14 @@ export const DailyStreakModal: React.FC<DailyStreakModalProps> = ({ isOpen, onCl
                   <div
                     className={`relative overflow-hidden rounded-2xl p-3 border flex items-center justify-between gap-3 transition-all ${
                       isSeventhToday
-                        ? 'bg-gradient-to-r from-[#FAF3E3] via-[#F4E6C3] to-[#E8DCC5] border-[#D6A83E] shadow-[0_8px_22px_rgba(214,168,62,0.24)]'
+                        ? 'bg-[#B84233] border-[#933024] text-white shadow-[0_8px_22px_rgba(184,66,51,0.3)]'
                         : isSeventhDone
-                        ? 'bg-gradient-to-r from-[#3F7950]/12 to-[#54AFA0]/12 border-[#3F7950]/45'
-                        : 'eco-glass-subtle border-[#D6A83E]/35 opacity-95'
+                        ? 'bg-[#2D6A42] border-[#1F4E30] text-white'
+                        : 'bg-[#6D442B] border-[#52311E] text-white'
                     }`}
                   >
                     <div className="flex items-center gap-3 min-w-0">
-                      <div className="w-12 h-12 rounded-xl overflow-hidden border border-[#D6A83E]/60 bg-[#E8DCC5] shrink-0 shadow-sm">
+                      <div className="w-12 h-12 rounded-xl overflow-hidden border border-white/25 bg-[#1E1916] shrink-0 shadow-sm">
                         <img
                           src={dailyQuestChestImg}
                           alt={`${seventhCard.dayNumber}-kun maxsus sovg'a`}
@@ -398,10 +398,10 @@ export const DailyStreakModal: React.FC<DailyStreakModalProps> = ({ isOpen, onCl
                         />
                       </div>
                       <div className="min-w-0">
-                        <div className="text-xs font-extrabold text-[#8B6545]">
+                        <div className="text-xs font-extrabold text-[#FCD34D]">
                           {seventhCard.dayNumber}-kun · Haftalik Super Sovg&apos;a
                         </div>
-                        <p className="text-[11px] text-[#73776C] truncate mt-0.5">
+                        <p className="text-[11px] text-white/85 truncate mt-0.5">
                           {isSeventhDone
                             ? 'Haftalik super mukofot olindi!'
                             : isSeventhToday
@@ -412,24 +412,24 @@ export const DailyStreakModal: React.FC<DailyStreakModalProps> = ({ isOpen, onCl
                     </div>
 
                     <div className="text-right shrink-0 flex flex-col items-end gap-0.5">
-                      <div className="font-mono tabular-nums text-base font-black text-[#8B6545]">
+                      <div className="font-mono tabular-nums text-base font-black text-white">
                         +{seventhCard.reward.toLocaleString()} EC
                       </div>
                       <div className="text-[10px] font-bold flex items-center gap-1">
                         {isSeventhDone ? (
                           <>
-                            <Check className="w-3 h-3 text-[#3F7950]" />
-                            <span className="text-[#3F7950]">Olindi</span>
+                            <Check className="w-3 h-3 text-[#6EE7B7]" />
+                            <span className="text-[#6EE7B7]">Olindi</span>
                           </>
                         ) : isSeventhToday ? (
                           <>
-                            <Gift className="w-3 h-3 text-[#D6A83E]" />
-                            <span className="text-[#8B6545]">Tayyor</span>
+                            <Gift className="w-3 h-3 text-[#FCD34D]" />
+                            <span className="text-[#FCD34D]">Tayyor</span>
                           </>
                         ) : (
                           <>
-                            <Lock className="w-3 h-3 text-[#73776C]" />
-                            <span className="text-[#73776C]">Qulf</span>
+                            <Lock className="w-3 h-3 text-white/75" />
+                            <span className="text-white/75">Qulf</span>
                           </>
                         )}
                       </div>
@@ -449,19 +449,19 @@ export const DailyStreakModal: React.FC<DailyStreakModalProps> = ({ isOpen, onCl
                         key={fDay.dayNumber}
                         className={`rounded-2xl px-3 py-2 border flex items-center justify-between gap-2 ${
                           isFToday
-                            ? 'bg-[#FAF3E3] border-[#D6A83E] shadow-[0_6px_16px_rgba(214,168,62,0.24)]'
+                            ? 'bg-[#B84233] border-[#933024] text-white shadow-sm'
                             : isFClaimed
-                            ? 'bg-[#3F7950]/14 border-[#3F7950]/45'
-                            : 'eco-well'
+                            ? 'bg-[#2D6A42] border-[#1F4E30] text-white'
+                            : 'bg-[#1E1916] border-[#8B5A3C]/40 text-white'
                         }`}
                       >
                         <div className="flex items-center gap-1.5 min-w-0">
-                          <Trophy className={`w-3.5 h-3.5 shrink-0 ${isFToday || isFClaimed ? 'text-[#D6A83E]' : 'text-[#8B6545]/60'}`} />
-                          <span className="text-[11px] font-extrabold text-[#26352A] truncate">
+                          <Trophy className="w-3.5 h-3.5 shrink-0 text-[#FCD34D]" />
+                          <span className="text-[11px] font-extrabold text-white truncate">
                             {fDay.dayNumber}-kun
                           </span>
                         </div>
-                        <span className="font-mono tabular-nums text-xs font-black text-[#8B6545] shrink-0">
+                        <span className="font-mono tabular-nums text-xs font-black text-[#FCD34D] shrink-0">
                           +{fDay.reward.toLocaleString()} EC
                         </span>
                       </div>
@@ -470,29 +470,29 @@ export const DailyStreakModal: React.FC<DailyStreakModalProps> = ({ isOpen, onCl
                 </div>
 
                 {/* Monthly Progress Indicator (Days Checked + Wheel Unlock) */}
-                <div className="rounded-2xl p-3 eco-well space-y-2">
+                <div className="rounded-2xl p-3 bg-white border border-[#6D442B]/25 space-y-2 shadow-sm">
                   <div className="flex items-center justify-between text-[11px]">
-                    <span className="font-bold text-[#26352A]">
+                    <span className="font-bold text-[#1C1917]">
                       Oylik faollik ({monthInfo.monthKey})
                     </span>
-                    <span className="font-mono tabular-nums font-black text-[#3F7950]">
+                    <span className="font-mono tabular-nums font-black text-[#2D6A42]">
                       {wheelStatus.monthlyActiveDays}/{wheelStatus.requiredDays} kun · Baraban
                     </span>
                   </div>
                   <div className="w-full h-2 rounded-full bg-[#E8DCC5] overflow-hidden">
                     <div
                       style={{ width: `${wheelStatus.progressPercent}%` }}
-                      className="h-full rounded-full bg-gradient-to-r from-[#3F7950] via-[#69A96B] to-[#D6A83E] transition-all duration-500"
+                      className="h-full rounded-full bg-gradient-to-r from-[#2D6A42] via-[#6D442B] to-[#B84233] transition-all duration-500"
                     />
                   </div>
-                  <div className="flex items-center justify-between text-[10px] text-[#73776C]">
+                  <div className="flex items-center justify-between text-[10px] text-[#5C554E]">
                     <span>
                       Oy kuni: {monthInfo.dayOfMonth}/{monthInfo.daysInMonth}
                     </span>
                     <button
                       type="button"
                       onClick={() => setActiveTab('wheel')}
-                      className="text-[#3F7950] hover:underline font-bold cursor-pointer"
+                      className="text-[#B84233] hover:underline font-bold cursor-pointer"
                     >
                       {wheelStatus.canSpinNow ? 'Barabanni aylantirish →' : 'Oylik barabanni ko‘rish →'}
                     </button>
@@ -505,9 +505,9 @@ export const DailyStreakModal: React.FC<DailyStreakModalProps> = ({ isOpen, onCl
                     <button
                       type="button"
                       onClick={onClose}
-                      className="w-full min-h-[48px] px-5 py-3 rounded-2xl bg-[#3F7950]/12 hover:bg-[#3F7950]/20 border border-[#3F7950]/35 text-[#26352A] font-bold text-sm flex items-center justify-center gap-2 transition-colors cursor-pointer"
+                      className="w-full min-h-[48px] px-5 py-3 rounded-2xl eco-btn-charcoal font-bold text-sm flex items-center justify-center gap-2 transition-colors cursor-pointer"
                     >
-                      <CheckCircle2 className="w-4 h-4 text-[#3F7950] shrink-0" />
+                      <CheckCircle2 className="w-4 h-4 text-[#6EE7B7] shrink-0" />
                       <span>Bugungi bonus olindi · Yopish</span>
                     </button>
                   ) : (
@@ -515,7 +515,7 @@ export const DailyStreakModal: React.FC<DailyStreakModalProps> = ({ isOpen, onCl
                       type="button"
                       disabled={isClaiming}
                       onClick={handleClaim}
-                      className="w-full min-h-[48px] px-5 py-3 rounded-2xl eco-btn-neon font-black text-sm flex items-center justify-center gap-2 transition-all cursor-pointer disabled:opacity-60 disabled:cursor-not-allowed"
+                      className="w-full min-h-[48px] px-5 py-3 rounded-2xl eco-btn-crimson font-black text-sm flex items-center justify-center gap-2 transition-all cursor-pointer disabled:opacity-60 disabled:cursor-not-allowed"
                     >
                       <Gift className="w-4.5 h-4.5 shrink-0" />
                       <span className="tabular-nums">

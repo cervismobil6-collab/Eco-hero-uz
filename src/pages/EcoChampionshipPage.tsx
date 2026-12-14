@@ -193,12 +193,12 @@ export const EcoChampionshipPage: React.FC = () => {
   }
 
   return (
-    <div className="max-w-7xl mx-auto px-3 sm:px-5 py-3 sm:py-4 space-y-3.5 pb-24 text-[#26352A]">
+    <div className="max-w-7xl mx-auto px-3 sm:px-5 py-3 sm:py-4 space-y-3.5 pb-24 text-[#1C1917]">
       {/* 1. Premium Nature Arena Header */}
-      <Eco3DSurface variant="vivid" className="p-3 sm:p-4 text-[#26352A]">
+      <Eco3DSurface variant="charcoal" className="p-3 sm:p-4 text-white">
         <div className="relative z-10 flex flex-col lg:flex-row lg:items-center justify-between gap-3">
           <div className="flex items-center gap-3 max-w-2xl">
-            <div className="eco-photo-frame w-12 h-12 sm:w-14 sm:h-14 rounded-xl shrink-0">
+            <div className="w-12 h-12 sm:w-14 sm:h-14 rounded-xl border border-[#8B5A3C]/60 overflow-hidden shrink-0">
               <img
                 src={homeChampionshipCupImg}
                 alt="Chempionat Kubogi"
@@ -206,51 +206,51 @@ export const EcoChampionshipPage: React.FC = () => {
               />
             </div>
             <div className="space-y-0.5 min-w-0">
-              <EcoMetaLine items={['EcoHero Milliy Chempionati', 'Jonli']} />
-              <h1 className="text-lg sm:text-2xl font-extrabold tracking-tight text-balance text-[#26352A]">
-                3 Bosqichli Ekologik Liga
+              <EcoMetaLine items={['EcoHero Milliy Chempionati', 'Jonli']} className="text-[#E06A59]" />
+              <h1 className="text-lg sm:text-2xl font-extrabold tracking-tight text-balance text-white">
+                3 Bosqichli <span className="text-[#6EE7B7]">Ekologik Liga</span>
               </h1>
-              <p className="text-[11px] sm:text-xs text-[#73776C] leading-snug">
-                Tuman <span className="text-[#3F7950] font-semibold">oylik</span>, Viloyat va Respublika{' '}
-                <span className="text-[#8B6545] font-semibold">3 oylik</span> bosqich. Viloyatga faqat TOP-3 g&apos;oliblar chiqadi.
+              <p className="text-[11px] sm:text-xs text-[#D6CEC5] leading-snug">
+                Tuman <span className="text-[#6EE7B7] font-semibold">oylik</span>, Viloyat va Respublika{' '}
+                <span className="text-[#FCD34D] font-semibold">3 oylik</span> bosqich. Viloyatga faqat TOP-3 g&apos;oliblar chiqadi.
               </p>
             </div>
           </div>
 
           {/* Live Stage Countdown + Real Totals */}
           <div className="grid grid-cols-2 sm:grid-cols-3 gap-2 shrink-0">
-            <div className="col-span-2 sm:col-span-1 p-2 sm:p-2.5 rounded-xl eco-well text-center">
-              <div className="flex items-center justify-center gap-1 text-[10px] text-[#73776C]">
-                <Clock className="w-3 h-3 text-[#3F7950]" />
+            <div className="col-span-2 sm:col-span-1 p-2 sm:p-2.5 rounded-xl bg-[#B84233] border border-white/15 text-center text-white">
+              <div className="flex items-center justify-center gap-1 text-[10px] text-white/90">
+                <Clock className="w-3 h-3 text-white" />
                 <span>Tugashiga</span>
               </div>
-              <div className="text-xs sm:text-sm font-extrabold font-mono tabular-nums text-[#3F7950] mt-0.5 whitespace-nowrap">
+              <div className="text-xs sm:text-sm font-extrabold font-mono tabular-nums text-white mt-0.5 whitespace-nowrap">
                 {stageCountdown.days}k {String(stageCountdown.hours).padStart(2, '0')}s{' '}
                 {String(stageCountdown.minutes).padStart(2, '0')}d{' '}
-                <span className="text-[#26352A]">{String(stageCountdown.seconds).padStart(2, '0')}</span>
+                <span className="text-[#FCD34D]">{String(stageCountdown.seconds).padStart(2, '0')}</span>
               </div>
-              <div className="text-[9.5px] text-[#73776C] mt-0.5">{currentStageSchedule.cycleLabel}</div>
+              <div className="text-[9.5px] text-white/80 mt-0.5">{currentStageSchedule.cycleLabel}</div>
             </div>
-            <div className="p-2 sm:p-2.5 rounded-xl eco-well text-center">
-              <div className="text-[10px] text-[#73776C]">Maktablar</div>
-              <div className="text-sm sm:text-base font-extrabold font-mono tabular-nums text-[#26352A] mt-0.5">
+            <div className="p-2 sm:p-2.5 rounded-xl bg-[#2D6A42] border border-white/15 text-center text-white">
+              <div className="text-[10px] text-white/85">Maktablar</div>
+              <div className="text-sm sm:text-base font-extrabold font-mono tabular-nums text-white mt-0.5">
                 <AnimatedMetricNumber value={totalSchoolsDisplay} />
               </div>
               {typeof liveData?.totals?.allPlatformSchools === 'number' &&
                 liveData.totals.allPlatformSchools > totalSchoolsDisplay && (
-                  <div className="text-[9.5px] text-[#73776C] tabular-nums mt-0.5">
+                  <div className="text-[9.5px] text-white/80 tabular-nums mt-0.5">
                     Jami: {liveData.totals.allPlatformSchools.toLocaleString()}
                   </div>
                 )}
             </div>
-            <div className="p-2 sm:p-2.5 rounded-xl eco-well text-center">
-              <div className="text-[10px] text-[#73776C]">Qatnashchilar</div>
-              <div className="text-sm sm:text-base font-extrabold font-mono tabular-nums text-[#8B6545] mt-0.5">
+            <div className="p-2 sm:p-2.5 rounded-xl bg-[#6D442B] border border-white/15 text-center text-white">
+              <div className="text-[10px] text-white/85">Qatnashchilar</div>
+              <div className="text-sm sm:text-base font-extrabold font-mono tabular-nums text-[#FCD34D] mt-0.5">
                 <AnimatedMetricNumber value={totalStudentsDisplay} />
               </div>
               {typeof liveData?.totals?.allPlatformUsers === 'number' &&
                 liveData.totals.allPlatformUsers > totalStudentsDisplay && (
-                  <div className="text-[9.5px] text-[#73776C] tabular-nums mt-0.5">
+                  <div className="text-[9.5px] text-white/80 tabular-nums mt-0.5">
                     Jami: {liveData.totals.allPlatformUsers.toLocaleString()}
                   </div>
                 )}
@@ -268,6 +268,7 @@ export const EcoChampionshipPage: React.FC = () => {
             cycle: '1 oyda 1 marta',
             icon: MapPin,
             locked: false,
+            activeClass: 'eco-btn-neon border-[#2D6A42]',
           },
           {
             id: 'regional' as CompetitionLevel,
@@ -275,6 +276,7 @@ export const EcoChampionshipPage: React.FC = () => {
             cycle: '3 oyda 1 marta',
             icon: Building2,
             locked: Boolean(eligibility && !eligibility.regionalUnlocked),
+            activeClass: 'eco-btn-crimson border-[#B84233]',
           },
           {
             id: 'national' as CompetitionLevel,
@@ -282,6 +284,7 @@ export const EcoChampionshipPage: React.FC = () => {
             cycle: '3 oyda 1 marta',
             icon: Globe,
             locked: false,
+            activeClass: 'eco-btn-brown border-[#6D442B]',
           },
         ].map((stage) => {
           const Icon = stage.icon;
@@ -296,19 +299,19 @@ export const EcoChampionshipPage: React.FC = () => {
               }}
               className={`min-h-[50px] p-2 sm:p-2.5 rounded-xl border text-left transition-all cursor-pointer flex flex-col justify-between gap-1 ${
                 isActive
-                  ? 'eco-btn-neon border-[#3F7950]'
-                  : 'eco-glass-card text-[#26352A] hover:border-[#3F7950]/40'
+                  ? stage.activeClass
+                  : 'eco-glass-card text-[#1C1917] hover:border-[#6D442B]/45'
               }`}
             >
               <div className="flex items-center justify-between gap-1">
-                <Icon className={`w-3.5 h-3.5 shrink-0 ${isActive ? 'text-[#F5F1E7]' : 'text-[#3F7950]'}`} />
+                <Icon className={`w-3.5 h-3.5 shrink-0 ${isActive ? 'text-white' : 'text-[#2D6A42]'}`} />
                 {stage.locked && (
-                  <Lock className={`w-3 h-3 shrink-0 ${isActive ? 'text-[#F5F1E7]' : 'text-[#8B6545]'}`} />
+                  <Lock className={`w-3 h-3 shrink-0 ${isActive ? 'text-white' : 'text-[#B84233]'}`} />
                 )}
               </div>
               <div>
                 <div className="text-[11px] sm:text-xs font-extrabold leading-tight truncate">{stage.label}</div>
-                <div className={`text-[9.5px] font-semibold mt-0.5 truncate ${isActive ? 'text-[#F5F1E7]/85' : 'text-[#73776C]'}`}>
+                <div className={`text-[9.5px] font-semibold mt-0.5 truncate ${isActive ? 'text-white/85' : 'text-[#5C554E]'}`}>
                   {stage.cycle}
                 </div>
               </div>
@@ -376,9 +379,9 @@ export const EcoChampionshipPage: React.FC = () => {
           </Eco3DSurface>
 
           {/* Real Past Winners Archive Callout */}
-          <Eco3DSurface variant="vivid" className="p-3 sm:p-3.5 border-[#D6A83E]/35 space-y-2.5">
+          <Eco3DSurface variant="brown" className="p-3 sm:p-3.5 space-y-2.5 text-white">
             <div className="flex items-center gap-2.5">
-              <div className="eco-photo-frame w-10 h-10 rounded-xl shrink-0">
+              <div className="w-10 h-10 rounded-xl border border-white/25 overflow-hidden shrink-0">
                 <img
                   src={ecoMedalPodiumImg}
                   alt="G'oliblar arxivi"
@@ -386,8 +389,8 @@ export const EcoChampionshipPage: React.FC = () => {
                 />
               </div>
               <div>
-                <h3 className="text-xs sm:text-sm font-extrabold text-[#26352A]">G'oliblar arxivi</h3>
-                <p className="text-[11px] text-[#73776C] tabular-nums">
+                <h3 className="text-xs sm:text-sm font-extrabold text-white">G'oliblar arxivi</h3>
+                <p className="text-[11px] text-white/80 tabular-nums">
                   {recentWinners.length > 0
                     ? `${recentWinners.length} ta rasmiy taqdirlash qayd etilgan`
                     : "Hozircha arxiv yozuvlari yo'q"}
@@ -397,7 +400,7 @@ export const EcoChampionshipPage: React.FC = () => {
             <button
               type="button"
               onClick={() => setShowArchiveModal(true)}
-              className="w-full min-h-[38px] px-3.5 py-2 rounded-xl eco-btn-gold text-xs transition-all cursor-pointer"
+              className="w-full min-h-[38px] px-3.5 py-2 rounded-xl eco-btn-charcoal text-xs transition-all cursor-pointer"
             >
               Arxivni ko'rish
             </button>
@@ -407,11 +410,11 @@ export const EcoChampionshipPage: React.FC = () => {
         {/* Right Live Rankings Board */}
         <div className="lg:col-span-8 space-y-4">
           {/* Sub-Tabs + Search */}
-          <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
-            <div className="grid grid-cols-2 p-1 rounded-xl eco-glass-subtle">
+          <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 p-2 rounded-xl bg-[#1E1916]/94 border border-[#8B5A3C]/45 shadow-md">
+            <div className="grid grid-cols-2 p-1 rounded-xl bg-[#2C2420]">
               {[
-                { id: 'schools' as const, label: 'Maktablar' },
-                { id: 'students' as const, label: "O'quvchilar" },
+                { id: 'schools' as const, label: 'Maktablar', activeCls: 'eco-btn-neon' },
+                { id: 'students' as const, label: "O'quvchilar", activeCls: 'eco-btn-crimson' },
               ].map((tab) => (
                 <button
                   key={tab.id}
@@ -420,10 +423,10 @@ export const EcoChampionshipPage: React.FC = () => {
                     triggerHaptic('light');
                     setActiveEntity(tab.id);
                   }}
-                  className={`min-h-[44px] px-4 py-2 rounded-lg text-xs font-bold whitespace-nowrap transition-all cursor-pointer ${
+                  className={`min-h-[40px] px-4 py-2 rounded-lg text-xs font-bold whitespace-nowrap transition-all cursor-pointer ${
                     activeEntity === tab.id
-                      ? 'eco-btn-neon'
-                      : 'text-[#73776C] hover:text-[#26352A]'
+                      ? tab.activeCls
+                      : 'text-[#D6CEC5] hover:text-white'
                   }`}
                 >
                   {tab.label}
@@ -432,13 +435,13 @@ export const EcoChampionshipPage: React.FC = () => {
             </div>
 
             <div className="relative flex-1 sm:max-w-xs">
-              <Search className="w-4 h-4 absolute left-3.5 top-1/2 -translate-y-1/2 text-[#73776C]" />
+              <Search className="w-4 h-4 absolute left-3.5 top-1/2 -translate-y-1/2 text-[#D69E2E]" />
               <input
                 type="text"
                 value={searchQuery}
                 onChange={(e) => setSearchQuery(e.target.value)}
                 placeholder="Ism yoki maktab qidirish..."
-                className="w-full min-h-[44px] pl-10 pr-4 py-2 rounded-xl eco-glass-input text-xs sm:text-sm"
+                className="w-full min-h-[40px] pl-10 pr-4 py-2 rounded-xl bg-[#2C2420] border border-[#8B5A3C]/50 text-white placeholder:text-[#A89C91] text-xs sm:text-sm outline-none focus:border-[#6EE7B7]"
               />
             </div>
           </div>
@@ -513,26 +516,26 @@ export const EcoChampionshipPage: React.FC = () => {
 
                   const podiumTheme =
                     rank === 1
-                      ? 'from-[#FAF3E3] via-[#F5F1E7] to-[#E8DCC5] border-[#D6A83E]/65 shadow-lg shadow-[#D6A83E]/15'
+                      ? 'bg-gradient-to-b from-[#9E3329] to-[#7D241C] border-[#FCD34D]/65 text-white shadow-lg shadow-[#9E3329]/25'
                       : rank === 2
-                      ? 'from-[#EAF3EC] via-[#F5F1E7] to-[#E8DCC5] border-[#3F7950]/45'
-                      : 'from-[#F7ECE1] via-[#F5F1E7] to-[#E8DCC5] border-[#B58A60]/50';
+                      ? 'bg-gradient-to-b from-[#245536] to-[#1D442B] border-white/25 text-white shadow-md'
+                      : 'bg-gradient-to-b from-[#1E1916] to-[#2C2420] border-[#8B5A3C]/55 text-white shadow-md';
 
                   const medalColor =
                     rank === 1
-                      ? 'bg-[#D6A83E] text-[#26352A]'
+                      ? 'bg-[#FCD34D] text-[#1C1917]'
                       : rank === 2
-                      ? 'bg-[#3F7950] text-[#F5F1E7]'
-                      : 'bg-[#8B6545] text-[#F5F1E7]';
+                      ? 'bg-white text-[#245536]'
+                      : 'bg-[#8B5A3C] text-white';
 
                   return (
                     <motion.div
                       key={isSchool ? schoolItem!.id : studentItem!.uid}
                       initial={{ opacity: 0, y: 12 }}
                       animate={{ opacity: 1, y: 0 }}
-                      className={`rounded-xl sm:rounded-2xl bg-gradient-to-b backdrop-blur-md ${podiumTheme} border p-2 sm:p-3 text-center flex flex-col items-center justify-between gap-1.5 ${
+                      className={`rounded-xl sm:rounded-2xl ${podiumTheme} border p-2 sm:p-3 text-center flex flex-col items-center justify-between gap-1.5 ${
                         isFirst ? 'min-h-[150px] sm:min-h-[175px]' : 'min-h-[132px] sm:min-h-[152px]'
-                      } ${isMine ? 'ring-2 ring-[#3F7950]' : ''}`}
+                      } ${isMine ? 'ring-2 ring-[#FCD34D]' : ''}`}
                     >
                       <div className="flex flex-col items-center gap-1">
                         <div className={`w-6 h-6 sm:w-7 sm:h-7 rounded-lg ${medalColor} font-black text-[11px] flex items-center justify-center shadow-sm`}>
@@ -540,7 +543,7 @@ export const EcoChampionshipPage: React.FC = () => {
                         </div>
 
                         {isSchool ? (
-                          <div className="w-9 h-9 sm:w-10 sm:h-10 rounded-xl bg-[#EAF3EC] border border-[#3F7950]/25 flex items-center justify-center text-[#3F7950]">
+                          <div className="w-9 h-9 sm:w-10 sm:h-10 rounded-xl bg-white/15 border border-white/20 flex items-center justify-center text-white">
                             <Building2 className="w-4 h-4 sm:w-5 sm:h-5" />
                           </div>
                         ) : studentItem?.avatarUrl ? (
@@ -548,27 +551,27 @@ export const EcoChampionshipPage: React.FC = () => {
                             src={resolveMediaUrl(studentItem.avatarUrl)}
                             referrerPolicy="no-referrer"
                             alt={title}
-                            className="w-9 h-9 sm:w-10 sm:h-10 rounded-xl object-cover border border-[#3F7950]/30"
+                            className="w-9 h-9 sm:w-10 sm:h-10 rounded-xl object-cover border border-white/30"
                           />
                         ) : (
-                          <div className="w-9 h-9 sm:w-10 sm:h-10 rounded-xl bg-[#EAF3EC] border border-[#3F7950]/25 flex items-center justify-center text-xs font-extrabold text-[#3F7950]">
+                          <div className="w-9 h-9 sm:w-10 sm:h-10 rounded-xl bg-white/15 border border-white/20 flex items-center justify-center text-xs font-extrabold text-white">
                             {getInitials(title)}
                           </div>
                         )}
                       </div>
 
                       <div className="w-full space-y-0.5 min-w-0">
-                        <div className="text-[11px] sm:text-xs font-extrabold text-[#26352A] line-clamp-2 leading-tight">
+                        <div className="text-[11px] sm:text-xs font-extrabold text-white line-clamp-2 leading-tight">
                           {title}
                         </div>
-                        <div className="text-[9.5px] text-[#73776C] truncate">{sub}</div>
+                        <div className="text-[9.5px] text-white/80 truncate">{sub}</div>
                       </div>
 
-                      <div className="w-full pt-1 border-t border-[#8B6545]/15">
-                        <div className="text-xs sm:text-sm font-black font-mono tabular-nums text-[#3F7950]">
+                      <div className="w-full pt-1 border-t border-white/15">
+                        <div className="text-xs sm:text-sm font-black font-mono tabular-nums text-[#FCD34D]">
                           {pts.toLocaleString()}
                         </div>
-                        <div className="text-[9px] text-[#8B6545] font-semibold">Viloyatga yo'llanma</div>
+                        <div className="text-[9px] text-white/80 font-semibold">Viloyatga yo'llanma</div>
                       </div>
                     </motion.div>
                   );
@@ -577,9 +580,9 @@ export const EcoChampionshipPage: React.FC = () => {
 
               {/* STUDENT-RANKING STYLE LIVE LIST */}
               <div className="space-y-2">
-                <div className="flex items-center justify-between text-xs text-[#73776C] px-1">
-                  <span>Jonli jadval · {activeItems.length} ta ishtirokchi</span>
-                  <span>Ballar EcoCoin + faollikdan hisoblanadi</span>
+                <div className="flex items-center justify-between text-xs text-white bg-[#1E1916]/88 px-3 py-2 rounded-xl border border-[#8B5A3C]/40">
+                  <span className="font-bold">Jonli jadval · {activeItems.length} ta ishtirokchi</span>
+                  <span className="text-[#D6CEC5]">Ballar EcoCoin + faollikdan hisoblanadi</span>
                 </div>
 
                 <div className="space-y-2">
@@ -670,26 +673,26 @@ export const EcoChampionshipPage: React.FC = () => {
                 {/* Pinned Own School / Own Rank Strip */}
                 {((activeEntity === 'schools' && myOwnSchoolEntry && myOwnSchoolEntry.rank > 3) ||
                   (activeEntity === 'students' && myOwnStudentEntry && myOwnStudentEntry.rank > 3)) && (
-                  <div className="p-3.5 rounded-2xl eco-glass-panel border-[#3F7950]/50 text-[#26352A] flex items-center justify-between gap-3">
+                  <Eco3DSurface variant="green" className="p-3.5 rounded-2xl text-white flex items-center justify-between gap-3">
                     <div className="flex items-center gap-3 min-w-0">
-                      <CheckCircle2 className="w-5 h-5 text-[#3F7950] shrink-0" />
+                      <CheckCircle2 className="w-5 h-5 text-[#6EE7B7] shrink-0" />
                       <div className="min-w-0">
-                        <div className="text-xs font-bold text-[#3F7950]">
+                        <div className="text-xs font-bold text-[#6EE7B7]">
                           {activeEntity === 'schools' ? "Sizning maktabingiz o'rni" : "Sizning joriy o'rningiz"}
                         </div>
-                        <div className="text-sm font-extrabold truncate text-[#26352A]">
+                        <div className="text-sm font-extrabold truncate text-white">
                           #{activeEntity === 'schools' ? myOwnSchoolEntry!.rank : myOwnStudentEntry!.rank} ·{' '}
                           {activeEntity === 'schools' ? myOwnSchoolEntry!.name : myOwnStudentEntry!.name}
                         </div>
                       </div>
                     </div>
                     <div className="text-right shrink-0 font-mono tabular-nums">
-                      <div className="text-sm font-black text-[#8B6545]">
+                      <div className="text-sm font-black text-[#FCD34D]">
                         {(activeEntity === 'schools' ? myOwnSchoolEntry!.points : myOwnStudentEntry!.points).toLocaleString()}
                       </div>
-                      <div className="text-[10px] text-[#3F7950]">Ball</div>
+                      <div className="text-[10px] text-white/80">Ball</div>
                     </div>
-                  </div>
+                  </Eco3DSurface>
                 )}
               </div>
             </>

@@ -4,51 +4,55 @@
 
 @layer base {
   :root {
-    --eco-cream: #F5F1E7;
-    --eco-beige: #E8DCC5;
-    --eco-forest: #3F7950;
-    --eco-fresh: #69A96B;
-    --eco-brown: #8B6545;
-    --eco-warm-brown: #B58A60;
-    --eco-gold: #D6A83E;
-    --eco-turquoise: #54AFA0;
-    --eco-primary: #3F7950;
-    --eco-secondary: #D6A83E;
-    --eco-void: #F5F1E7;
-    --eco-canopy: #FAF7F0;
-    --eco-surface: #F5F1E7;
-    --eco-moss: #E8DCC5;
-    --eco-accent: #69A96B;
-    --eco-button: #3F7950;
-    --eco-button-text: #F5F1E7;
-    --eco-text: #26352A;
-    --eco-muted: #73776C;
-    --eco-border: rgba(139, 101, 69, 0.18);
-    --eco-accent-soft: rgba(63, 121, 80, 0.12);
+    --eco-cream: #FFFFFF;
+    --eco-beige: #EDE3D5;
+    --eco-forest: #2D6A42;
+    --eco-fresh: #529963;
+    --eco-brown: #6D442B;
+    --eco-warm-brown: #8B5A3C;
+    --eco-crimson: #B84233;
+    --eco-charcoal: #1C1917;
+    --eco-gold: #D69E2E;
+    --eco-turquoise: #2D6A42;
+    --eco-primary: #2D6A42;
+    --eco-secondary: #B84233;
+    --eco-void: #1E1916;
+    --eco-canopy: #FFFFFF;
+    --eco-surface: #FAF7F2;
+    --eco-moss: #EDE3D5;
+    --eco-accent: #529963;
+    --eco-button: #2D6A42;
+    --eco-button-text: #FFFFFF;
+    --eco-text: #1C1917;
+    --eco-muted: #5C554E;
+    --eco-border: rgba(109, 68, 43, 0.24);
+    --eco-accent-soft: rgba(45, 106, 66, 0.14);
   }
 
   .dark {
-    --eco-cream: #F5F1E7;
-    --eco-beige: #E8DCC5;
-    --eco-forest: #3F7950;
-    --eco-fresh: #69A96B;
-    --eco-brown: #8B6545;
-    --eco-warm-brown: #B58A60;
-    --eco-gold: #D6A83E;
-    --eco-turquoise: #54AFA0;
-    --eco-primary: #3F7950;
-    --eco-secondary: #D6A83E;
-    --eco-void: #EDE4D3;
-    --eco-canopy: #F5F1E7;
-    --eco-surface: #EFE7D6;
-    --eco-moss: #E8DCC5;
-    --eco-accent: #69A96B;
-    --eco-button: #3F7950;
-    --eco-button-text: #F5F1E7;
-    --eco-text: #26352A;
-    --eco-muted: #73776C;
-    --eco-border: rgba(139, 101, 69, 0.22);
-    --eco-accent-soft: rgba(63, 121, 80, 0.14);
+    --eco-cream: #FFFFFF;
+    --eco-beige: #EDE3D5;
+    --eco-forest: #2D6A42;
+    --eco-fresh: #529963;
+    --eco-brown: #6D442B;
+    --eco-warm-brown: #8B5A3C;
+    --eco-crimson: #B84233;
+    --eco-charcoal: #1C1917;
+    --eco-gold: #D69E2E;
+    --eco-turquoise: #2D6A42;
+    --eco-primary: #2D6A42;
+    --eco-secondary: #B84233;
+    --eco-void: #1A1614;
+    --eco-canopy: #FAF7F2;
+    --eco-surface: #FAF7F2;
+    --eco-moss: #EDE3D5;
+    --eco-accent: #529963;
+    --eco-button: #2D6A42;
+    --eco-button-text: #FFFFFF;
+    --eco-text: #1C1917;
+    --eco-muted: #5C554E;
+    --eco-border: rgba(109, 68, 43, 0.28);
+    --eco-accent-soft: rgba(45, 106, 66, 0.16);
   }
 
   html,
@@ -76,193 +80,282 @@
   }
 }
 
-/* Unified Cream & Natural Nature Glassmorphism Tokens */
+/* 5-Color Balanced Palette: Charcoal Black (#1C1917), Earth Brown (#6D442B), Terracotta Red (#B84233), Forest Green (#2D6A42), Crisp White (#FFFFFF) */
 .eco-glass {
-  background: linear-gradient(155deg, rgba(245, 241, 231, 0.84) 0%, rgba(232, 220, 197, 0.78) 100%);
-  backdrop-filter: blur(16px) saturate(130%);
-  -webkit-backdrop-filter: blur(16px) saturate(130%);
-  border: 1px solid rgba(139, 101, 69, 0.18);
+  background: linear-gradient(155deg, rgba(255, 255, 255, 0.94) 0%, rgba(248, 243, 236, 0.90) 100%);
+  backdrop-filter: blur(16px) saturate(135%);
+  -webkit-backdrop-filter: blur(16px) saturate(135%);
+  border: 1px solid rgba(28, 25, 23, 0.14);
   box-shadow:
-    0 10px 28px -12px rgba(38, 53, 42, 0.15),
-    inset 0 1px 0 rgba(255, 255, 255, 0.75);
-  color: #26352A;
+    0 12px 28px -12px rgba(28, 25, 23, 0.24),
+    inset 0 1px 0 rgba(255, 255, 255, 0.92);
+  color: #1C1917;
 }
 
 .dark .eco-glass {
-  background: linear-gradient(155deg, rgba(239, 231, 214, 0.88) 0%, rgba(232, 220, 197, 0.82) 100%);
-  border: 1px solid rgba(139, 101, 69, 0.22);
+  background: linear-gradient(155deg, rgba(255, 255, 255, 0.94) 0%, rgba(246, 240, 232, 0.90) 100%);
+  border: 1px solid rgba(109, 68, 43, 0.24);
 }
 
 .eco-surface {
-  background: linear-gradient(160deg, rgba(245, 241, 231, 0.88) 0%, rgba(232, 220, 197, 0.82) 100%);
-  backdrop-filter: blur(14px) saturate(128%);
-  -webkit-backdrop-filter: blur(14px) saturate(128%);
-  border: 1px solid rgba(139, 101, 69, 0.17);
+  background: linear-gradient(160deg, rgba(255, 255, 255, 0.96) 0%, rgba(247, 241, 233, 0.92) 100%);
+  backdrop-filter: blur(14px) saturate(130%);
+  -webkit-backdrop-filter: blur(14px) saturate(130%);
+  border: 1px solid rgba(109, 68, 43, 0.22);
   box-shadow:
-    0 10px 24px -12px rgba(38, 53, 42, 0.14),
-    inset 0 1px 0 rgba(255, 255, 255, 0.78);
-  color: #26352A;
+    0 12px 26px -12px rgba(28, 25, 23, 0.22),
+    inset 0 1px 0 rgba(255, 255, 255, 0.94);
+  color: #1C1917;
 }
 
 .dark .eco-surface {
-  background: linear-gradient(160deg, rgba(239, 231, 214, 0.90) 0%, rgba(232, 220, 197, 0.84) 100%);
-  border: 1px solid rgba(139, 101, 69, 0.22);
+  background: linear-gradient(160deg, rgba(255, 255, 255, 0.95) 0%, rgba(246, 240, 232, 0.92) 100%);
+  border: 1px solid rgba(109, 68, 43, 0.25);
 }
 
+/* Crisp White Card */
 .eco-glass-card {
-  background: linear-gradient(155deg, rgba(245, 241, 231, 0.86) 0%, rgba(232, 220, 197, 0.79) 100%);
+  background: rgba(255, 255, 255, 0.95);
   backdrop-filter: blur(14px) saturate(130%);
   -webkit-backdrop-filter: blur(14px) saturate(130%);
-  border: 1px solid rgba(139, 101, 69, 0.17);
+  border: 1px solid rgba(28, 25, 23, 0.13);
   box-shadow:
-    0 12px 28px -14px rgba(38, 53, 42, 0.14),
-    inset 0 1px 0 rgba(255, 255, 255, 0.82);
-  color: #26352A;
+    0 14px 30px -14px rgba(28, 25, 23, 0.24),
+    inset 0 1px 0 #FFFFFF;
+  color: #1C1917;
 }
 
+/* Warm Brown-Trimmed Panel */
 .eco-glass-panel {
-  background: linear-gradient(160deg, rgba(245, 241, 231, 0.92) 0%, rgba(232, 220, 197, 0.86) 100%);
+  background: linear-gradient(160deg, rgba(255, 255, 255, 0.96) 0%, rgba(245, 236, 224, 0.94) 100%);
   backdrop-filter: blur(18px) saturate(135%);
   -webkit-backdrop-filter: blur(18px) saturate(135%);
-  border: 1px solid rgba(63, 121, 80, 0.20);
+  border: 1.5px solid rgba(109, 68, 43, 0.28);
   box-shadow:
-    0 16px 36px -14px rgba(38, 53, 42, 0.18),
-    inset 0 1px 0 rgba(255, 255, 255, 0.86);
-  color: #26352A;
+    0 18px 36px -14px rgba(28, 25, 23, 0.25),
+    inset 0 1px 0 rgba(255, 255, 255, 0.95);
+  color: #1C1917;
 }
 
+/* Multi-Accent Signature Hero/Featured Surface (White + Green & Terracotta tint) */
 .eco-glass-vivid {
-  background: linear-gradient(145deg, rgba(245, 241, 231, 0.92) 0%, rgba(232, 220, 197, 0.83) 68%, rgba(105, 169, 107, 0.13) 100%);
-  backdrop-filter: blur(16px) saturate(134%);
-  -webkit-backdrop-filter: blur(16px) saturate(134%);
-  border: 1px solid rgba(63, 121, 80, 0.23);
+  background: linear-gradient(142deg, rgba(255, 255, 255, 0.97) 0%, rgba(251, 247, 241, 0.95) 64%, rgba(45, 106, 66, 0.08) 86%, rgba(184, 66, 51, 0.07) 100%);
+  backdrop-filter: blur(16px) saturate(136%);
+  -webkit-backdrop-filter: blur(16px) saturate(136%);
+  border: 1.5px solid rgba(45, 106, 66, 0.26);
   box-shadow:
-    0 14px 32px -12px rgba(38, 53, 42, 0.16),
-    inset 0 1px 0 rgba(255, 255, 255, 0.88);
-  color: #26352A;
+    0 18px 38px -12px rgba(28, 25, 23, 0.26),
+    inset 0 1px 0 rgba(255, 255, 255, 0.96);
+  color: #1C1917;
 }
 
 .eco-glass-subtle {
-  background: linear-gradient(155deg, rgba(245, 241, 231, 0.78) 0%, rgba(232, 220, 197, 0.70) 100%);
+  background: rgba(247, 242, 235, 0.92);
   backdrop-filter: blur(10px) saturate(125%);
   -webkit-backdrop-filter: blur(10px) saturate(125%);
-  border: 1px solid rgba(139, 101, 69, 0.18);
+  border: 1px solid rgba(109, 68, 43, 0.22);
   box-shadow:
-    0 6px 18px -10px rgba(38, 53, 42, 0.12),
-    inset 0 1px 0 rgba(255, 255, 255, 0.72);
-  color: #26352A;
+    0 6px 18px -10px rgba(28, 25, 23, 0.16),
+    inset 0 1px 0 rgba(255, 255, 255, 0.85);
+  color: #1C1917;
 }
 
 .eco-glass-modal {
-  background: linear-gradient(160deg, rgba(245, 241, 231, 0.97) 0%, rgba(232, 220, 197, 0.94) 100%);
+  background: linear-gradient(160deg, #FFFFFF 0%, #FAF5EE 100%);
   backdrop-filter: blur(22px) saturate(135%);
   -webkit-backdrop-filter: blur(22px) saturate(135%);
-  border: 1px solid rgba(139, 101, 69, 0.24);
+  border: 1.5px solid rgba(28, 25, 23, 0.18);
   box-shadow:
-    0 24px 54px -14px rgba(38, 53, 42, 0.28),
-    inset 0 1px 0 rgba(255, 255, 255, 0.92);
-  color: #26352A;
+    0 26px 56px -14px rgba(28, 25, 23, 0.36),
+    inset 0 1px 0 #FFFFFF;
+  color: #1C1917;
 }
 
+/* Warm Chestnut-Brown Recessed Well */
 .eco-well {
-  background: linear-gradient(160deg, rgba(232, 220, 197, 0.76) 0%, rgba(245, 241, 231, 0.68) 100%);
-  border: 1px solid rgba(139, 101, 69, 0.18);
+  background: linear-gradient(160deg, rgba(235, 222, 206, 0.94) 0%, rgba(247, 241, 233, 0.92) 100%);
+  border: 1px solid rgba(109, 68, 43, 0.26);
   box-shadow:
-    inset 0 1px 3px rgba(139, 101, 69, 0.12),
-    0 1px 0 rgba(255, 255, 255, 0.55);
-  color: #26352A;
+    inset 0 1px 3px rgba(109, 68, 43, 0.14),
+    0 1px 0 rgba(255, 255, 255, 0.72);
+  color: #1C1917;
+}
+
+/* Explicit Rich Multi-Color Contrast Surfaces */
+.eco-surface-charcoal {
+  background: linear-gradient(155deg, #1E1916 0%, #2C2420 100%);
+  border: 1px solid rgba(139, 90, 60, 0.42);
+  box-shadow:
+    0 16px 34px -12px rgba(28, 25, 23, 0.45),
+    inset 0 1px 0 rgba(255, 255, 255, 0.08);
+  color: #FFFFFF;
+}
+
+.eco-surface-brown {
+  background: linear-gradient(155deg, #5C3824 0%, #774B32 100%);
+  border: 1px solid rgba(255, 255, 255, 0.16);
+  box-shadow:
+    0 14px 30px -12px rgba(92, 56, 36, 0.42),
+    inset 0 1px 0 rgba(255, 255, 255, 0.14);
+  color: #FFFFFF;
+}
+
+.eco-surface-crimson {
+  background: linear-gradient(155deg, #9E3329 0%, #BD4435 100%);
+  border: 1px solid rgba(255, 255, 255, 0.16);
+  box-shadow:
+    0 14px 30px -12px rgba(158, 51, 41, 0.40),
+    inset 0 1px 0 rgba(255, 255, 255, 0.16);
+  color: #FFFFFF;
+}
+
+.eco-surface-green {
+  background: linear-gradient(155deg, #245536 0%, #34714A 100%);
+  border: 1px solid rgba(255, 255, 255, 0.16);
+  box-shadow:
+    0 14px 30px -12px rgba(36, 85, 54, 0.40),
+    inset 0 1px 0 rgba(255, 255, 255, 0.16);
+  color: #FFFFFF;
 }
 
 .eco-photo-frame {
   position: relative;
-  border: 1px solid rgba(139, 101, 69, 0.24);
+  border: 1.5px solid rgba(109, 68, 43, 0.30);
   box-shadow:
-    0 10px 22px -10px rgba(38, 53, 42, 0.24),
-    inset 0 1px 0 rgba(255, 255, 255, 0.35);
+    0 10px 22px -10px rgba(28, 25, 23, 0.28),
+    inset 0 1px 0 rgba(255, 255, 255, 0.42);
 }
 
 .eco-obsidian-card {
-  background: linear-gradient(155deg, rgba(245, 241, 231, 0.90) 0%, rgba(232, 220, 197, 0.84) 100%);
+  background: linear-gradient(155deg, rgba(255, 255, 255, 0.96) 0%, rgba(246, 239, 230, 0.92) 100%);
   backdrop-filter: blur(16px) saturate(132%);
   -webkit-backdrop-filter: blur(16px) saturate(132%);
-  border: 1px solid rgba(139, 101, 69, 0.20);
+  border: 1px solid rgba(28, 25, 23, 0.16);
   box-shadow:
-    0 14px 34px -14px rgba(38, 53, 42, 0.16),
-    inset 0 1px 0 rgba(255, 255, 255, 0.84);
-  color: #26352A;
+    0 14px 34px -14px rgba(28, 25, 23, 0.22),
+    inset 0 1px 0 rgba(255, 255, 255, 0.9);
+  color: #1C1917;
 }
 
 .eco-glass-input {
-  background: rgba(255, 253, 248, 0.88);
+  background: #FFFFFF;
   backdrop-filter: blur(8px);
   -webkit-backdrop-filter: blur(8px);
-  border: 1px solid rgba(139, 101, 69, 0.24);
-  color: #26352A;
+  border: 1px solid rgba(109, 68, 43, 0.28);
+  color: #1C1917;
 }
 
 .eco-glass-input::placeholder {
-  color: #73776C;
+  color: #736B63;
 }
 
 .eco-glass-input:focus {
-  border-color: #3F7950;
-  box-shadow: 0 0 0 2px rgba(63, 121, 80, 0.18);
+  border-color: #2D6A42;
+  box-shadow: 0 0 0 2px rgba(45, 106, 66, 0.18);
   outline: none;
 }
 
 .eco-divider {
-  border-color: rgba(139, 101, 69, 0.18);
+  border-color: rgba(109, 68, 43, 0.22);
 }
 
 .eco-text-muted {
-  color: #73776C;
+  color: #5C554E;
 }
 
+/* Primary Forest Green CTA */
 .eco-btn-neon {
   position: relative;
   overflow: hidden;
-  background: linear-gradient(135deg, #3F7950 0%, #69A96B 100%);
-  color: #F5F1E7;
+  background: linear-gradient(135deg, #2D6A42 0%, #438A58 100%);
+  color: #FFFFFF;
   font-weight: 800;
-  box-shadow: 0 6px 16px -4px rgba(63, 121, 80, 0.36);
+  box-shadow: 0 6px 16px -4px rgba(45, 106, 66, 0.42);
   transition: transform 0.16s ease, filter 0.16s ease, box-shadow 0.16s ease;
 }
 
 .eco-btn-neon:hover {
-  filter: brightness(1.05);
-  box-shadow: 0 8px 20px -4px rgba(63, 121, 80, 0.45);
+  filter: brightness(1.06);
+  box-shadow: 0 8px 20px -4px rgba(45, 106, 66, 0.50);
 }
 
 .eco-btn-neon:active {
   transform: scale(0.975);
 }
 
+/* Warm Gold-Amber CTA */
 .eco-btn-gold {
   position: relative;
   overflow: hidden;
-  background: linear-gradient(135deg, #D6A83E 0%, #B58A60 100%);
-  color: #26352A;
+  background: linear-gradient(135deg, #E2A93B 0%, #C88428 100%);
+  color: #1C1917;
   font-weight: 800;
-  box-shadow: 0 6px 16px -4px rgba(181, 138, 96, 0.35);
+  box-shadow: 0 6px 16px -4px rgba(181, 122, 40, 0.36);
   transition: transform 0.16s ease, filter 0.16s ease, box-shadow 0.16s ease;
 }
 
 .eco-btn-gold:hover {
-  filter: brightness(1.04);
+  filter: brightness(1.05);
 }
 
+/* Terracotta-Reddish CTA */
+.eco-btn-crimson {
+  position: relative;
+  overflow: hidden;
+  background: linear-gradient(135deg, #B84233 0%, #D15241 100%);
+  color: #FFFFFF;
+  font-weight: 800;
+  box-shadow: 0 6px 16px -4px rgba(184, 66, 51, 0.42);
+  transition: transform 0.16s ease, filter 0.16s ease, box-shadow 0.16s ease;
+}
+
+.eco-btn-crimson:hover {
+  filter: brightness(1.06);
+}
+
+/* Earth Brown CTA */
+.eco-btn-brown {
+  position: relative;
+  overflow: hidden;
+  background: linear-gradient(135deg, #6D442B 0%, #8B5A3C 100%);
+  color: #FFFFFF;
+  font-weight: 800;
+  box-shadow: 0 6px 16px -4px rgba(109, 68, 43, 0.40);
+  transition: transform 0.16s ease, filter 0.16s ease, box-shadow 0.16s ease;
+}
+
+.eco-btn-brown:hover {
+  filter: brightness(1.06);
+}
+
+/* Charcoal Black CTA */
+.eco-btn-charcoal {
+  position: relative;
+  overflow: hidden;
+  background: linear-gradient(135deg, #1E1916 0%, #332B27 100%);
+  color: #FFFFFF;
+  font-weight: 800;
+  box-shadow: 0 6px 16px -4px rgba(28, 25, 23, 0.40);
+  transition: transform 0.16s ease, filter 0.16s ease, box-shadow 0.16s ease;
+}
+
+.eco-btn-charcoal:hover {
+  filter: brightness(1.1);
+}
+
+/* Crisp White CTA */
 .eco-btn-cream {
-  background: rgba(245, 241, 231, 0.92);
-  color: #26352A;
-  border: 1px solid rgba(139, 101, 69, 0.24);
+  background: #FFFFFF;
+  color: #1C1917;
+  border: 1px solid rgba(28, 25, 23, 0.18);
   font-weight: 700;
-  box-shadow: 0 4px 12px -4px rgba(38, 53, 42, 0.12);
+  box-shadow: 0 4px 12px -4px rgba(28, 25, 23, 0.14);
   transition: transform 0.16s ease, background-color 0.16s ease, border-color 0.16s ease;
 }
 
 .eco-btn-cream:hover {
-  background: #F5F1E7;
-  border-color: rgba(63, 121, 80, 0.35);
+  background: #FAF5EE;
+  border-color: #6D442B;
 }
 
 .eco-pressable {

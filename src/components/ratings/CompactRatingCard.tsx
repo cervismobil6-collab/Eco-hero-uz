@@ -76,27 +76,27 @@ export const CompactRatingCard: React.FC<CompactRatingCardProps> = ({
   const renderRankBadge = (rank: number) => {
     if (rank === 1) {
       return (
-        <span className="w-7 h-7 rounded-xl bg-gradient-to-br from-[#F0C860] to-[#D6A83E] text-[#26352A] font-mono font-black text-xs flex items-center justify-center shadow-[0_2px_10px_rgba(214,168,62,0.4)] shrink-0">
+        <span className="w-7 h-7 rounded-xl bg-gradient-to-br from-[#B84233] to-[#9E3329] text-[#FFD166] font-mono font-black text-xs flex items-center justify-center shadow-sm shrink-0">
           <Crown className="w-3.5 h-3.5" />
         </span>
       );
     }
     if (rank === 2) {
       return (
-        <span className="w-7 h-7 rounded-xl bg-gradient-to-br from-[#F1F5F9] to-[#CBD5E1] text-[#26352A] font-mono tabular-nums font-black text-xs flex items-center justify-center border border-[#94A3B8]/50 shadow-sm shrink-0">
+        <span className="w-7 h-7 rounded-xl bg-[#2D6A42] text-white font-mono tabular-nums font-black text-xs flex items-center justify-center shadow-sm shrink-0">
           2
         </span>
       );
     }
     if (rank === 3) {
       return (
-        <span className="w-7 h-7 rounded-xl bg-gradient-to-br from-[#B58A60] to-[#8B6545] text-[#F5F1E7] font-mono tabular-nums font-black text-xs flex items-center justify-center shadow-sm shrink-0">
+        <span className="w-7 h-7 rounded-xl bg-[#6D442B] text-white font-mono tabular-nums font-black text-xs flex items-center justify-center shadow-sm shrink-0">
           3
         </span>
       );
     }
     return (
-      <span className="w-7 h-7 rounded-xl bg-[#E8DCC5]/80 border border-[#8B6545]/20 text-[#26352A] font-mono tabular-nums font-bold text-xs flex items-center justify-center shrink-0">
+      <span className="w-7 h-7 rounded-xl bg-[#1E1916] text-white font-mono tabular-nums font-bold text-xs flex items-center justify-center shrink-0">
         {rank}
       </span>
     );
@@ -109,12 +109,12 @@ export const CompactRatingCard: React.FC<CompactRatingCardProps> = ({
         key={`${entry.id}_${entry.rank}`}
         className={`p-2.5 sm:p-3 rounded-2xl border transition-colors ${
           entry.isMe
-            ? 'bg-[#EAF3EC] border-[#3F7950]/55 shadow-[0_4px_14px_rgba(63,121,80,0.12)]'
+            ? 'bg-[#EAF3EC] border-[#2D6A42]/55 shadow-[0_4px_14px_rgba(45,106,66,0.14)]'
             : entry.rank === 1
-            ? 'bg-[#FAF3E3] border-[#D6A83E]/55'
+            ? 'bg-[#FDF2EF] border-[#B84233]/40'
             : entry.rank <= 3
-            ? 'bg-[#F5F1E7]/90 border-[#B58A60]/35'
-            : 'bg-[#F5F1E7]/80 border-[#8B6545]/18'
+            ? 'bg-[#FAF5EE] border-[#6D442B]/30'
+            : 'bg-white border-[#1C1917]/12'
         }`}
       >
         <div className="flex items-center justify-between gap-2.5">
@@ -178,37 +178,35 @@ export const CompactRatingCard: React.FC<CompactRatingCardProps> = ({
 
   return (
     <>
-      <section className="rounded-3xl eco-glass-vivid p-4 sm:p-5 text-[#26352A] space-y-3.5 relative overflow-hidden">
-        <div className="pointer-events-none absolute -top-12 -right-12 w-36 h-36 rounded-full bg-[#D6A83E]/12 blur-2xl" />
-
-        {/* Header */}
-        <div className="flex items-start justify-between gap-2.5 relative z-10">
+      <section className="rounded-3xl eco-glass-card text-[#1C1917] overflow-hidden relative">
+        {/* Dark Charcoal Header Band */}
+        <div className="bg-[#1E1916] text-white p-4 sm:p-5 border-b border-[#8B5A3C]/35 flex items-start justify-between gap-2.5 relative z-10">
           <div className="min-w-0 space-y-1">
             {badgeLabel && (
-              <div className="inline-flex items-center gap-1.5 text-[10px] font-black uppercase tracking-wider text-[#3F7950]">
+              <div className="inline-flex items-center gap-1.5 text-[10px] font-black uppercase tracking-wider text-[#6EE7B7]">
                 {accentIcon || <Sparkles className="w-3 h-3" />}
                 <span>{badgeLabel}</span>
               </div>
             )}
-            <h3 className="font-display text-sm sm:text-base font-black text-[#26352A] leading-snug">
+            <h3 className="font-display text-sm sm:text-base font-black text-white leading-snug">
               {title}
             </h3>
             {subtitle && (
-              <p className="text-[11px] text-[#73776C] leading-snug">{subtitle}</p>
+              <p className="text-[11px] text-[#D5C8BA] leading-snug">{subtitle}</p>
             )}
           </div>
 
           {myEntry ? (
-            <div className="px-2.5 py-1.5 rounded-xl bg-[#FAF3E3] border border-[#D6A83E]/45 text-right shrink-0">
-              <div className="text-[9px] font-bold uppercase text-[#73776C]">O&apos;rningiz</div>
-              <div className="text-sm font-black font-mono tabular-nums text-[#3F7950]">
+            <div className="px-2.5 py-1.5 rounded-xl bg-[#B84233] border border-[#E06A59]/45 text-right shrink-0">
+              <div className="text-[9px] font-bold uppercase text-[#FFE8DF]">O&apos;rningiz</div>
+              <div className="text-sm font-black font-mono tabular-nums text-white">
                 #{myEntry.rank}
               </div>
             </div>
           ) : (
-            <div className="px-2.5 py-1.5 rounded-xl bg-[#E8DCC5]/70 border border-[#8B6545]/25 text-right shrink-0">
-              <div className="text-[9px] font-bold uppercase text-[#73776C]">Jami</div>
-              <div className="text-sm font-black font-mono tabular-nums text-[#26352A]">
+            <div className="px-2.5 py-1.5 rounded-xl bg-[#6D442B] border border-[#C69C72]/35 text-right shrink-0">
+              <div className="text-[9px] font-bold uppercase text-[#EFE5DA]">Jami</div>
+              <div className="text-sm font-black font-mono tabular-nums text-white">
                 {(totalCount ?? entries.length).toLocaleString()}
               </div>
             </div>
@@ -216,44 +214,46 @@ export const CompactRatingCard: React.FC<CompactRatingCardProps> = ({
         </div>
 
         {/* Preview List */}
-        <div className="space-y-2 relative z-10">
-          {loading && entries.length === 0 ? (
-            <div className="py-8 text-center text-xs text-[#73776C] font-semibold">
-              Reyting yuklanmoqda...
-            </div>
-          ) : previewItems.length === 0 ? (
-            <div className="py-6 text-center text-xs text-[#73776C] eco-well rounded-2xl">
-              {emptyText}
-            </div>
-          ) : (
-            <>
-              {previewItems.map(entry => renderRow(entry, true))}
-              {showPinnedMyEntry && myEntry && (
-                <div className="pt-1 space-y-1.5">
-                  <div className="text-center text-[10px] font-mono tracking-[0.35em] text-[#8B6545]">
-                    ···
+        <div className="p-4 sm:p-5 space-y-3 relative z-10">
+          <div className="space-y-2">
+            {loading && entries.length === 0 ? (
+              <div className="py-8 text-center text-xs text-[#5C554E] font-semibold">
+                Reyting yuklanmoqda...
+              </div>
+            ) : previewItems.length === 0 ? (
+              <div className="py-6 text-center text-xs text-[#5C554E] eco-well rounded-2xl">
+                {emptyText}
+              </div>
+            ) : (
+              <>
+                {previewItems.map(entry => renderRow(entry, true))}
+                {showPinnedMyEntry && myEntry && (
+                  <div className="pt-1 space-y-1.5">
+                    <div className="text-center text-[10px] font-mono tracking-[0.35em] text-[#6D442B]">
+                      ···
+                    </div>
+                    {renderRow(myEntry, true)}
                   </div>
-                  {renderRow(myEntry, true)}
-                </div>
-              )}
-            </>
+                )}
+              </>
+            )}
+          </div>
+
+          {/* Footer CTA */}
+          {entries.length > 0 && (
+            <button
+              type="button"
+              onClick={() => setModalOpen(true)}
+              className="w-full min-h-[44px] px-4 py-2 rounded-xl eco-btn-brown text-xs font-black flex items-center justify-between transition-colors cursor-pointer relative z-10"
+            >
+              <span className="inline-flex items-center gap-1.5">
+                <Medal className="w-3.5 h-3.5 text-[#FFD166]" />
+                <span>Barcha reytinglar ({(totalCount ?? entries.length).toLocaleString()})</span>
+              </span>
+              <ChevronRight className="w-4 h-4" />
+            </button>
           )}
         </div>
-
-        {/* Footer CTA */}
-        {entries.length > 0 && (
-          <button
-            type="button"
-            onClick={() => setModalOpen(true)}
-            className="w-full min-h-[44px] px-4 py-2 rounded-xl eco-btn-cream text-[#3F7950] hover:border-[#3F7950]/55 text-xs font-black flex items-center justify-between transition-colors cursor-pointer relative z-10"
-          >
-            <span className="inline-flex items-center gap-1.5">
-              <Medal className="w-3.5 h-3.5 text-[#D6A83E]" />
-              <span>Barcha reytinglar ({(totalCount ?? entries.length).toLocaleString()})</span>
-            </span>
-            <ChevronRight className="w-4 h-4" />
-          </button>
-        )}
       </section>
 
       {/* Full Leaderboard Modal */}
