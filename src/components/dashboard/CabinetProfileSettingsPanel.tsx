@@ -389,20 +389,20 @@ export const CabinetProfileSettingsPanel: React.FC = () => {
 
   return (
     <AnimatePresence>
-      <div className="fixed inset-0 z-[130] flex items-end sm:items-center justify-center sm:p-4 bg-[#26352A]/45 backdrop-blur-md">
+      <div className="fixed inset-0 z-[130] flex items-end sm:items-center justify-center sm:p-4 bg-black/70 backdrop-blur-md">
         <motion.div
           initial={{ opacity: 0, y: 24, scale: 0.98 }}
           animate={{ opacity: 1, y: 0, scale: 1 }}
           exit={{ opacity: 0, y: 24, scale: 0.98 }}
-          className="w-full max-w-2xl max-h-[92vh] flex flex-col rounded-t-3xl sm:rounded-3xl eco-glass-modal text-[#26352A] overflow-hidden"
+          className="w-full max-w-2xl max-h-[92vh] flex flex-col rounded-t-3xl sm:rounded-3xl eco-glass-modal text-white overflow-hidden"
         >
           {/* Header */}
-          <div className="p-4 sm:p-5 border-b border-[#8B6545]/18 flex items-center justify-between gap-3 shrink-0">
+          <div className="p-4 sm:p-5 border-b border-white/15 flex items-center justify-between gap-3 shrink-0">
             <div>
-              <span className="text-[10px] font-black uppercase tracking-widest text-[#3F7950]">
+              <span className="text-[10px] font-black uppercase tracking-widest text-[#6EE7B7]">
                 Yagona Profil va Xavfsizlik
               </span>
-              <h2 className="text-lg font-black text-[#26352A] leading-tight">
+              <h2 className="text-lg font-black text-white leading-tight">
                 Profilni tahrirlash va Akkaunt
               </h2>
             </div>
@@ -410,14 +410,14 @@ export const CabinetProfileSettingsPanel: React.FC = () => {
               type="button"
               onClick={closeProfileSettings}
               aria-label="Yopish"
-              className="p-2 rounded-xl eco-glass-subtle text-[#73776C] hover:text-[#26352A] cursor-pointer min-h-[44px] min-w-[44px] flex items-center justify-center"
+              className="p-2 rounded-xl eco-glass-subtle text-[#CBD5CE] hover:text-white cursor-pointer min-h-[44px] min-w-[44px] flex items-center justify-center"
             >
               <X className="w-4 h-4" />
             </button>
           </div>
 
           {/* Section Switcher */}
-          <div className="px-4 sm:px-5 pt-3 pb-2 border-b border-[#8B6545]/15 flex gap-1.5 overflow-x-auto scrollbar-hide shrink-0">
+          <div className="px-4 sm:px-5 pt-3 pb-2 border-b border-white/10 flex gap-1.5 overflow-x-auto scrollbar-hide shrink-0">
             {[
               { id: 'personal' as const, label: 'Shaxsiy ma’lumotlar', icon: User },
               { id: 'security' as const, label: 'Xavfsizlik va akkaunt', icon: ShieldCheck },
@@ -433,7 +433,7 @@ export const CabinetProfileSettingsPanel: React.FC = () => {
                   className={`flex items-center gap-1.5 px-3.5 py-2 rounded-xl text-xs font-extrabold whitespace-nowrap cursor-pointer min-h-[42px] transition-all ${
                     active
                       ? 'eco-btn-neon'
-                      : 'eco-glass-subtle text-[#73776C] hover:text-[#26352A]'
+                      : 'eco-glass-subtle text-[#CBD5CE] hover:text-white'
                   }`}
                 >
                   <Icon className="w-3.5 h-3.5" />
@@ -450,7 +450,7 @@ export const CabinetProfileSettingsPanel: React.FC = () => {
                 {/* Avatar Upload */}
                 <div className="flex items-center gap-4 p-3.5 rounded-2xl eco-well">
                   <div className="relative shrink-0">
-                    <div className="w-16 h-16 rounded-2xl eco-photo-frame overflow-hidden bg-[#E8DCC5]">
+                    <div className="w-16 h-16 rounded-2xl eco-photo-frame overflow-hidden bg-black/40">
                       <img
                         src={!avatarFailed && avatarCandidate ? avatarCandidate : defaultAvatarFallback}
                         alt={user.fullName}
@@ -463,7 +463,7 @@ export const CabinetProfileSettingsPanel: React.FC = () => {
                       type="button"
                       disabled={uploadingAvatar}
                       onClick={() => avatarInputRef.current?.click()}
-                      className="absolute -bottom-1.5 -right-1.5 w-7 h-7 rounded-full bg-[#3F7950] text-[#F5F1E7] flex items-center justify-center shadow-md cursor-pointer"
+                      className="absolute -bottom-1.5 -right-1.5 w-7 h-7 rounded-full bg-[#2D6A42] border border-[#6EE7B7]/50 text-white flex items-center justify-center shadow-md cursor-pointer hover:bg-[#3F7950]"
                       aria-label="Profil rasmini yuklash"
                     >
                       {uploadingAvatar ? (
@@ -481,17 +481,17 @@ export const CabinetProfileSettingsPanel: React.FC = () => {
                     />
                   </div>
                   <div className="min-w-0">
-                    <div className="text-sm font-black text-[#26352A] truncate">
+                    <div className="text-sm font-black text-white truncate">
                       {user.fullName}
                     </div>
-                    <div className="text-xs text-[#73776C]">
+                    <div className="text-xs text-[#CBD5CE]">
                       Profil rasmini galereyadan yuklang (JPG/PNG)
                     </div>
                   </div>
                 </div>
 
                 {personalError && (
-                  <div className="p-3 rounded-xl bg-rose-50 border border-rose-300 text-rose-700 text-xs flex items-center gap-2">
+                  <div className="p-3 rounded-xl bg-[#B84233]/35 border border-[#E06A59]/50 text-[#FCA5A5] text-xs flex items-center gap-2">
                     <AlertCircle className="w-4 h-4 shrink-0" />
                     <span>{personalError}</span>
                   </div>
@@ -499,11 +499,11 @@ export const CabinetProfileSettingsPanel: React.FC = () => {
 
                 <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
                   <div>
-                    <label className="block text-[11px] font-bold text-[#26352A] mb-1">
+                    <label className="block text-[11px] font-bold text-[#CBD5CE] mb-1">
                       Ism va familiya
                     </label>
                     <div className="relative">
-                      <User className="w-4 h-4 absolute left-3 top-1/2 -translate-y-1/2 text-[#73776C]" />
+                      <User className="w-4 h-4 absolute left-3 top-1/2 -translate-y-1/2 text-[#9CA3AF]" />
                       <input
                         type="text"
                         required
@@ -515,11 +515,11 @@ export const CabinetProfileSettingsPanel: React.FC = () => {
                   </div>
 
                   <div>
-                    <label className="block text-[11px] font-bold text-[#26352A] mb-1">
+                    <label className="block text-[11px] font-bold text-[#CBD5CE] mb-1">
                       Username
                     </label>
                     <div className="relative">
-                      <AtSign className="w-4 h-4 absolute left-3 top-1/2 -translate-y-1/2 text-[#73776C]" />
+                      <AtSign className="w-4 h-4 absolute left-3 top-1/2 -translate-y-1/2 text-[#9CA3AF]" />
                       <input
                         type="text"
                         value={username}
@@ -531,11 +531,11 @@ export const CabinetProfileSettingsPanel: React.FC = () => {
                   </div>
 
                   <div>
-                    <label className="block text-[11px] font-bold text-[#26352A] mb-1">
+                    <label className="block text-[11px] font-bold text-[#CBD5CE] mb-1">
                       Telefon raqami
                     </label>
                     <div className="relative">
-                      <Phone className="w-4 h-4 absolute left-3 top-1/2 -translate-y-1/2 text-[#73776C]" />
+                      <Phone className="w-4 h-4 absolute left-3 top-1/2 -translate-y-1/2 text-[#9CA3AF]" />
                       <input
                         type="tel"
                         value={phoneNumber}
@@ -547,11 +547,11 @@ export const CabinetProfileSettingsPanel: React.FC = () => {
                   </div>
 
                   <div>
-                    <label className="block text-[11px] font-bold text-[#26352A] mb-1">
+                    <label className="block text-[11px] font-bold text-[#CBD5CE] mb-1">
                       Email manzili
                     </label>
                     <div className="relative">
-                      <Mail className="w-4 h-4 absolute left-3 top-1/2 -translate-y-1/2 text-[#73776C]" />
+                      <Mail className="w-4 h-4 absolute left-3 top-1/2 -translate-y-1/2 text-[#9CA3AF]" />
                       <input
                         type="email"
                         value={email}
@@ -565,14 +565,14 @@ export const CabinetProfileSettingsPanel: React.FC = () => {
 
                 {/* School Info */}
                 <div className="p-3.5 rounded-2xl eco-glass-subtle space-y-3">
-                  <div className="flex items-center gap-2 text-xs font-black text-[#3F7950]">
+                  <div className="flex items-center gap-2 text-xs font-black text-[#6EE7B7]">
                     <SchoolIcon className="w-4 h-4" />
                     <span>Maktab ma’lumotlari</span>
                   </div>
 
                   <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
                     <div>
-                      <label className="block text-[11px] font-bold text-[#26352A] mb-1">
+                      <label className="block text-[11px] font-bold text-[#CBD5CE] mb-1">
                         Viloyat
                       </label>
                       <select
@@ -586,7 +586,7 @@ export const CabinetProfileSettingsPanel: React.FC = () => {
                         className="w-full px-3 py-2.5 min-h-[44px] rounded-xl eco-glass-input text-xs"
                       >
                         {UZBEKISTAN_REGIONS.map((reg) => (
-                          <option key={reg} value={reg} className="bg-[#F5F1E7] text-[#26352A]">
+                          <option key={reg} value={reg} className="bg-[#141B17] text-white">
                             {reg}
                           </option>
                         ))}
@@ -594,7 +594,7 @@ export const CabinetProfileSettingsPanel: React.FC = () => {
                     </div>
 
                     <div>
-                      <label className="block text-[11px] font-bold text-[#26352A] mb-1">
+                      <label className="block text-[11px] font-bold text-[#CBD5CE] mb-1">
                         Tuman / Shahar
                       </label>
                       <select
@@ -603,7 +603,7 @@ export const CabinetProfileSettingsPanel: React.FC = () => {
                         className="w-full px-3 py-2.5 min-h-[44px] rounded-xl eco-glass-input text-xs"
                       >
                         {districtOptions.map((dist) => (
-                          <option key={dist} value={dist} className="bg-[#F5F1E7] text-[#26352A]">
+                          <option key={dist} value={dist} className="bg-[#141B17] text-white">
                             {dist}
                           </option>
                         ))}
@@ -611,7 +611,7 @@ export const CabinetProfileSettingsPanel: React.FC = () => {
                     </div>
 
                     <div>
-                      <label className="block text-[11px] font-bold text-[#26352A] mb-1">
+                      <label className="block text-[11px] font-bold text-[#CBD5CE] mb-1">
                         Maktab nomi / raqami
                       </label>
                       <input
@@ -630,7 +630,7 @@ export const CabinetProfileSettingsPanel: React.FC = () => {
                     </div>
 
                     <div>
-                      <label className="block text-[11px] font-bold text-[#26352A] mb-1">
+                      <label className="block text-[11px] font-bold text-[#CBD5CE] mb-1">
                         Sinf / Guruh
                       </label>
                       <input
@@ -658,23 +658,23 @@ export const CabinetProfileSettingsPanel: React.FC = () => {
               <div className="space-y-4">
                 {/* Connected Login Methods (Google + Telegram + Phone) */}
                 <div className="p-4 rounded-2xl eco-glass-subtle space-y-3">
-                  <div className="flex items-center gap-2 text-xs font-black text-[#26352A]">
-                    <Link2 className="w-4 h-4 text-[#3F7950]" />
+                  <div className="flex items-center gap-2 text-xs font-black text-white">
+                    <Link2 className="w-4 h-4 text-[#6EE7B7]" />
                     <span>Yagona Akkauntga Ulangan Usullar</span>
                   </div>
 
                   {/* Google Link Card */}
                   <div className="p-3 rounded-xl eco-well flex items-center justify-between gap-3">
                     <div className="min-w-0">
-                      <div className="text-xs font-extrabold text-[#26352A] flex items-center gap-1.5">
+                      <div className="text-xs font-extrabold text-white flex items-center gap-1.5">
                         <span>Google hisobi</span>
                         {isGoogleLinked && (
-                          <span className="px-1.5 py-0.5 rounded bg-[#EAF3EC] border border-[#3F7950]/35 text-[#3F7950] text-[9px] font-black">
+                          <span className="px-1.5 py-0.5 rounded bg-[#2D6A42]/50 border border-[#6EE7B7]/40 text-[#6EE7B7] text-[9px] font-black">
                             ULANGAN
                           </span>
                         )}
                       </div>
-                      <div className="text-[11px] text-[#73776C] truncate">
+                      <div className="text-[11px] text-[#9CA3AF] truncate">
                         {isGoogleLinked
                           ? user.email
                           : 'Google akkauntingizni shu profilga biriktiring'}
@@ -684,7 +684,7 @@ export const CabinetProfileSettingsPanel: React.FC = () => {
                       type="button"
                       disabled={linkingGoogle}
                       onClick={handleLinkGoogle}
-                      className="px-3 py-2 rounded-xl bg-[#EAF3EC] hover:bg-[#3F7950]/18 border border-[#3F7950]/35 text-[#3F7950] text-[11px] font-extrabold whitespace-nowrap cursor-pointer min-h-[40px]"
+                      className="px-3 py-2 rounded-xl bg-[#2D6A42]/45 hover:bg-[#2D6A42]/70 border border-[#6EE7B7]/40 text-[#6EE7B7] text-[11px] font-extrabold whitespace-nowrap cursor-pointer min-h-[40px]"
                     >
                       {linkingGoogle
                         ? 'Ulanmoqda...'
@@ -698,16 +698,16 @@ export const CabinetProfileSettingsPanel: React.FC = () => {
                   <div className="p-3 rounded-xl eco-well space-y-2.5">
                     <div className="flex items-center justify-between gap-3">
                       <div className="min-w-0">
-                        <div className="text-xs font-extrabold text-[#26352A] flex items-center gap-1.5">
-                          <Bot className="w-3.5 h-3.5 text-[#2C6B60]" />
+                        <div className="text-xs font-extrabold text-white flex items-center gap-1.5">
+                          <Bot className="w-3.5 h-3.5 text-[#7DD3FC]" />
                           <span>Telegram hisobi</span>
                           {isTelegramLinked && (
-                            <span className="px-1.5 py-0.5 rounded bg-[#E6F4F1] border border-[#54AFA0]/40 text-[#2C6B60] text-[9px] font-black">
+                            <span className="px-1.5 py-0.5 rounded bg-[#1D6FA5]/40 border border-[#7DD3FC]/40 text-[#7DD3FC] text-[9px] font-black">
                               ULANGAN
                             </span>
                           )}
                         </div>
-                        <div className="text-[11px] text-[#73776C] truncate">
+                        <div className="text-[11px] text-[#9CA3AF] truncate">
                           {isTelegramLinked
                             ? `${user.telegramUsername || ''} (ID: ${user.telegramId || user.telegramChatId})`
                             : 'Telegram bot va Mini App orqali bitta balansga ulaning'}
@@ -719,7 +719,7 @@ export const CabinetProfileSettingsPanel: React.FC = () => {
                             type="button"
                             disabled={linkingTgMiniApp}
                             onClick={handleLinkMiniApp}
-                            className="px-2.5 py-2 rounded-xl bg-[#E6F4F1] border border-[#54AFA0]/45 text-[#2C6B60] text-[11px] font-extrabold cursor-pointer min-h-[40px]"
+                            className="px-2.5 py-2 rounded-xl bg-[#1D6FA5]/40 border border-[#7DD3FC]/45 text-[#7DD3FC] text-[11px] font-extrabold cursor-pointer min-h-[40px]"
                           >
                             {linkingTgMiniApp ? '...' : 'Mini App ulash'}
                           </button>
@@ -728,7 +728,7 @@ export const CabinetProfileSettingsPanel: React.FC = () => {
                           type="button"
                           disabled={tgLinkLoading}
                           onClick={handleGenerateTelegramCode}
-                          className="px-3 py-2 rounded-xl bg-[#E6F4F1] hover:bg-[#54AFA0]/25 border border-[#54AFA0]/45 text-[#2C6B60] text-[11px] font-extrabold whitespace-nowrap cursor-pointer min-h-[40px]"
+                          className="px-3 py-2 rounded-xl bg-[#1D6FA5]/40 hover:bg-[#1D6FA5]/65 border border-[#7DD3FC]/45 text-[#7DD3FC] text-[11px] font-extrabold whitespace-nowrap cursor-pointer min-h-[40px]"
                         >
                           {tgLinkLoading
                             ? 'Yaratilmoqda...'
@@ -740,10 +740,10 @@ export const CabinetProfileSettingsPanel: React.FC = () => {
                     </div>
 
                     {tgLinkCode && (
-                      <div className="p-2.5 rounded-xl bg-[#E6F4F1] border border-[#54AFA0]/40 flex flex-wrap items-center justify-between gap-2 text-xs">
+                      <div className="p-2.5 rounded-xl bg-[#1D6FA5]/25 border border-[#7DD3FC]/40 flex flex-wrap items-center justify-between gap-2 text-xs">
                         <div>
-                          <span className="text-[#73776C]">Botga yuborish kodi: </span>
-                          <code className="font-mono font-black text-[#2C6B60]">{tgLinkCode}</code>
+                          <span className="text-[#CBD5CE]">Botga yuborish kodi: </span>
+                          <code className="font-mono font-black text-[#7DD3FC]">{tgLinkCode}</code>
                         </div>
                         <div className="flex items-center gap-1.5">
                           <button
@@ -755,14 +755,14 @@ export const CabinetProfileSettingsPanel: React.FC = () => {
                             }}
                             className="px-2.5 py-1.5 rounded-lg eco-glass-input text-[11px] font-bold inline-flex items-center gap-1 cursor-pointer"
                           >
-                            {copiedCode ? <Check className="w-3 h-3 text-[#3F7950]" /> : <Copy className="w-3 h-3" />}
+                            {copiedCode ? <Check className="w-3 h-3 text-[#6EE7B7]" /> : <Copy className="w-3 h-3" />}
                             Nusxa
                           </button>
                           {tgLinkUrl && (
                             <button
                               type="button"
                               onClick={() => openAdTargetUrl(tgLinkUrl)}
-                              className="px-2.5 py-1.5 rounded-lg bg-[#54AFA0] hover:bg-[#449B8C] text-[#F5F1E7] text-[11px] font-bold inline-flex items-center gap-1 cursor-pointer"
+                              className="px-2.5 py-1.5 rounded-lg bg-[#1D6FA5]/80 hover:bg-[#1D6FA5] border border-[#7DD3FC]/40 text-white text-[11px] font-bold inline-flex items-center gap-1 cursor-pointer"
                             >
                               Botni ochish
                               <ExternalLink className="w-3 h-3" />
@@ -775,8 +775,8 @@ export const CabinetProfileSettingsPanel: React.FC = () => {
 
                   {/* Phone Link / OTP */}
                   <div className="p-3 rounded-xl eco-well space-y-2">
-                    <div className="text-xs font-extrabold text-[#26352A] flex items-center gap-1.5">
-                      <Phone className="w-3.5 h-3.5 text-[#3F7950]" />
+                    <div className="text-xs font-extrabold text-white flex items-center gap-1.5">
+                      <Phone className="w-3.5 h-3.5 text-[#6EE7B7]" />
                       <span>Telefon raqamini biriktirish / tasdiqlash</span>
                     </div>
                     <div className="flex gap-2">
@@ -791,7 +791,7 @@ export const CabinetProfileSettingsPanel: React.FC = () => {
                         type="button"
                         disabled={phoneBusy}
                         onClick={handleRequestPhoneOtp}
-                        className="px-3 py-2 min-h-[42px] rounded-xl bg-[#EAF3EC] border border-[#3F7950]/35 text-[#3F7950] text-[11px] font-extrabold whitespace-nowrap cursor-pointer"
+                        className="px-3 py-2 min-h-[42px] rounded-xl bg-[#2D6A42]/45 border border-[#6EE7B7]/40 text-[#6EE7B7] text-[11px] font-extrabold whitespace-nowrap cursor-pointer"
                       >
                         {phoneBusy ? '...' : 'Kod olish'}
                       </button>
@@ -817,7 +817,7 @@ export const CabinetProfileSettingsPanel: React.FC = () => {
                       </div>
                     )}
                     {otpDeliveryNote && (
-                      <p className="text-[11px] text-[#3F7950]">{otpDeliveryNote}</p>
+                      <p className="text-[11px] text-[#6EE7B7]">{otpDeliveryNote}</p>
                     )}
                   </div>
                 </div>
@@ -827,8 +827,8 @@ export const CabinetProfileSettingsPanel: React.FC = () => {
                   onSubmit={handlePasswordChange}
                   className="p-4 rounded-2xl eco-glass-subtle space-y-3"
                 >
-                  <div className="flex items-center gap-2 text-xs font-black text-[#26352A]">
-                    <KeyRound className="w-4 h-4 text-[#D6A83E]" />
+                  <div className="flex items-center gap-2 text-xs font-black text-white">
+                    <KeyRound className="w-4 h-4 text-[#FFD166]" />
                     <span>Parolni o‘zgartirish</span>
                   </div>
 
@@ -836,8 +836,8 @@ export const CabinetProfileSettingsPanel: React.FC = () => {
                     <div
                       className={`p-2.5 rounded-xl text-xs flex items-center gap-2 border ${
                         passwordFeedback.ok
-                          ? 'bg-[#EAF3EC] border-[#3F7950]/35 text-[#3F7950]'
-                          : 'bg-rose-50 border-rose-300 text-rose-700'
+                          ? 'bg-[#2D6A42]/45 border-[#6EE7B7]/40 text-[#6EE7B7]'
+                          : 'bg-[#B84233]/35 border-[#E06A59]/50 text-[#FCA5A5]'
                       }`}
                     >
                       {passwordFeedback.ok ? (
@@ -879,7 +879,7 @@ export const CabinetProfileSettingsPanel: React.FC = () => {
                   <button
                     type="submit"
                     disabled={savingPassword}
-                    className="px-4 py-2.5 min-h-[42px] rounded-xl eco-btn-gold text-[#26352A] text-xs font-black uppercase tracking-wider cursor-pointer disabled:opacity-50"
+                    className="px-4 py-2.5 min-h-[42px] rounded-xl eco-btn-gold text-[#1C1917] text-xs font-black uppercase tracking-wider cursor-pointer disabled:opacity-50"
                   >
                     {savingPassword ? 'Yangilanmoqda...' : 'Parolni saqlash'}
                   </button>
@@ -888,8 +888,8 @@ export const CabinetProfileSettingsPanel: React.FC = () => {
                 {/* Active Device Sessions */}
                 <div className="p-4 rounded-2xl eco-glass-subtle space-y-3">
                   <div className="flex items-center justify-between gap-2">
-                    <div className="flex items-center gap-2 text-xs font-black text-[#26352A]">
-                      <MonitorSmartphone className="w-4 h-4 text-[#3F7950]" />
+                    <div className="flex items-center gap-2 text-xs font-black text-white">
+                      <MonitorSmartphone className="w-4 h-4 text-[#6EE7B7]" />
                       <span className="tabular-nums">Boshqa qurilmalardagi faol seanslar ({activeSessions.length})</span>
                     </div>
                     {activeSessions.length > 1 && (
@@ -897,7 +897,7 @@ export const CabinetProfileSettingsPanel: React.FC = () => {
                         type="button"
                         disabled={revokingId === 'others'}
                         onClick={() => handleRevokeSession('others')}
-                        className="px-2.5 py-1.5 rounded-lg bg-rose-50 border border-rose-300 text-rose-700 text-[10px] font-black uppercase tracking-wider hover:bg-rose-600 hover:text-white transition-colors cursor-pointer"
+                        className="px-2.5 py-1.5 rounded-lg bg-[#B84233]/35 border border-[#E06A59]/50 text-[#FCA5A5] text-[10px] font-black uppercase tracking-wider hover:bg-[#B84233] hover:text-white transition-colors cursor-pointer"
                       >
                         Barchasini yopish
                       </button>
@@ -905,12 +905,12 @@ export const CabinetProfileSettingsPanel: React.FC = () => {
                   </div>
 
                   {loadingSessions ? (
-                    <div className="py-4 flex items-center justify-center text-xs text-[#73776C] gap-2">
-                      <Loader2 className="w-4 h-4 animate-spin text-[#3F7950]" />
+                    <div className="py-4 flex items-center justify-center text-xs text-[#CBD5CE] gap-2">
+                      <Loader2 className="w-4 h-4 animate-spin text-[#6EE7B7]" />
                       <span>Seanslar yuklanmoqda...</span>
                     </div>
                   ) : activeSessions.length === 0 ? (
-                    <p className="text-xs text-[#73776C]">
+                    <p className="text-xs text-[#CBD5CE]">
                       Faqat joriy qurilmangizda seans mavjud.
                     </p>
                   ) : (
@@ -923,14 +923,14 @@ export const CabinetProfileSettingsPanel: React.FC = () => {
                             className="p-3 rounded-xl eco-well flex items-center justify-between gap-3"
                           >
                             <div className="flex items-center gap-2.5 min-w-0">
-                              <div className="w-9 h-9 rounded-xl bg-[#EAF3EC] border border-[#3F7950]/25 text-[#3F7950] flex items-center justify-center shrink-0">
+                              <div className="w-9 h-9 rounded-xl bg-[#2D6A42]/45 border border-[#6EE7B7]/35 text-[#6EE7B7] flex items-center justify-center shrink-0">
                                 {isMobile ? <Smartphone className="w-4 h-4" /> : <Laptop className="w-4 h-4" />}
                               </div>
                               <div className="min-w-0">
-                                <div className="text-xs font-extrabold text-[#26352A] flex items-center gap-1.5 truncate">
+                                <div className="text-xs font-extrabold text-white flex items-center gap-1.5 truncate">
                                   <span className="truncate">{sess.deviceName}</span>
                                   {sess.isCurrent && (
-                                    <span className="text-[#3F7950] text-[10px] font-black">
+                                    <span className="text-[#6EE7B7] text-[10px] font-black">
                                       · JORIY
                                     </span>
                                   )}
@@ -941,7 +941,7 @@ export const CabinetProfileSettingsPanel: React.FC = () => {
                                     sess.loginMethod,
                                     sess.ipMasked || null,
                                   ]}
-                                  className="text-[10px] text-[#73776C]"
+                                  className="text-[10px] text-[#9CA3AF]"
                                 />
                               </div>
                             </div>
@@ -950,7 +950,7 @@ export const CabinetProfileSettingsPanel: React.FC = () => {
                                 type="button"
                                 disabled={revokingId === sess.id}
                                 onClick={() => handleRevokeSession(sess.id)}
-                                className="p-2 rounded-lg bg-rose-50 border border-rose-300 text-rose-700 hover:bg-rose-600 hover:text-white transition-colors cursor-pointer shrink-0"
+                                className="p-2 rounded-lg bg-[#B84233]/35 border border-[#E06A59]/50 text-[#FCA5A5] hover:bg-[#B84233] hover:text-white transition-colors cursor-pointer shrink-0"
                                 title="Seansni yopish"
                               >
                                 {revokingId === sess.id ? (
@@ -975,7 +975,7 @@ export const CabinetProfileSettingsPanel: React.FC = () => {
                     await logoutUser();
                     setGlobalTab('home');
                   }}
-                  className="w-full py-3 min-h-[44px] rounded-2xl bg-rose-50 hover:bg-rose-600 border border-rose-300 text-rose-700 hover:text-white font-black text-xs uppercase tracking-wider flex items-center justify-center gap-2 transition-colors cursor-pointer"
+                  className="w-full py-3 min-h-[44px] rounded-2xl bg-[#B84233]/35 hover:bg-[#B84233] border border-[#E06A59]/50 text-[#FCA5A5] hover:text-white font-black text-xs uppercase tracking-wider flex items-center justify-center gap-2 transition-colors cursor-pointer"
                 >
                   <LogOut className="w-4 h-4" />
                   Hisobdan chiqish
@@ -989,15 +989,15 @@ export const CabinetProfileSettingsPanel: React.FC = () => {
                 <div className="p-3.5 rounded-2xl eco-glass-subtle flex items-center justify-between gap-3">
                   <div className="flex items-center gap-3">
                     {theme === 'dark' ? (
-                      <Moon className="w-5 h-5 text-[#3F7950]" />
+                      <Moon className="w-5 h-5 text-[#6EE7B7]" />
                     ) : (
-                      <Sun className="w-5 h-5 text-[#D6A83E]" />
+                      <Sun className="w-5 h-5 text-[#FFD166]" />
                     )}
                     <div>
-                      <div className="text-xs font-black text-[#26352A]">
+                      <div className="text-xs font-black text-white">
                         {t('profile.appearanceTitle')}
                       </div>
-                      <div className="text-[11px] text-[#73776C]">
+                      <div className="text-[11px] text-[#CBD5CE]">
                         {theme === 'dark' ? t('profile.darkMode') : t('profile.lightMode')}
                       </div>
                     </div>
@@ -1005,12 +1005,7 @@ export const CabinetProfileSettingsPanel: React.FC = () => {
                   <button
                     type="button"
                     onClick={toggleTheme}
-                    style={{
-                      backgroundColor: 'var(--eco-accent-soft)',
-                      borderColor: 'var(--eco-border)',
-                      color: 'var(--eco-primary)',
-                    }}
-                    className="px-3.5 py-2 rounded-xl border text-xs font-extrabold cursor-pointer min-h-[40px]"
+                    className="px-3.5 py-2 rounded-xl border border-[#6EE7B7]/40 bg-[#2D6A42]/45 text-[#6EE7B7] hover:bg-[#2D6A42]/70 text-xs font-extrabold cursor-pointer min-h-[40px]"
                   >
                     Almashtirish
                   </button>
@@ -1019,8 +1014,8 @@ export const CabinetProfileSettingsPanel: React.FC = () => {
                 {/* 7 National Color Themes */}
                 <div className="p-3.5 rounded-2xl eco-glass-subtle space-y-2.5">
                   <div className="flex items-center justify-between gap-2">
-                    <div className="flex items-center gap-2 text-xs font-black text-[#26352A]">
-                      <Palette className="w-4 h-4 text-[#3F7950]" />
+                    <div className="flex items-center gap-2 text-xs font-black text-white">
+                      <Palette className="w-4 h-4 text-[#6EE7B7]" />
                       <span>{t('profile.themeSelectTitle')}</span>
                     </div>
                     {userThemePresetId && siteSettings.theme?.allowUserThemeOverride !== false && (
@@ -1030,7 +1025,7 @@ export const CabinetProfileSettingsPanel: React.FC = () => {
                           setUserThemePresetId(null);
                           showNotification('Umumiy sayt mavzusi tiklandi', 'info');
                         }}
-                        className="text-[10px] font-bold text-[#3F7950] hover:text-[#26352A] underline cursor-pointer"
+                        className="text-[10px] font-bold text-[#6EE7B7] hover:text-white underline cursor-pointer"
                       >
                         Sayt mavzusiga qaytish
                       </button>
@@ -1038,7 +1033,7 @@ export const CabinetProfileSettingsPanel: React.FC = () => {
                   </div>
 
                   {siteSettings.theme?.allowUserThemeOverride === false ? (
-                    <p className="text-[11px] text-[#73776C]">
+                    <p className="text-[11px] text-[#CBD5CE]">
                       Hozirda administrator tomonidan barcha uchun yagona rang mavzusi belgilangan.
                     </p>
                   ) : (
@@ -1057,25 +1052,17 @@ export const CabinetProfileSettingsPanel: React.FC = () => {
                                 'success'
                               );
                             }}
-                            style={
-                              isSelected
-                                ? {
-                                    borderColor: 'var(--eco-primary)',
-                                    backgroundColor: 'var(--eco-accent-soft)',
-                                  }
-                                : undefined
-                            }
                             className={`p-2.5 rounded-xl border text-left transition-all cursor-pointer flex items-center justify-between gap-2.5 min-h-[48px] ${
                               isSelected
-                                ? ''
-                                : 'eco-glass-subtle hover:border-[#3F7950]/45'
+                                ? 'bg-[#2D6A42]/45 border-[#6EE7B7]/60 ring-1 ring-[#6EE7B7]/35'
+                                : 'eco-glass-subtle hover:border-[#6EE7B7]/45'
                             }`}
                           >
                             <div className="min-w-0">
-                              <div className="text-xs font-extrabold text-[#26352A] truncate">
+                              <div className="text-xs font-extrabold text-white truncate">
                                 {preset.name[language] || preset.name.uz}
                               </div>
-                              <div className="text-[10px] text-[#73776C] truncate">
+                              <div className="text-[10px] text-[#9CA3AF] truncate">
                                 {preset.description[language] || preset.description.uz}
                               </div>
                             </div>
@@ -1084,7 +1071,7 @@ export const CabinetProfileSettingsPanel: React.FC = () => {
                                 <span
                                   key={sIdx}
                                   style={{ backgroundColor: hex }}
-                                  className="w-3.5 h-3.5 rounded-full border border-[#8B6545]/25"
+                                  className="w-3.5 h-3.5 rounded-full border border-white/25"
                                 />
                               ))}
                             </div>
@@ -1097,12 +1084,12 @@ export const CabinetProfileSettingsPanel: React.FC = () => {
 
                 <label className="p-3.5 rounded-2xl eco-glass-subtle flex items-center justify-between gap-3 cursor-pointer">
                   <div className="flex items-center gap-3">
-                    <Bell className="w-5 h-5 text-[#3F7950]" />
+                    <Bell className="w-5 h-5 text-[#6EE7B7]" />
                     <div>
-                      <div className="text-xs font-black text-[#26352A]">
+                      <div className="text-xs font-black text-white">
                         Bildirishnomalar
                       </div>
-                      <div className="text-[11px] text-[#73776C]">
+                      <div className="text-[11px] text-[#CBD5CE]">
                         Missiyalar, mukofotlar va e’lonlar xabarlari
                       </div>
                     </div>
@@ -1111,18 +1098,18 @@ export const CabinetProfileSettingsPanel: React.FC = () => {
                     type="checkbox"
                     checked={notifsEnabled}
                     onChange={(e) => setNotifsEnabled(e.target.checked)}
-                    className="w-5 h-5 accent-[#3F7950] cursor-pointer"
+                    className="w-5 h-5 accent-[#6EE7B7] cursor-pointer"
                   />
                 </label>
 
                 <label className="p-3.5 rounded-2xl eco-glass-subtle flex items-center justify-between gap-3 cursor-pointer">
                   <div className="flex items-center gap-3">
-                    <MessageSquare className="w-5 h-5 text-[#3F7950]" />
+                    <MessageSquare className="w-5 h-5 text-[#7DD3FC]" />
                     <div>
-                      <div className="text-xs font-black text-[#26352A]">
+                      <div className="text-xs font-black text-white">
                         O‘quvchilararo chat ruxsati
                       </div>
-                      <div className="text-[11px] text-[#73776C]">
+                      <div className="text-[11px] text-[#CBD5CE]">
                         Boshqa o‘quvchilardan shaxsiy chat so‘rovlarini qabul qilish
                       </div>
                     </div>
@@ -1131,13 +1118,13 @@ export const CabinetProfileSettingsPanel: React.FC = () => {
                     type="checkbox"
                     checked={allowMessages}
                     onChange={(e) => setAllowMessages(e.target.checked)}
-                    className="w-5 h-5 accent-[#3F7950] cursor-pointer"
+                    className="w-5 h-5 accent-[#6EE7B7] cursor-pointer"
                   />
                 </label>
 
                 <div className="p-3.5 rounded-2xl eco-glass-subtle space-y-2">
-                  <div className="flex items-center gap-2 text-xs font-black text-[#26352A]">
-                    <Globe className="w-4 h-4 text-[#3F7950]" />
+                  <div className="flex items-center gap-2 text-xs font-black text-white">
+                    <Globe className="w-4 h-4 text-[#6EE7B7]" />
                     <span>{t('profile.languageTitle')}</span>
                   </div>
                   <div className="grid grid-cols-3 gap-2">
@@ -1151,8 +1138,8 @@ export const CabinetProfileSettingsPanel: React.FC = () => {
                         }}
                         className={`py-2 px-2 rounded-xl text-[11px] font-bold border cursor-pointer min-h-[42px] transition-colors ${
                           preferredLang === opt.code
-                            ? 'bg-[#EAF3EC] border-[#3F7950]/60 text-[#3F7950]'
-                            : 'eco-glass-subtle text-[#73776C] hover:text-[#26352A]'
+                            ? 'bg-[#2D6A42]/50 border-[#6EE7B7]/60 text-[#6EE7B7]'
+                            : 'eco-glass-subtle text-[#CBD5CE] hover:text-white'
                         }`}
                       >
                         {opt.label}

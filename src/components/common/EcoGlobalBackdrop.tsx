@@ -66,49 +66,49 @@ const SCENE_CONFIG: Record<
     desktopSrc: aerialForestCanopyBg,
     mobileSrc: realWoodlandPortrait,
     scrimGradient:
-      'linear-gradient(180deg, rgba(28, 25, 23, 0.24) 0%, rgba(45, 34, 24, 0.12) 48%, rgba(28, 25, 23, 0.36) 100%)',
+      'linear-gradient(180deg, rgba(14, 19, 16, 0.22) 0%, rgba(20, 26, 22, 0.10) 48%, rgba(12, 17, 14, 0.30) 100%)',
     topGlowColor: 'rgba(184, 66, 51, 0.16)',
   },
   monitoring: {
     desktopSrc: satelliteEarthEcosystemBg,
     scrimGradient:
-      'linear-gradient(180deg, rgba(28, 25, 23, 0.28) 0%, rgba(30, 44, 35, 0.16) 48%, rgba(28, 25, 23, 0.40) 100%)',
-    topGlowColor: 'rgba(45, 106, 66, 0.20)',
+      'linear-gradient(180deg, rgba(12, 18, 22, 0.24) 0%, rgba(16, 32, 42, 0.14) 48%, rgba(12, 17, 16, 0.34) 100%)',
+    topGlowColor: 'rgba(56, 189, 248, 0.18)',
   },
   ai: {
     desktopSrc: greenCityParkPhoto,
     scrimGradient:
-      'linear-gradient(180deg, rgba(28, 25, 23, 0.26) 0%, rgba(45, 34, 24, 0.14) 48%, rgba(28, 25, 23, 0.38) 100%)',
+      'linear-gradient(180deg, rgba(14, 19, 16, 0.22) 0%, rgba(20, 26, 22, 0.12) 48%, rgba(12, 17, 14, 0.32) 100%)',
     topGlowColor: 'rgba(45, 106, 66, 0.18)',
   },
   shop: {
     desktopSrc: sunlitBotanicalFernBg,
     scrimGradient:
-      'linear-gradient(180deg, rgba(28, 25, 23, 0.24) 0%, rgba(62, 42, 28, 0.14) 48%, rgba(28, 25, 23, 0.36) 100%)',
-    topGlowColor: 'rgba(184, 66, 51, 0.18)',
+      'linear-gradient(180deg, rgba(16, 18, 15, 0.22) 0%, rgba(36, 26, 18, 0.12) 48%, rgba(14, 17, 14, 0.32) 100%)',
+    topGlowColor: 'rgba(214, 168, 62, 0.18)',
   },
   valley: {
     desktopSrc: realValleyRiverPhoto,
     scrimGradient:
-      'linear-gradient(180deg, rgba(28, 25, 23, 0.24) 0%, rgba(45, 34, 24, 0.14) 48%, rgba(28, 25, 23, 0.36) 100%)',
-    topGlowColor: 'rgba(109, 68, 43, 0.20)',
+      'linear-gradient(180deg, rgba(14, 19, 20, 0.22) 0%, rgba(22, 30, 32, 0.12) 48%, rgba(12, 17, 16, 0.32) 100%)',
+    topGlowColor: 'rgba(56, 189, 248, 0.18)',
   },
   forest: {
     desktopSrc: realForestCanopyPhoto,
     scrimGradient:
-      'linear-gradient(180deg, rgba(28, 25, 23, 0.24) 0%, rgba(30, 44, 35, 0.14) 48%, rgba(28, 25, 23, 0.38) 100%)',
+      'linear-gradient(180deg, rgba(14, 19, 16, 0.22) 0%, rgba(20, 28, 22, 0.12) 48%, rgba(12, 17, 14, 0.32) 100%)',
     topGlowColor: 'rgba(45, 106, 66, 0.18)',
   },
   report: {
     desktopSrc: riverSensorBgImg,
     scrimGradient:
-      'linear-gradient(180deg, rgba(28, 25, 23, 0.28) 0%, rgba(62, 42, 28, 0.16) 48%, rgba(28, 25, 23, 0.40) 100%)',
+      'linear-gradient(180deg, rgba(16, 18, 16, 0.24) 0%, rgba(34, 24, 20, 0.14) 48%, rgba(14, 17, 15, 0.34) 100%)',
     topGlowColor: 'rgba(184, 66, 51, 0.18)',
   },
   cabinet: {
     desktopSrc: alpineMeadowForestBg,
     scrimGradient:
-      'linear-gradient(180deg, rgba(28, 25, 23, 0.26) 0%, rgba(45, 34, 24, 0.14) 48%, rgba(28, 25, 23, 0.38) 100%)',
+      'linear-gradient(180deg, rgba(14, 19, 16, 0.22) 0%, rgba(24, 28, 22, 0.12) 48%, rgba(12, 17, 14, 0.32) 100%)',
     topGlowColor: 'rgba(109, 68, 43, 0.18)',
   },
 };

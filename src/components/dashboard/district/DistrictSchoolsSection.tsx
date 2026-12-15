@@ -176,7 +176,7 @@ export const DistrictSchoolsSection: React.FC<DistrictSchoolsSectionProps> = ({
 
         <div className="grid grid-cols-1 sm:grid-cols-3 gap-2">
           <div className="relative">
-            <Search className="w-4 h-4 text-[#73776C] absolute left-3 top-1/2 -translate-y-1/2" />
+            <Search className="w-4 h-4 text-[#CBD5CE] absolute left-3 top-1/2 -translate-y-1/2" />
             <input
               type="text"
               value={search}
@@ -191,9 +191,9 @@ export const DistrictSchoolsSection: React.FC<DistrictSchoolsSectionProps> = ({
             onChange={e => setStatusFilter(e.target.value as any)}
             className="px-3 py-2 min-h-[44px] rounded-xl eco-glass-input text-xs font-bold outline-none"
           >
-            <option value="all" className="bg-[#F5F1E7] text-[#26352A]">Holat: Barchasi</option>
-            <option value="verified" className="bg-[#F5F1E7] text-[#26352A]">Tasdiqlangan</option>
-            <option value="pending" className="bg-[#F5F1E7] text-[#26352A]">Kutilmoqda</option>
+            <option value="all" className="bg-[#141B17] text-white">Holat: Barchasi</option>
+            <option value="verified" className="bg-[#141B17] text-white">Tasdiqlangan</option>
+            <option value="pending" className="bg-[#141B17] text-white">Kutilmoqda</option>
           </select>
 
           <select
@@ -201,17 +201,17 @@ export const DistrictSchoolsSection: React.FC<DistrictSchoolsSectionProps> = ({
             onChange={e => setSortBy(e.target.value as any)}
             className="px-3 py-2 min-h-[44px] rounded-xl eco-glass-input text-xs font-bold outline-none"
           >
-            <option value="coins" className="bg-[#F5F1E7] text-[#26352A]">Saralash: EcoCoin bo‘yicha</option>
-            <option value="students" className="bg-[#F5F1E7] text-[#26352A]">O‘quvchilar soni</option>
-            <option value="trees" className="bg-[#F5F1E7] text-[#26352A]">Ekilgan daraxtlar</option>
-            <option value="name" className="bg-[#F5F1E7] text-[#26352A]">Nomi (A–Z)</option>
+            <option value="coins" className="bg-[#141B17] text-white">Saralash: EcoCoin bo‘yicha</option>
+            <option value="students" className="bg-[#141B17] text-white">O‘quvchilar soni</option>
+            <option value="trees" className="bg-[#141B17] text-white">Ekilgan daraxtlar</option>
+            <option value="name" className="bg-[#141B17] text-white">Nomi (A–Z)</option>
           </select>
         </div>
       </Eco3DSurface>
 
       {/* Schools Grid */}
       {filtered.length === 0 ? (
-        <Eco3DSurface tone="card" className="p-10 text-center text-xs text-[#73776C]">
+        <Eco3DSurface tone="card" className="p-10 text-center text-xs text-[#CBD5CE]">
           Mos maktab topilmadi.
         </Eco3DSurface>
       ) : (
@@ -230,12 +230,12 @@ export const DistrictSchoolsSection: React.FC<DistrictSchoolsSectionProps> = ({
                 <div className="space-y-2.5">
                   <div className="flex items-start justify-between gap-2">
                     <div className="flex items-center gap-2.5 min-w-0">
-                      <div className="w-9 h-9 rounded-xl bg-[#EAF3EC] border border-[#3F7950]/25 text-[#3F7950] flex items-center justify-center shrink-0">
+                      <div className="w-9 h-9 rounded-xl bg-[#2D6A42]/45 border border-[#6EE7B7]/35 text-[#6EE7B7] flex items-center justify-center shrink-0">
                         <Building2 className="w-4 h-4" />
                       </div>
                       <div className="min-w-0">
-                        <h3 className="text-sm font-black truncate text-[#26352A]">{s.name}</h3>
-                        <div className="text-[11px] text-[#73776C] truncate">
+                        <h3 className="text-sm font-black truncate text-white">{s.name}</h3>
+                        <div className="text-[11px] text-[#CBD5CE] truncate">
                           {s.number ? `№${s.number} · ` : ''}{s.address || district}
                         </div>
                       </div>
@@ -243,8 +243,8 @@ export const DistrictSchoolsSection: React.FC<DistrictSchoolsSectionProps> = ({
                     <span
                       className={`px-2 py-0.5 rounded-md text-[10px] font-bold shrink-0 border ${
                         s.status === 'verified'
-                          ? 'bg-[#EAF3EC] border-[#3F7950]/35 text-[#3F7950]'
-                          : 'bg-[#FAF3E3] border-[#D6A83E]/45 text-[#8B6545]'
+                          ? 'bg-[#2D6A42]/45 border-[#6EE7B7]/40 text-[#6EE7B7]'
+                          : 'bg-[#6D442B]/50 border-[#FFD166]/45 text-[#FFD166]'
                       }`}
                     >
                       {s.status === 'verified' ? 'Tasdiqlangan' : 'Kutilmoqda'}
@@ -253,59 +253,59 @@ export const DistrictSchoolsSection: React.FC<DistrictSchoolsSectionProps> = ({
 
                   <div className="grid grid-cols-3 gap-2 p-2.5 rounded-xl eco-well text-[11px] font-mono tabular-nums">
                     <div>
-                      <div className="text-[#73776C] font-sans flex items-center gap-1">
-                        <Users className="w-3 h-3" /> O‘quvchi
+                      <div className="text-[#CBD5CE] font-sans flex items-center gap-1">
+                        <Users className="w-3 h-3 text-[#7DD3FC]" /> O‘quvchi
                       </div>
-                      <div className="font-black text-[#26352A]">
+                      <div className="font-black text-white">
                         <AnimatedMetricNumber value={s.registeredStudentsCount || s.studentsCount || 0} />
                       </div>
                     </div>
                     <div>
-                      <div className="text-[#73776C] font-sans flex items-center gap-1">
-                        <Coins className="w-3 h-3 text-[#D6A83E]" /> EcoCoin
+                      <div className="text-[#CBD5CE] font-sans flex items-center gap-1">
+                        <Coins className="w-3 h-3 text-[#FFD166]" /> EcoCoin
                       </div>
-                      <div className="font-black text-[#3F7950]">
+                      <div className="font-black text-[#FFD166]">
                         <AnimatedMetricNumber value={s.totalCoins || 0} />
                       </div>
                     </div>
                     <div>
-                      <div className="text-[#73776C] font-sans flex items-center gap-1">
-                        <Trees className="w-3 h-3 text-[#3F7950]" /> Daraxt
+                      <div className="text-[#CBD5CE] font-sans flex items-center gap-1">
+                        <Trees className="w-3 h-3 text-[#6EE7B7]" /> Daraxt
                       </div>
-                      <div className="font-black text-[#26352A]">
+                      <div className="font-black text-[#6EE7B7]">
                         <AnimatedMetricNumber value={s.treesPlanted || 0} />
                       </div>
                     </div>
                   </div>
 
-                  <div className="space-y-1 text-[11px] text-[#73776C]">
+                  <div className="space-y-1 text-[11px] text-[#CBD5CE]">
                     <div className="flex items-center justify-between gap-2">
-                      <span className="flex items-center gap-1 text-[#73776C]">
-                        <ShieldCheck className="w-3.5 h-3.5 text-[#3F7950]" /> Sardor:
+                      <span className="flex items-center gap-1 text-[#9CA3AF]">
+                        <ShieldCheck className="w-3.5 h-3.5 text-[#6EE7B7]" /> Sardor:
                       </span>
-                      <span className="font-bold text-[#26352A] truncate">{cap ? cap.fullName : 'Biriktirilmagan'}</span>
+                      <span className="font-bold text-white truncate">{cap ? cap.fullName : 'Biriktirilmagan'}</span>
                     </div>
                     <div className="flex items-center justify-between gap-2">
-                      <span className="flex items-center gap-1 text-[#73776C]">
-                        <UserCheck className="w-3.5 h-3.5 text-[#2C6B60]" /> Elchilar:
+                      <span className="flex items-center gap-1 text-[#9CA3AF]">
+                        <UserCheck className="w-3.5 h-3.5 text-[#7DD3FC]" /> Elchilar:
                       </span>
-                      <span className="font-bold text-[#26352A] tabular-nums">{ambs.length} nafar · Hisobot: {repCount}</span>
+                      <span className="font-bold text-white tabular-nums">{ambs.length} nafar · Hisobot: {repCount}</span>
                     </div>
                   </div>
                 </div>
 
-                <div className="flex items-center gap-2 pt-2 border-t border-[#8B6545]/20">
+                <div className="flex items-center gap-2 pt-2 border-t border-white/10">
                   <button
                     type="button"
                     onClick={() => setInspectSchool(s)}
-                    className="flex-1 py-2 min-h-[44px] rounded-xl eco-glass-subtle hover:border-[#3F7950]/50 text-[#26352A] text-xs font-bold cursor-pointer"
+                    className="flex-1 py-2 min-h-[44px] rounded-xl eco-glass-subtle hover:border-[#6EE7B7]/50 text-white text-xs font-bold cursor-pointer"
                   >
                     Batafsil
                   </button>
                   <button
                     type="button"
                     onClick={() => openEdit(s)}
-                    className="px-3.5 py-2 min-h-[44px] rounded-xl bg-[#EAF3EC] text-[#3F7950] border border-[#3F7950]/35 text-xs font-black flex items-center gap-1 cursor-pointer hover:bg-[#3F7950] hover:text-[#F5F1E7] transition-colors"
+                    className="px-3.5 py-2 min-h-[44px] rounded-xl bg-[#2D6A42]/45 text-[#6EE7B7] border border-[#6EE7B7]/40 text-xs font-black flex items-center gap-1 cursor-pointer hover:bg-[#2D6A42] hover:text-white transition-colors"
                   >
                     <Edit2 className="w-3.5 h-3.5" />
                     <span>Tahrirlash</span>
@@ -319,21 +319,21 @@ export const DistrictSchoolsSection: React.FC<DistrictSchoolsSectionProps> = ({
 
       {/* Add School Modal */}
       {showAddModal && (
-        <div className="fixed inset-0 z-50 bg-[#26352A]/50 backdrop-blur-md flex items-center justify-center p-4">
-          <div className="w-full max-w-md rounded-3xl eco-glass-modal text-[#26352A] p-5 space-y-4">
+        <div className="fixed inset-0 z-50 bg-black/70 backdrop-blur-md flex items-center justify-center p-4">
+          <div className="w-full max-w-md rounded-3xl eco-glass-modal text-white p-5 space-y-4">
             <div className="flex items-center justify-between">
-              <h3 className="text-base font-black text-[#26352A]">Yangi maktab qo‘shish</h3>
+              <h3 className="text-base font-black text-white">Yangi maktab qo‘shish</h3>
               <button
                 type="button"
                 onClick={() => setShowAddModal(false)}
-                className="min-h-[44px] min-w-[44px] flex items-center justify-center rounded-xl eco-glass-subtle text-[#73776C] hover:text-[#26352A] cursor-pointer"
+                className="min-h-[44px] min-w-[44px] flex items-center justify-center rounded-xl eco-glass-subtle text-[#CBD5CE] hover:text-white cursor-pointer"
               >
                 <X className="w-4 h-4" />
               </button>
             </div>
             <form onSubmit={handleAddSchool} className="space-y-3 text-xs">
               <div>
-                <label className="block text-[11px] font-bold text-[#73776C] mb-1">Maktab nomi *</label>
+                <label className="block text-[11px] font-bold text-[#CBD5CE] mb-1">Maktab nomi *</label>
                 <input
                   type="text"
                   required
@@ -345,7 +345,7 @@ export const DistrictSchoolsSection: React.FC<DistrictSchoolsSectionProps> = ({
               </div>
               <div className="grid grid-cols-2 gap-2">
                 <div>
-                  <label className="block text-[11px] font-bold text-[#73776C] mb-1">Maktab raqami</label>
+                  <label className="block text-[11px] font-bold text-[#CBD5CE] mb-1">Maktab raqami</label>
                   <input
                     type="text"
                     value={newNumber}
@@ -355,17 +355,17 @@ export const DistrictSchoolsSection: React.FC<DistrictSchoolsSectionProps> = ({
                   />
                 </div>
                 <div>
-                  <label className="block text-[11px] font-bold text-[#73776C] mb-1">Hudud</label>
+                  <label className="block text-[11px] font-bold text-[#CBD5CE] mb-1">Hudud</label>
                   <input
                     type="text"
                     readOnly
                     value={district}
-                    className="w-full px-3.5 py-2.5 min-h-[44px] rounded-xl eco-glass-subtle text-[#73776C] outline-none"
+                    className="w-full px-3.5 py-2.5 min-h-[44px] rounded-xl eco-glass-subtle text-[#CBD5CE] outline-none"
                   />
                 </div>
               </div>
               <div>
-                <label className="block text-[11px] font-bold text-[#73776C] mb-1">Mas&apos;ul Eco Elchi (ixtiyoriy)</label>
+                <label className="block text-[11px] font-bold text-[#CBD5CE] mb-1">Mas&apos;ul Eco Elchi (ixtiyoriy)</label>
                 <input
                   type="text"
                   value={newAmbassador}
@@ -388,21 +388,21 @@ export const DistrictSchoolsSection: React.FC<DistrictSchoolsSectionProps> = ({
 
       {/* Edit School Modal */}
       {editingSchool && (
-        <div className="fixed inset-0 z-50 bg-[#26352A]/50 backdrop-blur-md flex items-center justify-center p-4">
-          <div className="w-full max-w-md rounded-3xl eco-glass-modal text-[#26352A] p-5 space-y-4">
+        <div className="fixed inset-0 z-50 bg-black/70 backdrop-blur-md flex items-center justify-center p-4">
+          <div className="w-full max-w-md rounded-3xl eco-glass-modal text-white p-5 space-y-4">
             <div className="flex items-center justify-between">
-              <h3 className="text-base font-black text-[#26352A]">Maktabni tahrirlash</h3>
+              <h3 className="text-base font-black text-white">Maktabni tahrirlash</h3>
               <button
                 type="button"
                 onClick={() => setEditingSchool(null)}
-                className="min-h-[44px] min-w-[44px] flex items-center justify-center rounded-xl eco-glass-subtle text-[#73776C] hover:text-[#26352A] cursor-pointer"
+                className="min-h-[44px] min-w-[44px] flex items-center justify-center rounded-xl eco-glass-subtle text-[#CBD5CE] hover:text-white cursor-pointer"
               >
                 <X className="w-4 h-4" />
               </button>
             </div>
             <form onSubmit={handleSaveEdit} className="space-y-3 text-xs">
               <div>
-                <label className="block text-[11px] font-bold text-[#73776C] mb-1">Maktab nomi</label>
+                <label className="block text-[11px] font-bold text-[#CBD5CE] mb-1">Maktab nomi</label>
                 <input
                   type="text"
                   required
@@ -413,7 +413,7 @@ export const DistrictSchoolsSection: React.FC<DistrictSchoolsSectionProps> = ({
               </div>
               <div className="grid grid-cols-2 gap-2">
                 <div>
-                  <label className="block text-[11px] font-bold text-[#73776C] mb-1">Maktab raqami</label>
+                  <label className="block text-[11px] font-bold text-[#CBD5CE] mb-1">Maktab raqami</label>
                   <input
                     type="text"
                     value={editNumber}
@@ -422,19 +422,19 @@ export const DistrictSchoolsSection: React.FC<DistrictSchoolsSectionProps> = ({
                   />
                 </div>
                 <div>
-                  <label className="block text-[11px] font-bold text-[#73776C] mb-1">Holat</label>
+                  <label className="block text-[11px] font-bold text-[#CBD5CE] mb-1">Holat</label>
                   <select
                     value={editStatus}
                     onChange={e => setEditStatus(e.target.value as 'verified' | 'pending')}
                     className="w-full px-3 py-2.5 min-h-[44px] rounded-xl eco-glass-input outline-none font-bold"
                   >
-                    <option value="verified" className="bg-[#F5F1E7] text-[#26352A]">Tasdiqlangan</option>
-                    <option value="pending" className="bg-[#F5F1E7] text-[#26352A]">Kutilmoqda</option>
+                    <option value="verified" className="bg-[#141B17] text-white">Tasdiqlangan</option>
+                    <option value="pending" className="bg-[#141B17] text-white">Kutilmoqda</option>
                   </select>
                 </div>
               </div>
               <div>
-                <label className="block text-[11px] font-bold text-[#73776C] mb-1">Manzil / Ko‘cha</label>
+                <label className="block text-[11px] font-bold text-[#CBD5CE] mb-1">Manzil / Ko‘cha</label>
                 <input
                   type="text"
                   value={editAddress}
@@ -444,7 +444,7 @@ export const DistrictSchoolsSection: React.FC<DistrictSchoolsSectionProps> = ({
                 />
               </div>
               <div>
-                <label className="block text-[11px] font-bold text-[#73776C] mb-1">Mas&apos;ul Eco Elchi nomi</label>
+                <label className="block text-[11px] font-bold text-[#CBD5CE] mb-1">Mas&apos;ul Eco Elchi nomi</label>
                 <input
                   type="text"
                   value={editAmbassador}
@@ -467,57 +467,57 @@ export const DistrictSchoolsSection: React.FC<DistrictSchoolsSectionProps> = ({
 
       {/* Inspect School Modal */}
       {inspectSchool && (
-        <div className="fixed inset-0 z-50 bg-[#26352A]/50 backdrop-blur-md flex items-center justify-center p-4">
-          <div className="w-full max-w-md rounded-3xl eco-glass-modal text-[#26352A] p-5 space-y-4">
+        <div className="fixed inset-0 z-50 bg-black/70 backdrop-blur-md flex items-center justify-center p-4">
+          <div className="w-full max-w-md rounded-3xl eco-glass-modal text-white p-5 space-y-4">
             <div className="flex items-center justify-between">
               <div>
-                <h3 className="text-base font-black text-[#26352A]">{inspectSchool.name}</h3>
-                <p className="text-xs text-[#73776C]">{inspectSchool.region} · {inspectSchool.district}</p>
+                <h3 className="text-base font-black text-white">{inspectSchool.name}</h3>
+                <p className="text-xs text-[#CBD5CE]">{inspectSchool.region} · {inspectSchool.district}</p>
               </div>
               <button
                 type="button"
                 onClick={() => setInspectSchool(null)}
-                className="min-h-[44px] min-w-[44px] flex items-center justify-center rounded-xl eco-glass-subtle text-[#73776C] hover:text-[#26352A] cursor-pointer"
+                className="min-h-[44px] min-w-[44px] flex items-center justify-center rounded-xl eco-glass-subtle text-[#CBD5CE] hover:text-white cursor-pointer"
               >
                 <X className="w-4 h-4" />
               </button>
             </div>
             <div className="grid grid-cols-2 gap-2.5 text-xs">
               <div className="p-3 rounded-xl eco-glass-subtle">
-                <div className="text-[#73776C]">O‘quvchilar</div>
-                <div className="text-lg font-black font-mono tabular-nums text-[#26352A]">
+                <div className="text-[#CBD5CE]">O‘quvchilar</div>
+                <div className="text-lg font-black font-mono tabular-nums text-white">
                   {inspectSchool.registeredStudentsCount || inspectSchool.studentsCount || 0}
                 </div>
               </div>
               <div className="p-3 rounded-xl eco-glass-subtle">
-                <div className="text-[#73776C]">Jami EcoCoin</div>
-                <div className="text-lg font-black font-mono tabular-nums text-[#3F7950]">
+                <div className="text-[#CBD5CE]">Jami EcoCoin</div>
+                <div className="text-lg font-black font-mono tabular-nums text-[#FFD166]">
                   {(inspectSchool.totalCoins || 0).toLocaleString()}
                 </div>
               </div>
               <div className="p-3 rounded-xl eco-glass-subtle">
-                <div className="text-[#73776C]">Ekilgan daraxtlar</div>
-                <div className="text-lg font-black font-mono tabular-nums text-[#26352A]">{inspectSchool.treesPlanted || 0}</div>
+                <div className="text-[#CBD5CE]">Ekilgan daraxtlar</div>
+                <div className="text-lg font-black font-mono tabular-nums text-[#6EE7B7]">{inspectSchool.treesPlanted || 0}</div>
               </div>
               <div className="p-3 rounded-xl eco-glass-subtle">
-                <div className="text-[#73776C]">Tozalash aksiyalari</div>
-                <div className="text-lg font-black font-mono tabular-nums text-[#26352A]">{inspectSchool.cleanupsCompleted || 0}</div>
+                <div className="text-[#CBD5CE]">Tozalash aksiyalari</div>
+                <div className="text-lg font-black font-mono tabular-nums text-[#7DD3FC]">{inspectSchool.cleanupsCompleted || 0}</div>
               </div>
             </div>
-            <div className="p-3 rounded-xl eco-glass-subtle text-xs space-y-1 text-[#73776C]">
+            <div className="p-3 rounded-xl eco-glass-subtle text-xs space-y-1 text-[#CBD5CE]">
               <div>
-                <span className="text-[#73776C]">Maktab sardori: </span>
-                <span className="font-bold text-[#26352A]">{getSchoolCaptain(inspectSchool)?.fullName || 'Biriktirilmagan'}</span>
+                <span className="text-[#9CA3AF]">Maktab sardori: </span>
+                <span className="font-bold text-white">{getSchoolCaptain(inspectSchool)?.fullName || 'Biriktirilmagan'}</span>
               </div>
               <div>
-                <span className="text-[#73776C]">Eco Elchilar: </span>
-                <span className="font-bold text-[#26352A]">
+                <span className="text-[#9CA3AF]">Eco Elchilar: </span>
+                <span className="font-bold text-white">
                   {getSchoolAmbassadors(inspectSchool).map(a => a.fullName).join(', ') || 'Yo‘q'}
                 </span>
               </div>
               <div>
-                <span className="text-[#73776C]">Ekologik hisobotlar: </span>
-                <span className="font-bold text-[#26352A] tabular-nums">{getSchoolReportsCount(inspectSchool)} ta</span>
+                <span className="text-[#9CA3AF]">Ekologik hisobotlar: </span>
+                <span className="font-bold text-white tabular-nums">{getSchoolReportsCount(inspectSchool)} ta</span>
               </div>
             </div>
           </div>

@@ -8,7 +8,8 @@ export type EcoSurfaceTone =
   | 'charcoal'
   | 'brown'
   | 'crimson'
-  | 'green';
+  | 'green'
+  | 'blue';
 
 export interface Eco3DSurfaceProps {
   tone?: EcoSurfaceTone;
@@ -34,6 +35,7 @@ const TONE_CLASSES: Record<EcoSurfaceTone, string> = {
   brown: 'eco-surface-brown rounded-2xl',
   crimson: 'eco-surface-crimson rounded-2xl',
   green: 'eco-surface-green rounded-2xl',
+  blue: 'eco-surface-blue rounded-2xl',
 };
 
 export const Eco3DSurface: React.FC<Eco3DSurfaceProps> = ({
@@ -150,7 +152,7 @@ export const EcoSectionHeader: React.FC<EcoSectionHeaderProps> = ({
           className={`w-8 h-8 rounded-lg flex items-center justify-center shrink-0 ${
             isCharcoal
               ? 'bg-[#6D442B]/55 border border-[#8B5A3C]/50 text-[#6EE7B7]'
-              : 'eco-well text-[#2D6A42]'
+              : 'eco-well text-[#6EE7B7]'
           }`}
         >
           {icon}
@@ -166,7 +168,7 @@ export const EcoSectionHeader: React.FC<EcoSectionHeaderProps> = ({
             : 'eco-well'
         }`}
       >
-        <IconComp className={`w-4 h-4 ${isCharcoal ? 'text-[#6EE7B7]' : 'text-[#2D6A42]'}`} />
+        <IconComp className={`w-4 h-4 ${isCharcoal ? 'text-[#6EE7B7]' : 'text-[#6EE7B7]'}`} />
       </div>
     );
   };
@@ -175,7 +177,7 @@ export const EcoSectionHeader: React.FC<EcoSectionHeaderProps> = ({
     <div
       className={`flex flex-wrap items-center justify-between gap-2 ${
         isCharcoal
-          ? 'rounded-2xl bg-[#1E1916]/90 backdrop-blur-md border border-[#8B5A3C]/45 px-3.5 py-2.5 shadow-md text-white'
+          ? 'rounded-2xl bg-black/45 backdrop-blur-md border border-white/15 px-3.5 py-2.5 shadow-md text-white'
           : ''
       } ${className}`}
     >
@@ -185,25 +187,17 @@ export const EcoSectionHeader: React.FC<EcoSectionHeaderProps> = ({
           {eyebrow && (
             <div
               className={`text-[10px] font-extrabold uppercase tracking-wider truncate ${
-                isCharcoal ? 'text-[#F59E0B]' : 'text-[#B84233]'
+                isCharcoal ? 'text-[#FFD166]' : 'text-[#F87171]'
               }`}
             >
               {eyebrow}
             </div>
           )}
-          <h3
-            className={`text-sm sm:text-[15px] font-black tracking-tight truncate ${
-              isCharcoal ? 'text-white' : 'text-[#1C1917]'
-            }`}
-          >
+          <h3 className="text-sm sm:text-[15px] font-black tracking-tight truncate text-white">
             {title}
           </h3>
           {subtitle && (
-            <p
-              className={`text-[11px] truncate ${
-                isCharcoal ? 'text-[#D6CEC5]' : 'text-[#5C554E]'
-              }`}
-            >
+            <p className="text-[11px] truncate text-[#D1DDD5]">
               {subtitle}
             </p>
           )}
@@ -237,11 +231,11 @@ export const EcoMetaLine: React.FC<EcoMetaLineProps> = ({ items, className = '' 
   if (normalized.length === 0) return null;
 
   return (
-    <div className={`flex flex-wrap items-center gap-x-2 gap-y-0.5 text-[11px] font-bold text-[#5C554E] ${className}`}>
+    <div className={`flex flex-wrap items-center gap-x-2 gap-y-0.5 text-[11px] font-bold text-[#D1DDD5] ${className}`}>
       {normalized.map((item, idx) => (
         <React.Fragment key={`${item.label}-${idx}`}>
-          {idx > 0 && <span aria-hidden="true" className="text-[#6D442B]/55">·</span>}
-          <span className={item.accent ? 'text-[#2D6A42]' : undefined}>{item.label}</span>
+          {idx > 0 && <span aria-hidden="true" className="text-white/35">·</span>}
+          <span className={item.accent ? 'text-[#6EE7B7]' : undefined}>{item.label}</span>
         </React.Fragment>
       ))}
     </div>

@@ -151,17 +151,17 @@ const CATEGORY_LABELS: Record<ProblemCategory, string> = {
 };
 
 const STATUS_LABELS: Record<string, { label: string; tone: string }> = {
-  pending: { label: 'Kutilmoqda', tone: 'text-[#8B6545] bg-[#FAF3E3] border border-[#D6A83E]/45' },
-  pending_review: { label: 'Tekshiruvda', tone: 'text-[#8B6545] bg-[#FAF3E3] border border-[#D6A83E]/45' },
-  verified: { label: 'Tasdiqlangan', tone: 'text-[#2C6B60] bg-[#E6F4F1] border border-[#54AFA0]/40' },
-  approved: { label: 'Tasdiqlangan', tone: 'text-[#2C6B60] bg-[#E6F4F1] border border-[#54AFA0]/40' },
-  assigned: { label: 'Biriktirilgan', tone: 'text-indigo-800 bg-indigo-50 border border-indigo-500/30' },
-  in_progress: { label: 'Jarayonda', tone: 'text-indigo-800 bg-indigo-50 border border-indigo-500/30' },
-  final_review: { label: 'Yakuniy tekshiruvda', tone: 'text-violet-800 bg-violet-50 border border-violet-500/30' },
-  reupload_required: { label: 'Qayta rasm so‘ralgan', tone: 'text-orange-800 bg-orange-50 border border-orange-500/30' },
-  escalated: { label: 'Yuqori bosqichda', tone: 'text-rose-800 bg-rose-50 border border-rose-500/35' },
-  resolved: { label: 'Hal etilgan', tone: 'text-[#3F7950] bg-[#EAF3EC] border border-[#3F7950]/40' },
-  rejected: { label: 'Rad etilgan', tone: 'text-[#73776C] bg-[#E8DCC5] border border-[#8B6545]/30' },
+  pending: { label: 'Kutilmoqda', tone: 'text-[#FFD166] bg-[#6D442B]/55 border border-[#FFD166]/45' },
+  pending_review: { label: 'Tekshiruvda', tone: 'text-[#FFD166] bg-[#6D442B]/55 border border-[#FFD166]/45' },
+  verified: { label: 'Tasdiqlangan', tone: 'text-[#7DD3FC] bg-[#1D6FA5]/45 border border-[#38BDF8]/45' },
+  approved: { label: 'Tasdiqlangan', tone: 'text-[#7DD3FC] bg-[#1D6FA5]/45 border border-[#38BDF8]/45' },
+  assigned: { label: 'Biriktirilgan', tone: 'text-indigo-200 bg-indigo-500/25 border border-indigo-400/40' },
+  in_progress: { label: 'Jarayonda', tone: 'text-indigo-200 bg-indigo-500/25 border border-indigo-400/40' },
+  final_review: { label: 'Yakuniy tekshiruvda', tone: 'text-violet-200 bg-violet-500/25 border border-violet-400/40' },
+  reupload_required: { label: 'Qayta rasm so‘ralgan', tone: 'text-orange-200 bg-orange-500/25 border border-orange-400/40' },
+  escalated: { label: 'Yuqori bosqichda', tone: 'text-[#FCA5A5] bg-[#B84233]/40 border border-[#E06A59]/45' },
+  resolved: { label: 'Hal etilgan', tone: 'text-[#6EE7B7] bg-[#2D6A42]/45 border border-[#6EE7B7]/45' },
+  rejected: { label: 'Rad etilgan', tone: 'text-[#CBD5CE] bg-white/12 border border-white/25' },
 };
 
 const FALLBACK_REPORT_PHOTO = ECO_PHOTOS.recyclingHub;
@@ -850,18 +850,18 @@ export const EcoMapPage: React.FC = () => {
   }, [selectedReport, reportsById]);
 
   const renderSidebarBody = (activeSubTab: 'layers' | 'filters' | 'results') => (
-    <div className="space-y-4 text-[#26352A]">
+    <div className="space-y-4 text-white">
       {activeSubTab === 'layers' && (
         <div className="space-y-2">
           <div className="flex items-center justify-between">
-            <span className="text-[11px] font-bold uppercase tracking-wider text-[#73776C]">
+            <span className="text-[11px] font-bold uppercase tracking-wider text-[#CBD5CE]">
               Ekologik qatlamlar (GeoJSON)
             </span>
-            <span className="text-[11px] font-mono tabular-nums font-bold text-[#3F7950]">
+            <span className="text-[11px] font-mono tabular-nums font-bold text-[#6EE7B7]">
               {Object.values(enabledLayers).filter(Boolean).length}/{layerConfigs.length}
             </span>
           </div>
-          <div className="divide-y divide-[#8B6545]/15 rounded-2xl eco-well overflow-hidden">
+          <div className="divide-y divide-white/12 rounded-2xl eco-well overflow-hidden">
             {layerConfigs.map((layer) => {
               const isOn = Boolean(enabledLayers[layer.id]);
               return (
@@ -875,21 +875,21 @@ export const EcoMapPage: React.FC = () => {
                     className="flex-1 min-h-[40px] text-left flex items-center justify-between gap-2 cursor-pointer"
                   >
                     <div className="min-w-0">
-                      <p className="text-xs font-semibold text-[#26352A] truncate">
+                      <p className="text-xs font-semibold text-white truncate">
                         {layer.label}
                       </p>
-                      <p className="text-[11px] text-[#73776C] truncate">
+                      <p className="text-[11px] text-[#CBD5CE] truncate">
                         {layer.description}
                       </p>
                     </div>
                     <span
                       className={`w-9 h-5 rounded-full transition-colors p-0.5 shrink-0 flex items-center ${
                         isOn
-                          ? 'bg-[#3F7950] justify-end'
-                          : 'bg-[#E8DCC5] border border-[#8B6545]/30 justify-start'
+                          ? 'bg-[#2D6A42] justify-end border border-[#6EE7B7]/45'
+                          : 'bg-white/15 border border-white/25 justify-start'
                       }`}
                     >
-                      <span className="w-4 h-4 rounded-full bg-[#F5F1E7] shadow" />
+                      <span className="w-4 h-4 rounded-full bg-white shadow" />
                     </span>
                   </button>
                   {isModeratorOrAdmin && (
@@ -897,7 +897,7 @@ export const EcoMapPage: React.FC = () => {
                       type="button"
                       onClick={() => handlePersistLayerDefault(layer)}
                       title="Standart holat sifatida saqlash"
-                      className="text-[10px] font-semibold px-2 py-1 rounded-lg border border-[#3F7950]/35 text-[#3F7950] hover:bg-[#EAF3EC] shrink-0 cursor-pointer"
+                      className="text-[10px] font-semibold px-2 py-1 rounded-lg border border-[#6EE7B7]/40 text-[#6EE7B7] hover:bg-[#2D6A42]/35 shrink-0 cursor-pointer"
                     >
                       Saqlash
                     </button>
@@ -912,7 +912,7 @@ export const EcoMapPage: React.FC = () => {
       {activeSubTab === 'filters' && (
         <div className="space-y-3">
           <div>
-            <label className="text-[11px] font-semibold uppercase tracking-wider text-[#73776C]">
+            <label className="text-[11px] font-semibold uppercase tracking-wider text-[#CBD5CE]">
               Viloyat / Hudud
             </label>
             <select
@@ -920,9 +920,9 @@ export const EcoMapPage: React.FC = () => {
               onChange={(e) => handleRegionChange(e.target.value)}
               className="mt-1 w-full min-h-[42px] px-3 rounded-xl text-xs eco-glass-input"
             >
-              <option value="all" className="bg-[#F5F1E7] text-[#26352A]">Barcha hududlar (O‘zbekiston)</option>
+              <option value="all" className="bg-[#141B17] text-white">Barcha hududlar (O‘zbekiston)</option>
               {UZBEKISTAN_REGIONS.map((r) => (
-                <option key={r} value={r} className="bg-[#F5F1E7] text-[#26352A]">
+                <option key={r} value={r} className="bg-[#141B17] text-white">
                   {r}
                 </option>
               ))}
@@ -931,7 +931,7 @@ export const EcoMapPage: React.FC = () => {
 
           {districtsForRegion.length > 0 && (
             <div>
-              <label className="text-[11px] font-semibold uppercase tracking-wider text-[#73776C]">
+              <label className="text-[11px] font-semibold uppercase tracking-wider text-[#CBD5CE]">
                 Tuman / Shahar
               </label>
               <select
@@ -939,9 +939,9 @@ export const EcoMapPage: React.FC = () => {
                 onChange={(e) => setSelectedDistrict(e.target.value)}
                 className="mt-1 w-full min-h-[42px] px-3 rounded-xl text-xs eco-glass-input"
               >
-                <option value="all" className="bg-[#F5F1E7] text-[#26352A]">Barcha tumanlar</option>
+                <option value="all" className="bg-[#141B17] text-white">Barcha tumanlar</option>
                 {districtsForRegion.map((d) => (
-                  <option key={d} value={d} className="bg-[#F5F1E7] text-[#26352A]">
+                  <option key={d} value={d} className="bg-[#141B17] text-white">
                     {d}
                   </option>
                 ))}
@@ -951,7 +951,7 @@ export const EcoMapPage: React.FC = () => {
 
           <div className="grid grid-cols-2 gap-2.5">
             <div>
-              <label className="text-[11px] font-semibold uppercase tracking-wider text-[#73776C]">
+              <label className="text-[11px] font-semibold uppercase tracking-wider text-[#CBD5CE]">
                 Kategoriya
               </label>
               <select
@@ -959,16 +959,16 @@ export const EcoMapPage: React.FC = () => {
                 onChange={(e) => setSelectedCategory(e.target.value)}
                 className="mt-1 w-full min-h-[42px] px-2.5 rounded-xl text-xs eco-glass-input"
               >
-                <option value="all" className="bg-[#F5F1E7] text-[#26352A]">Barchasi</option>
+                <option value="all" className="bg-[#141B17] text-white">Barchasi</option>
                 {(Object.keys(CATEGORY_LABELS) as ProblemCategory[]).map((cat) => (
-                  <option key={cat} value={cat} className="bg-[#F5F1E7] text-[#26352A]">
+                  <option key={cat} value={cat} className="bg-[#141B17] text-white">
                     {CATEGORY_LABELS[cat]}
                   </option>
                 ))}
               </select>
             </div>
             <div>
-              <label className="text-[11px] font-semibold uppercase tracking-wider text-[#73776C]">
+              <label className="text-[11px] font-semibold uppercase tracking-wider text-[#CBD5CE]">
                 Holat
               </label>
               <select
@@ -976,11 +976,11 @@ export const EcoMapPage: React.FC = () => {
                 onChange={(e) => setSelectedStatus(e.target.value)}
                 className="mt-1 w-full min-h-[42px] px-2.5 rounded-xl text-xs eco-glass-input"
               >
-                <option value="all" className="bg-[#F5F1E7] text-[#26352A]">Barcha holatlar</option>
-                <option value="pending" className="bg-[#F5F1E7] text-[#26352A]">Kutilmoqda</option>
-                <option value="verified" className="bg-[#F5F1E7] text-[#26352A]">Tasdiqlangan</option>
-                <option value="in_progress" className="bg-[#F5F1E7] text-[#26352A]">Jarayonda</option>
-                <option value="resolved" className="bg-[#F5F1E7] text-[#26352A]">Hal etilgan</option>
+                <option value="all" className="bg-[#141B17] text-white">Barcha holatlar</option>
+                <option value="pending" className="bg-[#141B17] text-white">Kutilmoqda</option>
+                <option value="verified" className="bg-[#141B17] text-white">Tasdiqlangan</option>
+                <option value="in_progress" className="bg-[#141B17] text-white">Jarayonda</option>
+                <option value="resolved" className="bg-[#141B17] text-white">Hal etilgan</option>
               </select>
             </div>
           </div>
@@ -998,12 +998,12 @@ export const EcoMapPage: React.FC = () => {
                     true
                   )
                 }
-                className="w-full min-h-[42px] rounded-xl eco-glass-subtle hover:border-[#3F7950]/55 text-[#26352A] text-xs font-semibold flex items-center justify-center gap-2 transition-colors cursor-pointer"
+                className="w-full min-h-[42px] rounded-xl eco-glass-subtle hover:border-[#6EE7B7]/55 text-white text-xs font-semibold flex items-center justify-center gap-2 transition-colors cursor-pointer"
               >
                 {loadingData ? (
-                  <Loader2 className="w-4 h-4 animate-spin text-[#3F7950]" />
+                  <Loader2 className="w-4 h-4 animate-spin text-[#6EE7B7]" />
                 ) : (
-                  <Database className="w-4 h-4 text-[#3F7950]" />
+                  <Database className="w-4 h-4 text-[#6EE7B7]" />
                 )}
                 Ko‘proq yozuvlarni yuklash (Sahifa {Math.max(schoolsPage, reportsPage)})
               </button>
@@ -1016,7 +1016,7 @@ export const EcoMapPage: React.FC = () => {
         <div className="space-y-3">
           <div>
             <div className="flex items-center justify-between mb-1.5">
-              <span className="text-[11px] font-bold uppercase tracking-wider text-[#3F7950]">
+              <span className="text-[11px] font-bold uppercase tracking-wider text-[#6EE7B7]">
                 Maktablar ({schoolsWithCoords.length} GPS / {filteredSchools.length} jami)
               </span>
             </div>
@@ -1026,31 +1026,31 @@ export const EcoMapPage: React.FC = () => {
                   key={s.id}
                   type="button"
                   onClick={() => handleSelectSchoolFromList(s)}
-                  className="w-full min-h-[44px] px-3 py-2 rounded-xl eco-glass-subtle hover:border-[#3F7950]/55 text-left flex items-center justify-between gap-2 transition-colors cursor-pointer"
+                  className="w-full min-h-[44px] px-3 py-2 rounded-xl eco-glass-subtle hover:border-[#6EE7B7]/55 text-left flex items-center justify-between gap-2 transition-colors cursor-pointer"
                 >
                   <div className="min-w-0">
-                    <p className="text-xs font-semibold text-[#26352A] truncate">
+                    <p className="text-xs font-semibold text-white truncate">
                       {s.name}
                     </p>
-                    <p className="text-[11px] text-[#73776C] truncate">
+                    <p className="text-[11px] text-[#CBD5CE] truncate">
                       {s.district} ·{' '}
                       {typeof s.lat === 'number' && typeof s.lng === 'number'
                         ? `${s.lat.toFixed(3)}, ${s.lng.toFixed(3)}`
                         : 'GPS kiritilmagan'}
                     </p>
                   </div>
-                  <ChevronRight className="w-4 h-4 text-[#3F7950] shrink-0" />
+                  <ChevronRight className="w-4 h-4 text-[#6EE7B7] shrink-0" />
                 </button>
               ))}
               {filteredSchools.length === 0 && (
-                <p className="text-xs text-[#73776C] py-2">Mos maktab topilmadi.</p>
+                <p className="text-xs text-[#CBD5CE] py-2">Mos maktab topilmadi.</p>
               )}
             </div>
           </div>
 
           <div>
             <div className="flex items-center justify-between mb-1.5">
-              <span className="text-[11px] font-bold uppercase tracking-wider text-[#8B6545]">
+              <span className="text-[11px] font-bold uppercase tracking-wider text-[#F5D08A]">
                 Eko-arizalar ({layerFilteredReports.length})
               </span>
             </div>
@@ -1060,21 +1060,21 @@ export const EcoMapPage: React.FC = () => {
                   key={r.id}
                   type="button"
                   onClick={() => handleSelectReportFromList(r)}
-                  className="w-full min-h-[44px] px-3 py-2 rounded-xl eco-glass-subtle hover:border-[#8B6545]/50 text-left flex items-center justify-between gap-2 transition-colors cursor-pointer"
+                  className="w-full min-h-[44px] px-3 py-2 rounded-xl eco-glass-subtle hover:border-[#F5D08A]/50 text-left flex items-center justify-between gap-2 transition-colors cursor-pointer"
                 >
                   <div className="min-w-0">
-                    <p className="text-xs font-semibold text-[#26352A] truncate">
+                    <p className="text-xs font-semibold text-white truncate">
                       {r.title}
                     </p>
-                    <p className="text-[11px] text-[#73776C] truncate">
+                    <p className="text-[11px] text-[#CBD5CE] truncate">
                       {CATEGORY_LABELS[r.category] || r.category} · {r.district}
                     </p>
                   </div>
-                  <ChevronRight className="w-4 h-4 text-[#8B6545] shrink-0" />
+                  <ChevronRight className="w-4 h-4 text-[#F5D08A] shrink-0" />
                 </button>
               ))}
               {layerFilteredReports.length === 0 && (
-                <p className="text-xs text-[#73776C] py-2">Mos hisobot topilmadi.</p>
+                <p className="text-xs text-[#CBD5CE] py-2">Mos hisobot topilmadi.</p>
               )}
             </div>
           </div>
@@ -1167,7 +1167,7 @@ export const EcoMapPage: React.FC = () => {
         {/* Search & 2D/3D Switcher */}
         <div className="flex items-center gap-2 flex-1 sm:flex-initial justify-end">
           <div className="relative flex-1 sm:w-52 md:w-60">
-            <Search className="w-4 h-4 text-[#6D442B] absolute left-3 top-1/2 -translate-y-1/2 pointer-events-none" />
+            <Search className="w-4 h-4 text-[#6EE7B7] absolute left-3 top-1/2 -translate-y-1/2 pointer-events-none" />
             <input
               type="search"
               value={searchQuery}
@@ -1220,7 +1220,7 @@ export const EcoMapPage: React.FC = () => {
           className={`shrink-0 px-3 py-1.5 rounded-xl text-[11px] font-bold transition-all cursor-pointer border ${
             selectedCategory === 'all'
               ? 'eco-btn-charcoal border-[#8B5A3C]'
-              : 'bg-white/95 text-[#1C1917] border-[#6D442B]/25 hover:border-[#2D6A42]'
+              : 'bg-black/45 backdrop-blur-md text-white border-white/20 hover:border-[#6EE7B7]/60'
           }`}
         >
           Barchasi ({filteredReports.length})
@@ -1246,7 +1246,7 @@ export const EcoMapPage: React.FC = () => {
               className={`shrink-0 px-2.5 py-1.5 rounded-xl text-[11px] font-bold transition-all cursor-pointer border tabular-nums flex items-center gap-1.5 ${
                 active
                   ? activeClass
-                  : 'bg-white/95 text-[#1C1917] border-[#6D442B]/25 hover:border-[#2D6A42]'
+                  : 'bg-black/45 backdrop-blur-md text-white border-white/20 hover:border-[#6EE7B7]/60'
               }`}
             >
               <span
@@ -1271,9 +1271,9 @@ export const EcoMapPage: React.FC = () => {
           {useGoogleMap &&
             imageryQuality?.imageryUnavailable &&
             (baseStyle === 'satellite' || baseStyle === 'hybrid') && (
-              <div className="px-3 py-1.5 rounded-xl bg-[#FAF3E3]/95 border border-[#D6A83E]/45 text-[11px] text-[#26352A] flex items-center justify-between gap-2 backdrop-blur-md">
+              <div className="px-3 py-1.5 rounded-xl bg-[#6D442B]/75 border border-[#FFD166]/40 text-[11px] text-white flex items-center justify-between gap-2 backdrop-blur-md">
                 <div className="flex items-center gap-2 min-w-0">
-                  <Satellite className="w-3.5 h-3.5 shrink-0 text-[#8B6545]" />
+                  <Satellite className="w-3.5 h-3.5 shrink-0 text-[#FFD166]" />
                   <span className="truncate">
                     Bu hududda yuqori sifatli sun’iy yo‘ldosh tasviri mavjud emas. Normal Xarita tiniqroq ko‘rinadi.
                   </span>
@@ -1288,9 +1288,9 @@ export const EcoMapPage: React.FC = () => {
               </div>
             )}
           {!useGoogleMap && (baseStyle === 'satellite' || !googleMapsApiKey) && !satelliteNoticeDismissed && (
-            <div className="px-3 py-1.5 rounded-xl bg-[#FAF3E3]/95 border border-[#D6A83E]/45 text-[11px] text-[#26352A] flex items-center justify-between gap-2 backdrop-blur-md">
+            <div className="px-3 py-1.5 rounded-xl bg-[#6D442B]/75 border border-[#FFD166]/40 text-[11px] text-white flex items-center justify-between gap-2 backdrop-blur-md">
               <div className="flex items-center gap-2 min-w-0">
-                <Satellite className="w-3.5 h-3.5 shrink-0 text-[#8B6545]" />
+                <Satellite className="w-3.5 h-3.5 shrink-0 text-[#FFD166]" />
                 <span className="truncate">
                   {!googleMapsApiKey
                     ? "Google Maps kaliti ulanmagan (zaxira HD xarita faol)."
@@ -1301,41 +1301,41 @@ export const EcoMapPage: React.FC = () => {
                 type="button"
                 onClick={() => setSatelliteNoticeDismissed(true)}
                 aria-label="Yopish"
-                className="text-[#8B6545] hover:opacity-75 shrink-0 cursor-pointer"
+                className="text-[#FFD166] hover:opacity-75 shrink-0 cursor-pointer"
               >
                 <X className="w-3.5 h-3.5" />
               </button>
             </div>
           )}
           {gpsStatusMessage && (
-            <div className="px-3 py-1.5 rounded-xl bg-[#E6F4F1]/95 border border-[#54AFA0]/45 text-[11px] text-[#26352A] flex items-center justify-between gap-2 backdrop-blur-md">
+            <div className="px-3 py-1.5 rounded-xl bg-[#1D6FA5]/75 border border-[#38BDF8]/40 text-[11px] text-white flex items-center justify-between gap-2 backdrop-blur-md">
               <span className="flex items-center gap-1.5">
-                <LocateFixed className="w-3.5 h-3.5 shrink-0 text-[#3F7950]" />
+                <LocateFixed className="w-3.5 h-3.5 shrink-0 text-[#7DD3FC]" />
                 {gpsStatusMessage}
               </span>
               <button
                 type="button"
                 onClick={() => setGpsStatusMessage(null)}
-                className="text-[#3F7950] shrink-0 cursor-pointer"
+                className="text-[#7DD3FC] shrink-0 cursor-pointer"
               >
                 <X className="w-3.5 h-3.5" />
               </button>
             </div>
           )}
           {tileNotice && (
-            <div className="px-3 py-1.5 rounded-xl bg-rose-50/95 border border-rose-500/35 text-xs text-rose-900 flex items-center justify-between gap-2 backdrop-blur-md">
+            <div className="px-3 py-1.5 rounded-xl bg-[#B84233]/75 border border-[#E06A59]/45 text-xs text-white flex items-center justify-between gap-2 backdrop-blur-md">
               <span>{tileNotice}</span>
               <button
                 type="button"
                 onClick={() => setTileNotice(null)}
-                className="text-rose-700 hover:text-rose-950 shrink-0 cursor-pointer"
+                className="text-[#FCA5A5] hover:text-white shrink-0 cursor-pointer"
               >
                 <X className="w-4 h-4" />
               </button>
             </div>
           )}
           {dataError && (
-            <div className="px-3 py-1.5 rounded-xl bg-rose-50/95 border border-rose-500/35 text-xs text-rose-900 backdrop-blur-md">
+            <div className="px-3 py-1.5 rounded-xl bg-[#B84233]/75 border border-[#E06A59]/45 text-xs text-white backdrop-blur-md">
               {dataError}
             </div>
           )}
@@ -1343,7 +1343,7 @@ export const EcoMapPage: React.FC = () => {
       )}
 
       {/* Main Map Viewport (Primary Screen Area) */}
-      <div className="relative flex-1 min-h-[48vh] rounded-2xl overflow-hidden border border-[#8B6545]/28 bg-[#E8DCC5] shadow-xl">
+      <div className="relative flex-1 min-h-[48vh] rounded-2xl overflow-hidden border border-white/18 bg-[#0B120F] shadow-xl">
         {mapMode === '2d' ? (
           useGoogleMap ? (
             <EcoGoogleMap
@@ -1425,8 +1425,8 @@ export const EcoMapPage: React.FC = () => {
         ) : (
           <Suspense
             fallback={
-              <div className="w-full h-full bg-[#F5F1E7]/88 backdrop-blur-xl flex flex-col items-center justify-center gap-3 text-[#26352A]">
-                <Loader2 className="w-8 h-8 text-[#3F7950] animate-spin" />
+              <div className="w-full h-full bg-[#0D1310]/85 backdrop-blur-xl flex flex-col items-center justify-center gap-3 text-white">
+                <Loader2 className="w-8 h-8 text-[#6EE7B7] animate-spin" />
                 <p className="text-sm font-semibold">3D Globus moduli yuklanmoqda...</p>
               </div>
             }
@@ -1468,7 +1468,7 @@ export const EcoMapPage: React.FC = () => {
         {/* Desktop Left Collapsible Control Panel (Starts compact so map dominates viewport) */}
         <aside className="hidden lg:flex flex-col absolute top-3 left-3 max-h-[calc(100%-4.5rem)] z-20 w-80 pointer-events-none">
           <div className="pointer-events-auto eco-glass-panel rounded-2xl shadow-2xl flex flex-col max-h-full overflow-hidden">
-            <div className="px-3 py-2 border-b border-[#8B6545]/20 flex items-center justify-between gap-1">
+            <div className="px-3 py-2 border-b border-white/15 flex items-center justify-between gap-1">
               <div className="flex items-center gap-1">
                 {(
                   [
@@ -1491,7 +1491,7 @@ export const EcoMapPage: React.FC = () => {
                     className={`px-2.5 py-1.5 rounded-lg text-xs font-semibold flex items-center gap-1.5 transition-colors cursor-pointer ${
                       desktopSidebarOpen && mobileSheetTab === t.id
                         ? 'eco-btn-neon'
-                        : 'text-[#26352A]/85 hover:bg-[#EAF3EC] hover:text-[#3F7950]'
+                        : 'text-white/85 hover:bg-white/10 hover:text-[#6EE7B7]'
                     }`}
                   >
                     <t.icon className="w-3.5 h-3.5" />
@@ -1502,7 +1502,7 @@ export const EcoMapPage: React.FC = () => {
               <button
                 type="button"
                 onClick={() => setDesktopSidebarOpen((v) => !v)}
-                className="p-1.5 rounded-lg text-[#73776C] hover:bg-[#EAF3EC] hover:text-[#26352A] text-xs font-semibold cursor-pointer"
+                className="p-1.5 rounded-lg text-[#CBD5CE] hover:bg-white/10 hover:text-white text-xs font-semibold cursor-pointer"
                 title={desktopSidebarOpen ? 'Yig‘ish' : 'Ochish'}
               >
                 {desktopSidebarOpen ? '—' : '+'}
@@ -1547,10 +1547,10 @@ export const EcoMapPage: React.FC = () => {
                   setTileNotice(null);
                   setBaseStyle(styleBtn.id);
                 }}
-                className={`h-7 sm:h-8 px-2 sm:px-2.5 rounded-lg text-[10px] sm:text-[11px] font-semibold flex items-center gap-1 transition-all cursor-pointer shrink-0 whitespace-nowrap focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#3F7950] ${
+                className={`h-7 sm:h-8 px-2 sm:px-2.5 rounded-lg text-[10px] sm:text-[11px] font-semibold flex items-center gap-1 transition-all cursor-pointer shrink-0 whitespace-nowrap focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#6EE7B7] ${
                   active
-                    ? 'bg-[#3F7950] text-[#F5F1E7] font-bold shadow-sm'
-                    : 'text-[#26352A]/85 hover:text-[#3F7950] hover:bg-[#EAF3EC]'
+                    ? 'bg-[#2D6A42] text-white font-bold shadow-sm'
+                    : 'text-white/85 hover:text-[#6EE7B7] hover:bg-white/10'
                 }`}
               >
                 <styleBtn.icon className="w-3 h-3 shrink-0" />
@@ -1571,7 +1571,7 @@ export const EcoMapPage: React.FC = () => {
             onClick={() => setZoomAction({ type: 'in', ts: Date.now() })}
             aria-label="Yaqinlashtirish"
             title="Zoom +"
-            className="w-8 h-8 sm:w-9 sm:h-9 rounded-lg flex items-center justify-center text-[#26352A] hover:text-[#3F7950] hover:bg-[#EAF3EC] active:scale-95 transition-all cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#3F7950]"
+            className="w-8 h-8 sm:w-9 sm:h-9 rounded-lg flex items-center justify-center text-white hover:text-[#6EE7B7] hover:bg-white/10 active:scale-95 transition-all cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#6EE7B7]"
           >
             <Plus className="w-4 h-4" />
           </button>
@@ -1580,7 +1580,7 @@ export const EcoMapPage: React.FC = () => {
             onClick={() => setZoomAction({ type: 'out', ts: Date.now() })}
             aria-label="Uzoqlashtirish"
             title="Zoom -"
-            className="w-8 h-8 sm:w-9 sm:h-9 rounded-lg flex items-center justify-center text-[#26352A] hover:text-[#3F7950] hover:bg-[#EAF3EC] active:scale-95 transition-all cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#3F7950]"
+            className="w-8 h-8 sm:w-9 sm:h-9 rounded-lg flex items-center justify-center text-white hover:text-[#6EE7B7] hover:bg-white/10 active:scale-95 transition-all cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#6EE7B7]"
           >
             <Minus className="w-4 h-4" />
           </button>
@@ -1589,7 +1589,7 @@ export const EcoMapPage: React.FC = () => {
             onClick={() => setZoomAction({ type: 'reset', ts: Date.now() })}
             aria-label="O‘zbekiston ko‘rinishiga qaytish"
             title="O‘zbekiston ko‘rinishi"
-            className="w-8 h-8 sm:w-9 sm:h-9 rounded-lg flex items-center justify-center text-[#26352A] hover:text-[#3F7950] hover:bg-[#EAF3EC] active:scale-95 transition-all cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#3F7950]"
+            className="w-8 h-8 sm:w-9 sm:h-9 rounded-lg flex items-center justify-center text-white hover:text-[#6EE7B7] hover:bg-white/10 active:scale-95 transition-all cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#6EE7B7]"
           >
             <RotateCcw className="w-3.5 h-3.5" />
           </button>
@@ -1602,10 +1602,10 @@ export const EcoMapPage: React.FC = () => {
                 ? 'Jonli GPS faol — markazlashtirish'
                 : 'Mening joylashuvim (Jonli GPS)'
             }
-            className={`w-8 h-8 sm:w-9 sm:h-9 rounded-lg flex items-center justify-center active:scale-95 transition-all cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#3F7950] ${
+            className={`w-8 h-8 sm:w-9 sm:h-9 rounded-lg flex items-center justify-center active:scale-95 transition-all cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#38BDF8] ${
               gpsWatchEnabled && userLocation
-                ? 'bg-[#54AFA0] text-[#F5F1E7] shadow-sm'
-                : 'text-[#3F7950] hover:bg-[#EAF3EC]'
+                ? 'bg-[#1D6FA5] text-white shadow-sm'
+                : 'text-[#7DD3FC] hover:bg-white/10'
             }`}
           >
             <Navigation className="w-3.5 h-3.5" />
@@ -1616,7 +1616,7 @@ export const EcoMapPage: React.FC = () => {
               onClick={handleStopGpsTracking}
               aria-label="GPS kuzatuvini o‘chirish"
               title="GPS kuzatuvini to‘xtatish"
-              className="w-8 h-8 sm:w-9 sm:h-9 rounded-lg flex items-center justify-center text-rose-600 hover:bg-rose-50 active:scale-95 transition-all cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-rose-500"
+              className="w-8 h-8 sm:w-9 sm:h-9 rounded-lg flex items-center justify-center text-[#FCA5A5] hover:bg-[#B84233]/25 active:scale-95 transition-all cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#E06A59]"
             >
               <Power className="w-3.5 h-3.5" />
             </button>
@@ -1631,10 +1631,10 @@ export const EcoMapPage: React.FC = () => {
               }}
               aria-label="2.5D shahar binolari burchagi"
               title="2.5D burchak"
-              className={`w-8 h-8 sm:w-9 sm:h-9 rounded-lg flex items-center justify-center text-[10px] font-bold tracking-tight active:scale-95 transition-all cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#3F7950] ${
+              className={`w-8 h-8 sm:w-9 sm:h-9 rounded-lg flex items-center justify-center text-[10px] font-bold tracking-tight active:scale-95 transition-all cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#6EE7B7] ${
                 isTilted25D
-                  ? 'bg-[#3F7950] text-[#F5F1E7] shadow-sm'
-                  : 'text-[#26352A] hover:text-[#3F7950] hover:bg-[#EAF3EC]'
+                  ? 'bg-[#2D6A42] text-white shadow-sm'
+                  : 'text-white hover:text-[#6EE7B7] hover:bg-white/10'
               }`}
             >
               2.5D
@@ -1644,9 +1644,9 @@ export const EcoMapPage: React.FC = () => {
 
         {/* Map Legend Pill (Exact Category Color Key — Compact Bottom-Left) */}
         {mapMode === '2d' && (
-          <div className="hidden md:flex absolute bottom-3 left-3 z-10 flex-wrap items-center gap-2.5 px-3 py-1.5 rounded-xl eco-glass-panel text-[11px] font-semibold text-[#26352A] shadow-lg">
+          <div className="hidden md:flex absolute bottom-3 left-3 z-10 flex-wrap items-center gap-2.5 px-3 py-1.5 rounded-xl eco-glass-panel text-[11px] font-semibold text-white shadow-lg">
             <span className="flex items-center gap-1.5">
-              <span className="w-2.5 h-2.5 rounded-full bg-teal-600 border border-white inline-block" /> Maktab
+              <span className="w-2.5 h-2.5 rounded-full bg-teal-500 border border-white inline-block" /> Maktab
             </span>
             <span className="flex items-center gap-1.5">
               <span className="w-2.5 h-2.5 rounded-full bg-[#ef4444] inline-block" /> Chiqindi
@@ -1655,7 +1655,7 @@ export const EcoMapPage: React.FC = () => {
               <span className="w-2.5 h-2.5 rounded-full bg-[#0284c7] inline-block" /> Suv
             </span>
             <span className="flex items-center gap-1.5">
-              <span className="w-2.5 h-2.5 rounded-full bg-[#92400e] inline-block" /> Daraxt kesish
+              <span className="w-2.5 h-2.5 rounded-full bg-[#b45309] inline-block" /> Daraxt kesish
             </span>
             <span className="flex items-center gap-1.5">
               <span className="w-2.5 h-2.5 rounded-full bg-[#7c3aed] inline-block" /> Ifloslanish
@@ -1668,12 +1668,12 @@ export const EcoMapPage: React.FC = () => {
 
         {/* Clicked Target Coordinate Action Bar */}
         {clickedCoords && !selectedSchool && !activeReportMatch && (
-          <div className="absolute bottom-14 lg:bottom-4 left-1/2 -translate-x-1/2 z-20 w-[92%] max-w-md eco-glass-panel border-[#3F7950]/40 rounded-2xl p-3 shadow-2xl flex items-center justify-between gap-3">
+          <div className="absolute bottom-14 lg:bottom-4 left-1/2 -translate-x-1/2 z-20 w-[92%] max-w-md eco-glass-panel border-[#6EE7B7]/40 rounded-2xl p-3 shadow-2xl flex items-center justify-between gap-3">
             <div className="min-w-0">
-              <p className="text-[11px] font-semibold uppercase tracking-wider text-[#3F7950]">
+              <p className="text-[11px] font-semibold uppercase tracking-wider text-[#6EE7B7]">
                 Tanlangan nuqta
               </p>
-              <p className="text-xs font-mono tabular-nums text-[#26352A] font-semibold truncate">
+              <p className="text-xs font-mono tabular-nums text-white font-semibold truncate">
                 {clickedCoords[0].toFixed(5)}, {clickedCoords[1].toFixed(5)}
               </p>
             </div>
@@ -1689,7 +1689,7 @@ export const EcoMapPage: React.FC = () => {
                 type="button"
                 onClick={() => setClickedCoords(null)}
                 aria-label="Nuqtani olib tashlash"
-                className="min-h-[40px] min-w-[40px] flex items-center justify-center rounded-xl text-[#73776C] hover:text-[#26352A] hover:bg-[#E8DCC5]/60 cursor-pointer"
+                className="min-h-[40px] min-w-[40px] flex items-center justify-center rounded-xl text-[#CBD5CE] hover:text-white hover:bg-white/10 cursor-pointer"
               >
                 <X className="w-4 h-4" />
               </button>
@@ -1710,15 +1710,15 @@ export const EcoMapPage: React.FC = () => {
               setMobileSheetTab('layers');
               setMobileSheetOpen(true);
             }}
-            className={`h-9 px-2 rounded-lg text-[11px] font-semibold flex items-center justify-center gap-1.5 transition-all cursor-pointer active:scale-[0.98] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#3F7950] ${
+            className={`h-9 px-2 rounded-lg text-[11px] font-semibold flex items-center justify-center gap-1.5 transition-all cursor-pointer active:scale-[0.98] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#6EE7B7] ${
               mobileSheetOpen && mobileSheetTab === 'layers'
                 ? 'eco-btn-neon'
-                : 'text-[#26352A] hover:bg-[#EAF3EC]'
+                : 'text-white hover:bg-white/10'
             }`}
           >
             <Layers
               className={`w-3.5 h-3.5 shrink-0 ${
-                mobileSheetOpen && mobileSheetTab === 'layers' ? 'text-[#F5F1E7]' : 'text-[#3F7950]'
+                mobileSheetOpen && mobileSheetTab === 'layers' ? 'text-white' : 'text-[#6EE7B7]'
               }`}
             />
             <span className="truncate">Qatlamlar</span>
@@ -1730,15 +1730,15 @@ export const EcoMapPage: React.FC = () => {
               setMobileSheetTab('filters');
               setMobileSheetOpen(true);
             }}
-            className={`h-9 px-2 rounded-lg text-[11px] font-semibold flex items-center justify-center gap-1.5 transition-all cursor-pointer active:scale-[0.98] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#3F7950] ${
+            className={`h-9 px-2 rounded-lg text-[11px] font-semibold flex items-center justify-center gap-1.5 transition-all cursor-pointer active:scale-[0.98] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#6EE7B7] ${
               mobileSheetOpen && mobileSheetTab === 'filters'
                 ? 'eco-btn-neon'
-                : 'text-[#26352A] hover:bg-[#EAF3EC]'
+                : 'text-white hover:bg-white/10'
             }`}
           >
             <SlidersHorizontal
               className={`w-3.5 h-3.5 shrink-0 ${
-                mobileSheetOpen && mobileSheetTab === 'filters' ? 'text-[#F5F1E7]' : 'text-[#54AFA0]'
+                mobileSheetOpen && mobileSheetTab === 'filters' ? 'text-white' : 'text-[#7DD3FC]'
               }`}
             />
             <span className="truncate">Filtrlar</span>
@@ -1750,15 +1750,15 @@ export const EcoMapPage: React.FC = () => {
               setMobileSheetTab('results');
               setMobileSheetOpen(true);
             }}
-            className={`h-9 px-2 rounded-lg text-[11px] font-semibold flex items-center justify-center gap-1.5 transition-all cursor-pointer active:scale-[0.98] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#3F7950] ${
+            className={`h-9 px-2 rounded-lg text-[11px] font-semibold flex items-center justify-center gap-1.5 transition-all cursor-pointer active:scale-[0.98] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#6EE7B7] ${
               mobileSheetOpen && mobileSheetTab === 'results'
                 ? 'eco-btn-neon'
-                : 'text-[#26352A] hover:bg-[#EAF3EC]'
+                : 'text-white hover:bg-white/10'
             }`}
           >
             <MapPin
               className={`w-3.5 h-3.5 shrink-0 ${
-                mobileSheetOpen && mobileSheetTab === 'results' ? 'text-[#F5F1E7]' : 'text-[#8B6545]'
+                mobileSheetOpen && mobileSheetTab === 'results' ? 'text-white' : 'text-[#F5D08A]'
               }`}
             />
             <span className="truncate">Ro‘yxat</span>
@@ -1769,17 +1769,17 @@ export const EcoMapPage: React.FC = () => {
       {/* Mobile Bottom Sheet Drawer */}
       {mobileSheetOpen && (
         <div
-          className="lg:hidden fixed inset-0 z-[60] bg-[#26352A]/45 backdrop-blur-sm flex items-end"
+          className="lg:hidden fixed inset-0 z-[60] bg-[#0B120F]/65 backdrop-blur-sm flex items-end"
           onClick={() => setMobileSheetOpen(false)}
         >
           <div
-            className="w-full max-h-[82vh] eco-glass-panel rounded-t-3xl border-t border-[#8B6545]/28 text-[#26352A] flex flex-col overflow-hidden"
+            className="w-full max-h-[82vh] eco-glass-panel rounded-t-3xl border-t border-white/20 text-white flex flex-col overflow-hidden"
             onClick={(e) => e.stopPropagation()}
           >
             <div className="pt-2.5 pb-1 flex justify-center">
-              <div className="w-10 h-1.5 rounded-full bg-[#8B6545]/30" />
+              <div className="w-10 h-1.5 rounded-full bg-white/25" />
             </div>
-            <div className="px-4 py-2 border-b border-[#8B6545]/20 flex items-center justify-between gap-2">
+            <div className="px-4 py-2 border-b border-white/15 flex items-center justify-between gap-2">
               <div className="flex items-center gap-1">
                 {(
                   [
@@ -1795,7 +1795,7 @@ export const EcoMapPage: React.FC = () => {
                     className={`min-h-[38px] px-3 rounded-xl text-xs font-semibold cursor-pointer ${
                       mobileSheetTab === t.id
                         ? 'eco-btn-neon'
-                        : 'text-[#73776C] hover:text-[#26352A] hover:bg-[#EAF3EC]'
+                        : 'text-[#CBD5CE] hover:text-white hover:bg-white/10'
                     }`}
                   >
                     {t.label}
@@ -1806,7 +1806,7 @@ export const EcoMapPage: React.FC = () => {
                 type="button"
                 onClick={() => setMobileSheetOpen(false)}
                 aria-label="Yopish"
-                className="min-h-[40px] min-w-[40px] flex items-center justify-center rounded-xl text-[#73776C] hover:text-[#26352A] hover:bg-[#E8DCC5]/60 cursor-pointer"
+                className="min-h-[40px] min-w-[40px] flex items-center justify-center rounded-xl text-[#CBD5CE] hover:text-white hover:bg-white/10 cursor-pointer"
               >
                 <X className="w-5 h-5" />
               </button>
@@ -1836,35 +1836,35 @@ export const EcoMapPage: React.FC = () => {
       {/* Eco-Report Detail Drawer */}
       {activeReportMatch && (
         <div
-          className="fixed inset-x-0 bottom-0 md:inset-y-4 md:right-4 md:left-auto z-[60] w-full md:w-[420px] max-h-[85vh] md:max-h-[calc(100vh-2rem)] eco-glass-panel border-t md:border border-[#8B6545]/28 text-[#26352A] rounded-t-3xl md:rounded-2xl shadow-2xl flex flex-col overflow-hidden"
+          className="fixed inset-x-0 bottom-0 md:inset-y-4 md:right-4 md:left-auto z-[60] w-full md:w-[420px] max-h-[85vh] md:max-h-[calc(100vh-2rem)] eco-glass-panel border-t md:border border-white/20 text-white rounded-t-3xl md:rounded-2xl shadow-2xl flex flex-col overflow-hidden"
           role="dialog"
           aria-label={activeReportMatch.title}
         >
           <div className="md:hidden pt-2.5 pb-1 flex justify-center shrink-0">
-            <div className="w-10 h-1.5 rounded-full bg-[#8B6545]/30" />
+            <div className="w-10 h-1.5 rounded-full bg-white/25" />
           </div>
 
-          <div className="px-5 py-3.5 border-b border-[#8B6545]/20 flex items-start justify-between gap-3 shrink-0">
+          <div className="px-5 py-3.5 border-b border-white/15 flex items-start justify-between gap-3 shrink-0">
             <div className="min-w-0">
               <div className="flex items-center gap-2 flex-wrap">
-                <span className="text-[11px] font-bold uppercase tracking-wider text-[#8B6545]">
+                <span className="text-[11px] font-bold uppercase tracking-wider text-[#F5D08A]">
                   {CATEGORY_LABELS[activeReportMatch.category] || activeReportMatch.category}
                 </span>
-                <span className="text-[#8B6545]/40">·</span>
+                <span className="text-white/35">·</span>
                 <span
                   className={`text-[11px] font-semibold px-2 py-0.5 rounded-md ${
                     STATUS_LABELS[String(activeReportMatch.status).toLowerCase()]?.tone ||
-                    'bg-[#E8DCC5] text-[#26352A] border border-[#8B6545]/25'
+                    'bg-white/12 text-white border border-white/25'
                   }`}
                 >
                   {STATUS_LABELS[String(activeReportMatch.status).toLowerCase()]?.label ||
                     activeReportMatch.status}
                 </span>
               </div>
-              <h3 className="text-base font-bold text-[#26352A] mt-1 leading-snug font-display">
+              <h3 className="text-base font-bold text-white mt-1 leading-snug font-display">
                 {activeReportMatch.title}
               </h3>
-              <p className="text-xs text-[#73776C] truncate mt-0.5">
+              <p className="text-xs text-[#CBD5CE] truncate mt-0.5">
                 {activeReportMatch.region} · {activeReportMatch.district}
               </p>
             </div>
@@ -1872,7 +1872,7 @@ export const EcoMapPage: React.FC = () => {
               type="button"
               onClick={() => setSelectedReport(null)}
               aria-label="Yopish"
-              className="min-h-[40px] min-w-[40px] flex items-center justify-center rounded-xl text-[#73776C] hover:text-[#26352A] hover:bg-[#E8DCC5]/60 shrink-0 cursor-pointer"
+              className="min-h-[40px] min-w-[40px] flex items-center justify-center rounded-xl text-[#CBD5CE] hover:text-white hover:bg-white/10 shrink-0 cursor-pointer"
             >
               <X className="w-5 h-5" />
             </button>
@@ -1883,7 +1883,7 @@ export const EcoMapPage: React.FC = () => {
               <button
                 type="button"
                 onClick={() => setLightboxUrl(activeReportMatch.imageUrl)}
-                className="w-full h-44 rounded-2xl overflow-hidden border border-[#8B6545]/25 bg-[#E8DCC5] block cursor-pointer"
+                className="w-full h-44 rounded-2xl overflow-hidden border border-white/20 bg-[#141B17] block cursor-pointer"
               >
                 <img
                   src={activeReportMatch.imageUrl}
@@ -1897,22 +1897,22 @@ export const EcoMapPage: React.FC = () => {
               </button>
             )}
 
-            <p className="text-xs leading-relaxed text-[#26352A]/90">
+            <p className="text-xs leading-relaxed text-white/90">
               {activeReportMatch.description}
             </p>
 
             <div className="p-3.5 eco-well space-y-1.5 text-xs">
-              <p className="font-semibold text-[#26352A] flex items-center gap-1.5">
-                <MapPin className="w-3.5 h-3.5 text-[#3F7950]" />
+              <p className="font-semibold text-white flex items-center gap-1.5">
+                <MapPin className="w-3.5 h-3.5 text-[#38BDF8]" />
                 {activeReportMatch.address || activeReportMatch.district}
               </p>
-              <p className="font-mono tabular-nums text-[11px] text-[#73776C]">
+              <p className="font-mono tabular-nums text-[11px] text-[#CBD5CE]">
                 {activeReportMatch.lat.toFixed(6)}, {activeReportMatch.lng.toFixed(6)}
                 {distanceToSelectedReport !== null &&
                   ` · ${distanceToSelectedReport.toFixed(1)} km uzoqlikda`}
               </p>
-              <p className="text-[11px] text-[#73776C] flex items-center gap-1.5">
-                <Calendar className="w-3.5 h-3.5 text-[#3F7950] shrink-0" />
+              <p className="text-[11px] text-[#CBD5CE] flex items-center gap-1.5">
+                <Calendar className="w-3.5 h-3.5 text-[#6EE7B7] shrink-0" />
                 <span>
                   {activeReportMatch.createdAt
                     ? new Date(activeReportMatch.createdAt).toLocaleString('uz-UZ', {
@@ -1926,18 +1926,18 @@ export const EcoMapPage: React.FC = () => {
                     : 'Sana ko‘rsatilmagan'}
                 </span>
               </p>
-              <p className="text-[11px] text-[#73776C]">
+              <p className="text-[11px] text-[#CBD5CE]">
                 Yuboruvchi: {activeReportMatch.reporterName} · Maktab: {activeReportMatch.schoolName}
               </p>
             </div>
 
             {activeReportMatch.aiAnalysis && (
-              <div className="p-3.5 rounded-2xl bg-[#FAF3E3] border border-[#D6A83E]/40 space-y-1.5">
-                <p className="text-[11px] font-bold uppercase tracking-wider text-[#8B6545] flex items-center gap-1.5">
-                  <Sparkles className="w-3.5 h-3.5 text-[#D6A83E]" />
+              <div className="p-3.5 rounded-2xl bg-[#6D442B]/40 border border-[#FFD166]/40 space-y-1.5">
+                <p className="text-[11px] font-bold uppercase tracking-wider text-[#F5D08A] flex items-center gap-1.5">
+                  <Sparkles className="w-3.5 h-3.5 text-[#FFD166]" />
                   Tavsiya etilgan chora
                 </p>
-                <p className="text-xs text-[#26352A]">
+                <p className="text-xs text-white/95">
                   {activeReportMatch.aiAnalysis.recommendedAction}
                 </p>
               </div>
@@ -1948,7 +1948,7 @@ export const EcoMapPage: React.FC = () => {
                 <button
                   type="button"
                   onClick={() => updateReportStatus(activeReportMatch.id, 'verified')}
-                  className="flex-1 min-h-[40px] rounded-xl bg-[#E6F4F1] hover:bg-[#54AFA0]/25 border border-[#54AFA0]/45 text-[#2C6B60] text-xs font-semibold cursor-pointer"
+                  className="flex-1 min-h-[40px] rounded-xl bg-[#1D6FA5]/40 hover:bg-[#1D6FA5]/60 border border-[#38BDF8]/45 text-[#7DD3FC] text-xs font-semibold cursor-pointer"
                 >
                   Tasdiqlash
                 </button>
@@ -1964,7 +1964,7 @@ export const EcoMapPage: React.FC = () => {
             )}
           </div>
 
-          <div className="px-5 py-3.5 border-t border-[#8B6545]/20 bg-[#F5F1E7]/94 backdrop-blur-xl flex items-center gap-2.5 shrink-0">
+          <div className="px-5 py-3.5 border-t border-white/15 bg-[#0E1511]/88 backdrop-blur-xl flex items-center gap-2.5 shrink-0">
             <button
               type="button"
               onClick={() => {
@@ -1973,8 +1973,8 @@ export const EcoMapPage: React.FC = () => {
               }}
               className={`min-h-[44px] px-4 rounded-xl border text-xs font-semibold flex items-center gap-2 transition-colors cursor-pointer ${
                 activeReportMatch.hasUpvoted
-                  ? 'bg-[#EAF3EC] border-[#3F7950] text-[#3F7950]'
-                  : 'eco-glass-subtle text-[#26352A] hover:border-[#3F7950]/60'
+                  ? 'bg-[#2D6A42]/45 border-[#6EE7B7] text-[#6EE7B7]'
+                  : 'eco-glass-subtle text-white hover:border-[#6EE7B7]/60'
               }`}
             >
               <ThumbsUp className="w-4 h-4" />
@@ -1996,23 +1996,23 @@ export const EcoMapPage: React.FC = () => {
       {/* Explicit Consent Modal for Live GPS Location */}
       {gpsConsentModalOpen && (
         <div
-          className="fixed inset-0 z-[60] bg-[#26352A]/45 backdrop-blur-sm flex items-center justify-center p-4"
+          className="fixed inset-0 z-[60] bg-[#0B120F]/70 backdrop-blur-sm flex items-center justify-center p-4"
           onClick={() => setGpsConsentModalOpen(false)}
         >
           <div
-            className="w-full max-w-sm eco-glass-panel border border-[#8B6545]/28 rounded-3xl p-5 shadow-2xl space-y-4 text-[#26352A]"
+            className="w-full max-w-sm eco-glass-panel border border-white/20 rounded-3xl p-5 shadow-2xl space-y-4 text-white"
             onClick={(e) => e.stopPropagation()}
           >
             <div className="flex items-start justify-between gap-3">
               <div className="flex items-center gap-2.5">
-                <div className="w-10 h-10 rounded-xl bg-[#E6F4F1] text-[#2C6B60] border border-[#54AFA0]/40 flex items-center justify-center">
+                <div className="w-10 h-10 rounded-xl bg-[#1D6FA5]/35 text-[#7DD3FC] border border-[#38BDF8]/40 flex items-center justify-center">
                   <LocateFixed className="w-5 h-5" />
                 </div>
                 <div>
-                  <h3 className="text-sm font-bold text-[#26352A]">
+                  <h3 className="text-sm font-bold text-white">
                     Jonli GPS joylashuviga ruxsat
                   </h3>
-                  <p className="text-[11px] text-[#73776C]">
+                  <p className="text-[11px] text-[#CBD5CE]">
                     Foydalanuvchi nazorati va maxfiylik
                   </p>
                 </div>
@@ -2020,13 +2020,13 @@ export const EcoMapPage: React.FC = () => {
               <button
                 type="button"
                 onClick={() => setGpsConsentModalOpen(false)}
-                className="p-1.5 rounded-xl text-[#73776C] hover:text-[#26352A] hover:bg-[#E8DCC5]/60 cursor-pointer"
+                className="p-1.5 rounded-xl text-[#CBD5CE] hover:text-white hover:bg-white/10 cursor-pointer"
               >
                 <X className="w-4 h-4" />
               </button>
             </div>
 
-            <p className="text-xs leading-relaxed text-[#73776C]">
+            <p className="text-xs leading-relaxed text-[#CBD5CE]">
               Roziligingiz bilan GPS joylashuvingiz xaritada sizning nuqtangiz va yaqin ekologik muammolargacha bo‘lgan masofani ko‘rsatish uchun ishlatiladi. Joylashuv ma’lumotlari roziligingizsiz serverda saqlanmaydi va istalgan vaqt o‘chirilishi mumkin.
             </p>
 
@@ -2034,7 +2034,7 @@ export const EcoMapPage: React.FC = () => {
               <button
                 type="button"
                 onClick={() => setGpsConsentModalOpen(false)}
-                className="flex-1 min-h-[42px] rounded-xl eco-glass-subtle text-xs font-semibold text-[#26352A] hover:bg-[#E8DCC5]/60 cursor-pointer"
+                className="flex-1 min-h-[42px] rounded-xl eco-glass-subtle text-xs font-semibold text-white hover:bg-white/15 cursor-pointer"
               >
                 Bekor qilish
               </button>
@@ -2053,23 +2053,23 @@ export const EcoMapPage: React.FC = () => {
       {/* Paid-Provider 3D Tiles & Cesium Ion Disclosure Modal */}
       {cesiumModalOpen && (
         <div
-          className="fixed inset-0 z-[60] bg-[#26352A]/45 backdrop-blur-sm flex items-center justify-center p-4"
+          className="fixed inset-0 z-[60] bg-[#0B120F]/70 backdrop-blur-sm flex items-center justify-center p-4"
           onClick={() => setCesiumModalOpen(false)}
         >
           <div
-            className="w-full max-w-md eco-glass-panel border border-[#8B6545]/28 rounded-3xl p-6 shadow-2xl space-y-4 text-[#26352A]"
+            className="w-full max-w-md eco-glass-panel border border-white/20 rounded-3xl p-6 shadow-2xl space-y-4 text-white"
             onClick={(e) => e.stopPropagation()}
           >
             <div className="flex items-start justify-between gap-3">
               <div className="flex items-center gap-2.5">
-                <div className="w-10 h-10 rounded-xl bg-[#FAF3E3] border border-[#D6A83E]/40 text-[#8B6545] flex items-center justify-center">
+                <div className="w-10 h-10 rounded-xl bg-[#6D442B]/40 border border-[#FFD166]/40 text-[#FFD166] flex items-center justify-center">
                   <Box className="w-5 h-5" />
                 </div>
                 <div>
-                  <h3 className="text-base font-bold text-[#26352A] font-display">
+                  <h3 className="text-base font-bold text-white font-display">
                     Fotorealistik 3D Tiles & Terrain
                   </h3>
-                  <p className="text-xs text-[#73776C]">
+                  <p className="text-xs text-[#CBD5CE]">
                     Pullik provayder nazorati (Cesium Ion / 3D Tiles)
                   </p>
                 </div>
@@ -2077,45 +2077,45 @@ export const EcoMapPage: React.FC = () => {
               <button
                 type="button"
                 onClick={() => setCesiumModalOpen(false)}
-                className="p-2 rounded-xl text-[#73776C] hover:text-[#26352A] hover:bg-[#E8DCC5]/60 cursor-pointer"
+                className="p-2 rounded-xl text-[#CBD5CE] hover:text-white hover:bg-white/10 cursor-pointer"
               >
                 <X className="w-5 h-5" />
               </button>
             </div>
 
-            <div className="p-3.5 rounded-2xl bg-[#FAF3E3] border border-[#D6A83E]/40 text-xs text-[#26352A] space-y-1.5">
-              <p className="font-semibold flex items-center gap-1.5 text-[#8B6545]">
-                <ShieldAlert className="w-4 h-4 shrink-0 text-[#D6A83E]" />
+            <div className="p-3.5 rounded-2xl bg-[#6D442B]/40 border border-[#FFD166]/45 text-xs text-white space-y-1.5">
+              <p className="font-semibold flex items-center gap-1.5 text-[#FFD166]">
+                <ShieldAlert className="w-4 h-4 shrink-0 text-[#FFD166]" />
                 Xarajat va kvota ogohlantirishi
               </p>
               <p>{mapConfig.cesium.paidWarning}</p>
             </div>
 
-            <div className="p-3.5 rounded-2xl eco-glass-subtle text-xs text-[#73776C] space-y-1.5">
-              <p className="font-semibold flex items-center gap-1.5 text-[#26352A]">
-                <Info className="w-4 h-4 text-[#3F7950] shrink-0" />
+            <div className="p-3.5 rounded-2xl eco-glass-subtle text-xs text-[#CBD5CE] space-y-1.5">
+              <p className="font-semibold flex items-center gap-1.5 text-white">
+                <Info className="w-4 h-4 text-[#6EE7B7] shrink-0" />
                 Server holati
               </p>
-              <ul className="space-y-1 text-[11px] text-[#73776C] list-disc pl-4">
+              <ul className="space-y-1 text-[11px] text-[#CBD5CE] list-disc pl-4">
                 <li>
                   Bepul 3D Yer shari, 3D maktab maketlari va GLB/glTF modellar{' '}
-                  <strong className="text-[#3F7950]">hozir faol</strong>.
+                  <strong className="text-[#6EE7B7]">hozir faol</strong>.
                 </li>
                 <li>
                   CESIUM_ION_TOKEN:{' '}
-                  <strong className="font-mono text-[#26352A]">
+                  <strong className="font-mono text-white">
                     {mapConfig.cesium.hasIonToken ? 'Sozlangan' : 'Kiritilmagan'}
                   </strong>
                 </li>
                 <li>
                   CESIUM_3D_TILES_URL:{' '}
-                  <strong className="font-mono text-[#26352A]">
+                  <strong className="font-mono text-white">
                     {mapConfig.cesium.hasCustom3DTiles ? 'Sozlangan' : 'Kiritilmagan'}
                   </strong>
                 </li>
                 <li>
                   Kunlik kvota limiti:{' '}
-                  <strong className="font-mono text-[#26352A]">
+                  <strong className="font-mono text-white">
                     {mapConfig.cesium.dailyQuotaLimit || 50} ta sessiya/kun
                   </strong>
                 </li>
@@ -2156,14 +2156,14 @@ export const EcoMapPage: React.FC = () => {
       {/* Working Lightbox Modal */}
       {lightboxUrl && (
         <div
-          className="fixed inset-0 z-[70] bg-black/80 backdrop-blur-sm flex items-center justify-center p-4"
+          className="fixed inset-0 z-[70] bg-black/85 backdrop-blur-sm flex items-center justify-center p-4"
           onClick={() => setLightboxUrl(null)}
         >
           <button
             type="button"
             onClick={() => setLightboxUrl(null)}
             aria-label="Yopish"
-            className="absolute top-4 right-4 w-11 h-11 rounded-full bg-[#F5F1E7]/90 border border-[#8B6545]/30 hover:bg-[#F5F1E7] text-[#26352A] flex items-center justify-center cursor-pointer"
+            className="absolute top-4 right-4 w-11 h-11 rounded-full bg-black/65 border border-white/25 hover:bg-black/85 text-white flex items-center justify-center cursor-pointer"
           >
             <X className="w-6 h-6" />
           </button>

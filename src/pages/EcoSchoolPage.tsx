@@ -107,7 +107,7 @@ export const EcoSchoolPage: React.FC = () => {
     : [];
 
   return (
-    <div className="pb-24 text-[#1C1917]">
+    <div className="pb-24 text-white">
       <div className="max-w-7xl mx-auto px-3 sm:px-4 py-3 sm:py-4 space-y-3.5">
         {/* 3D School Network Hero — Charcoal */}
         <Eco3DSurface variant="charcoal" className="relative overflow-hidden rounded-2xl p-3 sm:p-4 text-white">
@@ -153,7 +153,7 @@ export const EcoSchoolPage: React.FC = () => {
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-3.5 items-start">
           {/* Left: Directory Sidebar */}
           <div className="lg:col-span-4 space-y-3">
-            <div className="flex items-center justify-between px-3 py-2 rounded-xl bg-[#1E1916]/86 backdrop-blur-md border border-[#8B5A3C]/35 text-white">
+            <div className="flex items-center justify-between px-3 py-2 rounded-xl bg-black/45 backdrop-blur-md border border-white/15 text-white">
               <h3 className="text-xs font-black text-white uppercase tracking-wider">Maktablar Bazasi</h3>
               <span className="text-xs font-bold text-[#6EE7B7] tabular-nums">{schools.length} Maktab</span>
             </div>
@@ -167,27 +167,27 @@ export const EcoSchoolPage: React.FC = () => {
                   className={`w-full min-h-[40px] p-2.5 rounded-xl border transition-all text-left cursor-pointer ${
                     selectedSchool?.id === sc.id
                       ? 'eco-surface-green text-white border-[#6EE7B7]/45'
-                      : 'eco-glass-card hover:border-[#6D442B]/45 text-[#1C1917]'
+                      : 'eco-glass-card hover:border-white/30 text-white'
                   }`}
                 >
                   <div className="flex justify-between items-center mb-1">
-                    <div className={`text-sm font-black font-mono tabular-nums ${selectedSchool?.id === sc.id ? 'text-[#FFD166]' : 'text-[#B84233]'}`}>
+                    <div className={`text-sm font-black font-mono tabular-nums ${selectedSchool?.id === sc.id ? 'text-[#FFD166]' : 'text-[#FCA5A5]'}`}>
                       #{sc.ratingRank}
                     </div>
                     <div
                       className={`px-2 py-0.5 rounded-md text-[10px] font-black tabular-nums ${
                         selectedSchool?.id === sc.id
-                          ? 'bg-[#1E1916]/55 text-white border border-white/20'
-                          : 'bg-[#6D442B] text-white'
+                          ? 'bg-black/45 text-white border border-white/20'
+                          : 'bg-[#6D442B]/80 border border-[#FFD166]/30 text-[#FFD166]'
                       }`}
                     >
                       {sc.totalCoins} ECO
                     </div>
                   </div>
-                  <h4 className={`font-black text-xs sm:text-sm tracking-tight mb-0.5 truncate ${selectedSchool?.id === sc.id ? 'text-white' : 'text-[#1C1917]'}`}>
+                  <h4 className="font-black text-xs sm:text-sm tracking-tight mb-0.5 truncate text-white">
                     {sc.name}
                   </h4>
-                  <div className={`text-[11px] font-medium ${selectedSchool?.id === sc.id ? 'text-[#D8F3E1]' : 'text-[#5C554E]'}`}>
+                  <div className={`text-[11px] font-medium ${selectedSchool?.id === sc.id ? 'text-[#D8F3E1]' : 'text-[#CBD5CE]'}`}>
                     {sc.region} · {sc.district}
                   </div>
                 </motion.button>
@@ -206,7 +206,7 @@ export const EcoSchoolPage: React.FC = () => {
                   exit={{ opacity: 0, x: -16 }}
                   className="eco-glass-card rounded-2xl overflow-hidden"
                 >
-                  <div className="p-3 sm:p-4 border-b border-[#8B5A3C]/35 bg-gradient-to-r from-[#1E1916] via-[#5C3824] to-[#6D442B] text-white flex items-center gap-3">
+                  <div className="p-3 sm:p-4 border-b border-white/15 bg-gradient-to-r from-black/60 via-[#5C3824]/70 to-[#6D442B]/70 text-white flex items-center gap-3">
                     <div className="w-12 h-12 sm:w-14 sm:h-14 rounded-xl eco-photo-frame shrink-0">
                       <img
                         src={selectedSchool.logoUrl ? resolveMediaUrl(selectedSchool.logoUrl) : ECO_PHOTOS.schoolCourtyard}
@@ -229,10 +229,10 @@ export const EcoSchoolPage: React.FC = () => {
                   <div className="p-3 sm:p-4 space-y-3.5">
                     <div className="grid grid-cols-2 sm:grid-cols-4 gap-2.5">
                       {[
-                        { label: 'Jami EcoCoin', val: selectedSchool.totalCoins || 0, icon: Star, cls: 'bg-[#6D442B] text-white', ic: 'text-[#FFD166]', lbl: 'text-[#EFE5DA]' },
-                        { label: 'Ekildi (daraxt)', val: selectedSchool.treesPlanted || 0, icon: TreePine, cls: 'bg-[#2D6A42] text-white', ic: 'text-[#6EE7B7]', lbl: 'text-[#D8F3E1]' },
-                        { label: "O'quvchilar", val: selectedSchool.registeredStudentsCount ?? 0, icon: Users, cls: 'bg-[#B84233] text-white', ic: 'text-white', lbl: 'text-[#FFE8DF]' },
-                        { label: 'Tozalashlar', val: selectedSchool.cleanupsCompleted || 0, icon: Target, cls: 'bg-[#1E1916] text-white', ic: 'text-[#6EE7B7]', lbl: 'text-[#D5C8BA]' },
+                        { label: 'Jami EcoCoin', val: selectedSchool.totalCoins || 0, icon: Star, cls: 'bg-[#6D442B]/80 backdrop-blur-md border border-white/15 text-white', ic: 'text-[#FFD166]', lbl: 'text-[#EFE5DA]' },
+                        { label: 'Ekildi (daraxt)', val: selectedSchool.treesPlanted || 0, icon: TreePine, cls: 'bg-[#2D6A42]/80 backdrop-blur-md border border-white/15 text-white', ic: 'text-[#6EE7B7]', lbl: 'text-[#D8F3E1]' },
+                        { label: "O'quvchilar", val: selectedSchool.registeredStudentsCount ?? 0, icon: Users, cls: 'bg-[#B84233]/80 backdrop-blur-md border border-white/15 text-white', ic: 'text-white', lbl: 'text-[#FFE8DF]' },
+                        { label: 'Tozalashlar', val: selectedSchool.cleanupsCompleted || 0, icon: Target, cls: 'bg-black/55 backdrop-blur-md border border-white/15 text-white', ic: 'text-[#6EE7B7]', lbl: 'text-[#CBD5CE]' },
                       ].map(m => (
                         <div key={m.label} className={`p-2.5 rounded-xl space-y-0.5 shadow-sm ${m.cls}`}>
                           <div className={`text-[10px] font-bold flex items-center gap-1.5 ${m.lbl}`}>
@@ -251,8 +251,8 @@ export const EcoSchoolPage: React.FC = () => {
                           <Award className="w-5 h-5" />
                         </div>
                         <div className="space-y-0.5">
-                          <div className="text-[10px] font-bold text-[#5C554E] uppercase tracking-wider">Maktab Eko-Elchisi</div>
-                          <div className="text-sm font-black text-[#1C1917]">
+                          <div className="text-[10px] font-bold text-[#CBD5CE] uppercase tracking-wider">Maktab Eko-Elchisi</div>
+                          <div className="text-sm font-black text-white">
                             {selectedSchool.ambassadorName || 'Tayinlanmoqda'}
                           </div>
                         </div>
@@ -268,10 +268,10 @@ export const EcoSchoolPage: React.FC = () => {
 
                     <div className="space-y-2.5">
                       <div className="flex items-center justify-between">
-                        <h4 className="text-xs font-black text-[#73776C] uppercase tracking-wider">Maktab faoliyati</h4>
+                        <h4 className="text-xs font-black text-[#CBD5CE] uppercase tracking-wider">Maktab faoliyati</h4>
                         <button
                           onClick={() => setActiveTab('map')}
-                          className="min-h-[36px] px-2 text-xs font-bold text-[#3F7950] hover:underline cursor-pointer"
+                          className="min-h-[36px] px-2 text-xs font-bold text-[#6EE7B7] hover:underline cursor-pointer"
                         >
                           Barchasini ko&apos;rish
                         </button>
@@ -280,22 +280,22 @@ export const EcoSchoolPage: React.FC = () => {
                         {schoolReports.slice(0, 4).map(rep => (
                           <div
                             key={rep.id}
-                            className="p-2.5 eco-glass-subtle rounded-xl hover:border-[#3F7950]/35 transition-all flex gap-2.5 items-center"
+                            className="p-2.5 eco-glass-subtle rounded-xl hover:border-[#6EE7B7]/35 transition-all flex gap-2.5 items-center"
                           >
                             <img
                               src={resolveMediaUrl(rep.imageUrl)}
                               referrerPolicy="no-referrer"
-                              className="w-12 h-12 rounded-xl object-cover shrink-0 border border-[#3F7950]/20"
+                              className="w-12 h-12 rounded-xl object-cover shrink-0 border border-white/20"
                               alt={rep.title}
                             />
                             <div className="min-w-0">
-                              <div className="font-bold text-xs text-[#26352A] truncate">{rep.title}</div>
-                              <div className="text-[10px] font-bold text-[#3F7950]">{rep.status}</div>
+                              <div className="font-bold text-xs text-white truncate">{rep.title}</div>
+                              <div className="text-[10px] font-bold text-[#6EE7B7]">{rep.status}</div>
                             </div>
                           </div>
                         ))}
                         {schoolReports.length === 0 && (
-                          <div className="col-span-2 text-xs text-[#73776C] italic py-3">
+                          <div className="col-span-2 text-xs text-[#CBD5CE] italic py-3">
                             Ushbu maktab bo&apos;yicha hali hisobotlar kiritilmagan.
                           </div>
                         )}
@@ -312,20 +312,20 @@ export const EcoSchoolPage: React.FC = () => {
       {/* Add School Modal */}
       <AnimatePresence>
         {showRegisterModal && (
-          <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-[#26352A]/45 backdrop-blur-sm">
+          <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/65 backdrop-blur-sm">
             <motion.form
               initial={{ scale: 0.95, opacity: 0 }}
               animate={{ scale: 1, opacity: 1 }}
               exit={{ scale: 0.95, opacity: 0 }}
               onSubmit={handleRegisterSchoolSubmit}
-              className="w-full max-w-lg eco-glass-modal rounded-3xl p-5 sm:p-6 space-y-4 text-[#26352A]"
+              className="w-full max-w-lg eco-glass-modal rounded-3xl p-5 sm:p-6 space-y-4 text-white"
             >
               <div className="flex items-center justify-between">
-                <h3 className="text-lg font-black tracking-tight text-[#26352A]">Yangi Maktab Qo&apos;shish</h3>
+                <h3 className="text-lg font-black tracking-tight text-white">Yangi Maktab Qo&apos;shish</h3>
                 <button
                   type="button"
                   onClick={() => setShowRegisterModal(false)}
-                  className="min-h-[44px] min-w-[44px] rounded-xl eco-glass-subtle text-[#73776C] hover:text-[#26352A] flex items-center justify-center cursor-pointer"
+                  className="min-h-[44px] min-w-[44px] rounded-xl eco-glass-subtle text-[#CBD5CE] hover:text-white flex items-center justify-center cursor-pointer"
                   aria-label="Yopish"
                 >
                   <X className="w-5 h-5" />
@@ -334,7 +334,7 @@ export const EcoSchoolPage: React.FC = () => {
 
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
                 <div className="space-y-1 sm:col-span-2">
-                  <label className="text-[11px] font-bold text-[#73776C]">Maktab nomi</label>
+                  <label className="text-[11px] font-bold text-[#CBD5CE]">Maktab nomi</label>
                   <input
                     required
                     value={schoolNameInput}
@@ -344,7 +344,7 @@ export const EcoSchoolPage: React.FC = () => {
                   />
                 </div>
                 <div className="space-y-1">
-                  <label className="text-[11px] font-bold text-[#73776C]">Maktab raqami</label>
+                  <label className="text-[11px] font-bold text-[#CBD5CE]">Maktab raqami</label>
                   <input
                     value={schoolNumberInput}
                     onChange={e => setSchoolNumberInput(e.target.value)}
@@ -353,35 +353,35 @@ export const EcoSchoolPage: React.FC = () => {
                   />
                 </div>
                 <div className="space-y-1">
-                  <label className="text-[11px] font-bold text-[#73776C]">Viloyat</label>
+                  <label className="text-[11px] font-bold text-[#CBD5CE]">Viloyat</label>
                   <select
                     value={schoolRegionInput}
                     onChange={e => handleRegionChange(e.target.value)}
                     className="w-full min-h-[44px] px-3.5 py-2.5 rounded-xl eco-glass-input text-xs font-bold"
                   >
                     {UZBEKISTAN_REGIONS.map(r => (
-                      <option key={r} value={r} className="bg-[#F5F1E7] text-[#26352A]">
+                      <option key={r} value={r} className="bg-[#141B17] text-white">
                         {r}
                       </option>
                     ))}
                   </select>
                 </div>
                 <div className="space-y-1 sm:col-span-2">
-                  <label className="text-[11px] font-bold text-[#73776C]">Tuman / Shahar</label>
+                  <label className="text-[11px] font-bold text-[#CBD5CE]">Tuman / Shahar</label>
                   <select
                     value={schoolDistrictInput}
                     onChange={e => setSchoolDistrictInput(e.target.value)}
                     className="w-full min-h-[44px] px-3.5 py-2.5 rounded-xl eco-glass-input text-xs font-bold"
                   >
                     {(UZBEKISTAN_DISTRICTS[schoolRegionInput] || ['Markaziy tuman']).map(d => (
-                      <option key={d} value={d} className="bg-[#F5F1E7] text-[#26352A]">
+                      <option key={d} value={d} className="bg-[#141B17] text-white">
                         {d}
                       </option>
                     ))}
                   </select>
                 </div>
                 <div className="space-y-1">
-                  <label className="text-[11px] font-bold text-[#73776C]">Mas&apos;ul elchi</label>
+                  <label className="text-[11px] font-bold text-[#CBD5CE]">Mas&apos;ul elchi</label>
                   <input
                     value={schoolAmbInput}
                     onChange={e => setSchoolAmbInput(e.target.value)}
@@ -390,7 +390,7 @@ export const EcoSchoolPage: React.FC = () => {
                   />
                 </div>
                 <div className="space-y-1">
-                  <label className="text-[11px] font-bold text-[#73776C]">Email</label>
+                  <label className="text-[11px] font-bold text-[#CBD5CE]">Email</label>
                   <input
                     type="email"
                     value={schoolAdminEmailInput}
@@ -415,35 +415,35 @@ export const EcoSchoolPage: React.FC = () => {
       {/* Ambassador Modal */}
       <AnimatePresence>
         {showAmbassadorModal && (
-          <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-[#26352A]/45 backdrop-blur-sm">
+          <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/65 backdrop-blur-sm">
             <motion.form
               initial={{ scale: 0.95, opacity: 0 }}
               animate={{ scale: 1, opacity: 1 }}
               exit={{ scale: 0.95, opacity: 0 }}
               onSubmit={handleAmbassadorSubmit}
-              className="w-full max-w-md eco-glass-modal rounded-3xl p-5 sm:p-6 space-y-4 text-[#26352A]"
+              className="w-full max-w-md eco-glass-modal rounded-3xl p-5 sm:p-6 space-y-4 text-white"
             >
               <div className="flex items-center justify-between">
-                <h3 className="text-lg font-black tracking-tight text-[#26352A]">
+                <h3 className="text-lg font-black tracking-tight text-white">
                   {isAdmin ? 'Eko-Elchi Tayinlash' : "Eko-Elchi Bo'lish"}
                 </h3>
                 <button
                   type="button"
                   onClick={() => setShowAmbassadorModal(false)}
-                  className="min-h-[44px] min-w-[44px] rounded-xl eco-glass-subtle text-[#73776C] hover:text-[#26352A] flex items-center justify-center cursor-pointer"
+                  className="min-h-[44px] min-w-[44px] rounded-xl eco-glass-subtle text-[#CBD5CE] hover:text-white flex items-center justify-center cursor-pointer"
                   aria-label="Yopish"
                 >
                   <X className="w-5 h-5" />
                 </button>
               </div>
-              <p className="text-xs text-[#73776C] font-medium">
+              <p className="text-xs text-[#CBD5CE] font-medium">
                 {selectedSchool?.name} uchun eko-tadbirlarni muvofiqlashtiruvchi rasmiy elchi.
               </p>
 
               {isAdmin ? (
                 <div className="space-y-3">
                   <div className="space-y-1">
-                    <label className="text-[11px] font-bold text-[#73776C]">Nomzod F.I.Sh</label>
+                    <label className="text-[11px] font-bold text-[#CBD5CE]">Nomzod F.I.Sh</label>
                     <input
                       required
                       value={ambNameInput}
@@ -452,7 +452,7 @@ export const EcoSchoolPage: React.FC = () => {
                     />
                   </div>
                   <div className="space-y-1">
-                    <label className="text-[11px] font-bold text-[#73776C]">Email</label>
+                    <label className="text-[11px] font-bold text-[#CBD5CE]">Email</label>
                     <input
                       required
                       type="email"

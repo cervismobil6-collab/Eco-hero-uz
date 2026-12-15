@@ -175,7 +175,7 @@ export const EcoRewardsHubPage: React.FC = () => {
       initial="hidden"
       animate="visible"
       variants={containerVariants}
-      className="max-w-7xl mx-auto px-3 sm:px-6 lg:px-8 py-3 sm:py-4 space-y-3.5 sm:space-y-4 pb-24 text-[#1C1917]"
+      className="max-w-7xl mx-auto px-3 sm:px-6 lg:px-8 py-3 sm:py-4 space-y-3.5 sm:space-y-4 pb-24 text-white"
     >
       {/* Premium Nature Rewards Hub Hero */}
       <motion.section variants={itemVariants}>
@@ -242,7 +242,7 @@ export const EcoRewardsHubPage: React.FC = () => {
             </div>
           </div>
           <div className="flex flex-col sm:flex-row items-stretch sm:items-center gap-2 w-full lg:w-auto">
-            <div className="flex-1 lg:w-64 px-3 py-2 rounded-xl bg-white text-xs font-mono text-[#1C1917] font-bold truncate flex items-center">
+            <div className="flex-1 lg:w-64 px-3 py-2 rounded-xl eco-glass-input text-xs font-mono text-white font-bold truncate flex items-center">
               {referralLink}
             </div>
             <button
@@ -271,9 +271,14 @@ export const EcoRewardsHubPage: React.FC = () => {
 
         <div className="grid grid-cols-2 lg:grid-cols-3 gap-2.5 sm:gap-4">
           {rewardModules.map((mod, idx) => {
-            const topBorders = ['border-t-[#2D6A42]', 'border-t-[#B84233]', 'border-t-[#6D442B]', 'border-t-[#1E1916]'];
-            const iconWells = ['bg-[#2D6A42] text-white', 'bg-[#B84233] text-white', 'bg-[#6D442B] text-white', 'bg-[#1E1916] text-white'];
-            const rewardTags = ['text-[#2D6A42]', 'text-[#B84233]', 'text-[#6D442B]', 'text-[#1C1917]'];
+            const topBorders = ['border-t-[#6EE7B7]', 'border-t-[#E06A59]', 'border-t-[#FFD166]', 'border-t-[#38BDF8]'];
+            const iconWells = [
+              'bg-[#2D6A42]/85 text-white border border-[#6EE7B7]/35',
+              'bg-[#B84233]/85 text-white border border-[#E06A59]/35',
+              'bg-[#6D442B]/85 text-[#FFD166] border border-[#FFD166]/35',
+              'bg-[#1D6FA5]/85 text-white border border-[#38BDF8]/35',
+            ];
+            const rewardTags = ['text-[#6EE7B7]', 'text-[#FCA5A5]', 'text-[#FFD166]', 'text-[#7DD3FC]'];
             return (
               <Eco3DSurface
                 key={mod.id}
@@ -305,17 +310,17 @@ export const EcoRewardsHubPage: React.FC = () => {
                   </div>
 
                   <div>
-                    <div className="text-[11px] text-[#5C554E] truncate">{mod.subtitle}</div>
-                    <h4 className="text-xs sm:text-sm font-bold text-[#1C1917] group-hover:text-[#2D6A42] transition-colors truncate">
+                    <div className="text-[11px] text-[#CBD5CE] truncate">{mod.subtitle}</div>
+                    <h4 className="text-xs sm:text-sm font-bold text-white group-hover:text-[#6EE7B7] transition-colors truncate">
                       {mod.title}
                     </h4>
-                    <p className="text-[11px] text-[#5C554E] line-clamp-2 mt-1 leading-snug">
+                    <p className="text-[11px] text-[#CBD5CE] line-clamp-2 mt-1 leading-snug">
                       {mod.description}
                     </p>
                   </div>
                 </div>
 
-                <div className="pt-2 border-t border-[#6D442B]/15 flex items-center justify-between text-xs font-bold text-[#2D6A42]">
+                <div className="pt-2 border-t border-white/15 flex items-center justify-between text-xs font-bold text-[#6EE7B7]">
                   <span>{mod.actionText}</span>
                   <ChevronRight className="w-4 h-4 group-hover:translate-x-0.5 transition-transform" />
                 </div>

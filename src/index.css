@@ -4,55 +4,57 @@
 
 @layer base {
   :root {
-    --eco-cream: #FFFFFF;
+    --eco-cream: #F8FAF8;
     --eco-beige: #EDE3D5;
     --eco-forest: #2D6A42;
     --eco-fresh: #529963;
     --eco-brown: #6D442B;
     --eco-warm-brown: #8B5A3C;
     --eco-crimson: #B84233;
-    --eco-charcoal: #1C1917;
-    --eco-gold: #D69E2E;
-    --eco-turquoise: #2D6A42;
-    --eco-primary: #2D6A42;
+    --eco-charcoal: #141916;
+    --eco-gold: #D6A83E;
+    --eco-turquoise: #54AFA0;
+    --eco-blue: #38BDF8;
+    --eco-primary: #3F8F5C;
     --eco-secondary: #B84233;
-    --eco-void: #1E1916;
-    --eco-canopy: #FFFFFF;
-    --eco-surface: #FAF7F2;
-    --eco-moss: #EDE3D5;
+    --eco-void: #0D1310;
+    --eco-canopy: rgba(16, 23, 19, 0.64);
+    --eco-surface: rgba(16, 23, 19, 0.56);
+    --eco-moss: rgba(255, 255, 255, 0.12);
     --eco-accent: #529963;
     --eco-button: #2D6A42;
     --eco-button-text: #FFFFFF;
-    --eco-text: #1C1917;
-    --eco-muted: #5C554E;
-    --eco-border: rgba(109, 68, 43, 0.24);
-    --eco-accent-soft: rgba(45, 106, 66, 0.14);
+    --eco-text: #F8FAF8;
+    --eco-muted: #CBD5CE;
+    --eco-border: rgba(255, 255, 255, 0.16);
+    --eco-accent-soft: rgba(82, 153, 99, 0.22);
   }
 
   .dark {
-    --eco-cream: #FFFFFF;
+    --eco-cream: #F8FAF8;
     --eco-beige: #EDE3D5;
     --eco-forest: #2D6A42;
     --eco-fresh: #529963;
     --eco-brown: #6D442B;
     --eco-warm-brown: #8B5A3C;
     --eco-crimson: #B84233;
-    --eco-charcoal: #1C1917;
-    --eco-gold: #D69E2E;
-    --eco-turquoise: #2D6A42;
-    --eco-primary: #2D6A42;
+    --eco-charcoal: #101512;
+    --eco-gold: #D6A83E;
+    --eco-turquoise: #54AFA0;
+    --eco-blue: #38BDF8;
+    --eco-primary: #3F8F5C;
     --eco-secondary: #B84233;
-    --eco-void: #1A1614;
-    --eco-canopy: #FAF7F2;
-    --eco-surface: #FAF7F2;
-    --eco-moss: #EDE3D5;
+    --eco-void: #0B100D;
+    --eco-canopy: rgba(14, 20, 17, 0.68);
+    --eco-surface: rgba(14, 20, 17, 0.60);
+    --eco-moss: rgba(255, 255, 255, 0.12);
     --eco-accent: #529963;
     --eco-button: #2D6A42;
     --eco-button-text: #FFFFFF;
-    --eco-text: #1C1917;
-    --eco-muted: #5C554E;
-    --eco-border: rgba(109, 68, 43, 0.28);
-    --eco-accent-soft: rgba(45, 106, 66, 0.16);
+    --eco-text: #F8FAF8;
+    --eco-muted: #CBD5CE;
+    --eco-border: rgba(255, 255, 255, 0.16);
+    --eco-accent-soft: rgba(82, 153, 99, 0.22);
   }
 
   html,
@@ -78,189 +80,224 @@
   code, pre, .font-mono {
     font-family: 'JetBrains Mono', monospace;
   }
+
+  select option {
+    background-color: #141B17;
+    color: #F8FAF8;
+  }
 }
 
-/* 5-Color Balanced Palette: Charcoal Black (#1C1917), Earth Brown (#6D442B), Terracotta Red (#B84233), Forest Green (#2D6A42), Crisp White (#FFFFFF) */
+/* Global Frosted Glassmorphism System over Panoramic Nature Photography
+   Preserves: Red (#B84233), Brown (#6D442B), Yellow/Gold (#D6A83E), Green (#2D6A42), Blue (#38BDF8) */
 .eco-glass {
-  background: linear-gradient(155deg, rgba(255, 255, 255, 0.94) 0%, rgba(248, 243, 236, 0.90) 100%);
-  backdrop-filter: blur(16px) saturate(135%);
-  -webkit-backdrop-filter: blur(16px) saturate(135%);
-  border: 1px solid rgba(28, 25, 23, 0.14);
+  background: linear-gradient(155deg, rgba(16, 22, 19, 0.56) 0%, rgba(22, 27, 23, 0.44) 100%);
+  backdrop-filter: blur(18px) saturate(145%);
+  -webkit-backdrop-filter: blur(18px) saturate(145%);
+  border: 1px solid rgba(255, 255, 255, 0.16);
   box-shadow:
-    0 12px 28px -12px rgba(28, 25, 23, 0.24),
-    inset 0 1px 0 rgba(255, 255, 255, 0.92);
-  color: #1C1917;
+    0 14px 32px -12px rgba(0, 0, 0, 0.45),
+    inset 0 1px 0 rgba(255, 255, 255, 0.18);
+  color: #F8FAF8;
 }
 
 .dark .eco-glass {
-  background: linear-gradient(155deg, rgba(255, 255, 255, 0.94) 0%, rgba(246, 240, 232, 0.90) 100%);
-  border: 1px solid rgba(109, 68, 43, 0.24);
+  background: linear-gradient(155deg, rgba(14, 20, 17, 0.60) 0%, rgba(20, 25, 22, 0.48) 100%);
+  border: 1px solid rgba(255, 255, 255, 0.16);
+  color: #F8FAF8;
 }
 
 .eco-surface {
-  background: linear-gradient(160deg, rgba(255, 255, 255, 0.96) 0%, rgba(247, 241, 233, 0.92) 100%);
-  backdrop-filter: blur(14px) saturate(130%);
-  -webkit-backdrop-filter: blur(14px) saturate(130%);
-  border: 1px solid rgba(109, 68, 43, 0.22);
+  background: linear-gradient(160deg, rgba(16, 23, 19, 0.58) 0%, rgba(24, 29, 25, 0.46) 100%);
+  backdrop-filter: blur(16px) saturate(140%);
+  -webkit-backdrop-filter: blur(16px) saturate(140%);
+  border: 1px solid rgba(255, 255, 255, 0.16);
   box-shadow:
-    0 12px 26px -12px rgba(28, 25, 23, 0.22),
-    inset 0 1px 0 rgba(255, 255, 255, 0.94);
-  color: #1C1917;
+    0 12px 28px -12px rgba(0, 0, 0, 0.42),
+    inset 0 1px 0 rgba(255, 255, 255, 0.16);
+  color: #F8FAF8;
 }
 
 .dark .eco-surface {
-  background: linear-gradient(160deg, rgba(255, 255, 255, 0.95) 0%, rgba(246, 240, 232, 0.92) 100%);
-  border: 1px solid rgba(109, 68, 43, 0.25);
+  background: linear-gradient(160deg, rgba(14, 20, 17, 0.62) 0%, rgba(22, 26, 23, 0.50) 100%);
+  border: 1px solid rgba(255, 255, 255, 0.16);
+  color: #F8FAF8;
 }
 
-/* Crisp White Card */
+/* Frosted Translucent Glass Card */
 .eco-glass-card {
-  background: rgba(255, 255, 255, 0.95);
-  backdrop-filter: blur(14px) saturate(130%);
-  -webkit-backdrop-filter: blur(14px) saturate(130%);
-  border: 1px solid rgba(28, 25, 23, 0.13);
+  background: linear-gradient(155deg, rgba(18, 24, 21, 0.54) 0%, rgba(25, 22, 19, 0.45) 100%);
+  backdrop-filter: blur(16px) saturate(145%);
+  -webkit-backdrop-filter: blur(16px) saturate(145%);
+  border: 1px solid rgba(255, 255, 255, 0.16);
   box-shadow:
-    0 14px 30px -14px rgba(28, 25, 23, 0.24),
-    inset 0 1px 0 #FFFFFF;
-  color: #1C1917;
+    0 14px 32px -14px rgba(0, 0, 0, 0.48),
+    inset 0 1px 0 rgba(255, 255, 255, 0.18);
+  color: #F8FAF8;
 }
 
-/* Warm Brown-Trimmed Panel */
+/* Warm Earth-Tinted Frosted Glass Panel */
 .eco-glass-panel {
-  background: linear-gradient(160deg, rgba(255, 255, 255, 0.96) 0%, rgba(245, 236, 224, 0.94) 100%);
-  backdrop-filter: blur(18px) saturate(135%);
-  -webkit-backdrop-filter: blur(18px) saturate(135%);
-  border: 1.5px solid rgba(109, 68, 43, 0.28);
+  background: linear-gradient(160deg, rgba(15, 21, 18, 0.64) 0%, rgba(30, 23, 18, 0.52) 100%);
+  backdrop-filter: blur(20px) saturate(145%);
+  -webkit-backdrop-filter: blur(20px) saturate(145%);
+  border: 1px solid rgba(255, 255, 255, 0.18);
   box-shadow:
-    0 18px 36px -14px rgba(28, 25, 23, 0.25),
-    inset 0 1px 0 rgba(255, 255, 255, 0.95);
-  color: #1C1917;
+    0 18px 40px -14px rgba(0, 0, 0, 0.52),
+    inset 0 1px 0 rgba(255, 255, 255, 0.20);
+  color: #F8FAF8;
 }
 
-/* Multi-Accent Signature Hero/Featured Surface (White + Green & Terracotta tint) */
+/* Multi-Accent Signature Hero/Featured Glass Surface (Emerald + Terracotta + Warm Gold sheen) */
 .eco-glass-vivid {
-  background: linear-gradient(142deg, rgba(255, 255, 255, 0.97) 0%, rgba(251, 247, 241, 0.95) 64%, rgba(45, 106, 66, 0.08) 86%, rgba(184, 66, 51, 0.07) 100%);
-  backdrop-filter: blur(16px) saturate(136%);
-  -webkit-backdrop-filter: blur(16px) saturate(136%);
-  border: 1.5px solid rgba(45, 106, 66, 0.26);
+  background: linear-gradient(
+    142deg,
+    rgba(16, 24, 20, 0.60) 0%,
+    rgba(24, 32, 27, 0.54) 56%,
+    rgba(45, 106, 66, 0.28) 84%,
+    rgba(184, 66, 51, 0.22) 100%
+  );
+  backdrop-filter: blur(20px) saturate(150%);
+  -webkit-backdrop-filter: blur(20px) saturate(150%);
+  border: 1px solid rgba(110, 231, 183, 0.26);
   box-shadow:
-    0 18px 38px -12px rgba(28, 25, 23, 0.26),
-    inset 0 1px 0 rgba(255, 255, 255, 0.96);
-  color: #1C1917;
+    0 20px 42px -12px rgba(0, 0, 0, 0.54),
+    inset 0 1px 0 rgba(255, 255, 255, 0.22);
+  color: #F8FAF8;
 }
 
 .eco-glass-subtle {
-  background: rgba(247, 242, 235, 0.92);
-  backdrop-filter: blur(10px) saturate(125%);
-  -webkit-backdrop-filter: blur(10px) saturate(125%);
-  border: 1px solid rgba(109, 68, 43, 0.22);
+  background: rgba(16, 22, 19, 0.42);
+  backdrop-filter: blur(12px) saturate(135%);
+  -webkit-backdrop-filter: blur(12px) saturate(135%);
+  border: 1px solid rgba(255, 255, 255, 0.14);
   box-shadow:
-    0 6px 18px -10px rgba(28, 25, 23, 0.16),
-    inset 0 1px 0 rgba(255, 255, 255, 0.85);
-  color: #1C1917;
+    0 8px 20px -10px rgba(0, 0, 0, 0.36),
+    inset 0 1px 0 rgba(255, 255, 255, 0.12);
+  color: #F8FAF8;
 }
 
 .eco-glass-modal {
-  background: linear-gradient(160deg, #FFFFFF 0%, #FAF5EE 100%);
-  backdrop-filter: blur(22px) saturate(135%);
-  -webkit-backdrop-filter: blur(22px) saturate(135%);
-  border: 1.5px solid rgba(28, 25, 23, 0.18);
+  background: linear-gradient(160deg, rgba(14, 20, 17, 0.84) 0%, rgba(24, 21, 18, 0.78) 100%);
+  backdrop-filter: blur(24px) saturate(150%);
+  -webkit-backdrop-filter: blur(24px) saturate(150%);
+  border: 1px solid rgba(255, 255, 255, 0.20);
   box-shadow:
-    0 26px 56px -14px rgba(28, 25, 23, 0.36),
-    inset 0 1px 0 #FFFFFF;
-  color: #1C1917;
+    0 28px 60px -12px rgba(0, 0, 0, 0.68),
+    inset 0 1px 0 rgba(255, 255, 255, 0.20);
+  color: #F8FAF8;
 }
 
-/* Warm Chestnut-Brown Recessed Well */
+/* Recessed Glass Well */
 .eco-well {
-  background: linear-gradient(160deg, rgba(235, 222, 206, 0.94) 0%, rgba(247, 241, 233, 0.92) 100%);
-  border: 1px solid rgba(109, 68, 43, 0.26);
+  background: linear-gradient(160deg, rgba(10, 14, 12, 0.46) 0%, rgba(24, 20, 17, 0.36) 100%);
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+  border: 1px solid rgba(255, 255, 255, 0.12);
   box-shadow:
-    inset 0 1px 3px rgba(109, 68, 43, 0.14),
-    0 1px 0 rgba(255, 255, 255, 0.72);
-  color: #1C1917;
+    inset 0 1px 3px rgba(0, 0, 0, 0.32),
+    0 1px 0 rgba(255, 255, 255, 0.08);
+  color: #F8FAF8;
 }
 
-/* Explicit Rich Multi-Color Contrast Surfaces */
+/* Explicit Rich Multi-Color Frosted Glass Surfaces */
 .eco-surface-charcoal {
-  background: linear-gradient(155deg, #1E1916 0%, #2C2420 100%);
-  border: 1px solid rgba(139, 90, 60, 0.42);
+  background: linear-gradient(155deg, rgba(18, 17, 16, 0.74) 0%, rgba(34, 29, 26, 0.64) 100%);
+  backdrop-filter: blur(18px) saturate(140%);
+  -webkit-backdrop-filter: blur(18px) saturate(140%);
+  border: 1px solid rgba(214, 168, 62, 0.24);
   box-shadow:
-    0 16px 34px -12px rgba(28, 25, 23, 0.45),
-    inset 0 1px 0 rgba(255, 255, 255, 0.08);
-  color: #FFFFFF;
-}
-
-.eco-surface-brown {
-  background: linear-gradient(155deg, #5C3824 0%, #774B32 100%);
-  border: 1px solid rgba(255, 255, 255, 0.16);
-  box-shadow:
-    0 14px 30px -12px rgba(92, 56, 36, 0.42),
+    0 16px 34px -12px rgba(0, 0, 0, 0.55),
     inset 0 1px 0 rgba(255, 255, 255, 0.14);
   color: #FFFFFF;
 }
 
-.eco-surface-crimson {
-  background: linear-gradient(155deg, #9E3329 0%, #BD4435 100%);
-  border: 1px solid rgba(255, 255, 255, 0.16);
+.eco-surface-brown {
+  background: linear-gradient(155deg, rgba(84, 48, 28, 0.72) 0%, rgba(118, 72, 45, 0.60) 100%);
+  backdrop-filter: blur(18px) saturate(140%);
+  -webkit-backdrop-filter: blur(18px) saturate(140%);
+  border: 1px solid rgba(232, 220, 197, 0.26);
   box-shadow:
-    0 14px 30px -12px rgba(158, 51, 41, 0.40),
-    inset 0 1px 0 rgba(255, 255, 255, 0.16);
+    0 14px 30px -12px rgba(48, 28, 16, 0.52),
+    inset 0 1px 0 rgba(255, 255, 255, 0.18);
+  color: #FFFFFF;
+}
+
+.eco-surface-crimson {
+  background: linear-gradient(155deg, rgba(148, 42, 33, 0.72) 0%, rgba(186, 62, 48, 0.60) 100%);
+  backdrop-filter: blur(18px) saturate(140%);
+  -webkit-backdrop-filter: blur(18px) saturate(140%);
+  border: 1px solid rgba(255, 180, 168, 0.28);
+  box-shadow:
+    0 14px 30px -12px rgba(102, 26, 20, 0.50),
+    inset 0 1px 0 rgba(255, 255, 255, 0.18);
   color: #FFFFFF;
 }
 
 .eco-surface-green {
-  background: linear-gradient(155deg, #245536 0%, #34714A 100%);
-  border: 1px solid rgba(255, 255, 255, 0.16);
+  background: linear-gradient(155deg, rgba(31, 82, 50, 0.72) 0%, rgba(48, 114, 72, 0.60) 100%);
+  backdrop-filter: blur(18px) saturate(140%);
+  -webkit-backdrop-filter: blur(18px) saturate(140%);
+  border: 1px solid rgba(110, 231, 183, 0.28);
   box-shadow:
-    0 14px 30px -12px rgba(36, 85, 54, 0.40),
-    inset 0 1px 0 rgba(255, 255, 255, 0.16);
+    0 14px 30px -12px rgba(20, 56, 34, 0.50),
+    inset 0 1px 0 rgba(255, 255, 255, 0.18);
+  color: #FFFFFF;
+}
+
+.eco-surface-blue {
+  background: linear-gradient(155deg, rgba(22, 68, 98, 0.72) 0%, rgba(34, 98, 138, 0.60) 100%);
+  backdrop-filter: blur(18px) saturate(140%);
+  -webkit-backdrop-filter: blur(18px) saturate(140%);
+  border: 1px solid rgba(56, 189, 248, 0.30);
+  box-shadow:
+    0 14px 30px -12px rgba(14, 48, 74, 0.50),
+    inset 0 1px 0 rgba(255, 255, 255, 0.18);
   color: #FFFFFF;
 }
 
 .eco-photo-frame {
   position: relative;
-  border: 1.5px solid rgba(109, 68, 43, 0.30);
+  border: 1.5px solid rgba(255, 255, 255, 0.22);
   box-shadow:
-    0 10px 22px -10px rgba(28, 25, 23, 0.28),
-    inset 0 1px 0 rgba(255, 255, 255, 0.42);
+    0 10px 24px -10px rgba(0, 0, 0, 0.44),
+    inset 0 1px 0 rgba(255, 255, 255, 0.26);
 }
 
 .eco-obsidian-card {
-  background: linear-gradient(155deg, rgba(255, 255, 255, 0.96) 0%, rgba(246, 239, 230, 0.92) 100%);
-  backdrop-filter: blur(16px) saturate(132%);
-  -webkit-backdrop-filter: blur(16px) saturate(132%);
-  border: 1px solid rgba(28, 25, 23, 0.16);
+  background: linear-gradient(155deg, rgba(14, 19, 17, 0.66) 0%, rgba(24, 21, 19, 0.56) 100%);
+  backdrop-filter: blur(18px) saturate(140%);
+  -webkit-backdrop-filter: blur(18px) saturate(140%);
+  border: 1px solid rgba(255, 255, 255, 0.16);
   box-shadow:
-    0 14px 34px -14px rgba(28, 25, 23, 0.22),
-    inset 0 1px 0 rgba(255, 255, 255, 0.9);
-  color: #1C1917;
+    0 16px 36px -14px rgba(0, 0, 0, 0.50),
+    inset 0 1px 0 rgba(255, 255, 255, 0.16);
+  color: #F8FAF8;
 }
 
 .eco-glass-input {
-  background: #FFFFFF;
-  backdrop-filter: blur(8px);
-  -webkit-backdrop-filter: blur(8px);
-  border: 1px solid rgba(109, 68, 43, 0.28);
-  color: #1C1917;
+  background: rgba(12, 17, 14, 0.54);
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+  border: 1px solid rgba(255, 255, 255, 0.20);
+  color: #FFFFFF;
 }
 
 .eco-glass-input::placeholder {
-  color: #736B63;
+  color: rgba(214, 226, 218, 0.56);
 }
 
 .eco-glass-input:focus {
-  border-color: #2D6A42;
-  box-shadow: 0 0 0 2px rgba(45, 106, 66, 0.18);
+  border-color: #6EE7B7;
+  box-shadow: 0 0 0 2px rgba(110, 231, 183, 0.20);
   outline: none;
 }
 
 .eco-divider {
-  border-color: rgba(109, 68, 43, 0.22);
+  border-color: rgba(255, 255, 255, 0.14);
 }
 
 .eco-text-muted {
-  color: #5C554E;
+  color: #CBD5CE;
 }
 
 /* Primary Forest Green CTA */
@@ -270,13 +307,14 @@
   background: linear-gradient(135deg, #2D6A42 0%, #438A58 100%);
   color: #FFFFFF;
   font-weight: 800;
-  box-shadow: 0 6px 16px -4px rgba(45, 106, 66, 0.42);
+  border: 1px solid rgba(110, 231, 183, 0.28);
+  box-shadow: 0 8px 20px -4px rgba(45, 106, 66, 0.48);
   transition: transform 0.16s ease, filter 0.16s ease, box-shadow 0.16s ease;
 }
 
 .eco-btn-neon:hover {
-  filter: brightness(1.06);
-  box-shadow: 0 8px 20px -4px rgba(45, 106, 66, 0.50);
+  filter: brightness(1.08);
+  box-shadow: 0 10px 24px -4px rgba(45, 106, 66, 0.56);
 }
 
 .eco-btn-neon:active {
@@ -287,30 +325,32 @@
 .eco-btn-gold {
   position: relative;
   overflow: hidden;
-  background: linear-gradient(135deg, #E2A93B 0%, #C88428 100%);
-  color: #1C1917;
+  background: linear-gradient(135deg, #F0B642 0%, #C88428 100%);
+  color: #1A140E;
   font-weight: 800;
-  box-shadow: 0 6px 16px -4px rgba(181, 122, 40, 0.36);
+  border: 1px solid rgba(255, 232, 168, 0.45);
+  box-shadow: 0 8px 20px -4px rgba(214, 168, 62, 0.42);
   transition: transform 0.16s ease, filter 0.16s ease, box-shadow 0.16s ease;
 }
 
 .eco-btn-gold:hover {
-  filter: brightness(1.05);
+  filter: brightness(1.06);
 }
 
-/* Terracotta-Reddish CTA */
+/* Terracotta-Red CTA */
 .eco-btn-crimson {
   position: relative;
   overflow: hidden;
-  background: linear-gradient(135deg, #B84233 0%, #D15241 100%);
+  background: linear-gradient(135deg, #B84233 0%, #D95342 100%);
   color: #FFFFFF;
   font-weight: 800;
-  box-shadow: 0 6px 16px -4px rgba(184, 66, 51, 0.42);
+  border: 1px solid rgba(255, 178, 165, 0.30);
+  box-shadow: 0 8px 20px -4px rgba(184, 66, 51, 0.48);
   transition: transform 0.16s ease, filter 0.16s ease, box-shadow 0.16s ease;
 }
 
 .eco-btn-crimson:hover {
-  filter: brightness(1.06);
+  filter: brightness(1.08);
 }
 
 /* Earth Brown CTA */
@@ -320,42 +360,63 @@
   background: linear-gradient(135deg, #6D442B 0%, #8B5A3C 100%);
   color: #FFFFFF;
   font-weight: 800;
-  box-shadow: 0 6px 16px -4px rgba(109, 68, 43, 0.40);
+  border: 1px solid rgba(232, 220, 197, 0.28);
+  box-shadow: 0 8px 20px -4px rgba(109, 68, 43, 0.46);
   transition: transform 0.16s ease, filter 0.16s ease, box-shadow 0.16s ease;
 }
 
 .eco-btn-brown:hover {
-  filter: brightness(1.06);
+  filter: brightness(1.08);
 }
 
-/* Charcoal Black CTA */
+/* Sky Blue CTA */
+.eco-btn-blue {
+  position: relative;
+  overflow: hidden;
+  background: linear-gradient(135deg, #1D6FA5 0%, #38BDF8 100%);
+  color: #FFFFFF;
+  font-weight: 800;
+  border: 1px solid rgba(186, 230, 253, 0.34);
+  box-shadow: 0 8px 20px -4px rgba(29, 111, 165, 0.46);
+  transition: transform 0.16s ease, filter 0.16s ease, box-shadow 0.16s ease;
+}
+
+.eco-btn-blue:hover {
+  filter: brightness(1.08);
+}
+
+/* Charcoal Black Glass CTA */
 .eco-btn-charcoal {
   position: relative;
   overflow: hidden;
-  background: linear-gradient(135deg, #1E1916 0%, #332B27 100%);
+  background: linear-gradient(135deg, rgba(20, 24, 21, 0.88) 0%, rgba(44, 38, 34, 0.84) 100%);
+  backdrop-filter: blur(12px);
   color: #FFFFFF;
   font-weight: 800;
-  box-shadow: 0 6px 16px -4px rgba(28, 25, 23, 0.40);
+  border: 1px solid rgba(255, 255, 255, 0.18);
+  box-shadow: 0 8px 20px -4px rgba(0, 0, 0, 0.46);
   transition: transform 0.16s ease, filter 0.16s ease, box-shadow 0.16s ease;
 }
 
 .eco-btn-charcoal:hover {
-  filter: brightness(1.1);
+  filter: brightness(1.12);
 }
 
-/* Crisp White CTA */
+/* Translucent Frosted Glass Secondary CTA */
 .eco-btn-cream {
-  background: #FFFFFF;
-  color: #1C1917;
-  border: 1px solid rgba(28, 25, 23, 0.18);
+  background: rgba(255, 255, 255, 0.14);
+  backdrop-filter: blur(12px) saturate(135%);
+  -webkit-backdrop-filter: blur(12px) saturate(135%);
+  color: #FFFFFF;
+  border: 1px solid rgba(255, 255, 255, 0.24);
   font-weight: 700;
-  box-shadow: 0 4px 12px -4px rgba(28, 25, 23, 0.14);
+  box-shadow: 0 4px 14px -4px rgba(0, 0, 0, 0.28);
   transition: transform 0.16s ease, background-color 0.16s ease, border-color 0.16s ease;
 }
 
 .eco-btn-cream:hover {
-  background: #FAF5EE;
-  border-color: #6D442B;
+  background: rgba(255, 255, 255, 0.22);
+  border-color: rgba(255, 255, 255, 0.38);
 }
 
 .eco-pressable {
@@ -379,7 +440,7 @@
 }
 
 .eco-neon-glow {
-  box-shadow: 0 4px 14px -4px rgba(38, 53, 42, 0.14);
+  box-shadow: 0 6px 18px -4px rgba(0, 0, 0, 0.36);
 }
 
 .eco-btn-primary {
@@ -583,38 +644,42 @@
 .maplibregl-ctrl-attrib {
   font-size: 10px !important;
   line-height: 1.3 !important;
-  background-color: rgba(245, 241, 231, 0.90) !important;
-  color: #26352A !important;
+  background-color: rgba(14, 20, 17, 0.72) !important;
+  backdrop-filter: blur(8px) !important;
+  color: #E2EAE5 !important;
   border-radius: 8px 0 0 0;
   padding: 2px 6px !important;
   max-width: 75vw;
 }
 
 .dark .maplibregl-ctrl-attrib {
-  background-color: rgba(245, 241, 231, 0.92) !important;
-  color: #26352A !important;
+  background-color: rgba(14, 20, 17, 0.76) !important;
+  color: #E2EAE5 !important;
 }
 
+.maplibregl-ctrl-attrib a,
 .dark .maplibregl-ctrl-attrib a {
-  color: #3F7950 !important;
+  color: #6EE7B7 !important;
 }
 
 .maplibregl-popup-content {
   border-radius: 16px !important;
   padding: 12px 14px !important;
-  background-color: #F5F1E7 !important;
-  color: #26352A !important;
-  border: 1px solid rgba(139, 101, 69, 0.24) !important;
-  box-shadow: 0 18px 34px -10px rgba(38, 53, 42, 0.22) !important;
+  background-color: rgba(15, 22, 18, 0.86) !important;
+  backdrop-filter: blur(18px) saturate(140%) !important;
+  color: #F8FAF8 !important;
+  border: 1px solid rgba(255, 255, 255, 0.18) !important;
+  box-shadow: 0 18px 34px -10px rgba(0, 0, 0, 0.55) !important;
 }
 
 .dark .maplibregl-popup-content {
-  background-color: #F5F1E7 !important;
-  color: #26352A !important;
-  border: 1px solid rgba(139, 101, 69, 0.24) !important;
+  background-color: rgba(15, 22, 18, 0.88) !important;
+  color: #F8FAF8 !important;
+  border: 1px solid rgba(255, 255, 255, 0.18) !important;
 }
 
+.maplibregl-popup-tip,
 .dark .maplibregl-popup-tip {
-  border-top-color: #F5F1E7 !important;
-  border-bottom-color: #F5F1E7 !important;
+  border-top-color: rgba(15, 22, 18, 0.88) !important;
+  border-bottom-color: rgba(15, 22, 18, 0.88) !important;
 }

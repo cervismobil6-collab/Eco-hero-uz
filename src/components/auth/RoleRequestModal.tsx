@@ -73,49 +73,49 @@ export const RoleRequestModal: React.FC<RoleRequestModalProps> = ({
       title: "Eko-O'quvchi",
       desc: "Oddiy o'quvchi hisobi (avtomatik ruxsat)",
       icon: GraduationCap,
-      color: 'text-emerald-500',
+      color: 'text-[#6EE7B7]',
     },
     ambassador: {
       title: 'Maktab Eko-Elchisi',
       desc: 'Maktabda ekologik vazifalarni bajaruvchi va loyihalarni yurituvchi yetakchi',
       icon: Sparkles,
-      color: 'text-teal-500',
+      color: 'text-[#7DD3FC]',
     },
     school_admin: {
       title: 'Maktab Sardori / Admini',
       desc: 'Faqat biriktirilgan maktab o‘quvchilari, elchilari va hisobotlarini boshqaruvchi mas’ul',
       icon: Building,
-      color: 'text-indigo-500',
+      color: 'text-[#38BDF8]',
     },
     district_coordinator: {
       title: 'Tuman Eko-Koordinatori',
       desc: 'Tuman miqyosidagi barcha maktablar va tuman koordinatorlari reytingi boshqaruvi',
       icon: MapPin,
-      color: 'text-amber-500',
+      color: 'text-[#FFD166]',
     },
     regional_coordinator: {
       title: 'Viloyat Eko-Koordinatori',
       desc: 'Viloyat tumanlari taqqoslamasi va hududiy koordinatorlar faoliyatini nazorat qilish',
       icon: Globe,
-      color: 'text-rose-500',
+      color: 'text-[#FCA5A5]',
     },
     moderator: {
       title: 'Mintaqaviy Moderator',
       desc: 'Hisobotlar va media faoliyatlarni tekshirish',
       icon: UserCheck,
-      color: 'text-sky-500',
+      color: 'text-[#7DD3FC]',
     },
     super_admin: {
       title: 'Super Admin',
       desc: 'Markaziy platforma boshqaruvi',
       icon: ShieldAlert,
-      color: 'text-amber-500',
+      color: 'text-[#FFD166]',
     },
     sponsor: {
       title: 'Homiy / Hamkor',
       desc: 'Ekologik loyiha va sovg‘alar homiysi',
       icon: Building,
-      color: 'text-purple-500',
+      color: 'text-[#F5D08A]',
     },
   };
 
@@ -170,14 +170,14 @@ export const RoleRequestModal: React.FC<RoleRequestModalProps> = ({
   };
 
   return (
-    <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-[#26352A]/50 backdrop-blur-md overflow-y-auto">
+    <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/65 backdrop-blur-md overflow-y-auto">
       <Eco3DSurface
         variant="panel"
-        className="w-full max-w-2xl rounded-3xl border-[#8B6545]/25 p-5 sm:p-6 space-y-4 relative my-6 text-[#26352A] shadow-[0_24px_64px_rgba(38,53,42,0.22)]"
+        className="w-full max-w-2xl rounded-3xl border-white/18 p-5 sm:p-6 space-y-4 relative my-6 text-white shadow-[0_24px_64px_rgba(0,0,0,0.55)]"
       >
         <button
           onClick={handleClose}
-          className="absolute top-4 right-4 min-w-[44px] min-h-[44px] p-2 rounded-xl text-[#73776C] hover:text-[#26352A] eco-well flex items-center justify-center transition-colors cursor-pointer"
+          className="absolute top-4 right-4 min-w-[44px] min-h-[44px] p-2 rounded-xl text-[#CBD5CE] hover:text-white eco-well flex items-center justify-center transition-colors cursor-pointer"
           aria-label="Yopish"
         >
           <X className="w-4 h-4" />
@@ -186,18 +186,18 @@ export const RoleRequestModal: React.FC<RoleRequestModalProps> = ({
         {!submitted ? (
           <>
             <div className="flex items-start gap-3.5 pr-12">
-              <div className="w-11 h-11 rounded-2xl eco-well border-[#D6A83E]/45 text-[#8B6545] flex items-center justify-center shrink-0">
-                <Lock className="w-5 h-5 text-[#D6A83E]" />
+              <div className="w-11 h-11 rounded-2xl eco-well border-[#FFD166]/45 text-[#FFD166] flex items-center justify-center shrink-0">
+                <Lock className="w-5 h-5 text-[#FFD166]" />
               </div>
               <div className="space-y-1">
                 <EcoMetaLine
                   items={['Rasmiy Lavozim Arizasi', 'Ierarxik Tasdiqlash']}
-                  className="text-[10px] font-black uppercase tracking-wider text-[#8B6545]"
+                  className="text-[10px] font-black uppercase tracking-wider text-[#F5D08A]"
                 />
-                <h3 className="font-display text-lg font-black text-[#26352A] leading-tight">
+                <h3 className="font-display text-lg font-black text-white leading-tight">
                   {meta.title} Lavozimiga Ariza Topshirish
                 </h3>
-                <p className="text-xs text-[#73776C]">
+                <p className="text-xs text-[#CBD5CE]">
                   Eko-Elchi arizasi to‘g‘ridan-to‘g‘ri ko‘rsatilgan maktab sardoriga, Maktab Sardori tuman koordinatoriga, Tuman Koordinatori esa viloyat koordinatoriga (hamda Super Adminga) borib tushadi.
                 </p>
               </div>
@@ -205,25 +205,25 @@ export const RoleRequestModal: React.FC<RoleRequestModalProps> = ({
 
             {myApps.length > 0 && (
               <div className="p-3.5 rounded-2xl eco-well space-y-2">
-                <div className="text-[10px] font-black uppercase tracking-wider text-[#73776C] flex items-center gap-1.5">
-                  <Clock className="w-3.5 h-3.5 text-[#3F7950]" /> So‘nggi arizalaringiz holati
+                <div className="text-[10px] font-black uppercase tracking-wider text-[#CBD5CE] flex items-center gap-1.5">
+                  <Clock className="w-3.5 h-3.5 text-[#6EE7B7]" /> So‘nggi arizalaringiz holati
                 </div>
                 {myApps.map(app => (
-                  <div key={app.id} className="flex items-center justify-between text-xs border-t border-[#8B6545]/16 pt-2">
+                  <div key={app.id} className="flex items-center justify-between text-xs border-t border-white/12 pt-2">
                     <div>
-                      <span className="font-bold text-[#26352A]">{app.requestedRoleName || app.requestedRole}</span>
-                      <span className="text-[#73776C]"> · {app.officialSchoolName}</span>
+                      <span className="font-bold text-white">{app.requestedRoleName || app.requestedRole}</span>
+                      <span className="text-[#CBD5CE]"> · {app.officialSchoolName}</span>
                       {app.adminNote && (
-                        <div className="text-[11px] text-[#8B6545] mt-0.5">Izoh: {app.adminNote}</div>
+                        <div className="text-[11px] text-[#F5D08A] mt-0.5">Izoh: {app.adminNote}</div>
                       )}
                     </div>
                     <span
                       className={`text-[11px] font-bold uppercase ${
                         app.status === 'approved'
-                          ? 'text-[#3F7950]'
+                          ? 'text-[#6EE7B7]'
                           : app.status === 'rejected'
-                          ? 'text-rose-600'
-                          : 'text-[#8B6545]'
+                          ? 'text-[#FCA5A5]'
+                          : 'text-[#FFD166]'
                       }`}
                     >
                       {app.status === 'needs_info' ? "Qo'shimcha ma'lumot" : app.status}
@@ -239,25 +239,25 @@ export const RoleRequestModal: React.FC<RoleRequestModalProps> = ({
                   <RoleIcon className="w-5 h-5" />
                 </div>
                 <div className="text-xs min-w-0">
-                  <div className="font-bold text-[#26352A]">{meta.title}</div>
-                  <div className="text-[#73776C] text-[11px] leading-snug">{meta.desc}</div>
+                  <div className="font-bold text-white">{meta.title}</div>
+                  <div className="text-[#CBD5CE] text-[11px] leading-snug">{meta.desc}</div>
                 </div>
               </div>
               <select
                 value={requestedRole}
                 onChange={e => setRequestedRole(e.target.value as UserRole)}
-                className="min-h-[44px] px-3 py-2 rounded-xl eco-glass-input text-xs font-bold focus:outline-none focus:border-[#3F7950] shrink-0"
+                className="min-h-[44px] px-3 py-2 rounded-xl eco-glass-input text-xs font-bold focus:outline-none focus:border-[#6EE7B7] shrink-0"
               >
-                <option value="ambassador" className="bg-[#F5F1E7] text-[#26352A]">Maktab Eko-Elchisi</option>
-                <option value="school_admin" className="bg-[#F5F1E7] text-[#26352A]">Maktab Sardori</option>
-                <option value="district_coordinator" className="bg-[#F5F1E7] text-[#26352A]">Tuman Koordinatori</option>
-                <option value="regional_coordinator" className="bg-[#F5F1E7] text-[#26352A]">Viloyat Koordinatori</option>
+                <option value="ambassador" className="bg-[#141B17] text-white">Maktab Eko-Elchisi</option>
+                <option value="school_admin" className="bg-[#141B17] text-white">Maktab Sardori</option>
+                <option value="district_coordinator" className="bg-[#141B17] text-white">Tuman Koordinatori</option>
+                <option value="regional_coordinator" className="bg-[#141B17] text-white">Viloyat Koordinatori</option>
               </select>
             </div>
 
             {errorMsg && (
-              <div className="p-3 rounded-xl bg-rose-500/10 border border-rose-500/30 text-rose-800 text-xs flex items-center gap-2">
-                <AlertCircle className="w-4 h-4 shrink-0 text-rose-600" />
+              <div className="p-3 rounded-xl bg-[#B84233]/25 backdrop-blur-md border border-[#E06A59]/45 text-[#FCA5A5] text-xs flex items-center gap-2">
+                <AlertCircle className="w-4 h-4 shrink-0 text-[#FCA5A5]" />
                 <span>{errorMsg}</span>
               </div>
             )}
@@ -265,8 +265,8 @@ export const RoleRequestModal: React.FC<RoleRequestModalProps> = ({
             <form onSubmit={handleSubmit} className="space-y-3">
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
                 <div>
-                  <label className="block text-xs font-semibold text-[#26352A] mb-1">
-                    To‘liq ism-familiya <span className="text-rose-500">*</span>
+                  <label className="block text-xs font-semibold text-white mb-1">
+                    To‘liq ism-familiya <span className="text-[#FCA5A5]">*</span>
                   </label>
                   <input
                     type="text"
@@ -274,11 +274,11 @@ export const RoleRequestModal: React.FC<RoleRequestModalProps> = ({
                     value={fullName}
                     onChange={e => setFullName(e.target.value)}
                     placeholder="Masalan: Azizbek Karimov"
-                    className="w-full min-h-[44px] px-3 py-2.5 rounded-xl eco-glass-input text-xs focus:outline-none focus:border-[#3F7950]"
+                    className="w-full min-h-[44px] px-3 py-2.5 rounded-xl eco-glass-input text-xs focus:outline-none focus:border-[#6EE7B7]"
                   />
                 </div>
                 <div>
-                  <label className="block text-xs font-semibold text-[#26352A] mb-1">
+                  <label className="block text-xs font-semibold text-white mb-1">
                     Telegram User ID
                   </label>
                   <input
@@ -286,37 +286,37 @@ export const RoleRequestModal: React.FC<RoleRequestModalProps> = ({
                     value={telegramId}
                     onChange={e => setTelegramId(e.target.value)}
                     placeholder="Masalan: 8832599080"
-                    className="w-full min-h-[44px] px-3 py-2.5 rounded-xl eco-glass-input text-xs font-mono tabular-nums focus:outline-none focus:border-[#3F7950]"
+                    className="w-full min-h-[44px] px-3 py-2.5 rounded-xl eco-glass-input text-xs font-mono tabular-nums focus:outline-none focus:border-[#6EE7B7]"
                   />
                 </div>
               </div>
 
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
                 <div>
-                  <label className="block text-xs font-semibold text-[#26352A] mb-1">
-                    Viloyat <span className="text-rose-500">*</span>
+                  <label className="block text-xs font-semibold text-white mb-1">
+                    Viloyat <span className="text-[#FCA5A5]">*</span>
                   </label>
                   <select
                     value={region}
                     onChange={e => handleRegionChange(e.target.value)}
-                    className="w-full min-h-[44px] px-3 py-2.5 rounded-xl eco-glass-input text-xs focus:outline-none focus:border-[#3F7950]"
+                    className="w-full min-h-[44px] px-3 py-2.5 rounded-xl eco-glass-input text-xs focus:outline-none focus:border-[#6EE7B7]"
                   >
                     {UZBEKISTAN_REGIONS.map(r => (
-                      <option key={r} value={r} className="bg-[#F5F1E7] text-[#26352A]">{r}</option>
+                      <option key={r} value={r} className="bg-[#141B17] text-white">{r}</option>
                     ))}
                   </select>
                 </div>
                 <div>
-                  <label className="block text-xs font-semibold text-[#26352A] mb-1">
-                    Tuman / Shahar <span className="text-rose-500">*</span>
+                  <label className="block text-xs font-semibold text-white mb-1">
+                    Tuman / Shahar <span className="text-[#FCA5A5]">*</span>
                   </label>
                   <select
                     value={district}
                     onChange={e => setDistrict(e.target.value)}
-                    className="w-full min-h-[44px] px-3 py-2.5 rounded-xl eco-glass-input text-xs focus:outline-none focus:border-[#3F7950]"
+                    className="w-full min-h-[44px] px-3 py-2.5 rounded-xl eco-glass-input text-xs focus:outline-none focus:border-[#6EE7B7]"
                   >
                     {(UZBEKISTAN_DISTRICTS[region] || []).map(d => (
-                      <option key={d} value={d} className="bg-[#F5F1E7] text-[#26352A]">{d}</option>
+                      <option key={d} value={d} className="bg-[#141B17] text-white">{d}</option>
                     ))}
                   </select>
                 </div>
@@ -324,8 +324,8 @@ export const RoleRequestModal: React.FC<RoleRequestModalProps> = ({
 
               <div className="grid grid-cols-1 sm:grid-cols-3 gap-3">
                 <div>
-                  <label className="block text-xs font-semibold text-[#26352A] mb-1">
-                    Maktab raqami <span className="text-rose-500">*</span>
+                  <label className="block text-xs font-semibold text-white mb-1">
+                    Maktab raqami <span className="text-[#FCA5A5]">*</span>
                   </label>
                   <input
                     type="text"
@@ -333,12 +333,12 @@ export const RoleRequestModal: React.FC<RoleRequestModalProps> = ({
                     value={schoolNumber}
                     onChange={e => setSchoolNumber(e.target.value)}
                     placeholder="Masalan: 17"
-                    className="w-full min-h-[44px] px-3 py-2.5 rounded-xl eco-glass-input text-xs font-mono tabular-nums focus:outline-none focus:border-[#3F7950]"
+                    className="w-full min-h-[44px] px-3 py-2.5 rounded-xl eco-glass-input text-xs font-mono tabular-nums focus:outline-none focus:border-[#6EE7B7]"
                   />
                 </div>
                 <div className="sm:col-span-2">
-                  <label className="block text-xs font-semibold text-[#26352A] mb-1">
-                    Rasmiy maktab nomi <span className="text-rose-500">*</span>
+                  <label className="block text-xs font-semibold text-white mb-1">
+                    Rasmiy maktab nomi <span className="text-[#FCA5A5]">*</span>
                   </label>
                   <input
                     type="text"
@@ -346,14 +346,14 @@ export const RoleRequestModal: React.FC<RoleRequestModalProps> = ({
                     value={officialSchoolName}
                     onChange={e => setOfficialSchoolName(e.target.value)}
                     placeholder="Masalan: Toshkent sh. 17-sonli umumta'lim maktabi"
-                    className="w-full min-h-[44px] px-3 py-2.5 rounded-xl eco-glass-input text-xs focus:outline-none focus:border-[#3F7950]"
+                    className="w-full min-h-[44px] px-3 py-2.5 rounded-xl eco-glass-input text-xs focus:outline-none focus:border-[#6EE7B7]"
                   />
                 </div>
               </div>
 
               <div>
-                <label className="block text-xs font-semibold text-[#26352A] mb-1">
-                  Aloqa ma'lumoti (Telefon / Email) <span className="text-rose-500">*</span>
+                <label className="block text-xs font-semibold text-white mb-1">
+                  Aloqa ma'lumoti (Telefon / Email) <span className="text-[#FCA5A5]">*</span>
                 </label>
                 <input
                   type="text"
@@ -361,13 +361,13 @@ export const RoleRequestModal: React.FC<RoleRequestModalProps> = ({
                   value={contactInfo}
                   onChange={e => setContactInfo(e.target.value)}
                   placeholder="+998 90 123 45 67"
-                  className="w-full min-h-[44px] px-3 py-2.5 rounded-xl eco-glass-input text-xs font-mono tabular-nums focus:outline-none focus:border-[#3F7950]"
+                  className="w-full min-h-[44px] px-3 py-2.5 rounded-xl eco-glass-input text-xs font-mono tabular-nums focus:outline-none focus:border-[#6EE7B7]"
                 />
               </div>
 
               <div>
-                <label className="block text-xs font-semibold text-[#26352A] mb-1">
-                  Qo'shimcha tasdiqlovchi ma'lumot (Lavozim asosi, tavsiya, sinf) <span className="text-rose-500">*</span>
+                <label className="block text-xs font-semibold text-white mb-1">
+                  Qo'shimcha tasdiqlovchi ma'lumot (Lavozim asosi, tavsiya, sinf) <span className="text-[#FCA5A5]">*</span>
                 </label>
                 <textarea
                   rows={3}
@@ -375,7 +375,7 @@ export const RoleRequestModal: React.FC<RoleRequestModalProps> = ({
                   value={verificationDetails}
                   onChange={e => setVerificationDetails(e.target.value)}
                   placeholder="Masalan: Maktab sardoriman, direktor o'rinbosari tavsiyasi va 10-A sinf eko-guruhi rahbariman..."
-                  className="w-full px-3.5 py-2.5 rounded-xl eco-glass-input text-xs resize-none focus:outline-none focus:border-[#3F7950]"
+                  className="w-full px-3.5 py-2.5 rounded-xl eco-glass-input text-xs resize-none focus:outline-none focus:border-[#6EE7B7]"
                 />
               </div>
 
@@ -383,7 +383,7 @@ export const RoleRequestModal: React.FC<RoleRequestModalProps> = ({
                 <button
                   type="button"
                   onClick={handleClose}
-                  className="flex-1 py-2.5 rounded-xl eco-glass-subtle text-xs font-bold text-[#73776C] hover:text-[#26352A] transition-colors cursor-pointer min-h-[44px]"
+                  className="flex-1 py-2.5 rounded-xl eco-glass-subtle text-xs font-bold text-[#CBD5CE] hover:text-white transition-colors cursor-pointer min-h-[44px]"
                 >
                   Bekor qilish
                 </button>
@@ -410,14 +410,14 @@ export const RoleRequestModal: React.FC<RoleRequestModalProps> = ({
           </>
         ) : (
           <div className="text-center py-6 space-y-4">
-            <div className="w-14 h-14 rounded-2xl bg-[#3F7950]/12 border border-[#3F7950]/30 text-[#3F7950] mx-auto flex items-center justify-center">
+            <div className="w-14 h-14 rounded-2xl bg-[#2D6A42]/35 border border-[#6EE7B7]/40 text-[#6EE7B7] mx-auto flex items-center justify-center">
               <CheckCircle2 className="w-8 h-8" />
             </div>
             <div className="space-y-1">
-              <h3 className="text-lg font-black text-[#26352A]">
+              <h3 className="text-lg font-black text-white">
                 Arizangiz Mas’ul Rahbarga Yuborildi!
               </h3>
-              <p className="text-xs text-[#73776C] max-w-sm mx-auto leading-relaxed">
+              <p className="text-xs text-[#CBD5CE] max-w-sm mx-auto leading-relaxed">
                 {requestedRole === 'ambassador'
                   ? 'Ko‘rsatilgan maktab sardori (va Super Admin) arizangizni tekshirib tasdiqlashi bilan kabinetingiz ochiladi.'
                   : requestedRole === 'school_admin'

@@ -158,9 +158,9 @@ export const DistrictCaptainsSection: React.FC<DistrictCaptainsSectionProps> = (
             <button
               type="button"
               onClick={() => onOpenCaptainChat(undefined, district)}
-              className="px-3.5 py-2.5 min-h-[42px] rounded-xl eco-well hover:border-[#3F7950]/50 text-[#26352A] text-xs font-bold flex items-center gap-1.5 cursor-pointer"
+              className="px-3.5 py-2.5 min-h-[42px] rounded-xl eco-well hover:border-[#7DD3FC]/50 text-white text-xs font-bold flex items-center gap-1.5 cursor-pointer"
             >
-              <Send className="w-3.5 h-3.5 text-[#3F7950]" />
+              <Send className="w-3.5 h-3.5 text-[#7DD3FC]" />
               <span>Umumiy guruh</span>
             </button>
             <button
@@ -176,13 +176,13 @@ export const DistrictCaptainsSection: React.FC<DistrictCaptainsSectionProps> = (
 
         <div className="grid grid-cols-1 sm:grid-cols-2 gap-2">
           <div className="relative">
-            <Search className="w-4 h-4 text-[#73776C] absolute left-3 top-1/2 -translate-y-1/2" />
+            <Search className="w-4 h-4 text-[#CBD5CE] absolute left-3 top-1/2 -translate-y-1/2" />
             <input
               type="text"
               value={search}
               onChange={e => setSearch(e.target.value)}
               placeholder="Sardor ismi, maktab yoki @username..."
-              className="w-full pl-9 pr-3 py-2 min-h-[42px] rounded-xl eco-glass-input text-xs outline-none focus:border-[#3F7950]"
+              className="w-full pl-9 pr-3 py-2 min-h-[42px] rounded-xl eco-glass-input text-xs outline-none focus:border-[#6EE7B7]"
             />
           </div>
           <select
@@ -190,9 +190,9 @@ export const DistrictCaptainsSection: React.FC<DistrictCaptainsSectionProps> = (
             onChange={e => setSortBy(e.target.value as any)}
             className="px-3 py-2 min-h-[44px] rounded-xl eco-glass-input text-xs font-bold outline-none"
           >
-            <option value="students" className="bg-[#F5F1E7] text-[#26352A]">Saralash: O‘quvchilar soni</option>
-            <option value="coins" className="bg-[#F5F1E7] text-[#26352A]">EcoCoin bo‘yicha</option>
-            <option value="name" className="bg-[#F5F1E7] text-[#26352A]">Ism (A–Z)</option>
+            <option value="students" className="bg-[#141B17] text-white">Saralash: O‘quvchilar soni</option>
+            <option value="coins" className="bg-[#141B17] text-white">EcoCoin bo‘yicha</option>
+            <option value="name" className="bg-[#141B17] text-white">Ism (A–Z)</option>
           </select>
         </div>
       </Eco3DSurface>
@@ -201,9 +201,9 @@ export const DistrictCaptainsSection: React.FC<DistrictCaptainsSectionProps> = (
       {showAppointForm && (
         <form
           onSubmit={handleAppoint}
-          className="p-4 rounded-2xl eco-glass-card border border-[#3F7950]/35 space-y-3 text-xs"
+          className="p-4 rounded-2xl eco-glass-card border border-[#6EE7B7]/35 space-y-3 text-xs"
         >
-          <div className="font-black text-sm flex items-center gap-2 text-[#3F7950]">
+          <div className="font-black text-sm flex items-center gap-2 text-[#6EE7B7]">
             <UserPlus className="w-4 h-4" />
             <span>Yangi Maktab Sardori tayinlash ({district})</span>
           </div>
@@ -250,11 +250,11 @@ export const DistrictCaptainsSection: React.FC<DistrictCaptainsSectionProps> = (
               className="px-3 py-2.5 min-h-[44px] rounded-xl eco-glass-input font-bold outline-none"
             >
               {schools.map(s => (
-                <option key={s.id} value={s.id} className="bg-[#F5F1E7] text-[#26352A]">
+                <option key={s.id} value={s.id} className="bg-[#141B17] text-white">
                   {s.name}
                 </option>
               ))}
-              <option value="__new__" className="bg-[#F5F1E7] text-[#26352A]">+ Yangi maktab kiritish</option>
+              <option value="__new__" className="bg-[#141B17] text-white">+ Yangi maktab kiritish</option>
             </select>
           </div>
           {selectedSchoolId === '__new__' && (
@@ -291,7 +291,7 @@ export const DistrictCaptainsSection: React.FC<DistrictCaptainsSectionProps> = (
 
       {/* Captains Grid */}
       {filtered.length === 0 ? (
-        <Eco3DSurface tone="card" className="p-10 text-center text-xs text-[#73776C]">
+        <Eco3DSurface tone="card" className="p-10 text-center text-xs text-[#CBD5CE]">
           Tumanda hozircha maktab sardorlari topilmadi.
         </Eco3DSurface>
       ) : (
@@ -306,17 +306,19 @@ export const DistrictCaptainsSection: React.FC<DistrictCaptainsSectionProps> = (
               <div className="space-y-2">
                 <div className="flex items-start justify-between gap-2">
                   <div className="flex items-center gap-2.5 min-w-0">
-                    <div className="w-9 h-9 rounded-xl bg-[#EAF3EC] border border-[#3F7950]/25 text-[#3F7950] flex items-center justify-center shrink-0">
+                    <div className="w-9 h-9 rounded-xl bg-[#2D6A42]/45 border border-[#6EE7B7]/35 text-[#6EE7B7] flex items-center justify-center shrink-0">
                       <ShieldCheck className="w-4 h-4" />
                     </div>
                     <div className="min-w-0">
-                      <div className="font-black text-sm text-[#26352A] truncate">{cap.fullName}</div>
-                      <div className="text-[11px] text-[#73776C] truncate">{cap.schoolName}</div>
+                      <div className="font-black text-sm text-white truncate">{cap.fullName}</div>
+                      <div className="text-[11px] text-[#CBD5CE] truncate">{cap.schoolName}</div>
                     </div>
                   </div>
                   <span
                     className={`px-2 py-0.5 rounded-md text-[10px] font-bold shrink-0 border ${
-                      cap.telegramLinked ? 'bg-[#E6F4F1] border-[#54AFA0]/40 text-[#2C6B60]' : 'eco-well border-transparent text-[#73776C]'
+                      cap.telegramLinked
+                        ? 'bg-[#1D6FA5]/35 border-[#7DD3FC]/40 text-[#7DD3FC]'
+                        : 'eco-well border-white/15 text-[#9CA3AF]'
                     }`}
                   >
                     {cap.telegramLinked ? 'Telegram ✓' : 'Bot ulanmagan'}
@@ -325,28 +327,28 @@ export const DistrictCaptainsSection: React.FC<DistrictCaptainsSectionProps> = (
 
                 <div className="grid grid-cols-2 gap-2 p-2.5 rounded-xl eco-well font-mono tabular-nums">
                   <div>
-                    <div className="text-[10px] font-sans text-[#73776C]">O‘quvchilar</div>
-                    <div className="font-black text-[#26352A]">
+                    <div className="text-[10px] font-sans text-[#CBD5CE]">O‘quvchilar</div>
+                    <div className="font-black text-white">
                       <AnimatedMetricNumber value={cap.studentsCount} />
                     </div>
                   </div>
                   <div>
-                    <div className="text-[10px] font-sans text-[#73776C]">EcoCoin</div>
-                    <div className="font-black text-[#3F7950]">
+                    <div className="text-[10px] font-sans text-[#CBD5CE]">EcoCoin</div>
+                    <div className="font-black text-[#FFD166]">
                       <AnimatedMetricNumber value={cap.ecoCoins} />
                     </div>
                   </div>
                 </div>
 
-                <div className="text-[11px] text-[#73776C] truncate">
+                <div className="text-[11px] text-[#CBD5CE] truncate">
                   {cap.phoneNumber || 'Telefon ko‘rsatilmagan'}
                   {cap.telegramUsername ? ` · @${cap.telegramUsername.replace(/^@/, '')}` : ''}
                 </div>
               </div>
 
               {confirmRevokeUid === cap.uid ? (
-                <div className="p-2.5 rounded-xl bg-rose-50 border border-rose-300 space-y-2">
-                  <div className="text-[11px] font-bold text-rose-700">
+                <div className="p-2.5 rounded-xl bg-[#B84233]/35 border border-[#E06A59]/50 space-y-2">
+                  <div className="text-[11px] font-bold text-[#FCA5A5]">
                     Sardorlik vakolatini olib tashlaysizmi?
                   </div>
                   <div className="flex gap-2">
@@ -354,25 +356,25 @@ export const DistrictCaptainsSection: React.FC<DistrictCaptainsSectionProps> = (
                       type="button"
                       disabled={busyUid === cap.uid}
                       onClick={() => handleRevoke(cap.uid)}
-                      className="flex-1 py-1.5 min-h-[40px] rounded-lg bg-rose-600 text-white font-black cursor-pointer disabled:opacity-50"
+                      className="flex-1 py-1.5 min-h-[40px] rounded-lg bg-[#B84233] hover:bg-[#9E3329] text-white font-black cursor-pointer disabled:opacity-50"
                     >
                       Ha, olib tashlash
                     </button>
                     <button
                       type="button"
                       onClick={() => setConfirmRevokeUid(null)}
-                      className="px-3 py-1.5 min-h-[40px] rounded-lg eco-glass-subtle text-[#26352A] font-bold cursor-pointer"
+                      className="px-3 py-1.5 min-h-[40px] rounded-lg eco-glass-subtle text-white font-bold cursor-pointer"
                     >
                       Bekor
                     </button>
                   </div>
                 </div>
               ) : (
-                <div className="flex flex-wrap gap-1.5 pt-2 border-t border-[#8B6545]/20">
+                <div className="flex flex-wrap gap-1.5 pt-2 border-t border-white/10">
                   <button
                     type="button"
                     onClick={() => onOpenCaptainChat(cap.uid, cap.district || district)}
-                    className="flex-1 py-2 min-h-[44px] rounded-xl bg-[#EAF3EC] border border-[#3F7950]/35 text-[#3F7950] font-bold flex items-center justify-center gap-1 cursor-pointer hover:bg-[#3F7950] hover:text-[#F5F1E7] transition-colors"
+                    className="flex-1 py-2 min-h-[44px] rounded-xl bg-[#2D6A42]/45 border border-[#6EE7B7]/40 text-[#6EE7B7] font-bold flex items-center justify-center gap-1 cursor-pointer hover:bg-[#2D6A42] hover:text-white transition-colors"
                   >
                     <MessageSquare className="w-3.5 h-3.5" />
                     <span>Suhbat</span>
@@ -383,16 +385,16 @@ export const DistrictCaptainsSection: React.FC<DistrictCaptainsSectionProps> = (
                       setReassignCaptain(cap);
                       setReassignSchoolId(cap.schoolId || schools[0]?.id || '');
                     }}
-                    className="px-3 py-2 min-h-[44px] rounded-xl eco-glass-subtle hover:border-[#3F7950]/45 text-[#26352A] font-bold flex items-center gap-1 cursor-pointer"
+                    className="px-3 py-2 min-h-[44px] rounded-xl eco-glass-subtle hover:border-[#7DD3FC]/50 text-white font-bold flex items-center gap-1 cursor-pointer"
                     title="Boshqa maktabga biriktirish"
                   >
-                    <RefreshCw className="w-3.5 h-3.5 text-[#2C6B60]" />
+                    <RefreshCw className="w-3.5 h-3.5 text-[#7DD3FC]" />
                     <span>Maktab</span>
                   </button>
                   <button
                     type="button"
                     onClick={() => setConfirmRevokeUid(cap.uid)}
-                    className="px-3 py-2 min-h-[44px] rounded-xl bg-rose-50 border border-rose-300 text-rose-700 hover:bg-rose-600 hover:text-white transition-colors cursor-pointer"
+                    className="px-3 py-2 min-h-[44px] rounded-xl bg-[#B84233]/35 border border-[#E06A59]/50 text-[#FCA5A5] hover:bg-[#B84233] hover:text-white transition-colors cursor-pointer"
                     title="Vakolatni olib tashlash"
                   >
                     <UserMinus className="w-3.5 h-3.5" />
@@ -406,17 +408,17 @@ export const DistrictCaptainsSection: React.FC<DistrictCaptainsSectionProps> = (
 
       {/* Reassign Captain Modal */}
       {reassignCaptain && (
-        <div className="fixed inset-0 z-50 bg-[#26352A]/50 backdrop-blur-md flex items-center justify-center p-4">
-          <div className="w-full max-w-md rounded-3xl eco-glass-modal text-[#26352A] p-5 space-y-4 text-xs">
+        <div className="fixed inset-0 z-50 bg-black/70 backdrop-blur-md flex items-center justify-center p-4">
+          <div className="w-full max-w-md rounded-3xl eco-glass-modal text-white p-5 space-y-4 text-xs">
             <div className="flex items-center justify-between">
               <div>
-                <h3 className="text-base font-black text-[#26352A]">{reassignCaptain.fullName}</h3>
-                <p className="text-[#73776C]">Yangi maktabga biriktirish</p>
+                <h3 className="text-base font-black text-white">{reassignCaptain.fullName}</h3>
+                <p className="text-[#CBD5CE]">Yangi maktabga biriktirish</p>
               </div>
               <button
                 type="button"
                 onClick={() => setReassignCaptain(null)}
-                className="min-h-[44px] min-w-[44px] flex items-center justify-center rounded-xl eco-glass-subtle text-[#73776C] hover:text-[#26352A] cursor-pointer"
+                className="min-h-[44px] min-w-[44px] flex items-center justify-center rounded-xl eco-glass-subtle text-[#CBD5CE] hover:text-white cursor-pointer"
               >
                 <X className="w-4 h-4" />
               </button>
@@ -428,7 +430,7 @@ export const DistrictCaptainsSection: React.FC<DistrictCaptainsSectionProps> = (
                 className="w-full px-3 py-2.5 min-h-[44px] rounded-xl eco-glass-input font-bold outline-none"
               >
                 {schools.map(s => (
-                  <option key={s.id} value={s.id} className="bg-[#F5F1E7] text-[#26352A]">
+                  <option key={s.id} value={s.id} className="bg-[#141B17] text-white">
                     {s.name}
                   </option>
                 ))}

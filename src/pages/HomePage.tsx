@@ -516,7 +516,7 @@ export const HomePage: React.FC = () => {
     school_event: {
       label: 'Maktab',
       icon: Sprout,
-      badgeClass: 'text-[#2D6A42] border-[#2D6A42]/45 bg-white/95',
+      badgeClass: 'text-[#6EE7B7] border-[#6EE7B7]/45 bg-[#102218]/85 backdrop-blur-md',
     },
   };
 
@@ -836,22 +836,22 @@ export const HomePage: React.FC = () => {
             {/* Left Identity, Charcoal Telemetry Well & Primary Actions */}
             <div className="lg:col-span-6 min-w-0 space-y-3">
               <div className="space-y-1">
-                <div className="flex flex-wrap items-center gap-x-2 gap-y-0.5 text-[10.5px] font-bold uppercase tracking-[0.14em] text-[#2D6A42]">
+                <div className="flex flex-wrap items-center gap-x-2 gap-y-0.5 text-[10.5px] font-bold uppercase tracking-[0.14em] text-[#6EE7B7]">
                   <span className="inline-flex items-center gap-1">
-                    <Sprout className="w-3.5 h-3.5 shrink-0 text-[#2D6A42]" />
+                    <Sprout className="w-3.5 h-3.5 shrink-0 text-[#6EE7B7]" />
                     {siteSettings.brand?.tagline?.[language] || t('brand.slogan')}
                   </span>
-                  <span className="text-[#6D442B]/55">·</span>
+                  <span className="text-white/40">·</span>
                   <span className="px-1.5 py-0.5 rounded bg-[#B84233] text-white text-[9.5px] font-mono font-extrabold">
                     LVL {userLevel}
                   </span>
                 </div>
 
-                <h1 className="font-display text-xl sm:text-2xl lg:text-[28px] font-extrabold text-[#1C1917] tracking-tight leading-[1.15]">
+                <h1 className="font-display text-xl sm:text-2xl lg:text-[28px] font-extrabold text-white tracking-tight leading-[1.15] drop-shadow-sm">
                   {nationalGreeting.greeting}
                   {firstName ? `, ${firstName}` : ''}!
                 </h1>
-                <p className="text-[11.5px] sm:text-xs text-[#5C554E] leading-snug max-w-xl">
+                <p className="text-[11.5px] sm:text-xs text-[#D6E2DA] leading-snug max-w-xl">
                   {t('home.heroMotto1')} · {t('home.heroMotto2')}
                 </p>
               </div>
@@ -946,8 +946,8 @@ export const HomePage: React.FC = () => {
             <div className="lg:col-span-6 w-full min-w-0">
               <Suspense
                 fallback={
-                  <div className="w-full h-[270px] sm:h-[320px] lg:h-[340px] rounded-2xl bg-[#1E1916] border border-[#8B5A3C]/45 flex items-center justify-center">
-                    <Globe className="w-10 h-10 text-[#6EE7B7] animate-pulse" />
+                  <div className="w-full h-[270px] sm:h-[320px] lg:h-[340px] rounded-2xl bg-black/45 backdrop-blur-md border border-white/16 flex items-center justify-center">
+                    <Globe className="w-10 h-10 text-[#38BDF8] animate-pulse" />
                   </div>
                 }
               >
@@ -1006,9 +1006,9 @@ export const HomePage: React.FC = () => {
             </div>
           </div>
 
-          <span className="inline-flex items-center gap-1 px-3 py-1.5 rounded-xl eco-btn-cream text-[#1C1917] text-xs shrink-0 whitespace-nowrap">
+          <span className="inline-flex items-center gap-1 px-3 py-1.5 rounded-xl eco-btn-cream text-xs shrink-0 whitespace-nowrap">
             <span>Ochish</span>
-            <ArrowRight className="w-3.5 h-3.5 text-[#B84233]" />
+            <ArrowRight className="w-3.5 h-3.5 text-[#FFD166]" />
           </span>
         </Eco3DSurface>
       </motion.section>
@@ -1020,8 +1020,8 @@ export const HomePage: React.FC = () => {
       >
         {/* Header Bar */}
         <div className="flex items-center justify-between gap-2.5">
-          <div className="inline-flex items-center gap-2.5 min-w-0 bg-[#1E1916]/86 backdrop-blur-md border border-[#8B5A3C]/45 rounded-2xl px-2.5 py-1.5 shadow-md">
-            <div className="relative w-7 h-7 sm:w-8 sm:h-8 rounded-full overflow-hidden border border-[#529963]/65 shrink-0 bg-white shadow-sm">
+          <div className="inline-flex items-center gap-2.5 min-w-0 bg-black/42 backdrop-blur-xl border border-white/16 rounded-2xl px-2.5 py-1.5 shadow-md">
+            <div className="relative w-7 h-7 sm:w-8 sm:h-8 rounded-full overflow-hidden border border-[#6EE7B7]/65 shrink-0 bg-black/40 shadow-sm">
               <img
                 src={newsEmblemSrc}
                 alt={t('home.newsTitle')}
@@ -1056,10 +1056,10 @@ export const HomePage: React.FC = () => {
                 triggerHaptic('light');
                 setActiveTab('media');
               }}
-              className="min-h-[36px] px-3.5 py-1.5 rounded-full eco-btn-cream text-[#1C1917] text-xs font-bold inline-flex items-center gap-1.5 shadow-sm cursor-pointer transition-all whitespace-nowrap shrink-0"
+              className="min-h-[36px] px-3.5 py-1.5 rounded-full eco-btn-cream text-xs font-bold inline-flex items-center gap-1.5 shadow-sm cursor-pointer transition-all whitespace-nowrap shrink-0"
             >
               <span>{t('home.newsAll')}</span>
-              <ArrowRight className="w-3.5 h-3.5 text-[#B84233]" />
+              <ArrowRight className="w-3.5 h-3.5 text-[#FCA5A5]" />
             </button>
           </div>
         </div>
@@ -1114,7 +1114,7 @@ export const HomePage: React.FC = () => {
                     >
                       <div className="min-w-0">
                         {/* Card Media Stage (Video or Photo) */}
-                        <div className="relative h-32 sm:h-36 bg-[#E8DCC5] overflow-hidden">
+                        <div className="relative h-32 sm:h-36 bg-black/40 overflow-hidden">
                           {post.videoUrl ? (
                             isPlayingInline ? (
                               <video
@@ -1156,7 +1156,7 @@ export const HomePage: React.FC = () => {
                                     className="w-full h-full object-cover"
                                   />
                                 )}
-                                <div className="pointer-events-none absolute inset-0 bg-gradient-to-t from-black/50 via-black/15 to-transparent" />
+                                <div className="pointer-events-none absolute inset-0 bg-gradient-to-t from-black/55 via-black/15 to-transparent" />
                                 <button
                                   type="button"
                                   aria-label="Videoni ijro etish"
@@ -1165,7 +1165,7 @@ export const HomePage: React.FC = () => {
                                     triggerHaptic('light');
                                     setPlayingVideoPostId(post.id);
                                   }}
-                                  className="absolute inset-0 m-auto w-11 h-11 rounded-full bg-[#F5F1E7]/92 hover:bg-[#3F7950] text-[#3F7950] hover:text-[#F5F1E7] border border-[#3F7950]/45 shadow-lg flex items-center justify-center transition-colors cursor-pointer z-10"
+                                  className="absolute inset-0 m-auto w-11 h-11 rounded-full bg-black/65 backdrop-blur-md hover:bg-[#2D6A42] text-white border border-white/30 shadow-lg flex items-center justify-center transition-colors cursor-pointer z-10"
                                 >
                                   <Play className="w-5 h-5 fill-current ml-0.5" />
                                 </button>
@@ -1203,7 +1203,7 @@ export const HomePage: React.FC = () => {
                                 <span>{catMeta.label}</span>
                               </span>
                               {post.videoUrl && (
-                                <span className="inline-flex items-center gap-1 px-2 py-1 rounded-full text-[10px] font-bold border border-[#8B6545]/35 bg-[#F5F1E7]/94 text-[#8B6545]">
+                                <span className="inline-flex items-center gap-1 px-2 py-1 rounded-full text-[10px] font-bold border border-[#FFD166]/45 bg-black/65 backdrop-blur-md text-[#FFD166]">
                                   <Video className="w-3 h-3" />
                                   <span>Video</span>
                                 </span>
@@ -1220,7 +1220,7 @@ export const HomePage: React.FC = () => {
                                   e.stopPropagation();
                                   openEditPost(post);
                                 }}
-                                className="p-1.5 rounded-xl bg-[#F5F1E7]/92 text-[#8B6545] hover:bg-[#D6A83E] hover:text-[#26352A] border border-[#8B6545]/25 transition-colors cursor-pointer"
+                                className="p-1.5 rounded-xl bg-black/65 backdrop-blur-md text-[#FFD166] hover:bg-[#D6A83E] hover:text-[#1C1917] border border-white/25 transition-colors cursor-pointer"
                                 title="Postni o'zgartirish"
                               >
                                 <Edit2 className="w-3.5 h-3.5" />
@@ -1231,7 +1231,7 @@ export const HomePage: React.FC = () => {
                                   e.stopPropagation();
                                   deleteHomePost(post.id);
                                 }}
-                                className="p-1.5 rounded-xl bg-[#F5F1E7]/92 text-rose-600 hover:bg-rose-500 hover:text-white border border-rose-300/40 transition-colors cursor-pointer"
+                                className="p-1.5 rounded-xl bg-black/65 backdrop-blur-md text-[#FCA5A5] hover:bg-[#B84233] hover:text-white border border-rose-400/40 transition-colors cursor-pointer"
                                 title="Postni o'chirish"
                               >
                                 <Trash2 className="w-3.5 h-3.5" />
@@ -1242,17 +1242,17 @@ export const HomePage: React.FC = () => {
 
                         {/* Metadata & Title */}
                         <div className="p-2.5 sm:p-3 pb-1.5 space-y-1 min-w-0">
-                          <div className="flex items-center justify-between gap-2 text-[10.5px] font-semibold text-[#73776C] tabular-nums">
+                          <div className="flex items-center justify-between gap-2 text-[10.5px] font-semibold text-[#D1DDD5] tabular-nums">
                             <span className="inline-flex items-center gap-1">
-                              <Calendar className="w-3 h-3 text-[#3F7950] shrink-0" />
+                              <Calendar className="w-3 h-3 text-[#6EE7B7] shrink-0" />
                               <span>{formattedDate}</span>
                             </span>
-                            <span className="truncate max-w-[130px] text-[#8B6545]">
+                            <span className="truncate max-w-[130px] text-[#F5D08A]">
                               {post.schoolName || post.authorName || ECOHERO_NEWS_CHANNEL_USERNAME}
                             </span>
                           </div>
 
-                          <h2 className="font-display text-[13px] sm:text-sm font-extrabold text-[#26352A] leading-snug line-clamp-2">
+                          <h2 className="font-display text-[13px] sm:text-sm font-extrabold text-white leading-snug line-clamp-2">
                             {post.title}
                           </h2>
                         </div>
@@ -1280,7 +1280,7 @@ export const HomePage: React.FC = () => {
                         </div>
                       ) : (
                         <div className="px-2.5 sm:px-3 pb-2.5 pt-0.5">
-                          <p className="text-[11px] text-[#73776C] line-clamp-2 leading-snug">
+                          <p className="text-[11px] text-[#CBD5CE] line-clamp-2 leading-snug">
                             {post.content}
                           </p>
                         </div>
@@ -1306,7 +1306,7 @@ export const HomePage: React.FC = () => {
                       className={`rounded-full transition-all cursor-pointer ${
                         isCurrent
                           ? 'w-5 h-2 bg-[#B84233] shadow-sm'
-                          : 'w-2 h-2 bg-white/60 hover:bg-white'
+                          : 'w-2 h-2 bg-white/50 hover:bg-white'
                       }`}
                     />
                   );
@@ -1319,10 +1319,10 @@ export const HomePage: React.FC = () => {
             className="rounded-[22px] eco-glass-card p-6 flex items-center justify-between gap-4"
           >
             <div className="space-y-1">
-              <div className="font-display text-sm font-extrabold text-[#26352A]">
+              <div className="font-display text-sm font-extrabold text-white">
                 {t('home.newsEmptyTitle')}
               </div>
-              <p className="text-xs text-[#73776C]">
+              <p className="text-xs text-[#CBD5CE]">
                 Rasmiy {ECOHERO_NEWS_CHANNEL_USERNAME} kanali postlarini bu yerdan kuzatishingiz mumkin.
               </p>
             </div>
@@ -1346,7 +1346,7 @@ export const HomePage: React.FC = () => {
           className="max-w-6xl mx-auto px-3 sm:px-6 lg:px-8 space-y-2 sm:space-y-2.5"
         >
           <div className="flex items-center justify-between gap-2.5">
-            <h2 className="font-display text-sm sm:text-lg font-extrabold text-white bg-[#1E1916]/86 backdrop-blur-md border border-[#8B5A3C]/45 px-3 py-1.5 rounded-2xl shadow-md tracking-tight truncate">
+            <h2 className="font-display text-sm sm:text-lg font-extrabold text-white bg-black/42 backdrop-blur-xl border border-white/16 px-3 py-1.5 rounded-2xl shadow-md tracking-tight truncate">
               {t('home.quickTitle')}
             </h2>
 
@@ -1356,10 +1356,10 @@ export const HomePage: React.FC = () => {
                 triggerHaptic('light');
                 setActiveTab('rewards');
               }}
-              className="min-h-[36px] px-3.5 py-1.5 rounded-full eco-btn-cream text-[#1C1917] text-xs font-bold inline-flex items-center gap-1.5 shadow-sm cursor-pointer transition-all whitespace-nowrap shrink-0 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#2D6A42]"
+              className="min-h-[36px] px-3.5 py-1.5 rounded-full eco-btn-cream text-xs font-bold inline-flex items-center gap-1.5 shadow-sm cursor-pointer transition-all whitespace-nowrap shrink-0 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#6EE7B7]"
             >
               <span>{t('home.quickMore')}</span>
-              <ArrowRight className="w-3.5 h-3.5 text-[#6D442B]" />
+              <ArrowRight className="w-3.5 h-3.5 text-[#FFD166]" />
             </button>
           </div>
 
@@ -1370,10 +1370,10 @@ export const HomePage: React.FC = () => {
           >
             {dynamicHomeCards.map((tile, idx) => {
               const accents = [
-                { bar: 'border-b-[3px] border-b-[#2D6A42]', pill: 'bg-[#2D6A42] text-white' },
-                { bar: 'border-b-[3px] border-b-[#B84233]', pill: 'bg-[#B84233] text-white' },
-                { bar: 'border-b-[3px] border-b-[#6D442B]', pill: 'bg-[#6D442B] text-white' },
-                { bar: 'border-b-[3px] border-b-[#1E1916]', pill: 'bg-[#1E1916] text-white' },
+                { bar: 'border-b-[3px] border-b-[#529963]', pill: 'bg-[#2D6A42] text-white' },
+                { bar: 'border-b-[3px] border-b-[#E06A59]', pill: 'bg-[#B84233] text-white' },
+                { bar: 'border-b-[3px] border-b-[#D6A83E]', pill: 'bg-[#6D442B] text-[#FFD166]' },
+                { bar: 'border-b-[3px] border-b-[#38BDF8]', pill: 'bg-[#1D6FA5] text-white' },
               ][idx % 4];
               return (
                 <motion.button
@@ -1382,9 +1382,9 @@ export const HomePage: React.FC = () => {
                   whileTap={{ scale: 0.985 }}
                   type="button"
                   onClick={tile.onClick}
-                  className={`relative overflow-hidden rounded-xl sm:rounded-2xl eco-glass-card ${accents.bar} hover:border-[#6D442B]/60 flex flex-col text-left group cursor-pointer transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#2D6A42] min-h-[96px]`}
+                  className={`relative overflow-hidden rounded-xl sm:rounded-2xl eco-glass-card ${accents.bar} hover:border-white/30 flex flex-col text-left group cursor-pointer transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#6EE7B7] min-h-[96px]`}
                 >
-                  <div className="relative w-full h-[64px] sm:h-20 overflow-hidden bg-[#1E1916] shrink-0">
+                  <div className="relative w-full h-[64px] sm:h-20 overflow-hidden bg-black/40 shrink-0">
                     <img
                       src={tile.photo}
                       alt={tile.title}
@@ -1397,15 +1397,15 @@ export const HomePage: React.FC = () => {
                       }}
                       className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300"
                     />
-                    <div className="pointer-events-none absolute inset-x-0 bottom-0 h-8 bg-gradient-to-t from-[#1E1916]/60 via-transparent to-transparent" />
+                    <div className="pointer-events-none absolute inset-x-0 bottom-0 h-8 bg-gradient-to-t from-black/65 via-transparent to-transparent" />
                   </div>
 
                   <div className="flex-1 w-full px-2.5 py-1.5 sm:px-3 sm:py-2 flex items-center justify-between gap-2 min-w-0">
                     <div className="min-w-0 space-y-0.5">
-                      <div className="font-display text-[12px] sm:text-[13px] font-extrabold text-[#1C1917] leading-tight line-clamp-1">
+                      <div className="font-display text-[12px] sm:text-[13px] font-extrabold text-white leading-tight line-clamp-1">
                         {tile.title}
                       </div>
-                      <div className="text-[10px] sm:text-[11px] font-medium text-[#5C554E] leading-tight line-clamp-1">
+                      <div className="text-[10px] sm:text-[11px] font-medium text-[#CBD5CE] leading-tight line-clamp-1">
                         {tile.subtitle}
                       </div>
                     </div>
@@ -1430,7 +1430,7 @@ export const HomePage: React.FC = () => {
           className="max-w-6xl mx-auto px-3 sm:px-6 lg:px-8 space-y-2.5 sm:space-y-3"
         >
           <div className="flex items-center justify-between gap-2.5">
-            <div className="inline-flex items-center gap-2.5 min-w-0 bg-[#1E1916]/86 backdrop-blur-md border border-[#8B5A3C]/45 rounded-2xl px-2.5 py-1.5 shadow-md">
+            <div className="inline-flex items-center gap-2.5 min-w-0 bg-black/42 backdrop-blur-xl border border-white/16 rounded-2xl px-2.5 py-1.5 shadow-md">
               <div className="w-8 h-8 rounded-xl bg-[#B84233] text-white flex items-center justify-center shrink-0 shadow-sm">
                 <Target className="w-4 h-4 sm:w-5 sm:h-5" />
               </div>
@@ -1438,7 +1438,7 @@ export const HomePage: React.FC = () => {
                 <h2 className="font-display text-sm sm:text-lg font-extrabold text-white tracking-tight truncate">
                   {t('home.missionsTitle')}
                 </h2>
-                <p className="text-[10px] sm:text-[11px] font-medium text-[#E6DDD3] truncate">
+                <p className="text-[10px] sm:text-[11px] font-medium text-[#CBD5CE] truncate">
                   {t('home.missionsSubtitle')}
                 </p>
               </div>
@@ -1478,10 +1478,10 @@ export const HomePage: React.FC = () => {
                   triggerHaptic('light');
                   setActiveTab('missions');
                 }}
-                className="min-h-[36px] px-3 sm:px-3.5 py-1.5 rounded-full eco-btn-cream text-[#1C1917] text-xs font-bold inline-flex items-center gap-1.5 shadow-sm cursor-pointer transition-all whitespace-nowrap shrink-0"
+                className="min-h-[36px] px-3 sm:px-3.5 py-1.5 rounded-full eco-btn-cream text-xs font-bold inline-flex items-center gap-1.5 shadow-sm cursor-pointer transition-all whitespace-nowrap shrink-0"
               >
                 <span>{t('home.missionsAll')}</span>
-                <ArrowRight className="w-3.5 h-3.5 text-[#2D6A42]" />
+                <ArrowRight className="w-3.5 h-3.5 text-[#6EE7B7]" />
               </button>
             </div>
           </div>
@@ -1547,7 +1547,7 @@ export const HomePage: React.FC = () => {
                       className="w-[74vw] max-w-[300px] sm:w-[295px] lg:w-[calc((100%-1.75rem)/3)] shrink-0 snap-start rounded-2xl overflow-hidden eco-glass-vivid eco-pressable hover:border-[#3F7950]/50 flex flex-col justify-between cursor-pointer"
                     >
                       <div className="p-2.5 sm:p-3 flex gap-2.5 items-stretch">
-                        <div className="relative w-16 h-16 sm:w-18 sm:h-18 rounded-xl overflow-hidden border border-[#8B6545]/25 bg-[#E8DCC5] shrink-0">
+                        <div className="relative w-16 h-16 sm:w-18 sm:h-18 rounded-xl overflow-hidden border border-white/18 bg-black/40 shrink-0">
                           <img
                             src={resolveMediaUrl(photoSrc)}
                             alt={mission.title}
@@ -1569,7 +1569,7 @@ export const HomePage: React.FC = () => {
                             >
                               {badge.label}
                             </span>
-                            <span className="inline-flex items-center gap-1 px-1.5 py-0.5 rounded-full bg-[#6D442B] border border-[#8B5A3C] text-[10px] font-mono font-extrabold text-white tabular-nums shrink-0">
+                            <span className="inline-flex items-center gap-1 px-1.5 py-0.5 rounded-full bg-[#6D442B]/85 border border-[#FFD166]/45 text-[10px] font-mono font-extrabold text-[#FFD166] tabular-nums shrink-0">
                               <img
                                 src={ecoCoinBadgeImg}
                                 alt="EC"
@@ -1579,10 +1579,10 @@ export const HomePage: React.FC = () => {
                             </span>
                           </div>
 
-                          <h3 className="font-display text-[12.5px] sm:text-[13px] font-extrabold text-[#1C1917] leading-snug line-clamp-1">
+                          <h3 className="font-display text-[12.5px] sm:text-[13px] font-extrabold text-white leading-snug line-clamp-1">
                             {mission.title}
                           </h3>
-                          <p className="text-[10.5px] text-[#5C554E] leading-snug line-clamp-2">
+                          <p className="text-[10.5px] text-[#CBD5CE] leading-snug line-clamp-2">
                             {mission.description}
                           </p>
                         </div>
@@ -1590,29 +1590,29 @@ export const HomePage: React.FC = () => {
 
                       <div className="px-2.5 sm:px-3 pb-2.5 pt-0.5 flex items-center justify-between gap-2">
                         <div className="min-w-0 flex-1 space-y-1">
-                          <span className="inline-flex items-center gap-1 text-[10px] font-semibold text-[#5C554E] truncate tabular-nums">
+                          <span className="inline-flex items-center gap-1 text-[10px] font-semibold text-[#D1DDD5] truncate tabular-nums">
                             {isCompleted ? (
-                              <span className="text-[#2D6A42] inline-flex items-center gap-1 font-bold">
+                              <span className="text-[#6EE7B7] inline-flex items-center gap-1 font-bold">
                                 <CheckCircle2 className="w-3 h-3" />
                                 Bajarilgan
                               </span>
                             ) : mySub?.status === 'pending' ? (
-                              <span className="text-[#B84233] inline-flex items-center gap-1 font-bold">
-                                <Clock className="w-3 h-3 text-[#B84233]" />
+                              <span className="text-[#FCA5A5] inline-flex items-center gap-1 font-bold">
+                                <Clock className="w-3 h-3 text-[#FCA5A5]" />
                                 Tekshiruvda
                               </span>
                             ) : (
                               <span>+{mission.rewardCoins * 4} XP mukofot</span>
                             )}
                           </span>
-                          <div className="h-1.5 w-20 rounded-full bg-[#E5D7C7] overflow-hidden">
+                          <div className="h-1.5 w-20 rounded-full bg-white/15 overflow-hidden">
                             <div
                               className={`h-full rounded-full ${
                                 isCompleted
-                                  ? 'w-full bg-[#2D6A42]'
+                                  ? 'w-full bg-[#6EE7B7]'
                                   : mySub?.status === 'pending'
-                                  ? 'w-2/3 bg-[#B84233]'
-                                  : 'w-1/3 bg-[#6D442B]'
+                                  ? 'w-2/3 bg-[#E06A59]'
+                                  : 'w-1/3 bg-[#D6A83E]'
                               }`}
                             />
                           </div>
@@ -1653,7 +1653,7 @@ export const HomePage: React.FC = () => {
                         className={`rounded-full transition-all cursor-pointer ${
                           isLead
                             ? 'w-5 h-2 bg-[#B84233] shadow-sm'
-                            : 'w-2 h-2 bg-white/55 hover:bg-white'
+                            : 'w-2 h-2 bg-white/50 hover:bg-white'
                         }`}
                       />
                     );
@@ -1665,22 +1665,22 @@ export const HomePage: React.FC = () => {
         </motion.section>
       )}
 
-      {/* SECTION 4: REYTINGLAR PREVIEW (5-Color Balanced Split: Crisp White Schools + Rich Charcoal EcoQahramonlar) */}
+      {/* SECTION 4: REYTINGLAR PREVIEW */}
       {(topSchools.length > 0 || topStudents.length > 0) && (
         <motion.section
           variants={itemVariants}
           className="max-w-6xl mx-auto px-3 sm:px-6 lg:px-8 space-y-2.5"
         >
           <div className="flex items-center justify-between gap-2.5">
-            <div className="inline-flex items-center gap-2.5 min-w-0 bg-[#1E1916]/86 backdrop-blur-md border border-[#8B5A3C]/45 rounded-2xl px-2.5 py-1.5 shadow-md">
-              <div className="w-8 h-8 rounded-xl bg-[#6D442B] border border-[#E2A93B]/45 text-[#FFD166] flex items-center justify-center shrink-0">
+            <div className="inline-flex items-center gap-2.5 min-w-0 bg-black/42 backdrop-blur-xl border border-white/16 rounded-2xl px-2.5 py-1.5 shadow-md">
+              <div className="w-8 h-8 rounded-xl bg-[#6D442B] border border-[#FFD166]/45 text-[#FFD166] flex items-center justify-center shrink-0">
                 <Trophy className="w-4 h-4 sm:w-5 sm:h-5" />
               </div>
               <div className="min-w-0 pr-1">
                 <h2 className="font-display text-sm sm:text-lg font-extrabold text-white tracking-tight truncate">
                   Top Reytinglar
                 </h2>
-                <p className="text-[10px] sm:text-[11px] font-medium text-[#E6DDD3] truncate">
+                <p className="text-[10px] sm:text-[11px] font-medium text-[#CBD5CE] truncate">
                   Eng faol maktablar va EcoHero yetakchilari
                 </p>
               </div>
@@ -1692,22 +1692,22 @@ export const HomePage: React.FC = () => {
                 triggerHaptic('light');
                 setActiveTab('rating');
               }}
-              className="min-h-[36px] px-3.5 py-1.5 rounded-full eco-btn-cream text-[#1C1917] text-xs font-bold inline-flex items-center gap-1.5 cursor-pointer transition-all whitespace-nowrap shrink-0"
+              className="min-h-[36px] px-3.5 py-1.5 rounded-full eco-btn-cream text-xs font-bold inline-flex items-center gap-1.5 cursor-pointer transition-all whitespace-nowrap shrink-0"
             >
               <span>To&apos;liq reyting</span>
-              <ArrowRight className="w-3.5 h-3.5 text-[#B84233]" />
+              <ArrowRight className="w-3.5 h-3.5 text-[#FFD166]" />
             </button>
           </div>
 
           <div className="grid grid-cols-1 md:grid-cols-2 gap-3">
-            {/* Top Schools Card (Crisp White & Brown/Green Trim) */}
+            {/* Top Schools Card (Frosted Glass Panel) */}
             <Eco3DSurface variant="panel" className="rounded-[20px] p-3.5 sm:p-4 space-y-2.5">
               <div className="flex items-center justify-between">
-                <span className="inline-flex items-center gap-1.5 text-xs font-extrabold uppercase tracking-wider text-[#2D6A42]">
-                  <School className="w-3.5 h-3.5 text-[#2D6A42]" />
+                <span className="inline-flex items-center gap-1.5 text-xs font-extrabold uppercase tracking-wider text-[#6EE7B7]">
+                  <School className="w-3.5 h-3.5 text-[#6EE7B7]" />
                   <span>Top Maktablar</span>
                 </span>
-                <span className="text-[10.5px] font-semibold text-[#6D442B]">EcoCoin bo&apos;yicha</span>
+                <span className="text-[10.5px] font-semibold text-[#F5D08A]">EcoCoin bo&apos;yicha</span>
               </div>
               <div className="space-y-1.5">
                 {topSchools.length > 0 ? (
@@ -1719,7 +1719,7 @@ export const HomePage: React.FC = () => {
                         triggerHaptic('light');
                         setActiveTab('rating');
                       }}
-                      className="w-full flex items-center justify-between gap-2.5 px-3 py-2 eco-well hover:border-[#2D6A42]/50 transition-colors text-left cursor-pointer"
+                      className="w-full flex items-center justify-between gap-2.5 px-3 py-2 eco-well rounded-xl hover:border-[#6EE7B7]/45 transition-colors text-left cursor-pointer"
                     >
                       <div className="flex items-center gap-2.5 min-w-0">
                         <span
@@ -1727,26 +1727,26 @@ export const HomePage: React.FC = () => {
                             idx === 0
                               ? 'bg-[#B84233] text-white'
                               : idx === 1
-                              ? 'bg-[#1E1916] text-white'
+                              ? 'bg-[#2D6A42] text-white'
                               : 'bg-[#6D442B] text-white'
                           }`}
                         >
                           {idx + 1}
                         </span>
                         <div className="min-w-0">
-                          <div className="text-xs font-bold text-[#1C1917] truncate">{sc.name}</div>
-                          <div className="text-[10px] text-[#5C554E] truncate">
+                          <div className="text-xs font-bold text-white truncate">{sc.name}</div>
+                          <div className="text-[10px] text-[#CBD5CE] truncate">
                             {sc.district || sc.region}
                           </div>
                         </div>
                       </div>
-                      <span className="text-xs font-mono font-extrabold text-[#6D442B] tabular-nums shrink-0">
+                      <span className="text-xs font-mono font-extrabold text-[#FFD166] tabular-nums shrink-0">
                         <AnimatedMetricNumber value={Number(sc.totalCoins || 0)} suffix=" EC" />
                       </span>
                     </button>
                   ))
                 ) : (
-                  <div className="text-xs text-[#5C554E] py-3 text-center">Maktablar ma&apos;lumoti yuklanmoqda</div>
+                  <div className="text-xs text-[#CBD5CE] py-3 text-center">Maktablar ma&apos;lumoti yuklanmoqda</div>
                 )}
               </div>
             </Eco3DSurface>
@@ -1844,25 +1844,25 @@ export const HomePage: React.FC = () => {
                   triggerHaptic('light');
                   setActiveTab('partners');
                 }}
-                className="min-h-[36px] px-3 py-1.5 rounded-xl eco-btn-cream text-[#1C1917] text-xs inline-flex items-center gap-1.5 cursor-pointer"
+                className="min-h-[36px] px-3 py-1.5 rounded-xl eco-btn-cream text-xs inline-flex items-center gap-1.5 cursor-pointer"
               >
                 <span>Hamkorlar ({partners.length})</span>
-                <ArrowRight className="w-3.5 h-3.5 text-[#B84233]" />
+                <ArrowRight className="w-3.5 h-3.5 text-[#FFD166]" />
               </button>
             </div>
           </div>
 
           <div className="grid grid-cols-2 sm:grid-cols-4 gap-2">
-            <div className="rounded-xl bg-[#1E1916]/90 border border-white/15 p-2.5 text-white">
+            <div className="rounded-xl bg-black/42 backdrop-blur-md border border-white/15 p-2.5 text-white">
               <div className="flex items-center gap-1 text-[10px] font-semibold text-[#D5C9BC]">
-                <Users className="w-3 h-3 text-[#6EE7B7]" />
+                <Users className="w-3 h-3 text-[#38BDF8]" />
                 <span>Ishtirokchilar</span>
               </div>
               <div className="font-mono text-sm sm:text-base font-black text-white tabular-nums mt-0.5">
                 <AnimatedMetricNumber value={Number(liveMetrics?.totalUsers || studentsLeaderboard.length || 0)} />
               </div>
             </div>
-            <div className="rounded-xl bg-[#6D442B] border border-white/15 p-2.5 text-white">
+            <div className="rounded-xl bg-[#6D442B]/70 backdrop-blur-md border border-[#E2A93B]/25 p-2.5 text-white">
               <div className="flex items-center gap-1 text-[10px] font-semibold text-[#EFE5DA]">
                 <School className="w-3 h-3 text-[#FFD166]" />
                 <span>Maktablar</span>
@@ -1871,17 +1871,17 @@ export const HomePage: React.FC = () => {
                 <AnimatedMetricNumber value={Number(liveMetrics?.totalSchools || schools.length || 0)} />
               </div>
             </div>
-            <div className="rounded-xl bg-white/95 border border-white p-2.5 text-[#1C1917]">
-              <div className="flex items-center gap-1 text-[10px] font-semibold text-[#5C554E]">
-                <TreeDeciduous className="w-3 h-3 text-[#2D6A42]" />
+            <div className="rounded-xl bg-[#102618]/58 backdrop-blur-md border border-[#6EE7B7]/35 p-2.5 text-white">
+              <div className="flex items-center gap-1 text-[10px] font-semibold text-[#D1DDD5]">
+                <TreeDeciduous className="w-3 h-3 text-[#6EE7B7]" />
                 <span>Ekilgan daraxtlar</span>
               </div>
-              <div className="font-mono text-sm sm:text-base font-black text-[#2D6A42] tabular-nums mt-0.5">
+              <div className="font-mono text-sm sm:text-base font-black text-[#6EE7B7] tabular-nums mt-0.5">
                 <AnimatedMetricNumber value={Number(liveMetrics?.treesPlanted || 0)} />
               </div>
             </div>
-            <div className="rounded-xl bg-[#B84233] border border-white/15 p-2.5 text-white">
-              <div className="flex items-center gap-1 text-[10px] font-semibold text-white/85">
+            <div className="rounded-xl bg-[#B84233]/72 backdrop-blur-md border border-[#FCA5A5]/30 p-2.5 text-white">
+              <div className="flex items-center gap-1 text-[10px] font-semibold text-white/90">
                 <CheckCircle2 className="w-3 h-3 text-white" />
                 <span>Hal qilingan holatlar</span>
               </div>
@@ -1897,11 +1897,11 @@ export const HomePage: React.FC = () => {
       {openedPost && (
         <div
           onClick={() => setOpenedPost(null)}
-          className="fixed inset-0 z-[125] flex items-center justify-center p-3 sm:p-4 bg-[#26352A]/55 backdrop-blur-sm"
+          className="fixed inset-0 z-[125] flex items-center justify-center p-3 sm:p-4 bg-black/65 backdrop-blur-md"
         >
           <div
             onClick={e => e.stopPropagation()}
-            className="w-full max-w-lg max-h-[90vh] overflow-y-auto rounded-[24px] eco-glass-modal text-[#26352A] overflow-hidden"
+            className="w-full max-w-lg max-h-[90vh] overflow-y-auto rounded-[24px] eco-glass-modal text-white overflow-hidden"
           >
             <div className="relative bg-black">
               {openedPost.videoUrl ? (
@@ -1932,28 +1932,28 @@ export const HomePage: React.FC = () => {
                 type="button"
                 aria-label="Yopish"
                 onClick={() => setOpenedPost(null)}
-                className="absolute top-3 right-3 w-9 h-9 rounded-full bg-[#F5F1E7]/90 hover:bg-[#F5F1E7] border border-[#8B6545]/25 text-[#26352A] flex items-center justify-center cursor-pointer transition-colors"
+                className="absolute top-3 right-3 w-9 h-9 rounded-full bg-black/60 backdrop-blur-md hover:bg-black/80 border border-white/25 text-white flex items-center justify-center cursor-pointer transition-colors"
               >
                 <X className="w-4 h-4" />
               </button>
             </div>
 
             <div className="p-4 sm:p-5 space-y-3">
-              <div className="flex items-center justify-between gap-2 text-xs font-semibold text-[#73776C] tabular-nums">
+              <div className="flex items-center justify-between gap-2 text-xs font-semibold text-[#CBD5CE] tabular-nums">
                 <span className="inline-flex items-center gap-1.5">
-                  <Calendar className="w-3.5 h-3.5 text-[#3F7950]" />
+                  <Calendar className="w-3.5 h-3.5 text-[#6EE7B7]" />
                   <span>{formatUzNewsDate(openedPost.createdAt)}</span>
                 </span>
-                <span className="truncate text-[#8B6545]">
+                <span className="truncate text-[#FFD166]">
                   {openedPost.schoolName || openedPost.authorName || ECOHERO_NEWS_CHANNEL_USERNAME}
                 </span>
               </div>
 
-              <h3 className="font-display text-base sm:text-lg font-extrabold text-[#26352A] leading-snug">
+              <h3 className="font-display text-base sm:text-lg font-extrabold text-white leading-snug">
                 {openedPost.title}
               </h3>
 
-              <p className="text-xs sm:text-sm text-[#73776C] leading-relaxed whitespace-pre-line">
+              <p className="text-xs sm:text-sm text-[#D1DDD5] leading-relaxed whitespace-pre-line">
                 {openedPost.content}
               </p>
 
@@ -1985,16 +1985,16 @@ export const HomePage: React.FC = () => {
 
       {/* Super Admin Inline Post Create / Edit Modal */}
       {isSuperAdmin && postModalOpen && (
-        <div className="fixed inset-0 z-[130] flex items-center justify-center p-4 bg-[#26352A]/55 backdrop-blur-sm">
-          <div className="w-full max-w-md max-h-[90vh] overflow-y-auto rounded-3xl eco-glass-modal text-[#26352A] p-5 sm:p-6 space-y-4">
+        <div className="fixed inset-0 z-[130] flex items-center justify-center p-4 bg-black/65 backdrop-blur-md">
+          <div className="w-full max-w-md max-h-[90vh] overflow-y-auto rounded-3xl eco-glass-modal text-white p-5 sm:p-6 space-y-4">
             <div className="flex items-center justify-between">
-              <h3 className="text-base font-black uppercase text-[#26352A]">
+              <h3 className="text-base font-black uppercase text-white">
                 {editingPost ? "Postni O'zgartirish" : "Yangi Post Qo'shish"}
               </h3>
               <button
                 type="button"
                 onClick={() => setPostModalOpen(false)}
-                className="p-1.5 text-[#73776C] hover:text-[#26352A] cursor-pointer"
+                className="p-1.5 text-[#CBD5CE] hover:text-white cursor-pointer"
               >
                 <X className="w-5 h-5" />
               </button>
@@ -2005,11 +2005,11 @@ export const HomePage: React.FC = () => {
                 onChange={e => setPostCategory(e.target.value as HomePostCategory)}
                 className="eco-glass-input w-full px-3.5 py-2.5 rounded-xl font-semibold outline-none"
               >
-                <option value="news" className="bg-[#F5F1E7] text-[#26352A]">Eko-yangilik</option>
-                <option value="bot_news" className="bg-[#F5F1E7] text-[#26352A]">Bot yangiligi</option>
-                <option value="channel_ad" className="bg-[#F5F1E7] text-[#26352A]">Telegram kanal</option>
-                <option value="school_event" className="bg-[#F5F1E7] text-[#26352A]">Maktab tadbiri</option>
-                <option value="website" className="bg-[#F5F1E7] text-[#26352A]">Foydali sayt</option>
+                <option value="news" className="bg-[#141B17] text-white">Eko-yangilik</option>
+                <option value="bot_news" className="bg-[#141B17] text-white">Bot yangiligi</option>
+                <option value="channel_ad" className="bg-[#141B17] text-white">Telegram kanal</option>
+                <option value="school_event" className="bg-[#141B17] text-white">Maktab tadbiri</option>
+                <option value="website" className="bg-[#141B17] text-white">Foydali sayt</option>
               </select>
               <input
                 type="text"
@@ -2028,7 +2028,7 @@ export const HomePage: React.FC = () => {
                 className="eco-glass-input w-full px-3.5 py-2.5 rounded-xl font-semibold outline-none resize-none"
               />
               <div className="flex items-center gap-3">
-                <label className="flex-1 min-h-[44px] px-3.5 py-2.5 rounded-xl bg-[#EAF3EC] border border-[#3F7950]/35 text-[#3F7950] font-bold flex items-center justify-center gap-2 cursor-pointer">
+                <label className="flex-1 min-h-[44px] px-3.5 py-2.5 rounded-xl bg-[#2D6A42]/30 border border-[#6EE7B7]/40 text-[#6EE7B7] font-bold flex items-center justify-center gap-2 cursor-pointer hover:bg-[#2D6A42]/45 transition-colors">
                   <ImageIcon className="w-4 h-4" />
                   <span>{uploadingMedia ? 'Rasm yuklanmoqda...' : 'Post rasmini yuklash'}</span>
                   <input
@@ -2043,13 +2043,13 @@ export const HomePage: React.FC = () => {
                     src={resolveMediaUrl(postImageUrl)}
                     alt="Post preview"
                     referrerPolicy="no-referrer"
-                    className="w-11 h-11 rounded-xl object-cover border border-[#3F7950]/40 shrink-0"
+                    className="w-11 h-11 rounded-xl object-cover border border-[#6EE7B7]/45 shrink-0"
                   />
                 )}
               </div>
               <div className="space-y-2 p-3 rounded-xl eco-well">
                 <div className="flex items-center justify-between gap-2">
-                  <label className="flex-1 px-3 py-2 rounded-xl bg-[#FAF3E3] border border-[#D6A83E]/45 text-[#8B6545] font-bold flex items-center justify-center gap-2 cursor-pointer">
+                  <label className="flex-1 px-3 py-2 rounded-xl bg-[#6D442B]/40 border border-[#FFD166]/40 text-[#FFD166] font-bold flex items-center justify-center gap-2 cursor-pointer hover:bg-[#6D442B]/55 transition-colors">
                     <Video className="w-4 h-4" />
                     <span>{uploadingVideo ? 'Video yuklanmoqda...' : 'Video yuklash (80 MB gacha)'}</span>
                     <input
@@ -2064,7 +2064,7 @@ export const HomePage: React.FC = () => {
                       type="button"
                       onClick={() => setPostVideoUrl('')}
                       title="Videoni olib tashlash"
-                      className="p-2 rounded-xl border border-rose-400/45 text-rose-600 hover:bg-rose-500/15 cursor-pointer shrink-0"
+                      className="p-2 rounded-xl border border-rose-400/45 text-[#FCA5A5] hover:bg-rose-500/20 cursor-pointer shrink-0"
                     >
                       <X className="w-4 h-4" />
                     </button>
@@ -2088,9 +2088,9 @@ export const HomePage: React.FC = () => {
                 )}
               </div>
               <div className="space-y-1.5 p-3 rounded-xl eco-well">
-                <div className="flex items-center justify-between text-[11px] font-bold text-[#3F7950]">
+                <div className="flex items-center justify-between text-[11px] font-bold text-[#6EE7B7]">
                   <span>Telegram post ({ECOHERO_NEWS_CHANNEL_USERNAME})</span>
-                  <span className="text-[10px] font-normal text-[#73776C]">ixtiyoriy</span>
+                  <span className="text-[10px] font-normal text-[#CBD5CE]">ixtiyoriy</span>
                 </div>
                 <input
                   type="text"
@@ -2101,14 +2101,14 @@ export const HomePage: React.FC = () => {
                 />
                 {postTelegramInput.trim() ? (
                   inlineTgValidation.valid && inlineTgValidation.normalized ? (
-                    <p className="text-[10px] text-[#3F7950] font-mono truncate">
+                    <p className="text-[10px] text-[#6EE7B7] font-mono truncate">
                       «Batafsil o‘qish» → {inlineTgValidation.normalized.postUrl}
                     </p>
                   ) : (
-                    <p className="text-[10px] text-rose-600">{inlineTgValidation.error}</p>
+                    <p className="text-[10px] text-[#FCA5A5]">{inlineTgValidation.error}</p>
                   )
                 ) : (
-                  <p className="text-[10px] text-[#73776C]">
+                  <p className="text-[10px] text-[#CBD5CE]">
                     Bo‘sh qolsa tugma ko‘rinmaydi.
                   </p>
                 )}
@@ -2129,12 +2129,12 @@ export const HomePage: React.FC = () => {
                   className="eco-glass-input w-full px-3.5 py-2.5 rounded-xl font-semibold outline-none"
                 />
               </div>
-              <label className="flex items-center gap-2 text-[#26352A] font-semibold cursor-pointer">
+              <label className="flex items-center gap-2 text-white font-semibold cursor-pointer">
                 <input
                   type="checkbox"
                   checked={postPinned}
                   onChange={e => setPostPinned(e.target.checked)}
-                  className="rounded accent-[#3F7950]"
+                  className="rounded accent-[#6EE7B7]"
                 />
                 <span>Yuqoriga mahkamlash (Muhim)</span>
               </label>

@@ -62,7 +62,7 @@ const PageSkeletonLoader: React.FC = () => {
           <div className="h-3 w-44 eco-skeleton rounded-full" />
         </div>
         <div className="w-11 h-11 rounded-xl eco-well flex items-center justify-center">
-          <Loader2 className="w-5 h-5 text-[#3F7950] animate-spin" />
+          <Loader2 className="w-5 h-5 text-[#6EE7B7] animate-spin" />
         </div>
       </div>
 
@@ -85,7 +85,7 @@ const PageSkeletonLoader: React.FC = () => {
       </div>
 
       <div className="h-60 rounded-2xl eco-glass-card p-6 flex flex-col items-center justify-center text-center space-y-2.5">
-        <div className="w-11 h-11 rounded-xl eco-well flex items-center justify-center text-[#3F7950]">
+        <div className="w-11 h-11 rounded-xl eco-well flex items-center justify-center text-[#6EE7B7]">
           <Sparkles className="w-5 h-5" />
         </div>
         <div className="h-3.5 w-40 eco-skeleton rounded-full" />
@@ -323,7 +323,7 @@ const AppContent: React.FC = () => {
 
   if (publicVoucherCode) {
     return (
-      <div className="min-h-screen w-full relative isolate bg-[#F5F1E7] text-[#26352A]">
+      <div className="min-h-screen w-full relative isolate bg-[#0D1310] text-white">
         <EcoGlobalBackdrop
           pattern={siteSettings.theme?.nationalPattern || 'atlas'}
           patternOpacity={siteSettings.theme?.patternOpacity ?? 0.032}
@@ -346,7 +346,7 @@ const AppContent: React.FC = () => {
 
   return (
     <div
-      className="min-h-screen w-full max-w-full overflow-x-clip relative isolate flex flex-col transition-colors selection:bg-[#3F7950]/20 bg-[#F5F1E7] text-[#26352A]"
+      className="min-h-screen w-full max-w-full overflow-x-clip relative isolate flex flex-col transition-colors selection:bg-[#529963]/30 bg-[#0D1310] text-white"
     >
       {!isMapTab && (
         <EcoGlobalBackdrop
@@ -356,14 +356,14 @@ const AppContent: React.FC = () => {
         />
       )}
       {gmpQuotaExceeded && (
-        <div className="bg-[#E8DCC5] border-b border-[#D6A83E]/50 text-[#26352A] px-4 py-2.5 text-xs md:text-sm text-center sticky top-0 z-50 shadow-sm">
+        <div className="bg-[#181410]/85 backdrop-blur-xl border-b border-[#D6A83E]/40 text-white px-4 py-2.5 text-xs md:text-sm text-center sticky top-0 z-50 shadow-sm">
           <span>
             Google Maps Platform quota reached. If you are the app owner, visit{' '}
             <a
               href="https://developers.google.com/maps/ai/ai-studio?utm_campaign=gmp_mcp_codeassist_v1_aistudio#quota_exceeded_errors"
               target="_blank"
               rel="noopener noreferrer"
-              className="underline font-semibold text-[#3F7950] hover:text-[#26352A]"
+              className="underline font-semibold text-[#6EE7B7] hover:text-white"
             >
               maps developer site
             </a>{' '}
@@ -380,19 +380,19 @@ const AppContent: React.FC = () => {
           className="fixed top-[88px] sm:top-[76px] left-1/2 -translate-x-1/2 sm:left-auto sm:translate-x-0 sm:right-5 z-[220] w-[calc(100%-1.5rem)] max-w-md pointer-events-none"
         >
           <div
-            className={`pointer-events-auto px-3.5 py-3 rounded-2xl shadow-xl border backdrop-blur-xl flex items-start justify-between gap-2.5 text-xs sm:text-[13px] font-semibold leading-snug ${
+            className={`pointer-events-auto px-3.5 py-3 rounded-2xl shadow-2xl border backdrop-blur-xl flex items-start justify-between gap-2.5 text-xs sm:text-[13px] font-semibold leading-snug text-white ${
               notification.type === 'success'
-                ? 'bg-[#F5F1E7]/96 border-[#3F7950]/40 text-[#26352A] shadow-[#26352A]/15'
+                ? 'bg-[#101C15]/82 border-[#6EE7B7]/35 shadow-black/45'
                 : notification.type === 'warning'
-                ? 'bg-[#FAF3E3]/96 border-[#D6A83E]/60 text-[#26352A] shadow-[#8B6545]/18'
-                : 'bg-[#F5F1E7]/96 border-[#54AFA0]/45 text-[#26352A] shadow-[#26352A]/15'
+                ? 'bg-[#211912]/84 border-[#FFD166]/45 shadow-black/45'
+                : 'bg-[#101A21]/82 border-[#38BDF8]/40 shadow-black/45'
             }`}
           >
             <div className="flex items-start gap-2.5 min-w-0">
               {notification.type === 'success' ? (
-                <CheckCircle2 className="w-4 h-4 sm:w-5 sm:h-5 shrink-0 mt-0.5 text-[#3F7950]" />
+                <CheckCircle2 className="w-4 h-4 sm:w-5 sm:h-5 shrink-0 mt-0.5 text-[#6EE7B7]" />
               ) : (
-                <AlertTriangle className="w-4 h-4 sm:w-5 sm:h-5 shrink-0 mt-0.5 text-[#D6A83E]" />
+                <AlertTriangle className="w-4 h-4 sm:w-5 sm:h-5 shrink-0 mt-0.5 text-[#FFD166]" />
               )}
               <span className="break-words">{notification.message}</span>
             </div>
@@ -400,7 +400,7 @@ const AppContent: React.FC = () => {
               type="button"
               aria-label="Xabarni yopish"
               onClick={clearNotification}
-              className="p-1 hover:bg-[#8B6545]/10 rounded-lg cursor-pointer shrink-0 -mr-0.5 text-[#73776C]"
+              className="p-1 hover:bg-white/10 rounded-lg cursor-pointer shrink-0 -mr-0.5 text-white/70 hover:text-white"
             >
               <X className="w-4 h-4" />
             </button>

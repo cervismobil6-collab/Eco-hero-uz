@@ -136,7 +136,7 @@ const GoogleMonitoringMapInner: React.FC<GoogleInnerProps> = ({
   );
 
   return (
-    <div className="relative w-full h-[290px] sm:h-[360px] rounded-2xl overflow-hidden border border-[#8B6545]/25 bg-[#E8DCC5]">
+    <div className="relative w-full h-[290px] sm:h-[360px] rounded-2xl overflow-hidden border border-white/15 bg-[#0B120F]">
       <GoogleMapView
         defaultCenter={center}
         defaultZoom={zoom}
@@ -210,13 +210,13 @@ const GoogleMonitoringMapInner: React.FC<GoogleInnerProps> = ({
             pixelOffset={[0, -34]}
             onCloseClick={() => onSelectPin(null)}
           >
-            <div className="w-[245px] eco-glass-modal text-[#26352A] rounded-xl p-3 space-y-2">
+            <div className="w-[245px] eco-glass-modal text-white rounded-xl p-3 space-y-2">
               <div className="flex items-start justify-between gap-2">
                 <div>
-                  <div className="text-xs font-extrabold text-[#26352A] leading-tight">
+                  <div className="text-xs font-extrabold text-white leading-tight">
                     {selectedStation.name}
                   </div>
-                  <div className="text-[10.5px] text-[#73776C]">{selectedStation.region}</div>
+                  <div className="text-[10.5px] text-[#CBD5CE]">{selectedStation.region}</div>
                 </div>
                 <span
                   className={`px-2 py-0.5 rounded-md text-[10px] font-bold border ${
@@ -229,32 +229,32 @@ const GoogleMonitoringMapInner: React.FC<GoogleInnerProps> = ({
 
               <div className="grid grid-cols-2 gap-1.5 text-[11px]">
                 <div className="rounded-lg eco-well px-2 py-1.5">
-                  <div className="text-[9.5px] text-[#73776C]">European AQI</div>
-                  <div className="font-mono font-extrabold text-[#26352A] tabular-nums">
+                  <div className="text-[9.5px] text-[#CBD5CE]">European AQI</div>
+                  <div className="font-mono font-extrabold text-white tabular-nums">
                     {formatNullableMetric(selectedStation.europeanAqi, '', 0)}
                   </div>
                 </div>
                 <div className="rounded-lg eco-well px-2 py-1.5">
-                  <div className="text-[9.5px] text-[#73776C]">US AQI</div>
-                  <div className="font-mono font-extrabold text-[#26352A] tabular-nums">
+                  <div className="text-[9.5px] text-[#CBD5CE]">US AQI</div>
+                  <div className="font-mono font-extrabold text-white tabular-nums">
                     {formatNullableMetric(selectedStation.usAqi, '', 0)}
                   </div>
                 </div>
                 <div className="rounded-lg eco-well px-2 py-1.5">
-                  <div className="text-[9.5px] text-[#73776C]">PM2.5</div>
-                  <div className="font-mono font-bold text-[#3F7950] tabular-nums">
+                  <div className="text-[9.5px] text-[#CBD5CE]">PM2.5</div>
+                  <div className="font-mono font-bold text-[#6EE7B7] tabular-nums">
                     {formatNullableMetric(selectedStation.pm25, 'µg/m³')}
                   </div>
                 </div>
                 <div className="rounded-lg eco-well px-2 py-1.5">
-                  <div className="text-[9.5px] text-[#73776C]">Harorat</div>
-                  <div className="font-mono font-bold text-[#8B6545] tabular-nums">
+                  <div className="text-[9.5px] text-[#CBD5CE]">Harorat</div>
+                  <div className="font-mono font-bold text-[#FFD166] tabular-nums">
                     {formatNullableMetric(selectedStation.temperature, '°C')}
                   </div>
                 </div>
               </div>
 
-              <div className="text-[10px] text-[#73776C] space-y-0.5 pt-0.5 border-t border-[#8B6545]/15">
+              <div className="text-[10px] text-[#CBD5CE] space-y-0.5 pt-0.5 border-t border-white/12">
                 <div>Manba: {selectedStation.sourceLabel}</div>
                 <div>Yangilangan: {formatTashkentTime(selectedStation.fetchedAt)}</div>
               </div>
@@ -277,9 +277,9 @@ const GoogleMonitoringMapInner: React.FC<GoogleInnerProps> = ({
       </GoogleMapView>
 
       {status === APILoadingStatus.LOADING && (
-        <div className="absolute inset-0 pointer-events-none flex items-center justify-center bg-[#F5F1E7]/75">
-          <div className="px-3.5 py-2 rounded-xl eco-glass-modal flex items-center gap-2 text-xs font-bold text-[#26352A]">
-            <Loader2 className="w-4 h-4 animate-spin text-[#3F7950]" />
+        <div className="absolute inset-0 pointer-events-none flex items-center justify-center bg-[#0D1310]/75 backdrop-blur-sm">
+          <div className="px-3.5 py-2 rounded-xl eco-glass-modal flex items-center gap-2 text-xs font-bold text-white">
+            <Loader2 className="w-4 h-4 animate-spin text-[#6EE7B7]" />
             <span>ECO MAP yuklanmoqda...</span>
           </div>
         </div>
@@ -319,37 +319,37 @@ const FallbackStationCanvas: React.FC<{
   return (
     <div className="space-y-3">
       {fallbackNotice && (
-        <div className="flex items-center gap-2 px-3 py-2 rounded-xl bg-[#FAF3E3] border border-[#D6A83E]/45 text-[11px] text-[#8B6545] font-medium">
-          <AlertTriangle className="w-4 h-4 text-[#D6A83E] shrink-0" />
+        <div className="flex items-center gap-2 px-3 py-2 rounded-xl bg-[#6D442B]/35 border border-[#FFD166]/40 text-[11px] text-[#F5D08A] font-medium">
+          <AlertTriangle className="w-4 h-4 text-[#FFD166] shrink-0" />
           <span>{fallbackNotice}</span>
         </div>
       )}
 
-      <div className="relative w-full h-[310px] sm:h-[360px] rounded-2xl overflow-hidden border border-[#8B6545]/25 bg-radial from-[#FAF3E3] via-[#F5F1E7] to-[#E8DCC5]">
+      <div className="relative w-full h-[310px] sm:h-[360px] rounded-2xl overflow-hidden border border-white/15 bg-radial from-[#152820] via-[#0F1B15] to-[#0A110E]">
         {/* Subtle geospatial grid */}
         <svg
           viewBox="0 0 800 400"
           preserveAspectRatio="none"
           aria-hidden="true"
-          className="absolute inset-0 w-full h-full opacity-55"
+          className="absolute inset-0 w-full h-full opacity-65"
         >
           <defs>
             <pattern id="ecoGrid" width="40" height="40" patternUnits="userSpaceOnUse">
-              <path d="M 40 0 L 0 0 0 40" fill="none" stroke="rgba(139, 101, 69, 0.22)" strokeWidth="0.6" />
+              <path d="M 40 0 L 0 0 0 40" fill="none" stroke="rgba(110, 231, 183, 0.14)" strokeWidth="0.6" />
             </pattern>
           </defs>
           <rect width="800" height="400" fill="url(#ecoGrid)" />
           {/* Approximate Uzbekistan silhouette contour */}
           <path
             d="M 85 95 L 155 70 L 210 130 L 295 165 L 405 140 L 535 165 L 620 140 L 725 190 L 745 235 L 690 255 L 635 230 L 560 280 L 535 355 L 445 340 L 340 280 L 240 240 L 145 190 Z"
-            fill="rgba(63, 121, 80, 0.14)"
-            stroke="rgba(63, 121, 80, 0.55)"
+            fill="rgba(56, 189, 248, 0.10)"
+            stroke="rgba(110, 231, 183, 0.55)"
             strokeWidth="2"
           />
         </svg>
 
-        <div className="absolute top-3 left-3 z-10 inline-flex items-center gap-1.5 px-2.5 py-1 rounded-lg bg-[#F5F1E7]/95 border border-[#8B6545]/25 text-[10.5px] font-bold text-[#26352A] shadow-xs">
-          <Compass className="w-3.5 h-3.5 text-[#3F7950]" />
+        <div className="absolute top-3 left-3 z-10 inline-flex items-center gap-1.5 px-2.5 py-1 rounded-lg bg-black/65 backdrop-blur-md border border-white/20 text-[10.5px] font-bold text-white shadow-xs">
+          <Compass className="w-3.5 h-3.5 text-[#38BDF8]" />
           <span>O&apos;zbekiston Monitoring Xaritasi</span>
         </div>
 
@@ -369,17 +369,17 @@ const FallbackStationCanvas: React.FC<{
               title={`${st.name}: EU AQI ${formatNullableMetric(st.europeanAqi, '', 0)}`}
             >
               {st.isActiveLocation && (
-                <span className="absolute -inset-1.5 rounded-full bg-[#3F7950]/20 ring-2 ring-[#3F7950]/45" />
+                <span className="absolute -inset-1.5 rounded-full bg-[#6EE7B7]/25 ring-2 ring-[#6EE7B7]/55" />
               )}
               <span
                 style={{ backgroundColor: aqiMeta.hexColor }}
-                className={`relative flex items-center justify-center min-w-[32px] h-7 px-1.5 rounded-full text-[11px] font-mono font-black text-white border-2 shadow-md ${
-                  isSelected ? 'border-[#26352A] ring-2 ring-[#3F7950]' : 'border-[#F5F1E7]'
+                className={`relative flex items-center justify-center min-w-[32px] h-7 px-1.5 rounded-full text-[11px] font-mono font-black text-[#0E1411] border-2 shadow-md ${
+                  isSelected ? 'border-white ring-2 ring-[#6EE7B7]' : 'border-black/40'
                 }`}
               >
                 {typeof st.europeanAqi === 'number' ? Math.round(st.europeanAqi) : '—'}
               </span>
-              <span className="mt-1 block whitespace-nowrap px-1.5 py-0.5 rounded bg-[#F5F1E7]/95 text-[9.5px] font-bold text-[#26352A] border border-[#8B6545]/25 shadow-xs">
+              <span className="mt-1 block whitespace-nowrap px-1.5 py-0.5 rounded bg-black/70 backdrop-blur-md text-[9.5px] font-bold text-white border border-white/15 shadow-xs">
                 {st.name.replace(/\s+(shahri|tumani)$/i, '')}
               </span>
             </button>
@@ -391,7 +391,7 @@ const FallbackStationCanvas: React.FC<{
         <div className="rounded-2xl eco-glass-subtle p-3.5 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
           <div className="space-y-1 min-w-0">
             <div className="flex flex-wrap items-center gap-2">
-              <span className="text-sm font-extrabold text-[#26352A]">{activeStation.name}</span>
+              <span className="text-sm font-extrabold text-white">{activeStation.name}</span>
               <span
                 className={`px-2 py-0.5 rounded-lg text-[10.5px] font-bold border ${
                   classifyEuropeanAqi(activeStation.europeanAqi).badgeClass
@@ -408,7 +408,7 @@ const FallbackStationCanvas: React.FC<{
                 US AQI: {formatNullableMetric(activeStation.usAqi, '', 0)}
               </span>
             </div>
-            <div className="flex flex-wrap items-center gap-3 text-[11px] text-[#73776C]">
+            <div className="flex flex-wrap items-center gap-3 text-[11px] text-[#CBD5CE]">
               <span>PM2.5: {formatNullableMetric(activeStation.pm25, 'µg/m³')}</span>
               <span>PM10: {formatNullableMetric(activeStation.pm10, 'µg/m³')}</span>
               <span>Harorat: {formatNullableMetric(activeStation.temperature, '°C')}</span>
@@ -531,17 +531,17 @@ export const EcoMonitoringMap: React.FC<EcoMonitoringMapProps> = ({
   const canRenderGoogleMap = Boolean(googleMapsApiKey && !googleFailedReason);
 
   return (
-    <Eco3DSurface variant="card" className="rounded-2xl p-3 sm:p-4 space-y-3 border-t-4 border-t-[#B84233]">
-      <div className="flex flex-col lg:flex-row lg:items-center justify-between gap-2.5 bg-[#1E1916] text-white rounded-xl p-3 border border-[#8B5A3C]/40">
+    <Eco3DSurface variant="card" className="rounded-2xl p-3 sm:p-4 space-y-3 border-t-4 border-t-[#E06A59]">
+      <div className="flex flex-col lg:flex-row lg:items-center justify-between gap-2.5 bg-black/35 backdrop-blur-md text-white rounded-xl p-3 border border-white/15">
         <div className="space-y-0.5">
-          <div className="inline-flex items-center gap-1 text-[10.5px] font-extrabold uppercase tracking-wider text-[#E06A59]">
+          <div className="inline-flex items-center gap-1 text-[10.5px] font-extrabold uppercase tracking-wider text-[#FCA5A5]">
             <Radio className="w-3.5 h-3.5" />
             <span>Interaktiv ECO MAP</span>
           </div>
           <h3 className="font-display text-sm sm:text-base font-extrabold text-white tracking-tight">
             Hududlar kesimidagi havo sifati va kuzatuv nuqtalari
           </h3>
-          <p className="text-[11px] text-[#D6CEC5]">
+          <p className="text-[11px] text-[#CBD5CE]">
             Har bir marker real olingan Open-Meteo model natijasini rang va son bilan ko&apos;rsatadi.
           </p>
         </div>
@@ -552,8 +552,8 @@ export const EcoMonitoringMap: React.FC<EcoMonitoringMapProps> = ({
             onClick={() => setShowStations(v => !v)}
             className={`min-h-[36px] px-3 py-1.5 rounded-xl border text-xs font-bold inline-flex items-center gap-1.5 cursor-pointer transition-colors whitespace-nowrap ${
               showStations
-                ? 'bg-[#2D6A42] border-[#2D6A42] text-white'
-                : 'bg-[#2C2420] border-[#8B5A3C]/45 text-[#D6CEC5] hover:text-white'
+                ? 'bg-[#2D6A42] border-[#6EE7B7]/40 text-white'
+                : 'bg-black/40 border-white/20 text-[#CBD5CE] hover:text-white'
             }`}
           >
             <Layers className="w-3.5 h-3.5" />
@@ -565,8 +565,8 @@ export const EcoMonitoringMap: React.FC<EcoMonitoringMapProps> = ({
             onClick={() => setShowUserRadius(v => !v)}
             className={`min-h-[36px] px-3 py-1.5 rounded-xl border text-xs font-bold inline-flex items-center gap-1.5 cursor-pointer transition-colors whitespace-nowrap ${
               showUserRadius
-                ? 'bg-[#B84233] border-[#B84233] text-white'
-                : 'bg-[#2C2420] border-[#8B5A3C]/45 text-[#D6CEC5] hover:text-white'
+                ? 'bg-[#B84233] border-[#E06A59]/50 text-white'
+                : 'bg-black/40 border-white/20 text-[#CBD5CE] hover:text-white'
             }`}
           >
             <Navigation className="w-3.5 h-3.5" />
@@ -574,7 +574,7 @@ export const EcoMonitoringMap: React.FC<EcoMonitoringMapProps> = ({
           </button>
 
           {canRenderGoogleMap && (
-            <div className="inline-flex rounded-xl bg-[#2C2420] border border-[#8B5A3C]/40 p-0.5">
+            <div className="inline-flex rounded-xl bg-black/40 border border-white/15 p-0.5">
               {(
                 [
                   { id: 'hybrid', label: 'Gibrid' },
@@ -588,8 +588,8 @@ export const EcoMonitoringMap: React.FC<EcoMonitoringMapProps> = ({
                   onClick={() => setMapType(mode.id)}
                   className={`px-2.5 py-1 rounded-lg text-[11px] font-bold cursor-pointer transition-colors whitespace-nowrap ${
                     mapType === mode.id
-                      ? 'bg-[#6D442B] text-white'
-                      : 'text-[#D6CEC5] hover:text-white'
+                      ? 'bg-[#6D442B] text-[#F5D08A]'
+                      : 'text-[#CBD5CE] hover:text-white'
                   }`}
                 >
                   {mode.label}
@@ -633,16 +633,16 @@ export const EcoMonitoringMap: React.FC<EcoMonitoringMapProps> = ({
 
       {/* Selected station detail footer bar */}
       {selectedStation && (
-        <div className="rounded-xl bg-[#FAF5EE] border border-[#6D442B]/25 p-3.5 grid grid-cols-1 md:grid-cols-4 gap-3 items-center">
+        <div className="rounded-xl eco-well p-3.5 grid grid-cols-1 md:grid-cols-4 gap-3 items-center">
           <div className="md:col-span-2 space-y-1">
             <div className="flex flex-wrap items-center gap-2">
-              <MapPin className="w-4 h-4 text-[#B84233] shrink-0" />
-              <span className="text-sm font-extrabold text-[#1C1917]">{selectedStation.name}</span>
-              <span className="text-[11px] text-[#5C554E]">({selectedStation.region})</span>
+              <MapPin className="w-4 h-4 text-[#38BDF8] shrink-0" />
+              <span className="text-sm font-extrabold text-white">{selectedStation.name}</span>
+              <span className="text-[11px] text-[#CBD5CE]">({selectedStation.region})</span>
             </div>
-            <div className="flex flex-wrap items-center gap-3 text-[11px] text-[#5C554E]">
+            <div className="flex flex-wrap items-center gap-3 text-[11px] text-[#CBD5CE]">
               <span className="inline-flex items-center gap-1">
-                <Clock className="w-3.5 h-3.5 text-[#2D6A42]" />
+                <Clock className="w-3.5 h-3.5 text-[#6EE7B7]" />
                 Yangilangan: {formatTashkentTime(selectedStation.fetchedAt)}
               </span>
               <span>Manba: {selectedStation.sourceLabel}</span>
@@ -650,18 +650,18 @@ export const EcoMonitoringMap: React.FC<EcoMonitoringMapProps> = ({
           </div>
 
           <div className="flex items-center gap-2.5">
-            <div className="flex-1 rounded-xl bg-white border border-[#6D442B]/20 px-3 py-2">
-              <div className="text-[10px] text-[#5C554E]">European AQI</div>
-              <div className="font-mono text-sm font-black text-[#1C1917] tabular-nums">
+            <div className="flex-1 rounded-xl bg-white/8 border border-white/15 px-3 py-2">
+              <div className="text-[10px] text-[#CBD5CE]">European AQI</div>
+              <div className="font-mono text-sm font-black text-white tabular-nums">
                 {formatNullableMetric(selectedStation.europeanAqi, '', 0)}
               </div>
             </div>
-            <div className="flex-1 rounded-xl bg-white border border-[#6D442B]/20 px-3 py-2">
-              <div className="text-[10px] text-[#5C554E]">PM2.5 / Shamol</div>
-              <div className="font-mono text-xs font-bold text-[#1C1917] tabular-nums flex items-center gap-1">
+            <div className="flex-1 rounded-xl bg-white/8 border border-white/15 px-3 py-2">
+              <div className="text-[10px] text-[#CBD5CE]">PM2.5 / Shamol</div>
+              <div className="font-mono text-xs font-bold text-white tabular-nums flex items-center gap-1">
                 <span>{formatNullableMetric(selectedStation.pm25, 'µg')}</span>
                 <span className="opacity-45">·</span>
-                <Wind className="w-3 h-3 text-[#2D6A42]" />
+                <Wind className="w-3 h-3 text-[#38BDF8]" />
                 <span>{formatNullableMetric(selectedStation.windSpeed, 'km/s', 0)}</span>
               </div>
             </div>
@@ -677,7 +677,7 @@ export const EcoMonitoringMap: React.FC<EcoMonitoringMapProps> = ({
                 Hudud ma&apos;lumotini ochish
               </button>
             ) : (
-              <span className="px-3 py-1.5 rounded-xl bg-[#2D6A42] text-[11px] font-bold text-white shadow-xs">
+              <span className="px-3 py-1.5 rounded-xl bg-[#2D6A42]/60 border border-[#6EE7B7]/40 text-[11px] font-bold text-[#6EE7B7] shadow-xs">
                 Faol ko&apos;rilayotgan hudud
               </span>
             )}

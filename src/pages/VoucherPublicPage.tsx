@@ -60,24 +60,24 @@ export const VoucherPublicPage: React.FC<VoucherPublicPageProps> = ({ voucherCod
 
   if (loading) {
     return (
-      <div className="min-h-screen text-[#1C1917] flex flex-col items-center justify-center p-6 gap-4">
-        <Loader2 className="w-10 h-10 text-[#2D6A42] animate-spin" />
-        <p className="text-sm font-bold text-[#5C554E]">EcoHero vaucheri tekshirilmoqda...</p>
+      <div className="min-h-screen text-white flex flex-col items-center justify-center p-6 gap-4">
+        <Loader2 className="w-10 h-10 text-[#6EE7B7] animate-spin" />
+        <p className="text-sm font-bold text-[#CBD5CE]">EcoHero vaucheri tekshirilmoqda...</p>
       </div>
     );
   }
 
   if (error || !info) {
     return (
-      <div className="min-h-screen text-[#1C1917] flex items-center justify-center p-4">
+      <div className="min-h-screen text-white flex items-center justify-center p-4">
         <div className="max-w-md w-full rounded-3xl eco-glass-panel border-t-4 border-t-[#B84233] p-6 text-center space-y-4">
-          <div className="w-14 h-14 rounded-2xl bg-[#B84233] text-white mx-auto flex items-center justify-center shadow-md">
+          <div className="w-14 h-14 rounded-2xl bg-[#B84233]/85 border border-[#E06A59]/40 text-white mx-auto flex items-center justify-center shadow-md">
             <AlertTriangle className="w-7 h-7" />
           </div>
           <div className="space-y-1.5">
-            <h1 className="text-xl font-black uppercase text-[#1C1917]">Vaucher Topilmadi</h1>
-            <p className="text-xs sm:text-sm text-[#5C554E]">{error || "Bu QR kod haqiqiy emas yoki o'chirilgan."}</p>
-            <p className="text-xs font-mono text-[#6D442B] font-bold">{voucherCode}</p>
+            <h1 className="text-xl font-black uppercase text-white">Vaucher Topilmadi</h1>
+            <p className="text-xs sm:text-sm text-[#CBD5CE]">{error || "Bu QR kod haqiqiy emas yoki o'chirilgan."}</p>
+            <p className="text-xs font-mono text-[#FFD166] font-bold">{voucherCode}</p>
           </div>
           <button
             type="button"
@@ -92,7 +92,7 @@ export const VoucherPublicPage: React.FC<VoucherPublicPageProps> = ({ voucherCod
   }
 
   return (
-    <div className="min-h-screen text-[#1C1917] py-8 px-4 flex items-center justify-center">
+    <div className="min-h-screen text-white py-8 px-4 flex items-center justify-center">
       <motion.div
         initial={{ opacity: 0, y: 16, scale: 0.97 }}
         animate={{ opacity: 1, y: 0, scale: 1 }}
@@ -129,16 +129,16 @@ export const VoucherPublicPage: React.FC<VoucherPublicPageProps> = ({ voucherCod
 
           {/* Celebratory Team Greeting */}
           <div className="p-5 sm:p-6 space-y-4">
-            <div className="p-4 rounded-2xl bg-[#1E1916] border border-[#8B5A3C]/45 text-white space-y-2 shadow-sm">
-              <div className="flex items-center gap-1.5 text-[#FCD34D] text-[11px] font-black uppercase tracking-wider">
-                <Sparkles className="w-4 h-4 text-[#FCD34D]" />
+            <div className="p-4 rounded-2xl bg-black/45 backdrop-blur-md border border-white/15 text-white space-y-2 shadow-sm">
+              <div className="flex items-center gap-1.5 text-[#FFD166] text-[11px] font-black uppercase tracking-wider">
+                <Sparkles className="w-4 h-4 text-[#FFD166]" />
                 <span>ECO HERO Jamoasidan Tabriknoma</span>
               </div>
               <p className="text-sm font-bold text-white leading-relaxed">
                 Hurmatli <span className="text-[#6EE7B7]">{info.winnerName}</span>, tabiatni asrash yo&apos;lidagi
                 fidokorona harakatlaringiz uchun chin qalbdan tabriklaymiz!
               </p>
-              <p className="text-xs text-[#D6CEC5] leading-relaxed">
+              <p className="text-xs text-[#CBD5CE] leading-relaxed">
                 Siz yig&apos;gan EcoCoinlar va ekologik faolligingiz yurtimizni yanada yashil va toza qilishga xizmat
                 qilmoqda. Yanada ko&apos;proq daraxt eking, ekologik vazifalarni bajaring va yangi qimmatbaho
                 sovg&apos;alarni qo&apos;lga kiriting — siz haqiqiy <b className="text-[#6EE7B7]">EcoHero</b>siz!
@@ -147,15 +147,15 @@ export const VoucherPublicPage: React.FC<VoucherPublicPageProps> = ({ voucherCod
 
             {/* Winner & Verification Metadata */}
             <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 text-xs">
-              <div className="p-3.5 rounded-xl bg-[#6D442B] text-white space-y-1 shadow-sm">
-                <span className="text-[10px] font-black uppercase tracking-wider text-white/75">G&apos;olib O&apos;quvchi</span>
+              <div className="p-3.5 rounded-xl bg-[#6D442B]/80 backdrop-blur-md border border-[#FFD166]/30 text-white space-y-1 shadow-sm">
+                <span className="text-[10px] font-black uppercase tracking-wider text-white/80">G&apos;olib O&apos;quvchi</span>
                 <div className="font-bold text-white text-sm flex items-center gap-1.5">
-                  <Award className="w-4 h-4 text-[#FCD34D] shrink-0" />
+                  <Award className="w-4 h-4 text-[#FFD166] shrink-0" />
                   <span>{info.winnerName}</span>
                 </div>
               </div>
-              <div className="p-3.5 rounded-xl bg-[#2D6A42] text-white space-y-1 shadow-sm">
-                <span className="text-[10px] font-black uppercase tracking-wider text-white/75">Maktab</span>
+              <div className="p-3.5 rounded-xl bg-[#2D6A42]/80 backdrop-blur-md border border-[#6EE7B7]/30 text-white space-y-1 shadow-sm">
+                <span className="text-[10px] font-black uppercase tracking-wider text-white/80">Maktab</span>
                 <div className="font-bold text-white text-sm flex items-center gap-1.5">
                   <SchoolIcon className="w-4 h-4 text-[#6EE7B7] shrink-0" />
                   <span className="truncate">{info.schoolName}</span>
@@ -164,12 +164,12 @@ export const VoucherPublicPage: React.FC<VoucherPublicPageProps> = ({ voucherCod
             </div>
 
             {/* Authentic Promo Code & Status */}
-            <div className="p-4 rounded-2xl bg-[#FAF5EE] border border-dashed border-[#6D442B]/45 flex flex-col sm:flex-row items-center justify-between gap-3">
+            <div className="p-4 rounded-2xl bg-black/45 backdrop-blur-md border border-dashed border-[#FFD166]/45 flex flex-col sm:flex-row items-center justify-between gap-3">
               <div>
-                <span className="text-[10px] font-black uppercase tracking-wider text-[#5C554E] block">
+                <span className="text-[10px] font-black uppercase tracking-wider text-[#CBD5CE] block">
                   Tasdiqlangan Promokod
                 </span>
-                <span className="text-xl font-black font-mono text-[#1C1917] tracking-wider">
+                <span className="text-xl font-black font-mono text-[#FFD166] tracking-wider">
                   {info.voucherCode}
                 </span>
               </div>
@@ -177,8 +177,8 @@ export const VoucherPublicPage: React.FC<VoucherPublicPageProps> = ({ voucherCod
                 <span
                   className={`px-3 py-1 rounded-lg text-[10px] font-black uppercase tracking-wider flex items-center gap-1.5 text-white shadow-sm ${
                     info.status === 'delivered'
-                      ? 'bg-[#2D6A42]'
-                      : 'bg-[#B84233]'
+                      ? 'bg-[#2D6A42]/85 border border-[#6EE7B7]/35'
+                      : 'bg-[#B84233]/85 border border-[#E06A59]/35'
                   }`}
                 >
                   <CheckCircle2 className="w-3.5 h-3.5" />
@@ -188,7 +188,7 @@ export const VoucherPublicPage: React.FC<VoucherPublicPageProps> = ({ voucherCod
                     ? 'Maktab admini tasdiqlagan'
                     : 'Topshirish kutilmoqda'}
                 </span>
-                <span className="text-[10px] text-[#5C554E] font-semibold tabular-nums">
+                <span className="text-[10px] text-[#CBD5CE] font-semibold tabular-nums">
                   {new Date(info.createdAt).toLocaleDateString('uz-UZ')}
                 </span>
               </div>

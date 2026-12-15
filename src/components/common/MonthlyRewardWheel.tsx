@@ -139,33 +139,33 @@ export const MonthlyRewardWheel: React.FC<MonthlyRewardWheelProps> = ({
   return (
     <div className="space-y-4">
       {/* Locked 10,000 Super Jackpot Showcase Banner */}
-      <div className="relative overflow-hidden rounded-2xl p-3.5 eco-glass-vivid border border-[#D6A83E]/55 flex items-center justify-between gap-3">
+      <div className="relative overflow-hidden rounded-2xl p-3.5 eco-glass-vivid border border-[#FFD166]/45 flex items-center justify-between gap-3">
         <div className="flex items-center gap-3 min-w-0">
-          <div className="w-10 h-10 rounded-xl bg-[#FAF3E3] border border-[#D6A83E]/60 flex items-center justify-center shrink-0 relative">
-            <Crown className="w-5 h-5 text-[#D6A83E]" />
-            <span className="absolute -bottom-1 -right-1 w-4.5 h-4.5 rounded-full bg-[#F5F1E7] border border-[#D6A83E]/65 flex items-center justify-center">
-              <Lock className="w-2.5 h-2.5 text-[#8B6545]" />
+          <div className="w-10 h-10 rounded-xl bg-[#6D442B]/55 backdrop-blur-sm border border-[#FFD166]/55 flex items-center justify-center shrink-0 relative">
+            <Crown className="w-5 h-5 text-[#FFD166]" />
+            <span className="absolute -bottom-1 -right-1 w-4.5 h-4.5 rounded-full bg-[#141B17] border border-[#FFD166]/65 flex items-center justify-center">
+              <Lock className="w-2.5 h-2.5 text-[#F5D08A]" />
             </span>
           </div>
           <div className="min-w-0">
             <div className="flex items-center gap-1.5 flex-wrap">
-              <span className="text-xs font-black text-[#8B6545] uppercase tracking-wide">
+              <span className="text-xs font-black text-[#FFD166] uppercase tracking-wide">
                 Super Jackpot
               </span>
-              <span className="px-1.5 py-0.5 rounded-md bg-[#D6A83E]/18 border border-[#D6A83E]/40 text-[10px] font-bold text-[#8B6545]">
+              <span className="px-1.5 py-0.5 rounded-md bg-[#D6A83E]/22 border border-[#FFD166]/40 text-[10px] font-bold text-[#F5D08A]">
                 Qulflangan
               </span>
             </div>
-            <p className="text-[11px] text-[#73776C] truncate mt-0.5">
+            <p className="text-[11px] text-[#CBD5CE] truncate mt-0.5">
               Faol sektor emas · Maxsus mavsumiy hodisa uchun ajratilgan
             </p>
           </div>
         </div>
         <div className="text-right shrink-0">
-          <div className="font-mono tabular-nums text-base sm:text-lg font-black text-[#8B6545]">
+          <div className="font-mono tabular-nums text-base sm:text-lg font-black text-[#FFD166]">
             {MONTHLY_WHEEL_LOCKED_JACKPOT.toLocaleString()} EC
           </div>
-          <div className="text-[10px] font-semibold text-[#73776C]">0% faol sektor</div>
+          <div className="text-[10px] font-semibold text-[#CBD5CE]">0% faol sektor</div>
         </div>
       </div>
 
@@ -173,11 +173,11 @@ export const MonthlyRewardWheel: React.FC<MonthlyRewardWheelProps> = ({
       <div className="relative flex flex-col items-center justify-center py-2">
         {/* Top Pointer */}
         <div className="relative z-20 -mb-3 flex flex-col items-center">
-          <div className="w-0 h-0 border-l-[12px] border-r-[12px] border-t-[20px] border-l-transparent border-r-transparent border-t-[#D6A83E] drop-shadow-[0_4px_8px_rgba(139,101,69,0.45)]" />
+          <div className="w-0 h-0 border-l-[12px] border-r-[12px] border-t-[20px] border-l-transparent border-r-transparent border-t-[#FFD166] drop-shadow-[0_4px_10px_rgba(0,0,0,0.65)]" />
         </div>
 
         {/* Outer 3D Bezel */}
-        <div className="relative w-[248px] h-[248px] sm:w-[272px] sm:h-[272px] rounded-full p-2.5 bg-gradient-to-b from-[#E8DCC5] via-[#B58A60] to-[#8B6545] border-2 border-[#D6A83E] shadow-[0_14px_34px_rgba(38,53,42,0.22),inset_0_2px_10px_rgba(255,255,255,0.5)]">
+        <div className="relative w-[248px] h-[248px] sm:w-[272px] sm:h-[272px] rounded-full p-2.5 bg-gradient-to-b from-[#B58A60] via-[#8B6545] to-[#52311E] border-2 border-[#FFD166]/80 shadow-[0_14px_34px_rgba(0,0,0,0.55),inset_0_2px_10px_rgba(255,255,255,0.35)]">
           {/* Outer Rim Dots */}
           {Array.from({ length: 12 }).map((_, dotIdx) => {
             const angle = dotIdx * 30;
@@ -187,7 +187,7 @@ export const MonthlyRewardWheel: React.FC<MonthlyRewardWheelProps> = ({
                 key={dotIdx}
                 style={{ left: `${pos.x}%`, top: `${pos.y}%` }}
                 className={`pointer-events-none absolute -translate-x-1/2 -translate-y-1/2 w-1.5 h-1.5 rounded-full ${
-                  dotIdx % 2 === 0 ? 'bg-[#F5F1E7] shadow-xs' : 'bg-[#D6A83E]'
+                  dotIdx % 2 === 0 ? 'bg-white shadow-xs' : 'bg-[#FFD166]'
                 } ${isSpinning ? 'animate-pulse' : 'opacity-90'}`}
               />
             );
@@ -201,14 +201,14 @@ export const MonthlyRewardWheel: React.FC<MonthlyRewardWheelProps> = ({
                 ? 'transform 4.35s cubic-bezier(0.14, 0.85, 0.22, 1)'
                 : 'transform 0.5s ease-out',
             }}
-            className="w-full h-full rounded-full overflow-hidden shadow-[inset_0_0_20px_rgba(38,53,42,0.35)] will-change-transform"
+            className="w-full h-full rounded-full overflow-hidden shadow-[inset_0_0_20px_rgba(0,0,0,0.45)] will-change-transform"
           >
             <svg viewBox="0 0 240 240" className="w-full h-full">
               <defs>
                 <radialGradient id="wheelSheen" cx="50%" cy="35%" r="65%">
                   <stop offset="0%" stopColor="rgba(255,255,255,0.22)" />
                   <stop offset="60%" stopColor="rgba(255,255,255,0.03)" />
-                  <stop offset="100%" stopColor="rgba(38,53,42,0.16)" />
+                  <stop offset="100%" stopColor="rgba(0,0,0,0.22)" />
                 </radialGradient>
               </defs>
               {MONTHLY_WHEEL_SEGMENTS.map((seg, i) => {
@@ -226,7 +226,7 @@ export const MonthlyRewardWheel: React.FC<MonthlyRewardWheelProps> = ({
                     <path
                       d={describeSectorPath(120, 120, 118, startAngle, endAngle)}
                       fill={seg.bgHex}
-                      stroke={isWinner ? '#D6A83E' : '#F5F1E7'}
+                      stroke={isWinner ? '#FFD166' : 'rgba(255,255,255,0.45)'}
                       strokeWidth={isWinner ? '2.8' : '1.4'}
                     />
                     <g transform={`translate(${textPos.x}, ${textPos.y}) rotate(${midAngle})`}>
@@ -264,12 +264,12 @@ export const MonthlyRewardWheel: React.FC<MonthlyRewardWheelProps> = ({
 
           {/* Center 3D Hub */}
           <div className="pointer-events-none absolute inset-0 flex items-center justify-center">
-            <div className="w-14 h-14 rounded-full bg-gradient-to-b from-[#FAF7F0] to-[#E8DCC5] border-2 border-[#D6A83E] shadow-[0_6px_18px_rgba(38,53,42,0.28)] flex flex-col items-center justify-center">
+            <div className="w-14 h-14 rounded-full bg-gradient-to-b from-[#2A332D] to-[#141B17] border-2 border-[#FFD166] shadow-[0_6px_18px_rgba(0,0,0,0.5)] flex flex-col items-center justify-center">
               <img
                 src={ecoCoinBadgeImg}
                 alt=""
                 aria-hidden="true"
-                className="w-7 h-7 rounded-full object-cover border border-[#D6A83E]"
+                className="w-7 h-7 rounded-full object-cover border border-[#FFD166]"
               />
             </div>
           </div>
@@ -281,40 +281,40 @@ export const MonthlyRewardWheel: React.FC<MonthlyRewardWheelProps> = ({
         <motion.div
           initial={{ opacity: 0, scale: 0.96 }}
           animate={{ opacity: 1, scale: 1 }}
-          className="rounded-2xl p-3.5 bg-gradient-to-r from-[#3F7950]/12 via-[#FAF3E3] to-[#D6A83E]/18 border border-[#3F7950]/35 space-y-1.5"
+          className="rounded-2xl p-3.5 bg-gradient-to-r from-[#2D6A42]/45 via-[#18261E]/75 to-[#D6A83E]/30 backdrop-blur-md border border-[#6EE7B7]/40 space-y-1.5"
         >
           <div className="flex items-center justify-between gap-2">
-            <div className="flex items-center gap-2 text-xs font-extrabold text-[#3F7950]">
-              <Trophy className="w-4 h-4 text-[#D6A83E] shrink-0" />
+            <div className="flex items-center gap-2 text-xs font-extrabold text-[#6EE7B7]">
+              <Trophy className="w-4 h-4 text-[#FFD166] shrink-0" />
               <span>{wheelStatus.monthKey} Oylik Baraban Yutug&apos;i</span>
             </div>
-            <span className="font-mono tabular-nums text-base font-black text-[#8B6545]">
+            <span className="font-mono tabular-nums text-base font-black text-[#FFD166]">
               +{wonResult.rewardCoins.toLocaleString()} EC
             </span>
           </div>
           {wonResult.transactionId && (
-            <div className="flex items-center justify-between text-[10px] text-[#73776C] font-mono">
+            <div className="flex items-center justify-between text-[10px] text-[#CBD5CE] font-mono">
               <span>Tranzaksiya ID:</span>
-              <span className="truncate max-w-[200px] text-[#3F7950]">{wonResult.transactionId}</span>
+              <span className="truncate max-w-[200px] text-[#6EE7B7]">{wonResult.transactionId}</span>
             </div>
           )}
         </motion.div>
       ) : (
         <div className="rounded-2xl p-3.5 eco-well space-y-2.5">
           <div className="flex items-center justify-between text-xs">
-            <span className="font-bold text-[#26352A] flex items-center gap-1.5">
-              <CalendarClock className="w-4 h-4 text-[#3F7950]" />
+            <span className="font-bold text-white flex items-center gap-1.5">
+              <CalendarClock className="w-4 h-4 text-[#6EE7B7]" />
               Oylik baraban shartlari
             </span>
-            <span className="font-mono tabular-nums text-[11px] font-bold text-[#3F7950]">
+            <span className="font-mono tabular-nums text-[11px] font-bold text-[#6EE7B7]">
               {wheelStatus.monthlyActiveDays}/{wheelStatus.requiredDays} kun
             </span>
           </div>
 
-          <div className="w-full h-2 rounded-full bg-[#E8DCC5] overflow-hidden">
+          <div className="w-full h-2 rounded-full bg-white/15 overflow-hidden">
             <div
               style={{ width: `${progressRatio}%` }}
-              className="h-full rounded-full bg-gradient-to-r from-[#3F7950] to-[#69A96B] transition-all duration-500"
+              className="h-full rounded-full bg-gradient-to-r from-[#529963] to-[#6EE7B7] transition-all duration-500"
             />
           </div>
 
@@ -322,14 +322,14 @@ export const MonthlyRewardWheel: React.FC<MonthlyRewardWheelProps> = ({
             <div
               className={`rounded-xl px-2.5 py-2 border flex items-center gap-1.5 ${
                 wheelStatus.meetsActivityRequirement
-                  ? 'bg-[#3F7950]/12 border-[#3F7950]/35 text-[#26352A]'
-                  : 'eco-glass-subtle text-[#73776C]'
+                  ? 'bg-[#2D6A42]/35 border-[#6EE7B7]/40 text-white'
+                  : 'eco-glass-subtle text-[#CBD5CE]'
               }`}
             >
               {wheelStatus.meetsActivityRequirement ? (
-                <CheckCircle2 className="w-3.5 h-3.5 text-[#3F7950] shrink-0" />
+                <CheckCircle2 className="w-3.5 h-3.5 text-[#6EE7B7] shrink-0" />
               ) : (
-                <Lock className="w-3.5 h-3.5 text-[#8B6545]/70 shrink-0" />
+                <Lock className="w-3.5 h-3.5 text-[#F5D08A]/75 shrink-0" />
               )}
               <span className="truncate">{wheelStatus.requiredDays}+ kun kirish</span>
             </div>
@@ -337,14 +337,14 @@ export const MonthlyRewardWheel: React.FC<MonthlyRewardWheelProps> = ({
             <div
               className={`rounded-xl px-2.5 py-2 border flex items-center gap-1.5 ${
                 wheelStatus.isLastDayOfMonth
-                  ? 'bg-[#D6A83E]/18 border-[#D6A83E]/45 text-[#26352A]'
-                  : 'eco-glass-subtle text-[#73776C]'
+                  ? 'bg-[#D6A83E]/25 border-[#FFD166]/45 text-white'
+                  : 'eco-glass-subtle text-[#CBD5CE]'
               }`}
             >
               {wheelStatus.isLastDayOfMonth ? (
-                <Sparkles className="w-3.5 h-3.5 text-[#D6A83E] shrink-0" />
+                <Sparkles className="w-3.5 h-3.5 text-[#FFD166] shrink-0" />
               ) : (
-                <CalendarClock className="w-3.5 h-3.5 text-[#8B6545]/70 shrink-0" />
+                <CalendarClock className="w-3.5 h-3.5 text-[#F5D08A]/75 shrink-0" />
               )}
               <span className="truncate">
                 {wheelStatus.isLastDayOfMonth
@@ -355,7 +355,7 @@ export const MonthlyRewardWheel: React.FC<MonthlyRewardWheelProps> = ({
           </div>
 
           {wheelStatus.lockReason && (
-            <p className="text-[11px] text-[#73776C] leading-relaxed">
+            <p className="text-[11px] text-[#CBD5CE] leading-relaxed">
               {wheelStatus.lockReason}
             </p>
           )}
@@ -363,7 +363,7 @@ export const MonthlyRewardWheel: React.FC<MonthlyRewardWheelProps> = ({
       )}
 
       {spinError && (
-        <div className="rounded-xl px-3 py-2 bg-rose-500/10 border border-rose-500/30 text-xs text-rose-800 font-semibold">
+        <div className="rounded-xl px-3 py-2 bg-[#B84233]/25 backdrop-blur-md border border-[#E06A59]/45 text-xs text-[#FCA5A5] font-semibold">
           {spinError}
         </div>
       )}
@@ -376,7 +376,7 @@ export const MonthlyRewardWheel: React.FC<MonthlyRewardWheelProps> = ({
         className={`w-full min-h-[48px] px-5 py-3 rounded-2xl font-black text-sm flex items-center justify-center gap-2 transition-all ${
           wheelStatus.canSpinNow && !isSpinning
             ? 'eco-btn-neon cursor-pointer'
-            : 'eco-glass-subtle text-[#73776C] cursor-not-allowed'
+            : 'eco-glass-subtle text-[#CBD5CE] cursor-not-allowed'
         }`}
       >
         {isSpinning ? (
@@ -386,7 +386,7 @@ export const MonthlyRewardWheel: React.FC<MonthlyRewardWheelProps> = ({
           </>
         ) : wheelStatus.alreadySpunThisMonth ? (
           <>
-            <CheckCircle2 className="w-4 h-4 text-[#3F7950]" />
+            <CheckCircle2 className="w-4 h-4 text-[#6EE7B7]" />
             <span>Ushbu oyda aylantirildi</span>
           </>
         ) : wheelStatus.canSpinNow ? (
@@ -408,9 +408,9 @@ export const MonthlyRewardWheel: React.FC<MonthlyRewardWheelProps> = ({
 
       {/* Transparent Server Odds Breakdown */}
       <div className="rounded-xl px-3 py-2.5 eco-well space-y-1.5">
-        <div className="flex items-center justify-between text-[10px] font-bold text-[#73776C] uppercase tracking-wider">
+        <div className="flex items-center justify-between text-[10px] font-bold text-[#CBD5CE] uppercase tracking-wider">
           <span className="flex items-center gap-1">
-            <ShieldCheck className="w-3.5 h-3.5 text-[#3F7950]" />
+            <ShieldCheck className="w-3.5 h-3.5 text-[#6EE7B7]" />
             Server ehtimollik jadvali
           </span>
           <span>1 oy / 1 imkoniyat</span>
@@ -419,10 +419,10 @@ export const MonthlyRewardWheel: React.FC<MonthlyRewardWheelProps> = ({
           {MONTHLY_WHEEL_SEGMENTS.map((seg) => (
             <div
               key={seg.id}
-              className="flex items-center justify-between px-2 py-1 rounded-lg eco-glass-subtle text-[#26352A]"
+              className="flex items-center justify-between px-2 py-1 rounded-lg eco-glass-subtle text-white"
             >
-              <span className="font-bold text-[#3F7950]">{seg.label}</span>
-              <span className="text-[#73776C]">{seg.probabilityPercent}%</span>
+              <span className="font-bold text-[#6EE7B7]">{seg.label}</span>
+              <span className="text-[#CBD5CE]">{seg.probabilityPercent}%</span>
             </div>
           ))}
         </div>

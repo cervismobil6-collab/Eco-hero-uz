@@ -60,25 +60,25 @@ export class GlobalErrorBoundary extends Component<Props, State> {
       }
 
       return (
-        <div className="min-h-screen bg-[#F5F1E7] text-[#26352A] flex items-center justify-center p-4">
+        <div className="min-h-screen bg-[#0D1310] text-white flex items-center justify-center p-4">
           <Eco3DSurface
             variant="panel"
-            className="w-full max-w-lg rounded-3xl border-[#3F7950]/28 p-6 sm:p-8 space-y-6 shadow-[0_24px_60px_rgba(38,53,42,0.16)] text-center relative overflow-hidden"
+            className="w-full max-w-lg rounded-3xl border-white/18 p-6 sm:p-8 space-y-6 shadow-[0_24px_60px_rgba(0,0,0,0.55)] text-center relative overflow-hidden"
           >
-            <div className="absolute -top-24 -right-24 w-60 h-60 bg-[#69A96B]/14 rounded-full blur-3xl pointer-events-none" />
+            <div className="absolute -top-24 -right-24 w-60 h-60 bg-[#529963]/18 rounded-full blur-3xl pointer-events-none" />
 
-            <div className="w-16 h-16 rounded-2xl eco-well border-[#3F7950]/30 text-[#3F7950] flex items-center justify-center mx-auto shadow-sm">
-              <ShieldAlert className="w-8 h-8 text-[#3F7950]" />
+            <div className="w-16 h-16 rounded-2xl eco-well border-[#FCA5A5]/35 text-[#FCA5A5] flex items-center justify-center mx-auto shadow-sm">
+              <ShieldAlert className="w-8 h-8 text-[#FCA5A5]" />
             </div>
 
             <div className="space-y-2">
-              <div className="text-[10.5px] font-black uppercase tracking-[0.2em] text-[#3F7950]">
+              <div className="text-[10.5px] font-black uppercase tracking-[0.2em] text-[#6EE7B7]">
                 Avtomatik Tiklash Tizimi
               </div>
-              <h2 className="font-display text-xl sm:text-2xl font-black text-[#26352A] tracking-tight">
+              <h2 className="font-display text-xl sm:text-2xl font-black text-white tracking-tight">
                 Kutilmagan xatolik yuz berdi
               </h2>
-              <p className="text-xs text-[#73776C] leading-relaxed max-w-md mx-auto">
+              <p className="text-xs text-[#CBD5CE] leading-relaxed max-w-md mx-auto">
                 EcoHero xavfsizlik tizimi xatolikni ushlab qoldi. Ma'lumotlaringiz va balansingiz xavfsiz saqlangan. Ilovani qayta yuklab davom etishingiz mumkin.
               </p>
             </div>
@@ -94,35 +94,35 @@ export class GlobalErrorBoundary extends Component<Props, State> {
 
               <button
                 onClick={this.handleGoHome}
-                className="py-3 px-4 min-h-[44px] rounded-xl eco-well hover:border-[#3F7950]/40 active:scale-95 text-[#26352A] text-xs font-bold transition-all flex items-center justify-center gap-1.5 cursor-pointer"
+                className="py-3 px-4 min-h-[44px] rounded-xl eco-well hover:border-[#6EE7B7]/40 active:scale-95 text-white text-xs font-bold transition-all flex items-center justify-center gap-1.5 cursor-pointer"
               >
-                <Home className="w-3.5 h-3.5 text-[#3F7950]" />
+                <Home className="w-3.5 h-3.5 text-[#6EE7B7]" />
                 <span>Bosh sahifa</span>
               </button>
 
               <button
                 onClick={this.handleClearCache}
-                className="py-3 px-4 min-h-[44px] rounded-xl eco-well hover:border-rose-400/50 text-[#73776C] hover:text-[#26352A] text-xs font-semibold transition-all flex items-center justify-center gap-1.5 cursor-pointer"
+                className="py-3 px-4 min-h-[44px] rounded-xl eco-well hover:border-[#FCA5A5]/50 text-[#CBD5CE] hover:text-white text-xs font-semibold transition-all flex items-center justify-center gap-1.5 cursor-pointer"
               >
-                <Trash2 className="w-3.5 h-3.5 text-rose-500" />
+                <Trash2 className="w-3.5 h-3.5 text-[#FCA5A5]" />
                 <span>Keshni tozalash</span>
               </button>
             </div>
 
-            <div className="pt-2 border-t border-[#8B6545]/18 text-left">
+            <div className="pt-2 border-t border-white/12 text-left">
               <button
                 onClick={() => this.setState({ showDetails: !this.state.showDetails })}
-                className="text-[11px] text-[#73776C] hover:text-[#26352A] flex items-center gap-1 cursor-pointer mx-auto"
+                className="text-[11px] text-[#CBD5CE] hover:text-white flex items-center gap-1 cursor-pointer mx-auto"
               >
                 <span>Texnik ma'lumotlar</span>
                 {this.state.showDetails ? <ChevronUp className="w-3.5 h-3.5" /> : <ChevronDown className="w-3.5 h-3.5" />}
               </button>
 
               {this.state.showDetails && (
-                <div className="mt-3 p-3 rounded-xl eco-well text-[10px] font-mono text-rose-600 max-h-36 overflow-y-auto break-all">
+                <div className="mt-3 p-3 rounded-xl eco-well text-[10px] font-mono text-[#FCA5A5] max-h-36 overflow-y-auto break-all">
                   <div><b>Xato:</b> {this.state.error?.toString()}</div>
                   {this.state.errorInfo?.componentStack && (
-                    <div className="text-[#73776C] mt-1 whitespace-pre-wrap">
+                    <div className="text-[#CBD5CE] mt-1 whitespace-pre-wrap">
                       {this.state.errorInfo.componentStack}
                     </div>
                   )}
@@ -130,7 +130,7 @@ export class GlobalErrorBoundary extends Component<Props, State> {
               )}
             </div>
 
-            <div className="text-[10px] text-[#8B6545]/75 font-mono">
+            <div className="text-[10px] text-[#F5D08A]/75 font-mono">
               EcoHero 2.0 Ultra-Stable Architecture
             </div>
           </Eco3DSurface>

@@ -310,8 +310,8 @@ export const RegionalCoordinatorDashboardView: React.FC<RegionalCoordinatorDashb
       {!onNavigateSection && (
         <div className="p-3 rounded-2xl eco-glass-card space-y-2.5">
           {isSuperAdminViewer && (
-            <div className="flex flex-wrap items-center justify-between gap-2 pb-2 border-b border-[#8B6545]/15">
-              <span className="text-xs font-black text-[#3F7950] uppercase tracking-wider">
+            <div className="flex flex-wrap items-center justify-between gap-2 pb-2 border-b border-white/15">
+              <span className="text-xs font-black text-[#6EE7B7] uppercase tracking-wider">
                 Regional Command Center (Super Admin Ko‘rinishi)
               </span>
               <select
@@ -320,7 +320,7 @@ export const RegionalCoordinatorDashboardView: React.FC<RegionalCoordinatorDashb
                 className="px-3 py-2 min-h-[44px] rounded-xl eco-glass-input text-xs font-bold outline-none"
               >
                 {UZBEKISTAN_REGIONS.map(reg => (
-                  <option key={reg} value={reg} className="bg-[#F5F1E7] text-[#26352A]">
+                  <option key={reg} value={reg} className="bg-[#141B17] text-white">
                     {reg}
                   </option>
                 ))}
@@ -338,7 +338,7 @@ export const RegionalCoordinatorDashboardView: React.FC<RegionalCoordinatorDashb
                   className={`px-3 py-2 min-h-[44px] rounded-xl text-[11px] font-extrabold inline-flex items-center gap-1.5 transition-all cursor-pointer ${
                     active
                       ? 'eco-btn-neon'
-                      : 'eco-glass-subtle text-[#73776C] hover:text-[#26352A]'
+                      : 'eco-glass-subtle text-[#CBD5CE] hover:text-white'
                   }`}
                 >
                   <item.icon className="w-3.5 h-3.5 shrink-0" />

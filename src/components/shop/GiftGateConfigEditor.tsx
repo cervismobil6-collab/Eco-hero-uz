@@ -83,20 +83,20 @@ export const GiftGateConfigEditor: React.FC<GiftGateConfigEditorProps> = ({
   };
 
   const renderPlatformIcon = (platform: ShopSubscriptionPlatform) => {
-    if (platform === 'telegram_channel') return <Send className="w-3.5 h-3.5 text-sky-500 shrink-0" />;
-    if (platform === 'telegram_bot') return <Bot className="w-3.5 h-3.5 text-emerald-500 shrink-0" />;
-    if (platform === 'instagram') return <Instagram className="w-3.5 h-3.5 text-pink-500 shrink-0" />;
-    return <Globe className="w-3.5 h-3.5 text-amber-500 shrink-0" />;
+    if (platform === 'telegram_channel') return <Send className="w-3.5 h-3.5 text-[#7DD3FC] shrink-0" />;
+    if (platform === 'telegram_bot') return <Bot className="w-3.5 h-3.5 text-[#6EE7B7] shrink-0" />;
+    if (platform === 'instagram') return <Instagram className="w-3.5 h-3.5 text-pink-300 shrink-0" />;
+    return <Globe className="w-3.5 h-3.5 text-[#FFD166] shrink-0" />;
   };
 
   return (
-    <div className="p-3.5 rounded-2xl eco-well space-y-3 text-[#26352A]">
+    <div className="p-3.5 rounded-2xl eco-well space-y-3 text-white">
       <div className="flex items-center justify-between gap-2">
-        <span className="text-[11px] font-bold text-[#26352A] flex items-center gap-1.5">
-          <ShieldCheck className="w-3.5 h-3.5 text-[#3F7950]" />
+        <span className="text-[11px] font-bold text-white flex items-center gap-1.5">
+          <ShieldCheck className="w-3.5 h-3.5 text-[#6EE7B7]" />
           Sovg&apos;ani olish sharti
         </span>
-        <span className="text-[10px] text-[#73776C]">Admin tanlovi</span>
+        <span className="text-[10px] text-[#CBD5CE]">Admin tanlovi</span>
       </div>
 
       <div className="grid grid-cols-2 gap-1.5">
@@ -120,7 +120,7 @@ export const GiftGateConfigEditor: React.FC<GiftGateConfigEditorProps> = ({
             className={`min-h-[38px] px-2.5 py-2 rounded-xl text-[10px] font-bold text-left transition-colors cursor-pointer border ${
               mode === opt.id
                 ? 'eco-btn-neon border-transparent'
-                : 'eco-glass-input text-[#73776C] hover:border-[#3F7950]/45 hover:text-[#26352A]'
+                : 'eco-glass-input text-[#CBD5CE] hover:border-[#6EE7B7]/45 hover:text-white'
             }`}
           >
             {opt.label}
@@ -129,15 +129,15 @@ export const GiftGateConfigEditor: React.FC<GiftGateConfigEditorProps> = ({
       </div>
 
       {mode === 'none' && (
-        <p className="text-[11px] text-[#73776C]">
+        <p className="text-[11px] text-[#CBD5CE]">
           Foydalanuvchi sovg&apos;ani bosishi bilan reklamasiz va obunasiz to&apos;g&apos;ridan-to&apos;g&apos;ri promokodni oladi.
         </p>
       )}
 
       {showAdSelect && (
-        <div className="space-y-1.5 pt-1 border-t border-[#8B6545]/20">
-          <label className="text-[10px] font-bold text-[#73776C] flex items-center gap-1.5">
-            <Tv className="w-3.5 h-3.5 text-[#D6A83E]" />
+        <div className="space-y-1.5 pt-1 border-t border-white/15">
+          <label className="text-[10px] font-bold text-[#CBD5CE] flex items-center gap-1.5">
+            <Tv className="w-3.5 h-3.5 text-[#FFD166]" />
             Qaysi reklama ko&apos;rsatilsin?
           </label>
           <select
@@ -145,9 +145,9 @@ export const GiftGateConfigEditor: React.FC<GiftGateConfigEditorProps> = ({
             onChange={e => onChange({ ...gate, adId: e.target.value })}
             className="w-full px-3 py-2 rounded-xl eco-glass-input text-xs font-semibold outline-none"
           >
-            <option className="bg-[#F5F1E7] text-[#26352A]" value="auto">Istalgan faol homiy reklamasi</option>
+            <option className="bg-[#141B17] text-white" value="auto">Istalgan faol homiy reklamasi</option>
             {ecoAds.map(ad => (
-              <option className="bg-[#F5F1E7] text-[#26352A]" key={ad.id} value={ad.id}>
+              <option className="bg-[#141B17] text-white" key={ad.id} value={ad.id}>
                 {ad.title} ({ad.skipAfterSeconds || 15}s · {ad.status === 'active' ? 'Faol' : 'Nofaol'})
               </option>
             ))}
@@ -156,9 +156,9 @@ export const GiftGateConfigEditor: React.FC<GiftGateConfigEditorProps> = ({
       )}
 
       {showSubBuilder && (
-        <div className="space-y-2.5 pt-2 border-t border-[#8B6545]/20">
+        <div className="space-y-2.5 pt-2 border-t border-white/15">
           <div className="flex items-center justify-between">
-            <span className="text-[10px] font-bold text-[#73776C]">
+            <span className="text-[10px] font-bold text-[#CBD5CE]">
               Majburiy obuna manzillari ({subs.length} ta)
             </span>
           </div>
@@ -173,10 +173,10 @@ export const GiftGateConfigEditor: React.FC<GiftGateConfigEditorProps> = ({
                   <div className="flex items-center gap-2 min-w-0">
                     {renderPlatformIcon(sub.platform)}
                     <div className="min-w-0">
-                      <div className="text-[11px] font-bold truncate text-[#26352A]">
+                      <div className="text-[11px] font-bold truncate text-white">
                         {sub.title}
                       </div>
-                      <div className="text-[10px] text-[#73776C] truncate">
+                      <div className="text-[10px] text-[#CBD5CE] truncate">
                         {PLATFORM_LABELS[sub.platform]} · {sub.url}
                       </div>
                     </div>
@@ -184,7 +184,7 @@ export const GiftGateConfigEditor: React.FC<GiftGateConfigEditorProps> = ({
                   <button
                     type="button"
                     onClick={() => handleRemoveTarget(sub.id)}
-                    className="p-1.5 text-rose-600 hover:bg-rose-500/15 rounded-lg cursor-pointer shrink-0"
+                    className="p-1.5 text-[#FCA5A5] hover:bg-[#B84233]/25 rounded-lg cursor-pointer shrink-0"
                     title="O'chirish"
                   >
                     <Trash2 className="w-3.5 h-3.5" />
@@ -200,10 +200,10 @@ export const GiftGateConfigEditor: React.FC<GiftGateConfigEditorProps> = ({
               onChange={e => setSubPlatform(e.target.value as ShopSubscriptionPlatform)}
               className="px-3 py-2 rounded-xl eco-glass-input text-xs font-semibold outline-none"
             >
-              <option className="bg-[#F5F1E7] text-[#26352A]" value="telegram_channel">Telegram kanal</option>
-              <option className="bg-[#F5F1E7] text-[#26352A]" value="telegram_bot">Telegram bot</option>
-              <option className="bg-[#F5F1E7] text-[#26352A]" value="instagram">Instagram sahifa</option>
-              <option className="bg-[#F5F1E7] text-[#26352A]" value="website">Veb-sayt</option>
+              <option className="bg-[#141B17] text-white" value="telegram_channel">Telegram kanal</option>
+              <option className="bg-[#141B17] text-white" value="telegram_bot">Telegram bot</option>
+              <option className="bg-[#141B17] text-white" value="instagram">Instagram sahifa</option>
+              <option className="bg-[#141B17] text-white" value="website">Veb-sayt</option>
             </select>
             <input
               type="text"

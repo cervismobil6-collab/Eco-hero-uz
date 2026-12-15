@@ -90,8 +90,8 @@ export const EcoMonitoringHourlyChart: React.FC<HourlyChartsProps> = ({
   }, [tempPathD, weatherPoints.length, plotW, plotH]);
 
   return (
-    <Eco3DSurface variant="card" className="rounded-2xl p-3 sm:p-4 space-y-3 border-t-4 border-t-[#2D6A42]">
-      <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2 bg-[#1E1916] text-white rounded-xl p-3 border border-[#8B5A3C]/40">
+    <Eco3DSurface variant="card" className="rounded-2xl p-3 sm:p-4 space-y-3 border-t-4 border-t-[#529963]">
+      <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2 bg-black/35 backdrop-blur-md text-white rounded-xl p-3 border border-white/15">
         <div>
           <div className="inline-flex items-center gap-1 text-[10.5px] font-extrabold uppercase tracking-wider text-[#6EE7B7]">
             <BarChart3 className="w-3.5 h-3.5" />
@@ -104,14 +104,14 @@ export const EcoMonitoringHourlyChart: React.FC<HourlyChartsProps> = ({
           </h3>
         </div>
 
-        <div className="inline-flex rounded-xl bg-[#2C2420] border border-[#8B5A3C]/40 p-1 self-start">
+        <div className="inline-flex rounded-xl bg-black/40 border border-white/15 p-1 self-start">
           <button
             type="button"
             onClick={() => setChartMode('weather')}
             className={`px-2.5 py-1 rounded-lg text-[11px] font-bold cursor-pointer transition-colors whitespace-nowrap ${
               chartMode === 'weather'
                 ? 'bg-[#2D6A42] text-white shadow-xs'
-                : 'text-[#D6CEC5] hover:text-white'
+                : 'text-[#CBD5CE] hover:text-white'
             }`}
           >
             Ob-havo (24s)
@@ -122,7 +122,7 @@ export const EcoMonitoringHourlyChart: React.FC<HourlyChartsProps> = ({
             className={`px-2.5 py-1 rounded-lg text-[11px] font-bold cursor-pointer transition-colors whitespace-nowrap ${
               chartMode === 'air'
                 ? 'bg-[#B84233] text-white shadow-xs'
-                : 'text-[#D6CEC5] hover:text-white'
+                : 'text-[#CBD5CE] hover:text-white'
             }`}
           >
             Havo sifati (24s)
@@ -142,8 +142,8 @@ export const EcoMonitoringHourlyChart: React.FC<HourlyChartsProps> = ({
               >
                 <defs>
                   <linearGradient id="ecoTempArea" x1="0" y1="0" x2="0" y2="1">
-                    <stop offset="0%" stopColor="#3F7950" stopOpacity="0.28" />
-                    <stop offset="100%" stopColor="#69A96B" stopOpacity="0.02" />
+                    <stop offset="0%" stopColor="#6EE7B7" stopOpacity="0.32" />
+                    <stop offset="100%" stopColor="#529963" stopOpacity="0.02" />
                   </linearGradient>
                 </defs>
 
@@ -158,13 +158,13 @@ export const EcoMonitoringHourlyChart: React.FC<HourlyChartsProps> = ({
                         y1={y}
                         x2={svgWidth - padX}
                         y2={y}
-                        stroke="rgba(139, 101, 69, 0.22)"
+                        stroke="rgba(255, 255, 255, 0.14)"
                         strokeDasharray="4 4"
                       />
                       <text
                         x={4}
                         y={y + 4}
-                        fill="#73776C"
+                        fill="#CBD5CE"
                         fontSize="10"
                         fontFamily="monospace"
                       >
@@ -191,7 +191,7 @@ export const EcoMonitoringHourlyChart: React.FC<HourlyChartsProps> = ({
                       width={12}
                       height={barH}
                       rx={3}
-                      fill="rgba(84, 175, 160, 0.42)"
+                      fill="rgba(56, 189, 248, 0.50)"
                     />
                   );
                 })}
@@ -201,7 +201,7 @@ export const EcoMonitoringHourlyChart: React.FC<HourlyChartsProps> = ({
                   <path
                     d={tempPathD}
                     fill="none"
-                    stroke="#3F7950"
+                    stroke="#6EE7B7"
                     strokeWidth="2.6"
                     strokeLinecap="round"
                     strokeLinejoin="round"
@@ -223,12 +223,12 @@ export const EcoMonitoringHourlyChart: React.FC<HourlyChartsProps> = ({
                     <g key={pt.time}>
                       {hasTemp && showTick && (
                         <>
-                          <circle cx={x} cy={y} r={3.6} fill="#3F7950" stroke="#F5F1E7" strokeWidth={1.5} />
+                          <circle cx={x} cy={y} r={3.6} fill="#6EE7B7" stroke="#0D1310" strokeWidth={1.5} />
                           <text
                             x={x}
                             y={y - 9}
                             textAnchor="middle"
-                            fill="#26352A"
+                            fill="#FFFFFF"
                             fontSize="10.5"
                             fontWeight="700"
                             fontFamily="monospace"
@@ -242,7 +242,7 @@ export const EcoMonitoringHourlyChart: React.FC<HourlyChartsProps> = ({
                           x={x}
                           y={svgHeight - 8}
                           textAnchor="middle"
-                          fill="#73776C"
+                          fill="#CBD5CE"
                           fontSize="10"
                           fontFamily="monospace"
                         >
@@ -255,19 +255,19 @@ export const EcoMonitoringHourlyChart: React.FC<HourlyChartsProps> = ({
               </svg>
             </div>
 
-            <div className="flex flex-wrap items-center gap-4 text-[11px] text-[#73776C]">
+            <div className="flex flex-wrap items-center gap-4 text-[11px] text-[#CBD5CE]">
               <span className="inline-flex items-center gap-1.5">
-                <span className="w-3 h-1 rounded-full bg-[#3F7950]" />
+                <span className="w-3 h-1 rounded-full bg-[#6EE7B7]" />
                 Harorat (°C)
               </span>
               <span className="inline-flex items-center gap-1.5">
-                <span className="w-3 h-2.5 rounded-sm bg-[#54AFA0]/60" />
+                <span className="w-3 h-2.5 rounded-sm bg-[#38BDF8]/70" />
                 Yog&apos;ingarchilik ehtimoli (%)
               </span>
             </div>
           </div>
         ) : (
-          <div className="rounded-xl eco-well p-6 text-center text-xs text-[#73776C]">
+          <div className="rounded-xl eco-well p-6 text-center text-xs text-[#CBD5CE]">
             24 soatlik ob-havo prognozi uchun ma&apos;lumot mavjud emas.
           </div>
         )
@@ -290,13 +290,13 @@ export const EcoMonitoringHourlyChart: React.FC<HourlyChartsProps> = ({
                       y1={y}
                       x2={svgWidth - padX}
                       y2={y}
-                      stroke="rgba(139, 101, 69, 0.22)"
+                      stroke="rgba(255, 255, 255, 0.14)"
                       strokeDasharray="4 4"
                     />
                     <text
                       x={4}
                       y={y + 4}
-                      fill="#73776C"
+                      fill="#CBD5CE"
                       fontSize="10"
                       fontFamily="monospace"
                     >
@@ -328,7 +328,7 @@ export const EcoMonitoringHourlyChart: React.FC<HourlyChartsProps> = ({
                         height={barH}
                         rx={3.5}
                         fill={aqiColor}
-                        fillOpacity={0.85}
+                        fillOpacity={0.9}
                       />
                     )}
                     {typeof val === 'number' && showTick && (
@@ -336,7 +336,7 @@ export const EcoMonitoringHourlyChart: React.FC<HourlyChartsProps> = ({
                         x={x}
                         y={padTop + plotH - barH - 6}
                         textAnchor="middle"
-                        fill="#26352A"
+                        fill="#FFFFFF"
                         fontSize="10"
                         fontWeight="700"
                         fontFamily="monospace"
@@ -349,7 +349,7 @@ export const EcoMonitoringHourlyChart: React.FC<HourlyChartsProps> = ({
                         x={x}
                         y={svgHeight - 8}
                         textAnchor="middle"
-                        fill="#73776C"
+                        fill="#CBD5CE"
                         fontSize="10"
                         fontFamily="monospace"
                       >
@@ -362,13 +362,13 @@ export const EcoMonitoringHourlyChart: React.FC<HourlyChartsProps> = ({
             </svg>
           </div>
 
-          <div className="flex flex-wrap items-center gap-4 text-[11px] text-[#73776C]">
+          <div className="flex flex-wrap items-center gap-4 text-[11px] text-[#CBD5CE]">
             <span>Ustunlar: European AQI (yashil→qizil shkala)</span>
             <span>PM2.5 oxirgi qiymat: {formatNullableMetric(airPoints[0]?.pm25, 'µg/m³')}</span>
           </div>
         </div>
       ) : (
-        <div className="rounded-xl eco-well p-6 text-center text-xs text-[#73776C]">
+        <div className="rounded-xl eco-well p-6 text-center text-xs text-[#CBD5CE]">
           24 soatlik havo sifati prognozi uchun ma&apos;lumot mavjud emas.
         </div>
       )}
@@ -396,9 +396,9 @@ export const EcoMonitoringDailyChart: React.FC<{ daily7d: MonitoringWeatherDaily
   const span = Math.max(1, globalMax - globalMin);
 
   return (
-    <Eco3DSurface variant="card" className="rounded-2xl p-3 sm:p-4 space-y-3 border-t-4 border-t-[#6D442B]">
-      <div className="bg-[#1E1916] text-white rounded-xl p-3 border border-[#8B5A3C]/40">
-        <div className="inline-flex items-center gap-1 text-[10.5px] font-extrabold uppercase tracking-wider text-[#FCD34D]">
+    <Eco3DSurface variant="card" className="rounded-2xl p-3 sm:p-4 space-y-3 border-t-4 border-t-[#8B5A3C]">
+      <div className="bg-black/35 backdrop-blur-md text-white rounded-xl p-3 border border-white/15">
+        <div className="inline-flex items-center gap-1 text-[10.5px] font-extrabold uppercase tracking-wider text-[#FFD166]">
           <Calendar className="w-3.5 h-3.5" />
           <span>7 kunlik ob-havo prognozi</span>
         </div>
@@ -408,7 +408,7 @@ export const EcoMonitoringDailyChart: React.FC<{ daily7d: MonitoringWeatherDaily
       </div>
 
       {daily7d.length === 0 ? (
-        <div className="rounded-xl eco-well p-4 text-center text-xs text-[#5C554E]">
+        <div className="rounded-xl eco-well p-4 text-center text-xs text-[#CBD5CE]">
           7 kunlik prognoz ma&apos;lumotlari mavjud emas.
         </div>
       ) : (
@@ -430,43 +430,43 @@ export const EcoMonitoringDailyChart: React.FC<{ daily7d: MonitoringWeatherDaily
             return (
               <div
                 key={day.date}
-                className="rounded-xl bg-[#FAF5EE] border border-[#6D442B]/20 px-2.5 py-2 grid grid-cols-12 items-center gap-2 text-xs"
+                className="rounded-xl bg-white/8 hover:bg-white/12 border border-white/12 px-2.5 py-2 grid grid-cols-12 items-center gap-2 text-xs transition-colors"
               >
                 <div className="col-span-4 sm:col-span-3 min-w-0">
-                  <div className="font-bold text-[#1C1917] truncate">
+                  <div className="font-bold text-white truncate">
                     {idx === 0 ? 'Bugun' : formatDayShortUz(day.date)}
                   </div>
-                  <div className="text-[10.5px] text-[#5C554E] truncate">{wmo.labelUz}</div>
+                  <div className="text-[10.5px] text-[#CBD5CE] truncate">{wmo.labelUz}</div>
                 </div>
 
-                <div className="col-span-3 sm:col-span-2 flex items-center gap-2 text-[11px] text-[#2D6A42] font-mono tabular-nums font-bold">
-                  <CloudRain className="w-3.5 h-3.5 text-[#2D6A42] shrink-0" />
+                <div className="col-span-3 sm:col-span-2 flex items-center gap-2 text-[11px] text-[#7DD3FC] font-mono tabular-nums font-bold">
+                  <CloudRain className="w-3.5 h-3.5 text-[#38BDF8] shrink-0" />
                   <span>{formatNullableMetric(day.precipitationProbabilityMax, '%', 0)}</span>
                 </div>
 
                 <div className="col-span-5 sm:col-span-5 flex items-center gap-2">
-                  <span className="font-mono text-[11px] text-[#2D6A42] w-9 text-right tabular-nums shrink-0 font-bold">
+                  <span className="font-mono text-[11px] text-[#6EE7B7] w-9 text-right tabular-nums shrink-0 font-bold">
                     {typeof day.temperatureMin === 'number'
                       ? `${Math.round(day.temperatureMin)}°`
                       : '—'}
                   </span>
-                  <div className="relative flex-1 h-2 rounded-full bg-[#E8DCC5] border border-[#6D442B]/25 overflow-hidden">
+                  <div className="relative flex-1 h-2 rounded-full bg-white/15 border border-white/15 overflow-hidden">
                     {hasMinMax && (
                       <div
                         style={{ left: `${leftPct}%`, width: `${widthPct}%` }}
-                        className="absolute top-0 bottom-0 rounded-full bg-gradient-to-r from-[#2D6A42] via-[#6D442B] to-[#B84233]"
+                        className="absolute top-0 bottom-0 rounded-full bg-gradient-to-r from-[#529963] via-[#FFD166] to-[#E06A59]"
                       />
                     )}
                   </div>
-                  <span className="font-mono text-[11px] font-bold text-[#B84233] w-9 tabular-nums shrink-0">
+                  <span className="font-mono text-[11px] font-bold text-[#FCA5A5] w-9 tabular-nums shrink-0">
                     {typeof day.temperatureMax === 'number'
                       ? `${Math.round(day.temperatureMax)}°`
                       : '—'}
                   </span>
                 </div>
 
-                <div className="hidden sm:flex sm:col-span-2 items-center justify-end gap-2 text-[10.5px] text-[#5C554E] font-mono tabular-nums">
-                  <Wind className="w-3.5 h-3.5 text-[#6D442B] shrink-0" />
+                <div className="hidden sm:flex sm:col-span-2 items-center justify-end gap-2 text-[10.5px] text-[#CBD5CE] font-mono tabular-nums">
+                  <Wind className="w-3.5 h-3.5 text-[#F5D08A] shrink-0" />
                   <span>{formatNullableMetric(day.windSpeedMax, 'km/s', 0)}</span>
                 </div>
               </div>
@@ -510,11 +510,11 @@ export const EcoMonitoringComparisonVisual: React.FC<{
       {/* EU AQI bars */}
       <div className="eco-well p-4 space-y-3">
         <div className="flex items-center justify-between">
-          <span className="text-xs font-extrabold text-[#26352A] flex items-center gap-1.5">
-            <Sun className="w-4 h-4 text-[#3F7950]" />
+          <span className="text-xs font-extrabold text-white flex items-center gap-1.5">
+            <Sun className="w-4 h-4 text-[#FFD166]" />
             European AQI solishtirmasi
           </span>
-          <span className="text-[10.5px] text-[#73776C]">Past = toza havo</span>
+          <span className="text-[10.5px] text-[#CBD5CE]">Past = toza havo</span>
         </div>
         <div className="space-y-2.5">
           {items.map(item => {
@@ -526,12 +526,12 @@ export const EcoMonitoringComparisonVisual: React.FC<{
             return (
               <div key={`eu_${item.id}`} className="space-y-1">
                 <div className="flex items-center justify-between text-xs">
-                  <span className="font-bold text-[#26352A] truncate">{item.name}</span>
-                  <span className="font-mono font-bold text-[#26352A] tabular-nums">
+                  <span className="font-bold text-white truncate">{item.name}</span>
+                  <span className="font-mono font-bold text-[#6EE7B7] tabular-nums">
                     {formatNullableMetric(item.europeanAqi, '', 0)} · {meta.shortLabelUz}
                   </span>
                 </div>
-                <div className="h-2.5 rounded-full bg-[#E8DCC5] border border-[#8B6545]/20 overflow-hidden">
+                <div className="h-2.5 rounded-full bg-white/15 border border-white/15 overflow-hidden">
                   {typeof item.europeanAqi === 'number' && (
                     <div
                       style={{ width: `${pct}%`, backgroundColor: meta.hexColor }}
@@ -548,11 +548,11 @@ export const EcoMonitoringComparisonVisual: React.FC<{
       {/* PM2.5 + Weather bars */}
       <div className="eco-well p-4 space-y-3">
         <div className="flex items-center justify-between">
-          <span className="text-xs font-extrabold text-[#26352A] flex items-center gap-1.5">
-            <Thermometer className="w-4 h-4 text-[#8B6545]" />
+          <span className="text-xs font-extrabold text-white flex items-center gap-1.5">
+            <Thermometer className="w-4 h-4 text-[#F5D08A]" />
             PM2.5 (µg/m³) va Harorat / Namlik
           </span>
-          <span className="text-[10.5px] text-[#73776C]">JSST me&apos;yori: ≤ 15 µg/m³</span>
+          <span className="text-[10.5px] text-[#CBD5CE]">JSST me&apos;yori: ≤ 15 µg/m³</span>
         </div>
         <div className="space-y-2.5">
           {items.map(item => {
@@ -563,28 +563,28 @@ export const EcoMonitoringComparisonVisual: React.FC<{
             return (
               <div key={`pm_${item.id}`} className="space-y-1">
                 <div className="flex items-center justify-between text-xs gap-2">
-                  <span className="font-bold text-[#26352A] truncate">{item.name}</span>
-                  <span className="font-mono text-[11px] text-[#26352A] tabular-nums shrink-0 flex items-center gap-2">
+                  <span className="font-bold text-white truncate">{item.name}</span>
+                  <span className="font-mono text-[11px] text-white tabular-nums shrink-0 flex items-center gap-2">
                     <span>{formatNullableMetric(item.pm25, 'µg/m³')}</span>
-                    <span className="text-[#8B6545] font-bold">
+                    <span className="text-[#FFD166] font-bold">
                       {formatNullableMetric(item.temperature, '°C', 0)}
                     </span>
-                    <span className="text-[#54AFA0] font-bold inline-flex items-center gap-0.5">
+                    <span className="text-[#38BDF8] font-bold inline-flex items-center gap-0.5">
                       <Droplets className="w-3 h-3" />
                       {formatNullableMetric(item.humidity, '%', 0)}
                     </span>
                   </span>
                 </div>
-                <div className="h-2.5 rounded-full bg-[#E8DCC5] border border-[#8B6545]/20 overflow-hidden">
+                <div className="h-2.5 rounded-full bg-white/15 border border-white/15 overflow-hidden">
                   {typeof item.pm25 === 'number' && (
                     <div
                       style={{ width: `${pct}%` }}
                       className={`h-full rounded-full transition-all duration-500 ${
                         item.pm25 <= 15
-                          ? 'bg-[#3F7950]'
+                          ? 'bg-[#529963]'
                           : item.pm25 <= 35
-                          ? 'bg-[#D6A83E]'
-                          : 'bg-orange-500'
+                          ? 'bg-[#FFD166]'
+                          : 'bg-[#E06A59]'
                       }`}
                     />
                   )}

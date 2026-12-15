@@ -435,7 +435,7 @@ export const AdPlayerModal: React.FC<AdPlayerModalProps> = ({ ad, mode, onComple
           <div className="px-3.5 sm:px-5 pt-3.5 pb-2 flex items-center justify-between gap-2">
             {/* Left format controls */}
             <div className="flex items-center gap-2 min-w-0">
-              <span className="px-2.5 py-1 rounded-full bg-[#F5F1E7]/90 border border-[#D6A83E]/55 text-[10px] font-black uppercase tracking-wider text-[#8B6545] shrink-0">
+              <span className="px-2.5 py-1 rounded-full bg-black/55 backdrop-blur-md border border-[#FFD166]/45 text-[10px] font-black uppercase tracking-wider text-[#FFD166] shrink-0">
                 Reklama
               </span>
               {videoUrl && !videoFailed && (
@@ -450,20 +450,20 @@ export const AdPlayerModal: React.FC<AdPlayerModalProps> = ({ ad, mode, onComple
                         return next;
                       });
                     }}
-                    className="min-h-[36px] px-2.5 py-1 rounded-full bg-[#F5F1E7]/90 border border-[#8B6545]/25 text-[#26352A] hover:bg-[#F5F1E7] cursor-pointer flex items-center gap-1 text-[11px] font-bold"
+                    className="min-h-[36px] px-2.5 py-1 rounded-full bg-black/55 backdrop-blur-md border border-white/22 text-white hover:bg-black/75 cursor-pointer flex items-center gap-1 text-[11px] font-bold"
                     aria-label={muted ? 'Ovozni yoqish' : "Ovozni o'chirish"}
                   >
                     {muted ? (
-                      <VolumeX className="w-3.5 h-3.5 text-[#D6A83E]" />
+                      <VolumeX className="w-3.5 h-3.5 text-[#FFD166]" />
                     ) : (
-                      <Volume2 className="w-3.5 h-3.5 text-[#3F7950]" />
+                      <Volume2 className="w-3.5 h-3.5 text-[#6EE7B7]" />
                     )}
                     <span className="hidden xs:inline">{muted ? 'Ovoz' : 'Yoniq'}</span>
                   </button>
                   <button
                     type="button"
                     onClick={toggleVideoPlayPause}
-                    className="w-9 h-9 rounded-full bg-[#F5F1E7]/90 border border-[#8B6545]/25 text-[#26352A] hover:bg-[#F5F1E7] cursor-pointer flex items-center justify-center"
+                    className="w-9 h-9 rounded-full bg-black/55 backdrop-blur-md border border-white/22 text-white hover:bg-black/75 cursor-pointer flex items-center justify-center"
                     aria-label={videoPaused ? 'Davom ettirish' : "To'xtatish"}
                   >
                     {videoPaused ? <Play className="w-3.5 h-3.5" /> : <Pause className="w-3.5 h-3.5" />}
@@ -471,7 +471,7 @@ export const AdPlayerModal: React.FC<AdPlayerModalProps> = ({ ad, mode, onComple
                 </div>
               )}
               {isInteractiveAd && (
-                <span className="px-2.5 py-1 rounded-full bg-[#F5F1E7]/90 border border-[#3F7950]/45 text-[10px] font-bold text-[#3F7950] inline-flex items-center gap-1">
+                <span className="px-2.5 py-1 rounded-full bg-black/55 backdrop-blur-md border border-[#6EE7B7]/45 text-[10px] font-bold text-[#6EE7B7] inline-flex items-center gap-1">
                   <Layers className="w-3 h-3" /> Interaktiv
                 </span>
               )}
@@ -479,7 +479,7 @@ export const AdPlayerModal: React.FC<AdPlayerModalProps> = ({ ad, mode, onComple
                 <button
                   type="button"
                   onClick={handleRequestExplicitFullscreen}
-                  className="w-9 h-9 rounded-full bg-[#F5F1E7]/90 border border-[#8B6545]/25 text-[#26352A] hover:bg-[#F5F1E7] flex items-center justify-center cursor-pointer"
+                  className="w-9 h-9 rounded-full bg-black/55 backdrop-blur-md border border-white/22 text-white hover:bg-black/75 flex items-center justify-center cursor-pointer"
                   aria-label="To'liq ekran"
                   title="To'liq ekran"
                 >
@@ -494,7 +494,7 @@ export const AdPlayerModal: React.FC<AdPlayerModalProps> = ({ ad, mode, onComple
                 type="button"
                 onClick={mode === 'post_purchase' ? () => onComplete() : handleCloseInterstitial}
                 aria-label="Reklamani yopish"
-                className="w-11 h-11 rounded-full bg-[#F5F1E7]/92 border border-[#8B6545]/30 hover:border-[#3F7950] text-[#26352A] flex items-center justify-center shadow-lg cursor-pointer transition-colors"
+                className="w-11 h-11 rounded-full bg-black/60 backdrop-blur-md border border-white/25 hover:border-[#6EE7B7] text-white flex items-center justify-center shadow-lg cursor-pointer transition-colors"
               >
                 <X className="w-5 h-5" />
               </button>
@@ -508,9 +508,9 @@ export const AdPlayerModal: React.FC<AdPlayerModalProps> = ({ ad, mode, onComple
             onClick={e => e.stopPropagation()}
             className="relative z-10 flex-1 flex items-center justify-center px-4 sm:px-8 py-4 overflow-y-auto"
           >
-            <div className="w-full max-w-md rounded-3xl eco-glass-panel p-4 sm:p-5 space-y-3.5 text-[#26352A]">
+            <div className="w-full max-w-md rounded-3xl eco-glass-panel p-4 sm:p-5 space-y-3.5 text-white">
               <div className="flex items-center justify-between gap-2">
-                <span className="px-2.5 py-1 rounded-lg bg-[#3F7950]/12 text-[#3F7950] text-[10px] font-black uppercase tracking-wider">
+                <span className="px-2.5 py-1 rounded-lg bg-[#6EE7B7]/16 border border-[#6EE7B7]/30 text-[#6EE7B7] text-[10px] font-black uppercase tracking-wider">
                   {interactiveSlides[interactiveStep].badge}
                 </span>
                 <div className="flex items-center gap-1">
@@ -522,7 +522,7 @@ export const AdPlayerModal: React.FC<AdPlayerModalProps> = ({ ad, mode, onComple
                       className={`px-2.5 py-1 rounded-lg text-[10px] font-bold transition-colors cursor-pointer ${
                         interactiveStep === idx
                           ? 'eco-btn-neon'
-                          : 'eco-glass-subtle text-[#73776C] hover:text-[#26352A]'
+                          : 'eco-glass-subtle text-[#CBD5CE] hover:text-white'
                       }`}
                     >
                       {idx + 1}
@@ -532,10 +532,10 @@ export const AdPlayerModal: React.FC<AdPlayerModalProps> = ({ ad, mode, onComple
               </div>
 
               <div className="space-y-1.5">
-                <h4 className="text-base sm:text-lg font-black text-[#26352A] leading-snug">
+                <h4 className="text-base sm:text-lg font-black text-white leading-snug">
                   {interactiveSlides[interactiveStep].title}
                 </h4>
-                <p className="text-xs sm:text-sm text-[#73776C] leading-relaxed">
+                <p className="text-xs sm:text-sm text-[#D1DDD5] leading-relaxed">
                   {interactiveSlides[interactiveStep].detail}
                 </p>
               </div>
@@ -544,7 +544,7 @@ export const AdPlayerModal: React.FC<AdPlayerModalProps> = ({ ad, mode, onComple
                 <button
                   type="button"
                   onClick={() => setInteractiveStep(prev => ((prev + 1) % 3) as 0 | 1 | 2)}
-                  className="px-3 py-2 rounded-xl eco-glass-subtle hover:border-[#3F7950]/45 text-xs font-bold text-[#26352A] cursor-pointer"
+                  className="px-3 py-2 rounded-xl eco-glass-subtle hover:border-[#6EE7B7]/45 text-xs font-bold text-white cursor-pointer"
                 >
                   Keyingi ma&apos;lumot →
                 </button>
@@ -566,7 +566,7 @@ export const AdPlayerModal: React.FC<AdPlayerModalProps> = ({ ad, mode, onComple
         {/* BOTTOM ADVERTISER IDENTITY, DESCRIPTION & CTA HUD */}
         <div
           onClick={e => e.stopPropagation()}
-          className="relative z-20 shrink-0 px-4 sm:px-6 pt-6 space-y-3.5 bg-gradient-to-t from-[#1C241E] via-[#1C241E]/92 to-transparent"
+          className="relative z-20 shrink-0 px-4 sm:px-6 pt-6 space-y-3.5 bg-gradient-to-t from-[#101613] via-[#101613]/92 to-transparent"
           style={{ paddingBottom: 'max(18px, env(safe-area-inset-bottom))' }}
         >
           {/* Advertiser Logo + Name + Mode tag */}
@@ -578,10 +578,10 @@ export const AdPlayerModal: React.FC<AdPlayerModalProps> = ({ ad, mode, onComple
                   alt={ad.sponsorName}
                   referrerPolicy="no-referrer"
                   onError={() => setLogoFailed(true)}
-                  className="w-12 h-12 rounded-2xl object-cover border-2 border-[#D6A83E]/70 bg-[#F5F1E7] shadow-lg shrink-0"
+                  className="w-12 h-12 rounded-2xl object-cover border-2 border-[#FFD166]/70 bg-black/50 shadow-lg shrink-0"
                 />
               ) : (
-                <div className="w-12 h-12 rounded-2xl bg-gradient-to-br from-[#3F7950] to-[#69A96B] text-[#F5F1E7] font-black text-base flex items-center justify-center shadow-lg shrink-0">
+                <div className="w-12 h-12 rounded-2xl bg-gradient-to-br from-[#2D6A42] to-[#529963] text-white font-black text-base flex items-center justify-center shadow-lg shrink-0">
                   {ad.sponsorLogo && ad.sponsorLogo.trim().length <= 3
                     ? ad.sponsorLogo
                     : (ad.sponsorName || 'E').trim().charAt(0).toUpperCase()}
@@ -590,20 +590,20 @@ export const AdPlayerModal: React.FC<AdPlayerModalProps> = ({ ad, mode, onComple
 
               <div className="min-w-0">
                 <div className="flex items-center gap-1.5">
-                  <span className="text-sm sm:text-base font-black text-[#F5F1E7] truncate">
+                  <span className="text-sm sm:text-base font-black text-white truncate">
                     {ad.sponsorName || 'ECO HERO Hamkori'}
                   </span>
-                  <ShieldCheck className="w-4 h-4 text-[#69A96B] shrink-0" />
+                  <ShieldCheck className="w-4 h-4 text-[#6EE7B7] shrink-0" />
                 </div>
-                <div className="flex items-center gap-1.5 text-[11px] font-semibold text-[#E8DCC5] truncate">
+                <div className="flex items-center gap-1.5 text-[11px] font-semibold text-[#D1DDD5] truncate">
                   {mode === 'post_purchase' ? (
                     <>
-                      <Gift className="w-3.5 h-3.5 text-[#D6A83E] shrink-0" />
+                      <Gift className="w-3.5 h-3.5 text-[#FFD166] shrink-0" />
                       <span>Sovg&apos;a vaucheringiz tayyorlanmoqda</span>
                     </>
                   ) : mode === 'earn_coins' ? (
                     <>
-                      <Coins className="w-3.5 h-3.5 text-[#D6A83E] shrink-0" />
+                      <Coins className="w-3.5 h-3.5 text-[#FFD166] shrink-0" />
                       <span>+{rewardAmount} EcoCoin</span>
                     </>
                   ) : (
@@ -623,38 +623,38 @@ export const AdPlayerModal: React.FC<AdPlayerModalProps> = ({ ad, mode, onComple
               {ad.headline}
             </h3>
             {ad.subheadline && (
-              <p className="text-xs sm:text-sm text-[#E8DCC5] leading-relaxed line-clamp-3">
+              <p className="text-xs sm:text-sm text-[#D1DDD5] leading-relaxed line-clamp-3">
                 {ad.subheadline}
               </p>
             )}
           </div>
 
           {mode === 'earn_coins' && claimError && (
-            <div className="p-3 rounded-2xl bg-[#FAF3E3] border border-[#D6A83E] text-xs font-semibold text-[#8B6545] flex items-center gap-2">
-              <Lock className="w-4 h-4 text-[#D6A83E] shrink-0" />
+            <div className="p-3 rounded-2xl bg-[#6D442B]/55 backdrop-blur-md border border-[#FFD166]/45 text-xs font-semibold text-[#FFD166] flex items-center gap-2">
+              <Lock className="w-4 h-4 text-[#FFD166] shrink-0" />
               <span>{claimError}</span>
             </div>
           )}
 
           {mode === 'earn_coins' && claimedCoins !== null && (
-            <div className="p-3 rounded-2xl bg-[#F5F1E7] border border-[#3F7950] flex items-center gap-2 text-[#26352A] font-bold text-xs sm:text-sm">
-              <Sparkles className="w-5 h-5 text-[#D6A83E] shrink-0" />
+            <div className="p-3 rounded-2xl bg-[#2D6A42]/55 backdrop-blur-md border border-[#6EE7B7]/45 flex items-center gap-2 text-white font-bold text-xs sm:text-sm">
+              <Sparkles className="w-5 h-5 text-[#FFD166] shrink-0" />
               <span>Tabriklaymiz! +{claimedCoins} EcoCoin qo&apos;shildi!</span>
             </div>
           )}
 
           {subFeedback && (
             <div
-              className={`p-3 rounded-2xl border text-xs font-semibold flex items-center gap-2 ${
+              className={`p-3 rounded-2xl border backdrop-blur-md text-xs font-semibold flex items-center gap-2 ${
                 subVerified
-                  ? 'bg-[#F5F1E7] border-[#3F7950] text-[#26352A]'
-                  : 'bg-[#FAF3E3] border-[#D6A83E] text-[#8B6545]'
+                  ? 'bg-[#2D6A42]/55 border-[#6EE7B7]/45 text-white'
+                  : 'bg-[#6D442B]/55 border-[#FFD166]/45 text-[#FFD166]'
               }`}
             >
               {subVerified ? (
-                <CheckCircle2 className="w-4 h-4 text-[#3F7950] shrink-0" />
+                <CheckCircle2 className="w-4 h-4 text-[#6EE7B7] shrink-0" />
               ) : (
-                <Send className="w-4 h-4 text-[#D6A83E] shrink-0" />
+                <Send className="w-4 h-4 text-[#FFD166] shrink-0" />
               )}
               <span>{subFeedback}</span>
             </div>
@@ -696,7 +696,7 @@ export const AdPlayerModal: React.FC<AdPlayerModalProps> = ({ ad, mode, onComple
                 onClick={() => onComplete()}
                 className="sm:w-auto min-h-[48px] px-5 py-3 rounded-2xl eco-btn-cream font-black text-xs uppercase tracking-wider flex items-center justify-center gap-2 cursor-pointer transition-all"
               >
-                <SkipForward className="w-4 h-4 text-[#3F7950]" />
+                <SkipForward className="w-4 h-4 text-[#6EE7B7]" />
                 <span>Vaucherni ko&apos;rish</span>
               </button>
             )}
@@ -723,7 +723,7 @@ export const AdPlayerModal: React.FC<AdPlayerModalProps> = ({ ad, mode, onComple
                 }}
                 className={`sm:w-auto min-h-[48px] px-5 py-3 rounded-2xl font-black text-xs uppercase tracking-wider flex items-center justify-center gap-2 transition-all ${
                   !earnReady || claiming || cooldownBlocked
-                    ? 'bg-[#E8DCC5]/90 text-[#73776C] cursor-not-allowed'
+                    ? 'bg-white/12 text-white/55 border border-white/15 cursor-not-allowed'
                     : 'eco-btn-gold shadow-lg cursor-pointer'
                 }`}
               >

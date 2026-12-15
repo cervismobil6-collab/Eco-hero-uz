@@ -555,7 +555,7 @@ export const EcoMapLibre2D: React.FC<EcoMapLibre2DProps> = ({
           const btn = document.createElement('button');
           btn.type = 'button';
           btn.className =
-            'group flex items-center gap-1.5 pl-1 pr-2 py-0.5 rounded-full bg-[#F5F1E7]/95 backdrop-blur-md border border-[#3F7950]/55 shadow-lg hover:scale-105 transition-transform cursor-pointer';
+            'group flex items-center gap-1.5 pl-1 pr-2 py-0.5 rounded-full bg-[#101914]/88 backdrop-blur-md border border-[#6EE7B7]/45 shadow-lg hover:scale-105 transition-transform cursor-pointer';
           btn.title = schoolObj.name;
           btn.onclick = (ev) => {
             ev.stopPropagation();
@@ -573,14 +573,14 @@ export const EcoMapLibre2D: React.FC<EcoMapLibre2DProps> = ({
           img.src = thumb;
           img.alt = shortTitle;
           img.referrerPolicy = 'no-referrer';
-          img.className = 'w-5 h-5 rounded-full object-cover shrink-0 bg-[#E8DCC5]';
+          img.className = 'w-5 h-5 rounded-full object-cover shrink-0 bg-[#141B17]';
           img.onerror = () => {
             img.src = '/assets/schools/tashkent_campus.jpg';
           };
 
           const span = document.createElement('span');
           span.className =
-            'text-[11px] font-bold text-[#26352A] whitespace-nowrap max-w-[110px] truncate';
+            'text-[11px] font-bold text-white whitespace-nowrap max-w-[110px] truncate';
           span.textContent = shortTitle;
 
           btn.appendChild(img);
@@ -849,12 +849,12 @@ export const EcoMapLibre2D: React.FC<EcoMapLibre2DProps> = ({
 
   if (webglError) {
     return (
-      <div className="w-full h-full flex items-center justify-center p-6 bg-[#E8DCC5] text-center">
+      <div className="w-full h-full flex items-center justify-center p-6 bg-[#0B120F] text-center">
         <div className="max-w-md space-y-2 eco-glass-card p-6 rounded-2xl">
-          <p className="text-sm font-bold text-[#26352A]">
+          <p className="text-sm font-bold text-white">
             2D Vektor Xarita yuklanmadi
           </p>
-          <p className="text-xs text-[#73776C]">{webglError}</p>
+          <p className="text-xs text-[#CBD5CE]">{webglError}</p>
         </div>
       </div>
     );
@@ -863,7 +863,7 @@ export const EcoMapLibre2D: React.FC<EcoMapLibre2DProps> = ({
   return (
     <div
       ref={containerRef}
-      className={`w-full h-full bg-[#E8DCC5] relative select-none ${
+      className={`w-full h-full bg-[#0B120F] relative select-none ${
         baseStyle === 'dark'
           ? '[&_.maplibregl-canvas]:[filter:invert(1)_hue-rotate(180deg)_brightness(0.9)_contrast(0.9)]'
           : ''

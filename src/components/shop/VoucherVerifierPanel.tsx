@@ -88,7 +88,7 @@ export const VoucherVerifierPanel: React.FC = () => {
     .slice(0, 6);
 
   return (
-    <div className="space-y-4 text-[#26352A]">
+    <div className="space-y-4 text-white">
       <Eco3DSurface variant="card" className="p-4 sm:p-5 rounded-3xl space-y-4">
         <EcoSectionHeader
           eyebrow={isSuperOrMod ? 'Super Admin / HQ' : 'Maktab Admin Tekshiruvi'}
@@ -99,7 +99,7 @@ export const VoucherVerifierPanel: React.FC = () => {
 
         <form onSubmit={e => handleCheck(e)} className="flex flex-col sm:flex-row gap-2.5">
           <div className="flex-1 relative">
-            <Search className="w-4 h-4 text-[#73776C] absolute left-3.5 top-1/2 -translate-y-1/2" />
+            <Search className="w-4 h-4 text-[#CBD5CE] absolute left-3.5 top-1/2 -translate-y-1/2" />
             <input
               type="text"
               value={codeInput}
@@ -121,18 +121,18 @@ export const VoucherVerifierPanel: React.FC = () => {
         {/* Verification Result */}
         {result && (
           <div
-            className={`p-4 sm:p-5 rounded-2xl border ${
+            className={`p-4 sm:p-5 rounded-2xl border backdrop-blur-md ${
               result.valid && result.order
-                ? 'bg-[#EAF3EC] border-[#3F7950]/35'
-                : 'bg-rose-50 border-rose-400/45'
+                ? 'bg-[#2D6A42]/25 border-[#6EE7B7]/35'
+                : 'bg-[#B84233]/25 border-[#E06A59]/45'
             }`}
           >
             {!result.valid || !result.order ? (
-              <div className="flex items-center gap-3 text-rose-700">
+              <div className="flex items-center gap-3 text-[#FCA5A5]">
                 <AlertTriangle className="w-6 h-6 shrink-0" />
                 <div>
-                  <h4 className="font-black text-sm uppercase">Haqiqiy Yutuq Topilmadi</h4>
-                  <p className="text-xs text-rose-600 font-semibold mt-0.5">{result.error}</p>
+                  <h4 className="font-black text-sm uppercase text-white">Haqiqiy Yutuq Topilmadi</h4>
+                  <p className="text-xs text-[#FCA5A5] font-semibold mt-0.5">{result.error}</p>
                 </div>
               </div>
             ) : (
@@ -151,16 +151,16 @@ export const VoucherVerifierPanel: React.FC = () => {
                   </div>
                   <div className="flex-1 space-y-2">
                     <div className="flex flex-wrap items-center gap-2">
-                      <span className="px-2.5 py-1 rounded-lg bg-[#3F7950] text-[#F5F1E7] text-[10px] font-black uppercase flex items-center gap-1">
-                        <CheckCircle2 className="w-3.5 h-3.5" /> Baza Tasdiqladi: Haqiqiy Yutuq
+                      <span className="px-2.5 py-1 rounded-lg bg-[#2D6A42]/90 border border-[#6EE7B7]/40 text-white text-[10px] font-black uppercase flex items-center gap-1">
+                        <CheckCircle2 className="w-3.5 h-3.5 text-[#6EE7B7]" /> Baza Tasdiqladi: Haqiqiy Yutuq
                       </span>
                       <span
                         className={`px-2.5 py-1 rounded-lg text-[10px] font-black uppercase border ${
                           result.order.status === 'delivered'
-                            ? 'bg-[#EAF3EC] text-[#3F7950] border-[#3F7950]/30'
+                            ? 'bg-[#2D6A42]/35 text-[#6EE7B7] border-[#6EE7B7]/40'
                             : result.order.verifiedBySchoolAdmin
-                            ? 'bg-[#E6F4F1] text-[#3F7950] border-[#54AFA0]/40'
-                            : 'bg-[#FAF3E3] text-[#8B6545] border-[#D6A83E]/40'
+                            ? 'bg-[#1D6FA5]/35 text-[#7DD3FC] border-[#38BDF8]/40'
+                            : 'bg-[#6D442B]/45 text-[#FFD166] border-[#FFD166]/40'
                         }`}
                       >
                         {result.order.status === 'delivered'
@@ -170,32 +170,32 @@ export const VoucherVerifierPanel: React.FC = () => {
                           : 'Kutilmoqda'}
                       </span>
                     </div>
-                    <h4 className="text-base font-black uppercase tracking-tight flex items-center gap-2 text-[#26352A]">
-                      <Gift className="w-4 h-4 text-[#D6A83E]" />
+                    <h4 className="text-base font-black uppercase tracking-tight flex items-center gap-2 text-white">
+                      <Gift className="w-4 h-4 text-[#FFD166]" />
                       {result.order.itemTitle}
                     </h4>
-                    <div className="grid grid-cols-1 sm:grid-cols-3 gap-2 text-xs text-[#73776C]">
-                      <div className="flex items-center gap-1.5 font-semibold text-[#26352A]">
-                        <UserCheck className="w-3.5 h-3.5 text-[#3F7950]" />
+                    <div className="grid grid-cols-1 sm:grid-cols-3 gap-2 text-xs text-[#CBD5CE]">
+                      <div className="flex items-center gap-1.5 font-semibold text-white">
+                        <UserCheck className="w-3.5 h-3.5 text-[#6EE7B7]" />
                         <span>G&apos;olib: {result.order.userName}</span>
                       </div>
-                      <div className="flex items-center gap-1.5 font-semibold text-[#26352A]">
-                        <SchoolIcon className="w-3.5 h-3.5 text-[#54AFA0]" />
+                      <div className="flex items-center gap-1.5 font-semibold text-white">
+                        <SchoolIcon className="w-3.5 h-3.5 text-[#7DD3FC]" />
                         <span>{result.order.schoolName}</span>
                       </div>
-                      <div className="font-mono font-black text-[#3F7950]">
+                      <div className="font-mono font-black text-[#FFD166]">
                         {result.order.voucherCode}
                       </div>
                     </div>
                   </div>
                   {qrPreviewUrl && (
-                    <div className="p-2 rounded-2xl bg-white border border-[#8B6545]/25 shrink-0 text-center space-y-1">
+                    <div className="p-2 rounded-2xl bg-white border border-white/25 shrink-0 text-center space-y-1 shadow-md">
                       <img src={qrPreviewUrl} alt="QR" className="w-20 h-20 rounded-xl" />
                       <a
                         href={`/voucher/${result.order.voucherCode}`}
                         target="_blank"
                         rel="noopener noreferrer"
-                        className="text-[10px] font-bold text-[#3F7950] inline-flex items-center gap-1 hover:underline"
+                        className="text-[10px] font-extrabold text-[#2D6A42] inline-flex items-center gap-1 hover:underline"
                       >
                         <span>Tabrik sahifasi</span>
                         <ExternalLink className="w-3 h-3" />
@@ -205,13 +205,13 @@ export const VoucherVerifierPanel: React.FC = () => {
                 </div>
 
                 {result.order.verifiedBySchoolAdmin && (
-                  <div className="p-3 rounded-xl bg-[#E6F4F1] border border-[#54AFA0]/35 text-xs font-semibold text-[#26352A]">
+                  <div className="p-3 rounded-xl bg-[#1D6FA5]/25 border border-[#38BDF8]/35 text-xs font-semibold text-white">
                     Tekshirgan admin: <b>{result.order.verifiedByName || 'Maktab Admini'}</b> · Super Adminga xabar yuborilgan
                   </div>
                 )}
 
                 {result.order.status !== 'delivered' && (
-                  <div className="space-y-3 pt-2 border-t border-[#8B6545]/20">
+                  <div className="space-y-3 pt-2 border-t border-white/15">
                     <input
                       type="text"
                       value={noteInput}
@@ -224,7 +224,7 @@ export const VoucherVerifierPanel: React.FC = () => {
                         type="button"
                         disabled={submitting}
                         onClick={() => handleAction('forward')}
-                        className="flex-1 min-h-[44px] py-2.5 px-4 rounded-xl bg-[#54AFA0] hover:bg-[#3F7950] text-[#F5F1E7] text-xs font-black uppercase tracking-wider flex items-center justify-center gap-2 cursor-pointer disabled:opacity-50 transition-colors"
+                        className="flex-1 min-h-[44px] py-2.5 px-4 rounded-xl bg-[#1D6FA5]/85 hover:bg-[#1D6FA5] border border-[#38BDF8]/40 text-white text-xs font-black uppercase tracking-wider flex items-center justify-center gap-2 cursor-pointer disabled:opacity-50 transition-colors"
                       >
                         {submitting ? <Loader2 className="w-4 h-4 animate-spin" /> : <Send className="w-4 h-4" />}
                         <span>Tasdiqlash &amp; Super Adminga Yuborish</span>
@@ -252,7 +252,7 @@ export const VoucherVerifierPanel: React.FC = () => {
       {/* Quick Recent School/Platform Orders List */}
       {pendingOrForwardedOrders.length > 0 && (
         <Eco3DSurface variant="card" className="p-4 sm:p-5 rounded-3xl space-y-3">
-          <h4 className="text-xs font-black uppercase tracking-wider text-[#3F7950]">
+          <h4 className="text-xs font-black uppercase tracking-wider text-[#6EE7B7]">
             So&apos;nggi Vaucherlar (Tezkor Tekshirish)
           </h4>
           <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-2.5">
@@ -261,16 +261,16 @@ export const VoucherVerifierPanel: React.FC = () => {
                 key={order.id}
                 type="button"
                 onClick={() => handleCheck(undefined, order.voucherCode)}
-                className="text-left p-3.5 rounded-xl eco-well hover:border-[#3F7950]/50 transition-all space-y-1.5 cursor-pointer eco-pressable"
+                className="text-left p-3.5 rounded-xl eco-well hover:border-[#6EE7B7]/50 transition-all space-y-1.5 cursor-pointer eco-pressable"
               >
                 <div className="flex items-center justify-between gap-2">
-                  <span className="font-mono text-xs font-black text-[#3F7950]">{order.voucherCode}</span>
-                  <span className="text-[10px] font-bold uppercase text-[#73776C]">{order.status}</span>
+                  <span className="font-mono text-xs font-black text-[#FFD166]">{order.voucherCode}</span>
+                  <span className="text-[10px] font-bold uppercase text-[#CBD5CE]">{order.status}</span>
                 </div>
-                <div className="text-xs font-bold truncate text-[#26352A]">{order.itemTitle}</div>
+                <div className="text-xs font-bold truncate text-white">{order.itemTitle}</div>
                 <EcoMetaLine
                   items={[order.userName, order.schoolName]}
-                  className="text-[11px] text-[#73776C]"
+                  className="text-[11px] text-[#CBD5CE]"
                 />
               </button>
             ))}

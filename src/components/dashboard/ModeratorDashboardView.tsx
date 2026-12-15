@@ -58,7 +58,7 @@ export const ModeratorDashboardView: React.FC<ModeratorDashboardViewProps> = ({ 
   return (
     <div className="space-y-4">
       {/* Moderator Command Header */}
-      <Eco3DSurface variant="vivid" className="p-4 sm:p-6 rounded-3xl text-[#26352A]">
+      <Eco3DSurface variant="vivid" className="p-4 sm:p-6 rounded-3xl text-white">
         <div className="flex flex-col lg:flex-row lg:items-center justify-between gap-4">
           <div className="flex items-center gap-4 min-w-0">
             <div className="w-16 h-16 sm:w-20 sm:h-20 rounded-2xl eco-photo-frame shrink-0">
@@ -77,10 +77,10 @@ export const ModeratorDashboardView: React.FC<ModeratorDashboardViewProps> = ({ 
                   `${stats.pendingMedia + stats.pendingReports} ta navbat`,
                 ]}
               />
-              <h2 className="font-display text-lg sm:text-2xl font-extrabold tracking-tight text-[#26352A] truncate">
+              <h2 className="font-display text-lg sm:text-2xl font-extrabold tracking-tight text-white truncate">
                 {user.fullName} — Media va Muammo Nazorati
               </h2>
-              <p className="text-xs text-[#73776C] line-clamp-2">
+              <p className="text-xs text-[#CBD5CE] line-clamp-2">
                 Foto/video hisobotlarni tekshirish, muammo jarayonini boshqarish va xavfli holatlarni eskalatsiya qilish.
               </p>
             </div>
@@ -98,7 +98,7 @@ export const ModeratorDashboardView: React.FC<ModeratorDashboardViewProps> = ({ 
             <button
               type="button"
               onClick={() => onNavigateTab('problem_workflow')}
-              className="px-4 py-2.5 min-h-[44px] rounded-xl eco-pressable bg-[#D6A83E] hover:bg-[#c6982e] text-[#26352A] text-xs font-black inline-flex items-center gap-1.5 cursor-pointer transition-colors"
+              className="px-4 py-2.5 min-h-[44px] rounded-xl eco-pressable bg-[#FFD166] hover:bg-[#fbbf24] text-[#141B17] text-xs font-black inline-flex items-center gap-1.5 cursor-pointer transition-colors"
             >
               <AlertTriangle className="w-4 h-4" />
               <span className="tabular-nums">Muammolar ({stats.pendingReports})</span>
@@ -110,51 +110,51 @@ export const ModeratorDashboardView: React.FC<ModeratorDashboardViewProps> = ({ 
       {/* KPI Row */}
       <div className="grid grid-cols-2 lg:grid-cols-4 gap-3">
         <div className="p-4 rounded-2xl eco-well space-y-1.5">
-          <div className="text-xs text-[#73776C] flex items-center justify-between">
+          <div className="text-xs text-[#CBD5CE] flex items-center justify-between">
             <span>Kutilayotgan medialar</span>
-            <Clock className="w-4 h-4 text-[#D6A83E]" />
+            <Clock className="w-4 h-4 text-[#FFD166]" />
           </div>
-          <div className="text-2xl font-black text-[#8B6545]">
+          <div className="text-2xl font-black text-[#F5D08A]">
             <AnimatedMetricNumber value={stats.pendingMedia} />
           </div>
-          <div className="text-[11px] text-[#73776C] tabular-nums">
+          <div className="text-[11px] text-[#CBD5CE] tabular-nums">
             Tasdiqlangan: {stats.approvedMedia}
           </div>
         </div>
 
         <div className="p-4 rounded-2xl eco-well space-y-1.5">
-          <div className="text-xs text-[#73776C] flex items-center justify-between">
+          <div className="text-xs text-[#CBD5CE] flex items-center justify-between">
             <span>Yangi muammolar</span>
-            <AlertTriangle className="w-4 h-4 text-[#54AFA0]" />
+            <AlertTriangle className="w-4 h-4 text-[#7DD3FC]" />
           </div>
-          <div className="text-2xl font-black text-[#2C6B60]">
+          <div className="text-2xl font-black text-[#7DD3FC]">
             <AnimatedMetricNumber value={stats.pendingReports} />
           </div>
-          <div className="text-[11px] text-[#73776C] tabular-nums">
+          <div className="text-[11px] text-[#CBD5CE] tabular-nums">
             Hal etilgan: {stats.resolvedReports}
           </div>
         </div>
 
         <div className="p-4 rounded-2xl eco-well space-y-1.5">
-          <div className="text-xs text-[#73776C] flex items-center justify-between">
+          <div className="text-xs text-[#CBD5CE] flex items-center justify-between">
             <span>Xavfli holatlar</span>
-            <ShieldAlert className="w-4 h-4 text-rose-600" />
+            <ShieldAlert className="w-4 h-4 text-[#FCA5A5]" />
           </div>
-          <div className="text-2xl font-black text-rose-700">
+          <div className="text-2xl font-black text-[#FCA5A5]">
             <AnimatedMetricNumber value={stats.hazardousReports} />
           </div>
-          <div className="text-[11px] text-[#73776C]">Mutaxassislarga yo‘naltiriladi</div>
+          <div className="text-[11px] text-[#CBD5CE]">Mutaxassislarga yo‘naltiriladi</div>
         </div>
 
         <div className="p-4 rounded-2xl eco-well space-y-1.5">
-          <div className="text-xs text-[#73776C] flex items-center justify-between">
+          <div className="text-xs text-[#CBD5CE] flex items-center justify-between">
             <span>Faol vaucherlar</span>
-            <QrCode className="w-4 h-4 text-[#3F7950]" />
+            <QrCode className="w-4 h-4 text-[#6EE7B7]" />
           </div>
-          <div className="text-2xl font-black text-[#3F7950]">
+          <div className="text-2xl font-black text-[#6EE7B7]">
             <AnimatedMetricNumber value={stats.pendingVouchers} />
           </div>
-          <div className="text-[11px] text-[#73776C]">Tekshiruv uchun ochiq</div>
+          <div className="text-[11px] text-[#CBD5CE]">Tekshiruv uchun ochiq</div>
         </div>
       </div>
 
@@ -174,16 +174,16 @@ export const ModeratorDashboardView: React.FC<ModeratorDashboardViewProps> = ({ 
             tabIndex={0}
             onClick={() => onNavigateTab('media_moderation')}
             onKeyDown={(e) => handleCardKeyDown(e, 'media_moderation')}
-            className="p-4 rounded-2xl hover:border-[#3F7950]/50 text-left space-y-2 cursor-pointer eco-pressable"
+            className="p-4 rounded-2xl hover:border-[#6EE7B7]/45 text-left space-y-2 cursor-pointer eco-pressable"
           >
-            <div className="flex items-center justify-between text-[#54AFA0]">
+            <div className="flex items-center justify-between text-[#7DD3FC]">
               <div className="w-9 h-9 rounded-xl eco-well flex items-center justify-center">
                 <Camera className="w-4 h-4" />
               </div>
               <ArrowRight className="w-4 h-4" />
             </div>
-            <div className="text-sm font-black text-[#26352A]">Eko-Media Tekshiruvi</div>
-            <p className="text-xs text-[#73776C]">
+            <div className="text-sm font-black text-white">Eko-Media Tekshiruvi</div>
+            <p className="text-xs text-[#CBD5CE]">
               O‘quvchilar va Eko-Elchilar yuborgan foto/videolarni ko‘rib EcoCoin bering.
             </p>
           </Eco3DSurface>
@@ -195,16 +195,16 @@ export const ModeratorDashboardView: React.FC<ModeratorDashboardViewProps> = ({ 
             tabIndex={0}
             onClick={() => onNavigateTab('problem_workflow')}
             onKeyDown={(e) => handleCardKeyDown(e, 'problem_workflow')}
-            className="p-4 rounded-2xl hover:border-[#3F7950]/50 text-left space-y-2 cursor-pointer eco-pressable"
+            className="p-4 rounded-2xl hover:border-[#FFD166]/45 text-left space-y-2 cursor-pointer eco-pressable"
           >
-            <div className="flex items-center justify-between text-[#D6A83E]">
+            <div className="flex items-center justify-between text-[#FFD166]">
               <div className="w-9 h-9 rounded-xl eco-well flex items-center justify-center">
                 <CheckCircle2 className="w-4 h-4" />
               </div>
               <ArrowRight className="w-4 h-4" />
             </div>
-            <div className="text-sm font-black text-[#26352A]">6-Bosqich Muammo Nazorati</div>
-            <p className="text-xs text-[#73776C]">
+            <div className="text-sm font-black text-white">6-Bosqich Muammo Nazorati</div>
+            <p className="text-xs text-[#CBD5CE]">
               Muammolarni tasdiqlang, maktab sardorlariga yuboring yoki xavfli holatlarni ajrating.
             </p>
           </Eco3DSurface>
@@ -216,16 +216,16 @@ export const ModeratorDashboardView: React.FC<ModeratorDashboardViewProps> = ({ 
             tabIndex={0}
             onClick={() => onNavigateTab('team_chat')}
             onKeyDown={(e) => handleCardKeyDown(e, 'team_chat')}
-            className="p-4 rounded-2xl hover:border-[#3F7950]/50 text-left space-y-2 cursor-pointer eco-pressable"
+            className="p-4 rounded-2xl hover:border-[#6EE7B7]/45 text-left space-y-2 cursor-pointer eco-pressable"
           >
-            <div className="flex items-center justify-between text-[#3F7950]">
+            <div className="flex items-center justify-between text-[#6EE7B7]">
               <div className="w-9 h-9 rounded-xl eco-well flex items-center justify-center">
                 <MessageSquare className="w-4 h-4" />
               </div>
               <ArrowRight className="w-4 h-4" />
             </div>
-            <div className="text-sm font-black text-[#26352A]">Suhbat &amp; Topshiriqlar</div>
-            <p className="text-xs text-[#73776C]">
+            <div className="text-sm font-black text-white">Suhbat &amp; Topshiriqlar</div>
+            <p className="text-xs text-[#CBD5CE]">
               Jamoa va foydalanuvchilar bilan real vaqtda muloqot qiling.
             </p>
           </Eco3DSurface>

@@ -11,7 +11,7 @@ export const Footer: React.FC = () => {
   const botHandle = `@${(siteSettings.brand?.botUsername || 'Ecoheros_bot').replace(/^@/, '')}`;
   return (
     <footer
-      className="relative z-10 w-full text-[#D6CEC4] border-t pt-10 pb-24 xl:pb-10 text-xs bg-[#1E1916]/96 backdrop-blur-2xl backdrop-saturate-140 border-[#8B5A3C]/40 shadow-[0_-14px_34px_-16px_rgba(28,25,23,0.45)]"
+      className="relative z-10 w-full text-[#D6CEC4] border-t pt-10 pb-24 xl:pb-10 text-xs bg-[#0E1411]/66 backdrop-blur-2xl backdrop-saturate-150 border-white/14 shadow-[0_-14px_34px_-16px_rgba(0,0,0,0.5)]"
     >
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <div className="grid grid-cols-1 md:grid-cols-4 gap-8 mb-8">
@@ -120,18 +120,18 @@ export const Footer: React.FC = () => {
             <p className="text-[#C7BEB3] mb-3 leading-relaxed">
               Bot orqali Telegramdan chiqmasdan rasmlarni yuborishingiz va ballaringizni kuzatishingiz mumkin:
             </p>
-            <div className="p-3 bg-[#6D442B]/55 border border-[#8B5A3C]/55 rounded-xl space-y-1">
+            <div className="p-3 bg-[#6D442B]/42 backdrop-blur-md border border-[#D9B69C]/30 rounded-xl space-y-1">
               <div className="text-[#8CE09F] font-mono font-semibold">{botHandle}</div>
               <div className="text-[11px] text-[#EDE3D5]">Telegram orqali tezkor xabarnoma</div>
             </div>
-            <div className="mt-3 flex items-center gap-1.5 text-[11px] text-[#D9B69C]">
-              <Globe className="w-3.5 h-3.5 text-[#E06A59]" />
+            <div className="mt-3 flex items-center gap-1.5 text-[11px] text-[#7DD3FC]">
+              <Globe className="w-3.5 h-3.5 text-[#38BDF8]" />
               <span>O&apos;zbekiston Respublikasi bo&apos;ylab</span>
             </div>
           </div>
         </div>
 
-        <div className="border-t border-[#8B5A3C]/35 pt-5 flex flex-col sm:flex-row items-center justify-between gap-3 text-[#C7BEB3] text-[11px]">
+        <div className="border-t border-white/14 pt-5 flex flex-col sm:flex-row items-center justify-between gap-3 text-[#C7BEB3] text-[11px]">
           <div>
             {t('footer.copyright')}
           </div>

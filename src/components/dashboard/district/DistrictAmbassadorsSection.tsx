@@ -129,7 +129,7 @@ export const DistrictAmbassadorsSection: React.FC<DistrictAmbassadorsSectionProp
 
         <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-2">
           <div className="relative">
-            <Search className="w-4 h-4 text-[#73776C] absolute left-3 top-1/2 -translate-y-1/2" />
+            <Search className="w-4 h-4 text-[#CBD5CE] absolute left-3 top-1/2 -translate-y-1/2" />
             <input
               type="text"
               value={search}
@@ -143,19 +143,19 @@ export const DistrictAmbassadorsSection: React.FC<DistrictAmbassadorsSectionProp
             onChange={e => setStatusFilter(e.target.value as any)}
             className="px-3 py-2 min-h-[44px] rounded-xl eco-glass-input text-xs font-bold outline-none"
           >
-            <option value="active" className="bg-[#F5F1E7] text-[#26352A]">Faol elchilar</option>
-            <option value="paused" className="bg-[#F5F1E7] text-[#26352A]">To‘xtatilgan</option>
-            <option value="revoked" className="bg-[#F5F1E7] text-[#26352A]">Bekor qilingan</option>
-            <option value="all" className="bg-[#F5F1E7] text-[#26352A]">Barcha holatlar</option>
+            <option value="active" className="bg-[#141B17] text-white">Faol elchilar</option>
+            <option value="paused" className="bg-[#141B17] text-white">To‘xtatilgan</option>
+            <option value="revoked" className="bg-[#141B17] text-white">Bekor qilingan</option>
+            <option value="all" className="bg-[#141B17] text-white">Barcha holatlar</option>
           </select>
           <select
             value={schoolFilter}
             onChange={e => setSchoolFilter(e.target.value)}
             className="px-3 py-2 min-h-[44px] rounded-xl eco-glass-input text-xs font-bold outline-none"
           >
-            <option value="all" className="bg-[#F5F1E7] text-[#26352A]">Maktab: Barchasi</option>
+            <option value="all" className="bg-[#141B17] text-white">Maktab: Barchasi</option>
             {schools.map(s => (
-              <option key={s.id} value={s.id} className="bg-[#F5F1E7] text-[#26352A]">
+              <option key={s.id} value={s.id} className="bg-[#141B17] text-white">
                 {s.name}
               </option>
             ))}
@@ -165,10 +165,10 @@ export const DistrictAmbassadorsSection: React.FC<DistrictAmbassadorsSectionProp
             onChange={e => setSortBy(e.target.value as any)}
             className="px-3 py-2 min-h-[44px] rounded-xl eco-glass-input text-xs font-bold outline-none"
           >
-            <option value="score" className="bg-[#F5F1E7] text-[#26352A]">Saralash: Umumiy reyting</option>
-            <option value="activities" className="bg-[#F5F1E7] text-[#26352A]">Tasdiqlangan media</option>
-            <option value="coins" className="bg-[#F5F1E7] text-[#26352A]">EcoCoin</option>
-            <option value="name" className="bg-[#F5F1E7] text-[#26352A]">Ism (A–Z)</option>
+            <option value="score" className="bg-[#141B17] text-white">Saralash: Umumiy reyting</option>
+            <option value="activities" className="bg-[#141B17] text-white">Tasdiqlangan media</option>
+            <option value="coins" className="bg-[#141B17] text-white">EcoCoin</option>
+            <option value="name" className="bg-[#141B17] text-white">Ism (A–Z)</option>
           </select>
         </div>
       </Eco3DSurface>
@@ -176,9 +176,9 @@ export const DistrictAmbassadorsSection: React.FC<DistrictAmbassadorsSectionProp
       {showAppoint && (
         <form
           onSubmit={handleAppoint}
-          className="p-4 rounded-2xl eco-glass-card !border-[#3F7950]/35 space-y-3 text-xs"
+          className="p-4 rounded-2xl eco-glass-card !border-[#6EE7B7]/35 space-y-3 text-xs"
         >
-          <div className="font-black text-sm text-[#3F7950]">Yangi Eco Elchi tayinlash</div>
+          <div className="font-black text-sm text-[#6EE7B7]">Yangi Eco Elchi tayinlash</div>
           <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-2.5">
             <input
               type="text"
@@ -194,7 +194,7 @@ export const DistrictAmbassadorsSection: React.FC<DistrictAmbassadorsSectionProp
               className="px-3 py-2.5 min-h-[44px] rounded-xl eco-glass-input font-bold outline-none"
             >
               {schools.map(s => (
-                <option key={s.id} value={s.id} className="bg-[#F5F1E7] text-[#26352A]">
+                <option key={s.id} value={s.id} className="bg-[#141B17] text-white">
                   {s.name}
                 </option>
               ))}
@@ -234,7 +234,7 @@ export const DistrictAmbassadorsSection: React.FC<DistrictAmbassadorsSectionProp
       )}
 
       {filtered.length === 0 ? (
-        <Eco3DSurface tone="card" className="p-10 text-center text-xs text-[#73776C]">
+        <Eco3DSurface tone="card" className="p-10 text-center text-xs text-[#CBD5CE]">
           Eco Elchilar topilmadi.
         </Eco3DSurface>
       ) : (
@@ -255,24 +255,24 @@ export const DistrictAmbassadorsSection: React.FC<DistrictAmbassadorsSectionProp
                       <div
                         className={`w-9 h-9 rounded-xl flex items-center justify-center font-mono font-black tabular-nums shrink-0 ${
                           isTop3
-                            ? 'bg-[#D6A83E] text-[#26352A]'
-                            : 'bg-[#EAF3EC] border border-[#3F7950]/25 text-[#3F7950]'
+                            ? 'bg-[#FFD166] text-[#1C1917]'
+                            : 'bg-[#2D6A42]/45 border border-[#6EE7B7]/35 text-[#6EE7B7]'
                         }`}
                       >
                         {isTop3 ? <Trophy className="w-4 h-4" /> : `#${idx + 1}`}
                       </div>
                       <div className="min-w-0">
-                        <div className="font-black text-sm text-[#26352A] truncate">{amb.fullName}</div>
-                        <div className="text-[11px] text-[#73776C] truncate">{amb.schoolName}</div>
+                        <div className="font-black text-sm text-white truncate">{amb.fullName}</div>
+                        <div className="text-[11px] text-[#CBD5CE] truncate">{amb.schoolName}</div>
                       </div>
                     </div>
                     <span
                       className={`px-2 py-0.5 rounded-md border text-[10px] font-bold shrink-0 ${
                         amb.status === 'active'
-                          ? 'bg-[#EAF3EC] border-[#3F7950]/35 text-[#3F7950]'
+                          ? 'bg-[#2D6A42]/45 border-[#6EE7B7]/40 text-[#6EE7B7]'
                           : amb.status === 'paused'
-                          ? 'bg-[#FAF3E3] border-[#D6A83E]/45 text-[#8B6545]'
-                          : 'bg-rose-50 border-rose-300 text-rose-700'
+                          ? 'bg-[#6D442B]/50 border-[#FFD166]/45 text-[#FFD166]'
+                          : 'bg-[#B84233]/35 border-[#E06A59]/50 text-[#FCA5A5]'
                       }`}
                     >
                       {amb.status === 'active' ? 'Faol' : amb.status === 'paused' ? 'To‘xtatilgan' : 'Bekor'}
@@ -281,21 +281,21 @@ export const DistrictAmbassadorsSection: React.FC<DistrictAmbassadorsSectionProp
 
                   <div className="grid grid-cols-3 gap-2 p-2.5 rounded-xl eco-well font-mono tabular-nums">
                     <div>
-                      <div className="text-[10px] font-sans text-[#73776C]">Ball</div>
-                      <div className="font-black text-[#8B6545] flex items-center gap-1">
-                        <Award className="w-3 h-3 text-[#D6A83E]" />
+                      <div className="text-[10px] font-sans text-[#CBD5CE]">Ball</div>
+                      <div className="font-black text-[#FFD166] flex items-center gap-1">
+                        <Award className="w-3 h-3 text-[#FFD166]" />
                         <AnimatedMetricNumber value={rating?.realScore ?? amb.verifiedActivitiesCount * 100 + amb.ecoCoins} />
                       </div>
                     </div>
                     <div>
-                      <div className="text-[10px] font-sans text-[#73776C]">Faoliyat</div>
-                      <div className="font-black text-[#26352A]">
+                      <div className="text-[10px] font-sans text-[#CBD5CE]">Faoliyat</div>
+                      <div className="font-black text-white">
                         <AnimatedMetricNumber value={amb.verifiedActivitiesCount} />
                       </div>
                     </div>
                     <div>
-                      <div className="text-[10px] font-sans text-[#73776C]">EcoCoin</div>
-                      <div className="font-black text-[#3F7950]">
+                      <div className="text-[10px] font-sans text-[#CBD5CE]">EcoCoin</div>
+                      <div className="font-black text-[#FFD166]">
                         <AnimatedMetricNumber value={amb.ecoCoins} />
                       </div>
                     </div>
@@ -303,34 +303,34 @@ export const DistrictAmbassadorsSection: React.FC<DistrictAmbassadorsSectionProp
                 </div>
 
                 {confirmRevokeId === amb.id ? (
-                  <div className="p-2.5 rounded-xl bg-rose-50 border border-rose-300 space-y-2">
-                    <div className="text-[11px] font-bold text-rose-700">Elchi maqomini bekor qilasizmi?</div>
+                  <div className="p-2.5 rounded-xl bg-[#B84233]/35 border border-[#E06A59]/50 space-y-2">
+                    <div className="text-[11px] font-bold text-[#FCA5A5]">Elchi maqomini bekor qilasizmi?</div>
                     <div className="flex gap-2">
                       <button
                         type="button"
                         disabled={busyId === amb.id}
                         onClick={() => handleStatusChange(amb.id, 'revoked')}
-                        className="flex-1 py-1.5 min-h-[44px] rounded-lg bg-rose-600 text-white font-black cursor-pointer disabled:opacity-50"
+                        className="flex-1 py-1.5 min-h-[44px] rounded-lg bg-[#B84233] hover:bg-[#9E3329] text-white font-black cursor-pointer disabled:opacity-50"
                       >
                         Bekor qilish
                       </button>
                       <button
                         type="button"
                         onClick={() => setConfirmRevokeId(null)}
-                        className="px-3 py-1.5 min-h-[44px] rounded-lg eco-glass-subtle text-[#26352A] font-bold cursor-pointer"
+                        className="px-3 py-1.5 min-h-[44px] rounded-lg eco-glass-subtle text-white font-bold cursor-pointer"
                       >
                         Qoldirish
                       </button>
                     </div>
                   </div>
                 ) : (
-                  <div className="flex gap-1.5 pt-2 border-t border-[#8B6545]/20">
+                  <div className="flex gap-1.5 pt-2 border-t border-white/10">
                     {amb.status !== 'active' ? (
                       <button
                         type="button"
                         disabled={busyId === amb.id}
                         onClick={() => handleStatusChange(amb.id, 'active')}
-                        className="flex-1 py-2 min-h-[44px] rounded-xl bg-[#EAF3EC] text-[#3F7950] border border-[#3F7950]/35 font-bold flex items-center justify-center gap-1 cursor-pointer hover:bg-[#3F7950] hover:text-[#F5F1E7] transition-colors disabled:opacity-50"
+                        className="flex-1 py-2 min-h-[44px] rounded-xl bg-[#2D6A42]/45 text-[#6EE7B7] border border-[#6EE7B7]/40 font-bold flex items-center justify-center gap-1 cursor-pointer hover:bg-[#2D6A42] hover:text-white transition-colors disabled:opacity-50"
                       >
                         <PlayCircle className="w-3.5 h-3.5" />
                         <span>Faollashtirish</span>
@@ -340,7 +340,7 @@ export const DistrictAmbassadorsSection: React.FC<DistrictAmbassadorsSectionProp
                         type="button"
                         disabled={busyId === amb.id}
                         onClick={() => handleStatusChange(amb.id, 'paused')}
-                        className="flex-1 py-2 min-h-[44px] rounded-xl bg-[#FAF3E3] text-[#8B6545] border border-[#D6A83E]/45 font-bold flex items-center justify-center gap-1 cursor-pointer hover:bg-[#D6A83E] hover:text-[#26352A] transition-colors disabled:opacity-50"
+                        className="flex-1 py-2 min-h-[44px] rounded-xl bg-[#6D442B]/45 text-[#FFD166] border border-[#FFD166]/45 font-bold flex items-center justify-center gap-1 cursor-pointer hover:bg-[#6D442B]/60 transition-colors disabled:opacity-50"
                       >
                         <PauseCircle className="w-3.5 h-3.5" />
                         <span>To‘xtatish</span>
@@ -351,7 +351,7 @@ export const DistrictAmbassadorsSection: React.FC<DistrictAmbassadorsSectionProp
                         type="button"
                         disabled={busyId === amb.id}
                         onClick={() => setConfirmRevokeId(amb.id)}
-                        className="px-3 py-2 min-h-[44px] min-w-[44px] flex items-center justify-center rounded-xl bg-rose-50 text-rose-700 border border-rose-300 hover:bg-rose-600 hover:text-white transition-colors cursor-pointer disabled:opacity-50"
+                        className="px-3 py-2 min-h-[44px] min-w-[44px] flex items-center justify-center rounded-xl bg-[#B84233]/35 text-[#FCA5A5] border border-[#E06A59]/50 hover:bg-[#B84233] hover:text-white transition-colors cursor-pointer disabled:opacity-50"
                         title="Maqomni bekor qilish"
                       >
                         <UserX className="w-3.5 h-3.5" />

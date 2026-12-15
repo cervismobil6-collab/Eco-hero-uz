@@ -88,7 +88,7 @@ export const DailyMissionsManagerPanel: React.FC = () => {
                 type="button"
                 disabled={clearing}
                 onClick={handleClearAll}
-                className="min-h-[44px] px-4 py-2 rounded-xl eco-pressable bg-rose-50 hover:bg-rose-600 hover:text-white border border-rose-300 text-rose-700 text-xs font-extrabold inline-flex items-center gap-1.5 transition-colors cursor-pointer disabled:opacity-50"
+                className="min-h-[44px] px-4 py-2 rounded-xl eco-pressable bg-[#B84233]/30 hover:bg-[#B84233] hover:text-white border border-[#E06A59]/45 text-[#FCA5A5] text-xs font-extrabold inline-flex items-center gap-1.5 transition-colors cursor-pointer disabled:opacity-50"
               >
                 <Trash2 className="w-4 h-4" />
                 <span>{clearing ? 'Tozalanmoqda...' : 'Hammasini o‘chirish'}</span>
@@ -99,36 +99,36 @@ export const DailyMissionsManagerPanel: React.FC = () => {
 
         <form onSubmit={handleCreate} className="grid grid-cols-1 md:grid-cols-12 gap-3 p-4 rounded-2xl eco-well">
           <div className="md:col-span-5 space-y-1">
-            <label className="text-[11px] font-bold text-[#26352A]">Missiya sarlavhasi</label>
+            <label className="text-[11px] font-bold text-white">Missiya sarlavhasi</label>
             <input
               type="text"
               value={title}
               onChange={e => setTitle(e.target.value)}
               placeholder="Masalan: Maktab hovlisiga 3 ta gul ekish"
-              className="w-full min-h-[44px] px-3.5 py-2.5 rounded-xl eco-glass-input text-xs font-semibold outline-none focus:border-[#3F7950]"
+              className="w-full min-h-[44px] px-3.5 py-2.5 rounded-xl eco-glass-input text-xs font-semibold outline-none focus:border-[#6EE7B7]"
             />
           </div>
 
           <div className="md:col-span-5 space-y-1">
-            <label className="text-[11px] font-bold text-[#26352A]">Vazifa tavsifi</label>
+            <label className="text-[11px] font-bold text-white">Vazifa tavsifi</label>
             <input
               type="text"
               value={description}
               onChange={e => setDescription(e.target.value)}
               placeholder="Qisqacha ko'rsatma..."
-              className="w-full min-h-[44px] px-3.5 py-2.5 rounded-xl eco-glass-input text-xs font-semibold outline-none focus:border-[#3F7950]"
+              className="w-full min-h-[44px] px-3.5 py-2.5 rounded-xl eco-glass-input text-xs font-semibold outline-none focus:border-[#6EE7B7]"
             />
           </div>
 
           <div className="md:col-span-2 space-y-1">
-            <label className="text-[11px] font-bold text-[#26352A]">Mukofot (EcoCoin)</label>
+            <label className="text-[11px] font-bold text-white">Mukofot (EcoCoin)</label>
             <input
               type="number"
               min={5}
               max={5000}
               value={rewardCoins}
               onChange={e => setRewardCoins(e.target.value)}
-              className="w-full min-h-[44px] px-3.5 py-2.5 rounded-xl eco-glass-input text-xs font-mono tabular-nums font-bold outline-none focus:border-[#3F7950]"
+              className="w-full min-h-[44px] px-3.5 py-2.5 rounded-xl eco-glass-input text-xs font-mono tabular-nums font-bold outline-none focus:border-[#6EE7B7]"
             />
           </div>
 
@@ -152,14 +152,14 @@ export const DailyMissionsManagerPanel: React.FC = () => {
           title="Joriy Faol Kunlik Missiyalar"
           icon={<CheckCircle2 className="w-4 h-4" />}
           action={
-            <span className="text-xs font-black text-[#3F7950] px-3 py-1.5 rounded-xl eco-well">
+            <span className="text-xs font-black text-[#6EE7B7] px-3 py-1.5 rounded-xl eco-well">
               <AnimatedMetricNumber value={dailyMissions.length} suffix=" ta" />
             </span>
           }
         />
 
         {dailyMissions.length === 0 ? (
-          <div className="py-8 text-center text-xs text-[#73776C] eco-well rounded-2xl border border-dashed border-[#8B6545]/30">
+          <div className="py-8 text-center text-xs text-[#CBD5CE] eco-well rounded-2xl border border-dashed border-white/20">
             Hozircha kunlik missiyalar yo‘q. Yuqoridagi forma orqali bugungi 3 ta missiyani qo‘shing.
           </div>
         ) : (
@@ -170,16 +170,16 @@ export const DailyMissionsManagerPanel: React.FC = () => {
                 className="p-3.5 rounded-2xl eco-well flex flex-col sm:flex-row sm:items-center justify-between gap-3"
               >
                 <div className="space-y-1 min-w-0">
-                  <div className="text-sm font-extrabold text-[#26352A] truncate">{m.title}</div>
-                  <EcoMetaLine items={[`+${m.rewardCoins} ECO`]} className="text-[#8B6545] font-mono" />
-                  <p className="text-xs text-[#73776C] line-clamp-2">{m.description}</p>
+                  <div className="text-sm font-extrabold text-white truncate">{m.title}</div>
+                  <EcoMetaLine items={[`+${m.rewardCoins} ECO`]} className="text-[#FFD166] font-mono" />
+                  <p className="text-xs text-[#CBD5CE] line-clamp-2">{m.description}</p>
                 </div>
 
                 <button
                   type="button"
                   disabled={deletingId === m.id}
                   onClick={() => handleDelete(m.id)}
-                  className="min-h-[42px] px-3.5 py-2 rounded-xl eco-pressable bg-rose-50 hover:bg-rose-600 hover:text-white border border-rose-300 text-rose-700 text-xs font-bold inline-flex items-center gap-1.5 shrink-0 self-start sm:self-center cursor-pointer transition-colors disabled:opacity-50"
+                  className="min-h-[42px] px-3.5 py-2 rounded-xl eco-pressable bg-[#B84233]/30 hover:bg-[#B84233] hover:text-white border border-[#E06A59]/45 text-[#FCA5A5] text-xs font-bold inline-flex items-center gap-1.5 shrink-0 self-start sm:self-center cursor-pointer transition-colors disabled:opacity-50"
                 >
                   <Trash2 className="w-3.5 h-3.5" />
                   <span>{deletingId === m.id ? 'O‘chirilmoqda...' : 'O‘chirish'}</span>
@@ -198,7 +198,7 @@ export const DailyMissionsManagerPanel: React.FC = () => {
             title="Tekshiruv Kutilayotgan O‘quvchi Rasmlari"
             icon={<Camera className="w-4 h-4" />}
             action={
-              <span className="text-xs font-black text-[#8B6545] px-3 py-1.5 rounded-xl eco-well">
+              <span className="text-xs font-black text-[#FFD166] px-3 py-1.5 rounded-xl eco-well">
                 <AnimatedMetricNumber value={pendingSubmissions.length} suffix=" ta" />
               </span>
             }
@@ -213,14 +213,14 @@ export const DailyMissionsManagerPanel: React.FC = () => {
               >
                 <div className="flex items-start justify-between gap-2">
                   <div className="min-w-0">
-                    <div className="text-xs font-extrabold text-[#26352A] truncate">{sub.userName}</div>
+                    <div className="text-xs font-extrabold text-white truncate">{sub.userName}</div>
                     <EcoMetaLine items={[sub.schoolName, sub.missionTitle]} />
                   </div>
-                  <span className="font-mono tabular-nums text-xs font-black text-[#8B6545] shrink-0">
+                  <span className="font-mono tabular-nums text-xs font-black text-[#FFD166] shrink-0">
                     +{sub.awardedCoins} ECO
                   </span>
                 </div>
-                <div className="aspect-video rounded-xl eco-photo-frame overflow-hidden bg-[#E8DCC5]">
+                <div className="aspect-video rounded-xl eco-photo-frame overflow-hidden bg-black/40">
                   <img
                     src={resolveMediaUrl(sub.photoUrl)}
                     alt={sub.missionTitle}
@@ -256,7 +256,7 @@ export const DailyMissionsManagerPanel: React.FC = () => {
                         setReviewingId(null);
                       }
                     }}
-                    className="min-h-[44px] px-3.5 py-2 rounded-xl eco-pressable bg-rose-50 hover:bg-rose-600 hover:text-white border border-rose-300 text-rose-700 text-xs font-bold inline-flex items-center gap-1 cursor-pointer transition-colors"
+                    className="min-h-[44px] px-3.5 py-2 rounded-xl eco-pressable bg-[#B84233]/30 hover:bg-[#B84233] hover:text-white border border-[#E06A59]/45 text-[#FCA5A5] text-xs font-bold inline-flex items-center gap-1 cursor-pointer transition-colors"
                   >
                     <XCircle className="w-3.5 h-3.5" />
                     <span>Rad etish</span>

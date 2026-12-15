@@ -94,27 +94,27 @@ export const DistrictMissionReviewsSection: React.FC<DistrictMissionReviewsSecti
     <div className="space-y-4">
       {/* Compact Stats Row */}
       <div className="grid grid-cols-2 sm:grid-cols-4 gap-2.5">
-        <div className="p-3.5 rounded-2xl eco-well border border-[#D6A83E]/45 space-y-1">
-          <div className="text-[11px] font-bold text-[#8B6545]">Tekshiruvda</div>
-          <div className="text-xl font-black font-mono tabular-nums text-[#26352A]">
+        <div className="p-3.5 rounded-2xl eco-well border border-[#FFD166]/45 space-y-1">
+          <div className="text-[11px] font-bold text-[#FFD166]">Tekshiruvda</div>
+          <div className="text-xl font-black font-mono tabular-nums text-white">
             <AnimatedMetricNumber value={counts.pending} />
           </div>
         </div>
-        <div className="p-3.5 rounded-2xl eco-well border border-[#3F7950]/35 space-y-1">
-          <div className="text-[11px] font-bold text-[#3F7950]">Tasdiqlangan</div>
-          <div className="text-xl font-black font-mono tabular-nums text-[#26352A]">
+        <div className="p-3.5 rounded-2xl eco-well border border-[#6EE7B7]/40 space-y-1">
+          <div className="text-[11px] font-bold text-[#6EE7B7]">Tasdiqlangan</div>
+          <div className="text-xl font-black font-mono tabular-nums text-white">
             <AnimatedMetricNumber value={counts.approved} />
           </div>
         </div>
-        <div className="p-3.5 rounded-2xl eco-well border border-rose-300 space-y-1">
-          <div className="text-[11px] font-bold text-rose-700">Rad etilgan</div>
-          <div className="text-xl font-black font-mono tabular-nums text-[#26352A]">
+        <div className="p-3.5 rounded-2xl eco-well border border-[#E06A59]/50 space-y-1">
+          <div className="text-[11px] font-bold text-[#FCA5A5]">Rad etilgan</div>
+          <div className="text-xl font-black font-mono tabular-nums text-white">
             <AnimatedMetricNumber value={counts.rejected} />
           </div>
         </div>
         <div className="p-3.5 rounded-2xl eco-well space-y-1">
-          <div className="text-[11px] font-bold text-[#73776C]">Jami dalillar</div>
-          <div className="text-xl font-black font-mono tabular-nums text-[#26352A]">
+          <div className="text-[11px] font-bold text-[#CBD5CE]">Jami dalillar</div>
+          <div className="text-xl font-black font-mono tabular-nums text-white">
             <AnimatedMetricNumber value={counts.total} />
           </div>
         </div>
@@ -138,7 +138,7 @@ export const DistrictMissionReviewsSection: React.FC<DistrictMissionReviewsSecti
               className={`min-h-[44px] px-3 py-1.5 rounded-xl text-xs font-extrabold transition-all cursor-pointer tabular-nums ${
                 statusFilter === tab.id
                   ? 'eco-btn-neon'
-                  : 'eco-glass-subtle text-[#73776C] hover:text-[#26352A]'
+                  : 'eco-glass-subtle text-[#CBD5CE] hover:text-white'
               }`}
             >
               {tab.label}
@@ -147,7 +147,7 @@ export const DistrictMissionReviewsSection: React.FC<DistrictMissionReviewsSecti
         </div>
 
         <div className="relative sm:w-64">
-          <Search className="w-4 h-4 text-[#73776C] absolute left-3 top-1/2 -translate-y-1/2" />
+          <Search className="w-4 h-4 text-[#CBD5CE] absolute left-3 top-1/2 -translate-y-1/2" />
           <input
             type="text"
             value={search}
@@ -161,11 +161,11 @@ export const DistrictMissionReviewsSection: React.FC<DistrictMissionReviewsSecti
       {/* Submissions List */}
       {filtered.length === 0 ? (
         <Eco3DSurface tone="card" className="p-10 text-center space-y-2">
-          <Target className="w-10 h-10 text-[#3F7950] mx-auto" />
-          <div className="text-sm font-black text-[#26352A]">
+          <Target className="w-10 h-10 text-[#6EE7B7] mx-auto" />
+          <div className="text-sm font-black text-white">
             {district} tumani bo‘yicha missiya dalillari topilmadi
           </div>
-          <p className="text-xs text-[#73776C]">
+          <p className="text-xs text-[#CBD5CE]">
             O‘quvchilar ekologik missiyalarga rasm yoki video yuborganda bu yerda ko‘rinadi.
           </p>
         </Eco3DSurface>
@@ -187,7 +187,7 @@ export const DistrictMissionReviewsSection: React.FC<DistrictMissionReviewsSecti
                 <div className="flex flex-col sm:flex-row gap-4 flex-1 min-w-0">
                   {sub.mediaUrl ? (
                     isVideo ? (
-                      <div className="relative w-full sm:w-44 h-36 rounded-2xl overflow-hidden border border-[#8B6545]/25 bg-[#26352A] shrink-0">
+                      <div className="relative w-full sm:w-44 h-36 rounded-2xl overflow-hidden border border-white/15 bg-black/50 shrink-0">
                         <video
                           src={resolveMediaUrl(sub.mediaUrl)}
                           controls
@@ -209,7 +209,7 @@ export const DistrictMissionReviewsSection: React.FC<DistrictMissionReviewsSecti
                             title: sub.missionTitle,
                           })
                         }
-                        className="relative w-full sm:w-40 h-36 rounded-2xl overflow-hidden border border-[#8B6545]/25 bg-[#E8DCC5] shrink-0 cursor-pointer group"
+                        className="relative w-full sm:w-40 h-36 rounded-2xl overflow-hidden border border-white/15 bg-black/45 shrink-0 cursor-pointer group"
                       >
                         <img
                           src={resolveMediaUrl(sub.mediaUrl)}
@@ -220,28 +220,28 @@ export const DistrictMissionReviewsSection: React.FC<DistrictMissionReviewsSecti
                       </button>
                     )
                   ) : (
-                    <div className="w-full sm:w-36 h-32 rounded-2xl eco-glass-subtle flex items-center justify-center text-[#73776C] shrink-0">
+                    <div className="w-full sm:w-36 h-32 rounded-2xl eco-glass-subtle flex items-center justify-center text-[#CBD5CE] shrink-0">
                       <ImageIcon className="w-7 h-7" />
                     </div>
                   )}
 
                   <div className="flex-1 min-w-0 space-y-2">
                     <div className="flex flex-wrap items-center gap-2">
-                      <h3 className="text-sm sm:text-base font-black text-[#26352A]">
+                      <h3 className="text-sm sm:text-base font-black text-white">
                         {sub.missionTitle}
                       </h3>
                       {mission?.ecoSubcategory && (
-                        <span className="px-2 py-0.5 rounded-full bg-[#EAF3EC] border border-[#3F7950]/35 text-[#3F7950] text-[10px] font-bold">
+                        <span className="px-2 py-0.5 rounded-full bg-[#2D6A42]/45 border border-[#6EE7B7]/40 text-[#6EE7B7] text-[10px] font-bold">
                           {resolveEcoSubcategoryLabel(mission.ecoSubcategory)}
                         </span>
                       )}
                       <span
                         className={`px-2 py-0.5 rounded-full text-[10px] font-extrabold border ${
                           sub.status === 'pending'
-                            ? 'bg-[#FAF3E3] border-[#D6A83E]/45 text-[#8B6545]'
+                            ? 'bg-[#6D442B]/50 border-[#FFD166]/45 text-[#FFD166]'
                             : sub.status === 'approved'
-                            ? 'bg-[#EAF3EC] border-[#3F7950]/35 text-[#3F7950]'
-                            : 'bg-rose-50 border-rose-300 text-rose-700'
+                            ? 'bg-[#2D6A42]/45 border-[#6EE7B7]/40 text-[#6EE7B7]'
+                            : 'bg-[#B84233]/35 border-[#E06A59]/50 text-[#FCA5A5]'
                         }`}
                       >
                         {sub.status === 'pending'
@@ -250,25 +250,25 @@ export const DistrictMissionReviewsSection: React.FC<DistrictMissionReviewsSecti
                           ? 'Tasdiqlangan'
                           : 'Rad etilgan'}
                       </span>
-                      <span className="inline-flex items-center gap-1 text-xs font-mono font-black text-[#8B6545] tabular-nums">
-                        <Coins className="w-3.5 h-3.5 text-[#D6A83E]" />+{sub.awardedCoins} EC
+                      <span className="inline-flex items-center gap-1 text-xs font-mono font-black text-[#FFD166] tabular-nums">
+                        <Coins className="w-3.5 h-3.5 text-[#FFD166]" />+{sub.awardedCoins} EC
                       </span>
                     </div>
 
-                    <div className="text-xs text-[#73776C] font-semibold flex flex-wrap items-center gap-x-2 gap-y-1">
+                    <div className="text-xs text-[#CBD5CE] font-semibold flex flex-wrap items-center gap-x-2 gap-y-1">
                       <span>
-                        O‘quvchi: <b className="text-[#26352A]">{sub.userName}</b>
+                        O‘quvchi: <b className="text-white">{sub.userName}</b>
                         {sub.userGrade ? ` · ${sub.userGrade}` : ''}
                       </span>
                       <span>· {sub.schoolName || 'Maktab ko‘rsatilmagan'}</span>
-                      <span className="inline-flex items-center gap-1 text-[#73776C]">
+                      <span className="inline-flex items-center gap-1 text-[#9CA3AF]">
                         <Clock className="w-3 h-3" />
                         {new Date(sub.createdAt).toLocaleDateString('uz-UZ')}
                       </span>
                     </div>
 
                     {sub.proofText && (
-                      <p className="text-xs text-[#26352A] eco-well p-3 rounded-xl leading-relaxed">
+                      <p className="text-xs text-white eco-well p-3 rounded-xl leading-relaxed">
                         {sub.proofText}
                       </p>
                     )}
@@ -277,8 +277,8 @@ export const DistrictMissionReviewsSection: React.FC<DistrictMissionReviewsSecti
                       <div
                         className={`inline-flex items-center gap-1.5 px-3 py-1 rounded-xl text-[11px] font-bold border ${
                           sub.aiCheck.isValidEco && !sub.aiCheck.isAiGenerated
-                            ? 'bg-[#EAF3EC] border-[#3F7950]/35 text-[#3F7950]'
-                            : 'bg-rose-50 border-rose-300 text-rose-700'
+                            ? 'bg-[#2D6A42]/45 border-[#6EE7B7]/40 text-[#6EE7B7]'
+                            : 'bg-[#B84233]/35 border-[#E06A59]/50 text-[#FCA5A5]'
                         }`}
                       >
                         <AlertTriangle className="w-3.5 h-3.5 shrink-0" />
@@ -287,7 +287,7 @@ export const DistrictMissionReviewsSection: React.FC<DistrictMissionReviewsSecti
                     )}
 
                     {sub.adminNote && sub.status !== 'pending' && (
-                      <div className="text-xs font-semibold text-rose-700">
+                      <div className="text-xs font-semibold text-[#FCA5A5]">
                         Koordinator izohi: {sub.adminNote}
                       </div>
                     )}
@@ -321,7 +321,7 @@ export const DistrictMissionReviewsSection: React.FC<DistrictMissionReviewsSecti
                         type="button"
                         disabled={isBusy}
                         onClick={() => handleAction(sub, 'reject')}
-                        className="flex-1 min-h-[44px] px-3 py-2 rounded-xl bg-rose-50 hover:bg-rose-100 disabled:opacity-50 text-rose-700 border border-rose-300 font-black text-xs inline-flex items-center justify-center gap-1.5 cursor-pointer"
+                        className="flex-1 min-h-[44px] px-3 py-2 rounded-xl bg-[#B84233]/35 hover:bg-[#B84233]/50 disabled:opacity-50 text-[#FCA5A5] border border-[#E06A59]/50 font-black text-xs inline-flex items-center justify-center gap-1.5 cursor-pointer"
                       >
                         <XCircle className="w-4 h-4" />
                         <span>Rad etish</span>
@@ -339,18 +339,18 @@ export const DistrictMissionReviewsSection: React.FC<DistrictMissionReviewsSecti
       {previewUrl && (
         <div
           onClick={() => setPreviewUrl(null)}
-          className="fixed inset-0 z-50 bg-[#26352A]/75 backdrop-blur-md flex items-center justify-center p-4"
+          className="fixed inset-0 z-50 bg-black/75 backdrop-blur-md flex items-center justify-center p-4"
         >
           <div
             onClick={e => e.stopPropagation()}
             className="max-w-3xl w-full rounded-3xl overflow-hidden eco-glass-modal shadow-2xl"
           >
-            <div className="p-3.5 flex items-center justify-between border-b border-[#8B6545]/20 text-[#26352A] text-sm font-bold">
+            <div className="p-3.5 flex items-center justify-between border-b border-white/10 text-white text-sm font-bold">
               <span className="truncate">{previewUrl.title}</span>
               <button
                 type="button"
                 onClick={() => setPreviewUrl(null)}
-                className="min-w-[44px] min-h-[44px] flex items-center justify-center rounded-xl eco-glass-subtle text-[#73776C] hover:text-[#26352A] cursor-pointer"
+                className="min-w-[44px] min-h-[44px] flex items-center justify-center rounded-xl eco-glass-subtle text-[#CBD5CE] hover:text-white cursor-pointer"
               >
                 <XCircle className="w-4 h-4" />
               </button>
@@ -359,7 +359,7 @@ export const DistrictMissionReviewsSection: React.FC<DistrictMissionReviewsSecti
               src={previewUrl.url}
               alt={previewUrl.title}
               referrerPolicy="no-referrer"
-              className="w-full max-h-[75vh] object-contain bg-[#26352A]"
+              className="w-full max-h-[75vh] object-contain bg-black/50"
             />
           </div>
         </div>

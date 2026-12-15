@@ -124,22 +124,22 @@ export const Navbar: React.FC = () => {
   ];
 
   const roleLabels: Record<UserRole, { label: string; color: string; bg: string }> = {
-    super_admin: { label: 'Super Admin', color: 'text-[#8B6545]', bg: 'bg-[#D6A83E]/20' },
-    regional_coordinator: { label: 'Viloyat Admin', color: 'text-[#8B6545]', bg: 'bg-[#B58A60]/18' },
-    district_coordinator: { label: 'Tuman Ekolog', color: 'text-[#8B6545]', bg: 'bg-[#D6A83E]/18' },
-    moderator: { label: 'Moderator', color: 'text-[#3B7C73]', bg: 'bg-[#54AFA0]/18' },
-    school_admin: { label: 'Maktab Rahbari', color: 'text-[#3F7950]', bg: 'bg-[#69A96B]/18' },
-    ambassador: { label: 'Eco Elchi', color: 'text-[#3F7950]', bg: 'bg-[#54AFA0]/18' },
-    student: { label: "O'quvchi", color: 'text-[#3F7950]', bg: 'bg-[#3F7950]/12' },
-    sponsor: { label: 'Homiy', color: 'text-[#8B6545]', bg: 'bg-[#E8DCC5]' },
+    super_admin: { label: 'Super Admin', color: 'text-[#FFD166]', bg: 'bg-[#6D442B]/55' },
+    regional_coordinator: { label: 'Viloyat Admin', color: 'text-[#FFD166]', bg: 'bg-[#6D442B]/45' },
+    district_coordinator: { label: 'Tuman Ekolog', color: 'text-[#FFD166]', bg: 'bg-[#6D442B]/45' },
+    moderator: { label: 'Moderator', color: 'text-[#7DD3FC]', bg: 'bg-[#1D6FA5]/40' },
+    school_admin: { label: 'Maktab Rahbari', color: 'text-[#6EE7B7]', bg: 'bg-[#2D6A42]/45' },
+    ambassador: { label: 'Eco Elchi', color: 'text-[#6EE7B7]', bg: 'bg-[#2D6A42]/40' },
+    student: { label: "O'quvchi", color: 'text-[#6EE7B7]', bg: 'bg-[#2D6A42]/35' },
+    sponsor: { label: 'Homiy', color: 'text-[#FFD166]', bg: 'bg-[#6D442B]/50' },
   };
 
   return (
     <header
       className={`sticky top-0 z-50 w-full transition-all duration-300 ${
         scrolled
-          ? 'bg-[#1E1916]/96 backdrop-blur-2xl backdrop-saturate-150 border-b border-[#8B5A3C]/45 shadow-[0_12px_32px_-12px_rgba(28,25,23,0.45)]'
-          : 'bg-[#1E1916]/92 backdrop-blur-xl backdrop-saturate-140 border-b border-[#8B5A3C]/35'
+          ? 'bg-[#0E1411]/72 backdrop-blur-2xl backdrop-saturate-150 border-b border-white/16 shadow-[0_14px_34px_-12px_rgba(0,0,0,0.55)]'
+          : 'bg-[#0E1411]/54 backdrop-blur-xl backdrop-saturate-140 border-b border-white/12'
       }`}
     >
       <div className="max-w-7xl mx-auto px-3 sm:px-6 lg:px-8">
@@ -195,7 +195,7 @@ export const Navbar: React.FC = () => {
           </div>
 
           {/* Desktop 3D Segmented Nav */}
-          <nav className="hidden xl:flex items-center rounded-full p-1 border backdrop-blur-xl bg-[#2C2420]/90 border-[#8B5A3C]/40 shadow-[0_8px_22px_-10px_rgba(0,0,0,0.35),inset_0_1px_0_rgba(255,255,255,0.08)]">
+          <nav className="hidden xl:flex items-center rounded-full p-1 border backdrop-blur-xl bg-black/30 border-white/15 shadow-[0_8px_22px_-10px_rgba(0,0,0,0.35),inset_0_1px_0_rgba(255,255,255,0.12)]">
             {navLinks.slice(0, 8).map(link => {
               const Icon = link.icon;
               const isActive =
@@ -244,8 +244,8 @@ export const Navbar: React.FC = () => {
               aria-label="Kunlik Eko-Streak kalendarini ochish"
               className={`hidden xl:inline-flex items-center gap-1.5 px-2.5 py-1.5 rounded-full border text-[11px] font-bold transition-all cursor-pointer whitespace-nowrap backdrop-blur-md ${
                 streakState.claimedToday
-                  ? 'bg-[#6D442B]/85 border-[#8B5A3C] text-white hover:bg-[#6D442B]'
-                  : 'bg-[#B84233] border-[#E06A59]/70 text-white hover:bg-[#9E3329] shadow-[0_4px_12px_rgba(184,66,51,0.35)]'
+                  ? 'bg-[#6D442B]/65 border-[#D9B69C]/35 text-white hover:bg-[#6D442B]/85'
+                  : 'bg-[#B84233]/85 border-[#E06A59]/70 text-white hover:bg-[#9E3329] shadow-[0_4px_12px_rgba(184,66,51,0.35)]'
               }`}
             >
               <Flame className="w-3.5 h-3.5 text-[#FFD166] fill-[#FFD166] shrink-0" />
@@ -256,21 +256,21 @@ export const Navbar: React.FC = () => {
               </span>
             </button>
 
-            {/* Wallet Pill (Warm Brown + Crisp White) */}
+            {/* Wallet Pill (Frosted Glass + Gold EcoCoin) */}
             <motion.button
               whileHover={{ y: -1 }}
               whileTap={{ scale: 0.96 }}
               onClick={() => setActiveTab('coins')}
-              className={`hidden sm:flex items-center gap-2 pl-1.5 pr-3 py-1 rounded-full border text-xs font-extrabold cursor-pointer transition-colors bg-white text-[#1C1917] border-[#8B5A3C]/65 hover:bg-[#FAF5EE] shadow-[0_4px_12px_rgba(0,0,0,0.22)] ${
+              className={`hidden sm:flex items-center gap-2 pl-1.5 pr-3 py-1 rounded-full border text-xs font-extrabold cursor-pointer transition-colors bg-black/38 backdrop-blur-xl text-white border-[#FFD166]/40 hover:bg-black/55 shadow-[0_4px_14px_rgba(0,0,0,0.28)] ${
                 coinPopping ? 'eco-coin-pop' : ''
               }`}
             >
               <img
                 src={ecoCoin3dImg}
                 alt="EcoCoin"
-                className="w-6 h-6 rounded-full object-cover border border-[#8B5A3C]/70 shadow-xs shrink-0"
+                className="w-6 h-6 rounded-full object-cover border border-[#FFD166]/70 shadow-xs shrink-0"
               />
-              <span className="font-mono tabular-nums text-[#6D442B]">{user.ecoCoins.toLocaleString()}</span>
+              <span className="font-mono tabular-nums text-[#FFD166]">{user.ecoCoins.toLocaleString()}</span>
             </motion.button>
 
             {/* Notifications */}
@@ -278,7 +278,7 @@ export const Navbar: React.FC = () => {
               <button
                 onClick={() => setNotifDropdownOpen(!notifDropdownOpen)}
                 aria-label="Bildirishnomalar"
-                className="p-2 rounded-full border transition-colors relative cursor-pointer bg-white text-[#1C1917] border-[#8B5A3C]/45 hover:border-[#B84233] hover:text-[#B84233]"
+                className="p-2 rounded-full border transition-colors relative cursor-pointer bg-white/12 backdrop-blur-md text-white border-white/20 hover:border-[#E06A59] hover:text-[#FFD166]"
               >
                 <Bell className="w-4 h-4 sm:w-4.5 sm:h-4.5" />
                 <AnimatePresence>
@@ -287,7 +287,7 @@ export const Navbar: React.FC = () => {
                       initial={{ scale: 0 }}
                       animate={{ scale: 1 }}
                       exit={{ scale: 0 }}
-                      className="absolute top-1.5 right-1.5 w-2 h-2 rounded-full bg-[#B84233] border-2 border-white"
+                      className="absolute top-1.5 right-1.5 w-2 h-2 rounded-full bg-[#E06A59] border border-[#0E1411]"
                     />
                   )}
                 </AnimatePresence>
@@ -299,13 +299,13 @@ export const Navbar: React.FC = () => {
                     initial={{ opacity: 0, y: 10, scale: 0.95 }}
                     animate={{ opacity: 1, y: 0, scale: 1 }}
                     exit={{ opacity: 0, y: 10, scale: 0.95 }}
-                    className="fixed sm:absolute right-3 sm:right-0 left-3 sm:left-auto mt-3 sm:mt-4 sm:w-80 eco-glass-modal rounded-3xl overflow-hidden z-50 text-[#1C1917]"
+                    className="fixed sm:absolute right-3 sm:right-0 left-3 sm:left-auto mt-3 sm:mt-4 sm:w-80 eco-glass-modal rounded-3xl overflow-hidden z-50 text-white"
                   >
-                    <div className="p-4 border-b border-[#6D442B]/18 flex items-center justify-between">
-                      <h3 className="font-black uppercase tracking-wider text-xs text-[#1C1917]">
+                    <div className="p-4 border-b border-white/14 flex items-center justify-between">
+                      <h3 className="font-black uppercase tracking-wider text-xs text-white">
                         Notifikatsiyalar
                       </h3>
-                      <span className="px-2 py-0.5 bg-[#B84233]/12 text-[#B84233] border border-[#B84233]/30 rounded-full text-[10px] font-black tabular-nums">
+                      <span className="px-2 py-0.5 bg-[#B84233]/25 text-[#FCA5A5] border border-[#E06A59]/40 rounded-full text-[10px] font-black tabular-nums">
                         {unreadNotifs} Yangi
                       </span>
                     </div>
@@ -317,21 +317,21 @@ export const Navbar: React.FC = () => {
                             onClick={() => markNotificationRead(notif.id)}
                             className={`w-full p-3 rounded-2xl text-left transition-colors cursor-pointer ${
                               notif.read
-                                ? 'opacity-60'
-                                : 'bg-[#FAF5EE] hover:bg-[#EDE3D5]'
+                                ? 'opacity-60 hover:bg-white/6'
+                                : 'bg-white/10 hover:bg-white/16 border border-white/10'
                             }`}
                           >
-                            <div className="font-bold text-xs text-[#1C1917]">
+                            <div className="font-bold text-xs text-white">
                               {notif.title}
                             </div>
-                            <div className="text-[11px] mt-1 line-clamp-2 text-[#5C554E]">
+                            <div className="text-[11px] mt-1 line-clamp-2 text-[#CBD5CE]">
                               {notif.message}
                             </div>
-                            <div className="text-[9px] text-[#6D442B] mt-2 font-medium">Hozirgina</div>
+                            <div className="text-[9px] text-[#FFD166] mt-2 font-medium">Hozirgina</div>
                           </button>
                         ))
                       ) : (
-                        <div className="p-8 text-center text-[#5C554E] text-xs italic">Xabarlar mavjud emas</div>
+                        <div className="p-8 text-center text-[#CBD5CE] text-xs italic">Xabarlar mavjud emas</div>
                       )}
                     </div>
                   </motion.div>
@@ -344,9 +344,9 @@ export const Navbar: React.FC = () => {
               <motion.button
                 whileTap={{ scale: 0.95 }}
                 onClick={() => setRoleMenuOpen(!roleMenuOpen)}
-                className="flex items-center gap-1 sm:gap-2 pl-1 pr-2 sm:pr-3 py-1 rounded-full border transition-all cursor-pointer bg-white text-[#1C1917] border-[#8B5A3C]/45 hover:border-[#2D6A42]"
+                className="flex items-center gap-1 sm:gap-2 pl-1 pr-2 sm:pr-3 py-1 rounded-full border transition-all cursor-pointer bg-white/12 backdrop-blur-md text-white border-white/20 hover:border-[#6EE7B7]"
               >
-                <div className="w-7 h-7 sm:w-8 sm:h-8 rounded-full overflow-hidden border-2 border-[#6D442B]/55 bg-[#EDE3D5]">
+                <div className="w-7 h-7 sm:w-8 sm:h-8 rounded-full overflow-hidden border-2 border-[#6EE7B7]/60 bg-black/30">
                   <img
                     src={
                       user.avatarUrl && !user.avatarUrl.includes('dicebear.com')
@@ -360,10 +360,10 @@ export const Navbar: React.FC = () => {
                     className="w-full h-full object-cover"
                   />
                 </div>
-                <span className="hidden md:block text-xs font-black uppercase tracking-wide text-[#1C1917]">
+                <span className="hidden md:block text-xs font-black uppercase tracking-wide text-white">
                   {roleLabels[user.role]?.label || user.role}
                 </span>
-                <ChevronDown className={`w-3.5 h-3.5 sm:w-4 sm:h-4 text-[#6D442B] transition-transform ${roleMenuOpen ? 'rotate-180' : ''}`} />
+                <ChevronDown className={`w-3.5 h-3.5 sm:w-4 sm:h-4 text-[#D9B69C] transition-transform ${roleMenuOpen ? 'rotate-180' : ''}`} />
               </motion.button>
 
               <AnimatePresence>
@@ -372,7 +372,7 @@ export const Navbar: React.FC = () => {
                     initial={{ opacity: 0, y: 10, scale: 0.95 }}
                     animate={{ opacity: 1, y: 0, scale: 1 }}
                     exit={{ opacity: 0, y: 10, scale: 0.95 }}
-                    className="absolute right-0 mt-4 w-64 eco-glass-modal rounded-3xl overflow-hidden z-50 p-2 text-[#1C1917]"
+                    className="absolute right-0 mt-4 w-64 eco-glass-modal rounded-3xl overflow-hidden z-50 p-2 text-white"
                   >
                     <div className="p-3 mb-2 rounded-2xl eco-surface-charcoal text-white">
                       <div className="font-black text-xs truncate text-white">
@@ -390,16 +390,16 @@ export const Navbar: React.FC = () => {
                           openProfileSettings('personal');
                           setRoleMenuOpen(false);
                         }}
-                        className="w-full p-2.5 flex items-center gap-3 text-xs font-bold rounded-xl transition-colors cursor-pointer text-[#1C1917] hover:bg-[#2D6A42]/10 hover:text-[#2D6A42]"
+                        className="w-full p-2.5 flex items-center gap-3 text-xs font-bold rounded-xl transition-colors cursor-pointer text-white hover:bg-[#529963]/20 hover:text-[#6EE7B7]"
                       >
-                        <UserCheck className="w-4 h-4 text-[#2D6A42]" />
+                        <UserCheck className="w-4 h-4 text-[#6EE7B7]" />
                         Profilni Tahrirlash
                       </button>
                       <button
                         onClick={() => { setActiveTab('admin'); setRoleMenuOpen(false); }}
-                        className="w-full p-2.5 flex items-center gap-3 text-xs font-bold rounded-xl transition-colors cursor-pointer text-[#1C1917] hover:bg-[#6D442B]/10 hover:text-[#6D442B]"
+                        className="w-full p-2.5 flex items-center gap-3 text-xs font-bold rounded-xl transition-colors cursor-pointer text-white hover:bg-[#8B5A3C]/25 hover:text-[#F5D08A]"
                       >
-                        <ShieldAlert className="w-4 h-4 text-[#6D442B]" />
+                        <ShieldAlert className="w-4 h-4 text-[#F5D08A]" />
                         Kabinet
                       </button>
                       <button
@@ -408,15 +408,15 @@ export const Navbar: React.FC = () => {
                           openProfileSettings('security');
                           setRoleMenuOpen(false);
                         }}
-                        className="w-full p-2.5 flex items-center gap-3 text-xs font-bold rounded-xl transition-colors cursor-pointer text-[#1C1917] hover:bg-[#B84233]/10 hover:text-[#B84233]"
+                        className="w-full p-2.5 flex items-center gap-3 text-xs font-bold rounded-xl transition-colors cursor-pointer text-white hover:bg-[#B84233]/25 hover:text-[#FCA5A5]"
                       >
-                        <Radio className="w-4 h-4 text-[#B84233]" />
+                        <Radio className="w-4 h-4 text-[#FCA5A5]" />
                         Xavfsizlik va Sozlamalar
                       </button>
 
-                      <div className="h-px my-2 mx-2 bg-[#6D442B]/20" />
+                      <div className="h-px my-2 mx-2 bg-white/14" />
 
-                      <div className="px-3 py-1 text-[9px] font-black text-[#5C554E] uppercase tracking-widest flex items-center justify-between">
+                      <div className="px-3 py-1 text-[9px] font-black text-[#CBD5CE] uppercase tracking-widest flex items-center justify-between">
                         <span>Mavjud Rollarim</span>
                         <button
                           type="button"
@@ -424,7 +424,7 @@ export const Navbar: React.FC = () => {
                             openRoleSwitcher();
                             setRoleMenuOpen(false);
                           }}
-                          className="text-[9px] text-[#2D6A42] font-extrabold hover:underline cursor-pointer"
+                          className="text-[9px] text-[#6EE7B7] font-extrabold hover:underline cursor-pointer"
                         >
                           Almashtirish
                         </button>
@@ -458,7 +458,7 @@ export const Navbar: React.FC = () => {
                               className={`w-full p-2.5 flex items-center justify-between rounded-xl transition-all cursor-pointer ${
                                 isCurrentRole
                                   ? 'bg-gradient-to-r from-[#2D6A42] to-[#438A58] text-white shadow-sm'
-                                  : 'text-[#1C1917] hover:bg-[#EDE3D5]'
+                                  : 'text-white/90 hover:bg-white/12'
                               }`}
                             >
                               <div className="flex items-center gap-2">
@@ -469,13 +469,13 @@ export const Navbar: React.FC = () => {
                                   className={`text-[9px] font-bold px-1.5 py-0.2 rounded ${
                                     isCurrentRole
                                       ? 'bg-white/20 text-white'
-                                      : 'bg-[#2D6A42]/12 text-[#2D6A42]'
+                                      : 'bg-[#6EE7B7]/15 text-[#6EE7B7]'
                                   }`}
                                 >
                                   ✓
                                 </span>
                               </div>
-                              {isCurrentRole && <span className="w-2 h-2 rounded-full bg-[#B84233]" />}
+                              {isCurrentRole && <span className="w-2 h-2 rounded-full bg-[#E06A59]" />}
                             </button>
                           );
                         })}
@@ -486,7 +486,7 @@ export const Navbar: React.FC = () => {
                           setRoleMenuOpen(false);
                           openRoleRequestModal('ambassador');
                         }}
-                        className="w-full mt-1 p-2.5 rounded-xl bg-[#B84233]/12 hover:bg-[#B84233] border border-[#B84233]/35 text-[#B84233] hover:text-white text-[10px] font-black uppercase tracking-wider text-center transition-colors cursor-pointer"
+                        className="w-full mt-1 p-2.5 rounded-xl bg-[#B84233]/25 hover:bg-[#B84233] border border-[#E06A59]/45 text-[#FCA5A5] hover:text-white text-[10px] font-black uppercase tracking-wider text-center transition-colors cursor-pointer"
                       >
                         Yangi rolga ariza topshirish
                       </button>
@@ -503,9 +503,9 @@ export const Navbar: React.FC = () => {
             <button
               onClick={toggleTheme}
               aria-label="Mavzuni o'zgartirish"
-              className="p-2 rounded-full border transition-colors cursor-pointer bg-[#2C2420] border-[#8B5A3C]/55 text-[#F5D08A] hover:border-[#B84233]"
+              className="p-2 rounded-full border transition-colors cursor-pointer bg-white/12 backdrop-blur-md border-white/20 text-[#FFD166] hover:border-[#FFD166]"
             >
-              {theme === 'dark' ? <Sun className="w-4 h-4 sm:w-4.5 sm:h-4.5 text-[#F5D08A]" /> : <Moon className="w-4 h-4 sm:w-4.5 sm:h-4.5 text-[#D9B69C]" />}
+              {theme === 'dark' ? <Sun className="w-4 h-4 sm:w-4.5 sm:h-4.5 text-[#FFD166]" /> : <Moon className="w-4 h-4 sm:w-4.5 sm:h-4.5 text-[#D9B69C]" />}
             </button>
 
             {/* Mobile Menu Btn */}
@@ -520,16 +520,16 @@ export const Navbar: React.FC = () => {
           </div>
         </div>
 
-        {/* Compact Mobile/Tablet Streak Strip (Terracotta-Brown contrast pill) */}
+        {/* Compact Mobile/Tablet Streak Strip (Terracotta-Brown frosted glass pill) */}
         <div className="xl:hidden pb-1.5 pt-0.5 flex items-center justify-center sm:justify-end">
           <button
             type="button"
             onClick={openDailyStreakModal}
             aria-label="Kunlik Eko-Streak kalendarini ochish"
-            className={`group inline-flex max-w-full items-center gap-1.5 px-3 py-0.5 rounded-full border text-[11px] font-bold transition-all cursor-pointer whitespace-nowrap shadow-xs ${
+            className={`group inline-flex max-w-full items-center gap-1.5 px-3 py-0.5 rounded-full border backdrop-blur-md text-[11px] font-bold transition-all cursor-pointer whitespace-nowrap shadow-xs ${
               streakState.claimedToday
-                ? 'bg-[#2C2420] border-[#8B5A3C]/65 text-white hover:border-[#B84233]'
-                : 'bg-[#9E3329] border-[#E06A59]/65 text-white hover:bg-[#B84233]'
+                ? 'bg-[#6D442B]/55 border-[#D9B69C]/35 text-white hover:border-[#E06A59]'
+                : 'bg-[#9E3329]/82 border-[#E06A59]/60 text-white hover:bg-[#B84233]'
             }`}
           >
             <Flame className="w-3.5 h-3.5 text-[#FFD166] fill-[#FFD166] shrink-0" />
@@ -561,26 +561,26 @@ export const Navbar: React.FC = () => {
                 animate={{ opacity: 1 }}
                 exit={{ opacity: 0 }}
                 onClick={() => setMobileMenuOpen(false)}
-                className="fixed inset-0 bg-[#26352A]/45 backdrop-blur-sm z-[58] xl:hidden"
+                className="fixed inset-0 bg-black/55 backdrop-blur-sm z-[58] xl:hidden"
               />
               <motion.div
                 initial={{ opacity: 0, x: 100 }}
                 animate={{ opacity: 1, x: 0 }}
                 exit={{ opacity: 0, x: 100 }}
-                className="fixed inset-y-0 right-0 w-full max-w-xs eco-glass-modal z-[60] xl:hidden border-l border-[#8B6545]/25 text-[#26352A]"
+                className="fixed inset-y-0 right-0 w-full max-w-xs eco-glass-modal z-[60] xl:hidden border-l border-white/16 text-white"
               >
                 <div className="flex flex-col h-full p-6">
                   <div className="flex items-center justify-between mb-6">
-                    <div className="font-display font-black text-xl tracking-tight text-[#26352A]">NAVIGATSIYA</div>
+                    <div className="font-display font-black text-xl tracking-tight text-white">NAVIGATSIYA</div>
                     <button
                       onClick={() => setMobileMenuOpen(false)}
-                      className="p-2 rounded-full bg-[#E8DCC5]/80 border border-[#8B6545]/22 text-[#26352A] hover:bg-[#E8DCC5] cursor-pointer"
+                      className="p-2 rounded-full bg-white/12 border border-white/18 text-white hover:bg-white/20 cursor-pointer"
                     >
                       <X className="w-5 h-5" />
                     </button>
                   </div>
 
-                  <div className="flex items-center gap-1.5 mb-4 p-1 rounded-xl bg-[#E8DCC5]/75 border border-[#8B6545]/20">
+                  <div className="flex items-center gap-1.5 mb-4 p-1 rounded-xl bg-black/35 border border-white/14">
                     {(['uz', 'ru', 'en'] as const).map(langOpt => (
                       <button
                         key={langOpt}
@@ -588,8 +588,8 @@ export const Navbar: React.FC = () => {
                         onClick={() => setLanguage(langOpt)}
                         className={`flex-1 py-1.5 rounded-lg text-[11px] font-black uppercase cursor-pointer transition-colors ${
                           language === langOpt
-                            ? 'bg-gradient-to-r from-[#3F7950] to-[#69A96B] text-[#F5F1E7] shadow-sm'
-                            : 'text-[#26352A]/75 hover:bg-[#F5F1E7]/65'
+                            ? 'bg-gradient-to-r from-[#2D6A42] to-[#529963] text-white shadow-sm'
+                            : 'text-white/75 hover:bg-white/10'
                         }`}
                       >
                         {langOpt.toUpperCase()}
@@ -607,15 +607,15 @@ export const Navbar: React.FC = () => {
                           onClick={() => { setActiveTab(link.id); setMobileMenuOpen(false); }}
                           className={`w-full flex items-center gap-3.5 p-3.5 rounded-2xl transition-all cursor-pointer ${
                             isActive
-                              ? 'bg-gradient-to-r from-[#3F7950] to-[#69A96B] text-[#F5F1E7] shadow-md shadow-[#3F7950]/20'
-                              : 'text-[#26352A] hover:bg-[#E8DCC5]/65 border border-transparent hover:border-[#8B6545]/18'
+                              ? 'bg-gradient-to-r from-[#2D6A42] to-[#529963] text-white shadow-md shadow-[#2D6A42]/30'
+                              : 'text-white/90 hover:bg-white/10 border border-transparent hover:border-white/14'
                           }`}
                         >
                           <div
                             className={`p-2 rounded-xl ${
                               isActive
-                                ? 'bg-white/20 text-[#F5F1E7]'
-                                : 'bg-[#3F7950]/12 text-[#3F7950]'
+                                ? 'bg-white/20 text-white'
+                                : 'bg-[#6EE7B7]/14 text-[#6EE7B7]'
                             }`}
                           >
                             <Icon className="w-4 h-4" />
@@ -626,7 +626,7 @@ export const Navbar: React.FC = () => {
                     })}
                   </div>
 
-                  <div className="pt-5 mt-5 border-t border-[#8B6545]/18">
+                  <div className="pt-5 mt-5 border-t border-white/14">
                     <div className="flex items-center gap-3.5 mb-4">
                       <img
                         src={
@@ -637,12 +637,12 @@ export const Navbar: React.FC = () => {
                         onError={(e) => {
                           e.currentTarget.src = realisticAvatarImg;
                         }}
-                        className="w-11 h-11 rounded-2xl border-2 border-[#3F7950]/35 object-cover"
+                        className="w-11 h-11 rounded-2xl border-2 border-[#6EE7B7]/45 object-cover"
                         alt=""
                       />
                       <div className="min-w-0">
-                        <div className="font-black text-xs text-[#26352A] truncate">{user.fullName}</div>
-                        <div className="text-[10px] uppercase tracking-widest font-bold text-[#3F7950]">
+                        <div className="font-black text-xs text-white truncate">{user.fullName}</div>
+                        <div className="text-[10px] uppercase tracking-widest font-bold text-[#6EE7B7]">
                           {roleLabels[user.role]?.label}
                         </div>
                       </div>

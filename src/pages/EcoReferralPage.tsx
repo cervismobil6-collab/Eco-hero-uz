@@ -135,7 +135,7 @@ export const EcoReferralPage: React.FC = () => {
       initial="hidden"
       animate="visible"
       variants={containerVariants}
-      className="max-w-7xl mx-auto px-3 sm:px-5 py-3 sm:py-4 pb-24 space-y-3.5 text-[#1C1917]"
+      className="max-w-7xl mx-auto px-3 sm:px-5 py-3 sm:py-4 pb-24 space-y-3.5 text-white"
     >
       {/* 1. 3D Referral Hero */}
       <motion.section variants={itemVariants}>
@@ -204,10 +204,10 @@ export const EcoReferralPage: React.FC = () => {
                 <Send className="w-4 h-4" />
               </div>
               <div>
-                <h3 className="text-sm sm:text-base font-black text-[#1C1917]">
+                <h3 className="text-sm sm:text-base font-black text-white">
                   Shaxsiy Taklif Havolangiz
                 </h3>
-                <p className="text-[11px] text-[#5C554E]">
+                <p className="text-[11px] text-[#CBD5CE]">
                   Havolani nusxalang va sinfdoshlaringizga yuboring
                 </p>
               </div>
@@ -224,7 +224,7 @@ export const EcoReferralPage: React.FC = () => {
           </div>
 
           <div className="flex flex-col xl:flex-row items-stretch gap-2 p-2 rounded-xl eco-well">
-            <div className="flex-1 px-3 py-2 rounded-lg eco-glass-input text-xs font-mono text-[#1C1917] truncate flex items-center">
+            <div className="flex-1 px-3 py-2 rounded-lg eco-glass-input text-xs font-mono text-white truncate flex items-center">
               {telegramBotLink}
             </div>
             <div className="flex items-center gap-2">
@@ -249,23 +249,23 @@ export const EcoReferralPage: React.FC = () => {
         {/* Promo Code Card */}
         <Eco3DSurface variant="card" interactiveTilt className="lg:col-span-4 p-3 sm:p-4 rounded-2xl space-y-3 border-t-4 border-t-[#6D442B]">
           <div className="space-y-1">
-            <span className="text-[10.5px] font-bold text-[#6D442B] uppercase tracking-wider">Sizning Promokodingiz</span>
-            <div className="p-2.5 rounded-xl bg-[#FAF5EE] border border-dashed border-[#6D442B]/50 flex items-center justify-between">
-              <span className="text-lg font-black text-[#6D442B] font-mono tracking-widest">
+            <span className="text-[10.5px] font-bold text-[#F5D08A] uppercase tracking-wider">Sizning Promokodingiz</span>
+            <div className="p-2.5 rounded-xl bg-black/45 backdrop-blur-md border border-dashed border-[#FFD166]/45 flex items-center justify-between">
+              <span className="text-lg font-black text-[#FFD166] font-mono tracking-widest">
                 {userReferralCode}
               </span>
               <button
                 onClick={() => copyToClipboard(userReferralCode, true)}
                 aria-label="Promokodni nusxalash"
-                className="min-h-[44px] min-w-[44px] flex items-center justify-center text-[#6D442B] hover:bg-[#6D442B]/10 rounded-lg transition-all cursor-pointer"
+                className="min-h-[44px] min-w-[44px] flex items-center justify-center text-[#FFD166] hover:bg-white/10 rounded-lg transition-all cursor-pointer"
               >
                 {copiedCode ? <Check className="w-4 h-4" /> : <Copy className="w-4 h-4" />}
               </button>
             </div>
           </div>
 
-          <form onSubmit={handleClaimManual} className="space-y-2 pt-3 border-t border-[#3F7950]/15">
-            <label className="text-[11px] font-bold text-[#73776C]">Do‘stingiz kodi bormi?</label>
+          <form onSubmit={handleClaimManual} className="space-y-2 pt-3 border-t border-white/15">
+            <label className="text-[11px] font-bold text-[#CBD5CE]">Do‘stingiz kodi bormi?</label>
             <div className="flex gap-2">
               <input
                 type="text"
@@ -288,7 +288,7 @@ export const EcoReferralPage: React.FC = () => {
                 <motion.p
                   initial={{ opacity: 0, height: 0 }}
                   animate={{ opacity: 1, height: 'auto' }}
-                  className={`text-xs font-bold text-center ${claimMessage.success ? 'text-[#3F7950]' : 'text-rose-700'}`}
+                  className={`text-xs font-bold text-center ${claimMessage.success ? 'text-[#6EE7B7]' : 'text-[#FCA5A5]'}`}
                 >
                   {claimMessage.text}
                 </motion.p>
@@ -341,15 +341,15 @@ export const EcoReferralPage: React.FC = () => {
               { step: '02', title: "Do'st Qo'shiladi", desc: "Do'stingiz birinchi marta botga kirib maktabini tanlaganda +50 EcoCoin oladi.", icon: UserPlus, iconCls: 'bg-[#B84233] text-white' },
               { step: '03', title: 'Mukofot Oling', desc: "Yangi a'zo to'liq ro'yxatdan o'tganda sizga +100 EcoCoin o'tkaziladi.", icon: Award, iconCls: 'bg-[#1E1916] text-[#FCD34D]' },
             ].map((s) => (
-              <div key={s.step} className="p-3 rounded-xl bg-white text-[#1C1917] space-y-1.5 shadow-sm">
+              <div key={s.step} className="p-3 rounded-xl bg-black/40 backdrop-blur-md border border-white/15 text-white space-y-1.5 shadow-sm">
                 <div className="flex items-center justify-between">
                   <div className={`w-8 h-8 rounded-lg flex items-center justify-center ${s.iconCls}`}>
                     <s.icon className="w-4 h-4" />
                   </div>
-                  <span className="text-base font-black text-[#6D442B]/55 font-mono">{s.step}</span>
+                  <span className="text-base font-black text-[#FFD166]/70 font-mono">{s.step}</span>
                 </div>
-                <h3 className="text-xs sm:text-sm font-black text-[#1C1917]">{s.title}</h3>
-                <p className="text-[11px] text-[#5C554E] leading-snug">{s.desc}</p>
+                <h3 className="text-xs sm:text-sm font-black text-white">{s.title}</h3>
+                <p className="text-[11px] text-[#CBD5CE] leading-snug">{s.desc}</p>
               </div>
             ))}
           </div>
@@ -371,7 +371,7 @@ export const EcoReferralPage: React.FC = () => {
           title="Takliflar Tarixi"
           subtitle="Siz taklif qilgan eko-qahramonlar ro‘yxati"
           action={
-            <div className="flex items-center p-1 rounded-xl bg-[#2C2420] w-fit">
+            <div className="flex items-center p-1 rounded-xl bg-black/45 backdrop-blur-md border border-white/15 w-fit">
               {[
                 { id: 'all', label: `Barchasi (${userReferrals.length})` },
                 { id: 'rewarded', label: `Tasdiqlangan (${verifiedCount})` },
@@ -385,7 +385,7 @@ export const EcoReferralPage: React.FC = () => {
                       ? idx === 1
                         ? 'eco-btn-crimson'
                         : 'eco-btn-neon'
-                      : 'text-[#D6CEC5] hover:text-white'
+                      : 'text-[#CBD5CE] hover:text-white'
                   }`}
                 >
                   {t.label}
@@ -398,12 +398,12 @@ export const EcoReferralPage: React.FC = () => {
         <div className="rounded-2xl eco-glass-card overflow-hidden">
           {filteredReferrals.length === 0 ? (
             <div className="p-10 text-center space-y-4">
-              <div className="w-14 h-14 rounded-2xl bg-[#2D6A42] flex items-center justify-center mx-auto text-white shadow-md">
+              <div className="w-14 h-14 rounded-2xl bg-[#2D6A42]/80 border border-[#6EE7B7]/35 flex items-center justify-center mx-auto text-white shadow-md">
                 <Target className="w-7 h-7" />
               </div>
               <div className="space-y-1">
-                <h4 className="text-base font-black text-[#1C1917]">Hali hech kim taklif qilinmagan</h4>
-                <p className="text-xs text-[#5C554E] max-w-xs mx-auto">Birinchi do‘stingizni taklif qiling va bonus tangalarni oling.</p>
+                <h4 className="text-base font-black text-white">Hali hech kim taklif qilinmagan</h4>
+                <p className="text-xs text-[#CBD5CE] max-w-xs mx-auto">Birinchi do‘stingizni taklif qiling va bonus tangalarni oling.</p>
               </div>
               <button
                 onClick={handleShareTelegram}
@@ -415,7 +415,7 @@ export const EcoReferralPage: React.FC = () => {
           ) : (
             <div className="overflow-x-auto">
               <table className="w-full text-left text-xs">
-                <thead className="sticky top-0 z-10 bg-[#1E1916] text-[10px] font-black uppercase tracking-wider text-white border-b border-[#8B5A3C]/40">
+                <thead className="sticky top-0 z-10 bg-black/60 backdrop-blur-md text-[10px] font-black uppercase tracking-wider text-white border-b border-white/15">
                   <tr>
                     <th className="px-4 sm:px-5 py-3">O‘quvchi F.I.Sh</th>
                     <th className="px-4 sm:px-5 py-3">Maktab / Tuman</th>
@@ -424,35 +424,35 @@ export const EcoReferralPage: React.FC = () => {
                     <th className="px-4 sm:px-5 py-3 text-right">Mukofot</th>
                   </tr>
                 </thead>
-                <tbody className="divide-y divide-[#3F7950]/12">
+                <tbody className="divide-y divide-white/10">
                   {filteredReferrals.map((item) => (
-                    <tr key={item.id} className="hover:bg-[#EAF3EC]/60 transition-colors">
+                    <tr key={item.id} className="hover:bg-white/8 transition-colors">
                       <td className="px-4 sm:px-5 py-3.5">
                         <div className="flex items-center gap-3">
-                          <div className="w-9 h-9 rounded-xl bg-[#EAF3EC] text-[#3F7950] font-black flex items-center justify-center text-xs border border-[#3F7950]/20 shrink-0">
+                          <div className="w-9 h-9 rounded-xl bg-[#2D6A42]/45 text-[#6EE7B7] font-black flex items-center justify-center text-xs border border-[#6EE7B7]/35 shrink-0">
                             {item.referredName.charAt(0)}
                           </div>
-                          <div className="font-bold text-[#26352A]">{item.referredName}</div>
+                          <div className="font-bold text-white">{item.referredName}</div>
                         </div>
                       </td>
-                      <td className="px-4 sm:px-5 py-3.5 text-[#73776C] font-medium">
+                      <td className="px-4 sm:px-5 py-3.5 text-[#CBD5CE] font-medium">
                         {item.referredSchool}
                       </td>
-                      <td className="px-4 sm:px-5 py-3.5 text-[#73776C] font-mono tabular-nums">
+                      <td className="px-4 sm:px-5 py-3.5 text-[#CBD5CE] font-mono tabular-nums">
                         {new Date(item.createdAt).toLocaleDateString('uz-UZ', { day: '2-digit', month: 'short', year: 'numeric' })}
                       </td>
                       <td className="px-4 sm:px-5 py-3.5">
                         {item.status === 'rewarded' ? (
-                          <span className="inline-flex items-center gap-1 px-2.5 py-1 rounded-lg bg-[#EAF3EC] text-[#3F7950] text-[10px] font-black">
+                          <span className="inline-flex items-center gap-1 px-2.5 py-1 rounded-lg bg-[#2D6A42]/35 border border-[#6EE7B7]/35 text-[#6EE7B7] text-[10px] font-black">
                             <Check className="w-3 h-3" /> Berildi
                           </span>
                         ) : (
-                          <span className="inline-flex items-center gap-1 px-2.5 py-1 rounded-lg bg-[#FAF3E3] text-[#8B6545] text-[10px] font-black">
+                          <span className="inline-flex items-center gap-1 px-2.5 py-1 rounded-lg bg-[#6D442B]/45 border border-[#FFD166]/35 text-[#FFD166] text-[10px] font-black">
                             <Clock className="w-3 h-3" /> Kutilmoqda
                           </span>
                         )}
                       </td>
-                      <td className="px-4 sm:px-5 py-3.5 text-right font-mono font-black text-[#8B6545] tabular-nums">
+                      <td className="px-4 sm:px-5 py-3.5 text-right font-mono font-black text-[#FFD166] tabular-nums">
                         +{item.rewardCoins} ECO
                       </td>
                     </tr>
@@ -467,19 +467,19 @@ export const EcoReferralPage: React.FC = () => {
       {/* QR Modal */}
       <AnimatePresence>
         {showQrModal && (
-          <div className="fixed inset-0 z-50 flex items-center justify-center bg-[#26352A]/45 backdrop-blur-sm p-4">
+          <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/65 backdrop-blur-sm p-4">
             <motion.div
               initial={{ scale: 0.94, opacity: 0 }}
               animate={{ scale: 1, opacity: 1 }}
               exit={{ scale: 0.94, opacity: 0 }}
-              className="w-full max-w-sm eco-glass-modal rounded-3xl p-6 space-y-5 text-center"
+              className="w-full max-w-sm eco-glass-modal rounded-3xl p-6 space-y-5 text-center text-white"
             >
               <div className="space-y-1">
-                <h3 className="text-xl font-black text-[#26352A]">Shaxsiy Eko-QR</h3>
-                <p className="text-xs text-[#73776C]">Sinfdoshlaringiz skaner qilib darhol qo‘shilishlari mumkin.</p>
+                <h3 className="text-xl font-black text-white">Shaxsiy Eko-QR</h3>
+                <p className="text-xs text-[#CBD5CE]">Sinfdoshlaringiz skaner qilib darhol qo‘shilishlari mumkin.</p>
               </div>
 
-              <div className="p-4 bg-white rounded-2xl inline-block border border-[#3F7950]/20 shadow-lg">
+              <div className="p-4 bg-white rounded-2xl inline-block border border-[#6EE7B7]/30 shadow-lg">
                 {qrDataUrl ? (
                   <img src={qrDataUrl} alt="EcoHero Taklif QR Kodi" className="w-48 h-48 mx-auto rounded-lg" />
                 ) : (
@@ -488,8 +488,8 @@ export const EcoReferralPage: React.FC = () => {
               </div>
 
               <div className="space-y-1">
-                <div className="text-[10px] font-bold text-[#73776C] uppercase tracking-wider">Promokod</div>
-                <div className="text-2xl font-black text-[#3F7950] font-mono tracking-widest">{userReferralCode}</div>
+                <div className="text-[10px] font-bold text-[#CBD5CE] uppercase tracking-wider">Promokod</div>
+                <div className="text-2xl font-black text-[#6EE7B7] font-mono tracking-widest">{userReferralCode}</div>
               </div>
 
               <button

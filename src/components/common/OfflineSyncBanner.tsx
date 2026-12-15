@@ -88,28 +88,28 @@ export const OfflineSyncBanner: React.FC = () => {
   return (
     <aside
       aria-label="Tarmoq holati"
-      className="sticky top-0 z-40 eco-glass-vivid border-x-0 border-t-0 border-b border-[#D6A83E]/45 text-[#26352A] px-4 py-2.5 shadow-[0_8px_24px_rgba(38,53,42,0.12)] text-xs"
+      className="sticky top-0 z-40 eco-glass-vivid border-x-0 border-t-0 border-b border-[#FFD166]/40 text-white px-4 py-2.5 shadow-[0_8px_24px_rgba(0,0,0,0.4)] text-xs"
     >
       <div className="max-w-7xl mx-auto flex flex-col sm:flex-row items-center justify-between gap-2.5">
         <div className="flex items-center gap-2.5 flex-wrap justify-center sm:justify-start">
           {!isOnline ? (
             <>
-              <WifiOff className="w-4 h-4 shrink-0 text-[#8B6545]" />
+              <WifiOff className="w-4 h-4 shrink-0 text-[#F5D08A]" />
               <span>
-                <b className="text-[#8B6545]">Oflayn Rejim:</b> Internet uzilgan. Ma'lumotlar mahalliy keshdan yuklanmoqda.
+                <b className="text-[#FFD166]">Oflayn Rejim:</b> Internet uzilgan. Ma'lumotlar mahalliy keshdan yuklanmoqda.
               </span>
             </>
           ) : (
             <>
-              <CloudUpload className="w-4 h-4 shrink-0 text-[#3F7950]" />
+              <CloudUpload className="w-4 h-4 shrink-0 text-[#6EE7B7]" />
               <span>
-                Internet tiklandi. <b className="text-[#3F7950]">{pendingCount} ta</b> oflayn kiritilgan hisobot serverga yuklanishga tayyor.
+                Internet tiklandi. <b className="text-[#6EE7B7]">{pendingCount} ta</b> oflayn kiritilgan hisobot serverga yuklanishga tayyor.
               </span>
             </>
           )}
 
           {pendingCount > 0 && (
-            <span className="px-2.5 py-0.5 rounded-lg eco-well border-[#D6A83E]/45 font-mono font-bold text-[10.5px] text-[#8B6545] tabular-nums">
+            <span className="px-2.5 py-0.5 rounded-lg eco-well border-[#FFD166]/45 font-mono font-bold text-[10.5px] text-[#FFD166] tabular-nums">
               {pendingCount} ta kutmoqda
             </span>
           )}

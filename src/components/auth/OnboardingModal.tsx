@@ -247,16 +247,16 @@ export const OnboardingModal: React.FC<OnboardingModalProps> = ({
   };
 
   return (
-    <div className="fixed inset-0 z-50 flex items-center justify-center p-3 sm:p-4 bg-[#26352A]/50 backdrop-blur-md overflow-y-auto">
+    <div className="fixed inset-0 z-50 flex items-center justify-center p-3 sm:p-4 bg-black/65 backdrop-blur-md overflow-y-auto">
       <Eco3DSurface
         variant="panel"
-        className="w-full max-w-lg rounded-3xl border-[#8B6545]/25 p-5 sm:p-6 my-6 relative text-[#26352A] shadow-[0_24px_64px_rgba(38,53,42,0.22)]"
+        className="w-full max-w-lg rounded-3xl border-white/18 p-5 sm:p-6 my-6 relative text-white shadow-[0_24px_64px_rgba(0,0,0,0.55)]"
       >
         {/* Close button (allowed in edit mode or when already onboarded) */}
         {(isEditMode || user.isOnboarded) && (
           <button
             onClick={onClose}
-            className="absolute top-4 right-4 min-w-[44px] min-h-[44px] rounded-xl text-[#73776C] hover:text-[#26352A] eco-well flex items-center justify-center transition-colors cursor-pointer"
+            className="absolute top-4 right-4 min-w-[44px] min-h-[44px] rounded-xl text-[#CBD5CE] hover:text-white eco-well flex items-center justify-center transition-colors cursor-pointer"
             aria-label="Yopish"
           >
             <X className="w-4 h-4" />
@@ -273,16 +273,16 @@ export const OnboardingModal: React.FC<OnboardingModalProps> = ({
             />
           </div>
           <div className="space-y-1 min-w-0">
-            <div className="inline-flex items-center gap-1.5 text-[10.5px] font-black uppercase tracking-[0.14em] text-[#3F7950]">
+            <div className="inline-flex items-center gap-1.5 text-[10.5px] font-black uppercase tracking-[0.14em] text-[#6EE7B7]">
               <Sparkles className="w-3.5 h-3.5 shrink-0" />
               <span>{isEditMode ? "PROFILNI TAHRIRLASH" : "BIRINCHI KIRISH · RO'YXATDAN O'TISH"}</span>
             </div>
 
-            <h2 className="font-display text-xl sm:text-2xl font-black text-[#26352A] tracking-tight">
+            <h2 className="font-display text-xl sm:text-2xl font-black text-white tracking-tight">
               {isEditMode ? "Shaxsiy Ma'lumotlarni Yangilash" : "ECO HERO Ekotizimiga Xush Kelibsiz!"}
             </h2>
 
-            <p className="text-xs text-[#73776C] leading-relaxed">
+            <p className="text-xs text-[#CBD5CE] leading-relaxed">
               {isEditMode
                 ? "Maktab, sinf va aloqa ma'lumotlaringizni to'g'irlang."
                 : "Platformadan to'liq foydalanish va sovg'alarga ega bo'lish uchun profilingizni to'ldiring."}
@@ -292,33 +292,33 @@ export const OnboardingModal: React.FC<OnboardingModalProps> = ({
 
         {/* Telegram Detection Well */}
         {telegramDetectedId && (
-          <div className="mt-3 p-3 rounded-2xl eco-well border-[#54AFA0]/35 flex items-center justify-between gap-2 text-xs text-[#26352A]">
+          <div className="mt-3 p-3 rounded-2xl eco-well border-[#38BDF8]/35 flex items-center justify-between gap-2 text-xs text-white">
             <EcoMetaLine
               items={[
                 'Telegram aniqlandi',
                 telegramDetectedUsername || `ID: ${telegramDetectedId}`,
                 'Tasdiqlangan',
               ]}
-              className="text-[#3F7950] font-semibold"
+              className="text-[#7DD3FC] font-semibold"
             />
           </div>
         )}
 
         {/* Privacy Notice Banner */}
-        <div className="mt-4 p-3.5 rounded-2xl eco-well text-xs text-[#26352A] space-y-1">
-          <div className="flex items-center gap-1.5 font-bold text-[#3F7950] text-xs">
-            <ShieldCheck className="w-4 h-4 shrink-0 text-[#3F7950]" />
+        <div className="mt-4 p-3.5 rounded-2xl eco-well text-xs text-white space-y-1">
+          <div className="flex items-center gap-1.5 font-bold text-[#6EE7B7] text-xs">
+            <ShieldCheck className="w-4 h-4 shrink-0 text-[#6EE7B7]" />
             <span>Maxfiylik va Bolalar Xavfsizligi Kafolati</span>
           </div>
-          <p className="text-[11px] text-[#73776C] leading-normal">
-            Sizning telefon raqamingiz va maktab ma'lumotlaringiz <b className="text-[#26352A]">faqat sovg'alarni topshirish</b> va hisobingizni himoya qilish uchun saqlanadi. Ular hech qachon ommaga yoki boshqa o'quvchilarga ko'rsatilmaydi.
+          <p className="text-[11px] text-[#CBD5CE] leading-normal">
+            Sizning telefon raqamingiz va maktab ma'lumotlaringiz <b className="text-white">faqat sovg'alarni topshirish</b> va hisobingizni himoya qilish uchun saqlanadi. Ular hech qachon ommaga yoki boshqa o'quvchilarga ko'rsatilmaydi.
           </p>
         </div>
 
         {error && (
-          <div className="mt-3 p-3 rounded-xl bg-rose-500/10 border border-rose-500/30 text-rose-800 text-xs space-y-2">
+          <div className="mt-3 p-3 rounded-xl bg-[#B84233]/25 backdrop-blur-md border border-[#E06A59]/45 text-[#FCA5A5] text-xs space-y-2">
             <div className="flex items-center gap-2">
-              <AlertCircle className="w-4 h-4 shrink-0 text-rose-600" />
+              <AlertCircle className="w-4 h-4 shrink-0 text-[#FCA5A5]" />
               <span>{error}</span>
             </div>
             {accountExistsError && (
@@ -341,14 +341,14 @@ export const OnboardingModal: React.FC<OnboardingModalProps> = ({
           {/* 1. Phone Number (First) */}
           <div>
             <div className="flex items-center justify-between mb-1">
-              <label className="text-xs font-bold text-[#26352A]">
-                Telefon Raqami <span className="text-rose-500">*</span>
+              <label className="text-xs font-bold text-white">
+                Telefon Raqami <span className="text-[#FCA5A5]">*</span>
               </label>
               {isTelegramMiniApp && (
                 <button
                   type="button"
                   onClick={handleRequestTelegramContact}
-                  className="text-[10px] text-[#54AFA0] font-semibold hover:underline flex items-center gap-1 cursor-pointer"
+                  className="text-[10px] text-[#7DD3FC] font-semibold hover:underline flex items-center gap-1 cursor-pointer"
                 >
                   <Share2 className="w-3 h-3" />
                   <span>Telegramdan olish</span>
@@ -356,38 +356,38 @@ export const OnboardingModal: React.FC<OnboardingModalProps> = ({
               )}
             </div>
             <div className="relative">
-              <Phone className="w-4 h-4 absolute left-3 top-1/2 -translate-y-1/2 text-[#8B6545]" />
+              <Phone className="w-4 h-4 absolute left-3 top-1/2 -translate-y-1/2 text-[#38BDF8]" />
               <input
                 type="tel"
                 required
                 value={phoneNumber}
                 onChange={e => setPhoneNumber(e.target.value)}
                 placeholder="+998 90 123 45 67"
-                className="w-full min-h-[44px] pl-9 pr-3 py-2.5 rounded-xl eco-glass-input text-xs focus:outline-none focus:border-[#3F7950] font-mono tabular-nums"
+                className="w-full min-h-[44px] pl-9 pr-3 py-2.5 rounded-xl eco-glass-input text-xs focus:outline-none focus:border-[#6EE7B7] font-mono tabular-nums"
               />
             </div>
-            <span className="text-[10px] text-[#73776C] mt-0.5 block">
+            <span className="text-[10px] text-[#CBD5CE] mt-0.5 block">
               Biror sovrin yutganingizda siz bilan bog'lanish va yetkazish uchun kerak bo'ladi.
             </span>
           </div>
 
           {/* 2. Full Name (Second) */}
           <div>
-            <label className="text-xs font-bold text-[#26352A] block mb-1">
-              Haqiqiy Ism va Familiya <span className="text-rose-500">*</span>
+            <label className="text-xs font-bold text-white block mb-1">
+              Haqiqiy Ism va Familiya <span className="text-[#FCA5A5]">*</span>
             </label>
             <div className="relative">
-              <User className="w-4 h-4 absolute left-3 top-1/2 -translate-y-1/2 text-[#8B6545]" />
+              <User className="w-4 h-4 absolute left-3 top-1/2 -translate-y-1/2 text-[#F5D08A]" />
               <input
                 type="text"
                 required
                 value={fullName}
                 onChange={e => setFullName(e.target.value)}
                 placeholder="Masalan: Anvar Qodirov"
-                className="w-full min-h-[44px] pl-9 pr-3 py-2.5 rounded-xl eco-glass-input text-xs focus:outline-none focus:border-[#3F7950]"
+                className="w-full min-h-[44px] pl-9 pr-3 py-2.5 rounded-xl eco-glass-input text-xs focus:outline-none focus:border-[#6EE7B7]"
               />
             </div>
-            <span className="text-[10px] text-[#73776C] mt-0.5 block">
+            <span className="text-[10px] text-[#CBD5CE] mt-0.5 block">
               Sovg'ani maktabingizga rasman topshirish uchun to'liq ism-familiyangizni kiriting.
             </span>
           </div>
@@ -395,36 +395,36 @@ export const OnboardingModal: React.FC<OnboardingModalProps> = ({
           {/* 3. Region & 4. District */}
           <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
             <div>
-              <label className="text-xs font-bold text-[#26352A] block mb-1">
-                Viloyat <span className="text-rose-500">*</span>
+              <label className="text-xs font-bold text-white block mb-1">
+                Viloyat <span className="text-[#FCA5A5]">*</span>
               </label>
               <div className="relative">
-                <MapPin className="w-4 h-4 absolute left-3 top-1/2 -translate-y-1/2 text-[#8B6545] pointer-events-none" />
+                <MapPin className="w-4 h-4 absolute left-3 top-1/2 -translate-y-1/2 text-[#F5D08A] pointer-events-none" />
                 <select
                   value={region}
                   onChange={e => handleRegionChange(e.target.value)}
-                  className="w-full min-h-[44px] pl-9 pr-3 py-2.5 rounded-xl eco-glass-input text-xs focus:outline-none focus:border-[#3F7950]"
+                  className="w-full min-h-[44px] pl-9 pr-3 py-2.5 rounded-xl eco-glass-input text-xs focus:outline-none focus:border-[#6EE7B7]"
                 >
                   {UZBEKISTAN_REGIONS.map(reg => (
-                    <option key={reg} value={reg} className="bg-[#F5F1E7] text-[#26352A]">{reg}</option>
+                    <option key={reg} value={reg} className="bg-[#141B17] text-white">{reg}</option>
                   ))}
                 </select>
               </div>
             </div>
 
             <div>
-              <label className="text-xs font-bold text-[#26352A] block mb-1">
-                Shahar yoki Tuman <span className="text-rose-500">*</span>
+              <label className="text-xs font-bold text-white block mb-1">
+                Shahar yoki Tuman <span className="text-[#FCA5A5]">*</span>
               </label>
               <div className="relative">
-                <MapPin className="w-4 h-4 absolute left-3 top-1/2 -translate-y-1/2 text-[#8B6545] pointer-events-none" />
+                <MapPin className="w-4 h-4 absolute left-3 top-1/2 -translate-y-1/2 text-[#F5D08A] pointer-events-none" />
                 <select
                   value={district}
                   onChange={e => setDistrict(e.target.value)}
-                  className="w-full min-h-[44px] pl-9 pr-3 py-2.5 rounded-xl eco-glass-input text-xs focus:outline-none focus:border-[#3F7950]"
+                  className="w-full min-h-[44px] pl-9 pr-3 py-2.5 rounded-xl eco-glass-input text-xs focus:outline-none focus:border-[#6EE7B7]"
                 >
                   {(UZBEKISTAN_DISTRICTS[region] || []).map(dist => (
-                    <option key={dist} value={dist} className="bg-[#F5F1E7] text-[#26352A]">{dist}</option>
+                    <option key={dist} value={dist} className="bg-[#141B17] text-white">{dist}</option>
                   ))}
                 </select>
               </div>
@@ -434,42 +434,42 @@ export const OnboardingModal: React.FC<OnboardingModalProps> = ({
           {/* School Name & Class/Grade */}
           <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
             <div>
-              <label className="text-xs font-bold text-[#26352A] block mb-1">
-                Maktab Raqami yoki Nomi <span className="text-rose-500">*</span>
+              <label className="text-xs font-bold text-white block mb-1">
+                Maktab Raqami yoki Nomi <span className="text-[#FCA5A5]">*</span>
               </label>
               <div className="relative">
-                <SchoolIcon className="w-4 h-4 absolute left-3 top-1/2 -translate-y-1/2 text-[#8B6545]" />
+                <SchoolIcon className="w-4 h-4 absolute left-3 top-1/2 -translate-y-1/2 text-[#6EE7B7]" />
                 <input
                   type="text"
                   required
                   value={schoolName}
                   onChange={e => setSchoolName(e.target.value)}
                   placeholder="Masalan: 17-sonli maktab"
-                  className="w-full min-h-[44px] pl-9 pr-3 py-2.5 rounded-xl eco-glass-input text-xs focus:outline-none focus:border-[#3F7950]"
+                  className="w-full min-h-[44px] pl-9 pr-3 py-2.5 rounded-xl eco-glass-input text-xs focus:outline-none focus:border-[#6EE7B7]"
                 />
               </div>
             </div>
 
             <div>
-              <label className="text-xs font-bold text-[#26352A] block mb-1">
-                Sinf <span className="text-rose-500">*</span>
+              <label className="text-xs font-bold text-white block mb-1">
+                Sinf <span className="text-[#FCA5A5]">*</span>
               </label>
               <div className="relative">
-                <GraduationCap className="w-4 h-4 absolute left-3 top-1/2 -translate-y-1/2 text-[#8B6545] pointer-events-none" />
+                <GraduationCap className="w-4 h-4 absolute left-3 top-1/2 -translate-y-1/2 text-[#FFD166] pointer-events-none" />
                 <select
                   value={grade}
                   onChange={e => setGrade(e.target.value)}
-                  className="w-full min-h-[44px] pl-9 pr-3 py-2.5 rounded-xl eco-glass-input text-xs focus:outline-none focus:border-[#3F7950]"
+                  className="w-full min-h-[44px] pl-9 pr-3 py-2.5 rounded-xl eco-glass-input text-xs focus:outline-none focus:border-[#6EE7B7]"
                 >
-                  <option value="5-sinf" className="bg-[#F5F1E7] text-[#26352A]">5-sinf</option>
-                  <option value="6-sinf" className="bg-[#F5F1E7] text-[#26352A]">6-sinf</option>
-                  <option value="7-sinf" className="bg-[#F5F1E7] text-[#26352A]">7-sinf</option>
-                  <option value="8-sinf" className="bg-[#F5F1E7] text-[#26352A]">8-sinf</option>
-                  <option value="9-sinf" className="bg-[#F5F1E7] text-[#26352A]">9-sinf</option>
-                  <option value="10-sinf" className="bg-[#F5F1E7] text-[#26352A]">10-sinf</option>
-                  <option value="11-sinf" className="bg-[#F5F1E7] text-[#26352A]">11-sinf</option>
-                  <option value="Akademik litsey / Kollej" className="bg-[#F5F1E7] text-[#26352A]">Akademik litsey / Kollej</option>
-                  <option value="Talaba" className="bg-[#F5F1E7] text-[#26352A]">Talaba</option>
+                  <option value="5-sinf" className="bg-[#141B17] text-white">5-sinf</option>
+                  <option value="6-sinf" className="bg-[#141B17] text-white">6-sinf</option>
+                  <option value="7-sinf" className="bg-[#141B17] text-white">7-sinf</option>
+                  <option value="8-sinf" className="bg-[#141B17] text-white">8-sinf</option>
+                  <option value="9-sinf" className="bg-[#141B17] text-white">9-sinf</option>
+                  <option value="10-sinf" className="bg-[#141B17] text-white">10-sinf</option>
+                  <option value="11-sinf" className="bg-[#141B17] text-white">11-sinf</option>
+                  <option value="Akademik litsey / Kollej" className="bg-[#141B17] text-white">Akademik litsey / Kollej</option>
+                  <option value="Talaba" className="bg-[#141B17] text-white">Talaba</option>
                 </select>
               </div>
             </div>
@@ -478,28 +478,28 @@ export const OnboardingModal: React.FC<OnboardingModalProps> = ({
           {needsWebCredentials && (
             <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
               <div>
-                <label className="text-xs font-bold text-[#26352A] block mb-1">
-                  Elektron Pochta <span className="text-rose-500">*</span>
+                <label className="text-xs font-bold text-white block mb-1">
+                  Elektron Pochta <span className="text-[#FCA5A5]">*</span>
                 </label>
                 <div className="relative">
-                  <Mail className="w-4 h-4 absolute left-3 top-1/2 -translate-y-1/2 text-[#8B6545]" />
+                  <Mail className="w-4 h-4 absolute left-3 top-1/2 -translate-y-1/2 text-[#38BDF8]" />
                   <input
                     type="email"
                     required
                     value={email}
                     onChange={e => setEmail(e.target.value)}
                     placeholder="misol@maktab.uz"
-                    className="w-full min-h-[44px] pl-9 pr-3 py-2.5 rounded-xl eco-glass-input text-xs focus:outline-none focus:border-[#3F7950]"
+                    className="w-full min-h-[44px] pl-9 pr-3 py-2.5 rounded-xl eco-glass-input text-xs focus:outline-none focus:border-[#6EE7B7]"
                   />
                 </div>
               </div>
 
               <div>
-                <label className="text-xs font-bold text-[#26352A] block mb-1">
-                  Parol <span className="text-rose-500">*</span>
+                <label className="text-xs font-bold text-white block mb-1">
+                  Parol <span className="text-[#FCA5A5]">*</span>
                 </label>
                 <div className="relative">
-                  <Lock className="w-4 h-4 absolute left-3 top-1/2 -translate-y-1/2 text-[#8B6545]" />
+                  <Lock className="w-4 h-4 absolute left-3 top-1/2 -translate-y-1/2 text-[#F5D08A]" />
                   <input
                     type="password"
                     required
@@ -507,7 +507,7 @@ export const OnboardingModal: React.FC<OnboardingModalProps> = ({
                     value={password}
                     onChange={e => setPassword(e.target.value)}
                     placeholder="Kamida 6 ta belgi"
-                    className="w-full min-h-[44px] pl-9 pr-3 py-2.5 rounded-xl eco-glass-input text-xs focus:outline-none focus:border-[#3F7950]"
+                    className="w-full min-h-[44px] pl-9 pr-3 py-2.5 rounded-xl eco-glass-input text-xs focus:outline-none focus:border-[#6EE7B7]"
                   />
                 </div>
               </div>
@@ -516,15 +516,15 @@ export const OnboardingModal: React.FC<OnboardingModalProps> = ({
 
           {/* Privacy Consent Checkbox */}
           <div className="pt-1">
-            <label className="flex items-start gap-2.5 cursor-pointer text-xs text-[#73776C]">
+            <label className="flex items-start gap-2.5 cursor-pointer text-xs text-[#CBD5CE]">
               <input
                 type="checkbox"
                 checked={privacyAccepted}
                 onChange={e => setPrivacyAccepted(e.target.checked)}
-                className="mt-0.5 rounded border-[#8B6545]/40 bg-[#FAF7F0] text-[#3F7950] focus:ring-[#3F7950] w-4 h-4 shrink-0"
+                className="mt-0.5 rounded border-white/30 bg-[#141B17] text-[#529963] focus:ring-[#6EE7B7] w-4 h-4 shrink-0"
               />
               <span className="leading-tight">
-                Men <b className="text-[#26352A]">ECO HERO</b> ekologik harakati qoidalariga rioya qilishga, ma'lumotlarim faqat shaxsiy hisobim va sovg'alar yetkazilishi uchun ishlatilishiga roziman.
+                Men <b className="text-white">ECO HERO</b> ekologik harakati qoidalariga rioya qilishga, ma'lumotlarim faqat shaxsiy hisobim va sovg'alar yetkazilishi uchun ishlatilishiga roziman.
               </span>
             </label>
           </div>
@@ -556,12 +556,12 @@ export const OnboardingModal: React.FC<OnboardingModalProps> = ({
                 onClose();
                 openAuthModal();
               }}
-              className="text-xs font-semibold text-[#3F7950] hover:underline cursor-pointer"
+              className="text-xs font-semibold text-[#6EE7B7] hover:underline cursor-pointer"
             >
               Hisobingiz bormi? Kirish yoki Google orqali davom etish
             </button>
           ) : (
-            <span className="text-[11px] text-[#73776C] block">
+            <span className="text-[11px] text-[#CBD5CE] block">
               Hisobingiz tasdiqlangan sessiya bilan himoyalangan.
             </span>
           )}
