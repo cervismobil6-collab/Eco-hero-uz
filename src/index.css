@@ -683,3 +683,59 @@
   border-top-color: rgba(15, 22, 18, 0.88) !important;
   border-bottom-color: rgba(15, 22, 18, 0.88) !important;
 }
+
+/* Universal Responsive & Smart TV Adaptations (320px to 3840px 4K TVs) */
+.tv-focus {
+  transition: all 0.2s cubic-bezier(0.22, 1, 0.36, 1);
+}
+.tv-focus:focus-visible,
+.tv-focus:focus {
+  outline: none !important;
+  box-shadow: 0 0 0 4px rgba(110, 231, 183, 0.75), 0 0 24px rgba(110, 231, 183, 0.45) !important;
+  transform: scale(1.02);
+  z-index: 40;
+}
+
+.tv-container {
+  width: 100%;
+  max-width: 1440px;
+  margin-left: auto;
+  margin-right: auto;
+  padding-left: clamp(1rem, 3vw, 3rem);
+  padding-right: clamp(1rem, 3vw, 3rem);
+}
+
+@media (min-width: 1920px) {
+  .tv-container {
+    max-width: 1760px;
+  }
+  body {
+    font-size: 1.05rem;
+  }
+}
+
+@media (min-width: 2560px) {
+  .tv-container {
+    max-width: 2320px;
+  }
+  body {
+    font-size: 1.15rem;
+  }
+}
+
+@media (min-width: 3840px) {
+  .tv-container {
+    max-width: 3300px;
+  }
+  body {
+    font-size: 1.35rem;
+  }
+}
+
+.safe-area-bottom {
+  padding-bottom: env(safe-area-inset-bottom, 1rem);
+}
+.safe-area-top {
+  padding-top: env(safe-area-inset-top, 1rem);
+}
+
