@@ -137,47 +137,47 @@ export const MonthlyRewardWheel: React.FC<MonthlyRewardWheelProps> = ({
   const progressRatio = Math.min(100, wheelStatus.progressPercent);
 
   return (
-    <div className="space-y-4">
-      {/* Locked 10,000 Super Jackpot Showcase Banner */}
-      <div className="relative overflow-hidden rounded-2xl p-3.5 eco-glass-vivid border border-[#FFD166]/45 flex items-center justify-between gap-3">
-        <div className="flex items-center gap-3 min-w-0">
-          <div className="w-10 h-10 rounded-xl bg-[#6D442B]/55 backdrop-blur-sm border border-[#FFD166]/55 flex items-center justify-center shrink-0 relative">
-            <Crown className="w-5 h-5 text-[#FFD166]" />
-            <span className="absolute -bottom-1 -right-1 w-4.5 h-4.5 rounded-full bg-[#141B17] border border-[#FFD166]/65 flex items-center justify-center">
-              <Lock className="w-2.5 h-2.5 text-[#F5D08A]" />
+    <div className="space-y-2.5">
+      {/* Compact Locked 10,000 Super Jackpot Showcase Banner */}
+      <div className="relative overflow-hidden rounded-xl p-2.5 eco-glass-vivid border border-[#FFD166]/45 flex items-center justify-between gap-2.5">
+        <div className="flex items-center gap-2.5 min-w-0">
+          <div className="w-8 h-8 rounded-lg bg-[#6D442B]/55 backdrop-blur-sm border border-[#FFD166]/55 flex items-center justify-center shrink-0 relative">
+            <Crown className="w-4 h-4 text-[#FFD166]" />
+            <span className="absolute -bottom-1 -right-1 w-4 h-4 rounded-full bg-[#141B17] border border-[#FFD166]/65 flex items-center justify-center">
+              <Lock className="w-2 h-2 text-[#F5D08A]" />
             </span>
           </div>
           <div className="min-w-0">
             <div className="flex items-center gap-1.5 flex-wrap">
-              <span className="text-xs font-black text-[#FFD166] uppercase tracking-wide">
+              <span className="text-[11px] font-black text-[#FFD166] uppercase tracking-wide">
                 Super Jackpot
               </span>
-              <span className="px-1.5 py-0.5 rounded-md bg-[#D6A83E]/22 border border-[#FFD166]/40 text-[10px] font-bold text-[#F5D08A]">
+              <span className="px-1.5 py-0.5 rounded bg-[#D6A83E]/22 border border-[#FFD166]/40 text-[9.5px] font-bold text-[#F5D08A]">
                 Qulflangan
               </span>
             </div>
-            <p className="text-[11px] text-[#CBD5CE] truncate mt-0.5">
-              Faol sektor emas · Maxsus mavsumiy hodisa uchun ajratilgan
+            <p className="text-[10px] text-[#CBD5CE] truncate mt-0.5">
+              Maxsus mavsumiy hodisa uchun ajratilgan
             </p>
           </div>
         </div>
         <div className="text-right shrink-0">
-          <div className="font-mono tabular-nums text-base sm:text-lg font-black text-[#FFD166]">
+          <div className="font-mono tabular-nums text-sm sm:text-base font-black text-[#FFD166]">
             {MONTHLY_WHEEL_LOCKED_JACKPOT.toLocaleString()} EC
           </div>
-          <div className="text-[10px] font-semibold text-[#CBD5CE]">0% faol sektor</div>
+          <div className="text-[9.5px] font-semibold text-[#CBD5CE]">0% faol</div>
         </div>
       </div>
 
       {/* 3D Segmented Reward Wheel Container */}
-      <div className="relative flex flex-col items-center justify-center py-2">
+      <div className="relative flex flex-col items-center justify-center py-1">
         {/* Top Pointer */}
-        <div className="relative z-20 -mb-3 flex flex-col items-center">
-          <div className="w-0 h-0 border-l-[12px] border-r-[12px] border-t-[20px] border-l-transparent border-r-transparent border-t-[#FFD166] drop-shadow-[0_4px_10px_rgba(0,0,0,0.65)]" />
+        <div className="relative z-20 -mb-2.5 flex flex-col items-center">
+          <div className="w-0 h-0 border-l-[10px] border-r-[10px] border-t-[16px] border-l-transparent border-r-transparent border-t-[#FFD166] drop-shadow-[0_4px_10px_rgba(0,0,0,0.65)]" />
         </div>
 
         {/* Outer 3D Bezel */}
-        <div className="relative w-[248px] h-[248px] sm:w-[272px] sm:h-[272px] rounded-full p-2.5 bg-gradient-to-b from-[#B58A60] via-[#8B6545] to-[#52311E] border-2 border-[#FFD166]/80 shadow-[0_14px_34px_rgba(0,0,0,0.55),inset_0_2px_10px_rgba(255,255,255,0.35)]">
+        <div className="relative w-[216px] h-[216px] sm:w-[236px] sm:h-[236px] rounded-full p-2 bg-gradient-to-b from-[#B58A60] via-[#8B6545] to-[#52311E] border-2 border-[#FFD166]/80 shadow-[0_14px_34px_rgba(0,0,0,0.55),inset_0_2px_10px_rgba(255,255,255,0.35)]">
           {/* Outer Rim Dots */}
           {Array.from({ length: 12 }).map((_, dotIdx) => {
             const angle = dotIdx * 30;

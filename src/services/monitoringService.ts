@@ -1,4 +1,5 @@
 import {
+  EcoWeatherAdvice,
   MonitoringAiAnalysisResult,
   MonitoringAqiLevelId,
   MonitoringCompareResponse,
@@ -361,6 +362,237 @@ export function formatDayShortUz(isoDate?: string | null): string {
   }
 }
 
+export function classifyUvIndex(uv: number | null | undefined): {
+  labelUz: string;
+  badgeClass: string;
+  adviceUz: string;
+} {
+  if (typeof uv !== 'number' || !Number.isFinite(uv)) {
+    return {
+      labelUz: "Ma'lumot yo'q",
+      badgeClass: 'bg-white/10 text-[#CBD5CE] border-white/20',
+      adviceUz: 'UV indeksi haqida ma’lumot kelmadi.',
+    };
+  }
+  if (uv < 3) {
+    return {
+      labelUz: 'Past',
+      badgeClass: 'bg-[#2D6A42]/45 text-[#6EE7B7] border-[#6EE7B7]/40',
+      adviceUz: 'Quyosh nurlanishi past, ochiq havodagi eko-ishlar uchun qulay.',
+    };
+  }
+  if (uv < 6) {
+    return {
+      labelUz: "O'rtacha",
+      badgeClass: 'bg-[#6D442B]/45 text-[#FFD166] border-[#FFD166]/45',
+      adviceUz: 'Tush vaqtida bosh kiyim va soyabon tavsiya etiladi.',
+    };
+  }
+  if (uv < 8) {
+    return {
+      labelUz: 'Yuqori',
+      badgeClass: 'bg-[#8B5A3C]/50 text-[#FFD166] border-[#FFD166]/55',
+      adviceUz: '11:00–16:00 oralig‘ida quyoshdan himoyalaning.',
+    };
+  }
+  return {
+    labelUz: 'Juda yuqori',
+    badgeClass: 'bg-[#B84233]/45 text-[#FCA5A5] border-[#E06A59]/50',
+    adviceUz: 'Kuchli quyosh nuri! Sug‘orish va ekishni ertalab yoki kechqurun bajaring.',
+  };
+}
+
+export function formatSolarTime(iso?: string | null): string {
+  if (!iso) return '—:—';
+  const match = String(iso).match(/T(\d{2}:\d{2})/);
+  if (match?.[1]) return match[1];
+  return formatHourShort(iso);
+}
+
+export function computeDaylightProgress(
+  sunriseIso?: string | null,
+  sunsetIso?: string | null
+): {
+  sunriseLabel: string;
+  sunsetLabel: string;
+  durationLabel: string;
+  progressPct: number;
+} {
+  const sunriseLabel = formatSolarTime(sunriseIso);
+  const sunsetLabel = formatSolarTime(sunsetIso);
+  if (!sunriseIso || !sunsetIso) {
+    return { sunriseLabel, sunsetLabel, durationLabel: "Ma'lumot yo'q", progressPct: 50 };
+  }
+  const srMatch = sunriseIso.match(/T(\d{2}):(\d{2})/);
+  const ssMatch = sunsetIso.match(/T(\d{2}):(\d{2})/);
+  if (!srMatch || !ssMatch) {
+    return { sunriseLabel, sunsetLabel, durationLabel: "Ma'lumot yo'q", progressPct: 50 };
+  }
+  const srMins = Number(srMatch[1]) * 60 + Number(srMatch[2]);
+  const ssMins = Number(ssMatch[1]) * 60 + Number(ssMatch[2]);
+  const totalMins = Math.max(1, ssMins - srMins);
+  const durH = Math.floor(totalMins / 60);
+  const durM = totalMins % 60;
+
+  let nowMins = 12 * 60;
+  try {
+    const parts = new Intl.DateTimeFormat('en-GB', {
+      timeZone: 'Asia/Tashkent',
+      hour: '2-digit',
+      minute: '2-digit',
+      hour12: false,
+    }).formatToParts(new Date());
+    const h = Number(parts.find(p => p.type === 'hour')?.value ?? 12);
+    const m = Number(parts.find(p => p.type === 'minute')?.value ?? 0);
+    nowMins = (h === 24 ? 0 : h) * 60 + m;
+  } catch {
+    // ignore
+  }
+  const progressPct = Math.min(100, Math.max(0, Math.round(((nowMins - srMins) / totalMins) * 100)));
+  return {
+    sunriseLabel,
+    sunsetLabel,
+    durationLabel: `${durH}s ${String(durM).padStart(2, '0')}d`,
+    progressPct,
+  };
+}
+
+export interface RealEcoWeatherInsights extends EcoWeatherAdvice {
+  airAlertLevel: 'safe' | 'warn' | 'danger';
+  windRainAlertLevel: 'safe' | 'warn' | 'danger';
+  plantingStatus: 'favorable' | 'caution';
+  favorablePlantingDates: string[];
+}
+
+/**
+ * Computes strictly real-data-grounded Eco AI Weather guidance from actual Open-Meteo metrics.
+ * Never fabricates forecasts or missing values.
+ */
+export function deriveRealEcoWeatherAdvice(
+  snapshot: MonitoringSnapshotResponse | null
+): RealEcoWeatherInsights | null {
+  if (!snapshot) return null;
+  const w = snapshot.weather.current;
+  const a = snapshot.airQuality.current;
+  const daily = snapshot.weather.daily7d || [];
+  const hourly = snapshot.weather.hourly24h || [];
+
+  const temp = typeof w.temperature === 'number' ? w.temperature : null;
+  const humidity = typeof w.humidity === 'number' ? w.humidity : null;
+  const wind = typeof w.windSpeed === 'number' ? w.windSpeed : null;
+  const precip = typeof w.precipitationProbability === 'number' ? w.precipitationProbability : null;
+  const uv = typeof w.uvIndex === 'number' ? w.uvIndex : null;
+  const euAqi = typeof a.europeanAqi === 'number' ? a.europeanAqi : null;
+  const pm25 = typeof a.pm25 === 'number' ? a.pm25 : null;
+
+  const max24hPrecip = hourly.reduce<number>(
+    (acc, p) => (typeof p.precipitationProbability === 'number' && p.precipitationProbability > acc ? p.precipitationProbability : acc),
+    precip ?? 0
+  );
+  const max24hWind = hourly.reduce<number>(
+    (acc, p) => (typeof p.windSpeed === 'number' && p.windSpeed > acc ? p.windSpeed : acc),
+    wind ?? 0
+  );
+
+  // 1. Favorable days for tree planting from real 7-day forecast
+  const favorableDays = daily.filter(day => {
+    const tMax = day.temperatureMax;
+    const tMin = day.temperatureMin;
+    const wMax = day.windSpeedMax;
+    const pMax = day.precipitationProbabilityMax;
+    const tempOk = typeof tMax === 'number' && tMax >= 6 && tMax <= 30 && (typeof tMin !== 'number' || tMin >= -2);
+    const windOk = typeof wMax !== 'number' || wMax <= 24;
+    const rainOk = typeof pMax !== 'number' || pMax <= 65;
+    return tempOk && windOk && rainOk;
+  });
+
+  const favorableDates = favorableDays.slice(0, 3).map(d => formatDayShortUz(d.date));
+  const plantingStatus: 'favorable' | 'caution' =
+    favorableDays.length > 0 && (euAqi === null || euAqi <= 60) ? 'favorable' : 'caution';
+
+  let treePlantingUz: string;
+  if (favorableDates.length > 0) {
+    treePlantingUz = `7 kunlik real prognozga ko‘ra daraxt ekish uchun eng qulay kunlar: ${favorableDates.join(', ')} (mo‘tadil harorat va me’yoriy shamol).`;
+  } else if (daily.length > 0) {
+    treePlantingUz = `Yaqin 7 kunda harorat yoki shamol ko‘rsatkichi keskinroq; ko‘chat ekishni ertalab (07:00–10:00) shamolsiz soatlarga rejalashtiring.`;
+  } else {
+    treePlantingUz = `Haftalik harorat ma'lumotlari mavjud emas; ko‘chat ekishdan avval joriy shamol va tuproq namligini tekshiring.`;
+  }
+
+  // 2. Plant watering advice from real humidity, precipitation, temp, UV
+  let wateringAdviceUz: string;
+  if ((precip !== null && precip >= 60) || max24hPrecip >= 70) {
+    wateringAdviceUz = `Keyingi 24 soatda yog‘ingarchilik ehtimoli ${Math.round(max24hPrecip)}% gacha yetadi — o‘simliklarni qo‘shimcha sug‘orish shart emas, suvni tejang.`;
+  } else if (temp !== null && temp >= 28 && (humidity === null || humidity < 45)) {
+    wateringAdviceUz = `Havo issiq (${Math.round(temp)}°C) va namlik ${humidity !== null ? `${Math.round(humidity)}%` : 'past'}. Bug‘lanish yuqori bo‘lgani uchun sug‘orishni quyosh botgandan keyin yoki tongda bajaring.`;
+  } else if (humidity !== null && humidity >= 70) {
+    wateringAdviceUz = `Havo namligi yuqori (${Math.round(humidity)}%). Tuproq namligi uzoq saqlanadi — faqat yosh ko‘chatlarni yengil sug‘oring.`;
+  } else {
+    wateringAdviceUz = `Namlik ${humidity !== null ? `${Math.round(humidity)}%` : 'me’yoriy'}, UV indeks ${uv !== null ? uv.toFixed(1) : '—'}. O‘simliklarni kechki salqin soatlarda me’yorida sug‘orish optimal.`;
+  }
+
+  // 3. Air quality alert from real AQI & PM2.5
+  let airAlertLevel: 'safe' | 'warn' | 'danger' = 'safe';
+  let airQualityAlertUz: string;
+  if (euAqi !== null && euAqi > 60) {
+    airAlertLevel = 'danger';
+    airQualityAlertUz = `Diqqat! European AQI ${Math.round(euAqi)} (${classifyEuropeanAqi(euAqi).labelUz})${pm25 !== null ? `, PM2.5: ${Math.round(pm25 * 10) / 10} µg/m³` : ''}. Ochiq havoda jismoniy yuklamani kamaytiring va himoya niqobidan foydalaning.`;
+  } else if ((euAqi !== null && euAqi > 40) || (pm25 !== null && pm25 > 15)) {
+    airAlertLevel = 'warn';
+    airQualityAlertUz = `Havo sifati o‘rtacha/sezgir darajada (EU AQI: ${euAqi !== null ? Math.round(euAqi) : '—'}${pm25 !== null ? `, PM2.5: ${Math.round(pm25 * 10) / 10} µg/m³` : ''}). Sezgir guruhlar uzoq sayrlarni cheklashi ma’qul.`;
+  } else if (euAqi !== null) {
+    airAlertLevel = 'safe';
+    airQualityAlertUz = `Havo toza va barqaror (EU AQI: ${Math.round(euAqi)}${pm25 !== null ? `, PM2.5: ${Math.round(pm25 * 10) / 10} µg/m³` : ''}). Ochiq osmon ostidagi eko-tadbirlar uchun xavfsiz.`;
+  } else {
+    airAlertLevel = 'warn';
+    airQualityAlertUz = `Havo sifati datchigi modeli bo‘yicha ma’lumot hozircha to‘liq emas.`;
+  }
+
+  // 4. Wind & rain alert from real metrics
+  let windRainAlertLevel: 'safe' | 'warn' | 'danger' = 'safe';
+  let windRainAlertUz: string;
+  if (max24hWind >= 35 || max24hPrecip >= 75) {
+    windRainAlertLevel = 'danger';
+    windRainAlertUz = `Ogohlantirish: yaqin 24 soatda shamol ${Math.round(max24hWind)} km/s gacha yoki yog‘ingarchilik ${Math.round(max24hPrecip)}% gacha kuchayishi mumkin. Yosh ko‘chatlarga tayanch qo‘ying.`;
+  } else if (max24hWind >= 22 || max24hPrecip >= 45) {
+    windRainAlertLevel = 'warn';
+    windRainAlertUz = `Shamol (${wind !== null ? Math.round(wind) : Math.round(max24hWind)} km/s) yoki yog‘in ehtimoli (${Math.round(max24hPrecip)}%) biroz oshgan. Ochiq maydon tadbirlarini ob-havo soatlariga moslang.`;
+  } else {
+    windRainAlertLevel = 'safe';
+    windRainAlertUz = `Shamol mo‘tadil (${wind !== null ? `${Math.round(wind)} km/s` : 'me’yoriy'}), yog‘in ehtimoli past (${precip !== null ? `${Math.round(precip)}%` : '0%'}). Ob-havo barqaror.`;
+  }
+
+  // 5. Weather-matched ecological missions
+  const weatherMissionsUz: string[] = [];
+  if (airAlertLevel === 'danger' || windRainAlertLevel === 'danger') {
+    weatherMissionsUz.push("Yopiq xonada chiqindilarni saralash va plastik yig‘ish missiyasini bajaring");
+    weatherMissionsUz.push("Eco Quiz va Ekologik Akademiyada bilimingizni sinab EcoCoin yig‘ing");
+    weatherMissionsUz.push("Uyda elektr energiyasi va suvni tejash bo‘yicha kunlik nazorat olib boring");
+  } else {
+    if (favorableDates.length > 0) {
+      weatherMissionsUz.push(`Qulay kunda (${favorableDates[0]}) maktab yoki mahalla bog‘iga ko‘chat eking`);
+    }
+    if (max24hPrecip < 55) {
+      weatherMissionsUz.push("Daraxt va o‘simliklarni kechki salqinda sug‘orish hamda parvarishlash missiyasini bajaring");
+    } else {
+      weatherMissionsUz.push("Yomg‘ir suvidan bog‘dorchilikda foydalanish uchun idish tayyorlang");
+    }
+    weatherMissionsUz.push("Hudud tozaligi va plastik/qog‘oz topshirish (Eco Recycle) topshirig‘ida qatnashing");
+  }
+
+  return {
+    treePlantingUz,
+    wateringAdviceUz,
+    airQualityAlertUz,
+    windRainAlertUz,
+    weatherMissionsUz,
+    airAlertLevel,
+    windRainAlertLevel,
+    plantingStatus,
+    favorablePlantingDates: favorableDates,
+  };
+}
+
 function saveOfflineSnapshotSafe(snapshot: MonitoringSnapshotResponse): void {
   if (typeof window === 'undefined') return;
   try {
@@ -532,6 +764,8 @@ export async function requestMonitoringAiAnalysis(
       locationName: snapshot.location.name,
       region: snapshot.location.region,
       weatherCurrent: snapshot.weather.current,
+      weatherHourly24h: snapshot.weather.hourly24h,
+      weatherDaily7d: snapshot.weather.daily7d,
       airQualityCurrent: snapshot.airQuality.current,
       fetchedAt: snapshot.fetchedAt,
     }),

@@ -1,5 +1,16 @@
 import React, { useMemo, useState } from 'react';
-import { BarChart3, Calendar, CloudRain, Droplets, Sun, Thermometer, Wind } from 'lucide-react';
+import {
+  BarChart3,
+  Calendar,
+  Cloud,
+  CloudLightning,
+  CloudRain,
+  CloudSnow,
+  Droplets,
+  Sun,
+  Thermometer,
+  Wind,
+} from 'lucide-react';
 import {
   classifyEuropeanAqi,
   formatDayShortUz,
@@ -19,6 +30,29 @@ interface HourlyChartsProps {
   weatherHourly: MonitoringWeatherHourlyPoint[];
   airHourly: MonitoringAirQualityHourlyPoint[];
 }
+
+const MiniWeatherIcon: React.FC<{
+  kind: ReturnType<typeof wmoCodeToUzWeather>['kind'];
+  className?: string;
+}> = ({ kind, className = 'w-4 h-4' }) => {
+  switch (kind) {
+    case 'clear':
+      return <Sun className={`${className} text-[#FFD166]`} />;
+    case 'partly':
+      return <Cloud className={`${className} text-[#F5D08A]`} />;
+    case 'cloudy':
+    case 'fog':
+      return <Cloud className={`${className} text-[#CBD5CE]`} />;
+    case 'rain':
+      return <CloudRain className={`${className} text-[#38BDF8]`} />;
+    case 'snow':
+      return <CloudSnow className={`${className} text-sky-300`} />;
+    case 'storm':
+      return <CloudLightning className={`${className} text-purple-300`} />;
+    default:
+      return <Sun className={`${className} text-[#6EE7B7]`} />;
+  }
+};
 
 export const EcoMonitoringHourlyChart: React.FC<HourlyChartsProps> = ({
   weatherHourly,
@@ -265,6 +299,41 @@ export const EcoMonitoringHourlyChart: React.FC<HourlyChartsProps> = ({
                 Yog&apos;ingarchilik ehtimoli (%)
               </span>
             </div>
+
+            {/* 24-Hour Scrollable Hourly Forecast Cards */}
+            <div className="flex gap-2 overflow-x-auto scrollbar-hide pt-1 pb-0.5">
+              {weatherPoints.map((pt, idx) => {
+                const wmo = wmoCodeToUzWeather(pt.weatherCode);
+                return (
+                  <div
+                    key={`hc_${pt.time}`}
+                    className={`min-w-[72px] shrink-0 rounded-xl px-2 py-2 border text-center space-y-1 ${
+                      idx === 0
+                        ? 'bg-[#2D6A42]/45 border-[#6EE7B7]/45 text-white'
+                        : 'bg-white/6 border-white/12 text-white'
+                    }`}
+                  >
+                    <div className="font-mono text-[10px] font-bold text-[#CBD5CE] tabular-nums">
+                      {idx === 0 ? 'Hozir' : formatHourShort(pt.time)}
+                    </div>
+                    <div className="flex justify-center">
+                      <MiniWeatherIcon kind={wmo.kind} className="w-4 h-4" />
+                    </div>
+                    <div className="font-mono text-xs font-black text-white tabular-nums">
+                      {typeof pt.temperature === 'number' ? `${Math.round(pt.temperature)}°` : '—'}
+                    </div>
+                    <div className="flex items-center justify-center gap-1 text-[9.5px] font-mono text-[#7DD3FC] tabular-nums">
+                      <CloudRain className="w-2.5 h-2.5 shrink-0" />
+                      <span>
+                        {typeof pt.precipitationProbability === 'number'
+                          ? `${Math.round(pt.precipitationProbability)}%`
+                          : '—'}
+                      </span>
+                    </div>
+                  </div>
+                );
+              })}
+            </div>
           </div>
         ) : (
           <div className="rounded-xl eco-well p-6 text-center text-xs text-[#CBD5CE]">
@@ -432,20 +501,25 @@ export const EcoMonitoringDailyChart: React.FC<{ daily7d: MonitoringWeatherDaily
                 key={day.date}
                 className="rounded-xl bg-white/8 hover:bg-white/12 border border-white/12 px-2.5 py-2 grid grid-cols-12 items-center gap-2 text-xs transition-colors"
               >
-                <div className="col-span-4 sm:col-span-3 min-w-0">
-                  <div className="font-bold text-white truncate">
-                    {idx === 0 ? 'Bugun' : formatDayShortUz(day.date)}
+                <div className="col-span-4 sm:col-span-3 flex items-center gap-2 min-w-0">
+                  <div className="w-7 h-7 rounded-lg bg-black/35 border border-white/12 flex items-center justify-center shrink-0">
+                    <MiniWeatherIcon kind={wmo.kind} className="w-4 h-4" />
                   </div>
-                  <div className="text-[10.5px] text-[#CBD5CE] truncate">{wmo.labelUz}</div>
+                  <div className="min-w-0">
+                    <div className="font-bold text-white truncate">
+                      {idx === 0 ? 'Bugun' : formatDayShortUz(day.date)}
+                    </div>
+                    <div className="text-[10px] text-[#CBD5CE] truncate">{wmo.labelUz}</div>
+                  </div>
                 </div>
 
-                <div className="col-span-3 sm:col-span-2 flex items-center gap-2 text-[11px] text-[#7DD3FC] font-mono tabular-nums font-bold">
+                <div className="col-span-3 sm:col-span-2 flex items-center gap-1.5 text-[11px] text-[#7DD3FC] font-mono tabular-nums font-bold">
                   <CloudRain className="w-3.5 h-3.5 text-[#38BDF8] shrink-0" />
                   <span>{formatNullableMetric(day.precipitationProbabilityMax, '%', 0)}</span>
                 </div>
 
-                <div className="col-span-5 sm:col-span-5 flex items-center gap-2">
-                  <span className="font-mono text-[11px] text-[#6EE7B7] w-9 text-right tabular-nums shrink-0 font-bold">
+                <div className="col-span-5 sm:col-span-4 flex items-center gap-2">
+                  <span className="font-mono text-[11px] text-[#6EE7B7] w-8 text-right tabular-nums shrink-0 font-bold">
                     {typeof day.temperatureMin === 'number'
                       ? `${Math.round(day.temperatureMin)}°`
                       : '—'}
@@ -458,16 +532,22 @@ export const EcoMonitoringDailyChart: React.FC<{ daily7d: MonitoringWeatherDaily
                       />
                     )}
                   </div>
-                  <span className="font-mono text-[11px] font-bold text-[#FCA5A5] w-9 tabular-nums shrink-0">
+                  <span className="font-mono text-[11px] font-bold text-[#FCA5A5] w-8 tabular-nums shrink-0">
                     {typeof day.temperatureMax === 'number'
                       ? `${Math.round(day.temperatureMax)}°`
                       : '—'}
                   </span>
                 </div>
 
-                <div className="hidden sm:flex sm:col-span-2 items-center justify-end gap-2 text-[10.5px] text-[#CBD5CE] font-mono tabular-nums">
-                  <Wind className="w-3.5 h-3.5 text-[#F5D08A] shrink-0" />
-                  <span>{formatNullableMetric(day.windSpeedMax, 'km/s', 0)}</span>
+                <div className="hidden sm:flex sm:col-span-3 items-center justify-end gap-2.5 text-[10.5px] text-[#CBD5CE] font-mono tabular-nums">
+                  <span className="inline-flex items-center gap-1 text-[#FFD166]">
+                    <Sun className="w-3 h-3 shrink-0" />
+                    {typeof day.uvIndexMax === 'number' ? Math.round(day.uvIndexMax) : '—'}
+                  </span>
+                  <span className="inline-flex items-center gap-1">
+                    <Wind className="w-3.5 h-3.5 text-[#F5D08A] shrink-0" />
+                    <span>{formatNullableMetric(day.windSpeedMax, 'km/s', 0)}</span>
+                  </span>
                 </div>
               </div>
             );

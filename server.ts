@@ -5465,6 +5465,8 @@ async function fetchOpenMeteoBundle(
       'uv_index_max',
       'precipitation_probability_max',
       'wind_speed_10m_max',
+      'sunrise',
+      'sunset',
     ].join(','),
     timezone: 'Asia/Tashkent',
     forecast_days: '7',
@@ -5532,6 +5534,15 @@ async function fetchOpenMeteoBundle(
   const uvFallback =
     Array.isArray(wHourly.uv_index) ? toNullableMetric(wHourly.uv_index[currentHourIdx]) : null;
 
+  const todaySunrise =
+    Array.isArray(wDaily.sunrise) && typeof wDaily.sunrise[0] === 'string'
+      ? wDaily.sunrise[0]
+      : null;
+  const todaySunset =
+    Array.isArray(wDaily.sunset) && typeof wDaily.sunset[0] === 'string'
+      ? wDaily.sunset[0]
+      : null;
+
   const weather = {
     current: {
       temperature: toNullableMetric(wCurrent.temperature_2m),
@@ -5546,6 +5557,8 @@ async function fetchOpenMeteoBundle(
       weatherCode: toNullableMetric(wCurrent.weather_code),
       isDay: typeof wCurrent.is_day === 'number' ? wCurrent.is_day === 1 : null,
       time: typeof wCurrent.time === 'string' ? wCurrent.time : null,
+      sunrise: todaySunrise,
+      sunset: todaySunset,
     },
     hourly24h: wHourIndices.map(idx => ({
       time: wHourlyTimes[idx],
@@ -5565,6 +5578,14 @@ async function fetchOpenMeteoBundle(
       precipitationProbabilityMax: toNullableMetric(wDaily.precipitation_probability_max?.[idx]),
       windSpeedMax: toNullableMetric(wDaily.wind_speed_10m_max?.[idx]),
       uvIndexMax: toNullableMetric(wDaily.uv_index_max?.[idx]),
+      sunrise:
+        Array.isArray(wDaily.sunrise) && typeof wDaily.sunrise[idx] === 'string'
+          ? wDaily.sunrise[idx]
+          : null,
+      sunset:
+        Array.isArray(wDaily.sunset) && typeof wDaily.sunset[idx] === 'string'
+          ? wDaily.sunset[idx]
+          : null,
     })),
     timezone: String(wJson?.timezone || 'Asia/Tashkent'),
     sourceLabel: 'Open-Meteo Weather API (model tahlili)',
@@ -5772,7 +5793,15 @@ app.post('/api/monitoring/ai-analysis', async (req: AuthenticatedRequest, res) =
       });
     }
 
-    const { locationName, region, weatherCurrent, airQualityCurrent, fetchedAt } = req.body || {};
+    const {
+      locationName,
+      region,
+      weatherCurrent,
+      weatherHourly24h,
+      weatherDaily7d,
+      airQualityCurrent,
+      fetchedAt,
+    } = req.body || {};
     if (!weatherCurrent && !airQualityCurrent) {
       return res.status(400).json({
         success: false,
@@ -5780,14 +5809,14 @@ app.post('/api/monitoring/ai-analysis', async (req: AuthenticatedRequest, res) =
       });
     }
 
-    const systemInstruction = `Siz EcoHero O'zbekiston platformasining ekologik tahlilchisi (ECO AI) siz.
-Vazifangiz: foydalanuvchiga taqdim etilgan REAL Open-Meteo ob-havo va havo sifati ko'rsatkichlari asosida tushunarli O'zbek tilida ekologik tahlil tayyorlash.
+    const systemInstruction = `Siz EcoHero O'zbekiston platformasining ekologik va ob-havo tahlilchisi (ECO AI WEATHER) siz.
+Vazifangiz: foydalanuvchiga taqdim etilgan REAL Open-Meteo ob-havo (joriy, 24 soatlik, 7 kunlik) va havo sifati (AQI, PM2.5, gazlar) ko'rsatkichlari asosida O'zbek tilida aniq ekologik xulosa va amaliy tavsiyalar tayyorlash.
 
 QAT'IY QOIDALAR:
-1. Faqat berilgan JSON qiymatlarga tayaning. Hech qachon yo'q yoki null qiymatlarni o'ylab topmang (agar null bo'lsa "ma'lumot mavjud emas" deb hisoblang).
+1. Faqat berilgan JSON qiymatlarga tayaning. Hech qachon yo'q, null yoki berilmagan sanalar/raqamlarni o'ylab topmang (soxta prognoz yaratmang).
 2. European AQI (0-100+) va US AQI (0-500) standartlarini aslo aralashtirmang.
-3. Ifloslanish sabablarini ehtimoliy omil sifatida yozing ("ehtimol", "bo'lishi mumkin" shaklida), qat'iy tasdiqlanmagan da'vo qilmang.
-4. Olingan ma'lumotlar Open-Meteo model tahlili ekanini eslatib o'ting (mahalliy stansiya datchigi emas).
+3. Ifloslanish sabablarini ehtimoliy omil sifatida yozing ("ehtimol", "bo'lishi mumkin").
+4. Daraxt ekish uchun qulay kunlar, o'simliklarni sug'orish, havo sifati va kuchli shamol/yog'ingarchilik ogohlantirishlari hamda ob-havoga mos eko-topshiriqlarni FAQAT real berilgan weatherDaily7d, weatherHourly24h, weatherCurrent va airQualityCurrent asosida yozing.
 5. Faqat toza JSON qaytaring, quyidagi maydonlar bilan:
 {
   "summaryUz": "2-3 gapdan iborat joriy ob-havo va havo sifati umumiy xulosasi",
@@ -5795,7 +5824,14 @@ QAT'IY QOIDALAR:
   "possibleDriversUz": ["ehtimoliy sabab 1", "ehtimoliy sabab 2", "ehtimoliy sabab 3"],
   "recommendationsUz": ["amaliy tavsiya 1", "amaliy tavsiya 2", "amaliy tavsiya 3", "amaliy tavsiya 4"],
   "sensitiveGroupsAdviceUz": "bolalar, keksalar va nafas yo'li sezgir kishilar uchun qisqa maslahat",
-  "disclaimerUz": "Ushbu tahlil Open-Meteo atmosfera modeli ma'lumotlariga asoslangan bo'lib, mahalliy jismoniy datchik o'lchovi emas."
+  "ecoWeatherAdvice": {
+    "treePlantingUz": "7 kunlik real prognozga asoslangan daraxt ekish uchun qulay kunlar va harorat/shamol izohi",
+    "wateringAdviceUz": "real namlik, yog'ingarchilik ehtimoli, harorat va UV indeksga asoslangan o'simliklarni sug'orish tavsiyasi",
+    "airQualityAlertUz": "real European AQI, US AQI va PM2.5 qiymatlariga ko'ra havo sifati ogohlantirishi yoki xavfsiz holat izohi",
+    "windRainAlertUz": "real shamol tezligi va yog'ingarchilik ehtimoliga asoslangan shamol/yomg'ir ogohlantirishi",
+    "weatherMissionsUz": ["joriy ob-havoga mos eko-topshiriq 1", "ekologik topshiriq 2", "ekologik topshiriq 3"]
+  },
+  "disclaimerUz": "Ushbu tahlil Open-Meteo atmosfera modeli ma'lumotlariga asoslangan bo'lib, soxta prognoz yaratilmagan."
 }`;
 
     const userPrompt = JSON.stringify(
@@ -5804,6 +5840,8 @@ QAT'IY QOIDALAR:
         region: String(region || "O'zbekiston"),
         fetchedAt: fetchedAt || new Date().toISOString(),
         weatherCurrent: weatherCurrent || {},
+        weatherHourly24h: Array.isArray(weatherHourly24h) ? weatherHourly24h.slice(0, 12) : [],
+        weatherDaily7d: Array.isArray(weatherDaily7d) ? weatherDaily7d.slice(0, 7) : [],
         airQualityCurrent: airQualityCurrent || {},
       },
       null,
@@ -5815,7 +5853,7 @@ QAT'IY QOIDALAR:
         contents: [
           {
             role: 'user',
-            parts: [{ text: `Quyidagi real ekologik ko'rsatkichlarni tahlil qiling:\n${userPrompt}` }],
+            parts: [{ text: `Quyidagi real ob-havo va ekologik ko'rsatkichlarni tahlil qiling:\n${userPrompt}` }],
           },
         ],
         config: {
@@ -5828,6 +5866,7 @@ QAT'IY QOIDALAR:
     );
 
     const parsed = parseModelJsonResponse(response.text);
+    const rawAdvice = parsed?.ecoWeatherAdvice || {};
     return res.json({
       success: true,
       analysis: {
@@ -5843,6 +5882,15 @@ QAT'IY QOIDALAR:
           parsed?.sensitiveGroupsAdviceUz ||
             "Sezgir guruhlar ochiq havodagi faollikni havo sifati darajasiga qarab rejalashtirishi tavsiya etiladi."
         ),
+        ecoWeatherAdvice: {
+          treePlantingUz: typeof rawAdvice.treePlantingUz === 'string' ? rawAdvice.treePlantingUz : '',
+          wateringAdviceUz: typeof rawAdvice.wateringAdviceUz === 'string' ? rawAdvice.wateringAdviceUz : '',
+          airQualityAlertUz: typeof rawAdvice.airQualityAlertUz === 'string' ? rawAdvice.airQualityAlertUz : '',
+          windRainAlertUz: typeof rawAdvice.windRainAlertUz === 'string' ? rawAdvice.windRainAlertUz : '',
+          weatherMissionsUz: Array.isArray(rawAdvice.weatherMissionsUz)
+            ? rawAdvice.weatherMissionsUz.map((x: any) => String(x)).slice(0, 4)
+            : [],
+        },
         disclaimerUz: String(
           parsed?.disclaimerUz ||
             "Ushbu tahlil Open-Meteo atmosfera modeli ma'lumotlariga asoslangan bo'lib, mahalliy jismoniy datchik o'lchovi emas."

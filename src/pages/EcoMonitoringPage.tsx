@@ -21,8 +21,13 @@ import {
   RefreshCw,
   ShieldCheck,
   Sparkles,
+  Sprout,
   Sun,
+  Sunrise,
+  Sunset,
+  Target,
   Thermometer,
+  TreeDeciduous,
   WifiOff,
   Wind,
 } from 'lucide-react';
@@ -38,6 +43,9 @@ import {
   POLLUTANT_META_LIST,
   classifyEuropeanAqi,
   classifyUsAqi,
+  classifyUvIndex,
+  computeDaylightProgress,
+  deriveRealEcoWeatherAdvice,
   evaluatePollutantStatus,
   fetchMonitoringComparison,
   fetchMonitoringSnapshot,
@@ -405,6 +413,16 @@ export const EcoMonitoringPage: React.FC = () => {
   const euAqiMeta = classifyEuropeanAqi(airCurrent?.europeanAqi);
   const usAqiMeta = classifyUsAqi(airCurrent?.usAqi);
   const weatherCondition = wmoCodeToUzWeather(weatherCurrent?.weatherCode);
+  const uvMeta = classifyUvIndex(weatherCurrent?.uvIndex);
+  const solarInfo = useMemo(
+    () =>
+      computeDaylightProgress(
+        weatherCurrent?.sunrise ?? snapshot?.weather.daily7d?.[0]?.sunrise,
+        weatherCurrent?.sunset ?? snapshot?.weather.daily7d?.[0]?.sunset
+      ),
+    [weatherCurrent?.sunrise, weatherCurrent?.sunset, snapshot?.weather.daily7d]
+  );
+  const realEcoInsights = useMemo(() => deriveRealEcoWeatherAdvice(snapshot), [snapshot]);
 
   const groupedLocations = useMemo(() => {
     const groups = new Map<string, MonitoringLocationOption[]>();
@@ -637,13 +655,19 @@ export const EcoMonitoringPage: React.FC = () => {
         <>
           {/* 3 & 4. JORIY OB-HAVO VA AQI INDIKATORI (Compact Grid) */}
           <section className="grid grid-cols-1 lg:grid-cols-12 gap-3">
-            {/* 3. JORIY OB-HAVO KARTASI */}
-            <Eco3DSurface variant="card" className="lg:col-span-7 rounded-2xl p-3 sm:p-4 space-y-3 flex flex-col justify-between border-t-4 border-t-[#B58A60]">
-              <div className="flex flex-row items-center justify-between gap-3">
+            {/* 3. JORIY OB-HAVO KARTASI (WEATHER 2.0) */}
+            <Eco3DSurface variant="card" className="lg:col-span-7 relative overflow-hidden rounded-2xl p-3 sm:p-4 space-y-3 flex flex-col justify-between border-t-4 border-t-[#B58A60]">
+              <img
+                src={ECO_PHOTOS.cleanNature}
+                alt=""
+                aria-hidden="true"
+                className="pointer-events-none absolute inset-0 w-full h-full object-cover opacity-15"
+              />
+              <div className="relative z-10 flex flex-row items-center justify-between gap-3">
                 <div className="space-y-0.5 min-w-0">
-                  <div className="inline-flex items-center gap-1 text-[10.5px] font-extrabold uppercase tracking-wider text-[#F5D08A]">
+                  <div className="inline-flex items-center gap-1.5 text-[10.5px] font-extrabold uppercase tracking-wider text-[#F5D08A]">
                     <Thermometer className="w-3.5 h-3.5 text-[#FCA5A5]" />
-                    <span>Joriy Ob-havo</span>
+                    <span>Weather 2.0 · Jonli Ob-havo</span>
                   </div>
                   <div className="flex items-baseline gap-2.5 flex-wrap">
                     <div className="font-mono text-3xl sm:text-4xl font-black text-white tabular-nums tracking-tight">
@@ -665,16 +689,16 @@ export const EcoMonitoringPage: React.FC = () => {
                   </div>
                 </div>
 
-                <div className="flex items-center gap-2 bg-black/40 text-white rounded-xl px-2.5 py-2 shrink-0 border border-white/15">
+                <div className="flex items-center gap-2 bg-black/45 backdrop-blur-md text-white rounded-xl px-2.5 py-2 shrink-0 border border-white/15">
                   <WeatherConditionIcon kind={weatherCondition.kind} className="w-7 h-7" />
                   <div className="text-[10.5px] hidden sm:block">
-                    <div className="font-bold text-white">Manba</div>
-                    <div className="text-[#CBD5CE]">Open-Meteo</div>
+                    <div className="font-bold text-white">Open-Meteo</div>
+                    <div className="text-[#6EE7B7] font-semibold">Real vaqt</div>
                   </div>
                 </div>
               </div>
 
-              <div className="grid grid-cols-3 gap-2">
+              <div className="relative z-10 grid grid-cols-3 gap-2">
                 <div className="eco-well p-2 sm:p-2.5 space-y-0.5 border-l-2 border-l-[#38BDF8]">
                   <div className="flex items-center gap-1 text-[10px] text-[#CBD5CE] font-semibold truncate">
                     <Droplets className="w-3 h-3 text-[#38BDF8] shrink-0" />
@@ -708,7 +732,7 @@ export const EcoMonitoringPage: React.FC = () => {
                 <div className="eco-well p-2 sm:p-2.5 space-y-0.5 border-l-2 border-l-[#38BDF8]">
                   <div className="flex items-center gap-1 text-[10px] text-[#CBD5CE] font-semibold truncate">
                     <CloudRain className="w-3 h-3 text-[#7DD3FC] shrink-0" />
-                    <span className="truncate">Yog&apos;in</span>
+                    <span className="truncate">Yog&apos;in ehtimoli</span>
                   </div>
                   <div className="font-mono text-xs sm:text-sm font-extrabold text-white tabular-nums">
                     {formatNullableMetric(weatherCurrent?.precipitationProbability, '%', 0)}
@@ -730,20 +754,63 @@ export const EcoMonitoringPage: React.FC = () => {
                     <Sun className="w-3 h-3 text-[#FFD166] shrink-0" />
                     <span className="truncate">UV indeks</span>
                   </div>
-                  <div className="font-mono text-xs sm:text-sm font-extrabold text-white tabular-nums">
-                    {formatNullableMetric(weatherCurrent?.uvIndex, '', 1)}
+                  <div className="flex items-center gap-1.5 flex-wrap">
+                    <span className="font-mono text-xs sm:text-sm font-extrabold text-white tabular-nums">
+                      {typeof weatherCurrent?.uvIndex === 'number'
+                        ? Math.round(weatherCurrent.uvIndex * 10) / 10
+                        : '—'}
+                    </span>
+                    <span className={`px-1.5 py-0.5 rounded text-[9px] font-bold border ${uvMeta.badgeClass}`}>
+                      {uvMeta.labelUz}
+                    </span>
                   </div>
+                </div>
+              </div>
+
+              {/* Sunrise & Sunset Solar Telemetry Strip */}
+              <div className="relative z-10 rounded-xl bg-black/35 backdrop-blur-md border border-white/15 px-3 py-2 flex items-center justify-between gap-3">
+                <div className="flex items-center gap-1.5 shrink-0">
+                  <Sunrise className="w-4 h-4 text-[#FFD166]" />
+                  <div>
+                    <div className="text-[9.5px] text-[#CBD5CE] leading-none">Quyosh chiqishi</div>
+                    <div className="font-mono text-xs font-black text-white tabular-nums mt-0.5">
+                      {solarInfo.sunriseLabel}
+                    </div>
+                  </div>
+                </div>
+
+                <div className="flex-1 min-w-[60px] space-y-1">
+                  <div className="flex items-center justify-between text-[9.5px] text-[#CBD5CE] font-mono tabular-nums">
+                    <span>Kun davomiyligi</span>
+                    <span className="text-[#F5D08A] font-bold">{solarInfo.durationLabel}</span>
+                  </div>
+                  <div className="h-1.5 rounded-full bg-white/15 overflow-hidden relative">
+                    <div
+                      style={{ width: `${solarInfo.progressPct}%` }}
+                      className="h-full rounded-full bg-gradient-to-r from-[#F5D08A] via-[#FFD166] to-[#E06A59]"
+                    />
+                  </div>
+                </div>
+
+                <div className="flex items-center gap-1.5 shrink-0 text-right">
+                  <div>
+                    <div className="text-[9.5px] text-[#CBD5CE] leading-none">Quyosh botishi</div>
+                    <div className="font-mono text-xs font-black text-white tabular-nums mt-0.5">
+                      {solarInfo.sunsetLabel}
+                    </div>
+                  </div>
+                  <Sunset className="w-4 h-4 text-[#E06A59]" />
                 </div>
               </div>
             </Eco3DSurface>
 
-            {/* 4. AQI INDIKATORI */}
+            {/* 4. AQI & PM2.5 INDIKATORI */}
             <Eco3DSurface variant="card" className="lg:col-span-5 rounded-2xl p-3 sm:p-4 space-y-2.5 flex flex-col justify-between border-t-4 border-t-[#529963]">
               <div className="space-y-2">
                 <div className="flex items-center justify-between gap-2">
                   <div className="inline-flex items-center gap-1 text-[10.5px] font-extrabold uppercase tracking-wider text-[#6EE7B7]">
                     <Eye className="w-3.5 h-3.5" />
-                    <span>Havo Sifati (AQI)</span>
+                    <span>Havo Sifati (AQI &amp; PM2.5)</span>
                   </div>
                   <span className="text-[10px] font-semibold text-[#CBD5CE]">
                     CAMS model
@@ -779,24 +846,31 @@ export const EcoMonitoringPage: React.FC = () => {
                   </p>
                 </div>
 
-                {/* Separate US AQI Card */}
-                <div className="eco-well p-2.5 flex items-center justify-between gap-2">
-                  <div className="min-w-0">
-                    <div className="text-[11px] font-bold text-white">
-                      US AQI (EPA 0–500)
+                {/* US AQI + PM2.5 Quick Pair */}
+                <div className="grid grid-cols-2 gap-2">
+                  <div className="eco-well p-2.5 flex items-center justify-between gap-1.5">
+                    <div className="min-w-0">
+                      <div className="text-[10.5px] font-bold text-white truncate">US AQI</div>
+                      <div className={`text-[9.5px] font-bold truncate ${usAqiMeta.textClass}`}>
+                        {usAqiMeta.shortLabelUz}
+                      </div>
                     </div>
-                    <div className="text-[10px] text-[#CBD5CE] truncate">
-                      AQSh standarti bo&apos;yicha indeks
-                    </div>
-                  </div>
-                  <div className="text-right shrink-0">
-                    <div className="font-mono text-base font-black text-white tabular-nums">
+                    <div className="font-mono text-base font-black text-white tabular-nums shrink-0">
                       {typeof airCurrent?.usAqi === 'number'
                         ? <AnimatedMetricNumber value={Math.round(airCurrent.usAqi)} />
                         : '—'}
                     </div>
-                    <div className={`text-[10px] font-bold ${usAqiMeta.textClass}`}>
-                      {usAqiMeta.shortLabelUz}
+                  </div>
+
+                  <div className="eco-well p-2.5 flex items-center justify-between gap-1.5 border-l-2 border-l-[#6EE7B7]">
+                    <div className="min-w-0">
+                      <div className="text-[10.5px] font-bold text-white truncate">PM2.5</div>
+                      <div className="text-[9.5px] font-semibold text-[#CBD5CE] truncate">
+                        JSST ≤ 15 µg/m³
+                      </div>
+                    </div>
+                    <div className="font-mono text-sm sm:text-base font-black text-[#6EE7B7] tabular-nums shrink-0">
+                      {typeof airCurrent?.pm25 === 'number' ? Math.round(airCurrent.pm25 * 10) / 10 : '—'}
                     </div>
                   </div>
                 </div>
@@ -906,17 +980,26 @@ export const EcoMonitoringPage: React.FC = () => {
             </div>
           </section>
 
-          {/* 7. ECO AI EKOLOGIK XULOSA (Rich Earth Brown Card with Crisp White Panels) */}
+          {/* 7. ECO AI WEATHER — REAL OB-HAVO VA EKOLOGIK TAVSIYALAR */}
           <Eco3DSurface variant="brown" className="rounded-2xl p-3 sm:p-4 space-y-3">
             <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2.5">
-              <div className="space-y-0.5">
-                <div className="inline-flex items-center gap-1 text-[10.5px] font-extrabold uppercase tracking-wider text-[#FFD166]">
-                  <Sparkles className="w-3.5 h-3.5" />
-                  <span>ECO AI — Sun&apos;iy Intellekt Tahlili</span>
+              <div className="flex items-center gap-2.5">
+                <div className="w-10 h-10 rounded-xl overflow-hidden border border-[#FFD166]/45 shrink-0 bg-black/40">
+                  <img
+                    src={ECO_PHOTOS.aiCore}
+                    alt="Eco AI Weather"
+                    className="w-full h-full object-cover"
+                  />
                 </div>
-                <h2 className="font-display text-base font-extrabold text-white tracking-tight">
-                  {snapshot?.location.name || selectedPreset.name} uchun ekologik xulosa
-                </h2>
+                <div className="space-y-0.5">
+                  <div className="inline-flex items-center gap-1 text-[10.5px] font-extrabold uppercase tracking-wider text-[#FFD166]">
+                    <Sparkles className="w-3.5 h-3.5" />
+                    <span>ECO AI WEATHER · Real ma&apos;lumotlar asosida</span>
+                  </div>
+                  <h2 className="font-display text-base font-extrabold text-white tracking-tight">
+                    {snapshot?.location.name || selectedPreset.name} uchun ekologik AI tavsiyalari
+                  </h2>
+                </div>
               </div>
 
               {snapshot && (
@@ -924,7 +1007,7 @@ export const EcoMonitoringPage: React.FC = () => {
                   type="button"
                   onClick={() => runEcoAiAnalysis(snapshot)}
                   disabled={loadingAi || !isOnline}
-                  className="min-h-[36px] px-3.5 py-1.5 rounded-xl eco-btn-charcoal text-xs font-bold inline-flex items-center gap-1.5 cursor-pointer whitespace-nowrap disabled:opacity-50"
+                  className="min-h-[36px] px-3.5 py-1.5 rounded-xl eco-btn-charcoal text-xs font-bold inline-flex items-center gap-1.5 cursor-pointer whitespace-nowrap disabled:opacity-50 self-start sm:self-auto"
                 >
                   {loadingAi ? (
                     <Loader2 className="w-3.5 h-3.5 animate-spin text-[#6EE7B7]" />
@@ -936,18 +1019,150 @@ export const EcoMonitoringPage: React.FC = () => {
               )}
             </div>
 
+            {/* Real-Data Eco AI Weather Cards (Tree Planting, Watering, AQI Alert, Wind/Rain Alert) */}
+            {realEcoInsights && (
+              <div className="grid grid-cols-1 md:grid-cols-2 gap-2.5">
+                {/* 1. Daraxt ekish uchun qulay kunlar */}
+                <div className="rounded-xl bg-black/35 backdrop-blur-md border border-[#6EE7B7]/25 p-3 flex items-start gap-2.5 text-white">
+                  <img
+                    src={ECO_PHOTOS.youthPlanting}
+                    alt="Daraxt ekish"
+                    className="w-10 h-10 rounded-lg object-cover border border-[#6EE7B7]/35 shrink-0"
+                  />
+                  <div className="space-y-1 min-w-0">
+                    <div className="flex items-center gap-1.5 text-[11px] font-extrabold text-[#6EE7B7]">
+                      <TreeDeciduous className="w-3.5 h-3.5 shrink-0" />
+                      <span>Daraxt ekish uchun qulay kunlar</span>
+                    </div>
+                    <p className="text-[11.5px] text-white/90 leading-snug">
+                      {aiAnalysis?.ecoWeatherAdvice?.treePlantingUz?.trim() || realEcoInsights.treePlantingUz}
+                    </p>
+                  </div>
+                </div>
+
+                {/* 2. O'simliklarni sug'orish bo'yicha tavsiyalar */}
+                <div className="rounded-xl bg-black/35 backdrop-blur-md border border-[#38BDF8]/25 p-3 flex items-start gap-2.5 text-white">
+                  <img
+                    src={ECO_PHOTOS.earthSprout}
+                    alt="O'simliklarni sug'orish"
+                    className="w-10 h-10 rounded-lg object-cover border border-[#38BDF8]/35 shrink-0"
+                  />
+                  <div className="space-y-1 min-w-0">
+                    <div className="flex items-center gap-1.5 text-[11px] font-extrabold text-[#7DD3FC]">
+                      <Sprout className="w-3.5 h-3.5 shrink-0" />
+                      <span>O&apos;simliklarni sug&apos;orish tavsiyasi</span>
+                    </div>
+                    <p className="text-[11.5px] text-white/90 leading-snug">
+                      {aiAnalysis?.ecoWeatherAdvice?.wateringAdviceUz?.trim() || realEcoInsights.wateringAdviceUz}
+                    </p>
+                  </div>
+                </div>
+
+                {/* 3. Havo sifati ogohlantirishi */}
+                <div
+                  className={`rounded-xl backdrop-blur-md border p-3 space-y-1 text-white ${
+                    realEcoInsights.airAlertLevel === 'danger'
+                      ? 'bg-[#B84233]/35 border-[#E06A59]/55'
+                      : realEcoInsights.airAlertLevel === 'warn'
+                      ? 'bg-[#6D442B]/45 border-[#FFD166]/45'
+                      : 'bg-black/35 border-[#6EE7B7]/25'
+                  }`}
+                >
+                  <div
+                    className={`flex items-center gap-1.5 text-[11px] font-extrabold ${
+                      realEcoInsights.airAlertLevel === 'danger'
+                        ? 'text-[#FCA5A5]'
+                        : realEcoInsights.airAlertLevel === 'warn'
+                        ? 'text-[#FFD166]'
+                        : 'text-[#6EE7B7]'
+                    }`}
+                  >
+                    <AlertTriangle className="w-3.5 h-3.5 shrink-0" />
+                    <span>Havo sifati holati va ogohlantirish</span>
+                  </div>
+                  <p className="text-[11.5px] text-white/90 leading-snug">
+                    {aiAnalysis?.ecoWeatherAdvice?.airQualityAlertUz?.trim() || realEcoInsights.airQualityAlertUz}
+                  </p>
+                </div>
+
+                {/* 4. Kuchli shamol va yog'ingarchilik haqida ogohlantirish */}
+                <div
+                  className={`rounded-xl backdrop-blur-md border p-3 space-y-1 text-white ${
+                    realEcoInsights.windRainAlertLevel === 'danger'
+                      ? 'bg-[#B84233]/35 border-[#E06A59]/55'
+                      : realEcoInsights.windRainAlertLevel === 'warn'
+                      ? 'bg-[#6D442B]/45 border-[#FFD166]/45'
+                      : 'bg-black/35 border-white/15'
+                  }`}
+                >
+                  <div
+                    className={`flex items-center gap-1.5 text-[11px] font-extrabold ${
+                      realEcoInsights.windRainAlertLevel === 'danger'
+                        ? 'text-[#FCA5A5]'
+                        : realEcoInsights.windRainAlertLevel === 'warn'
+                        ? 'text-[#FFD166]'
+                        : 'text-[#F5D08A]'
+                    }`}
+                  >
+                    <Wind className="w-3.5 h-3.5 shrink-0" />
+                    <span>Shamol va yog&apos;ingarchilik ogohlantirishi</span>
+                  </div>
+                  <p className="text-[11.5px] text-white/90 leading-snug">
+                    {aiAnalysis?.ecoWeatherAdvice?.windRainAlertUz?.trim() || realEcoInsights.windRainAlertUz}
+                  </p>
+                </div>
+              </div>
+            )}
+
+            {/* 5. Ob-havoga mos ekologik topshiriqlar */}
+            {realEcoInsights && (
+              <div className="rounded-xl bg-black/40 backdrop-blur-md border border-[#FFD166]/25 p-3 space-y-2 text-white">
+                <div className="flex flex-wrap items-center justify-between gap-2">
+                  <div className="flex items-center gap-1.5 text-[11.5px] font-extrabold text-[#FFD166]">
+                    <Target className="w-3.5 h-3.5 shrink-0" />
+                    <span>Ob-havoga mos ekologik topshiriqlar</span>
+                  </div>
+                  <button
+                    type="button"
+                    onClick={() => {
+                      triggerHaptic('light');
+                      setActiveTab('tasks');
+                    }}
+                    className="px-2.5 py-1 rounded-lg eco-btn-neon text-[10.5px] cursor-pointer whitespace-nowrap"
+                  >
+                    Missiyalarni ochish
+                  </button>
+                </div>
+                <ul className="grid grid-cols-1 sm:grid-cols-3 gap-2 text-[11px] text-white/90">
+                  {(aiAnalysis?.ecoWeatherAdvice?.weatherMissionsUz?.length
+                    ? aiAnalysis.ecoWeatherAdvice.weatherMissionsUz
+                    : realEcoInsights.weatherMissionsUz
+                  ).map((task, idx) => (
+                    <li
+                      key={idx}
+                      className="rounded-lg bg-white/8 border border-white/12 px-2.5 py-2 flex items-start gap-1.5"
+                    >
+                      <CheckCircle2 className="w-3.5 h-3.5 text-[#6EE7B7] mt-0.5 shrink-0" />
+                      <span>{task}</span>
+                    </li>
+                  ))}
+                </ul>
+              </div>
+            )}
+
+            {/* Gemini AI Deep Summary & Drivers */}
             {loadingAi ? (
-              <div className="rounded-xl bg-black/35 backdrop-blur-md border border-white/15 p-3.5 flex items-center gap-2.5 text-xs text-white">
+              <div className="rounded-xl bg-black/35 backdrop-blur-md border border-white/15 p-3 flex items-center gap-2.5 text-xs text-white">
                 <Loader2 className="w-4 h-4 animate-spin text-[#6EE7B7] shrink-0" />
                 <span>
-                  ECO AI joriy ob-havo va havo sifati ko&apos;rsatkichlarini tahlil qilmoqda...
+                  ECO AI joriy ob-havo va havo sifati ko&apos;rsatkichlari bo&apos;yicha chuqur tahlil tayyorlamoqda...
                 </span>
               </div>
             ) : aiError ? (
               <div className="rounded-xl bg-black/45 backdrop-blur-md border border-[#E06A59]/50 p-3 flex flex-col sm:flex-row sm:items-center justify-between gap-2.5 text-xs text-white">
                 <div className="flex items-start gap-2">
                   <AlertTriangle className="w-4 h-4 text-[#FCA5A5] shrink-0 mt-0.5" />
-                  <span>{aiError}</span>
+                  <span>{aiError} (Yuqoridagi real ma&apos;lumotga asoslangan tavsiyalar faol.)</span>
                 </div>
                 {snapshot && (
                   <button

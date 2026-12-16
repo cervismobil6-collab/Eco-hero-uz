@@ -1911,6 +1911,8 @@ export interface MonitoringWeatherCurrent {
   weatherCode: number | null;
   isDay: boolean | null;
   time: string | null;
+  sunrise?: string | null;
+  sunset?: string | null;
 }
 
 export interface MonitoringWeatherHourlyPoint {
@@ -1932,6 +1934,8 @@ export interface MonitoringWeatherDailyPoint {
   precipitationProbabilityMax: number | null;
   windSpeedMax: number | null;
   uvIndexMax: number | null;
+  sunrise?: string | null;
+  sunset?: string | null;
 }
 
 export interface MonitoringAirQualityCurrent {
@@ -2010,14 +2014,24 @@ export interface MonitoringCompareResponse {
   sourceLabel: string;
 }
 
+export interface EcoWeatherAdvice {
+  treePlantingUz: string;
+  wateringAdviceUz: string;
+  airQualityAlertUz: string;
+  windRainAlertUz: string;
+  weatherMissionsUz: string[];
+}
+
 export interface MonitoringAiAnalysisResult {
   summaryUz: string;
   airVerdictUz: string;
   possibleDriversUz: string[];
   recommendationsUz: string[];
   sensitiveGroupsAdviceUz: string;
+  ecoWeatherAdvice?: EcoWeatherAdvice;
   disclaimerUz: string;
   modelUsed?: string;
   generatedAt: string;
 }
+
 
