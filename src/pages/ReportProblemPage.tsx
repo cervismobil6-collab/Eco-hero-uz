@@ -533,8 +533,8 @@ export const ReportProblemPage: React.FC = () => {
   ];
 
   return (
-    <div className="pb-24 text-white">
-      <div className="max-w-4xl mx-auto px-3 sm:px-4 py-3 sm:py-4 space-y-3">
+    <div className="pb-24 md:pb-8 text-white eco-perf-section">
+      <div className="max-w-5xl min-[1920px]:max-w-6xl mx-auto px-3 sm:px-4 py-3 sm:py-4 space-y-3">
         {/* Compact 3D Eco Hero Banner */}
         <Eco3DSurface variant="charcoal" className="p-3 sm:p-4 text-white">
           <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3">

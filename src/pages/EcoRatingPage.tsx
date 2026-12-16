@@ -387,7 +387,7 @@ export const EcoRatingPage: React.FC = () => {
   }, [districtAmbDetails, ambCompactMe, ambassadorCompactList]);
 
   return (
-    <div className="max-w-7xl mx-auto px-3 sm:px-6 lg:px-8 py-3 sm:py-4 space-y-3.5 pb-24">
+    <div className="tv-container mx-auto px-3 sm:px-6 lg:px-8 py-3 sm:py-4 space-y-3.5 pb-24 md:pb-8 eco-perf-section">
       {/* Page Header — Charcoal Hero */}
       <Eco3DSurface variant="charcoal" className="p-3 sm:p-4 text-white">
         <div className="pointer-events-none absolute -right-14 -top-14 w-52 h-52 rounded-full bg-[#B84233]/20 blur-3xl" />

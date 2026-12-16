@@ -640,7 +640,7 @@ export const SchoolCaptainDashboardView: React.FC = () => {
                       ? 'bg-[#6D442B]/50 border-[#FFD166]/55'
                       : idx === 1
                       ? 'bg-[#2D6A42]/45 border-[#6EE7B7]/40'
-                      : 'bg-orange-500/20 border-orange-400/45'
+                      : 'bg-[#8B5A3C]/45 border-[#E06A59]/45'
                   }`}
                 >
                   <div className="flex items-center justify-between gap-2">
@@ -1067,10 +1067,10 @@ export const SchoolCaptainDashboardView: React.FC = () => {
         <div className="flex flex-wrap items-center justify-between gap-3">
           <div>
             <h3 className="text-sm sm:text-base font-extrabold text-white flex items-center gap-2">
-              <CheckCircle2 className="w-4 h-4 text-violet-300" />
+              <CheckCircle2 className="w-4 h-4 text-[#7DD3FC]" />
               <span>Yakuniy Tekshiruvda (Avval / Keyin Solishtirish)</span>
               {finalReviewQueue.length > 0 && (
-                <span className="px-2.5 py-0.5 rounded-full bg-violet-500/75 border border-violet-300/45 text-white text-[11px] font-black font-mono tabular-nums">
+                <span className="px-2.5 py-0.5 rounded-full bg-[#1D6FA5]/70 border border-[#38BDF8]/45 text-white text-[11px] font-black font-mono tabular-nums">
                   {finalReviewQueue.length} ta kutilmoqda
                 </span>
               )}
@@ -1097,13 +1097,13 @@ export const SchoolCaptainDashboardView: React.FC = () => {
               return (
                 <div
                   key={rep.id}
-                  className="p-4 rounded-2xl eco-glass-subtle border border-violet-400/40 space-y-3.5"
+                  className="p-4 rounded-2xl eco-glass-subtle border border-[#38BDF8]/40 space-y-3.5"
                 >
                   <div className="flex flex-wrap items-start justify-between gap-2">
                     <div className="space-y-1">
                       <div className="flex flex-wrap items-center gap-2 text-xs">
                         <span className="font-extrabold text-white text-sm">{rep.title}</span>
-                        <span className="px-2 py-0.5 rounded-md bg-violet-500/25 text-violet-200 border border-violet-400/40 font-bold text-[11px]">
+                        <span className="px-2 py-0.5 rounded-md bg-[#1D6FA5]/40 text-[#7DD3FC] border border-[#38BDF8]/40 font-bold text-[11px]">
                           {getProblemCategoryLabel(rep.category)}
                         </span>
                       </div>

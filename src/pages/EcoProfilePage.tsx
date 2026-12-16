@@ -40,6 +40,12 @@ import {
   Eco3DSurface,
   EcoMetaLine,
 } from '../components/common/Eco3DPrimitives';
+import {
+  PerfPreference,
+  getPerfPreference,
+  setPerfPreference,
+  useDeviceProfile,
+} from '../utils/devicePerformance';
 
 type ActiveSheet =
   | null
@@ -87,6 +93,8 @@ export const EcoProfilePage: React.FC = () => {
     resolvedThemeId,
     resolveSiteImage,
   } = useEco();
+  const deviceProfile = useDeviceProfile();
+  const [perfPref, setPerfPrefState] = useState<PerfPreference>(() => getPerfPreference());
 
   const fileInputRef = useRef<HTMLInputElement | null>(null);
   const [activeSheet, setActiveSheet] = useState<ActiveSheet>(null);
@@ -462,7 +470,7 @@ export const EcoProfilePage: React.FC = () => {
   };
 
   return (
-    <div className="min-h-screen text-white pb-24 pt-2.5 sm:pt-4">
+    <div className="min-h-screen text-white pb-24 md:pb-8 pt-2.5 sm:pt-4">
       <input
         ref={fileInputRef}
         type="file"
@@ -471,7 +479,7 @@ export const EcoProfilePage: React.FC = () => {
         onChange={handleAvatarSelected}
       />
 
-      <div className="max-w-2xl mx-auto px-3 sm:px-4 space-y-3">
+      <div className="max-w-3xl min-[1920px]:max-w-4xl mx-auto px-3 sm:px-4 space-y-3">
         {/* 1. 3D PROFILE HERO CARD */}
         <Eco3DSurface variant="charcoal" className="p-3 sm:p-4 text-white">
           <div className="relative z-10 flex items-center gap-3 sm:gap-4">
@@ -1344,7 +1352,7 @@ export const EcoProfilePage: React.FC = () => {
                             <span
                               key={sIdx}
                               style={{ backgroundColor: hex }}
-                              className="w-4 h-4 rounded-full border border-[#26352A]/20"
+                              className="w-4 h-4 rounded-full border border-white/25"
                             />
                           ))}
                           {selected && <Check className="w-4 h-4 ml-1 text-[#6EE7B7]" />}
@@ -1354,6 +1362,51 @@ export const EcoProfilePage: React.FC = () => {
                   })}
                 </div>
               )}
+            </div>
+
+            {/* Hardware Performance & Visual Mode */}
+            <div className="space-y-2 p-3.5 rounded-2xl eco-glass-subtle">
+              <div className="flex items-center justify-between gap-2">
+                <div className="text-xs font-bold text-white">Qurilma unumdorligi</div>
+                <span className="text-[10.5px] font-semibold text-[#6EE7B7]">
+                  {deviceProfile.perfTier === 'low'
+                    ? 'Tezkor (Yengil)'
+                    : deviceProfile.perfTier === 'balanced'
+                    ? 'Muvozanatli'
+                    : 'To‘liq 3D & Blur'}
+                </span>
+              </div>
+              <p className="text-[11px] text-[#CBD5CE]">
+                Zaif telefon yoki televizorlarda qotishni oldini olish uchun grafik aniqligini boshqaring.
+              </p>
+              <div className="grid grid-cols-3 gap-1.5 pt-1">
+                {([
+                  { id: 'auto', label: 'Avto' },
+                  { id: 'low', label: 'Tezkor' },
+                  { id: 'high', label: 'Yuqori' },
+                ] as const).map(opt => {
+                  const active = perfPref === opt.id;
+                  return (
+                    <button
+                      key={opt.id}
+                      type="button"
+                      onClick={() => {
+                        setPerfPreference(opt.id);
+                        setPerfPrefState(opt.id);
+                        triggerHaptic('light');
+                        showNotification(`Qurilma rejimi: ${opt.label}`, 'info');
+                      }}
+                      className={`tv-focus min-h-[38px] rounded-xl text-xs font-bold border transition-colors cursor-pointer ${
+                        active
+                          ? 'bg-[#2D6A42] border-[#6EE7B7]/60 text-white'
+                          : 'bg-black/35 border-white/15 text-[#CBD5CE] hover:text-white'
+                      }`}
+                    >
+                      {opt.label}
+                    </button>
+                  );
+                })}
+              </div>
             </div>
 
             <div className="flex items-center justify-between gap-3 p-3.5 rounded-2xl eco-glass-subtle">

@@ -157,8 +157,8 @@ const STATUS_LABELS: Record<string, { label: string; tone: string }> = {
   approved: { label: 'Tasdiqlangan', tone: 'text-[#7DD3FC] bg-[#1D6FA5]/45 border border-[#38BDF8]/45' },
   assigned: { label: 'Biriktirilgan', tone: 'text-indigo-200 bg-indigo-500/25 border border-indigo-400/40' },
   in_progress: { label: 'Jarayonda', tone: 'text-indigo-200 bg-indigo-500/25 border border-indigo-400/40' },
-  final_review: { label: 'Yakuniy tekshiruvda', tone: 'text-violet-200 bg-violet-500/25 border border-violet-400/40' },
-  reupload_required: { label: 'Qayta rasm so‘ralgan', tone: 'text-orange-200 bg-orange-500/25 border border-orange-400/40' },
+  final_review: { label: 'Yakuniy tekshiruvda', tone: 'text-[#7DD3FC] bg-[#1D6FA5]/45 border border-[#38BDF8]/45' },
+  reupload_required: { label: 'Qayta rasm so‘ralgan', tone: 'text-[#FFD166] bg-[#6D442B]/65 border border-[#FFD166]/45' },
   escalated: { label: 'Yuqori bosqichda', tone: 'text-[#FCA5A5] bg-[#B84233]/40 border border-[#E06A59]/45' },
   resolved: { label: 'Hal etilgan', tone: 'text-[#6EE7B7] bg-[#2D6A42]/45 border border-[#6EE7B7]/45' },
   rejected: { label: 'Rad etilgan', tone: 'text-[#CBD5CE] bg-white/12 border border-white/25' },
@@ -1084,7 +1084,7 @@ export const EcoMapPage: React.FC = () => {
   );
 
   return (
-    <div className="flex flex-col h-[calc(100dvh-5.75rem)] xl:h-[calc(100dvh-4.25rem)] w-full max-w-7xl mx-auto px-2 sm:px-4 pt-2 pb-[88px] xl:pb-2 gap-2">
+    <div className="flex flex-col h-[calc(100dvh-5.75rem)] md:h-[calc(100dvh-4.5rem)] w-full tv-container mx-auto px-2 sm:px-4 pt-2 pb-[88px] md:pb-2 gap-2">
       {/* Compact Charcoal Header with Real-Time Sync Status */}
       <header className="shrink-0 eco-surface-charcoal rounded-2xl px-3 sm:px-4 py-2 flex flex-wrap items-center justify-between gap-2">
         <div className="flex items-center gap-2.5 min-w-0">

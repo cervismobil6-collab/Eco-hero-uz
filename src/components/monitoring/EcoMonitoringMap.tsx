@@ -173,7 +173,7 @@ const GoogleMonitoringMapInner: React.FC<GoogleInnerProps> = ({
               onClick={() => onSelectPin('__active__')}
             >
               <div className="relative flex items-center justify-center cursor-pointer">
-                <span className="w-4 h-4 rounded-full bg-[#3F7950] border-2 border-[#F5F1E7] ring-4 ring-[#69A96B]/45 shadow-lg" />
+                <span className="w-4 h-4 rounded-full bg-[#2D6A42] border-2 border-white ring-4 ring-[#6EE7B7]/45 shadow-lg" />
               </div>
             </AdvancedMarker>
           </>
@@ -195,7 +195,7 @@ const GoogleMonitoringMapInner: React.FC<GoogleInnerProps> = ({
               >
                 <Pin
                   background={aqiMeta.hexColor}
-                  borderColor="#26352A"
+                  borderColor="#0E1411"
                   glyphColor="#ffffff"
                   glyphText={displayLabel}
                   scale={station.isActiveLocation ? 1.15 : 1.0}

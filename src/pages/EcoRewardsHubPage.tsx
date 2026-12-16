@@ -119,7 +119,7 @@ export const EcoRewardsHubPage: React.FC = () => {
       subtitle: "O'rgan va ishla",
       description: "Qisqa darslarni ko'ring va testdan o'ting.",
       icon: Flame,
-      color: 'text-[#8B6545]',
+      color: 'text-[#FFD166]',
       reward: '+40 EC',
       actionText: 'Darslar',
       tabKey: 'knowledge',
@@ -175,7 +175,7 @@ export const EcoRewardsHubPage: React.FC = () => {
       initial="hidden"
       animate="visible"
       variants={containerVariants}
-      className="max-w-7xl mx-auto px-3 sm:px-6 lg:px-8 py-3 sm:py-4 space-y-3.5 sm:space-y-4 pb-24 text-white"
+      className="tv-container mx-auto px-3 sm:px-6 lg:px-8 py-3 sm:py-4 space-y-3.5 sm:space-y-4 pb-24 md:pb-8 text-white eco-perf-section"
     >
       {/* Premium Nature Rewards Hub Hero */}
       <motion.section variants={itemVariants}>

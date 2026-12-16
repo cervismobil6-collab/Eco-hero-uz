@@ -1319,7 +1319,7 @@ export const AmbassadorDashboardView: React.FC = () => {
                     )}
 
                     {isReportFinalReviewStatus(rep.status) && (
-                      <div className="p-3 rounded-xl bg-violet-500/20 border border-violet-400/45 text-xs text-violet-100 font-medium">
+                      <div className="p-3 rounded-xl bg-[#1D6FA5]/30 border border-[#38BDF8]/45 text-xs text-[#E0F2FE] font-medium">
                         Maktab administratori Avval va Keyin dalillarini solishtirmoqda. Tasdiqlangandan so‘ng sizga{' '}
                         <b className="text-[#FFD166]">+200 EcoCoin</b>, o‘quvchiga <b className="text-[#6EE7B7]">+100 EcoCoin</b> beriladi.
                       </div>
@@ -1607,7 +1607,7 @@ export const AmbassadorDashboardView: React.FC = () => {
                       ? 'bg-[#6D442B]/50 border-[#FFD166]/55'
                       : idx === 1
                       ? 'eco-well !border-[#6EE7B7]/40'
-                      : 'bg-orange-500/20 border-orange-400/45'
+                      : 'bg-[#8B5A3C]/45 border-[#E06A59]/45'
                   }`}
                 >
                   <div className="flex items-center justify-between">

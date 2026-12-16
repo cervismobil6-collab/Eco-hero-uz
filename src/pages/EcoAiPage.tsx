@@ -1334,7 +1334,7 @@ export const EcoAiPage: React.FC = () => {
                     <button
                       type="button"
                       onClick={handleStopStreaming}
-                      className="min-h-[44px] min-w-[44px] flex items-center justify-center rounded-xl bg-rose-600 hover:bg-rose-500 text-white transition-colors cursor-pointer shrink-0"
+                      className="min-h-[44px] min-w-[44px] flex items-center justify-center rounded-xl bg-[#B84233] hover:bg-[#9C3527] text-white transition-colors cursor-pointer shrink-0"
                       aria-label="To'xtatish"
                     >
                       <Square className="w-4 h-4 fill-current" />
@@ -1361,8 +1361,8 @@ export const EcoAiPage: React.FC = () => {
 
         {/* MODE 2: VISION PHOTO SCANNER */}
         {mode === 'scanner' && (
-          <div className="flex-1 overflow-y-auto p-2.5 sm:p-4 pb-24 xl:pb-4">
-            <div className="max-w-5xl mx-auto grid grid-cols-1 lg:grid-cols-12 gap-3.5">
+          <div className="flex-1 overflow-y-auto p-2.5 sm:p-4 pb-24 md:pb-6">
+            <div className="max-w-6xl min-[1920px]:max-w-[1440px] mx-auto grid grid-cols-1 lg:grid-cols-12 gap-3.5">
               <Eco3DSurface variant="card" className="lg:col-span-6 rounded-2xl p-3.5 sm:p-4 space-y-3 border-t-4 border-t-[#B84233]">
                 <EcoSectionHeader
                   variant="charcoal"

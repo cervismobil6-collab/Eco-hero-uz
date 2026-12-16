@@ -136,20 +136,20 @@ export const Navbar: React.FC = () => {
 
   return (
     <header
-      className={`sticky top-0 z-50 w-full transition-all duration-300 ${
+      className={`sticky top-0 z-50 w-full transition-all duration-300 safe-area-top ${
         scrolled
-          ? 'bg-[#0E1411]/72 backdrop-blur-2xl backdrop-saturate-150 border-b border-white/16 shadow-[0_14px_34px_-12px_rgba(0,0,0,0.55)]'
-          : 'bg-[#0E1411]/54 backdrop-blur-xl backdrop-saturate-140 border-b border-white/12'
+          ? 'bg-[#0E1411]/74 backdrop-blur-2xl backdrop-saturate-150 border-b border-white/16 shadow-[0_14px_34px_-12px_rgba(0,0,0,0.55)]'
+          : 'bg-[#0E1411]/56 backdrop-blur-xl backdrop-saturate-140 border-b border-white/12'
       }`}
     >
-      <div className="max-w-7xl mx-auto px-3 sm:px-6 lg:px-8">
-        <div className="flex items-center justify-between h-14 sm:h-16 gap-2 sm:gap-3">
+      <div className="w-full max-w-[3300px] mx-auto px-3 sm:px-5 lg:px-6 min-[1920px]:px-10">
+        <div className="flex items-center justify-between h-14 sm:h-16 min-[1920px]:h-20 gap-2 sm:gap-3">
 
           {/* Logo Section */}
           <div className="flex items-center min-w-0 shrink">
             <button
               onClick={() => setActiveTab('home')}
-              className="flex items-center gap-2.5 group transition-transform active:scale-95 min-w-0 cursor-pointer"
+              className="tv-focus flex items-center gap-2.5 group transition-transform active:scale-95 min-w-0 cursor-pointer rounded-xl"
             >
               <div className="relative shrink-0">
                 <div
@@ -160,7 +160,7 @@ export const Navbar: React.FC = () => {
                     color: '#FFFFFF',
                     borderColor: 'rgba(184, 66, 51, 0.55)',
                   }}
-                  className="w-9 h-9 sm:w-10 sm:h-10 rounded-xl sm:rounded-2xl border flex items-center justify-center overflow-hidden shadow-[0_6px_18px_-4px_rgba(45,106,66,0.45),inset_0_1px_0_rgba(255,255,255,0.35)] group-hover:scale-105 transition-transform"
+                  className="w-9 h-9 sm:w-10 sm:h-10 min-[1920px]:w-11 min-[1920px]:h-11 rounded-xl sm:rounded-2xl border flex items-center justify-center overflow-hidden shadow-[0_6px_18px_-4px_rgba(45,106,66,0.45),inset_0_1px_0_rgba(255,255,255,0.35)] group-hover:scale-105 transition-transform"
                 >
                   {hasCustomLogo ? (
                     <img
@@ -174,7 +174,7 @@ export const Navbar: React.FC = () => {
                 </div>
               </div>
               <div className="flex flex-col min-w-0 text-left">
-                <span className="font-display font-extrabold text-base sm:text-[19px] tracking-tight leading-none whitespace-nowrap text-white">
+                <span className="font-display font-extrabold text-base sm:text-[19px] min-[1920px]:text-2xl tracking-tight leading-none whitespace-nowrap text-white">
                   {brandName.toLowerCase() === 'ecohero' ? (
                     <>
                       Eco<span className="text-[#69C47E]">Hero</span>
@@ -185,7 +185,7 @@ export const Navbar: React.FC = () => {
                 </span>
                 {brandSubtitle && (
                   <span
-                    className="xl:hidden text-[9px] font-bold uppercase tracking-[0.2em] mt-0.5 whitespace-nowrap text-[#D9B69C]"
+                    className="lg:hidden min-[1920px]:block text-[9px] min-[1920px]:text-[11px] font-bold uppercase tracking-[0.2em] mt-0.5 whitespace-nowrap text-[#D9B69C]"
                   >
                     {brandSubtitle}
                   </span>
@@ -194,9 +194,12 @@ export const Navbar: React.FC = () => {
             </button>
           </div>
 
-          {/* Desktop 3D Segmented Nav */}
-          <nav className="hidden xl:flex items-center rounded-full p-1 border backdrop-blur-xl bg-black/30 border-white/15 shadow-[0_8px_22px_-10px_rgba(0,0,0,0.35),inset_0_1px_0_rgba(255,255,255,0.12)]">
-            {navLinks.slice(0, 8).map(link => {
+          {/* Laptop/Desktop Quick Context Pill Strip (1024px-1919px; full nav lives in Left Sidebar) */}
+          <nav
+            aria-label="Tezkor bo'limlar"
+            className="hidden xl:flex min-[1920px]:hidden items-center rounded-full p-1 border backdrop-blur-xl bg-black/30 border-white/15 shadow-[0_8px_22px_-10px_rgba(0,0,0,0.35),inset_0_1px_0_rgba(255,255,255,0.12)]"
+          >
+            {navLinks.slice(0, 6).map(link => {
               const Icon = link.icon;
               const isActive =
                 activeTab === link.id ||
@@ -208,7 +211,7 @@ export const Navbar: React.FC = () => {
                 <button
                   key={link.id}
                   onClick={() => setActiveTab(link.id)}
-                  className={`relative flex items-center gap-1.5 px-3 py-1.5 text-xs font-bold rounded-full transition-colors whitespace-nowrap shrink-0 cursor-pointer ${
+                  className={`tv-focus relative flex items-center gap-1.5 px-3 py-1.5 text-xs font-bold rounded-full transition-colors whitespace-nowrap shrink-0 cursor-pointer ${
                     isActive
                       ? 'text-white'
                       : 'text-[#EFE8DF]/85 hover:text-white'
@@ -234,15 +237,46 @@ export const Navbar: React.FC = () => {
             })}
           </nav>
 
+          {/* Smart TV & Large Display Dedicated Navigation (>= 1920px, D-Pad Ready) */}
+          <nav
+            aria-label="Smart TV navigatsiyasi"
+            className="hidden min-[1920px]:flex items-center gap-1.5 rounded-2xl p-1.5 border backdrop-blur-xl bg-black/40 border-white/18 shadow-xl"
+          >
+            {navLinks.slice(0, 10).map(link => {
+              const Icon = link.icon;
+              const isActive =
+                activeTab === link.id ||
+                (link.id === 'missions' && activeTab === 'tasks') ||
+                (link.id === 'eco_bilim' && ['bilim', 'eco_tests'].includes(activeTab)) ||
+                (link.id === 'monitoring' &&
+                  ['eco_monitoring', 'eco-monitoring', 'eco_intelligence'].includes(activeTab));
+              return (
+                <button
+                  key={link.id}
+                  type="button"
+                  onClick={() => setActiveTab(link.id)}
+                  className={`tv-focus flex items-center gap-2 px-4 py-2.5 text-sm min-[2560px]:text-base font-bold rounded-xl transition-all whitespace-nowrap shrink-0 cursor-pointer ${
+                    isActive
+                      ? 'bg-gradient-to-r from-[#2D6A42] to-[#438A58] text-white border border-[#6EE7B7]/45 shadow-md'
+                      : 'text-[#EFE8DF]/90 hover:text-white hover:bg-white/10 border border-transparent'
+                  }`}
+                >
+                  <Icon className="w-4 h-4 min-[2560px]:w-5 min-[2560px]:h-5 shrink-0" />
+                  <span>{link.label}</span>
+                </button>
+              );
+            })}
+          </nav>
+
           {/* Right Controls */}
           <div className="flex items-center gap-1.5 sm:gap-2 shrink-0">
 
-            {/* Desktop Inline Streak Pill (Terracotta Reddish Accent) */}
+            {/* Desktop & TV Inline Streak Pill (Terracotta Reddish Accent) */}
             <button
               type="button"
               onClick={openDailyStreakModal}
               aria-label="Kunlik Eko-Streak kalendarini ochish"
-              className={`hidden xl:inline-flex items-center gap-1.5 px-2.5 py-1.5 rounded-full border text-[11px] font-bold transition-all cursor-pointer whitespace-nowrap backdrop-blur-md ${
+              className={`tv-focus hidden lg:inline-flex items-center gap-1.5 px-2.5 py-1.5 rounded-full border text-[11px] font-bold transition-all cursor-pointer whitespace-nowrap backdrop-blur-md ${
                 streakState.claimedToday
                   ? 'bg-[#6D442B]/65 border-[#D9B69C]/35 text-white hover:bg-[#6D442B]/85'
                   : 'bg-[#B84233]/85 border-[#E06A59]/70 text-white hover:bg-[#9E3329] shadow-[0_4px_12px_rgba(184,66,51,0.35)]'
@@ -503,25 +537,56 @@ export const Navbar: React.FC = () => {
             <button
               onClick={toggleTheme}
               aria-label="Mavzuni o'zgartirish"
-              className="p-2 rounded-full border transition-colors cursor-pointer bg-white/12 backdrop-blur-md border-white/20 text-[#FFD166] hover:border-[#FFD166]"
+              className="tv-focus p-2 rounded-full border transition-colors cursor-pointer bg-white/12 backdrop-blur-md border-white/20 text-[#FFD166] hover:border-[#FFD166]"
             >
               {theme === 'dark' ? <Sun className="w-4 h-4 sm:w-4.5 sm:h-4.5 text-[#FFD166]" /> : <Moon className="w-4 h-4 sm:w-4.5 sm:h-4.5 text-[#D9B69C]" />}
             </button>
 
-            {/* Mobile Menu Btn */}
+            {/* Mobile & Tablet Menu Btn */}
             <button
               onClick={() => setMobileMenuOpen(!mobileMenuOpen)}
               aria-label="Menyu"
               style={{ background: 'linear-gradient(135deg, #2D6A42 0%, #438A58 100%)', color: '#FFFFFF' }}
-              className="xl:hidden p-2 rounded-full border border-white/25 shadow-sm active:scale-90 transition-transform cursor-pointer"
+              className="tv-focus lg:hidden p-2 rounded-full border border-white/25 shadow-sm active:scale-90 transition-transform cursor-pointer"
             >
               {mobileMenuOpen ? <X className="w-4 h-4 sm:w-5 sm:h-5" /> : <Menu className="w-4 h-4 sm:w-5 sm:h-5" />}
             </button>
           </div>
         </div>
 
+        {/* Tablet Adaptive Navigation Rail (768px - 1023px) */}
+        <nav
+          aria-label="Planshet navigatsiyasi"
+          className="hidden md:flex lg:hidden items-center gap-1.5 pb-2 pt-0.5 overflow-x-auto scrollbar-hide"
+        >
+          {navLinks.slice(0, 9).map(link => {
+            const Icon = link.icon;
+            const isActive =
+              activeTab === link.id ||
+              (link.id === 'missions' && activeTab === 'tasks') ||
+              (link.id === 'eco_bilim' && ['bilim', 'eco_tests'].includes(activeTab)) ||
+              (link.id === 'monitoring' &&
+                ['eco_monitoring', 'eco-monitoring', 'eco_intelligence'].includes(activeTab));
+            return (
+              <button
+                key={link.id}
+                type="button"
+                onClick={() => setActiveTab(link.id)}
+                className={`tv-focus inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl text-xs font-bold whitespace-nowrap shrink-0 cursor-pointer transition-all ${
+                  isActive
+                    ? 'bg-gradient-to-r from-[#2D6A42] to-[#438A58] text-white border border-[#6EE7B7]/40 shadow-sm'
+                    : 'bg-white/8 text-[#EFE8DF]/88 hover:text-white hover:bg-white/14 border border-white/12'
+                }`}
+              >
+                <Icon className="w-3.5 h-3.5 shrink-0" />
+                <span>{link.label}</span>
+              </button>
+            );
+          })}
+        </nav>
+
         {/* Compact Mobile/Tablet Streak Strip (Terracotta-Brown frosted glass pill) */}
-        <div className="xl:hidden pb-1.5 pt-0.5 flex items-center justify-center sm:justify-end">
+        <div className="lg:hidden pb-1.5 pt-0.5 flex items-center justify-center sm:justify-end">
           <button
             type="button"
             onClick={openDailyStreakModal}
@@ -552,7 +617,7 @@ export const Navbar: React.FC = () => {
           </button>
         </div>
 
-        {/* Mobile Sidebar/Menu overlay */}
+        {/* Mobile & Tablet Sidebar/Menu overlay */}
         <AnimatePresence>
           {mobileMenuOpen && (
             <>
@@ -561,13 +626,13 @@ export const Navbar: React.FC = () => {
                 animate={{ opacity: 1 }}
                 exit={{ opacity: 0 }}
                 onClick={() => setMobileMenuOpen(false)}
-                className="fixed inset-0 bg-black/55 backdrop-blur-sm z-[58] xl:hidden"
+                className="fixed inset-0 bg-black/55 backdrop-blur-sm z-[58] lg:hidden"
               />
               <motion.div
                 initial={{ opacity: 0, x: 100 }}
                 animate={{ opacity: 1, x: 0 }}
                 exit={{ opacity: 0, x: 100 }}
-                className="fixed inset-y-0 right-0 w-full max-w-xs eco-glass-modal z-[60] xl:hidden border-l border-white/16 text-white"
+                className="fixed inset-y-0 right-0 w-full max-w-xs eco-glass-modal z-[60] lg:hidden border-l border-white/16 text-white"
               >
                 <div className="flex flex-col h-full p-6">
                   <div className="flex items-center justify-between mb-6">

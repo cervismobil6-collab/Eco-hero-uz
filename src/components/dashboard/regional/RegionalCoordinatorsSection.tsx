@@ -213,10 +213,10 @@ export const RegionalCoordinatorsSection: React.FC<RegionalCoordinatorsSectionPr
             key={t.id}
             type="button"
             onClick={() => setSubTab(t.id)}
-            className={`flex-1 min-w-[140px] min-h-[44px] px-3 py-2 rounded-xl text-xs font-extrabold transition-all cursor-pointer ${
+            className={`tv-focus flex-1 min-w-[140px] min-h-[44px] px-3 py-2 rounded-xl text-xs font-extrabold transition-all cursor-pointer ${
               subTab === t.id
                 ? 'eco-btn-neon'
-                : 'text-[#26352A] hover:bg-[#E8DCC5]/65'
+                : 'text-[#CBD5CE] hover:text-white hover:bg-white/10'
             }`}
           >
             {t.label}
@@ -228,7 +228,7 @@ export const RegionalCoordinatorsSection: React.FC<RegionalCoordinatorsSectionPr
         <div className="space-y-3.5">
           <div className="flex flex-col sm:flex-row gap-2.5">
             <div className="relative flex-1">
-              <Search className="absolute left-3.5 top-1/2 -translate-y-1/2 w-4 h-4 text-[#73776C]" />
+              <Search className="absolute left-3.5 top-1/2 -translate-y-1/2 w-4 h-4 text-[#CBD5CE]" />
               <input
                 type="text"
                 value={localSearch}
@@ -242,9 +242,9 @@ export const RegionalCoordinatorsSection: React.FC<RegionalCoordinatorsSectionPr
               onChange={e => setSelectedDistrictFilter(e.target.value)}
               className="min-h-[44px] px-3.5 py-2 rounded-xl eco-glass-input text-xs font-semibold outline-none"
             >
-              <option value="all" className="bg-[#F5F1E7] text-[#26352A]">Barcha tumanlar ({districts.length})</option>
+              <option value="all" className="bg-[#141B17] text-white">Barcha tumanlar ({districts.length})</option>
               {districts.map(d => (
-                <option key={d.district} value={d.district} className="bg-[#F5F1E7] text-[#26352A]">
+                <option key={d.district} value={d.district} className="bg-[#141B17] text-white">
                   {d.district}
                 </option>
               ))}
@@ -270,18 +270,18 @@ export const RegionalCoordinatorsSection: React.FC<RegionalCoordinatorsSectionPr
                           src={d.coordinator?.avatarUrl || ECO_PHOTOS.defaultAvatar}
                           alt={d.coordinator?.fullName || d.district}
                           referrerPolicy="no-referrer"
-                          className="w-10 h-10 rounded-full object-cover border border-[#3F7950]/35 shrink-0"
+                          className="w-10 h-10 rounded-full object-cover border border-[#6EE7B7]/35 shrink-0"
                         />
                         <div className="min-w-0">
-                          <div className="text-xs font-black text-[#3F7950] truncate flex items-center gap-1">
+                          <div className="text-xs font-black text-[#6EE7B7] truncate flex items-center gap-1">
                             <MapPin className="w-3.5 h-3.5 shrink-0" />
                             <span>{d.district}</span>
                           </div>
-                          <div className="text-sm font-extrabold text-[#26352A] truncate">
+                          <div className="text-sm font-extrabold text-white truncate">
                             {d.coordinator ? d.coordinator.fullName : 'Koordinator tayinlanmagan'}
                           </div>
                           {d.coordinator && (
-                            <div className="text-[11px] text-[#73776C] truncate">
+                            <div className="text-[11px] text-[#CBD5CE] truncate">
                               {d.coordinator.telegramUsername || d.coordinator.phoneNumber || 'Aloqa ko‘rsatilmagan'}
                               {d.coordinator.status === 'suspended' && ' · Vaqtincha to‘xtatilgan'}
                             </div>
@@ -291,10 +291,10 @@ export const RegionalCoordinatorsSection: React.FC<RegionalCoordinatorsSectionPr
                       <span
                         className={`w-2.5 h-2.5 rounded-full shrink-0 mt-1.5 ${
                           !d.coordinator
-                            ? 'bg-[#73776C]/40'
+                            ? 'bg-[#CBD5CE]/40'
                             : d.coordinator.status === 'suspended'
-                            ? 'bg-rose-600'
-                            : 'bg-[#3F7950]'
+                            ? 'bg-[#E06A59]'
+                            : 'bg-[#6EE7B7]'
                         }`}
                         title={
                           !d.coordinator
@@ -309,22 +309,22 @@ export const RegionalCoordinatorsSection: React.FC<RegionalCoordinatorsSectionPr
                     {/* Compact district telemetry row */}
                     <div className="grid grid-cols-4 gap-1.5 p-2.5 rounded-xl eco-well text-center">
                       <div>
-                        <div className="text-[10px] text-[#73776C]">Maktab</div>
-                        <div className="text-xs font-black font-mono tabular-nums text-[#26352A]">{d.schoolsCount}</div>
+                        <div className="text-[10px] text-[#CBD5CE]">Maktab</div>
+                        <div className="text-xs font-black font-mono tabular-nums text-white">{d.schoolsCount}</div>
                       </div>
                       <div>
-                        <div className="text-[10px] text-[#73776C]">O‘quvchi</div>
-                        <div className="text-xs font-black font-mono tabular-nums text-[#26352A]">{d.studentsCount}</div>
+                        <div className="text-[10px] text-[#CBD5CE]">O‘quvchi</div>
+                        <div className="text-xs font-black font-mono tabular-nums text-white">{d.studentsCount}</div>
                       </div>
                       <div>
-                        <div className="text-[10px] text-[#73776C]">Hal/Jami</div>
-                        <div className="text-xs font-black font-mono tabular-nums text-[#3F7950]">
+                        <div className="text-[10px] text-[#CBD5CE]">Hal/Jami</div>
+                        <div className="text-xs font-black font-mono tabular-nums text-[#6EE7B7]">
                           {d.resolvedReports}/{distReports || d.totalReports}
                         </div>
                       </div>
                       <div>
-                        <div className="text-[10px] text-[#73776C]">EcoCoin</div>
-                        <div className="text-xs font-black font-mono tabular-nums text-[#8B6545]">
+                        <div className="text-[10px] text-[#CBD5CE]">EcoCoin</div>
+                        <div className="text-xs font-black font-mono tabular-nums text-[#FFD166]">
                           {d.totalCoins}
                         </div>
                       </div>
@@ -335,7 +335,7 @@ export const RegionalCoordinatorsSection: React.FC<RegionalCoordinatorsSectionPr
                     <button
                       type="button"
                       onClick={() => onInspectDistrictReports(d.district)}
-                      className="flex-1 min-h-[44px] px-2.5 py-1.5 rounded-xl eco-glass-subtle hover:border-[#3F7950]/45 text-[#26352A] text-[11px] font-bold cursor-pointer"
+                      className="tv-focus flex-1 min-h-[44px] px-2.5 py-1.5 rounded-xl eco-glass-subtle hover:border-[#6EE7B7]/45 text-white text-[11px] font-bold cursor-pointer"
                     >
                       Hisobotlar
                     </button>
@@ -344,7 +344,7 @@ export const RegionalCoordinatorsSection: React.FC<RegionalCoordinatorsSectionPr
                         <button
                           type="button"
                           onClick={() => openDirectChat(d.coordinator!.uid)}
-                          className="min-h-[44px] px-2.5 py-1.5 rounded-xl bg-[#EAF3EC] hover:bg-[#3F7950] hover:text-[#F5F1E7] border border-[#3F7950]/35 text-[#3F7950] text-[11px] font-bold inline-flex items-center gap-1 cursor-pointer transition-colors"
+                          className="tv-focus min-h-[44px] px-2.5 py-1.5 rounded-xl bg-[#2D6A42]/45 hover:bg-[#2D6A42]/75 border border-[#6EE7B7]/40 text-[#6EE7B7] hover:text-white text-[11px] font-bold inline-flex items-center gap-1 cursor-pointer transition-colors"
                         >
                           <Send className="w-3 h-3" />
                           <span>Chat</span>
@@ -352,7 +352,7 @@ export const RegionalCoordinatorsSection: React.FC<RegionalCoordinatorsSectionPr
                         <button
                           type="button"
                           onClick={() => openManageModal(d)}
-                          className="min-h-[44px] px-2.5 py-1.5 rounded-xl bg-[#FAF3E3] hover:bg-[#E8DCC5] border border-[#D6A83E]/45 text-[#8B6545] text-[11px] font-bold inline-flex items-center gap-1 cursor-pointer transition-colors"
+                          className="tv-focus min-h-[44px] px-2.5 py-1.5 rounded-xl bg-[#6D442B]/45 hover:bg-[#6D442B]/70 border border-[#FFD166]/45 text-[#FFD166] text-[11px] font-bold inline-flex items-center gap-1 cursor-pointer transition-colors"
                         >
                           <Sliders className="w-3 h-3" />
                           <span>Vakolat</span>
@@ -365,7 +365,7 @@ export const RegionalCoordinatorsSection: React.FC<RegionalCoordinatorsSectionPr
                           setSelectedDistrict(d.district);
                           setSubTab('appoint');
                         }}
-                        className="flex-1 min-h-[44px] px-3 py-1.5 rounded-xl eco-btn-neon text-[11px] cursor-pointer"
+                        className="tv-focus flex-1 min-h-[44px] px-3 py-1.5 rounded-xl eco-btn-neon text-[11px] cursor-pointer"
                       >
                         + Tayinlash
                       </button>
@@ -381,19 +381,19 @@ export const RegionalCoordinatorsSection: React.FC<RegionalCoordinatorsSectionPr
       {subTab === 'applications' && (
         <Eco3DSurface tone="card" className="p-4 sm:p-5 space-y-3.5">
           <div className="flex items-center gap-2">
-            <Inbox className="w-5 h-5 text-[#2C6B60]" />
+            <Inbox className="w-5 h-5 text-[#7DD3FC]" />
             <div>
-              <h3 className="text-sm sm:text-base font-extrabold text-[#26352A]">
+              <h3 className="text-sm sm:text-base font-extrabold text-white">
                 Koordinator va Hududiy Arizalar Navbati ({pendingApps.length})
               </h3>
-              <p className="text-[11px] text-[#73776C]">
+              <p className="text-[11px] text-[#CBD5CE]">
                 Tuman koordinatori, maktab sardori va Eco Elchi lavozimlariga topshirilgan arizalar
               </p>
             </div>
           </div>
 
           {pendingApps.length === 0 ? (
-            <div className="py-10 text-center text-xs text-[#73776C]">
+            <div className="py-10 text-center text-xs text-[#CBD5CE]">
               Hozircha viloyat bo‘yicha kutilayotgan yangi arizalar yo‘q.
             </div>
           ) : (
@@ -405,19 +405,19 @@ export const RegionalCoordinatorsSection: React.FC<RegionalCoordinatorsSectionPr
                 >
                   <div className="flex flex-wrap items-start justify-between gap-2">
                     <div>
-                      <div className="font-bold text-sm text-[#26352A]">{app.fullName}</div>
-                      <div className="text-[11px] text-[#73776C]">
+                      <div className="font-bold text-sm text-white">{app.fullName}</div>
+                      <div className="text-[11px] text-[#CBD5CE]">
                         {APP_ROLE_LABELS[app.requestedRole] || app.requestedRole} · {app.district} · {app.officialSchoolName}
                       </div>
-                      <div className="text-[11px] text-[#73776C]">
+                      <div className="text-[11px] text-[#CBD5CE]/85">
                         Aloqa: {app.contactInfo} {app.telegramUsername ? `· ${app.telegramUsername}` : ''}
                       </div>
                     </div>
-                    <span className="font-bold text-[11px] text-[#8B6545]">
+                    <span className="font-bold text-[11px] text-[#FFD166]">
                       {app.status === 'needs_info' ? 'Qo‘shimcha ma’lumot so‘ralgan' : 'Tasdiq kutilmoqda'}
                     </span>
                   </div>
-                  <p className="text-[#26352A] leading-relaxed">{app.verificationDetails}</p>
+                  <p className="text-[#CBD5CE] leading-relaxed">{app.verificationDetails}</p>
                   <div className="flex flex-col sm:flex-row gap-2">
                     <input
                       type="text"
@@ -431,7 +431,7 @@ export const RegionalCoordinatorsSection: React.FC<RegionalCoordinatorsSectionPr
                         type="button"
                         disabled={reviewBusyId === app.id}
                         onClick={() => handleReview(app.id, 'approve')}
-                        className="min-h-[44px] px-3.5 py-2 rounded-xl eco-btn-neon inline-flex items-center gap-1 cursor-pointer disabled:opacity-50"
+                        className="tv-focus min-h-[44px] px-3.5 py-2 rounded-xl eco-btn-neon inline-flex items-center gap-1 cursor-pointer disabled:opacity-50"
                       >
                         <CheckCircle2 className="w-3.5 h-3.5" />
                         <span>Tasdiqlash</span>
@@ -440,7 +440,7 @@ export const RegionalCoordinatorsSection: React.FC<RegionalCoordinatorsSectionPr
                         type="button"
                         disabled={reviewBusyId === app.id}
                         onClick={() => handleReview(app.id, 'request_info')}
-                        className="min-h-[44px] px-3 py-2 rounded-xl bg-[#FAF3E3] hover:bg-[#E8DCC5] border border-[#D6A83E]/45 text-[#8B6545] font-bold inline-flex items-center gap-1 cursor-pointer disabled:opacity-50"
+                        className="tv-focus min-h-[44px] px-3 py-2 rounded-xl bg-[#6D442B]/45 hover:bg-[#6D442B]/70 border border-[#FFD166]/45 text-[#FFD166] font-bold inline-flex items-center gap-1 cursor-pointer disabled:opacity-50"
                       >
                         <AlertCircle className="w-3.5 h-3.5" />
                         <span>So‘rash</span>
@@ -449,7 +449,7 @@ export const RegionalCoordinatorsSection: React.FC<RegionalCoordinatorsSectionPr
                         type="button"
                         disabled={reviewBusyId === app.id}
                         onClick={() => handleReview(app.id, 'reject')}
-                        className="min-h-[44px] px-3 py-2 rounded-xl bg-rose-50 hover:bg-rose-100 border border-rose-300 text-rose-700 font-bold inline-flex items-center gap-1 cursor-pointer disabled:opacity-50"
+                        className="tv-focus min-h-[44px] px-3 py-2 rounded-xl bg-[#B84233]/35 hover:bg-[#B84233]/55 border border-[#E06A59]/45 text-[#FCA5A5] font-bold inline-flex items-center gap-1 cursor-pointer disabled:opacity-50"
                       >
                         <XCircle className="w-3.5 h-3.5" />
                         <span>Rad</span>
@@ -469,12 +469,12 @@ export const RegionalCoordinatorsSection: React.FC<RegionalCoordinatorsSectionPr
           className="max-w-2xl p-5 rounded-2xl eco-glass-card space-y-4"
         >
           <div className="flex items-center gap-2.5">
-            <UserPlus className="w-5 h-5 text-[#3F7950]" />
+            <UserPlus className="w-5 h-5 text-[#6EE7B7]" />
             <div>
-              <h3 className="text-base font-extrabold text-[#26352A]">
+              <h3 className="text-base font-extrabold text-white">
                 Yangi Tuman Koordinatori Tayinlash
               </h3>
-              <p className="text-[11px] text-[#73776C]">
+              <p className="text-[11px] text-[#CBD5CE]">
                 Tanlangan tuman yoki shahar uchun mas’ul koordinator vakolatini rasmiylashtiring
               </p>
             </div>
@@ -482,7 +482,7 @@ export const RegionalCoordinatorsSection: React.FC<RegionalCoordinatorsSectionPr
 
           <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 text-xs">
             <div className="sm:col-span-2">
-              <label className="block font-semibold text-[#73776C] mb-1">Nomzod F.I.Sh. *</label>
+              <label className="block font-semibold text-[#CBD5CE] mb-1">Nomzod F.I.Sh. *</label>
               <input
                 type="text"
                 required
@@ -494,14 +494,14 @@ export const RegionalCoordinatorsSection: React.FC<RegionalCoordinatorsSectionPr
             </div>
             {isSuperAdminViewer && (
               <div className="sm:col-span-2">
-                <label className="block font-semibold text-[#73776C] mb-1">Viloyat *</label>
+                <label className="block font-semibold text-[#CBD5CE] mb-1">Viloyat *</label>
                 <select
                   value={targetRegion}
                   onChange={e => setTargetRegion(e.target.value)}
                   className="w-full min-h-[44px] px-3.5 py-2.5 rounded-xl eco-glass-input outline-none"
                 >
                   {UZBEKISTAN_REGIONS.map(r => (
-                    <option key={r} value={r} className="bg-[#F5F1E7] text-[#26352A]">
+                    <option key={r} value={r} className="bg-[#141B17] text-white">
                       {r}
                     </option>
                   ))}
@@ -509,21 +509,21 @@ export const RegionalCoordinatorsSection: React.FC<RegionalCoordinatorsSectionPr
               </div>
             )}
             <div className="sm:col-span-2">
-              <label className="block font-semibold text-[#73776C] mb-1">Tuman / Shahar *</label>
+              <label className="block font-semibold text-[#CBD5CE] mb-1">Tuman / Shahar *</label>
               <select
                 value={selectedDistrict}
                 onChange={e => setSelectedDistrict(e.target.value)}
                 className="w-full min-h-[44px] px-3.5 py-2.5 rounded-xl eco-glass-input outline-none"
               >
                 {availableDistricts.map(d => (
-                  <option key={d} value={d} className="bg-[#F5F1E7] text-[#26352A]">
+                  <option key={d} value={d} className="bg-[#141B17] text-white">
                     {d}
                   </option>
                 ))}
               </select>
             </div>
             <div>
-              <label className="block font-semibold text-[#73776C] mb-1">Telefon raqam</label>
+              <label className="block font-semibold text-[#CBD5CE] mb-1">Telefon raqam</label>
               <input
                 type="text"
                 value={coordPhone}
@@ -533,7 +533,7 @@ export const RegionalCoordinatorsSection: React.FC<RegionalCoordinatorsSectionPr
               />
             </div>
             <div>
-              <label className="block font-semibold text-[#73776C] mb-1">Telegram username</label>
+              <label className="block font-semibold text-[#CBD5CE] mb-1">Telegram username</label>
               <input
                 type="text"
                 value={coordTelegram}
@@ -543,7 +543,7 @@ export const RegionalCoordinatorsSection: React.FC<RegionalCoordinatorsSectionPr
               />
             </div>
             <div className="sm:col-span-2">
-              <label className="block font-semibold text-[#73776C] mb-1">Email</label>
+              <label className="block font-semibold text-[#CBD5CE] mb-1">Email</label>
               <input
                 type="email"
                 value={coordEmail}
@@ -557,7 +557,7 @@ export const RegionalCoordinatorsSection: React.FC<RegionalCoordinatorsSectionPr
           <button
             type="submit"
             disabled={coordSubmitting}
-            className="w-full min-h-[46px] py-2.5 rounded-xl eco-btn-neon text-xs cursor-pointer disabled:opacity-60"
+            className="tv-focus w-full min-h-[46px] py-2.5 rounded-xl eco-btn-neon text-xs cursor-pointer disabled:opacity-60"
           >
             {coordSubmitting ? 'Tayinlanmoqda...' : 'Tuman Koordinatorini tayinlash'}
           </button>
@@ -567,14 +567,14 @@ export const RegionalCoordinatorsSection: React.FC<RegionalCoordinatorsSectionPr
       {subTab === 'chat' && (
         <div className="space-y-3">
           <div className="flex flex-wrap items-center justify-between gap-2 p-3.5 rounded-2xl eco-glass-card">
-            <div className="text-xs font-bold text-[#26352A] flex items-center gap-2">
-              <MessageSquare className="w-4 h-4 text-[#3F7950]" />
+            <div className="text-xs font-bold text-white flex items-center gap-2">
+              <MessageSquare className="w-4 h-4 text-[#6EE7B7]" />
               <span>Viloyat Kengashi va Tuman Koordinatorlari bilan tezkor aloqa</span>
             </div>
             <button
               type="button"
               onClick={() => openDirectChat()}
-              className="min-h-[44px] px-3 py-1.5 rounded-xl bg-[#EAF3EC] border border-[#3F7950]/35 text-[#3F7950] hover:bg-[#3F7950] hover:text-[#F5F1E7] transition-colors text-xs font-bold cursor-pointer"
+              className="tv-focus min-h-[44px] px-3 py-1.5 rounded-xl bg-[#2D6A42]/45 border border-[#6EE7B7]/40 text-[#6EE7B7] hover:bg-[#2D6A42]/75 hover:text-white transition-colors text-xs font-bold cursor-pointer"
             >
               Umumiy viloyat guruhiga o‘tish
             </button>
@@ -589,22 +589,22 @@ export const RegionalCoordinatorsSection: React.FC<RegionalCoordinatorsSectionPr
 
       {/* Authority Management Modal */}
       {editingCoord && (
-        <div className="fixed inset-0 z-50 bg-[#26352A]/55 backdrop-blur-md flex items-center justify-center p-4">
+        <div className="fixed inset-0 z-50 bg-black/75 backdrop-blur-md flex items-center justify-center p-4">
           <form
             onSubmit={submitManageCoord}
-            className="w-full max-w-md p-5 rounded-3xl eco-glass-modal space-y-4 shadow-2xl text-[#26352A]"
+            className="w-full max-w-md p-5 rounded-3xl eco-glass-modal space-y-4 shadow-2xl text-white"
           >
             <div className="flex items-start justify-between gap-2">
               <div>
-                <h3 className="text-base font-black text-[#26352A]">Koordinator Vakolatini Boshqarish</h3>
-                <p className="text-xs text-[#73776C]">
+                <h3 className="text-base font-black text-white">Koordinator Vakolatini Boshqarish</h3>
+                <p className="text-xs text-[#CBD5CE]">
                   {editingCoord.fullName} · {editingCoord.district}
                 </p>
               </div>
               <button
                 type="button"
                 onClick={() => setEditingCoord(null)}
-                className="min-w-[44px] min-h-[44px] flex items-center justify-center rounded-xl eco-glass-subtle text-[#73776C] hover:text-[#26352A] cursor-pointer"
+                className="min-w-[44px] min-h-[44px] flex items-center justify-center rounded-xl eco-glass-subtle text-[#CBD5CE] hover:text-white cursor-pointer"
               >
                 <XCircle className="w-5 h-5" />
               </button>
@@ -623,10 +623,10 @@ export const RegionalCoordinatorsSection: React.FC<RegionalCoordinatorsSectionPr
                   key={opt.id}
                   type="button"
                   onClick={() => setEditAction(opt.id)}
-                  className={`min-h-[44px] px-3 py-2 rounded-xl border text-left font-bold flex items-center gap-1.5 cursor-pointer ${
+                  className={`tv-focus min-h-[44px] px-3 py-2 rounded-xl border text-left font-bold flex items-center gap-1.5 cursor-pointer ${
                     editAction === opt.id
-                      ? 'bg-[#EAF3EC] border-[#3F7950] text-[#3F7950]'
-                      : 'eco-glass-subtle text-[#26352A]'
+                      ? 'bg-[#2D6A42]/50 border-[#6EE7B7]/60 text-[#6EE7B7]'
+                      : 'eco-glass-subtle text-white'
                   }`}
                 >
                   <opt.icon className="w-3.5 h-3.5 shrink-0" />
@@ -637,14 +637,14 @@ export const RegionalCoordinatorsSection: React.FC<RegionalCoordinatorsSectionPr
 
             {editAction === 'reassign' && (
               <div className="space-y-1 text-xs">
-                <label className="font-semibold text-[#73776C]">Yangi biriktiriladigan tuman</label>
+                <label className="font-semibold text-[#CBD5CE]">Yangi biriktiriladigan tuman</label>
                 <select
                   value={editDistrict}
                   onChange={e => setEditDistrict(e.target.value)}
                   className="w-full min-h-[44px] px-3 py-2 rounded-xl eco-glass-input outline-none"
                 >
                   {(UZBEKISTAN_DISTRICTS[region] || districts.map(d => d.district)).map(d => (
-                    <option key={d} value={d} className="bg-[#F5F1E7] text-[#26352A]">
+                    <option key={d} value={d} className="bg-[#141B17] text-white">
                       {d}
                     </option>
                   ))}
@@ -655,7 +655,7 @@ export const RegionalCoordinatorsSection: React.FC<RegionalCoordinatorsSectionPr
             {editAction === 'update_contact' && (
               <div className="space-y-2.5 text-xs">
                 <div>
-                  <label className="font-semibold text-[#73776C]">Telefon raqam</label>
+                  <label className="font-semibold text-[#CBD5CE]">Telefon raqam</label>
                   <input
                     type="text"
                     value={editPhone}
@@ -664,7 +664,7 @@ export const RegionalCoordinatorsSection: React.FC<RegionalCoordinatorsSectionPr
                   />
                 </div>
                 <div>
-                  <label className="font-semibold text-[#73776C]">Telegram username</label>
+                  <label className="font-semibold text-[#CBD5CE]">Telegram username</label>
                   <input
                     type="text"
                     value={editTelegram}
@@ -676,7 +676,7 @@ export const RegionalCoordinatorsSection: React.FC<RegionalCoordinatorsSectionPr
             )}
 
             <div className="space-y-1 text-xs">
-              <label className="font-semibold text-[#73776C]">Asos / izoh</label>
+              <label className="font-semibold text-[#CBD5CE]">Asos / izoh</label>
               <input
                 type="text"
                 value={editReason}
@@ -690,14 +690,14 @@ export const RegionalCoordinatorsSection: React.FC<RegionalCoordinatorsSectionPr
               <button
                 type="button"
                 onClick={() => setEditingCoord(null)}
-                className="flex-1 min-h-[44px] rounded-xl eco-glass-subtle text-[#26352A] hover:bg-[#E8DCC5] text-xs font-bold cursor-pointer"
+                className="tv-focus flex-1 min-h-[44px] rounded-xl eco-glass-subtle text-white hover:border-white/35 text-xs font-bold cursor-pointer"
               >
                 Bekor qilish
               </button>
               <button
                 type="submit"
                 disabled={editBusy}
-                className="flex-1 min-h-[44px] rounded-xl eco-btn-neon text-xs cursor-pointer disabled:opacity-60"
+                className="tv-focus flex-1 min-h-[44px] rounded-xl eco-btn-neon text-xs cursor-pointer disabled:opacity-60"
               >
                 {editBusy ? 'Saqlanmoqda...' : 'Saqlash'}
               </button>

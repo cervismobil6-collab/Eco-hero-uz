@@ -345,7 +345,7 @@ export const AdPlayerModal: React.FC<AdPlayerModalProps> = ({ ad, mode, onComple
       role="dialog"
       aria-modal="true"
       aria-label={`${ad.sponsorName || 'Homiy'} reklamasi`}
-      className="fixed inset-0 z-[260] flex items-center justify-center bg-[#26352A]/80 sm:backdrop-blur-md sm:p-4 overflow-hidden select-none"
+      className="fixed inset-0 z-[260] flex items-center justify-center bg-[#0B120E]/85 sm:backdrop-blur-md sm:p-4 overflow-hidden select-none"
     >
       <motion.div
         initial={{ opacity: 0, scale: 0.985 }}
@@ -406,8 +406,8 @@ export const AdPlayerModal: React.FC<AdPlayerModalProps> = ({ ad, mode, onComple
               />
               {!videoReady && (
                 <div className="absolute inset-0 z-[2] flex flex-col items-center justify-center gap-2 bg-black/45 pointer-events-none">
-                  <Loader2 className="w-8 h-8 text-[#69A96B] animate-spin" />
-                  <span className="text-[11px] font-bold text-[#F5F1E7]">Yuklanmoqda...</span>
+                  <Loader2 className="w-8 h-8 text-[#6EE7B7] animate-spin" />
+                  <span className="text-[11px] font-bold text-white">Yuklanmoqda...</span>
                 </div>
               )}
             </>

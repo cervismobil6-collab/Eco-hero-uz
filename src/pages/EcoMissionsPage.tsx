@@ -1345,7 +1345,7 @@ export const EcoMissionsPage: React.FC<EcoMissionsPageProps> = ({ mode = 'missio
   ];
 
   return (
-    <div className="max-w-6xl mx-auto px-3 sm:px-6 lg:px-8 py-3 sm:py-6 pb-28 space-y-3.5 sm:space-y-4 text-white">
+    <div className="tv-container mx-auto px-3 sm:px-6 lg:px-8 py-3 sm:py-6 pb-24 md:pb-8 space-y-3.5 sm:space-y-4 text-white eco-perf-section">
       {/* 1. 5-Color Charcoal Missions & Quiz Header */}
       <Eco3DSurface variant="charcoal" className="p-3 sm:p-4">
         <div className="relative z-10 flex items-center justify-between gap-2.5">
@@ -1599,7 +1599,7 @@ export const EcoMissionsPage: React.FC<EcoMissionsPageProps> = ({ mode = 'missio
             </p>
           </div>
         ) : (
-          <div className="grid grid-cols-1 md:grid-cols-2 gap-2.5 sm:gap-3.5">
+          <div className="grid grid-cols-1 md:grid-cols-2 min-[1920px]:grid-cols-3 gap-2.5 sm:gap-3.5">
             {visibleMissions.map(mission => {
               const badge = resolveMissionBadgeMeta(mission);
               const isCompleted = missionCompletions.includes(mission.id);

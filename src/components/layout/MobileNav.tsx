@@ -18,10 +18,10 @@ export const MobileNav: React.FC = () => {
   const isAiActive = ['ai', 'quiz', 'knowledge', 'innovation'].includes(activeTab);
 
   return (
-    <div className="fixed bottom-2.5 sm:bottom-4 left-3 right-3 sm:left-4 sm:right-4 max-w-md mx-auto z-50 xl:hidden">
+    <div className="fixed bottom-2 left-2.5 right-2.5 max-w-md mx-auto z-50 md:hidden safe-area-bottom">
       <nav
         aria-label="Mobil navigatsiya"
-        className="backdrop-blur-2xl backdrop-saturate-150 border rounded-[22px] px-1.5 py-1 bg-[#0E1411]/68 border-white/18 shadow-[0_14px_34px_-10px_rgba(0,0,0,0.6),inset_0_1px_0_rgba(255,255,255,0.16)]"
+        className="backdrop-blur-2xl backdrop-saturate-150 border rounded-[22px] px-1.5 py-1 bg-[#0E1411]/72 border-white/18 shadow-[0_14px_34px_-10px_rgba(0,0,0,0.6),inset_0_1px_0_rgba(255,255,255,0.16)]"
       >
         <div className="flex items-center justify-between relative">
           {items.map((item) => {
@@ -42,7 +42,7 @@ export const MobileNav: React.FC = () => {
                     setActiveTab(item.id);
                   }}
                   aria-label={item.label}
-                  className="relative -mt-5 group cursor-pointer min-w-[50px] flex flex-col items-center"
+                  className="tv-focus relative -mt-5 group cursor-pointer min-w-[50px] flex flex-col items-center"
                 >
                   <motion.div
                     whileTap={{ scale: 0.92 }}
@@ -82,7 +82,7 @@ export const MobileNav: React.FC = () => {
                   triggerHaptic('light');
                   setActiveTab(item.id);
                 }}
-                className="relative flex flex-col items-center justify-center min-w-[52px] min-h-[44px] px-2 py-1 rounded-2xl transition-colors cursor-pointer"
+                className="tv-focus relative flex flex-col items-center justify-center min-w-[52px] min-h-[44px] px-2 py-1 rounded-2xl transition-colors cursor-pointer"
               >
                 <AnimatePresence>
                   {isActive && (

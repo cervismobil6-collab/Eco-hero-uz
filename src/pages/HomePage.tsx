@@ -49,6 +49,7 @@ import {
 } from '../components/common/Eco3DPrimitives';
 import { ECO_PHOTOS } from '../utils/ecoPhotos';
 import { EcoMission, HomePost, HomePostCategory } from '../types/eco';
+import { useDeviceProfile } from '../utils/devicePerformance';
 import heroEcoForestImg from '../assets/images/real_forest_canopy_photo_1797137332858.webp';
 import futuristicEcoCityBg from '../assets/images/real_valley_river_photo_1797137332172.webp';
 import ecoCoinBadgeImg from '../assets/images/eco_coin_3d_badge_1796305334814.webp';
@@ -109,6 +110,8 @@ export const HomePage: React.FC = () => {
     liveMetrics,
     partners,
   } = useEco();
+
+  const { isLowPerf } = useDeviceProfile();
 
   const newsScrollRef = useRef<HTMLDivElement | null>(null);
   const newsTrackRef = useRef<HTMLDivElement | null>(null);
@@ -394,7 +397,8 @@ export const HomePage: React.FC = () => {
   };
 
   const isMissionRotationPaused = Boolean(
-    openedPost ||
+    isLowPerf ||
+      openedPost ||
       postModalOpen ||
       isMissionInteracting ||
       isMissionHovered ||
@@ -435,7 +439,8 @@ export const HomePage: React.FC = () => {
   };
 
   const isRotationPaused = Boolean(
-    openedPost ||
+    isLowPerf ||
+      openedPost ||
       playingVideoPostId ||
       postModalOpen ||
       isCarouselInteracting ||
@@ -812,7 +817,7 @@ export const HomePage: React.FC = () => {
 
   return (
     <motion.div
-      initial="hidden"
+      initial={isLowPerf ? false : 'hidden'}
       animate="visible"
       variants={containerVariants}
       className="relative w-full max-w-full overflow-x-clip pb-4 pt-1.5 sm:pt-2.5 space-y-3.5"
@@ -820,11 +825,11 @@ export const HomePage: React.FC = () => {
       {/* HERO COMMAND PANEL + REALISTIC INTERACTIVE 3D EARTH */}
       <motion.section
         variants={itemVariants}
-        className="max-w-6xl mx-auto px-3 sm:px-6 lg:px-8"
+        className="tv-container"
       >
         <Eco3DSurface
           variant="vivid"
-          className="relative overflow-hidden rounded-2xl p-3 sm:p-4 lg:p-5"
+          className="relative overflow-hidden rounded-2xl p-3 sm:p-4 lg:p-5 min-[1920px]:p-7"
         >
           <NationalPatternBg
             className="absolute inset-0"
@@ -832,7 +837,7 @@ export const HomePage: React.FC = () => {
             opacity={0.03}
           />
 
-          <div className="relative z-10 grid grid-cols-1 lg:grid-cols-12 items-center gap-3.5 lg:gap-5">
+          <div className="relative z-10 grid grid-cols-1 lg:grid-cols-12 items-center gap-3.5 lg:gap-5 min-[1920px]:gap-8">
             {/* Left Identity, Charcoal Telemetry Well & Primary Actions */}
             <div className="lg:col-span-6 min-w-0 space-y-3">
               <div className="space-y-1">
@@ -847,7 +852,7 @@ export const HomePage: React.FC = () => {
                   </span>
                 </div>
 
-                <h1 className="font-display text-xl sm:text-2xl lg:text-[28px] font-extrabold text-white tracking-tight leading-[1.15] drop-shadow-sm">
+                <h1 className="font-display eco-fluid-h1 font-extrabold text-white tracking-tight drop-shadow-sm">
                   {nationalGreeting.greeting}
                   {firstName ? `, ${firstName}` : ''}!
                 </h1>
@@ -961,7 +966,7 @@ export const HomePage: React.FC = () => {
       {/* ECO MONITORING REAL-TIME ENVIRONMENTAL LAUNCH (Rich Earth Brown Card) */}
       <motion.section
         variants={itemVariants}
-        className="max-w-6xl mx-auto px-3 sm:px-6 lg:px-8"
+        className="tv-container"
       >
         <Eco3DSurface
           variant="brown"
@@ -979,7 +984,7 @@ export const HomePage: React.FC = () => {
               setActiveTab('monitoring');
             }
           }}
-          className="w-full rounded-2xl p-2.5 sm:p-3.5 flex items-center justify-between gap-3 text-left transition-all cursor-pointer group"
+          className="tv-focus w-full rounded-2xl p-2.5 sm:p-3.5 flex items-center justify-between gap-3 text-left transition-all cursor-pointer group"
         >
           <div className="flex items-center gap-3 min-w-0">
             <div className="relative w-12 h-12 sm:w-14 sm:h-14 rounded-xl overflow-hidden border border-white/25 eco-photo-frame shrink-0">
@@ -1016,7 +1021,7 @@ export const HomePage: React.FC = () => {
       {/* SECTION 1: EKOLOGIK YANGILIKLAR */}
       <motion.section
         variants={itemVariants}
-        className="max-w-6xl mx-auto px-3 sm:px-6 lg:px-8 space-y-3"
+        className="tv-container space-y-3"
       >
         {/* Header Bar */}
         <div className="flex items-center justify-between gap-2.5">
@@ -1110,7 +1115,7 @@ export const HomePage: React.FC = () => {
                       key={isTailClone ? `${post.id}__tail_slide` : post.id}
                       data-news-card
                       onClick={() => handleOpenPostReader(post)}
-                      className="w-[74vw] max-w-[310px] sm:w-[305px] lg:w-[calc((100%-2rem)/3)] shrink-0 snap-start rounded-2xl overflow-hidden eco-glass-vivid eco-pressable hover:border-[#3F7950]/50 flex flex-col justify-between cursor-pointer"
+                      className="tv-focus w-[74vw] max-w-[310px] sm:w-[305px] lg:w-[calc((100%-2rem)/3)] min-[1920px]:w-[calc((100%-3rem)/4)] shrink-0 snap-start rounded-2xl overflow-hidden eco-glass-vivid eco-pressable hover:border-[#3F7950]/50 flex flex-col justify-between cursor-pointer"
                     >
                       <div className="min-w-0">
                         {/* Card Media Stage (Video or Photo) */}
@@ -1343,7 +1348,7 @@ export const HomePage: React.FC = () => {
       {dynamicHomeCards.length > 0 && (
         <motion.section
           variants={itemVariants}
-          className="max-w-6xl mx-auto px-3 sm:px-6 lg:px-8 space-y-2 sm:space-y-2.5"
+          className="tv-container eco-perf-section space-y-2 sm:space-y-2.5"
         >
           <div className="flex items-center justify-between gap-2.5">
             <h2 className="font-display text-sm sm:text-lg font-extrabold text-white bg-black/42 backdrop-blur-xl border border-white/16 px-3 py-1.5 rounded-2xl shadow-md tracking-tight truncate">
@@ -1356,7 +1361,7 @@ export const HomePage: React.FC = () => {
                 triggerHaptic('light');
                 setActiveTab('rewards');
               }}
-              className="min-h-[36px] px-3.5 py-1.5 rounded-full eco-btn-cream text-xs font-bold inline-flex items-center gap-1.5 shadow-sm cursor-pointer transition-all whitespace-nowrap shrink-0 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#6EE7B7]"
+              className="tv-focus min-h-[36px] px-3.5 py-1.5 rounded-full eco-btn-cream text-xs font-bold inline-flex items-center gap-1.5 shadow-sm cursor-pointer transition-all whitespace-nowrap shrink-0 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#6EE7B7]"
             >
               <span>{t('home.quickMore')}</span>
               <ArrowRight className="w-3.5 h-3.5 text-[#FFD166]" />
@@ -1365,7 +1370,11 @@ export const HomePage: React.FC = () => {
 
           <div
             className={`grid gap-2 sm:gap-3 ${
-              dynamicHomeCards.length >= 3 ? 'grid-cols-2 md:grid-cols-3' : 'grid-cols-2'
+              dynamicHomeCards.length >= 4
+                ? 'grid-cols-2 md:grid-cols-3 min-[1920px]:grid-cols-4'
+                : dynamicHomeCards.length >= 3
+                ? 'grid-cols-2 md:grid-cols-3'
+                : 'grid-cols-2'
             }`}
           >
             {dynamicHomeCards.map((tile, idx) => {
@@ -1427,7 +1436,7 @@ export const HomePage: React.FC = () => {
       {rotatedMissions.length > 0 && (
         <motion.section
           variants={itemVariants}
-          className="max-w-6xl mx-auto px-3 sm:px-6 lg:px-8 space-y-2.5 sm:space-y-3"
+          className="tv-container eco-perf-section space-y-2.5 sm:space-y-3"
         >
           <div className="flex items-center justify-between gap-2.5">
             <div className="inline-flex items-center gap-2.5 min-w-0 bg-black/42 backdrop-blur-xl border border-white/16 rounded-2xl px-2.5 py-1.5 shadow-md">
@@ -1544,7 +1553,7 @@ export const HomePage: React.FC = () => {
                         triggerHaptic('medium');
                         openMissionInTab(mission.id);
                       }}
-                      className="w-[74vw] max-w-[300px] sm:w-[295px] lg:w-[calc((100%-1.75rem)/3)] shrink-0 snap-start rounded-2xl overflow-hidden eco-glass-vivid eco-pressable hover:border-[#3F7950]/50 flex flex-col justify-between cursor-pointer"
+                      className="tv-focus w-[74vw] max-w-[300px] sm:w-[295px] lg:w-[calc((100%-1.75rem)/3)] min-[1920px]:w-[calc((100%-2.625rem)/4)] shrink-0 snap-start rounded-2xl overflow-hidden eco-glass-vivid eco-pressable hover:border-[#3F7950]/50 flex flex-col justify-between cursor-pointer"
                     >
                       <div className="p-2.5 sm:p-3 flex gap-2.5 items-stretch">
                         <div className="relative w-16 h-16 sm:w-18 sm:h-18 rounded-xl overflow-hidden border border-white/18 bg-black/40 shrink-0">
@@ -1669,7 +1678,7 @@ export const HomePage: React.FC = () => {
       {(topSchools.length > 0 || topStudents.length > 0) && (
         <motion.section
           variants={itemVariants}
-          className="max-w-6xl mx-auto px-3 sm:px-6 lg:px-8 space-y-2.5"
+          className="tv-container eco-perf-section space-y-2.5"
         >
           <div className="flex items-center justify-between gap-2.5">
             <div className="inline-flex items-center gap-2.5 min-w-0 bg-black/42 backdrop-blur-xl border border-white/16 rounded-2xl px-2.5 py-1.5 shadow-md">
@@ -1811,7 +1820,7 @@ export const HomePage: React.FC = () => {
       {/* SECTION 6: PLATFORMA HAQIDA UMUMIY MA'LUMOT (Rich Forest Green & Multi-Color KPIs) */}
       <motion.section
         variants={itemVariants}
-        className="max-w-6xl mx-auto px-3 sm:px-6 lg:px-8"
+        className="tv-container eco-perf-section"
       >
         <Eco3DSurface variant="green" className="rounded-2xl p-3 sm:p-4 space-y-3">
           <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2.5">
@@ -2064,7 +2073,7 @@ export const HomePage: React.FC = () => {
                       type="button"
                       onClick={() => setPostVideoUrl('')}
                       title="Videoni olib tashlash"
-                      className="p-2 rounded-xl border border-rose-400/45 text-[#FCA5A5] hover:bg-rose-500/20 cursor-pointer shrink-0"
+                      className="p-2 rounded-xl border border-[#E06A59]/45 text-[#FCA5A5] hover:bg-[#B84233]/25 cursor-pointer shrink-0"
                     >
                       <X className="w-4 h-4" />
                     </button>

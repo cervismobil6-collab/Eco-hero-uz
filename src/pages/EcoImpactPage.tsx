@@ -98,7 +98,7 @@ export const EcoImpactPage: React.FC = () => {
   ];
 
   return (
-    <div className="max-w-7xl mx-auto px-3 sm:px-6 lg:px-8 py-3 sm:py-4 pb-24 space-y-3.5 text-white">
+    <div className="tv-container mx-auto px-3 sm:px-6 lg:px-8 py-3 sm:py-4 pb-24 md:pb-8 space-y-3.5 text-white eco-perf-section">
       {/* 3D Analytics Hero */}
       <Eco3DSurface variant="charcoal" className="relative overflow-hidden rounded-2xl p-3 sm:p-4 text-white">
         <div className="flex flex-col md:flex-row md:items-center justify-between gap-3">

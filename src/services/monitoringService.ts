@@ -60,11 +60,11 @@ export const AQI_SCALE_LEGEND: AqiScaleMeta[] = [
     labelUz: "Sezgir guruhlar uchun noqulay",
     shortLabelUz: 'Sezgir guruhlar',
     descriptionUz: "Bolalar, keksalar va nafas yo'li kasalliklari borlar uzoq yuklamadan tiyilsin.",
-    hexColor: '#FB923C',
-    bgClass: 'bg-orange-500/20',
-    borderClass: 'border-orange-400/40',
-    textClass: 'text-orange-300',
-    badgeClass: 'bg-orange-500/25 text-orange-200 border-orange-400/45',
+    hexColor: '#F59E0B',
+    bgClass: 'bg-[#8B5A3C]/35',
+    borderClass: 'border-[#FFD166]/45',
+    textClass: 'text-[#FFD166]',
+    badgeClass: 'bg-[#8B5A3C]/45 text-[#FFD166] border-[#FFD166]/45',
   },
   {
     level: 'unhealthy',
@@ -251,9 +251,9 @@ export function evaluatePollutantStatus(
     return {
       statusLabelUz: 'Me’yordan yuqori',
       ratioPct,
-      colorClass: 'text-orange-300',
-      barClass: 'bg-orange-400',
-      badgeClass: 'bg-orange-500/25 text-orange-200 border-orange-400/45',
+      colorClass: 'text-[#FFD166]',
+      barClass: 'bg-[#D6A83E]',
+      badgeClass: 'bg-[#8B5A3C]/45 text-[#FFD166] border-[#FFD166]/45',
     };
   }
   return {

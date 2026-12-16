@@ -1,6 +1,7 @@
 import React from 'react';
 import { NationalPatternId } from '../../types/eco';
 import { NationalPatternBg } from './NationalPatternBg';
+import { useDeviceProfile } from '../../utils/devicePerformance';
 import aerialForestCanopyBg from '../../assets/images/aerial_forest_canopy_bg_1797152105664.webp';
 import satelliteEarthEcosystemBg from '../../assets/images/satellite_earth_ecosystem_bg_1797152104505.webp';
 import alpineMeadowForestBg from '../../assets/images/alpine_meadow_forest_bg_1797152104114.webp';
@@ -125,6 +126,7 @@ export const EcoGlobalBackdrop: React.FC<EcoGlobalBackdropProps> = ({
 }) => {
   const variant = resolveSceneVariant(activeTab);
   const scene = SCENE_CONFIG[variant];
+  const { isLowPerf } = useDeviceProfile();
 
   return (
     <div
@@ -149,14 +151,14 @@ export const EcoGlobalBackdrop: React.FC<EcoGlobalBackdropProps> = ({
             alt=""
             loading="eager"
             decoding="async"
-            className="sm:hidden absolute inset-0 w-full h-full object-cover object-center scale-[1.01] saturate-[1.08] contrast-[1.04] transition-opacity duration-500"
+            className="sm:hidden absolute inset-0 w-full h-full object-cover object-center transition-opacity duration-300"
           />
           <img
             src={scene.desktopSrc}
             alt=""
             loading="eager"
             decoding="async"
-            className="hidden sm:block absolute inset-0 w-full h-full object-cover object-center scale-[1.01] saturate-[1.08] contrast-[1.04] transition-opacity duration-500"
+            className="hidden sm:block absolute inset-0 w-full h-full object-cover object-center transition-opacity duration-300"
           />
         </>
       ) : (
@@ -165,30 +167,34 @@ export const EcoGlobalBackdrop: React.FC<EcoGlobalBackdropProps> = ({
           alt=""
           loading="eager"
           decoding="async"
-          className="absolute inset-0 w-full h-full object-cover object-center scale-[1.01] saturate-[1.08] contrast-[1.04] transition-opacity duration-500"
+          className="absolute inset-0 w-full h-full object-cover object-center transition-opacity duration-300"
         />
       )}
 
       {/* Atmospheric Charcoal Readability Gradient — keeps nature vivid behind crisp cards */}
       <div
-        className="absolute inset-0 transition-all duration-500"
+        className="absolute inset-0 transition-all duration-300"
         style={{ background: scene.scrimGradient }}
       />
 
-      {/* Warm Terracotta/Forest Horizon Glow */}
-      <div
-        className="eco-sunbeam absolute -top-28 left-1/2 -translate-x-1/2 w-[110vw] max-w-[1080px] h-[340px] rounded-full blur-3xl opacity-55"
-        style={{
-          background: `radial-gradient(ellipse at center, ${scene.topGlowColor} 0%, rgba(45, 106, 66, 0.08) 48%, transparent 74%)`,
-        }}
-      />
+      {/* Warm Terracotta/Forest Horizon Glow (skipped on weak hardware for 60fps scroll) */}
+      {!isLowPerf && (
+        <div
+          className="eco-sunbeam absolute -top-28 left-1/2 -translate-x-1/2 w-[110vw] max-w-[1080px] h-[340px] rounded-full blur-3xl opacity-55"
+          style={{
+            background: `radial-gradient(ellipse at center, ${scene.topGlowColor} 0%, rgba(45, 106, 66, 0.08) 48%, transparent 74%)`,
+          }}
+        />
+      )}
 
       {/* Subtle National Ornament Overlay */}
-      <NationalPatternBg
-        pattern={pattern}
-        opacity={Math.min(0.025, Math.max(0.01, patternOpacity * 0.5))}
-        className="absolute inset-0"
-      />
+      {!isLowPerf && (
+        <NationalPatternBg
+          pattern={pattern}
+          opacity={Math.min(0.025, Math.max(0.01, patternOpacity * 0.5))}
+          className="absolute inset-0"
+        />
+      )}
 
       {/* Gentle Outer Charcoal Edge Vignette */}
       <div

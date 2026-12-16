@@ -685,15 +685,49 @@
 }
 
 /* Universal Responsive & Smart TV Adaptations (320px to 3840px 4K TVs) */
-.tv-focus {
-  transition: all 0.2s cubic-bezier(0.22, 1, 0.36, 1);
+:root {
+  --eco-fluid-h1: clamp(1.25rem, 1.05rem + 1.15vw, 2.5rem);
+  --eco-fluid-h2: clamp(1.05rem, 0.95rem + 0.75vw, 1.75rem);
+  --eco-fluid-body: clamp(0.84rem, 0.80rem + 0.22vw, 1.08rem);
+  --eco-fluid-pad: clamp(0.75rem, 2.2vw, 2rem);
 }
+
+.eco-fluid-h1 {
+  font-size: var(--eco-fluid-h1);
+  line-height: 1.15;
+}
+
+.eco-fluid-h2 {
+  font-size: var(--eco-fluid-h2);
+  line-height: 1.2;
+}
+
+.eco-perf-section {
+  content-visibility: auto;
+  contain-intrinsic-size: auto 320px;
+}
+
+.tv-focus {
+  transition: transform 0.18s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.18s ease, border-color 0.18s ease;
+}
+
 .tv-focus:focus-visible,
-.tv-focus:focus {
+button:focus-visible,
+a:focus-visible,
+[role="button"]:focus-visible,
+select:focus-visible,
+input:focus-visible {
   outline: none !important;
-  box-shadow: 0 0 0 4px rgba(110, 231, 183, 0.75), 0 0 24px rgba(110, 231, 183, 0.45) !important;
-  transform: scale(1.02);
+  box-shadow: 0 0 0 3px rgba(110, 231, 183, 0.82), 0 0 20px rgba(110, 231, 183, 0.38) !important;
+}
+
+html[data-tv-mode="true"] .tv-focus:focus-visible,
+html[data-tv-mode="true"] button:focus-visible,
+html[data-tv-mode="true"] a:focus-visible,
+html[data-tv-mode="true"] [role="button"]:focus-visible {
+  transform: scale(1.025);
   z-index: 40;
+  box-shadow: 0 0 0 4px rgba(255, 209, 102, 0.9), 0 0 28px rgba(110, 231, 183, 0.55) !important;
 }
 
 .tv-container {
@@ -701,8 +735,8 @@
   max-width: 1440px;
   margin-left: auto;
   margin-right: auto;
-  padding-left: clamp(1rem, 3vw, 3rem);
-  padding-right: clamp(1rem, 3vw, 3rem);
+  padding-left: clamp(0.75rem, 2.5vw, 2.75rem);
+  padding-right: clamp(0.75rem, 2.5vw, 2.75rem);
 }
 
 @media (min-width: 1920px) {
@@ -716,7 +750,7 @@
 
 @media (min-width: 2560px) {
   .tv-container {
-    max-width: 2320px;
+    max-width: 2240px;
   }
   body {
     font-size: 1.15rem;
@@ -725,17 +759,119 @@
 
 @media (min-width: 3840px) {
   .tv-container {
-    max-width: 3300px;
+    max-width: 3100px;
   }
   body {
-    font-size: 1.35rem;
+    font-size: 1.32rem;
   }
 }
 
 .safe-area-bottom {
-  padding-bottom: env(safe-area-inset-bottom, 1rem);
+  padding-bottom: max(0.5rem, env(safe-area-inset-bottom, 0.5rem));
 }
 .safe-area-top {
-  padding-top: env(safe-area-inset-top, 1rem);
+  padding-top: env(safe-area-inset-top, 0px);
 }
+
+/* Touch Ergonomics on Coarse Pointers */
+@media (pointer: coarse) {
+  button,
+  [role="button"],
+  a.eco-touch-target {
+    min-height: 38px;
+  }
+}
+
+/* Adaptive Performance Tiers for Weak Phones, Old Laptops & Smart TV Browsers */
+html[data-perf-tier="balanced"] .eco-sunbeam {
+  animation: none !important;
+  opacity: 0.35;
+}
+
+html[data-perf-tier="balanced"] .eco-glass,
+html[data-perf-tier="balanced"] .eco-glass-card,
+html[data-perf-tier="balanced"] .eco-glass-panel,
+html[data-perf-tier="balanced"] .eco-glass-vivid,
+html[data-perf-tier="balanced"] .eco-surface,
+html[data-perf-tier="balanced"] .eco-surface-charcoal,
+html[data-perf-tier="balanced"] .eco-surface-brown,
+html[data-perf-tier="balanced"] .eco-surface-crimson,
+html[data-perf-tier="balanced"] .eco-surface-green,
+html[data-perf-tier="balanced"] .eco-surface-blue,
+html[data-perf-tier="balanced"] .eco-obsidian-card {
+  backdrop-filter: blur(8px) !important;
+  -webkit-backdrop-filter: blur(8px) !important;
+}
+
+html[data-perf-tier="low"] .eco-glass,
+html[data-perf-tier="low"] .eco-glass-card,
+html[data-perf-tier="low"] .eco-glass-panel,
+html[data-perf-tier="low"] .eco-glass-vivid,
+html[data-perf-tier="low"] .eco-glass-subtle,
+html[data-perf-tier="low"] .eco-glass-modal,
+html[data-perf-tier="low"] .eco-well,
+html[data-perf-tier="low"] .eco-surface,
+html[data-perf-tier="low"] .eco-obsidian-card,
+html[data-perf-tier="low"] .eco-glass-input,
+html[data-perf-tier="low"] .eco-btn-cream,
+html[data-perf-tier="low"] .eco-btn-charcoal,
+html[data-perf-tier="low"] .backdrop-blur-md,
+html[data-perf-tier="low"] .backdrop-blur-lg,
+html[data-perf-tier="low"] .backdrop-blur-xl,
+html[data-perf-tier="low"] .backdrop-blur-2xl {
+  backdrop-filter: none !important;
+  -webkit-backdrop-filter: none !important;
+}
+
+html[data-perf-tier="low"] .eco-glass,
+html[data-perf-tier="low"] .eco-glass-card,
+html[data-perf-tier="low"] .eco-surface,
+html[data-perf-tier="low"] .eco-obsidian-card {
+  background: rgba(15, 22, 18, 0.84) !important;
+}
+
+html[data-perf-tier="low"] .eco-glass-panel,
+html[data-perf-tier="low"] .eco-glass-vivid {
+  background: linear-gradient(155deg, rgba(16, 24, 20, 0.88) 0%, rgba(28, 32, 26, 0.84) 100%) !important;
+}
+
+html[data-perf-tier="low"] .eco-glass-modal {
+  background: rgba(13, 18, 15, 0.95) !important;
+}
+
+html[data-perf-tier="low"] .eco-surface-brown {
+  background: rgba(84, 48, 28, 0.88) !important;
+}
+
+html[data-perf-tier="low"] .eco-surface-crimson {
+  background: rgba(148, 42, 33, 0.88) !important;
+}
+
+html[data-perf-tier="low"] .eco-surface-green {
+  background: rgba(31, 82, 50, 0.88) !important;
+}
+
+html[data-perf-tier="low"] .eco-surface-blue {
+  background: rgba(22, 68, 98, 0.88) !important;
+}
+
+html[data-perf-tier="low"] .eco-surface-charcoal {
+  background: rgba(20, 19, 18, 0.88) !important;
+}
+
+html[data-perf-tier="low"] .eco-sunbeam {
+  display: none !important;
+}
+
+html[data-perf-tier="low"] .eco-float-slow,
+html[data-perf-tier="low"] .eco-progress-sheen::after,
+html[data-perf-tier="low"] .eco-splash-aura,
+html[data-perf-tier="low"] .eco-duo-float {
+  animation: none !important;
+}
+
+html[data-perf-tier="low"] .eco-pressable:hover {
+  transform: none !important;
+}
+
 

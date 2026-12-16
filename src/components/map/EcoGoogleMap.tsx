@@ -72,7 +72,7 @@ const GMP_LIBRARIES: ('marker' | 'places')[] = ['marker', 'places'];
 const FALLBACK_REPORT_SVG =
   'data:image/svg+xml;utf8,' +
   encodeURIComponent(
-    `<svg xmlns="http://www.w3.org/2000/svg" width="320" height="180" viewBox="0 0 320 180"><defs><linearGradient id="g" x1="0" x2="1" y1="0" y2="1"><stop offset="0%" stop-color="#F5F1E7"/><stop offset="100%" stop-color="#E8DCC5"/></linearGradient></defs><rect width="320" height="180" fill="url(#g)"/><text x="50%" y="50%" dominant-baseline="middle" text-anchor="middle" fill="#3F7950" font-family="sans-serif" font-size="13">Rasm mavjud emas</text></svg>`
+    `<svg xmlns="http://www.w3.org/2000/svg" width="320" height="180" viewBox="0 0 320 180"><defs><linearGradient id="g" x1="0" x2="1" y1="0" y2="1"><stop offset="0%" stop-color="#141E18"/><stop offset="100%" stop-color="#0D1310"/></linearGradient></defs><rect width="320" height="180" fill="url(#g)"/><text x="50%" y="50%" dominant-baseline="middle" text-anchor="middle" fill="#6EE7B7" font-family="sans-serif" font-size="13">Rasm mavjud emas</text></svg>`
   );
 
 // Exact category palette matching EcoHero map specification:
@@ -550,10 +550,10 @@ const SchoolAdvancedMarker: React.FC<{
       <div
         className={`flex items-center gap-1.5 px-2 py-1 rounded-full shadow-lg border-2 transition-transform cursor-pointer select-none ${
           isSelected
-            ? 'scale-115 bg-[#D6A83E] border-[#F5F1E7] text-[#26352A] ring-2 ring-[#D6A83E]/60'
+            ? 'scale-115 bg-[#FFD166] border-white text-[#141B17] ring-2 ring-[#FFD166]/60'
             : isTop3
-              ? 'bg-[#3F7950] border-[#D6A83E] text-[#F5F1E7] hover:scale-105'
-              : 'bg-[#54AFA0] border-[#F5F1E7] text-[#F5F1E7] hover:scale-105'
+              ? 'bg-[#2D6A42] border-[#FFD166] text-white hover:scale-105'
+              : 'bg-[#1D6FA5] border-white text-white hover:scale-105'
         }`}
       >
         <span className="w-2 h-2 rounded-full bg-white shrink-0" />
@@ -605,7 +605,7 @@ const ReportAdvancedMarker: React.FC<{
         />
         {stateTone === 'verified' && !isSelected && (
           <span
-            className="absolute -top-1 -right-1 w-3.5 h-3.5 rounded-full bg-sky-500 border-2 border-[#F5F1E7] shadow"
+            className="absolute -top-1 -right-1 w-3.5 h-3.5 rounded-full bg-sky-500 border-2 border-white shadow"
             title="Tasdiqlangan"
           />
         )}

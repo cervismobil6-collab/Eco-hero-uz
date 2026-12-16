@@ -1,8 +1,13 @@
 import React, { Suspense, lazy, useEffect } from 'react';
+import { MotionConfig } from 'framer-motion';
 import { EcoProvider, useEco } from './context/EcoContext';
 import { Navbar } from './components/layout/Navbar';
 import { MobileNav } from './components/layout/MobileNav';
+import { DesktopSidebar } from './components/layout/DesktopSidebar';
+import { DesktopRightPanel } from './components/layout/DesktopRightPanel';
 import { Footer } from './components/layout/Footer';
+import { startAdaptivePerfMonitor, useDeviceProfile } from './utils/devicePerformance';
+import { installTvSpatialNavigation } from './utils/tvNavigation';
 import { AuthModal } from './components/auth/AuthModal';
 import { OnboardingModal } from './components/auth/OnboardingModal';
 import { RoleRequestModal } from './components/auth/RoleRequestModal';
@@ -54,7 +59,7 @@ function getVoucherCodeFromLocation(): string | null {
 // Cream Nature Glass Shimmer Skeleton
 const PageSkeletonLoader: React.FC = () => {
   return (
-    <div className="max-w-7xl mx-auto px-4 py-6 space-y-4">
+    <div className="tv-container mx-auto px-4 py-6 space-y-4">
       <div className="h-32 rounded-2xl eco-glass-panel p-5 flex items-center justify-between">
         <div className="space-y-2.5 w-2/3">
           <div className="h-3 w-32 eco-skeleton rounded-full" />
@@ -169,6 +174,22 @@ const AppContent: React.FC = () => {
     } catch (e) {
       // ignore
     }
+  }, [activeTab, setActiveTab, triggerHaptic]);
+
+  // Adaptive Device & Low-End Hardware Performance Monitor + Smart TV D-Pad Spatial Nav
+  useEffect(() => {
+    const stopPerf = startAdaptivePerfMonitor();
+    return () => stopPerf();
+  }, []);
+
+  useEffect(() => {
+    const uninstallTvNav = installTvSpatialNavigation(() => {
+      if (activeTab !== 'home') {
+        triggerHaptic('light');
+        setActiveTab('home');
+      }
+    });
+    return () => uninstallTvNav();
   }, [activeTab, setActiveTab, triggerHaptic]);
 
   // Idle Preload of lightweight secondary tabs (avoid preloading heavy 1.2MB map bundle at Mini App startup)
@@ -414,15 +435,27 @@ const AppContent: React.FC = () => {
       {/* Top Navbar */}
       <Navbar />
 
-      {/* Main Viewport Content */}
-      <main className={`relative z-10 flex-1 w-full max-w-full min-w-0 ${isFullViewportTab ? '' : 'pb-24 xl:pb-8'}`}>
-        {renderActivePage()}
-      </main>
+      {/* Universal Device-Adaptive Shell: Left Sidebar (Desktop/Laptop), Centered Workspace, Contextual Right Panel */}
+      <div className="relative z-10 flex-1 flex w-full max-w-full min-w-0">
+        <DesktopSidebar key={isFullViewportTab ? 'slim-sidebar' : 'full-sidebar'} compactDefault={isFullViewportTab} />
+
+        <main
+          className={`flex-1 w-full max-w-full min-w-0 ${
+            isFullViewportTab ? '' : 'pb-24 md:pb-8'
+          }`}
+        >
+          {renderActivePage()}
+        </main>
+
+        {!isFullViewportTab && activeTab !== 'admin' && activeTab !== 'profile' && activeTab !== 'user' && (
+          <DesktopRightPanel />
+        )}
+      </div>
 
       {/* Footer (shown exclusively on Home page to avoid duplicating general platform info in Shop/Cabinet) */}
       {activeTab === 'home' && <Footer />}
 
-      {/* Floating Bottom Nav for Mobile & Telegram Mini App */}
+      {/* Floating Bottom Nav for Mobile (< 768px) */}
       <MobileNav />
 
       {/* Authentication & User Management Modal */}
@@ -462,11 +495,14 @@ const AppContent: React.FC = () => {
 };
 
 export default function App() {
+  const deviceProfile = useDeviceProfile();
   return (
     <GlobalErrorBoundary>
-      <EcoProvider>
-        <AppContent />
-      </EcoProvider>
+      <MotionConfig reducedMotion={deviceProfile.isLowPerf ? 'always' : 'user'}>
+        <EcoProvider>
+          <AppContent />
+        </EcoProvider>
+      </MotionConfig>
     </GlobalErrorBoundary>
   );
 }

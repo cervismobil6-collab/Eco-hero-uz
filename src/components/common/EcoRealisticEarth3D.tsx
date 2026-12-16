@@ -38,6 +38,7 @@ import {
 } from '../../types/eco';
 import { loadCesiumRuntime } from '../../utils/cesiumLoader';
 import { ECO_PHOTOS } from '../../utils/ecoPhotos';
+import { useDeviceProfile } from '../../utils/devicePerformance';
 
 export interface EcoRealisticEarth3DProps {
   className?: string;
@@ -165,7 +166,11 @@ export const EcoRealisticEarth3D: React.FC<EcoRealisticEarth3DProps> = ({
   const schoolsDsRef = useRef<CesiumNS.CustomDataSource | null>(null);
   const reportsDsRef = useRef<CesiumNS.CustomDataSource | null>(null);
 
-  const [loadingEngine, setLoadingEngine] = useState(true);
+  const { perfTier, isLowPerf } = useDeviceProfile();
+  const [force3DMode, setForce3DMode] = useState(false);
+  const shouldLoadCesium3D = !isLowPerf || force3DMode;
+
+  const [loadingEngine, setLoadingEngine] = useState(shouldLoadCesium3D);
   const [viewerReady, setViewerReady] = useState(false);
   const [webglError, setWebglError] = useState<string | null>(null);
   const [retryToken, setRetryToken] = useState(0);
@@ -336,8 +341,13 @@ export const EcoRealisticEarth3D: React.FC<EcoRealisticEarth3DProps> = ({
     [activeDetailSnapshot, dataFreshness, isOnline]
   );
 
-  // Initialize lazy-loaded CesiumJS realistic Earth viewer
+  // Initialize lazy-loaded CesiumJS realistic Earth viewer (skipped automatically on weak devices unless requested)
   useEffect(() => {
+    if (!shouldLoadCesium3D) {
+      setLoadingEngine(false);
+      return;
+    }
+
     let cancelled = false;
     let handler: CesiumNS.ScreenSpaceEventHandler | null = null;
     let dragTimeout: number | null = null;
@@ -369,13 +379,14 @@ export const EcoRealisticEarth3D: React.FC<EcoRealisticEarth3DProps> = ({
           requestRenderMode: true,
           maximumRenderTimeChange: Infinity,
           shadows: false,
-          msaaSamples: isMobile ? 1 : 2,
+          msaaSamples: perfTier === 'high' && !isMobile ? 2 : 1,
           terrainProvider: new Cesium.EllipsoidTerrainProvider(),
         });
 
-        // Balanced resolution & error budget for smooth mobile FPS
-        viewer.resolutionScale = Math.min(window.devicePixelRatio || 1, isMobile ? 1.35 : 1.75);
-        viewer.scene.globe.maximumScreenSpaceError = isMobile ? 2.2 : 1.4;
+        // Adaptive DPR & tile error budget per hardware tier
+        const maxDpr = perfTier === 'low' ? 1.0 : perfTier === 'balanced' ? 1.15 : isMobile ? 1.35 : 1.75;
+        viewer.resolutionScale = Math.min(window.devicePixelRatio || 1, maxDpr);
+        viewer.scene.globe.maximumScreenSpaceError = perfTier === 'balanced' ? 2.4 : isMobile ? 2.1 : 1.4;
         viewer.scene.globe.enableLighting = true;
         viewer.scene.globe.depthTestAgainstTerrain = false;
         viewer.scene.globe.showGroundAtmosphere = true;
@@ -578,7 +589,7 @@ export const EcoRealisticEarth3D: React.FC<EcoRealisticEarth3DProps> = ({
       viewerRef.current = null;
       setViewerReady(false);
     };
-  }, [retryToken]);
+  }, [retryToken, shouldLoadCesium3D, perfTier]);
 
   // Smooth throttled Earth rotation (pauses when interacting, zoomed close, offscreen, or tab hidden)
   useEffect(() => {
@@ -679,13 +690,13 @@ export const EcoRealisticEarth3D: React.FC<EcoRealisticEarth3DProps> = ({
               ? '700 12px "Plus Jakarta Sans", sans-serif'
               : '600 10.5px "Plus Jakarta Sans", sans-serif',
             fillColor: Cesium.Color.WHITE,
-            outlineColor: Cesium.Color.fromCssColorString('#26352A'),
+            outlineColor: Cesium.Color.fromCssColorString('#0E1411'),
             outlineWidth: 3,
             style: Cesium.LabelStyle.FILL_AND_OUTLINE,
             pixelOffset: new Cesium.Cartesian2(0, -18),
             showBackground: true,
             backgroundColor: Cesium.Color.fromCssColorString(
-              isAndijan ? 'rgba(38, 53, 42, 0.88)' : 'rgba(38, 53, 42, 0.76)'
+              isAndijan ? 'rgba(14, 20, 17, 0.88)' : 'rgba(14, 20, 17, 0.78)'
             ),
             backgroundPadding: new Cesium.Cartesian2(6, 3),
             distanceDisplayCondition: isAndijan
@@ -712,7 +723,7 @@ export const EcoRealisticEarth3D: React.FC<EcoRealisticEarth3DProps> = ({
           id: `sch_${sc.id}`,
           position: Cesium.Cartesian3.fromDegrees(sc.lng!, sc.lat!, 80),
           billboard: {
-            image: createPinDataUri('#3F7950', '#F5F1E7', 22),
+            image: createPinDataUri('#3F7950', '#F8FAF8', 22),
             width: 17,
             height: 17,
             disableDepthTestDistance: Number.POSITIVE_INFINITY,
@@ -720,8 +731,8 @@ export const EcoRealisticEarth3D: React.FC<EcoRealisticEarth3DProps> = ({
           label: {
             text: sc.name,
             font: '600 10px "Plus Jakarta Sans", sans-serif',
-            fillColor: Cesium.Color.fromCssColorString('#F5F1E7'),
-            outlineColor: Cesium.Color.fromCssColorString('#26352A'),
+            fillColor: Cesium.Color.fromCssColorString('#F8FAF8'),
+            outlineColor: Cesium.Color.fromCssColorString('#0E1411'),
             outlineWidth: 2.5,
             style: Cesium.LabelStyle.FILL_AND_OUTLINE,
             pixelOffset: new Cesium.Cartesian2(0, -15),
@@ -845,8 +856,8 @@ export const EcoRealisticEarth3D: React.FC<EcoRealisticEarth3DProps> = ({
 
   return (
     <div ref={wrapperRef} className={`flex flex-col gap-2 ${className}`}>
-      {/* Interactive 3D Satellite Earth Stage */}
-      <div className="relative w-full h-[270px] sm:h-[320px] lg:h-[340px] rounded-2xl overflow-hidden border-[1.5px] border-[#6D442B]/45 bg-[#0A0D0B] shadow-[0_14px_30px_-10px_rgba(28,25,23,0.42)]">
+      {/* Interactive 3D Satellite Earth Stage (Responsive Height & Low-End Friendly) */}
+      <div className="relative w-full h-[245px] sm:h-[310px] lg:h-[340px] min-[1920px]:h-[420px] min-[2560px]:h-[480px] rounded-2xl overflow-hidden border-[1.5px] border-[#6D442B]/45 bg-[#0A0D0B] shadow-[0_14px_30px_-10px_rgba(28,25,23,0.42)]">
         {/* Top Overlay Bar: Camera Focus Presets & Spin/Zoom Controls */}
         <div className="absolute top-2.5 left-2.5 right-2.5 z-20 flex flex-wrap items-center justify-between gap-1.5 pointer-events-none">
           <div className="pointer-events-auto inline-flex items-center gap-1 rounded-xl bg-[#1E1916]/90 backdrop-blur-md border border-[#8B5A3C]/45 p-1 shadow-md">
@@ -963,8 +974,59 @@ export const EcoRealisticEarth3D: React.FC<EcoRealisticEarth3DProps> = ({
           </span>
         </div>
 
-        {/* CesiumJS Mount */}
-        {!webglError ? (
+        {/* CesiumJS Mount or Low-End Interactive Satellite 2D Stage */}
+        {!shouldLoadCesium3D ? (
+          <div className="relative w-full h-full flex flex-col justify-between p-3.5 sm:p-4 bg-[#0B120E]">
+            <img
+              src={ECO_PHOTOS.satelliteEarth || ECO_PHOTOS.regionalMap}
+              alt="Yer sayyorasi sun’iy yo‘ldosh ko‘rinishi"
+              className="absolute inset-0 w-full h-full object-cover opacity-70"
+            />
+            <div className="pointer-events-none absolute inset-0 bg-gradient-to-t from-[#0A0F0C]/90 via-[#0A0F0C]/35 to-[#0A0F0C]/65" />
+            <div className="relative z-10 mt-10 flex flex-wrap gap-1.5">
+              {MONITORING_LOCATIONS.filter(l => hubIdsToFetch.includes(l.id))
+                .slice(0, 4)
+                .map(loc => {
+                  const item = compareMap.get(loc.id) || null;
+                  return (
+                    <button
+                      key={loc.id}
+                      type="button"
+                      onClick={() =>
+                        selectMonitoringHub(loc.id, loc.name, loc.region, loc.lat, loc.lng, item)
+                      }
+                      className="px-2.5 py-1.5 rounded-xl bg-black/70 border border-white/20 text-[11px] font-bold text-white hover:border-[#6EE7B7] cursor-pointer inline-flex items-center gap-1.5"
+                    >
+                      <span className="w-2 h-2 rounded-full bg-[#6EE7B7]" />
+                      <span>{loc.name.replace(/\s+(shahri|tumani)$/i, '')}</span>
+                      {item?.europeanAqi != null && (
+                        <span className="font-mono text-[#38BDF8]">
+                          AQI {Math.round(item.europeanAqi)}
+                        </span>
+                      )}
+                    </button>
+                  );
+                })}
+            </div>
+            <div className="relative z-10 mb-8 flex flex-wrap items-center gap-2">
+              <button
+                type="button"
+                onClick={() => setForce3DMode(true)}
+                className="min-h-[36px] px-3 py-1.5 rounded-xl eco-btn-cream text-xs inline-flex items-center gap-1.5 cursor-pointer"
+              >
+                <Globe className="w-3.5 h-3.5 text-[#38BDF8]" />
+                <span>3D Yerni ochish</span>
+              </button>
+              <button
+                type="button"
+                onClick={() => setActiveTab('monitoring')}
+                className="min-h-[36px] px-3 py-1.5 rounded-xl eco-btn-neon text-xs cursor-pointer"
+              >
+                Monitoring
+              </button>
+            </div>
+          </div>
+        ) : !webglError ? (
           <div ref={cesiumContainerRef} className="w-full h-full" />
         ) : (
           /* WebGL Fallback Satellite Card */
@@ -1015,7 +1077,7 @@ export const EcoRealisticEarth3D: React.FC<EcoRealisticEarth3DProps> = ({
         )}
 
         {/* Loading Overlay */}
-        {loadingEngine && !webglError && (
+        {loadingEngine && shouldLoadCesium3D && !webglError && (
           <div className="absolute inset-0 z-10 bg-[#0D1310]/78 backdrop-blur-md flex flex-col items-center justify-center gap-2 text-xs text-white">
             <Loader2 className="w-6 h-6 text-[#38BDF8] animate-spin" />
             <span className="font-semibold">3D Yer sayyorasi yuklanmoqda...</span>

@@ -193,7 +193,7 @@ export const EcoChampionshipPage: React.FC = () => {
   }
 
   return (
-    <div className="max-w-7xl mx-auto px-3 sm:px-5 py-3 sm:py-4 space-y-3.5 pb-24 text-white">
+    <div className="tv-container mx-auto px-3 sm:px-5 py-3 sm:py-4 space-y-3.5 pb-24 md:pb-8 text-white eco-perf-section">
       {/* 1. Premium Nature Arena Header */}
       <Eco3DSurface variant="charcoal" className="p-3 sm:p-4 text-white">
         <div className="relative z-10 flex flex-col lg:flex-row lg:items-center justify-between gap-3">

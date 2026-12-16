@@ -107,8 +107,8 @@ export const EcoSchoolPage: React.FC = () => {
     : [];
 
   return (
-    <div className="pb-24 text-white">
-      <div className="max-w-7xl mx-auto px-3 sm:px-4 py-3 sm:py-4 space-y-3.5">
+    <div className="pb-24 md:pb-8 text-white eco-perf-section">
+      <div className="tv-container mx-auto px-3 sm:px-4 py-3 sm:py-4 space-y-3.5">
         {/* 3D School Network Hero — Charcoal */}
         <Eco3DSurface variant="charcoal" className="relative overflow-hidden rounded-2xl p-3 sm:p-4 text-white">
           <div className="flex flex-col lg:flex-row lg:items-center justify-between gap-3">

@@ -11,10 +11,10 @@ export const Footer: React.FC = () => {
   const botHandle = `@${(siteSettings.brand?.botUsername || 'Ecoheros_bot').replace(/^@/, '')}`;
   return (
     <footer
-      className="relative z-10 w-full text-[#D6CEC4] border-t pt-10 pb-24 xl:pb-10 text-xs bg-[#0E1411]/66 backdrop-blur-2xl backdrop-saturate-150 border-white/14 shadow-[0_-14px_34px_-16px_rgba(0,0,0,0.5)]"
+      className="relative z-10 w-full text-[#D6CEC4] border-t pt-8 pb-24 md:pb-10 text-xs bg-[#0E1411]/66 backdrop-blur-2xl backdrop-saturate-150 border-white/14 shadow-[0_-14px_34px_-16px_rgba(0,0,0,0.5)] eco-perf-section"
     >
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        <div className="grid grid-cols-1 md:grid-cols-4 gap-8 mb-8">
+      <div className="tv-container mx-auto px-4 sm:px-6 lg:px-8">
+        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6 lg:gap-8 mb-8">
 
           {/* Brand Info */}
           <div className="md:col-span-1 space-y-3">
@@ -55,32 +55,32 @@ export const Footer: React.FC = () => {
             <h4 className="text-white font-bold mb-3 text-sm">{t('footer.sectionsTitle')}</h4>
             <ul className="space-y-2 text-[#C7BEB3]">
               <li>
-                <button onClick={() => setActiveTab('map')} className="hover:text-[#8CE09F] transition-colors cursor-pointer">
+                <button onClick={() => setActiveTab('map')} className="tv-focus rounded-md px-1 py-0.5 hover:text-[#8CE09F] transition-colors cursor-pointer">
                   Ekologik muammolar xaritasi
                 </button>
               </li>
               <li>
-                <button onClick={() => setActiveTab('monitoring')} className="hover:text-[#8CE09F] transition-colors cursor-pointer">
+                <button onClick={() => setActiveTab('monitoring')} className="tv-focus rounded-md px-1 py-0.5 hover:text-[#8CE09F] transition-colors cursor-pointer">
                   ECO Monitoring (Ob-havo va Havo Sifati)
                 </button>
               </li>
               <li>
-                <button onClick={() => setActiveTab('report')} className="hover:text-[#E06A59] transition-colors cursor-pointer">
+                <button onClick={() => setActiveTab('report')} className="tv-focus rounded-md px-1 py-0.5 hover:text-[#E06A59] transition-colors cursor-pointer">
                   Muammo haqida xabar berish
                 </button>
               </li>
               <li>
-                <button onClick={() => setActiveTab('ai')} className="hover:text-[#8CE09F] transition-colors cursor-pointer">
+                <button onClick={() => setActiveTab('ai')} className="tv-focus rounded-md px-1 py-0.5 hover:text-[#8CE09F] transition-colors cursor-pointer">
                   EcoHero AI Eko-tahlil
                 </button>
               </li>
               <li>
-                <button onClick={() => setActiveTab('shop')} className="hover:text-[#8CE09F] transition-colors cursor-pointer">
+                <button onClick={() => setActiveTab('shop')} className="tv-focus rounded-md px-1 py-0.5 hover:text-[#8CE09F] transition-colors cursor-pointer">
                   {t('nav.shop')}
                 </button>
               </li>
               <li>
-                <button onClick={() => setActiveTab('rating')} className="hover:text-[#8CE09F] transition-colors cursor-pointer">
+                <button onClick={() => setActiveTab('rating')} className="tv-focus rounded-md px-1 py-0.5 hover:text-[#8CE09F] transition-colors cursor-pointer">
                   Maktablar va O&apos;quvchilar Reytingi
                 </button>
               </li>
@@ -92,22 +92,22 @@ export const Footer: React.FC = () => {
             <h4 className="text-white font-bold mb-3 text-sm">{t('footer.programsTitle')}</h4>
             <ul className="space-y-2 text-[#C7BEB3]">
               <li>
-                <button onClick={() => setActiveTab('school')} className="hover:text-[#8CE09F] transition-colors cursor-pointer">
+                <button onClick={() => setActiveTab('school')} className="tv-focus rounded-md px-1 py-0.5 hover:text-[#8CE09F] transition-colors cursor-pointer">
                   ECO Ambassador (Eko-Elchi) tizimi
                 </button>
               </li>
               <li>
-                <button onClick={() => setActiveTab('media')} className="hover:text-[#8CE09F] transition-colors cursor-pointer">
+                <button onClick={() => setActiveTab('media')} className="tv-focus rounded-md px-1 py-0.5 hover:text-[#8CE09F] transition-colors cursor-pointer">
                   Eko-media va yutuqlar
                 </button>
               </li>
               <li>
-                <button onClick={() => setActiveTab('partners')} className="hover:text-[#8CE09F] transition-colors cursor-pointer">
+                <button onClick={() => setActiveTab('partners')} className="tv-focus rounded-md px-1 py-0.5 hover:text-[#8CE09F] transition-colors cursor-pointer">
                   Vazirliklar va Homiylar
                 </button>
               </li>
               <li>
-                <button onClick={() => setActiveTab('coins')} className="hover:text-[#8CE09F] transition-colors cursor-pointer">
+                <button onClick={() => setActiveTab('coins')} className="tv-focus rounded-md px-1 py-0.5 hover:text-[#8CE09F] transition-colors cursor-pointer">
                   EcoCoin qanday ishlanadi?
                 </button>
               </li>

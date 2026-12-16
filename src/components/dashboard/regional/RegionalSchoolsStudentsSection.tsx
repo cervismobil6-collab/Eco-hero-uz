@@ -245,10 +245,10 @@ export const RegionalSchoolsStudentsSection: React.FC<RegionalSchoolsStudentsSec
               key={tab.id}
               type="button"
               onClick={() => setSubTab(tab.id)}
-              className={`min-h-[44px] px-3.5 py-2 rounded-xl text-xs font-extrabold inline-flex items-center gap-1.5 transition-all cursor-pointer ${
+              className={`tv-focus min-h-[44px] px-3.5 py-2 rounded-xl text-xs font-extrabold inline-flex items-center gap-1.5 transition-all cursor-pointer ${
                 subTab === tab.id
                   ? 'eco-btn-neon'
-                  : 'text-[#26352A] hover:bg-[#E8DCC5]/65'
+                  : 'text-[#CBD5CE] hover:text-white hover:bg-white/10'
               }`}
             >
               <tab.icon className="w-3.5 h-3.5" />
@@ -261,16 +261,16 @@ export const RegionalSchoolsStudentsSection: React.FC<RegionalSchoolsStudentsSec
           <button
             type="button"
             onClick={exportCsv}
-            className="min-h-[44px] px-3 py-1.5 rounded-xl eco-glass-subtle hover:bg-[#E8DCC5] text-xs font-bold text-[#26352A] inline-flex items-center gap-1.5 cursor-pointer"
+            className="tv-focus min-h-[44px] px-3 py-1.5 rounded-xl eco-glass-subtle hover:border-[#6EE7B7]/45 text-xs font-bold text-white inline-flex items-center gap-1.5 cursor-pointer"
           >
-            <Download className="w-3.5 h-3.5 text-[#3F7950]" />
+            <Download className="w-3.5 h-3.5 text-[#6EE7B7]" />
             <span>CSV</span>
           </button>
           {subTab === 'schools' && (
             <button
               type="button"
               onClick={() => setShowCreateModal(true)}
-              className="min-h-[44px] px-3.5 py-1.5 rounded-xl eco-btn-neon text-xs inline-flex items-center gap-1.5 cursor-pointer"
+              className="tv-focus min-h-[44px] px-3.5 py-1.5 rounded-xl eco-btn-neon text-xs inline-flex items-center gap-1.5 cursor-pointer"
             >
               <Plus className="w-3.5 h-3.5" />
               <span>Maktab qo‘shish</span>
@@ -282,7 +282,7 @@ export const RegionalSchoolsStudentsSection: React.FC<RegionalSchoolsStudentsSec
       {/* Filter Bar */}
       <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-2.5">
         <div className="relative sm:col-span-2 lg:col-span-2">
-          <Search className="absolute left-3.5 top-1/2 -translate-y-1/2 w-4 h-4 text-[#73776C]" />
+          <Search className="absolute left-3.5 top-1/2 -translate-y-1/2 w-4 h-4 text-[#CBD5CE]" />
           <input
             type="text"
             value={search}
@@ -296,9 +296,9 @@ export const RegionalSchoolsStudentsSection: React.FC<RegionalSchoolsStudentsSec
           onChange={e => setDistrictFilter(e.target.value)}
           className="min-h-[44px] px-3.5 py-2 rounded-xl eco-glass-input text-xs font-semibold outline-none"
         >
-          <option value="all" className="bg-[#F5F1E7] text-[#26352A]">Barcha tumanlar</option>
+          <option value="all" className="bg-[#141B17] text-white">Barcha tumanlar</option>
           {districtNames.map(d => (
-            <option key={d} value={d} className="bg-[#F5F1E7] text-[#26352A]">
+            <option key={d} value={d} className="bg-[#141B17] text-white">
               {d}
             </option>
           ))}
@@ -310,18 +310,18 @@ export const RegionalSchoolsStudentsSection: React.FC<RegionalSchoolsStudentsSec
               onChange={e => setStatusFilter(e.target.value as any)}
               className="flex-1 min-h-[44px] px-3 py-2 rounded-xl eco-glass-input text-xs font-semibold outline-none"
             >
-              <option value="all" className="bg-[#F5F1E7] text-[#26352A]">Barcha holatlar</option>
-              <option value="verified" className="bg-[#F5F1E7] text-[#26352A]">Tasdiqlangan</option>
-              <option value="pending" className="bg-[#F5F1E7] text-[#26352A]">Kutilmoqda</option>
+              <option value="all" className="bg-[#141B17] text-white">Barcha holatlar</option>
+              <option value="verified" className="bg-[#141B17] text-white">Tasdiqlangan</option>
+              <option value="pending" className="bg-[#141B17] text-white">Kutilmoqda</option>
             </select>
             <select
               value={sortBy}
               onChange={e => setSortBy(e.target.value as any)}
               className="flex-1 min-h-[44px] px-3 py-2 rounded-xl eco-glass-input text-xs font-semibold outline-none"
             >
-              <option value="coins" className="bg-[#F5F1E7] text-[#26352A]">EcoCoin</option>
-              <option value="trees" className="bg-[#F5F1E7] text-[#26352A]">Daraxtlar</option>
-              <option value="students" className="bg-[#F5F1E7] text-[#26352A]">O‘quvchilar</option>
+              <option value="coins" className="bg-[#141B17] text-white">EcoCoin</option>
+              <option value="trees" className="bg-[#141B17] text-white">Daraxtlar</option>
+              <option value="students" className="bg-[#141B17] text-white">O‘quvchilar</option>
             </select>
           </div>
         ) : null}
@@ -331,7 +331,7 @@ export const RegionalSchoolsStudentsSection: React.FC<RegionalSchoolsStudentsSec
       {subTab === 'schools' && (
         <Eco3DSurface tone="card" className="p-4 sm:p-5">
           {filteredSchools.length === 0 ? (
-            <p className="py-10 text-center text-xs text-[#73776C]">Tanlangan filtr bo‘yicha maktablar topilmadi.</p>
+            <p className="py-10 text-center text-xs text-[#CBD5CE]">Tanlangan filtr bo‘yicha maktablar topilmadi.</p>
           ) : (
             <>
               <div className="md:hidden space-y-2.5">
@@ -342,11 +342,11 @@ export const RegionalSchoolsStudentsSection: React.FC<RegionalSchoolsStudentsSec
                   >
                     <div className="flex items-start justify-between gap-2">
                       <div className="min-w-0">
-                        <div className="font-bold text-[#26352A] truncate">
-                          <span className="font-mono text-[#73776C] mr-1.5 tabular-nums">#{idx + 1}</span>
+                        <div className="font-bold text-white truncate">
+                          <span className="font-mono text-[#F5D08A] mr-1.5 tabular-nums">#{idx + 1}</span>
                           {s.name}
                         </div>
-                        <div className="text-[11px] text-[#73776C] truncate">
+                        <div className="text-[11px] text-[#CBD5CE] truncate">
                           {s.district} · Elchi: {s.ambassadorName || 'Tayinlanmagan'}
                         </div>
                       </div>
@@ -356,23 +356,23 @@ export const RegionalSchoolsStudentsSection: React.FC<RegionalSchoolsStudentsSec
                           setEditingSchool({ ...s });
                           setEditStatus(s.status === 'pending' ? 'pending' : 'verified');
                         }}
-                        className="min-w-[44px] min-h-[44px] flex items-center justify-center rounded-xl text-[#73776C] hover:text-[#3F7950] cursor-pointer"
+                        className="min-w-[44px] min-h-[44px] flex items-center justify-center rounded-xl text-[#CBD5CE] hover:text-[#6EE7B7] cursor-pointer"
                       >
                         <Edit3 className="w-4 h-4" />
                       </button>
                     </div>
-                    <div className="flex items-center justify-between text-[11px] font-mono tabular-nums pt-1 border-t border-[#8B6545]/15 text-[#26352A]">
+                    <div className="flex items-center justify-between text-[11px] font-mono tabular-nums pt-1 border-t border-white/10 text-white">
                       <span>{s.registeredStudentsCount || s.studentsCount || 0} o‘quvchi</span>
-                      <span className="text-[#3F7950]">{s.treesPlanted || 0} daraxt</span>
-                      <span className="font-black text-[#8B6545]">{(s.totalCoins || 0).toLocaleString()} ECO</span>
+                      <span className="text-[#6EE7B7]">{s.treesPlanted || 0} daraxt</span>
+                      <span className="font-black text-[#FFD166]">{(s.totalCoins || 0).toLocaleString()} ECO</span>
                     </div>
                   </div>
                 ))}
               </div>
 
               <div className="hidden md:block overflow-x-auto">
-                <table className="w-full text-left text-xs text-[#26352A]">
-                  <thead className="sticky top-0 bg-[#E8DCC5] border-b border-[#8B6545]/20 text-[#26352A] text-[10px] font-black uppercase">
+                <table className="w-full text-left text-xs text-white">
+                  <thead className="sticky top-0 bg-black/65 backdrop-blur-md border-b border-white/15 text-[#CBD5CE] text-[10px] font-black uppercase">
                     <tr>
                       <th className="py-3 px-3">#</th>
                       <th className="py-3 px-3">Maktab</th>
@@ -384,25 +384,25 @@ export const RegionalSchoolsStudentsSection: React.FC<RegionalSchoolsStudentsSec
                       <th className="py-3 px-3 text-right">Amal</th>
                     </tr>
                   </thead>
-                  <tbody className="divide-y divide-[#8B6545]/15">
+                  <tbody className="divide-y divide-white/10">
                     {filteredSchools.map((s, idx) => (
-                      <tr key={s.id} className="hover:bg-[#E8DCC5]/40">
-                        <td className="py-3 px-3 font-mono tabular-nums text-[#73776C]">#{idx + 1}</td>
-                        <td className="py-3 px-3 font-bold text-[#26352A]">
+                      <tr key={s.id} className="hover:bg-white/5">
+                        <td className="py-3 px-3 font-mono tabular-nums text-[#F5D08A]">#{idx + 1}</td>
+                        <td className="py-3 px-3 font-bold text-white">
                           {s.name}
-                          <div className="text-[11px] font-normal text-[#73776C]">
+                          <div className="text-[11px] font-normal text-[#CBD5CE]">
                             {s.status === 'verified' || s.status === 'active' ? 'Tasdiqlangan' : 'Kutilmoqda'}
                           </div>
                         </td>
-                        <td className="py-3 px-3 text-[#73776C]">{s.district}</td>
-                        <td className="py-3 px-3 text-[#73776C]">{s.ambassadorName || 'Tayinlanmagan'}</td>
+                        <td className="py-3 px-3 text-[#CBD5CE]">{s.district}</td>
+                        <td className="py-3 px-3 text-[#CBD5CE]">{s.ambassadorName || 'Tayinlanmagan'}</td>
                         <td className="py-3 px-3 text-right font-mono tabular-nums">
                           {s.registeredStudentsCount || s.studentsCount || 0}
                         </td>
-                        <td className="py-3 px-3 text-right font-mono tabular-nums text-[#3F7950]">
+                        <td className="py-3 px-3 text-right font-mono tabular-nums text-[#6EE7B7]">
                           {s.treesPlanted || 0}
                         </td>
-                        <td className="py-3 px-3 text-right font-mono tabular-nums font-bold text-[#8B6545]">
+                        <td className="py-3 px-3 text-right font-mono tabular-nums font-bold text-[#FFD166]">
                           {(s.totalCoins || 0).toLocaleString()} ECO
                         </td>
                         <td className="py-3 px-3 text-right">
@@ -412,7 +412,7 @@ export const RegionalSchoolsStudentsSection: React.FC<RegionalSchoolsStudentsSec
                               setEditingSchool({ ...s });
                               setEditStatus(s.status === 'pending' ? 'pending' : 'verified');
                             }}
-                            className="px-3 py-1.5 min-h-[36px] rounded-lg eco-glass-subtle hover:bg-[#E8DCC5] hover:text-[#3F7950] font-bold text-[11px] cursor-pointer"
+                            className="tv-focus px-3 py-1.5 min-h-[36px] rounded-lg eco-glass-subtle hover:border-[#6EE7B7]/45 hover:text-[#6EE7B7] font-bold text-[11px] cursor-pointer"
                           >
                             Tahrirlash
                           </button>
@@ -431,12 +431,12 @@ export const RegionalSchoolsStudentsSection: React.FC<RegionalSchoolsStudentsSec
       {subTab === 'leaders' && (
         <div className="grid grid-cols-1 lg:grid-cols-2 gap-4">
           <Eco3DSurface tone="card" className="p-4 sm:p-5 space-y-3">
-            <h3 className="text-sm font-extrabold text-[#26352A] flex items-center gap-2">
-              <ShieldCheck className="w-4 h-4 text-[#3F7950]" />
+            <h3 className="text-sm font-extrabold text-white flex items-center gap-2">
+              <ShieldCheck className="w-4 h-4 text-[#6EE7B7]" />
               <span>Maktab Sardorlari ({filteredCaptains.length})</span>
             </h3>
             {filteredCaptains.length === 0 ? (
-              <p className="py-8 text-center text-xs text-[#73776C]">Maktab sardorlari topilmadi.</p>
+              <p className="py-8 text-center text-xs text-[#CBD5CE]">Maktab sardorlari topilmadi.</p>
             ) : (
               <div className="space-y-2 max-h-[420px] overflow-y-auto pr-1">
                 {filteredCaptains.map(c => (
@@ -449,18 +449,18 @@ export const RegionalSchoolsStudentsSection: React.FC<RegionalSchoolsStudentsSec
                         src={c.avatarUrl || ECO_PHOTOS.defaultAvatar}
                         alt={c.fullName}
                         referrerPolicy="no-referrer"
-                        className="w-9 h-9 rounded-full object-cover border border-[#3F7950]/35 shrink-0"
+                        className="w-9 h-9 rounded-full object-cover border border-[#6EE7B7]/35 shrink-0"
                       />
                       <div className="min-w-0">
-                        <div className="font-bold text-[#26352A] truncate">{c.fullName}</div>
-                        <div className="text-[11px] text-[#73776C] truncate">
+                        <div className="font-bold text-white truncate">{c.fullName}</div>
+                        <div className="text-[11px] text-[#CBD5CE] truncate">
                           {c.district} · {c.schoolName}
                         </div>
                       </div>
                     </div>
                     <div className="text-right font-mono tabular-nums shrink-0">
-                      <div className="font-black text-[#8B6545]">{c.ecoCoins.toLocaleString()} ECO</div>
-                      <div className="text-[10px] text-[#73776C]">{c.studentsCount} o‘quvchi</div>
+                      <div className="font-black text-[#FFD166]">{c.ecoCoins.toLocaleString()} ECO</div>
+                      <div className="text-[10px] text-[#CBD5CE]">{c.studentsCount} o‘quvchi</div>
                     </div>
                   </div>
                 ))}
@@ -469,12 +469,12 @@ export const RegionalSchoolsStudentsSection: React.FC<RegionalSchoolsStudentsSec
           </Eco3DSurface>
 
           <Eco3DSurface tone="card" className="p-4 sm:p-5 space-y-3">
-            <h3 className="text-sm font-extrabold text-[#26352A] flex items-center gap-2">
-              <Users className="w-4 h-4 text-[#2C6B60]" />
+            <h3 className="text-sm font-extrabold text-white flex items-center gap-2">
+              <Users className="w-4 h-4 text-[#7DD3FC]" />
               <span>Eco Elchilar ({filteredAmbassadors.length})</span>
             </h3>
             {filteredAmbassadors.length === 0 ? (
-              <p className="py-8 text-center text-xs text-[#73776C]">Eco Elchilar topilmadi.</p>
+              <p className="py-8 text-center text-xs text-[#CBD5CE]">Eco Elchilar topilmadi.</p>
             ) : (
               <div className="space-y-2 max-h-[420px] overflow-y-auto pr-1">
                 {filteredAmbassadors.map(a => (
@@ -487,18 +487,18 @@ export const RegionalSchoolsStudentsSection: React.FC<RegionalSchoolsStudentsSec
                         src={a.avatarUrl || ECO_PHOTOS.defaultAvatar}
                         alt={a.fullName}
                         referrerPolicy="no-referrer"
-                        className="w-9 h-9 rounded-full object-cover border border-[#54AFA0]/40 shrink-0"
+                        className="w-9 h-9 rounded-full object-cover border border-[#38BDF8]/40 shrink-0"
                       />
                       <div className="min-w-0">
-                        <div className="font-bold text-[#26352A] truncate">{a.fullName}</div>
-                        <div className="text-[11px] text-[#73776C] truncate">
+                        <div className="font-bold text-white truncate">{a.fullName}</div>
+                        <div className="text-[11px] text-[#CBD5CE] truncate">
                           {a.district} · {a.schoolName}
                         </div>
                       </div>
                     </div>
                     <div className="text-right font-mono tabular-nums shrink-0">
-                      <div className="font-black text-[#3F7950]">{a.ecoCoins.toLocaleString()} ECO</div>
-                      <div className="text-[10px] text-[#73776C]">
+                      <div className="font-black text-[#6EE7B7]">{a.ecoCoins.toLocaleString()} ECO</div>
+                      <div className="text-[10px] text-[#CBD5CE]">
                         {a.verifiedActivitiesCount} faoliyat · {a.tasksCompletedCount} vazifa
                       </div>
                     </div>
@@ -513,11 +513,11 @@ export const RegionalSchoolsStudentsSection: React.FC<RegionalSchoolsStudentsSec
       {/* Students Activity Tab */}
       {subTab === 'students' && (
         <Eco3DSurface tone="card" className="p-4 sm:p-5 space-y-3">
-          <h3 className="text-sm font-extrabold text-[#26352A]">
+          <h3 className="text-sm font-extrabold text-white">
             Viloyatdagi faol o‘quvchilar ({filteredStudents.length})
           </h3>
           {filteredStudents.length === 0 ? (
-            <p className="py-10 text-center text-xs text-[#73776C]">O‘quvchilar ma’lumoti topilmadi.</p>
+            <p className="py-10 text-center text-xs text-[#CBD5CE]">O‘quvchilar ma’lumoti topilmadi.</p>
           ) : (
             <div className="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-3 gap-2.5">
               {filteredStudents.slice(0, 60).map((st, idx) => (
@@ -526,23 +526,23 @@ export const RegionalSchoolsStudentsSection: React.FC<RegionalSchoolsStudentsSec
                   className="p-3 rounded-xl eco-well flex items-center justify-between gap-2 text-xs"
                 >
                   <div className="flex items-center gap-2.5 min-w-0">
-                    <span className="font-mono text-[11px] text-[#73776C] tabular-nums">#{idx + 1}</span>
+                    <span className="font-mono text-[11px] text-[#F5D08A] tabular-nums">#{idx + 1}</span>
                     <img
                       src={st.avatarUrl || ECO_PHOTOS.defaultAvatar}
                       alt={st.fullName}
                       referrerPolicy="no-referrer"
-                      className="w-8 h-8 rounded-full object-cover border border-[#3F7950]/35 shrink-0"
+                      className="w-8 h-8 rounded-full object-cover border border-[#6EE7B7]/35 shrink-0"
                     />
                     <div className="min-w-0">
-                      <div className="font-bold text-[#26352A] truncate">{st.fullName}</div>
-                      <div className="text-[11px] text-[#73776C] truncate">
+                      <div className="font-bold text-white truncate">{st.fullName}</div>
+                      <div className="text-[11px] text-[#CBD5CE] truncate">
                         {st.district} · {st.schoolName} {st.grade ? `(${st.grade})` : ''}
                       </div>
                     </div>
                   </div>
                   <div className="text-right font-mono tabular-nums shrink-0">
-                    <div className="font-black text-[#8B6545]">{st.ecoCoins.toLocaleString()} ECO</div>
-                    <div className="text-[10px] text-[#3F7950]">
+                    <div className="font-black text-[#FFD166]">{st.ecoCoins.toLocaleString()} ECO</div>
+                    <div className="text-[10px] text-[#6EE7B7]">
                       {st.treesPlanted} daraxt · {st.reportsCount} xabar
                     </div>
                   </div>
@@ -555,30 +555,30 @@ export const RegionalSchoolsStudentsSection: React.FC<RegionalSchoolsStudentsSec
 
       {/* Create School Modal */}
       {showCreateModal && (
-        <div className="fixed inset-0 z-50 bg-[#26352A]/55 backdrop-blur-md flex items-center justify-center p-4">
+        <div className="fixed inset-0 z-50 bg-black/75 backdrop-blur-md flex items-center justify-center p-4">
           <form
             onSubmit={handleCreateSchool}
-            className="w-full max-w-md p-5 rounded-3xl eco-glass-modal space-y-3.5 text-xs shadow-2xl text-[#26352A]"
+            className="w-full max-w-md p-5 rounded-3xl eco-glass-modal space-y-3.5 text-xs shadow-2xl text-white"
           >
             <div className="flex items-center justify-between">
-              <h3 className="text-base font-black text-[#26352A]">Viloyatga Maktab Qo‘shish</h3>
+              <h3 className="text-base font-black text-white">Viloyatga Maktab Qo‘shish</h3>
               <button
                 type="button"
                 onClick={() => setShowCreateModal(false)}
-                className="min-w-[44px] min-h-[44px] flex items-center justify-center rounded-xl eco-glass-subtle text-[#73776C] hover:text-[#26352A] cursor-pointer"
+                className="min-w-[44px] min-h-[44px] flex items-center justify-center rounded-xl eco-glass-subtle text-[#CBD5CE] hover:text-white cursor-pointer"
               >
                 <XCircle className="w-5 h-5" />
               </button>
             </div>
             <div>
-              <label className="font-semibold text-[#73776C]">Tuman / Shahar *</label>
+              <label className="font-semibold text-[#CBD5CE]">Tuman / Shahar *</label>
               <select
                 value={newDistrict}
                 onChange={e => setNewDistrict(e.target.value)}
                 className="w-full mt-1 min-h-[44px] px-3 py-2 rounded-xl eco-glass-input outline-none"
               >
                 {districtNames.map(d => (
-                  <option key={d} value={d} className="bg-[#F5F1E7] text-[#26352A]">
+                  <option key={d} value={d} className="bg-[#141B17] text-white">
                     {d}
                   </option>
                 ))}
@@ -586,7 +586,7 @@ export const RegionalSchoolsStudentsSection: React.FC<RegionalSchoolsStudentsSec
             </div>
             <div className="grid grid-cols-3 gap-2">
               <div className="col-span-2">
-                <label className="font-semibold text-[#73776C]">Maktab nomi *</label>
+                <label className="font-semibold text-[#CBD5CE]">Maktab nomi *</label>
                 <input
                   type="text"
                   required
@@ -597,7 +597,7 @@ export const RegionalSchoolsStudentsSection: React.FC<RegionalSchoolsStudentsSec
                 />
               </div>
               <div>
-                <label className="font-semibold text-[#73776C]">Raqami</label>
+                <label className="font-semibold text-[#CBD5CE]">Raqami</label>
                 <input
                   type="text"
                   value={newNumber}
@@ -608,7 +608,7 @@ export const RegionalSchoolsStudentsSection: React.FC<RegionalSchoolsStudentsSec
               </div>
             </div>
             <div>
-              <label className="font-semibold text-[#73776C]">Manzil</label>
+              <label className="font-semibold text-[#CBD5CE]">Manzil</label>
               <input
                 type="text"
                 value={newAddress}
@@ -618,7 +618,7 @@ export const RegionalSchoolsStudentsSection: React.FC<RegionalSchoolsStudentsSec
               />
             </div>
             <div>
-              <label className="font-semibold text-[#73776C]">Mas&apos;ul Eco Elchi (ixtiyoriy)</label>
+              <label className="font-semibold text-[#CBD5CE]">Mas&apos;ul Eco Elchi (ixtiyoriy)</label>
               <input
                 type="text"
                 value={newAmbName}
@@ -629,7 +629,7 @@ export const RegionalSchoolsStudentsSection: React.FC<RegionalSchoolsStudentsSec
             </div>
             <button
               type="submit"
-              className="w-full min-h-[44px] rounded-xl eco-btn-neon cursor-pointer"
+              className="tv-focus w-full min-h-[44px] rounded-xl eco-btn-neon cursor-pointer"
             >
               Maktabni ro‘yxatdan o‘tkazish
             </button>
@@ -639,23 +639,23 @@ export const RegionalSchoolsStudentsSection: React.FC<RegionalSchoolsStudentsSec
 
       {/* Edit School Modal */}
       {editingSchool && (
-        <div className="fixed inset-0 z-50 bg-[#26352A]/55 backdrop-blur-md flex items-center justify-center p-4">
+        <div className="fixed inset-0 z-50 bg-black/75 backdrop-blur-md flex items-center justify-center p-4">
           <form
             onSubmit={handleSaveSchoolEdit}
-            className="w-full max-w-md p-5 rounded-3xl eco-glass-modal space-y-3.5 text-xs shadow-2xl text-[#26352A]"
+            className="w-full max-w-md p-5 rounded-3xl eco-glass-modal space-y-3.5 text-xs shadow-2xl text-white"
           >
             <div className="flex items-center justify-between">
-              <h3 className="text-base font-black text-[#26352A]">Maktab Ma&apos;lumotini Tahrirlash</h3>
+              <h3 className="text-base font-black text-white">Maktab Ma&apos;lumotini Tahrirlash</h3>
               <button
                 type="button"
                 onClick={() => setEditingSchool(null)}
-                className="min-w-[44px] min-h-[44px] flex items-center justify-center rounded-xl eco-glass-subtle text-[#73776C] hover:text-[#26352A] cursor-pointer"
+                className="min-w-[44px] min-h-[44px] flex items-center justify-center rounded-xl eco-glass-subtle text-[#CBD5CE] hover:text-white cursor-pointer"
               >
                 <XCircle className="w-5 h-5" />
               </button>
             </div>
             <div>
-              <label className="font-semibold text-[#73776C]">Maktab nomi</label>
+              <label className="font-semibold text-[#CBD5CE]">Maktab nomi</label>
               <input
                 type="text"
                 required
@@ -665,7 +665,7 @@ export const RegionalSchoolsStudentsSection: React.FC<RegionalSchoolsStudentsSec
               />
             </div>
             <div>
-              <label className="font-semibold text-[#73776C]">Mas&apos;ul Eco Elchi</label>
+              <label className="font-semibold text-[#CBD5CE]">Mas&apos;ul Eco Elchi</label>
               <input
                 type="text"
                 value={editingSchool.ambassadorName || ''}
@@ -674,20 +674,20 @@ export const RegionalSchoolsStudentsSection: React.FC<RegionalSchoolsStudentsSec
               />
             </div>
             <div>
-              <label className="font-semibold text-[#73776C]">Holati</label>
+              <label className="font-semibold text-[#CBD5CE]">Holati</label>
               <select
                 value={editStatus}
                 onChange={e => setEditStatus(e.target.value as 'verified' | 'pending')}
                 className="w-full mt-1 min-h-[44px] px-3 py-2 rounded-xl eco-glass-input outline-none"
               >
-                <option value="verified" className="bg-[#F5F1E7] text-[#26352A]">Tasdiqlangan (Faol)</option>
-                <option value="pending" className="bg-[#F5F1E7] text-[#26352A]">Tekshiruvda</option>
+                <option value="verified" className="bg-[#141B17] text-white">Tasdiqlangan (Faol)</option>
+                <option value="pending" className="bg-[#141B17] text-white">Tekshiruvda</option>
               </select>
             </div>
             <button
               type="submit"
               disabled={editSaving}
-              className="w-full min-h-[44px] rounded-xl eco-btn-neon cursor-pointer disabled:opacity-60 inline-flex items-center justify-center gap-1.5"
+              className="tv-focus w-full min-h-[44px] rounded-xl eco-btn-neon cursor-pointer disabled:opacity-60 inline-flex items-center justify-center gap-1.5"
             >
               <CheckCircle2 className="w-4 h-4" />
               <span>{editSaving ? 'Saqlanmoqda...' : 'O‘zgarishlarni saqlash'}</span>

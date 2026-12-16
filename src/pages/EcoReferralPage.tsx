@@ -123,9 +123,9 @@ export const EcoReferralPage: React.FC = () => {
     .reduce((sum, r) => sum + r.rewardCoins, 0);
 
   const getTier = (count: number) => {
-    if (count >= 15) return { name: "Oliy Eko-Elchi", target: 25, bonus: 500, color: "text-[#8B6545]", bg: "bg-[#FAF3E3]" };
-    if (count >= 5) return { name: "Eko-Lider", target: 15, bonus: 250, color: "text-[#54AFA0]", bg: "bg-[#E6F4F1]" };
-    return { name: "Eko-Targ'ibotchi", target: 5, bonus: 100, color: "text-[#3F7950]", bg: "bg-[#EAF3EC]" };
+    if (count >= 15) return { name: "Oliy Eko-Elchi", target: 25, bonus: 500, color: "text-[#FFD166]", bg: "bg-[#6D442B]/65 border border-[#FFD166]/40" };
+    if (count >= 5) return { name: "Eko-Lider", target: 15, bonus: 250, color: "text-[#7DD3FC]", bg: "bg-[#1D6FA5]/55 border border-[#38BDF8]/40" };
+    return { name: "Eko-Targ'ibotchi", target: 5, bonus: 100, color: "text-[#6EE7B7]", bg: "bg-[#2D6A42]/55 border border-[#6EE7B7]/40" };
   };
   const currentTier = getTier(totalInvited);
   const progressPercent = Math.min((totalInvited / currentTier.target) * 100, 100);
@@ -135,7 +135,7 @@ export const EcoReferralPage: React.FC = () => {
       initial="hidden"
       animate="visible"
       variants={containerVariants}
-      className="max-w-7xl mx-auto px-3 sm:px-5 py-3 sm:py-4 pb-24 space-y-3.5 text-white"
+      className="tv-container mx-auto px-3 sm:px-5 py-3 sm:py-4 pb-24 md:pb-8 space-y-3.5 text-white eco-perf-section"
     >
       {/* 1. 3D Referral Hero */}
       <motion.section variants={itemVariants}>

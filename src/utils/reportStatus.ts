@@ -87,8 +87,8 @@ export function getReportStatusBadge(status: ProblemStatus | string | undefined)
     return {
       key: 'FINAL_REVIEW',
       label: 'Yakuniy tekshiruvda',
-      badgeClass: 'bg-violet-500/25 text-violet-200 border border-violet-400/40',
-      dotClass: 'bg-violet-400',
+      badgeClass: 'bg-[#1D6FA5]/45 text-[#7DD3FC] border border-[#38BDF8]/45',
+      dotClass: 'bg-[#38BDF8]',
     };
   }
   if (upper === 'IN_PROGRESS') {

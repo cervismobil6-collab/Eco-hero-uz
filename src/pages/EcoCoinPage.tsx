@@ -149,7 +149,7 @@ export const EcoCoinPage: React.FC = () => {
       initial="hidden"
       animate="visible"
       variants={containerVariants}
-      className="max-w-7xl mx-auto px-3 sm:px-6 lg:px-8 py-3 sm:py-4 space-y-3.5"
+      className="tv-container mx-auto px-3 sm:px-6 lg:px-8 py-3 sm:py-4 pb-24 md:pb-8 space-y-3.5 eco-perf-section"
     >
       {/* 1. Futuristic 3D Wallet Hero — Charcoal */}
       <motion.section variants={itemVariants}>

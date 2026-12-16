@@ -596,8 +596,8 @@ export const EcoShopPage: React.FC = () => {
   };
 
   return (
-    <div className="min-h-screen text-white pb-6">
-      <div className="max-w-7xl mx-auto px-3 sm:px-4 pt-2.5 sm:pt-3.5 space-y-3.5">
+    <div className="min-h-screen text-white pb-24 md:pb-8">
+      <div className="tv-container mx-auto px-3 sm:px-4 pt-2.5 sm:pt-3.5 space-y-3.5">
         {/* Hero Header (Charcoal + Earth Brown Balance Pill + Crisp White Ink) */}
         <div className="relative overflow-hidden rounded-2xl eco-surface-charcoal p-3 sm:p-4 text-white">
           <img
@@ -845,7 +845,7 @@ export const EcoShopPage: React.FC = () => {
                             )}
                           </div>
                           <div className="min-w-0 flex-1">
-                            <div className="text-[10px] font-bold uppercase text-[#E8DCC5] truncate">{ad.sponsorName}</div>
+                            <div className="text-[10px] font-bold uppercase text-[#D5C9BC] truncate">{ad.sponsorName}</div>
                             <div className="text-xs sm:text-sm font-black line-clamp-1">{ad.headline}</div>
                           </div>
                         </div>
@@ -974,7 +974,7 @@ export const EcoShopPage: React.FC = () => {
                       Top tanlov
                     </span>
                   </div>
-                  <div className="grid grid-cols-2 lg:grid-cols-3 gap-2.5 sm:gap-3">
+                  <div className="grid grid-cols-2 lg:grid-cols-3 min-[1920px]:grid-cols-4 gap-2.5 sm:gap-3">
                     {featuredItems.map(item => {
                       const isOutOfStock = (item.stock || 0) <= 0;
                       const canAfford = user.ecoCoins >= item.priceCoins;
@@ -1098,7 +1098,7 @@ export const EcoShopPage: React.FC = () => {
                     <p className="text-xs text-[#CBD5CE]">Boshqa kategoriya yoki qidiruv so&apos;zini tanlang.</p>
                   </div>
                 ) : (
-                  <div className="grid grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-2.5 sm:gap-4">
+                  <div className="grid grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 min-[1920px]:grid-cols-5 gap-2.5 sm:gap-4">
                     {filteredItems.map(item => {
                       const isOutOfStock = (item.stock || 0) <= 0;
                       const canAfford = user.ecoCoins >= item.priceCoins;

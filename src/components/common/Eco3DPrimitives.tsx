@@ -1,4 +1,5 @@
 import React, { useEffect, useRef, useState } from 'react';
+import { computeDeviceProfile } from '../../utils/devicePerformance';
 
 export type EcoSurfaceTone =
   | 'panel'
@@ -58,16 +59,15 @@ export const Eco3DSurface: React.FC<Eco3DSurfaceProps> = ({
   } ${className}`;
 
   const [tiltStyle, setTiltStyle] = useState<React.CSSProperties | undefined>(undefined);
-  const reducedMotionRef = useRef(false);
+  const disableTiltRef = useRef(false);
 
   useEffect(() => {
-    if (typeof window !== 'undefined' && typeof window.matchMedia === 'function') {
-      reducedMotionRef.current = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-    }
+    const profile = computeDeviceProfile();
+    disableTiltRef.current = profile.isLowPerf || profile.isTouch;
   }, []);
 
   const handleMouseMove = (e: React.MouseEvent<HTMLElement>) => {
-    if (!interactiveTilt || reducedMotionRef.current) return;
+    if (!interactiveTilt || disableTiltRef.current) return;
     const rect = e.currentTarget.getBoundingClientRect();
     if (!rect.width || !rect.height) return;
     const nx = (e.clientX - rect.left) / rect.width - 0.5;
@@ -265,11 +265,11 @@ export const AnimatedMetricNumber: React.FC<AnimatedMetricNumberProps> = ({
     const startVal = prevRef.current;
     prevRef.current = safeTarget;
 
+    const profile = computeDeviceProfile();
     if (
       typeof window === 'undefined' ||
       startVal === safeTarget ||
-      (typeof window.matchMedia === 'function' &&
-        window.matchMedia('(prefers-reduced-motion: reduce)').matches)
+      profile.isLowPerf
     ) {
       setDisplayValue(safeTarget);
       return;

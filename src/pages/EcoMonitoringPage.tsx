@@ -84,7 +84,7 @@ const WeatherConditionIcon: React.FC<{
       return <Cloud className={`${className} text-[#B58A60]`} />;
     case 'cloudy':
     case 'fog':
-      return <Cloud className={`${className} text-[#73776C]`} />;
+      return <Cloud className={`${className} text-[#CBD5CE]`} />;
     case 'rain':
       return <CloudRain className={`${className} text-[#54AFA0]`} />;
     case 'snow':
@@ -429,7 +429,7 @@ export const EcoMonitoringPage: React.FC = () => {
   }, [compareData]);
 
   return (
-    <div className="max-w-6xl mx-auto px-3 sm:px-6 lg:px-8 pt-2 sm:pt-3 pb-10 space-y-3.5">
+    <div className="tv-container mx-auto px-3 sm:px-6 lg:px-8 pt-2 sm:pt-3 pb-24 md:pb-10 space-y-3.5 eco-perf-section">
       {/* 1. ECO MONITORING HEADER (Charcoal Frame + Multi-Color Controls) */}
       <Eco3DSurface variant="charcoal" className="rounded-2xl p-3 sm:p-4 space-y-3">
         <div className="flex flex-col md:flex-row md:items-center justify-between gap-3">
@@ -844,7 +844,7 @@ export const EcoMonitoringPage: React.FC = () => {
               </span>
             </div>
 
-            <div className="grid grid-cols-2 lg:grid-cols-3 gap-2.5">
+            <div className="grid grid-cols-2 lg:grid-cols-3 min-[1920px]:grid-cols-6 gap-2.5">
               {POLLUTANT_META_LIST.map((meta, idx) => {
                 const rawVal = airCurrent ? airCurrent[meta.key] : null;
                 const evalRes = evaluatePollutantStatus(rawVal, meta.safeLimit);

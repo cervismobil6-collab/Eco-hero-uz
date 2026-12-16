@@ -11,6 +11,7 @@ import {
   createProceduralEarthTextures,
   latLonToVector3,
 } from './earthGlobeTextures';
+import { computeDeviceProfile } from '../../utils/devicePerformance';
 
 interface EcoHero3DBiosphereProps {
   className?: string;
@@ -95,19 +96,22 @@ export const EcoHero3DBiosphere: React.FC<EcoHero3DBiosphereProps> = ({
     const disposableGeometries: THREE.BufferGeometry[] = [];
     const disposableMaterials: THREE.Material[] = [];
 
+    const perfProfile = computeDeviceProfile();
+    const isLowPerf = perfProfile.isLowPerf;
+
     try {
       const initW = Math.max(160, container.clientWidth || 280);
       const initH = Math.max(160, container.clientHeight || 280);
       const initAspect = initW / initH;
 
       renderer = new THREE.WebGLRenderer({
-        antialias: true,
+        antialias: !isLowPerf,
         alpha: true,
-        powerPreference: 'high-performance',
+        powerPreference: isLowPerf ? 'default' : 'high-performance',
       });
 
       const isSoft = detectSoftwareWebGL(renderer.getContext());
-      const dpr = isSoft ? 1 : Math.min(window.devicePixelRatio || 1, 2);
+      const dpr = isLowPerf || isSoft ? 1 : Math.min(window.devicePixelRatio || 1, perfProfile.perfTier === 'balanced' ? 1.5 : 2);
       renderer.setPixelRatio(dpr);
       renderer.setSize(initW, initH, false);
       renderer.toneMapping = THREE.ACESFilmicToneMapping;
@@ -137,16 +141,18 @@ export const EcoHero3DBiosphere: React.FC<EcoHero3DBiosphereProps> = ({
       camera.position.set(0, 0.04, computeCameraDistance(initAspect));
       camera.lookAt(0, 0, 0);
 
-      // Studio PBR Environment IBL
-      pmrem = new THREE.PMREMGenerator(renderer);
-      const roomEnv = new RoomEnvironment();
-      envRenderTarget = pmrem.fromScene(roomEnv, 0.04);
-      scene.environment = envRenderTarget.texture;
-      scene.environmentIntensity = isSoft ? 0.5 : 0.72;
-      roomEnv.dispose();
+      // Studio PBR Environment IBL (skip expensive PMREM generation on low-end devices)
+      if (!isLowPerf) {
+        pmrem = new THREE.PMREMGenerator(renderer);
+        const roomEnv = new RoomEnvironment();
+        envRenderTarget = pmrem.fromScene(roomEnv, 0.04);
+        scene.environment = envRenderTarget.texture;
+        scene.environmentIntensity = isSoft ? 0.5 : 0.72;
+        roomEnv.dispose();
+      }
 
       // Natural Sunlight + Cool Sky/Emerald Fill + Rim Light
-      const hemiLight = new THREE.HemisphereLight('#a7f3d0', '#03150e', 0.65);
+      const hemiLight = new THREE.HemisphereLight('#a7f3d0', '#03150e', isLowPerf ? 1.15 : 0.65);
       scene.add(hemiLight);
 
       const sunDir = new THREE.Vector3(4.8, 2.4, 5.6).normalize();
@@ -179,11 +185,11 @@ export const EcoHero3DBiosphere: React.FC<EcoHero3DBiosphereProps> = ({
 
       // 1. Realistic Earth Surface (Procedural Continents, Oceans, Relief Bump, Specular Roughness, Uzbekistan Glow)
       const isCompactMobile = typeof window !== 'undefined' && window.innerWidth < 640;
-      const highDetail = !isSoft && !isCompactMobile;
+      const highDetail = !isLowPerf && !isSoft && !isCompactMobile;
       textures = createProceduralEarthTextures(highDetail);
 
-      const segW = isSoft ? 40 : 64;
-      const segH = isSoft ? 28 : 44;
+      const segW = isLowPerf ? 28 : isSoft ? 40 : 64;
+      const segH = isLowPerf ? 20 : isSoft ? 28 : 44;
 
       const earthGeo = new THREE.SphereGeometry(EARTH_RADIUS, segW, segH);
       const earthMat = new THREE.MeshStandardMaterial({
@@ -578,7 +584,7 @@ export const EcoHero3DBiosphere: React.FC<EcoHero3DBiosphereProps> = ({
       globeRoot.add(satOrbit2);
 
       // 10. Subtle Deep-Space Eco Particles (inside scene background depth)
-      const starCount = isSoft ? 55 : 95;
+      const starCount = isLowPerf ? 30 : isSoft ? 55 : 95;
       const starPositions = new Float32Array(starCount * 3);
       for (let i = 0; i < starCount; i++) {
         const theta = Math.random() * Math.PI * 2;
@@ -721,6 +727,7 @@ export const EcoHero3DBiosphere: React.FC<EcoHero3DBiosphereProps> = ({
       const clock = new THREE.Clock();
       let renderedStatic = false;
       let elapsedAccum = 0;
+      let lowPerfThrottle = 0;
 
       const tick = () => {
         if (disposed || !renderer) return;
@@ -736,26 +743,35 @@ export const EcoHero3DBiosphere: React.FC<EcoHero3DBiosphereProps> = ({
         }
 
         const dt = Math.min(0.05, clock.getDelta());
-        elapsedAccum += dt;
+        if (isLowPerf && renderedStatic && !isDragging) {
+          lowPerfThrottle += dt;
+          if (lowPerfThrottle < 0.06) {
+            rafId = requestAnimationFrame(tick);
+            return;
+          }
+          lowPerfThrottle = 0;
+        }
+        const effectiveDt = isLowPerf && !isDragging ? 0.055 : dt;
+        elapsedAccum += effectiveDt;
 
         // Smooth continuous Earth + cloud rotation + drag inertia
         if (!isDragging) {
-          dragVelX = THREE.MathUtils.damp(dragVelX, 0, 4.5, dt);
-          planetSpinGroup.rotation.y += dt * 0.13 + dragVelX;
-          earthTiltGroup.rotation.x = THREE.MathUtils.damp(earthTiltGroup.rotation.x, 0.34, 2.2, dt);
+          dragVelX = THREE.MathUtils.damp(dragVelX, 0, 4.5, effectiveDt);
+          planetSpinGroup.rotation.y += effectiveDt * 0.13 + dragVelX;
+          earthTiltGroup.rotation.x = THREE.MathUtils.damp(earthTiltGroup.rotation.x, 0.34, 2.2, effectiveDt);
         }
-        cloudMesh.rotation.y += dt * 0.032;
+        cloudMesh.rotation.y += effectiveDt * 0.032;
 
         // Subtle orbital ring satellites
-        satOrbit1.rotation.z += dt * 0.42;
-        satOrbit2.rotation.z -= dt * 0.31;
+        satOrbit1.rotation.z += effectiveDt * 0.42;
+        satOrbit2.rotation.z -= effectiveDt * 0.31;
 
         // Smooth Andijan radar pulse & rotating diamond crystal
         const pulsePhase = (elapsedAccum * 0.72) % 1;
         const pulseScale = 1 + pulsePhase * 2.4;
         pulseRingMesh.scale.set(pulseScale, 1, pulseScale);
         pulseRingMat.opacity = (1 - pulsePhase) * 0.82;
-        andijanTip.rotation.y += dt * 1.4;
+        andijanTip.rotation.y += effectiveDt * 1.4;
 
         // Telemetry packets gliding along geopolitical eco arcs
         for (let i = 0; i < packetMeshes.length; i++) {
@@ -768,9 +784,9 @@ export const EcoHero3DBiosphere: React.FC<EcoHero3DBiosphereProps> = ({
 
         // Subtle gentle float & pointer tilt
         globeRoot.position.y = Math.sin(elapsedAccum * 1.15) * 0.028;
-        globeRoot.rotation.y = THREE.MathUtils.damp(globeRoot.rotation.y, targetTiltY, 4.5, dt);
-        globeRoot.rotation.x = THREE.MathUtils.damp(globeRoot.rotation.x, targetTiltX, 4.5, dt);
-        starField.rotation.y -= dt * 0.015;
+        globeRoot.rotation.y = THREE.MathUtils.damp(globeRoot.rotation.y, targetTiltY, 4.5, effectiveDt);
+        globeRoot.rotation.x = THREE.MathUtils.damp(globeRoot.rotation.x, targetTiltX, 4.5, effectiveDt);
+        starField.rotation.y -= effectiveDt * 0.015;
 
         renderer.render(scene, camera);
         renderedStatic = true;
@@ -825,13 +841,13 @@ export const EcoHero3DBiosphere: React.FC<EcoHero3DBiosphereProps> = ({
   if (webglFailed) {
     return (
       <div className={`relative flex items-center justify-center ${className}`}>
-        <div className="relative w-44 h-44 sm:w-52 sm:h-52 rounded-full overflow-hidden border border-[#3F7950]/45 shadow-[0_14px_34px_-12px_rgba(63,121,80,0.45)]">
+        <div className="relative w-44 h-44 sm:w-52 sm:h-52 rounded-full overflow-hidden border border-[#8CE09F]/45 shadow-[0_14px_34px_-12px_rgba(45,106,66,0.45)]">
           <img
             src={earthPhoto}
             alt="EcoHero 3D Yer sayyorasi"
             className="w-full h-full object-cover"
           />
-          <div className="pointer-events-none absolute inset-0 bg-radial from-transparent via-transparent to-[#26352A]/45" />
+          <div className="pointer-events-none absolute inset-0 bg-radial from-transparent via-transparent to-[#0E1411]/55" />
         </div>
       </div>
     );

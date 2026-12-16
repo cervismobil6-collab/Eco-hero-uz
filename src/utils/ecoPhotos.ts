@@ -2,6 +2,7 @@ import defaultAvatar from '../assets/images/profile_avatar_realistic_17956050081
 import districtCommand from '../assets/images/cabinet_district_command_1795687842689.jpg';
 import regionalCommand from '../assets/images/regional_command_hero_1795859012840.jpg';
 import regionalMap from '../assets/images/regional_map_overview_1795859012323.jpg';
+import satelliteEarth from '../assets/images/satellite_earth_ecosystem_bg_1797152104505.webp';
 import regionalAi from '../assets/images/regional_ai_analyst_1795859013540.jpg';
 import trophyCrest from '../assets/images/eco_trophy_crest_1795179383102.jpg';
 import schoolCourtyard from '../assets/images/school_eco_courtyard_1794751453744.jpg';
@@ -34,6 +35,7 @@ export const ECO_PHOTOS = {
   districtCommand,
   regionalCommand,
   regionalMap,
+  satelliteEarth,
   regionalAi,
   trophyCrest,
   schoolCourtyard,

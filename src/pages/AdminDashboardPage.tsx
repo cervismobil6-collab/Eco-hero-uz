@@ -1765,7 +1765,7 @@ export const AdminDashboardPage: React.FC = () => {
 
             {/* TELEGRAM BOT & PERMANENT DOMAIN MANAGEMENT */}
             {activeTab === 'telegram' && (
-              <div className="max-w-4xl mx-auto space-y-3.5">
+              <div className="max-w-5xl min-[1920px]:max-w-6xl mx-auto space-y-3.5">
                 <div className="p-3.5 sm:p-4 eco-glass-panel rounded-2xl text-white space-y-3">
                   <div className="flex flex-col sm:flex-row items-start sm:items-center justify-between gap-3">
                     <div className="flex items-center gap-3.5">
@@ -2284,7 +2284,7 @@ export const AdminDashboardPage: React.FC = () => {
 
             {/* FIREBASE INFO GUIDE */}
             {activeTab === 'firebase_guide' && (
-              <div className="max-w-4xl mx-auto">
+              <div className="max-w-5xl min-[1920px]:max-w-6xl mx-auto">
                 <div className="p-4 sm:p-5 eco-glass-panel rounded-3xl text-white space-y-5">
                   <div className="flex items-center gap-3.5">
                     <div className="w-12 h-12 rounded-2xl bg-[#FFD166] text-[#141B17] flex items-center justify-center shrink-0">

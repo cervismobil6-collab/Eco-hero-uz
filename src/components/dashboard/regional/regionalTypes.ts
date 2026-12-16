@@ -70,24 +70,24 @@ export function getDistrictApproxCoords(
 export function getRegionalStatusLabel(status: string): { label: string; dotCls: string; textCls: string } {
   const s = String(status || '').toLowerCase();
   if (s === 'resolved') {
-    return { label: 'Hal etilgan', dotCls: 'bg-[#3F7950]', textCls: 'text-[#3F7950]' };
+    return { label: 'Hal etilgan', dotCls: 'bg-[#6EE7B7]', textCls: 'text-[#6EE7B7]' };
   }
   if (s === 'verified' || s === 'approved') {
-    return { label: 'Tasdiqlangan', dotCls: 'bg-[#54AFA0]', textCls: 'text-[#2C6B60]' };
+    return { label: 'Tasdiqlangan', dotCls: 'bg-[#38BDF8]', textCls: 'text-[#7DD3FC]' };
   }
   if (s === 'in_progress' || s === 'assigned') {
-    return { label: 'Jarayonda', dotCls: 'bg-indigo-600', textCls: 'text-indigo-700' };
+    return { label: 'Jarayonda', dotCls: 'bg-[#38BDF8]', textCls: 'text-[#7DD3FC]' };
   }
   if (s === 'escalated') {
-    return { label: 'Eskalatsiya', dotCls: 'bg-rose-600', textCls: 'text-rose-700' };
+    return { label: 'Eskalatsiya', dotCls: 'bg-[#E06A59]', textCls: 'text-[#FCA5A5]' };
   }
   if (s === 'needs_info') {
-    return { label: "Ma'lumot kerak", dotCls: 'bg-[#D6A83E]', textCls: 'text-[#8B6545]' };
+    return { label: "Ma'lumot kerak", dotCls: 'bg-[#FFD166]', textCls: 'text-[#FFD166]' };
   }
   if (s === 'rejected') {
-    return { label: 'Rad etilgan', dotCls: 'bg-[#73776C]', textCls: 'text-[#73776C]' };
+    return { label: 'Rad etilgan', dotCls: 'bg-[#CBD5CE]/60', textCls: 'text-[#CBD5CE]' };
   }
-  return { label: 'Kutilmoqda', dotCls: 'bg-[#D6A83E]', textCls: 'text-[#8B6545]' };
+  return { label: 'Kutilmoqda', dotCls: 'bg-[#FFD166]', textCls: 'text-[#FFD166]' };
 }
 
 export function slugifyRegionalKey(val?: string): string {
